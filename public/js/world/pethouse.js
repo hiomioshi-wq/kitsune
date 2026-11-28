@@ -26,6 +26,7 @@ export function enterPetHouse(house, o) {
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" data-toy>🧸 Toy Box</button>
+          <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
           <button type="button" class="btn btn-sm" data-theatre>🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" data-codex-open>Odds &amp; ${house.ids.length} Codex</button>
@@ -261,6 +262,33 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showQuest() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    if (a.qDay !== today()) { a.qDay = today(); a.qGreets = 0; a.qDone = 0; }
+    const didTreat = a.treatDay === today(), didToy = a.toyDay === today(), greets = Math.min(3, a.qGreets || 0);
+    const ready = didTreat && didToy && greets >= 3 && !a.qDone;
+    openModal(`${head(`📋 Daily ${esc(house.name)} Quest`, "Complete all 3 cozy tasks today for +35 mon, +20 Snowbells & +20 Pet XP!")}
+      <div style="display:grid;gap:8px;margin-bottom:14px">
+        <div style="padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.06)">${didTreat ? "✅" : "⬜"} ${esc(house.treat.name)}</div>
+        <div style="padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.06)">${didToy ? "✅" : "⬜"} Toss a Toy from the Toy Box</div>
+        <div style="padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.06)">${greets >= 3 ? "✅" : "⬜"} Greet roaming residents (${greets}/3)</div>
+      </div>
+      <div style="text-align:center">
+        <button type="button" class="btn btn-accent" id="ph-qclaim" ${ready ? "" : "disabled"}>${a.qDone ? "Quest Claimed Today ✓" : ready ? "Claim +35 mon & +20 Snowbells!" : "Finish all 3 tasks first"}</button>
+      </div>`, (el) => {
+      el.querySelector("#ph-qclaim").onclick = () => {
+        if (!ready) return;
+        a.qDone = 1; s.mon += 35; x.bells = (x.bells || 0) + 20;
+        if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 20;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`${house.name} Quest Complete! +35 mon, +20 Snowbells & +20 XP!`);
+        showQuest();
+      };
+    });
+  }
+
   function showGame() {
     if (!xs()) return toast("Give the house a moment to open up.");
     openModal(`${head(`${house.game.icon} ${esc(house.game.name)}`, esc(house.game.blurb))}<div data-stage></div>`, (el) => {
@@ -305,6 +333,12 @@ export function enterPetHouse(house, o) {
   }
   function greet(b) {
     const sp = species(b.id), x = xs();
+    if (x) {
+      const a = ensureHouse(x, house.slug);
+      if (a.qDay !== today()) { a.qDay = today(); a.qGreets = 0; a.qDone = 0; }
+      a.qGreets = (a.qGreets || 0) + 1;
+      saveXmas();
+    }
     hearts.push({ x: b.x, y: b.y - 24, vy: -32, life: 1 });
     ping?.("blip");
     const did = perform(b);
@@ -328,6 +362,7 @@ export function enterPetHouse(house, o) {
   };
   $("[data-out]").onclick = leave;
   $("[data-toy]").onclick = playToyBox;
+  $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
   $("[data-codex-open]").onclick = () => showCodex();
   $("[data-theatre]").onclick = showTheatre;

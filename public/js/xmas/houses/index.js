@@ -37,6 +37,14 @@ import bats from "./bats.js";
 import batsArt from "./bats-art.js";
 import unicorns from "./unicorns.js";
 import unicornsArt from "./unicorns-art.js";
+import deer from "./deer.js";
+import deerArt from "./deer-art.js";
+import bears from "./bears.js";
+import bearsArt from "./bears-art.js";
+import sloths from "./sloths.js";
+import slothsArt from "./sloths-art.js";
+import raptors from "./raptors.js";
+import raptorsArt from "./raptors-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -58,6 +66,10 @@ const PACKS = [
   [penguins, penguinsArt, () => import("./penguins-game.js")],
   [bats, batsArt, () => import("./bats-game.js")],
   [unicorns, unicornsArt, () => import("./unicorns-game.js")],
+  [deer, deerArt, () => import("./deer-game.js")],
+  [bears, bearsArt, () => import("./bears-game.js")],
+  [sloths, slothsArt, () => import("./sloths-game.js")],
+  [raptors, raptorsArt, () => import("./raptors-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...pack, loadGame }, art));
