@@ -4,6 +4,7 @@
 import { SPECIES, RARITY } from "../xmas/data.js";
 import { petUrl } from "../xmas/art.js";
 import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
+import { today } from "../util.js";
 
 const RAR_PAY = { c: [15, 10], r: [25, 16], e: [45, 25], l: [80, 45] };
 
@@ -133,7 +134,7 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
           x.bells = (x.bells || 0) + 8;
           msg = `Caught Wild ${sp[1]}! (Already yours → +60 XP, 100% Joy, +12 mon & +8 Snowbells!)`;
         } else {
-          x.pets[sp[0]] = { id: sp[0], name: sp[1], stage: 1, xp: 0, joy: 100, hunger: 100, caught: Date.now() };
+          x.pets[sp[0]] = { sp: sp[0], id: sp[0], name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
           s.mon += monPay;
           x.bells = (x.bells || 0) + bellPay;
           msg = `🎉 Caught Wild ${sp[1]} (${rar[0]})! Added to Pets & Pet Row (+${monPay} mon, +${bellPay} Snowbells)!`;

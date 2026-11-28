@@ -18,7 +18,7 @@ const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.co
 
 export function loadXmas() {
   if (S) return Promise.resolve(S);
-  return (loading ||= (async () => { const v = await kvGet("xmas", null), b = blank(); S = { ...b, ...(v || {}), opts: { ...b.opts, ...(v?.opts || {}) } }; roll(); ls.set("xmasOwned", S.owned); return S; })());
+  return (loading ||= (async () => { const v = await kvGet("xmas", null), b = blank(); S = { ...b, ...(v || {}), opts: { ...b.opts, ...(v?.opts || {}) } }; for (const [k, p] of Object.entries(S.pets || {})) { if (p && !p.sp) p.sp = k; if (p && !p.name) p.name = species(p.sp)?.[1] || k; } if (Array.isArray(S.eggs)) S.eggs = S.eggs.map((e) => e && e.rar && e.sp ? e : { id: e?.id || ("e" + Date.now().toString(36)), sp: e?.sp || eggFor("r"), rar: e?.rar || "r", have: e?.have ?? 0, need: e?.need || 35 }); roll(); ls.set("xmasOwned", S.owned); return S; })());
 }
 function roll() { if (S.day === today()) return decay(); S.day = today(); S.c = {}; S.claimed = {}; S.drops = 0; S.readCap = 0; S.doneCap = 0; S.plays = 0; decay(); kvSet("xmas", S); }
 function decay() { const now = Date.now(); for (const p of Object.values(S.pets)) { const hrs = Math.max(0, (now - (p.at || now)) / 36e5); if (hrs < .05) continue; p.hunger = Math.max(10, p.hunger - hrs * 2.2); p.joy = Math.max(10, p.joy - hrs * 1.6); p.at = now; } }

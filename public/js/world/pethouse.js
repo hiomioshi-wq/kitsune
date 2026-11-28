@@ -148,7 +148,7 @@ export function enterPetHouse(house, o) {
       s.mon -= 80;
       const pick = missing[Math.floor(Math.random() * missing.length)];
       const sp = species(pick.id);
-      x.pets[pick.id] = { id: pick.id, name: sp[1], stage: 1, xp: 0, joy: 100, hunger: 100, caught: Date.now() };
+      x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
       save(); saveXmas();
       addBurst(380, 224, house.tiers[pick.tier].color, 55);
       ping?.("done");

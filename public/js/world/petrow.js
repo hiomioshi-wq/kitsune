@@ -2,7 +2,7 @@
 // Wishing Fountain, District Passport, Pet Salon, Talent Stage, and Treat Bakery Cart.
 import { esc, today } from "../util.js";
 import { petUrl, petSvg } from "../xmas/art.js";
-import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
+import { xs, loadXmas, save as saveXmas, addEgg } from "../xmas/core.js";
 import { species } from "../xmas/data.js";
 
 const SHOP_W = 168, SHOP_H = 132, PITCH = 212, LEFT = 40;
@@ -431,9 +431,9 @@ export function enterPetRow(o) {
           if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 50;
           msg = `Starlight Treat! +25 Snowbells & +50 Active Pet XP!`;
         } else {
-          x.eggs ||= [];
-          x.eggs.push({ id: "mystery_" + Date.now(), hatches: Date.now() });
-          msg = `Mystery Egg won! Check Winterfest Pets to hatch it!`;
+          const rar = Math.random() < 0.35 ? "e" : "r";
+          addEgg(rar);
+          msg = `${rar === "e" ? "Epic" : "Rare"} Mystery Egg won! Check Winterfest Pets to warm & hatch it!`;
         }
         save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
         toast?.(msg);
