@@ -16,6 +16,7 @@ import {
 } from "./world2systems.js";
 import { createW2Events } from "./world2events.js";
 import { openW2BuildingUI, createW2Derby, openW2FleetUI, openW2BourseUI } from "./world2plus.js";
+import { createWildPets } from "./wildpets.js";
 import { drawTree, drawBuilding, drawLantern, furnitureUrl } from "./art.js";
 import { characterSvg } from "../vnchar.js";
 
@@ -78,6 +79,7 @@ export function mountWorld2(host, api) {
   const map = buildWorld2Map();
   const tiles = w2TileSprites();
   const critters = createW2Critters(map, w2);
+  const wildPets = createWildPets({ map, W: W2, H: H2, T: T2, blocked, count: 300, s, save: api.save, hud, ping: api.ping, toast: sayToast, burst, addXp });
   const garden = createW2Garden(w2);
   const keys = new Set();
 
@@ -612,6 +614,10 @@ export function mountWorld2(host, api) {
     }
     const gt = garden.target(w2.x, w2.y);
     if (gt) return { label: gt.label, go: () => garden.interact(gt, { s, api, page, closePage, sayToast, burst, hud }) };
+    const nearWild = wildPets.near(w2.x, w2.y);
+    if (nearWild) {
+      return { label: `Catch Wild ${nearWild.sp[1]}`, go: () => wildPets.catchPet(nearWild) };
+    }
     const nearCrit = critters.near(w2.x, w2.y);
     if (nearCrit) {
       return { label: `Catch ${nearCrit.sp[1]}`, go: () => critters.catch(nearCrit, api, burst, sayToast, hud, addXp) };
@@ -733,6 +739,7 @@ export function mountWorld2(host, api) {
     }
 
     critters.update(dt, blocked);
+    wildPets.update(dt, now);
     if (!w2Derby.active) w2Events.update(dt, !busy());
     if (!busy()) w2Derby.update(dt);
 
@@ -950,6 +957,7 @@ export function mountWorld2(host, api) {
     }
 
     critters.draw(g, things, w2.x, w2.y, vw, vh, now);
+    wildPets.draw(g, things, w2.x, w2.y, vw, vh, now);
     if (!w2Derby.active) w2Events.draw(g, things, now, !busy());
     w2Derby.draw(g, things, now);
 

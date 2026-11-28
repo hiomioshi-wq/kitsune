@@ -2281,6 +2281,8 @@ html.eink,html.eink *{animation:none!important;transition:none!important;scroll-
 @media(pointer:coarse),(max-width:760px){.rm-world2 .ev-hud{bottom:142px;left:10px;max-width:min(230px,calc(100% - 130px))}.rm-world2 .by-prompt{bottom:144px;max-width:calc(100% - 24px)}}
 @media(max-width:700px){.rm-world2 .cv-btns{margin-left:0;justify-content:flex-start;gap:4px}.rm-world2 .cv-btns button{padding:5px 8px;font-size:11.5px}.rm-world2>canvas.w2-mini,#w2-mini{width:104px;height:78px;inset:auto 8px 10px auto}}
 /* Walk-in houses on narrow screens: panels and mini-games cover the whole interior, not just the room picture. */
+.rm-explore [data-modal] .btn:not(.btn-accent):not(.btn-danger),.rm-explore #bd-modal .btn:not(.btn-accent):not(.btn-danger),.rm-explore #rh-modal .btn:not(.btn-accent):not(.btn-danger){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.rm-explore [data-modal] .btn:not(.btn-accent):not(.btn-danger):hover:not(:disabled),.rm-explore #bd-modal .btn:not(.btn-accent):not(.btn-danger):hover:not(:disabled),.rm-explore #rh-modal .btn:not(.btn-accent):not(.btn-danger):hover:not(:disabled){background:rgba(255,255,255,.22)}
 @media (max-width: 700px) {
   .rm-explore div:has(> [role="dialog"]), .rm-explore div:has(> #rh-modal) { position: static !important; }
 }

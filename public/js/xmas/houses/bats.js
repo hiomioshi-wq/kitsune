@@ -12,7 +12,7 @@ export default {
     { id: "tent", name: "Heliconia Leaf Tents", badge: "🌿", color: "#58b078", sky: ["#244838", "#64a878"], decor: "leaf", desc: "Broad folded tropical leaves where tiny white tent-making bats snooze in bunches.", showcase: ["bt_honduran", "bt_woolly", "bt_bumblebee"] },
     { id: "orchard", name: "Fig & Mango Rafters", badge: "🥭", color: "#e09448", sky: ["#3a2848", "#8c5c4c"], decor: "wood", desc: "Warm rafters hung with ripe figs for gentle fruit bats and flying foxes.", showcase: ["bt_flyingfox", "bt_spectacled", "bt_hammerhead"] },
     { id: "moss", name: "Fern Floor Hollow", badge: "🥝", color: "#6c9858", sky: ["#1e3228", "#4c6c48"], decor: "leaf", desc: "Soft mossy fern beds for round flightless kiwis and nocturnal kakapos.", showcase: ["bt_kiwi", "bt_kakapo", "bt_frogmouth"] },
-    { id: "belfry", name: "Starlight Bell Loft", badge: "🔔", color: "#9a88e0", sky: ["#161838", "#3c3474"], decor: "night", desc: "High rafters echoing with soft owl hoots and ghost-bat flutters.", showcase: ["bt_ghost", "bt_sawwhet", "bt_moonfox"] },
+    { id: "belfry", name: "Starlight Bell Loft", badge: "🔔", color: "#9a88e0", sky: ["#161838", "#3c3474"], decor: "night", desc: "High rafters echoing with soft owl hoots and ghost-bat flutters.", showcase: ["bt_ghost", "bt_sawwhet", "bt_moonowl"] },
   ],
   pets: [
     ["bt_flyingfox", "Grey-Headed Flying Fox", "c", "orchard", "#4a4448", "#c87838", "#989ca8", "Pteropus poliocephalus", "Australia · furry fruit-eating megabat", "Hangs upside-down wrapped in leather wings like a cozy burrito."],
