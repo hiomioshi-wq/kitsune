@@ -155,6 +155,29 @@ export function enterPetHouse(house, o) {
       refreshHeader(); rebuildRoamers(); hud?.();
       showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe: false });
     };
+    const lbtn = el.querySelector("[data-lucky]");
+    if (lbtn) lbtn.onclick = () => {
+      const x = xs();
+      if (!x) return;
+      const a = ensureHouse(x, house.slug);
+      const pool = house.rows.filter((r) => ["r", "e", "l"].includes(r.tier));
+      if (a.luckyDay === today() || !pool.length || (s.mon || 0) < 70) return;
+      a.luckyDay = today();
+      s.mon -= 70;
+      const roll = Math.random();
+      const want = roll < 0.65 ? "r" : roll < 0.92 ? "e" : "l";
+      const sub = pool.filter((r) => r.tier === want);
+      const pick = (sub.length ? sub : pool)[Math.floor(Math.random() * (sub.length ? sub.length : pool.length))];
+      const sp = species(pick.id);
+      const dupe = !!x.pets?.[pick.id];
+      if (dupe) { x.pets[pick.id].xp = (x.pets[pick.id].xp || 0) + 60; x.pets[pick.id].joy = 100; }
+      else x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
+      save(); saveXmas();
+      addBurst(380, 224, house.tiers[pick.tier].color, 60);
+      ping?.("done");
+      refreshHeader(); rebuildRoamers(); hud?.();
+      showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe });
+    };
     el.querySelector("[data-codex]").onclick = () => showCodex();
   }
 
@@ -165,9 +188,10 @@ export function enterPetHouse(house, o) {
     const guarBtn = missing.length
       ? `<button type="button" class="btn" data-guar ${a.guarDay === today() || (s.mon || 0) < 80 ? "disabled" : ""}>${a.guarDay === today() ? "Guaranteed New Pod (Used today)" : "✨ Guaranteed New Friend · 80 mon"}</button>`
       : "";
+    const luckyBtn = `<button type="button" class="btn" data-lucky ${a.luckyDay === today() || (s.mon || 0) < 70 ? "disabled" : ""}>${a.luckyDay === today() ? "Lucky Rare+ Pod (Used today)" : "🍀 Lucky Rare+ Pod · 70 mon"}</button>`;
     openModal(`${head(`${house.icon} ${esc(house.pod)}s`)}
       <p class="muted" style="margin-top:0">Each ${esc(house.pod)} welcomes one of <strong>${house.ids.length} ${esc(house.noun)}</strong> into your collection (${podsLeft()}/${DAILY_POD_CAP} left today).</p>
-      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${guarBtn}</div>`, bindPods);
+      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${guarBtn}${luckyBtn}</div>`, bindPods);
   }
   function showHatch(res) {
     const t = house.tiers[res.tier], m = res.meta;

@@ -51,6 +51,7 @@ export function enterPetRow(o) {
         </div>
         <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" data-kiosk="passport">🛂 Passport</button>
+          <button type="button" class="btn btn-sm" data-kiosk="flock">💖 My Flock</button>
           <button type="button" class="btn btn-sm" data-kiosk="fountain">⛲ Fountain</button>
           <button type="button" class="btn btn-sm" data-kiosk="salon">🎀 Salon</button>
           <button type="button" class="btn btn-sm" data-kiosk="stage">🏆 Talent</button>
@@ -518,7 +519,52 @@ export function enterPetRow(o) {
     });
   }
 
-  const KIOSK_OPEN = { passport: openPassport, fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, photo: openPhoto };
+  function openFlock(qText = "") {
+    const x = xs();
+    if (!x) return toast?.("Loading Pet Row data...");
+    const all = Object.entries(x.pets || {}).map(([id, p]) => ({ id, p, sp: species(p.sp || id) })).filter((r) => r.sp);
+    const q = qText.trim().toLowerCase();
+    const list = q ? all.filter((r) => r.sp[1].toLowerCase().includes(q) || (r.p.name || "").toLowerCase().includes(q)) : all;
+    openModal(`💖 My Flock (${all.length} collected)`, "Switch your active companion pet or pet anyone for +3 XP!", `
+      <input type="search" id="fl-q" value="${esc(qText)}" placeholder="Filter your pets…" style="width:100%;max-width:300px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;margin-bottom:10px">
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${list.slice(0, 60).map((r) => {
+          const isAct = x.active === r.id;
+          return `<div style="padding:8px;border-radius:10px;border:1px solid ${isAct ? "#ffd27a" : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06);text-align:center">
+            <div>${petSvg(r.id, 1, "happy", { size: 58 })}</div>
+            <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+            <small class="muted" style="display:block;margin-bottom:6px">XP ${r.p.xp || 0} · Joy ${r.p.joy || 0}%</small>
+            <div style="display:flex;gap:4px;justify-content:center">
+              <button type="button" class="btn btn-sm${isAct ? " btn-accent" : ""}" data-act="${r.id}" ${isAct ? "disabled" : ""}>${isAct ? "Active ✓" : "Follow"}</button>
+              <button type="button" class="btn btn-sm" data-pat="${r.id}">Pat</button>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>` : `<p class="muted">No pets match yet — explore Pet Row shops or catch wild pets on the map!</p>`}`, (el) => {
+      const inp = el.querySelector("#fl-q");
+      if (inp) inp.oninput = (e) => {
+        const pos = inp.selectionStart;
+        openFlock(e.target.value);
+        const cur = modalEl.querySelector("#fl-q");
+        if (cur && pos != null) { cur.focus(); cur.setSelectionRange(pos, pos); }
+      };
+      el.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
+        x.active = b.dataset.act;
+        saveXmas(); refreshBar(); hud?.(); ping?.("choice");
+        toast?.(`${species(x.active)?.[1] || x.active} is now following you!`);
+        openFlock(qText);
+      }));
+      el.querySelectorAll("[data-pat]").forEach((b) => (b.onclick = () => {
+        const p = x.pets?.[b.dataset.pat];
+        if (!p) return;
+        p.xp = (p.xp || 0) + 3; p.joy = Math.min(100, (p.joy || 0) + 5);
+        saveXmas(); ping?.("blip");
+        openFlock(qText);
+      }));
+    });
+  }
+
+  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, photo: openPhoto };
 
   const leave = () => {
     if (!alive) return;
