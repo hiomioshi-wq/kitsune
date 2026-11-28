@@ -51,8 +51,8 @@ export function enterReptileHouse(o) {
         </div>
       </div>
       <div style="position:relative;width:100%;max-width:820px;aspect-ratio:760/460">
-        <canvas id="rh-cv" width="760" height="460" style="width:100%;height:100%;border-radius:14px;border:2px solid #9be36d;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#f4e6cf;cursor:pointer;display:block"></canvas>
-        <div id="rh-modal" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(16,24,20,.96);border:2px solid #8ad876;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
+        <canvas id="rh-cv" width="760" height="460" aria-label="Inside Sunscale Reptile House" style="width:100%;height:100%;border-radius:14px;border:2px solid #9be36d;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#f4e6cf;cursor:pointer;display:block"></canvas>
+        <div id="rh-modal" role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(16,24,20,.96);border:2px solid #8ad876;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
       <div id="rh-prompt" style="margin-top:8px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap"></div>
     </div>
@@ -787,7 +787,7 @@ export function enterReptileHouse(o) {
     { id: "keeper", x: 380, y: 120, r: 54, label: "Rarity Odds Board & 63-Species Codex", go: () => showCodex() },
     { id: "leafhunt", x: 497, y: 124, r: 46, label: "🍂 Spot the Leaf-Tailed Gecko & Behaviours", go: () => showBehaviourModal("hunt") },
     { id: "cricket", x: 266, y: 124, r: 46, label: "Play Cricket Catch Feeder Table", go: showCricketModal },
-    { id: "door", x: 380, y: 428, r: 34, label: "Exit Reptile House to Kitsune World", go: leave },
+    { id: "door", x: 380, y: 428, r: 34, label: "Exit Sunscale Reptile House", go: leave },
   ];
 
   function nearbyTarget() {

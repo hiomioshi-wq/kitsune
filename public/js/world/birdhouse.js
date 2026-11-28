@@ -49,6 +49,7 @@ export function enterBirdHouse(o) {
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" id="bd-toy-btn">🧸 Toy Box</button>
+          <button type="button" class="btn btn-sm" id="bd-quest-btn">📋 Quest</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
@@ -354,8 +355,35 @@ export function enterBirdHouse(o) {
     });
   }
 
+  function showQuest() {
+    const x = xs();
+    if (!x) return toast("The aviary is still opening up.");
+    const a = ensureDawnAviary(x);
+    if (a.qDay !== today()) { a.qDay = today(); a.qDone = 0; }
+    const didSeed = a.seedDay === today(), didToy = a.toyDay === today();
+    const ready = didSeed && didToy && !a.qDone;
+    openModal(`${head("📋 Daily Dawn Aviary Quest", "Complete both aviary tasks today for +35 mon, +20 Snowbells & +20 Pet XP!")}
+      <div style="display:grid;gap:8px;margin-bottom:14px">
+        <div style="padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.06)">${didSeed ? "✅" : "⬜"} Scatter Seeds at the Seed Bin</div>
+        <div style="padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.06)">${didToy ? "✅" : "⬜"} Toss a Toy from the Toy Box</div>
+      </div>
+      <div style="text-align:center">
+        <button type="button" class="btn btn-accent" id="bd-qclaim" ${ready ? "" : "disabled"}>${a.qDone ? "Quest Claimed Today ✓" : ready ? "Claim +35 mon & +20 Snowbells!" : "Finish both tasks first"}</button>
+      </div>`, (el) => {
+      el.querySelector("#bd-qclaim").onclick = () => {
+        if (!ready) return;
+        a.qDone = 1; s.mon += 35; x.bells = (x.bells || 0) + 20;
+        if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 20;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast("Dawn Aviary Quest Complete! +35 mon, +20 Snowbells & +20 XP!");
+        showQuest();
+      };
+    });
+  }
+
   $("#bd-out").onclick = leave;
   $("#bd-toy-btn").onclick = playToyBox;
+  $("#bd-quest-btn").onclick = showQuest;
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;

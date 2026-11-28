@@ -2280,9 +2280,17 @@ html.eink,html.eink *{animation:none!important;transition:none!important;scroll-
 .cv-page .wd-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
 @media(pointer:coarse),(max-width:760px){.rm-world2 .ev-hud{bottom:142px;left:10px;max-width:min(230px,calc(100% - 130px))}.rm-world2 .by-prompt{bottom:144px;max-width:calc(100% - 24px)}}
 @media(max-width:700px){.rm-world2 .cv-btns{margin-left:0;justify-content:flex-start;gap:4px}.rm-world2 .cv-btns button{padding:5px 8px;font-size:11.5px}.rm-world2>canvas.w2-mini,#w2-mini{width:104px;height:78px;inset:auto 8px 10px auto}}
-/* Walk-in houses on narrow screens: panels and mini-games cover the whole interior, not just the room picture. */
-.rm-explore [data-modal] .btn:not(.btn-accent):not(.btn-danger),.rm-explore #bd-modal .btn:not(.btn-accent):not(.btn-danger),.rm-explore #rh-modal .btn:not(.btn-accent):not(.btn-danger){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
-.rm-explore [data-modal] .btn:not(.btn-accent):not(.btn-danger):hover:not(:disabled),.rm-explore #bd-modal .btn:not(.btn-accent):not(.btn-danger):hover:not(:disabled),.rm-explore #rh-modal .btn:not(.btn-accent):not(.btn-danger):hover:not(:disabled){background:rgba(255,255,255,.22)}
+/* Walk-in houses & Pet Row: ensure crisp contrast on dark surfaces in both light and dark themes. */
+.rm-explore{color:#eef4ff}
+.rm-explore .btn:not(.btn-accent):not(.btn-danger){background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);color:#fff}
+.rm-explore .btn:not(.btn-accent):not(.btn-danger):hover:not(:disabled){background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.55)}
+.rm-explore .btn:disabled{opacity:.55}
+.rm-explore .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.rm-explore .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.rm-explore .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rm-explore .muted{color:#c4d0ea}
+.rm-explore [data-prompt],.rm-explore #bd-prompt,.rm-explore #rh-prompt{max-width:100%;text-align:center}
+.rm-explore [data-prompt] .btn,.rm-explore #bd-prompt .btn,.rm-explore #rh-prompt .btn{max-width:100%;white-space:normal;height:auto;line-height:1.25}
 @media (max-width: 700px) {
   .rm-explore div:has(> [role="dialog"]), .rm-explore div:has(> #rh-modal) { position: static !important; }
 }

@@ -41,15 +41,15 @@ export function enterPetRow(o) {
   box.className = "rm rm-explore";
   box.tabIndex = -1;
   box.innerHTML = `
-    <div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at top,#34305c,#100e1e);padding:10px;box-sizing:border-box;overflow:auto">
+    <div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:radial-gradient(circle at top,#34305c,#100e1e);padding:8px 12px;box-sizing:border-box;overflow:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:860px;margin-bottom:6px;color:#fff;gap:6px;flex-wrap:wrap">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <strong style="font-size:15px">🏮 Pet Row Promenade</strong>
           <span class="pill" data-total></span>
           <span class="pill" data-mon></span>
           <span class="pill" data-bells></span>
         </div>
-        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" data-kiosk="passport">🛂 Passport</button>
           <button type="button" class="btn btn-sm" data-kiosk="fountain">⛲ Fountain</button>
           <button type="button" class="btn btn-sm" data-kiosk="salon">🎀 Salon</button>
@@ -61,13 +61,13 @@ export function enterPetRow(o) {
           <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
         </div>
       </div>
-      <div style="position:relative;width:100%;max-width:860px;aspect-ratio:${VIEW_W}/${VIEW_H}">
+      <div style="position:relative;width:min(100%,820px,calc((100dvh - 310px)*1.66));min-width:min(100%,280px);aspect-ratio:${VIEW_W}/${VIEW_H};flex:none">
         <canvas width="${VIEW_W}" height="${VIEW_H}" aria-label="Pet Row, a bustling street of pet shops" style="width:100%;height:100%;border-radius:14px;border:2px solid #ffd27a;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#b9a58c;cursor:pointer;display:block;touch-action:none"></canvas>
         <div data-modal role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(18,16,32,.97);border:2px solid #ffd27a;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
       <div data-filters style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:6px"></div>
-      <nav class="chips" aria-label="Pet shops" style="margin-top:5px;justify-content:center;max-width:860px;max-height:76px;overflow:auto"></nav>
-      <div data-prompt style="margin-top:4px;min-height:34px;display:flex;align-items:center;justify-content:center;color:#fff"></div>
+      <nav class="chips" aria-label="Pet shops" style="margin-top:5px;justify-content:center;max-width:860px;max-height:92px;overflow:auto;flex:none"></nav>
+      <div data-prompt style="margin-top:4px;min-height:32px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none"></div>
     </div>`;
   root.appendChild(box);
 
