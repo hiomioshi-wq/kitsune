@@ -168,7 +168,6 @@ export function createW2Derby({ s, w2, host, page, closePage, sayToast, burst, h
     race = { c, idx: 1, elapsed: 0 };
     hudEl = document.createElement("div");
     hudEl.className = "ev-hud";
-    hudEl.style.top = "98px";
     hudEl.innerHTML = `<div><strong>🏁 ${esc(c.name)}</strong><button type="button" id="w2d-x">×</button></div><small>Sprint (Shift), Cart (R), or Sky-Glider (V) through the golden gates!</small><span><b id="w2d-gate">Gate 1/${c.pts.length - 1}</b><i id="w2d-time">0.0s</i></span>`;
     host.appendChild(hudEl);
     hudEl.querySelector("#w2d-x").onclick = () => { stop(); sayToast("Sky-Derby cancelled."); };

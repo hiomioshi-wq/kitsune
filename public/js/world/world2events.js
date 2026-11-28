@@ -1102,7 +1102,6 @@ export function createW2Events(o) {
     el?.remove();
     el = document.createElement("div");
     el.className = "ev-hud";
-    el.style.top = "98px";
     el.innerHTML = `<div><strong id="w2ev-name"></strong><button type="button" id="w2ev-x" aria-label="Dismiss event">×</button></div><small id="w2ev-blurb"></small><span><b id="w2ev-score"></b><i id="w2ev-time"></i></span><em><u id="w2ev-bar"></u></em>`;
     host.appendChild(el);
     el.querySelector("#w2ev-name").textContent = W2_EVENTS[E.id].name;

@@ -662,7 +662,7 @@ export function mountWorld2(host, api) {
 
   const resize = () => {
     const r = host.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    cw = r.width; ch = r.height;
+    cw = Math.max(1, r.width); ch = Math.max(1, r.height);
     c.width = cw * dpr; c.height = ch * dpr;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     overlay.width = Math.max(1, Math.ceil(cw / 2));
