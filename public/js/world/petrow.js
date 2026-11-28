@@ -11,8 +11,8 @@ const VIEW_W = 780, VIEW_H = 470;
 
 const CAT_MAP = {
   cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry", deer: "furry", bears: "furry", sloths: "furry",
-  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic",
-  birdhouse: "avian", bats: "avian", raptors: "avian",
+  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic", sharks: "aquatic",
+  birdhouse: "avian", bats: "avian", raptors: "avian", peafowl: "avian",
   reptilehouse: "reptile", grotto: "reptile", glow: "reptile",
   amber: "mythic", mythic: "mythic", unicorns: "mythic",
 };
@@ -94,6 +94,16 @@ export function enterPetRow(o) {
     { id: "photo",    x: 2020, y: 204, icon: "📸", label: "Postcard Photo Booth", col: "#c8a8ff" },
   ];
 
+  // 6 glowing Golden Pawprints along the promenade (daily scavenger hunt)
+  const PAWPRINTS = [
+    { id: 0, x: 290,  y: 186 },
+    { id: 1, x: 620,  y: 232 },
+    { id: 2, x: 960,  y: 184 },
+    { id: 3, x: 1300, y: 230 },
+    { id: 4, x: 1620, y: 186 },
+    { id: 5, x: 1900, y: 228 },
+  ];
+
   // Ambient strolling pets on the promenade
   const AMBIENT_IDS = ["cats_ginger", "pups_corgi", "fx_fennec", "tu_otter", "po_capybara", "my_kodama"];
   const roamers = AMBIENT_IDS.map((id, i) => {
@@ -115,10 +125,11 @@ export function enterPetRow(o) {
   function ensurePR() {
     const x = xs();
     if (!x) return null;
-    const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0, milestones: {}, showsDay: "", shows: 0 });
-    if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
+    const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0, milestones: {}, showsDay: "", shows: 0, paws: {} });
+    if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; pr.paws = {}; }
     if (pr.showsDay !== today()) { pr.showsDay = today(); pr.shows = 0; }
     pr.milestones ||= {};
+    pr.paws ||= {};
     return { x, pr };
   }
 
@@ -622,6 +633,20 @@ export function enterPetRow(o) {
       if (r.x > streetW - 60) r.dir = -1;
     }
 
+    // Collect Golden Pawprints when walking over them
+    const dpr = ensurePR();
+    if (dpr) {
+      for (const pw of PAWPRINTS) {
+        if (!dpr.pr.paws[pw.id] && Math.hypot(pw.x - px, pw.y - py) < 28) {
+          dpr.pr.paws[pw.id] = 1;
+          s.mon += 15;
+          dpr.x.bells = (dpr.x.bells || 0) + 10;
+          save(); saveXmas(); refreshBar(); hud?.(); ping?.("blip");
+          toast?.(`🐾 Found Golden Pawprint (${Object.keys(dpr.pr.paws).length}/${PAWPRINTS.length})! +15 mon & +10 Snowbells!`);
+        }
+      }
+    }
+
     camX = Math.max(0, Math.min(streetW - VIEW_W, px - VIEW_W / 2));
     g.save();
     g.translate(-Math.round(camX), 0);
@@ -661,6 +686,16 @@ export function enterPetRow(o) {
 
     plots.forEach((h) => drawShop(h, now));
     KIOSKS.forEach((k) => drawKiosk(k, now));
+
+    // Golden Pawprints
+    const curPaws = ensurePR()?.pr?.paws || {};
+    for (const pw of PAWPRINTS) {
+      if (curPaws[pw.id]) continue;
+      const b = Math.sin(now / 360 + pw.id) * 2.5;
+      g.fillStyle = "rgba(255,216,77,.28)";
+      g.beginPath(); g.arc(pw.x, pw.y + b, 13, 0, 7); g.fill();
+      label("🐾", pw.x, pw.y + 5 + b, "#ffd84d", "14px system-ui");
+    }
 
     // Ambient strolling pets
     for (const r of roamers) {
