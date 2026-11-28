@@ -10,10 +10,11 @@ const ROW_TOP = [12, 272];
 const VIEW_W = 780, VIEW_H = 470;
 
 const CAT_MAP = {
-  cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry",
-  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic",
-  birdhouse: "avian", reptilehouse: "reptile", grotto: "reptile", glow: "reptile",
-  amber: "mythic", mythic: "mythic",
+  cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry",
+  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic",
+  birdhouse: "avian", bats: "avian",
+  reptilehouse: "reptile", grotto: "reptile", glow: "reptile",
+  amber: "mythic", mythic: "mythic", unicorns: "mythic",
 };
 
 const PASSPORT_MILESTONES = [
@@ -54,6 +55,8 @@ export function enterPetRow(o) {
           <button type="button" class="btn btn-sm" data-kiosk="salon">🎀 Salon</button>
           <button type="button" class="btn btn-sm" data-kiosk="stage">🏆 Talent</button>
           <button type="button" class="btn btn-sm" data-kiosk="bakery">🥐 Treats</button>
+          <button type="button" class="btn btn-sm" data-kiosk="raffle">🎟️ Raffle</button>
+          <button type="button" class="btn btn-sm" data-kiosk="photo">📸 Photo</button>
           <button type="button" class="btn btn-sm" data-sky>🌙 Dusk</button>
           <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
         </div>
@@ -87,6 +90,8 @@ export function enterPetRow(o) {
     { id: "salon",    x: 780, y: 204, icon: "🎀", label: "Pet Salon & Grooming", col: "#ff9ed0" },
     { id: "stage",    x: 1120, y: 204, icon: "🏆", label: "Pet Talent Stage", col: "#ffb84d" },
     { id: "bakery",   x: 1460, y: 204, icon: "🥐", label: "Treat Bakery Cart", col: "#a8f08a" },
+    { id: "raffle",   x: 1740, y: 204, icon: "🎟️", label: "Mystery Wheel Raffle", col: "#ffd84c" },
+    { id: "photo",    x: 2020, y: 204, icon: "📸", label: "Postcard Photo Booth", col: "#c8a8ff" },
   ];
 
   // Ambient strolling pets on the promenade
@@ -384,7 +389,87 @@ export function enterPetRow(o) {
     });
   }
 
-  const KIOSK_OPEN = { passport: openPassport, fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery };
+  function openRaffle() {
+    const d = ensurePR();
+    if (!d) return;
+    const { x, pr } = d;
+    if (pr.raffleDay !== today()) { pr.raffleDay = today(); pr.raffleSpins = 0; }
+    const left = Math.max(0, 2 - (pr.raffleSpins || 0));
+    openModal("🎟️ Pet Row Mystery Wheel", `25 mon per spin · ${left}/2 spins left today`, `
+      <div style="text-align:center;padding:12px">
+        <div style="font-size:56px;margin-bottom:8px">🎡✨</div>
+        <p class="muted" style="max-width:340px;margin:0 auto 14px">Win Snowbell bundles, lucky mon jackpots, Pet XP boosts, or a random Pet Row Egg!</p>
+        <button type="button" class="btn btn-accent" id="pr-spin" ${!left || (s.mon || 0) < 25 ? "disabled" : ""}>${left ? "Spin Wheel · 25 mon" : "Come back tomorrow!"}</button>
+      </div>`, (el) => {
+      el.querySelector("#pr-spin").onclick = () => {
+        if (!left || (s.mon || 0) < 25) return;
+        pr.raffleSpins = (pr.raffleSpins || 0) + 1;
+        s.mon -= 25;
+        const r = Math.random();
+        let msg = "";
+        if (r < 0.3) {
+          const b = 35 + Math.floor(Math.random() * 30);
+          x.bells = (x.bells || 0) + b;
+          msg = `Bell Jackpot! +${b} Snowbells!`;
+        } else if (r < 0.6) {
+          const m = 55 + Math.floor(Math.random() * 65);
+          s.mon += m;
+          msg = `Golden Pouch! +${m} mon!`;
+        } else if (r < 0.85) {
+          x.bells = (x.bells || 0) + 25;
+          if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 50;
+          msg = `Starlight Treat! +25 Snowbells & +50 Active Pet XP!`;
+        } else {
+          x.eggs ||= [];
+          x.eggs.push({ id: "mystery_" + Date.now(), hatches: Date.now() });
+          msg = `Mystery Egg won! Check Winterfest Pets to hatch it!`;
+        }
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(msg);
+        openRaffle();
+      };
+    });
+  }
+
+  function openPhoto() {
+    const x = xs();
+    const { have, total } = totalProgress();
+    const pet = x?.active && x?.pets?.[x.active];
+    const sp = pet ? species(x.active) : null;
+    openModal("📸 Pet Row Souvenir Postcard", "Preview & download a framed postcard from Pet Row Promenade!", `
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <canvas id="pr-card" width="520" height="300" style="width:100%;max-width:520px;border-radius:12px;border:2px solid #ffd27a;background:#1c1836"></canvas>
+        <button type="button" class="btn btn-accent" id="pr-dl">Download Postcard PNG</button>
+      </div>`, (el) => {
+      const pc = el.querySelector("#pr-card"), pg = pc.getContext("2d");
+      const grad = pg.createLinearGradient(0, 0, 520, 300);
+      grad.addColorStop(0, "#2c224c"); grad.addColorStop(1, "#5c3458");
+      pg.fillStyle = grad; pg.fillRect(0, 0, 520, 300);
+      pg.strokeStyle = "#ffd27a"; pg.lineWidth = 4; pg.strokeRect(10, 10, 500, 280);
+      pg.fillStyle = "#b9a58c"; pg.fillRect(14, 210, 492, 76);
+      for (let i = 0; i < 8; i++) {
+        pg.fillStyle = i % 2 ? "#e8483c" : "#ffb83c";
+        pg.beginPath(); pg.arc(46 + i * 62, 46, 10, 0, 7); pg.fill();
+      }
+      drawFox(pg, 220, 224, "down", 0, fur, tailsN, s.hat, 0, false);
+      if (activeIm?.complete && activeIm.naturalWidth) pg.drawImage(activeIm, 265, 186, 56, 56);
+      pg.fillStyle = "#ffd27a"; pg.font = "800 22px system-ui"; pg.textAlign = "left";
+      pg.fillText("Greetings from Pet Row!", 28, 92);
+      pg.fillStyle = "#eef4ff"; pg.font = "600 13px system-ui";
+      pg.fillText(`${shops.length} Pet Shops · ${have}/${total} Friends Collected`, 28, 116);
+      if (sp) pg.fillText(`Companion: ${pet.name || sp[1]}`, 28, 138);
+      pg.fillStyle = "#ffd27a"; pg.font = "700 11px system-ui"; pg.textAlign = "right";
+      pg.fillText(today(), 490, 276);
+      el.querySelector("#pr-dl").onclick = () => {
+        const a = document.createElement("a");
+        a.download = "kitsune-pet-row-postcard.png";
+        a.href = pc.toDataURL("image/png");
+        a.click();
+      };
+    });
+  }
+
+  const KIOSK_OPEN = { passport: openPassport, fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, photo: openPhoto };
 
   const leave = () => {
     if (!alive) return;

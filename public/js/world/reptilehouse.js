@@ -43,7 +43,9 @@ export function enterReptileHouse(o) {
           <span class="pill" id="rh-bells">0 Bells</span>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <button type="button" class="btn btn-sm btn-accent" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
+          <button type="button" class="btn btn-sm btn-accent" id="rh-toy-btn">🧸 Toy Box</button>
+          <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
+          <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; 63 Codex</button>
           <button type="button" class="btn btn-sm" id="rh-out">Exit (Esc)</button>
         </div>
@@ -141,6 +143,12 @@ export function enterReptileHouse(o) {
 
   loadXmas().then(() => {
     if (!alive) return;
+    const x = xs();
+    if (x) {
+      const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0 });
+      if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
+      if (!pr.visited.reptilehouse) { pr.visited.reptilehouse = 1; saveXmas(); }
+    }
     refreshHeader();
     rebuildRoamers();
   }).catch(() => {});
@@ -700,6 +708,66 @@ export function enterReptileHouse(o) {
 
   box.querySelector("#rh-out").onclick = leave;
   box.querySelector("#rh-codex-btn").onclick = () => showCodex();
+  function playToyBox() {
+    const x = xs();
+    if (!x) return toast("Conservatory is still warming up.");
+    const sc = ensureSanctuary(x);
+    const toys = ["🦗", "🍓", "🪨", "🌿"];
+    const toy = toys[Math.floor(Math.random() * toys.length)];
+    addBurst(px, py - 12, "#9be36d", 26);
+    roamers.forEach((b, i) => {
+      b.to = { x: Math.max(230, Math.min(530, px + Math.cos(i * 0.9) * 46)), y: Math.max(140, Math.min(390, py + Math.sin(i * 0.9) * 28)) };
+      b.wait = 0; b.bubble = `${toy} mlem!`; b.actTimer = 2.5;
+      hearts.push({ x: b.x, y: b.y - 20, vy: -30, life: 1 });
+    });
+    ping?.("done");
+    if (sc.toyDay === today()) return toast(`Dropped a ${toy}! The reptiles investigate. (Daily bonus claimed.)`);
+    sc.toyDay = today();
+    s.mon += 20; x.bells = (x.bells || 0) + 12;
+    if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 15;
+    save(); saveXmas(); refreshHeader(); hud?.();
+    toast(`Conservatory Playtime with ${toy}! +20 mon, +12 Snowbells & +15 Active Pet XP!`);
+  }
+
+  function showMastery() {
+    const x = xs();
+    if (!x) return toast("Conservatory is still warming up.");
+    const sc = ensureSanctuary(x);
+    sc.mastery ||= {};
+    const have = REPTILE_IDS.filter((id) => !!x.pets?.[id]).length, total = REPTILE_IDS.length, pct = Math.round((have / Math.max(1, total)) * 100);
+    const tiers = [
+      { id: "m25", pct: 25, label: "🥉 Bronze Keeper (25%)", mon: 80, bells: 30 },
+      { id: "m50", pct: 50, label: "🥈 Silver Herpetologist (50%)", mon: 160, bells: 55 },
+      { id: "m75", pct: 75, label: "🥇 Gold Conservatory Curator (75%)", mon: 280, bells: 95 },
+      { id: "m100", pct: 100, label: "👑 Sunscale Grandmaster (100%)", mon: 600, bells: 220 },
+    ];
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div><h2 style="margin:0">🏆 Sunscale Conservatory Mastery</h2><small class="muted">${have}/${total} reptiles (${pct}%)</small></div>
+        <button type="button" class="btn btn-sm" id="rh-mclose">Close</button>
+      </div>
+      <div style="height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:14px"><div style="height:100%;width:${pct}%;background:#9be36d;border-radius:99px"></div></div>
+      <div style="display:grid;gap:8px">${tiers.map((m) => {
+        const got = !!sc.mastery[m.id], can = pct >= m.pct && !got;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>${m.label}</strong><div class="muted" style="font-size:12px">+${m.mon} mon &amp; +${m.bells} Snowbells</div></div>
+          <button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-rm="${m.id}" ${can ? "" : "disabled"}>${got ? "Claimed ✓" : pct >= m.pct ? "Claim!" : `${pct}/${m.pct}%`}</button>
+        </div>`;
+      }).join("")}</div>`, (el) => {
+      el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => {
+        const m = tiers.find((q) => q.id === b.dataset.rm);
+        if (!m || sc.mastery[m.id] || pct < m.pct) return;
+        sc.mastery[m.id] = 1; s.mon += m.mon; x.bells = (x.bells || 0) + m.bells;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`${m.label} claimed! +${m.mon} mon & +${m.bells} Snowbells!`);
+        showMastery();
+      }));
+    });
+  }
+
+  box.querySelector("#rh-toy-btn").onclick = playToyBox;
+  box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 
   cv.addEventListener("pointerdown", (e) => {

@@ -29,6 +29,14 @@ import crabs from "./crabs.js";
 import crabsArt from "./crabs-art.js";
 import mythic from "./mythic.js";
 import mythicArt from "./mythic-art.js";
+import primates from "./primates.js";
+import primatesArt from "./primates-art.js";
+import penguins from "./penguins.js";
+import penguinsArt from "./penguins-art.js";
+import bats from "./bats.js";
+import batsArt from "./bats-art.js";
+import unicorns from "./unicorns.js";
+import unicornsArt from "./unicorns-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -46,6 +54,10 @@ const PACKS = [
   [pouch, pouchArt, () => import("./pouch-game.js")],
   [crabs, crabsArt, () => import("./crabs-game.js")],
   [mythic, mythicArt, () => import("./mythic-game.js")],
+  [primates, primatesArt, () => import("./primates-game.js")],
+  [penguins, penguinsArt, () => import("./penguins-game.js")],
+  [bats, batsArt, () => import("./bats-game.js")],
+  [unicorns, unicornsArt, () => import("./unicorns-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...pack, loadGame }, art));

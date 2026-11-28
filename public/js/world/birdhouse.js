@@ -48,7 +48,9 @@ export function enterBirdHouse(o) {
           <span class="pill" id="bd-bells">0 Bells</span>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <button type="button" class="btn btn-sm btn-accent" id="bd-theatre-btn">🎭 Behaviours</button>
+          <button type="button" class="btn btn-sm btn-accent" id="bd-toy-btn">🧸 Toy Box</button>
+          <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
+          <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
           <button type="button" class="btn btn-sm" id="bd-out">Exit (Esc)</button>
         </div>
@@ -299,7 +301,62 @@ export function enterBirdHouse(o) {
     onLeave?.();
   };
 
+  function playToyBox() {
+    const x = xs();
+    if (!x) return toast("The aviary is still opening up.");
+    const a = ensureDawnAviary(x);
+    const toys = ["🪶", "🔔", "🍓", "⭐"];
+    const toy = toys[Math.floor(Math.random() * toys.length)];
+    addBurst(px, py - 12, "#f2c652", 26);
+    roamers.forEach((b, i) => {
+      b.to = { x: clampX(px + Math.cos(i * 0.9) * 46), y: clampY(py + Math.sin(i * 0.9) * 28) };
+      b.wait = 0; b.bubble = `${toy} chirp!`; b.actTimer = 2.5;
+      hearts.push({ x: b.x, y: b.y - 20, vy: -30, life: 1 });
+    });
+    ping?.("done");
+    if (a.toyDay === today()) return toast(`Tossed a ${toy}! The flock flutters over. (Daily bonus claimed.)`);
+    a.toyDay = today();
+    s.mon += 20; x.bells = (x.bells || 0) + 12;
+    if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 15;
+    save(); saveXmas(); refreshHeader(); hud?.();
+    toast(`Aviary Playtime with ${toy}! +20 mon, +12 Snowbells & +15 Active Pet XP!`);
+  }
+
+  function showMastery() {
+    const x = xs();
+    if (!x) return toast("The aviary is still opening up.");
+    const a = ensureDawnAviary(x);
+    a.mastery ||= {};
+    const have = owned().length, total = BIRD_IDS.length, pct = Math.round((have / Math.max(1, total)) * 100);
+    const tiers = [
+      { id: "m25", pct: 25, label: "🥉 Bronze Birder (25%)", mon: 70, bells: 25 },
+      { id: "m50", pct: 50, label: "🥈 Silver Aviary Keeper (50%)", mon: 140, bells: 45 },
+      { id: "m75", pct: 75, label: "🥇 Gold Ornithologist (75%)", mon: 250, bells: 85 },
+      { id: "m100", pct: 100, label: "👑 Dawn Aviary Grandmaster (100%)", mon: 500, bells: 180 },
+    ];
+    openModal(`${head(`🏆 Dawn Aviary Mastery`, `${have}/${total} birds (${pct}%)`)}
+      <div style="height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:14px"><div style="height:100%;width:${pct}%;background:#f2c652;border-radius:99px"></div></div>
+      <div style="display:grid;gap:8px">${tiers.map((m) => {
+        const got = !!a.mastery[m.id], can = pct >= m.pct && !got;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>${m.label}</strong><div class="muted" style="font-size:12px">+${m.mon} mon &amp; +${m.bells} Snowbells</div></div>
+          <button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-bm="${m.id}" ${can ? "" : "disabled"}>${got ? "Claimed ✓" : pct >= m.pct ? "Claim!" : `${pct}/${m.pct}%`}</button>
+        </div>`;
+      }).join("")}</div>`, (el) => {
+      el.querySelectorAll("[data-bm]").forEach((b) => (b.onclick = () => {
+        const m = tiers.find((q) => q.id === b.dataset.bm);
+        if (!m || a.mastery[m.id] || pct < m.pct) return;
+        a.mastery[m.id] = 1; s.mon += m.mon; x.bells = (x.bells || 0) + m.bells;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`${m.label} claimed! +${m.mon} mon & +${m.bells} Snowbells!`);
+        showMastery();
+      }));
+    });
+  }
+
   $("#bd-out").onclick = leave;
+  $("#bd-toy-btn").onclick = playToyBox;
+  $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;
 
@@ -371,7 +428,16 @@ export function enterBirdHouse(o) {
   window.addEventListener("keyup", onUp, true);
 
   rebuildRoamers();
-  loadXmas().then(() => { if (alive) { refreshHeader(); rebuildRoamers(); } }).catch(() => {});
+  loadXmas().then(() => {
+    if (!alive) return;
+    const x = xs();
+    if (x) {
+      const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0 });
+      if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
+      if (!pr.visited.birdhouse) { pr.visited.birdhouse = 1; saveXmas(); }
+    }
+    refreshHeader(); rebuildRoamers();
+  }).catch(() => {});
   refreshHeader();
   box.focus({ preventScroll: true });
 
