@@ -57,6 +57,7 @@ export function enterPetRow(o) {
           <button type="button" class="btn btn-sm" data-kiosk="stage">🏆 Talent</button>
           <button type="button" class="btn btn-sm" data-kiosk="bakery">🥐 Treats</button>
           <button type="button" class="btn btn-sm" data-kiosk="raffle">🎟️ Raffle</button>
+          <button type="button" class="btn btn-sm" data-kiosk="rescue">🏡 Rescue</button>
           <button type="button" class="btn btn-sm" data-kiosk="photo">📸 Photo</button>
           <button type="button" class="btn btn-sm" data-sky>🌙 Dusk</button>
           <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
@@ -93,6 +94,7 @@ export function enterPetRow(o) {
     { id: "bakery",   x: 1460, y: 204, icon: "🥐", label: "Treat Bakery Cart", col: "#a8f08a" },
     { id: "raffle",   x: 1740, y: 204, icon: "🎟️", label: "Mystery Wheel Raffle", col: "#ffd84c" },
     { id: "photo",    x: 2020, y: 204, icon: "📸", label: "Postcard Photo Booth", col: "#c8a8ff" },
+    { id: "rescue",   x: 2300, y: 204, icon: "🏡", label: "Stray Rescue Board", col: "#9ef0a8" },
   ];
 
   // 6 glowing Golden Pawprints along the promenade (daily scavenger hunt)
@@ -519,15 +521,23 @@ export function enterPetRow(o) {
     });
   }
 
-  function openFlock(qText = "") {
+  function openFlock(qText = "", sortBy = "recent") {
     const x = xs();
     if (!x) return toast?.("Loading Pet Row data...");
     const all = Object.entries(x.pets || {}).map(([id, p]) => ({ id, p, sp: species(p.sp || id) })).filter((r) => r.sp);
+    if (sortBy === "xp") all.sort((a, b) => (b.p.xp || 0) - (a.p.xp || 0));
+    else if (sortBy === "name") all.sort((a, b) => (a.p.name || a.sp[1]).localeCompare(b.p.name || b.sp[1]));
+    else all.sort((a, b) => (b.p.born || 0) - (a.p.born || 0));
     const q = qText.trim().toLowerCase();
     const list = q ? all.filter((r) => r.sp[1].toLowerCase().includes(q) || (r.p.name || "").toLowerCase().includes(q)) : all;
-    openModal(`💖 My Flock (${all.length} collected)`, "Switch your active companion pet or pet anyone for +3 XP!", `
-      <input type="search" id="fl-q" value="${esc(qText)}" placeholder="Filter your pets…" style="width:100%;max-width:300px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;margin-bottom:10px">
-      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+    openModal(`💖 My Flock (${all.length} collected)`, "Switch your active companion, rename favorites, or pet anyone for +3 XP!", `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <input type="search" id="fl-q" value="${esc(qText)}" placeholder="Filter your pets…" style="flex:1;min-width:170px;max-width:280px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff">
+        ${[["recent", "Recent"], ["xp", "Top XP"], ["name", "A–Z"]].map(([k, lbl]) =>
+          `<button type="button" class="btn btn-sm${sortBy === k ? " btn-accent" : ""}" data-sort="${k}">${lbl}</button>`
+        ).join("")}
+      </div>
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px">
         ${list.slice(0, 60).map((r) => {
           const isAct = x.active === r.id;
           return `<div style="padding:8px;border-radius:10px;border:1px solid ${isAct ? "#ffd27a" : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06);text-align:center">
@@ -537,6 +547,7 @@ export function enterPetRow(o) {
             <div style="display:flex;gap:4px;justify-content:center">
               <button type="button" class="btn btn-sm${isAct ? " btn-accent" : ""}" data-act="${r.id}" ${isAct ? "disabled" : ""}>${isAct ? "Active ✓" : "Follow"}</button>
               <button type="button" class="btn btn-sm" data-pat="${r.id}">Pat</button>
+              <button type="button" class="btn btn-sm" data-ren="${r.id}" title="Rename">✏️</button>
             </div>
           </div>`;
         }).join("")}
@@ -544,27 +555,95 @@ export function enterPetRow(o) {
       const inp = el.querySelector("#fl-q");
       if (inp) inp.oninput = (e) => {
         const pos = inp.selectionStart;
-        openFlock(e.target.value);
+        openFlock(e.target.value, sortBy);
         const cur = modalEl.querySelector("#fl-q");
         if (cur && pos != null) { cur.focus(); cur.setSelectionRange(pos, pos); }
       };
+      el.querySelectorAll("[data-sort]").forEach((b) => (b.onclick = () => openFlock(qText, b.dataset.sort)));
       el.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
         x.active = b.dataset.act;
         saveXmas(); refreshBar(); hud?.(); ping?.("choice");
         toast?.(`${species(x.active)?.[1] || x.active} is now following you!`);
-        openFlock(qText);
+        openFlock(qText, sortBy);
       }));
       el.querySelectorAll("[data-pat]").forEach((b) => (b.onclick = () => {
         const p = x.pets?.[b.dataset.pat];
         if (!p) return;
         p.xp = (p.xp || 0) + 3; p.joy = Math.min(100, (p.joy || 0) + 5);
         saveXmas(); ping?.("blip");
-        openFlock(qText);
+        openFlock(qText, sortBy);
+      }));
+      el.querySelectorAll("[data-ren]").forEach((b) => (b.onclick = () => {
+        const p = x.pets?.[b.dataset.ren];
+        const sp = species(p?.sp || b.dataset.ren);
+        if (!p || !sp) return;
+        const next = window.prompt(`Rename ${p.name || sp[1]}:`, p.name || sp[1]);
+        if (next && next.trim()) {
+          p.name = next.trim().slice(0, 24);
+          saveXmas(); ping?.("choice");
+          openFlock(qText, sortBy);
+        }
       }));
     });
   }
 
-  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, photo: openPhoto };
+  function openRescue() {
+    const x = xs();
+    if (!x) return toast?.("Loading Pet Row data...");
+    const pr = ensurePr(x);
+    const rescued = (pr.rescued ||= {});
+    const pool = [...new Set(shops.flatMap((h) => h.show || []))].filter((id) => species(id));
+    let seed = [...today()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const pick = [];
+    const missing = pool.filter((id) => !x.pets?.[id]);
+    const src = missing.length >= 3 ? missing : pool;
+    for (let i = 0; i < 3 && src.length; i++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const id = src[seed % src.length];
+      if (!pick.includes(id)) pick.push(id);
+      else pick.push(src[(seed + i + 1) % src.length]);
+    }
+    const stamps = Object.keys(pr.visited || {}).length;
+    const free = stamps >= 3;
+    const cost = free ? 0 : 30;
+    openModal("🏡 Stray Rescue Board", `3 daily stray friends waiting for a home! ${free ? "3+ Passport stamps today — FREE adoption!" : `Adopt for 30 mon (or FREE with 3+ Passport stamps today: ${stamps}/3).`}`, `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+        ${pick.map((id, idx) => {
+          const sp = species(id);
+          const own = !!x.pets?.[id];
+          const done = !!rescued[idx];
+          return `<div style="padding:12px;border-radius:12px;border:1px solid ${done ? "rgba(158,240,168,.55)" : "rgba(255,255,255,.18)"};background:rgba(255,255,255,.06);text-align:center">
+            <div>${petSvg(id, 1, "happy", { size: 72 })}</div>
+            <strong style="display:block;font-size:14px">${esc(sp[1])}</strong>
+            <small class="muted" style="display:block;margin-bottom:8px">${own ? "Foster for +30 XP & +15 Bells" : "New Friend!"}</small>
+            <button type="button" class="btn btn-sm${done ? "" : " btn-accent"}" data-res="${idx}" data-sp="${id}" ${done ? "disabled" : ""}>${done ? "Rescued ✓" : own ? `Foster (${cost} mon)` : `Adopt (${free ? "FREE!" : cost + " mon"})`}</button>
+          </div>`;
+        }).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-res]").forEach((b) => (b.onclick = () => {
+        const idx = b.dataset.res, id = b.dataset.sp, sp = species(id);
+        if (rescued[idx] || !sp) return;
+        if (!free && (s.mon || 0) < cost) return toast?.(`Need ${cost} mon (or 3 Passport stamps today for FREE)!`);
+        if (!free) { s.mon -= cost; save(); }
+        rescued[idx] = 1;
+        if (!x.pets?.[id]) {
+          x.pets = x.pets || {};
+          x.pets[id] = { sp: id, name: sp[1], xp: 10, joy: 80, mood: "happy", born: Date.now() };
+          if (!x.active) x.active = id;
+          toast?.(`🏡 Rescued ${sp[1]}! Welcome to your flock!`);
+        } else {
+          const p = x.pets[id];
+          p.xp = (p.xp || 0) + 30; p.joy = Math.min(100, (p.joy || 0) + 25);
+          x.bells = (x.bells || 0) + 15;
+          toast?.(`🏡 Fostered ${sp[1]}! +30 XP & +15 Snowbells!`);
+        }
+        saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        openRescue();
+      }));
+    });
+  }
+
+  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, photo: openPhoto };
 
   const leave = () => {
     if (!alive) return;

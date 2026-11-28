@@ -44,6 +44,7 @@ export function enterReptileHouse(o) {
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" id="rh-toy-btn">🧸 Toy Box</button>
+          <button type="button" class="btn btn-sm" id="rh-quest-btn">📋 Quest</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; 63 Codex</button>
@@ -766,7 +767,42 @@ export function enterReptileHouse(o) {
     });
   }
 
+  function showDailyQuest() {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    const done1 = (sc.adopts || 0) >= 1;
+    const done2 = (sc.plays || 0) >= 1 || sc.leafDay === today();
+    const done3 = sc.toyDay === today();
+    const ready = done1 && done2 && done3;
+    const claimed = sc.questDay === today();
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0;font-size:18px;color:#9be36d">📋 Sunscale Daily Quest</h3>
+        <button type="button" class="btn btn-sm" id="rh-qclose">Close</button>
+      </div>
+      <p class="muted" style="font-size:13px;margin:0 0 12px">Complete all 3 tasks in Sunscale Reptile House today for +65 mon &amp; +30 Snowbells!</p>
+      <div style="display:grid;gap:8px;margin-bottom:14px">
+        ${[
+          [done1, "Hatch at least 1 Terrarium Pod today"],
+          [done2, "Play Cricket Catch or Spot the Leaf-Tailed Gecko"],
+          [done3, "Drop a Toy from the Toy Box"],
+        ].map(([ok, txt]) => `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid ${ok ? "rgba(155,227,109,.5)" : "rgba(255,255,255,.15)"}">${ok ? "✅" : "⬜"} ${txt}</div>`).join("")}
+      </div>
+      <button type="button" class="btn${ready && !claimed ? " btn-accent" : ""}" id="rh-qclaim" ${ready && !claimed ? "" : "disabled"}>${claimed ? "Claimed Today ✓" : ready ? "Claim +65 mon & +30 Snowbells!" : "Complete all 3 tasks"}</button>`, (el) => {
+      el.querySelector("#rh-qclose").onclick = closeModal;
+      el.querySelector("#rh-qclaim").onclick = () => {
+        if (!ready || claimed) return;
+        sc.questDay = today(); s.mon += 65; x.bells = (x.bells || 0) + 30;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast("Sunscale Daily Quest complete! +65 mon & +30 Snowbells!");
+        showDailyQuest();
+      };
+    });
+  }
+
   box.querySelector("#rh-toy-btn").onclick = playToyBox;
+  box.querySelector("#rh-quest-btn").onclick = showDailyQuest;
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 
