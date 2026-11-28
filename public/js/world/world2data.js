@@ -513,6 +513,14 @@ export const W2_ACHIEVEMENTS = [
   { id: "dig8",     name: "Treasure Hunter",       desc: "Dig up 8 buried treasures",                pay: 250,  check: (w) => (w.dig?.total || 0) >= 8 },
   { id: "lab1",     name: "Labyrinth Conqueror",   desc: "Clear Floor 5 of Starfall Labyrinth",      pay: 300,  check: (w) => (w.labyrinthCleared || 0) >= 1 },
   { id: "mus15",    name: "Grand Benefactor",      desc: "Donate 15 specimens to Starfall Museum",   pay: 300,  check: (w) => Object.keys(w.museum || {}).length >= 15 },
+  { id: "bell60",   name: "Infinity Bell-Sovereign", desc: "Ring all 60 Star-Bells",                 pay: 2200, check: (w) => Object.keys(w.lit || {}).length >= 60 },
+  { id: "vis72",    name: "Horizon Cartographer",  desc: "Visit all 72 provinces",                   pay: 1200, check: (w) => Object.keys(w.visited || {}).length >= 72 },
+  { id: "ev3",      name: "Canopy Responder",      desc: "Complete 3 World 2 Live Events",           pay: 180,  check: (w) => (w.events?.done || 0) >= 3 },
+  { id: "ev10",     name: "Star-Horn Herald",      desc: "Earn Gold in 5 World 2 Events",            pay: 350,  check: (w) => Object.values(w.events?.best || {}).filter((x) => x === 3).length >= 5 },
+  { id: "ev24",     name: "Astral Stormchaser",    desc: "Earn Gold in 24 World 2 Events",           pay: 1500, check: (w) => Object.values(w.events?.best || {}).filter((x) => x === 3).length >= 24 },
+  { id: "derby4",   name: "Sky-Derby Champion",    desc: "Earn Gold in 4 World 2 Sky-Derby courses", pay: 450,  check: (w) => Object.values(w.derby?.medals || {}).filter((x) => x === 3).length >= 4 },
+  { id: "fleet4",   name: "Sky-Fleet Admiral",     desc: "Charter 4 Astral Sky-Fleet trade routes",  pay: 400,  check: (w) => Object.values(w.fleet?.routes || {}).filter((x) => x > 0).length >= 4 },
+  { id: "halls20",  name: "Sanctuary Pilgrim",     desc: "Enter 20 Regional Sanctuaries in World 2", pay: 380,  check: (w) => Object.keys(w.interiors?.visited || {}).length >= 20 },
 ];
 
 export const W2_HATS = [
@@ -546,6 +554,18 @@ export const W2_HATS = [
   ["w2_omegacrown",   "Omega Twin-World Crown",   0],
   ["w2_meteorhood",   "Meteor-Shower Hood",     250],
   ["w2_solarcirclet", "Solar Coast Circlet",    270],
+  ["w2_horncap",      "Star-Horn Herald Cap",     0],
+  ["w2_cometmantle",  "Comet-Chaser Hood",        0],
+  ["w2_stormsovereign","Astral Storm-Sovereign Crown", 0],
+  ["w2_caravantricorne","Sky-Captain Tricorne",   0],
+  ["cyber_visor",     "Neon Cyber Visor",         0],
+  ["cyber_headset",   "RGB Fox-Ear Headset",      0],
+  ["cyber_vr",        "Neural VR Goggles",        0],
+  ["cyber_holocrown", "Hologram Glitch Crown",    0],
+  ["cyber_sovereign", "Cyber Sovereign Halo",     0],
+  ["w2_derbyvisor",   "Sky-Derby Champion Visor", 0],
+  ["w2_admiralcoat",  "Grand Sky-Admiral Bicorne",0],
+  ["w2_tycoonhat",    "Astral Bourse Top-Hat",    0],
 ];
 
 export const W2_FURNITURE = [
@@ -579,4 +599,15 @@ export const W2_FURNITURE = [
   ["w2_arenacup",       "Starlight Arena Cup",        0, "#ffd84d"],
   ["w2_omegamonument",  "Omega Horizon Beacon",       0, "#ffd84d"],
   ["w2_solarorrery",    "Solar Coast Orrery",       240, "#ffd84d"],
+  ["w2_eventhorn",      "Astral Horn Pedestal",       0, "#ffd84d"],
+  ["w2_stagstatue",     "Celestial Stag Figurine",    0, "#9fe8ff"],
+  ["w2_orrerygrand",    "Grand Event Astrolabe",      0, "#ff8fd0"],
+  ["w2_skybarge",       "Model Sky-Caravan Barge",    0, "#a878ff"],
+  ["cyber_sign",        "90%-OFF Neon Wall Sign",     0, "#ff4fd8"],
+  ["cyber_pc",          "RGB Battlestation Desk",     0, "#00f0ff"],
+  ["cyber_cabinet",     "Neon Arcade Cabinet",        0, "#9a4dff"],
+  ["cyber_server",      "Foxfire Server Rack",        0, "#00d8a8"],
+  ["cyber_drone",       "Courier Delivery Drone",     0, "#ffd84d"],
+  ["w2_derbytrophy",    "Golden Sky-Derby Cup",       0, "#ffd84d"],
+  ["w2_airshipmodel",   "Celestial Flagship Model",   0, "#7fd0ff"],
 ];

@@ -14,6 +14,8 @@ import {
   openWorkshopUI, openGuildUI, openArenaUI, openObservatoryUI, openStableUI,
   openVillaUI, openFortuneUI,
 } from "./world2systems.js";
+import { createW2Events } from "./world2events.js";
+import { openW2BuildingUI, createW2Derby, openW2FleetUI, openW2BourseUI } from "./world2plus.js";
 import { drawTree, drawBuilding, drawLantern, furnitureUrl } from "./art.js";
 import { characterSvg } from "../vnchar.js";
 
@@ -86,6 +88,11 @@ export function mountWorld2(host, api) {
       <p class="w2-obj" id="w2-obj"></p>
       <div class="cv-btns">
         <button type="button" data-h="journal">Journal <kbd>J</kbd></button>
+        <button type="button" data-h="events">Events <kbd>L</kbd></button>
+        <button type="button" data-h="derby">Derby <kbd>C</kbd></button>
+        <button type="button" data-h="fleet">Fleet <kbd>N</kbd></button>
+        <button type="button" data-h="bourse">Bourse <kbd>X</kbd></button>
+        <button type="button" data-h="cyber">Cyber Monday</button>
         <button type="button" data-h="map">Map <kbd>M</kbd></button>
         <button type="button" data-h="bag">Bag <kbd>B</kbd></button>
         <button type="button" data-h="dig">Dig <kbd>G</kbd></button>
@@ -137,6 +144,8 @@ export function mountWorld2(host, api) {
 
   const bells = W2_BELLS.map((b) => ({ b, x: (b.x + 0.5) * T2, y: (b.y + 0.5) * T2 }));
   const returnGate = { x: 800 * T2, y: 600 * T2 };
+  const starHornSpot = { x: 796.5 * T2, y: 599.5 * T2 };
+  const cyberSpotW2 = { x: 803.5 * T2, y: 599.5 * T2 };
 
   const sayToast = (t) => { toastEl.textContent = t; toastEl.hidden = false; toastT = performance.now() + 3000; };
   const burst = (x, y, n = 18) => {
@@ -218,6 +227,36 @@ export function mountWorld2(host, api) {
     pageOff = bind?.(pageEl) || null;
     api.ping("open");
   }
+
+  const w2Events = createW2Events({
+    s,
+    w2,
+    map,
+    people,
+    host,
+    page,
+    closePage,
+    sayToast,
+    burst,
+    hud,
+    addXp,
+    api,
+    blocked,
+    fireworksCb: (n) => { fireworks = Math.max(fireworks, n); },
+  });
+
+  const w2Derby = createW2Derby({
+    s,
+    w2,
+    host,
+    page,
+    closePage,
+    sayToast,
+    burst,
+    hud,
+    addXp,
+    api,
+  });
 
   function say(person, text, btns = []) {
     const list = [...btns, ["Goodbye", closeTalk]];
@@ -478,7 +517,8 @@ export function mountWorld2(host, api) {
   }
 
   function showJournal(tab = "bells") {
-    const tabs = [["bells", `Star-Bells (${bellCount()}/60)`], ["stats", "Rank & Frontier"], ["ach", "Achievements"], ["dex", "Encyclopedia"], ["bounties", "Bounties & Museum"], ["help", "Guide"]];
+    if (tab === "events") return w2Events.openLog();
+    const tabs = [["bells", `Star-Bells (${bellCount()}/60)`], ["events", `Events (${w2Events.golds()}/${w2Events.total()} Gold)`], ["stats", "Rank & Frontier"], ["ach", "Achievements"], ["dex", "Encyclopedia"], ["bounties", "Bounties & Museum"], ["help", "Guide"]];
     let body = "";
     if (tab === "bells") {
       body = `<div class="wd-goods">${W2_BELLS.map((b) => {
@@ -496,6 +536,7 @@ export function mountWorld2(host, api) {
         <div><strong>Astral Rank</strong><span>Lv.${w2.level} (${w2.xp}/${w2.level * 100} XP)</span></div>
         <div><strong>Provinces Visited</strong><span>${Object.keys(w2.visited).length} / 72</span></div>
         <div><strong>Star-Motes</strong><span>${moteCount()} / ${map.motes.length}</span></div>
+        <div><strong>Live Events Completed</strong><span>${w2Events.done()} (${w2Events.golds()}/${w2Events.total()} Gold)</span></div>
         <div><strong>Critters Caught</strong><span>${w2.crittersCaught || 0}</span></div>
         <div><strong>Fish Caught</strong><span>${w2.caught}</span></div>
         <div><strong>Treasures Dug</strong><span>${w2.dig?.total || 0}</span></div>
@@ -514,11 +555,12 @@ export function mountWorld2(host, api) {
       </div>`;
     } else {
       body = `<ul class="wd-help" style="text-align:left;max-width:620px;margin:0 auto">
-        <li><b>Move</b>: W A S D or Arrows (Shift to sprint, R for Cart, V for Sky-Glider after 5 bells).</li>
+        <li><b>Move</b>: W A S D or Arrows (Shift to sprint, R for Cart, V for Sky-Glider after 5 bells, U for Star-Skiff Boat).</li>
         <li><b>Interact / Fish / Catch Critters / Garden</b>: E or Space.</li>
-        <li><b>Dig Treasures</b>: Press G anywhere to use the Treasure Compass (12 daily treasures).</li>
-        <li><b>Starfall Crossing Hub</b>: Starfall Labyrinth (5 floors), Astral Guild Hall, Starfall Workshop, Frontier Bounty Board, Starfall Museum, Starfall Alchemy, Star-Wheel Pavilion, Astral Outfitter, Star-Garden, Sky-Ferry Depot.</li>
-        <li><b>Fast Travel</b>: Press M to open the 960×720 World 2 Map and fly to any discovered province.</li>
+        <li><b>World 2 Live Events</b>: Press L (or approach the Star-Horn Altar) to summon 24 live Astral Events, switch Sky-Currents, or Charter specific events for Gold medals!</li>
+        <li><b>Dig Treasures</b>: Press G anywhere to use the Treasure Compass (20 daily treasures).</li>
+        <li><b>Starfall Crossing Hub</b>: Starfall Labyrinth (5 floors), Starlight Arena, Astral Guild Hall, Starfall Workshop, Frontier Bounty Board, Starfall Museum, Starfall Alchemy, Star-Wheel Pavilion, Constellation Dome, Familiar Stable, Starfall Villa, Astral Outfitter, Star-Garden, Sky-Ferry Depot.</li>
+        <li><b>Fast Travel</b>: Press M to open the 1,600×1,200 World 2 Map and fly to any of the 72 provinces.</li>
       </ul>`;
     }
     page("World 2 Journal", `<div class="wd-tabs">${tabs.map(([k, l]) => `<button class="btn${tab === k ? " btn-accent" : ""}" data-jt="${k}">${esc(l)}</button>`).join("")}</div>${body}`, (el) => {
@@ -562,6 +604,12 @@ export function mountWorld2(host, api) {
     if (Math.hypot(returnGate.x - w2.x, returnGate.y - w2.y) < 54) {
       return { label: "Return to World 1 (Hollow Pine)", go: api.leave };
     }
+    if (Math.hypot(starHornSpot.x - w2.x, starHornSpot.y - w2.y) < 48) {
+      return { label: "Astral Event Horn (Events & Charters)", go: () => w2Events.openLog() };
+    }
+    if (Math.hypot(cyberSpotW2.x - w2.x, cyberSpotW2.y - w2.y) < 48) {
+      return { label: "Cyber Monday Holo-Terminal (Up to 85% Off!)", go: () => { api.save(); location.hash = "cybermonday"; } };
+    }
     const gt = garden.target(w2.x, w2.y);
     if (gt) return { label: gt.label, go: () => garden.interact(gt, { s, api, page, closePage, sayToast, burst, hud }) };
     const nearCrit = critters.near(w2.x, w2.y);
@@ -594,7 +642,7 @@ export function mountWorld2(host, api) {
         if (b[0] === "w2_forge") return { label: "Enter Starlight Forge", go: forgeGame };
         if (b[0] === "w2_gears") return { label: "Enter Brass Gearworks", go: gearGame };
         if (b[0] === "w2_teahouse") return { label: "Enter Nine-Moons Teahouse", go: teaGame };
-        return { label: `Inspect ${b[6]}`, go: () => sayToast(`${b[6]} — open to all travelers of World 2.`) };
+        return { label: `Enter ${b[6]}`, go: () => openW2BuildingUI({ b, s, w2, todayStr: today(), api, page, sayToast, addXp, speedBuffCb: (sec) => { w2.speedUntil = Date.now() + sec * 1000; } }) };
       }
     }
     if (facingWater()) {
@@ -662,7 +710,8 @@ export function mountWorld2(host, api) {
       const flyMul = w2.fly ? (w2.perms?.glider ? 2.6 : 2.1) : 1;
       const famMul = w2.familiar === "glacierf" ? 1.15 : 1;
       const conMul = w2.constellations?.fox9 ? 1.1 : 1;
-      const charmMul = (w2.charms?.swift ? 1.25 : 1) * (1 + (w2.level - 1) * 0.015) * famMul * conMul;
+      const teaMul = (w2.speedUntil || 0) > Date.now() ? 1.35 : 1;
+      const charmMul = (w2.charms?.swift ? 1.25 : 1) * (1 + (w2.level - 1) * 0.015) * famMul * conMul * teaMul;
       const v = (keys.has("Shift") ? 350 : 215) * (w2.ride && !w2.fly ? 1.65 : 1) * flyMul * charmMul * dt;
       const nx = w2.x + (ax / m) * v, ny = w2.y + (ay / m) * v;
       if (w2.fly) {
@@ -684,6 +733,8 @@ export function mountWorld2(host, api) {
     }
 
     critters.update(dt, blocked);
+    if (!w2Derby.active) w2Events.update(dt, !busy());
+    if (!busy()) w2Derby.update(dt);
 
     const reach = w2.charms?.magnet ? 54 : 28;
     const motePay = 5 + (w2.charms?.flame ? 2 : 0) + (w2.constellations?.bellc ? 2 : 0) + (w2.familiar === "phoenixf" ? 3 : 0);
@@ -835,6 +886,39 @@ export function mountWorld2(host, api) {
       }]);
     }
 
+    if (Math.abs(starHornSpot.x - w2.x) < vw && Math.abs(starHornSpot.y - w2.y) < vh) {
+      things.push([starHornSpot.y + 12, () => {
+        const px = starHornSpot.x, py = starHornSpot.y, b = Math.sin(now / 420) * 2.5;
+        g.fillStyle = "rgba(255,216,77,0.25)";
+        g.beginPath(); g.ellipse(px, py + 8, 22, 9, 0, 0, 7); g.fill();
+        g.fillStyle = "#3a2e54"; g.strokeStyle = "#ffd84d"; g.lineWidth = 2;
+        g.fillRect(px - 12, py - 8, 24, 18); g.strokeRect(px - 12, py - 8, 24, 18);
+        g.fillStyle = "#ffd84d"; g.strokeStyle = "#5a3410"; g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(px - 12, py - 22 + b);
+        g.quadraticCurveTo(px, py - 10 + b, px + 14, py - 28 + b);
+        g.lineTo(px + 17, py - 18 + b);
+        g.quadraticCurveTo(px, py - 2 + b, px - 14, py - 16 + b);
+        g.closePath(); g.fill(); g.stroke();
+        g.font = "800 10px system-ui"; g.textAlign = "center";
+        g.fillStyle = "#ffd84d"; g.fillText("Star-Horn [L]", px, py - 36 + b);
+      }]);
+    }
+
+    if (Math.abs(cyberSpotW2.x - w2.x) < vw && Math.abs(cyberSpotW2.y - w2.y) < vh) {
+      things.push([cyberSpotW2.y + 12, () => {
+        const px = cyberSpotW2.x, py = cyberSpotW2.y, b = Math.sin(now / 260) * 2;
+        g.fillStyle = "rgba(0,240,255,0.25)";
+        g.beginPath(); g.ellipse(px, py + 8, 22, 9, 0, 0, 7); g.fill();
+        g.fillStyle = "#100c2a"; g.strokeStyle = "#00f0ff"; g.lineWidth = 2;
+        g.fillRect(px - 16, py - 28 + b, 32, 34); g.strokeRect(px - 16, py - 28 + b, 32, 34);
+        g.fillStyle = "#ff4fd8"; g.fillRect(px - 18, py - 38 + b, 36, 11);
+        g.font = "800 8.5px system-ui"; g.textAlign = "center";
+        g.fillStyle = "#fff"; g.fillText("CYBER", px, py - 30 + b);
+        g.font = "13px system-ui"; g.fillText("⚡", px, py - 8 + b);
+      }]);
+    }
+
     for (const m of map.motes) {
       if (!w2.motes[m.id]) {
         const px = (m.x + 0.5) * T2, py = (m.y + 0.5) * T2;
@@ -866,6 +950,8 @@ export function mountWorld2(host, api) {
     }
 
     critters.draw(g, things, w2.x, w2.y, vw, vh, now);
+    if (!w2Derby.active) w2Events.draw(g, things, now, !busy());
+    w2Derby.draw(g, things, now);
 
     for (const p of people) {
       if (Math.abs(p.x - w2.x) < vw && Math.abs(p.y - w2.y) < vh) {
@@ -926,6 +1012,8 @@ export function mountWorld2(host, api) {
       g.beginPath(); g.arc(sp.x, sp.y, 3, 0, 7); g.fill();
     }
     g.globalAlpha = 1;
+    if (!w2Derby.active) w2Events.overlay(g, !busy());
+    w2Derby.overlay(g);
     g.restore();
 
     if (dark > 0.01 && overlay.width && overlay.height) {
@@ -964,6 +1052,11 @@ export function mountWorld2(host, api) {
     if (h === "leave") api.leave();
     else if (h === "map") showMap();
     else if (h === "journal") showJournal("bells");
+    else if (h === "events") w2Events.openLog();
+    else if (h === "derby") w2Derby.openBoard();
+    else if (h === "fleet") openW2FleetUI({ s, w2, api, page, sayToast, addXp });
+    else if (h === "bourse") openW2BourseUI({ s, w2, todayStr: today(), api, page, sayToast });
+    else if (h === "cyber") { api.save(); location.hash = "cybermonday"; }
     else if (h === "bag") showBag();
     else if (h === "dig") digNow();
     else if (h === "ride") { w2.ride = !w2.ride; api.save(); sayToast(w2.ride ? "Cart out." : "Cart put away."); }
@@ -1027,13 +1120,17 @@ export function mountWorld2(host, api) {
       return;
     }
     if (!pageEl.hidden) {
-      if (k === "m" || k === "j" || k === "b") { e.preventDefault(); closePage(); }
+      if (k === "m" || k === "j" || k === "b" || k === "l" || k === "c" || k === "n" || k === "x") { e.preventDefault(); closePage(); }
       return;
     }
     if (["w", "a", "s", "d", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Shift"].includes(k)) { e.preventDefault(); keys.add(k); return; }
     if (k === "e" || k === " " || k === "Enter") { e.preventDefault(); if (!e.repeat) act(); }
     else if (k === "m") showMap();
     else if (k === "j") showJournal("bells");
+    else if (k === "l") w2Events.openLog();
+    else if (k === "c") w2Derby.openBoard();
+    else if (k === "n") openW2FleetUI({ s, w2, api, page, sayToast, addXp });
+    else if (k === "x") openW2BourseUI({ s, w2, todayStr: today(), api, page, sayToast });
     else if (k === "b") showBag();
     else if (k === "g") { e.preventDefault(); if (!e.repeat) digNow(); }
     else if (k === "r") { w2.ride = !w2.ride; api.save(); sayToast(w2.ride ? "Cart out." : "Cart put away."); }
@@ -1063,6 +1160,8 @@ export function mountWorld2(host, api) {
 
   return () => {
     alive = false;
+    w2Events.stop();
+    w2Derby.stop();
     cancelAnimationFrame(raf);
     ro.disconnect();
     pageOff?.();

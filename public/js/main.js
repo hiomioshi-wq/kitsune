@@ -19,6 +19,7 @@ const NAV_ALL = [
   ["vn", "Visual novels", "book"],
   ["story", "Story games", "spark"],
   ["xmas", "Winterfest", "spark"],
+  ["cybermonday", "Cyber Monday", "spark"],
   ["world", "Kitsune World", "atlas"],
   ["shrine", "Fox Shrine", "tails"],
   ["lore", "Originals wiki", "list"],
@@ -82,6 +83,7 @@ const ROUTE_MODS = {
   constellations: "./views/constellations.js",
   mythic: "./xmas/mythic.js",
   thanksgiving: "./views/thanksgiving.js",
+  cybermonday: "./views/cybermonday.js",
   bingo: "./views/bingo.js",
 };
 const routes = Object.fromEntries(Object.entries(ROUTE_MODS).map(([k, p]) => [k, () => import(p)]));

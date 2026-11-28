@@ -133,7 +133,7 @@ export async function render(view, _n, params = []) {
   setCrumbs([["Kitsune World", "world"]]);
   view.innerHTML = `<div class="world" id="wd" tabindex="0" aria-label="Kitsune World game. Move with W A S D or the arrow keys. Press E to interact."><canvas id="wd-c"></canvas>
     <div class="wd-hud"><div class="wd-stats"><span title="Mon"><b class="wd-coin"></b><strong id="wd-mon">0</strong></span><span title="Foxfire"><b class="wd-orb"></b><strong id="wd-orbs">0</strong></span><span title="Lanterns"><b class="wd-lamp"></b><strong id="wd-lit">0</strong>/9</span></div><p id="wd-obj"></p><p id="wd-sq" hidden></p></div>
-    <div class="wd-btns"><button type="button" data-p="journal">Journal <kbd>J</kbd></button><button type="button" data-p="map">Map <kbd>M</kbd></button><button type="button" id="wd-bag">Bag <kbd>B</kbd></button><button type="button" id="wd-ride">Ride <kbd>R</kbd></button><button type="button" id="wd-nexus">Nexus</button><button type="button" id="wd-desert">Glass Desert</button><button type="button" id="wd-world2">World 2</button><button type="button" id="wd-thanks">Thanksgiving</button><button type="button" id="wd-play">Activities <kbd>K</kbd></button><button type="button" id="wd-time">Time</button><button type="button" id="wd-full" aria-label="Full screen">⛶</button></div>
+    <div class="wd-btns"><button type="button" data-p="journal">Journal <kbd>J</kbd></button><button type="button" data-p="map">Map <kbd>M</kbd></button><button type="button" id="wd-bag">Bag <kbd>B</kbd></button><button type="button" id="wd-ride">Ride <kbd>R</kbd></button><button type="button" id="wd-nexus">Nexus</button><button type="button" id="wd-desert">Glass Desert</button><button type="button" id="wd-world2">World 2</button><button type="button" id="wd-cyber">Cyber Monday</button><button type="button" id="wd-thanks">Thanksgiving</button><button type="button" id="wd-play">Activities <kbd>K</kbd></button><button type="button" id="wd-time">Time</button><button type="button" id="wd-full" aria-label="Full screen">⛶</button></div>
     <canvas id="wd-mini" width="240" height="180" aria-hidden="true"></canvas><div class="wd-banner" id="wd-banner" hidden></div><button type="button" class="wd-prompt" id="wd-prompt" hidden></button>
     <div class="wd-pad" id="wd-pad" aria-hidden="true"><i></i></div><button type="button" class="wd-act" id="wd-act" aria-label="Interact">E</button>
     <div class="wd-talk" id="wd-talk" hidden role="dialog" aria-live="polite"></div><div class="wd-panel" id="wd-panel" hidden role="dialog"></div><div class="wd-load" id="wd-load">Lighting the lamps…</div></div>`;
@@ -159,7 +159,7 @@ export async function render(view, _n, params = []) {
     return { title: it.title, color, x: (tx + 0.5) * T, y: (ty + 0.5) * T };
   });
   const leafPiles = realSeason === "autumn" ? [0, 1, 2, 3].map((i) => ({ id: i, x: (45 + i * 3) * T, y: (46 + (i % 2) * 2) * T, taken: false })) : [];
-  const civicSpot = { x: 47 * T, y: 42 * T }, monitorSpot = { x: 53 * T, y: 46 * T }, petRowSpot = { x: 69.5 * T, y: 47 * T };
+  const civicSpot = { x: 47 * T, y: 42 * T }, monitorSpot = { x: 53 * T, y: 46 * T }, petRowSpot = { x: 69.5 * T, y: 47 * T }, cyberSpot = { x: 56.5 * T, y: 50.5 * T };
   // Puzzle Walk: four stalls in the meadow south of the village, each with its own daily puzzle.
   const puzzleSpots = [
     { id: "locksmith", sign: "LOCKSMITH", name: "Foxhold Locksmith", icon: "🔑", roof: "#46568a", wall: "#d8c8a8", x: 47.5 * T, y: 61.5 * T },
@@ -514,6 +514,7 @@ export async function render(view, _n, params = []) {
       return { label: `Pay Tanuki Tax Spirit (${due} mon)`, go: () => say(null, `Tanuki Collector: “Quite a heavy purse, fox! Pay ${due} mon to fund ${nextUp.name}.”`, [[`Pay ${due} mon`, () => { if (s.mon < due) return; s.mon -= due; s.taxSettledDay = today(); s.taxUpgrades = [...new Set([...doneUps, nextUp.id])]; tale?.addRenown?.(50); fireworks = 5; save(); hud(); ping("done"); toast(`Paid ${due} mon! Town upgraded: ${nextUp.name} (+50 Renown)!`); }], ["Dodge him", () => { addRumour(s, "tax_dodge"); save(); closeTalk(); toast("Tanuki Collector narrows his eyes and keeps following you..."); }]]) };
     }
     if (Math.hypot(civicSpot.x - s.x, civicSpot.y - s.y) < 46) return { label: "Foxhold Civic Center (Renovate / Statue / Festival)", go: () => civic.open() };
+    if (Math.hypot(cyberSpot.x - s.x, cyberSpot.y - s.y) < 46) return { label: "Enter Cyber Monday Neon Bazaar (Up to 85% Off!)", go: () => { save(); kvFlush(); location.hash = "cybermonday"; } };
     if (Math.hypot(monitorSpot.x - s.x, monitorSpot.y - s.y) < 46) return { label: "Enter Sunscale Reptile House (63 Reptiles)", go: enterReptile };
     if (Math.hypot(petRowSpot.x - s.x, petRowSpot.y - s.y) < 46) return { label: `Stroll down Pet Row (${HOUSES.length + 2} pet shops)`, go: () => enterPetRow() };
     for (const p of puzzleSpots) if (Math.hypot(p.x - s.x, p.y - s.y) < 44) return { label: `Visit the ${p.name} (daily puzzle)`, go: () => openPuzzle(p.id) };
@@ -636,6 +637,7 @@ export async function render(view, _n, params = []) {
   $("#wd-nexus", root).onclick = () => enterNexus();
   $("#wd-desert", root).onclick = () => enterDesert();
   $("#wd-world2", root).onclick = () => enterWorld2();
+  $("#wd-cyber", root).onclick = () => { save(); kvFlush(); location.hash = "cybermonday"; };
   $("#wd-thanks", root).onclick = () => { location.hash = "thanksgiving"; };
   const onKey = (e) => {
     if (realm || photoOn) return;
@@ -734,6 +736,20 @@ export async function render(view, _n, params = []) {
     }
     if (Math.abs(civicSpot.x - s.x) < vw && Math.abs(civicSpot.y - s.y) < vh) {
       things.push([civicSpot.y + 12, () => { g.fillStyle = "#5a3c22"; g.fillRect(civicSpot.x - 14, civicSpot.y - 24, 28, 28); g.fillStyle = "#ffd84d"; g.font = "800 9.5px system-ui"; g.textAlign = "center"; g.fillText("CIVIC", civicSpot.x, civicSpot.y - 6); }]);
+    }
+    if (Math.abs(cyberSpot.x - s.x) < vw && Math.abs(cyberSpot.y - s.y) < vh) {
+      things.push([cyberSpot.y + 12, () => {
+        const { x, y } = cyberSpot, pulse = calm() ? 1 : 0.75 + Math.sin(now / 240) * 0.25;
+        g.fillStyle = `rgba(0,240,255,${0.22 * pulse})`;
+        g.beginPath(); g.ellipse(x, y + 8, 26, 10, 0, 0, 7); g.fill();
+        g.fillStyle = "#120e2c"; g.strokeStyle = "#00f0ff"; g.lineWidth = 2;
+        g.beginPath(); g.roundRect(x - 24, y - 34, 48, 38, 6); g.fill(); g.stroke();
+        g.fillStyle = "#ff4fd8";
+        g.beginPath(); g.roundRect(x - 28, y - 46, 56, 14, 5); g.fill();
+        g.font = "900 8.5px system-ui"; g.textAlign = "center";
+        g.fillStyle = "#fff"; g.fillText("CYBER SALE", x, y - 36);
+        g.font = "14px system-ui"; g.fillText("⚡", x, y - 10);
+      }]);
     }
     if (Math.abs(monitorSpot.x - s.x) < vw && Math.abs(monitorSpot.y - s.y) < vh) {
       things.push([monitorSpot.y + 12, () => {
@@ -836,7 +852,7 @@ export async function render(view, _n, params = []) {
   root.__game = { state: s, map, people, lamps, talk, blocked };
   root.__game = { ...root.__game, findTarget, deer, spots: SPOTS, eventPanel, goVillage, bracken, roundIds, gates, enterRealm, extras, wplay, far: FAR_QUESTS, delves, hunts, quests, farm, STAIR, trials, enterTrial, digSpots, digHere, enterCards, derby, siege, sea, enterBay, tale, enterFinale, events, plusW: () => plusW, life: () => life, travel: () => travel, square: () => square, agency: () => agency, apothecary: () => apothecary };
   hud(); drawMini(); $("#wd-load", root).remove(); root.focus({ preventScroll: true }); raf = requestAnimationFrame(frame);
-  if (params[0] === "town") enterFoxhold(); else if (params[0] === "nexus") enterNexus(); else if (params[0] === "world2") enterWorld2(); else if (params[0] === "petrow") enterPetRow(); else if (puzzleSpots.some((p) => p.id === params[0])) openPuzzle(params[0]); else if (petDoors[params[0]]) petDoors[params[0]](); else if (gates.some((p) => p.id === params[0])) askGate(gates.find((p) => p.id === params[0])); else if (winter && params[0] === "village") goVillage(); else if (params[0] === "xmas") location.replace("#xmas" + (params[1] ? "/" + params[1] : ""));
+  if (params[0] === "town") enterFoxhold(); else if (params[0] === "nexus") enterNexus(); else if (params[0] === "world2") enterWorld2(); else if (params[0] === "cybermonday") location.replace("#cybermonday"); else if (params[0] === "petrow") enterPetRow(); else if (puzzleSpots.some((p) => p.id === params[0])) openPuzzle(params[0]); else if (petDoors[params[0]]) petDoors[params[0]](); else if (gates.some((p) => p.id === params[0])) askGate(gates.find((p) => p.id === params[0])); else if (winter && params[0] === "village") goVillage(); else if (params[0] === "xmas") location.replace("#xmas" + (params[1] ? "/" + params[1] : ""));
   if (!saved?.x) setTimeout(() => { if (alive && !busy()) say(people[0], "You're awake. Good. Every lantern in the country went out last night. Walk over and talk to me when you're ready: W A S D or arrows to move, E to talk.", [["Got it", closeTalk]].slice(0, 0)); }, 500);
   return () => { alive = false; jukebox?.stop(); extras.destroy(); realm?.close(); realm = null; stopEmbed(); offBells?.(); if (winter && XCore.worldLive) XCore.worldLive.fn = null; cancelAnimationFrame(raf); if (fishing) cancelAnimationFrame(fishing.raf); ro.disconnect(); document.removeEventListener("keydown", onKey, true); document.removeEventListener("keyup", onUp, true); removeEventListener("blur", onBlur); if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {}); save(); kvFlush(); };
 }
