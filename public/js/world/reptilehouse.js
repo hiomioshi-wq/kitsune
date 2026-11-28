@@ -38,7 +38,7 @@ export function enterReptileHouse(o) {
       <div style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:820px;margin-bottom:8px;color:#fff;gap:8px;flex-wrap:wrap">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <strong style="font-size:15px">🦎 Sunscale Reptile House</strong>
-          <span class="pill" id="rh-count" style="background:rgba(184,242,58,.16);border-color:rgba(184,242,58,.45);color:#d8ffb0">0/63 Collected</span>
+          <span class="pill" id="rh-count" style="background:rgba(184,242,58,.16);border-color:rgba(184,242,58,.45);color:#d8ffb0">0/${REPTILE_IDS.length} Collected</span>
           <span class="pill" id="rh-mon">0 mon</span>
           <span class="pill" id="rh-bells">0 Bells</span>
         </div>
@@ -47,7 +47,7 @@ export function enterReptileHouse(o) {
           <button type="button" class="btn btn-sm" id="rh-quest-btn">📋 Quest</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
-          <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; 63 Codex</button>
+          <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
           <button type="button" class="btn btn-sm" id="rh-out">Exit (Esc)</button>
         </div>
       </div>
@@ -219,7 +219,7 @@ export function enterReptileHouse(o) {
       xsState.herpChamp = 1;
       grant(1000);
       saveXmas();
-      toast("👑 Grand Herpetologist! Collected all 63 reptiles: +1,000 Snowbells!");
+      toast(`👑 Grand Herpetologist! Collected all ${REPTILE_IDS.length} reptiles: +1,000 Snowbells!`);
     }
     addBurst(380, 224, REPTILE_TIERS[res.tier].color, 42);
     ping?.("done");
@@ -240,7 +240,7 @@ export function enterReptileHouse(o) {
         <h2 style="margin:0">🥚 Central Terrarium Egg Pods</h2>
         <button type="button" class="btn btn-sm" id="rh-mclose">Close</button>
       </div>
-      <p class="muted" style="margin-top:0">Hatch one of our glass botanical Terrarium Pods to welcome one of <strong>63 anatomically faithful reptiles</strong> into your collection (${left}/${DAILY_POD_CAP} hatches remaining today).</p>
+      <p class="muted" style="margin-top:0">Hatch one of our glass botanical Terrarium Pods to welcome one of <strong>${REPTILE_IDS.length} anatomically faithful reptiles</strong> into your collection (${left}/${DAILY_POD_CAP} hatches remaining today).</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0">
         ${Object.values(REPTILE_TIERS).map((t) => `
           <div style="padding:8px;border-radius:10px;border:1px solid ${t.color}66;background:rgba(255,255,255,.04)">
@@ -253,7 +253,7 @@ export function enterReptileHouse(o) {
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
         <button type="button" class="btn btn-accent" id="rh-buy-mon" ${monOk ? "" : "disabled"}>Hatch Terrarium Pod · 75 mon</button>
         <button type="button" class="btn btn-accent" id="rh-buy-bell" ${bellOk ? "" : "disabled"}>Hatch Terrarium Pod · 50 Snowbells</button>
-        <button type="button" class="btn" id="rh-see-codex">Inspect Full Odds &amp; 63 Codex</button>
+        <button type="button" class="btn" id="rh-see-codex">Inspect Full Odds &amp; ${REPTILE_IDS.length} Codex</button>
       </div>
     `, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
@@ -290,7 +290,7 @@ export function enterReptileHouse(o) {
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn btn-accent" id="rh-again-mon" ${left > 0 && (s.mon || 0) >= 75 ? "" : "disabled"}>Hatch Again (75 mon)</button>
         <button type="button" class="btn btn-accent" id="rh-again-bell" ${left > 0 && (xsState?.bells || 0) >= 50 ? "" : "disabled"}>Hatch Again (50 Snowbells)</button>
-        <button type="button" class="btn" id="rh-codex">View 63 Codex</button>
+        <button type="button" class="btn" id="rh-codex">View ${REPTILE_IDS.length} Codex</button>
       </div>
     `, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
@@ -342,13 +342,13 @@ export function enterReptileHouse(o) {
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <div>
-          <h2 style="margin:0">📋 Sunscale Rarity Board &amp; Herpetarium Codex (${totalOwned}/63)</h2>
+          <h2 style="margin:0">📋 Sunscale Rarity Board &amp; Herpetarium Codex (${totalOwned}/${REPTILE_IDS.length})</h2>
           <small class="muted">Common 55% (13) · Rare 28% (12) · Epic 12% (19) · Legendary 4.845% (15) · Chase 0.155% (4)</small>
         </div>
         <button type="button" class="btn btn-sm" id="rh-mclose">Close</button>
       </div>
       <div class="chips" style="margin-bottom:10px">
-        <button type="button" class="chip${filterTier === "all" ? " on" : ""}" data-tf="all">All (63)</button>
+        <button type="button" class="chip${filterTier === "all" ? " on" : ""}" data-tf="all">All (${REPTILE_IDS.length})</button>
         ${Object.values(REPTILE_TIERS).map((t) => `<button type="button" class="chip${filterTier === t.key ? " on" : ""}" data-tf="${t.key}" style="color:${t.color}">${esc(t.label)} · ${esc(t.totalPct)}</button>`).join("")}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px">
@@ -815,12 +815,12 @@ export function enterReptileHouse(o) {
   });
 
   const STATIONS = [
-    { id: "pods", x: 380, y: 232, r: 84, label: "Hatch Terrarium Egg Pod (63 Reptiles)", go: showPodMenu },
+    { id: "pods", x: 380, y: 232, r: 84, label: `Hatch Terrarium Egg Pod (${REPTILE_IDS.length} Reptiles)`, go: showPodMenu },
     { id: "mesa", x: 140, y: 158, r: 62, label: "Inspect Arid Basking Mesa", go: () => showHabitatModal("mesa") },
     { id: "canopy", x: 620, y: 158, r: 62, label: "Inspect Emerald Canopy Atrium", go: () => showHabitatModal("canopy") },
     { id: "lagoon", x: 140, y: 280, r: 62, label: "Inspect Sunlit Mangrove Lagoon", go: () => showHabitatModal("lagoon") },
     { id: "outback", x: 620, y: 280, r: 62, label: "Inspect Outback Varanid Pavilion", go: () => showHabitatModal("outback") },
-    { id: "keeper", x: 380, y: 120, r: 54, label: "Rarity Odds Board & 63-Species Codex", go: () => showCodex() },
+    { id: "keeper", x: 380, y: 120, r: 54, label: `Rarity Odds Board & ${REPTILE_IDS.length}-Species Codex`, go: () => showCodex() },
     { id: "leafhunt", x: 497, y: 124, r: 46, label: "🍂 Spot the Leaf-Tailed Gecko & Behaviours", go: () => showBehaviourModal("hunt") },
     { id: "cricket", x: 266, y: 124, r: 46, label: "Play Cricket Catch Feeder Table", go: showCricketModal },
     { id: "door", x: 380, y: 428, r: 34, label: "Exit Sunscale Reptile House", go: leave },

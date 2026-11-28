@@ -1,12 +1,12 @@
-// Canonical 63-species Sunscale Reptile House catalog, habitats, and exact Terrarium Pod drop probabilities.
+// Canonical 80-species Sunscale Reptile House catalog, habitats, and exact Terrarium Pod drop probabilities.
 import { species } from "./data.js";
 import { today } from "../util.js";
 
 export const REPTILE_TIERS = {
-  c: { key: "c", label: "Common", color: "#8aa0b8", totalPct: "55%", perPct: "4.23%", note: "55% total (4.23% each)" },
-  r: { key: "r", label: "Rare", color: "#3f8fe0", totalPct: "28%", perPct: "2.33%", note: "28% total (2.33% each)" },
-  e: { key: "e", label: "Epic", color: "#9a5be0", totalPct: "12%", perPct: "0.63%", note: "12% total (0.63% each)" },
-  l: { key: "l", label: "Legendary", color: "#f2a81d", totalPct: "4.845%", perPct: "0.323%", note: "4.845% total (0.323% each)" },
+  c: { key: "c", label: "Common", color: "#8aa0b8", totalPct: "55%", perPct: "3.24%", note: "55% total (3.24% each)" },
+  r: { key: "r", label: "Rare", color: "#3f8fe0", totalPct: "28%", perPct: "1.75%", note: "28% total (1.75% each)" },
+  e: { key: "e", label: "Epic", color: "#9a5be0", totalPct: "12%", perPct: "0.50%", note: "12% total (0.50% each)" },
+  l: { key: "l", label: "Legendary", color: "#f2a81d", totalPct: "4.845%", perPct: "0.255%", note: "4.845% total (0.255% each)" },
   chase: { key: "chase", label: "Chase", color: "#ff5cb8", totalPct: "0.155%", perPct: "0.005%–0.05%", note: "0.155% total (1 in 2,000 to 1 in 20,000)" },
 };
 
@@ -32,7 +32,11 @@ const ROWS = [
   ["redfoottortoise", "Chelonoidis carbonarius", "Neotropical Edges", "c", "4.23%", "canopy"],
   ["savannahmonitor", "Varanus exanthematicus", "Sub-Saharan Savanna", "c", "4.23%", "outback"],
   ["ackiemonitor", "Varanus acanthurus", "Australian Outback", "c", "4.23%", "outback"],
-  ["fwc_normal", "Hydrodynastes gigas (Normal)", "Wetland Marshes", "c", "4.23%", "lagoon"],
+  ["fwc_normal", "Hydrodynastes gigas (Normal)", "Wetland Marshes", "c", "3.24%", "lagoon"],
+  ["anole", "Anolis carolinensis", "Southeastern Gardens", "c", "3.24%", "canopy"],
+  ["garter", "Thamnophis sirtalis", "Meadow Streams", "c", "3.24%", "lagoon"],
+  ["redearedslider", "Trachemys scripta", "Sunlit Ponds", "c", "3.24%", "lagoon"],
+  ["daygecko", "Phelsuma grandis", "Madagascar Palms", "c", "3.24%", "canopy"],
 
   // Rare — 28% total (2.33% each, 12 species)
   ["bluetongueskink", "Tiliqua scincoides", "Australian Scrub", "r", "2.33%", "outback"],
@@ -46,7 +50,11 @@ const ROWS = [
   ["nilemonitor", "Varanus niloticus", "Riverbanks & Reeds", "r", "2.33%", "outback"],
   ["watermonitor", "Varanus salvator", "Mangroves & Lagoons", "r", "2.33%", "outback"],
   ["argusmonitor", "Varanus panoptes", "Northern Grasslands", "r", "2.33%", "outback"],
-  ["fwc_hypo", "Hydrodynastes gigas (Hypo)", "Caramel Morph", "r", "2.33%", "lagoon"],
+  ["fwc_hypo", "Hydrodynastes gigas (Hypo)", "Caramel Morph", "r", "1.75%", "lagoon"],
+  ["kingsnake", "Lampropeltis californiae", "Chaparral Scrub", "r", "1.75%", "mesa"],
+  ["milksnake", "Lampropeltis triangulum", "Tropical Forest Floor", "r", "1.75%", "canopy"],
+  ["emeraldanole", "Anolis equestris", "High Crown Branches", "r", "1.75%", "canopy"],
+  ["collaredlizard", "Crotaphytus collaris", "Boulders & Canyons", "r", "1.75%", "mesa"],
 
   // Epic — 12% total (0.63% each, 19 species)
   ["argentinetegu", "Salvator merianae", "Pampas & Woods", "e", "0.63%", "outback"],
@@ -67,7 +75,12 @@ const ROWS = [
   ["perentie", "Varanus giganteus", "Red Desert Outcrops", "e", "0.63%", "outback"],
   ["treemonitor", "Varanus prasinus", "Emerald Rainforest", "e", "0.63%", "outback"],
   ["bluemonitor", "Varanus doreanus", "Papuan River Forests", "e", "0.63%", "outback"],
-  ["fwc_superhypo", "Hydrodynastes gigas (Super Hypo)", "Honey-Apricot Morph", "e", "0.63%", "lagoon"],
+  ["fwc_superhypo", "Hydrodynastes gigas (Super Hypo)", "Honey-Apricot Morph", "e", "0.50%", "lagoon"],
+  ["parsonschameleon", "Calumma parsonii", "Humid Cloud Forest", "e", "0.50%", "canopy"],
+  ["thornydevil", "Moloch horridus", "Red Spinifex Sands", "e", "0.50%", "mesa"],
+  ["marineiguana", "Amblyrhynchus cristatus", "Galápagos Lava Shores", "e", "0.50%", "lagoon"],
+  ["emeraldskink", "Lamprolepis smaragdina", "Coconut Palms", "e", "0.50%", "canopy"],
+  ["softshell", "Apalone spinifera", "Sandy Riverbeds", "e", "0.50%", "lagoon"],
 
   // Legendary — 4.845% total (0.323% each, 15 species)
   ["reticpython", "Malayopython reticulatus", "Island Jungles", "l", "0.323%", "canopy"],
@@ -84,7 +97,11 @@ const ROWS = [
   ["tuatara", "Sphenodon punctatus", "Cook Strait Isles", "l", "0.323%", "mesa"],
   ["crocmonitor", "Varanus salvadorii", "High Papuan Canopy", "l", "0.323%", "outback"],
   ["komodo", "Varanus komodoensis", "Sunlit Volcanic Isles", "l", "0.323%", "outback"],
-  ["fwc_truehypo", "Hydrodynastes gigas (True Hypo)", "Recessive Pastel Morph", "l", "0.323%", "lagoon"],
+  ["fwc_truehypo", "Hydrodynastes gigas (True Hypo)", "Recessive Pastel Morph", "l", "0.255%", "lagoon"],
+  ["blackmamba", "Dendroaspis polylepis", "Rocky Savanna", "l", "0.255%", "outback"],
+  ["eyelashviper", "Bothriechis schlegelii", "Heliconia Blooms", "l", "0.255%", "canopy"],
+  ["saltie", "Crocodylus porosus", "Estuary Mangroves", "l", "0.255%", "lagoon"],
+  ["aldabra", "Aldabrachelys gigantea", "Coral Atoll Meadows", "l", "0.255%", "mesa"],
 
   // Chase — 0.155% total (4 species)
   ["blackdragon", "Varanus salvator (Melanistic Morph)", "Melanistic Water Morph", "chase", "0.05% (1 in 2,000)", "outback"],
@@ -241,6 +258,7 @@ export const SIGNATURE_BEHAVIOURS = {
   },
   pantherchameleon: CHAM_SIG,
   veiledchameleon: CHAM_SIG,
+  parsonschameleon: CHAM_SIG,
 };
 
 export const BEHAVIOUR_SHOWCASE = [
