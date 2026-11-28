@@ -65,7 +65,7 @@ export function enterPetRow(o) {
         <canvas width="${VIEW_W}" height="${VIEW_H}" aria-label="Pet Row, a bustling street of pet shops" style="width:100%;height:100%;border-radius:14px;border:2px solid #ffd27a;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#b9a58c;cursor:pointer;display:block;touch-action:none"></canvas>
         <div data-modal role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(18,16,32,.97);border:2px solid #ffd27a;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
-      <div data-filters style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:6px"></div>
+      <div data-filters style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:6px"></div>
       <nav class="chips" aria-label="Pet shops" style="margin-top:5px;justify-content:center;max-width:860px;max-height:92px;overflow:auto;flex:none"></nav>
       <div data-prompt style="margin-top:4px;min-height:32px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none"></div>
     </div>`;
@@ -114,9 +114,10 @@ export function enterPetRow(o) {
   const start = plots.find((h) => h.slug === from);
   let px = start ? start.door.x : 380, py = start ? start.door.y + 14 : 210, dir = "down", step = 0;
   let petX = px - 26, petY = py + 8, activeIm = null, activeId = "";
-  let alive = true, raf = 0, last = performance.now(), walkTarget = null, camX = 0, skyMode = 0, filterCat = "all";
+  let alive = true, raf = 0, last = performance.now(), walkTarget = null, camX = 0, skyMode = 0, filterCat = "all", searchQ = "";
   const SKY_LABELS = ["🌙 Dusk", "✨ Night", "☀️ Sunny"];
   const keys = new Set();
+  const streetHearts = [];
 
   const isSolid = (x, y) =>
     x < 14 || x > streetW - 14 || y < 148 || y > 454 ||
@@ -168,10 +169,27 @@ export function enterPetRow(o) {
       ["mythic", "🐉 Mythic & Dino"],
       ["todo", "✨ Incomplete"],
     ];
-    filtersEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip${filterCat === k ? " on" : ""}" data-cat="${k}" style="font-size:11.5px;padding:3px 9px">${lbl}</button>`).join("");
+    filtersEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip${filterCat === k ? " on" : ""}" data-cat="${k}" style="font-size:11.5px;padding:3px 9px">${lbl}</button>`).join("")
+      + `<input type="search" data-search value="${esc(searchQ)}" placeholder="Search shops or pets…" aria-label="Search Pet Row shops or pets" style="padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:11.5px;width:155px;outline:none">`;
     filtersEl.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { filterCat = b.dataset.cat; renderShops(); }));
+    const sIn = filtersEl.querySelector("[data-search]");
+    if (sIn) sIn.oninput = (e) => {
+      searchQ = e.target.value;
+      const pos = sIn.selectionStart;
+      renderChipsOnly();
+      const cur = filtersEl.querySelector("[data-search]");
+      if (cur && pos != null) { cur.focus(); cur.setSelectionRange(pos, pos); }
+    };
+    renderChipsOnly();
+  }
 
+  function renderChipsOnly() {
+    const x = xs(), q = searchQ.trim().toLowerCase();
     const list = plots.filter((h) => {
+      if (q) {
+        const hitShop = h.name.toLowerCase().includes(q) || h.ids.some((id) => (species(id)?.[1] || "").toLowerCase().includes(q));
+        if (!hitShop) return false;
+      }
       if (filterCat === "all") return true;
       if (filterCat === "todo") {
         const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
@@ -179,11 +197,13 @@ export function enterPetRow(o) {
       }
       return h.cat === filterCat;
     });
-    chipsEl.innerHTML = list.map((h) => {
-      const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
-      const idx = plots.indexOf(h);
-      return `<button type="button" class="chip" data-shop="${idx}">${h.icon} ${esc(h.name)} <small style="opacity:.75">${have}/${h.ids.length}</small></button>`;
-    }).join("");
+    chipsEl.innerHTML = list.length
+      ? list.map((h) => {
+          const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
+          const idx = plots.indexOf(h);
+          return `<button type="button" class="chip" data-shop="${idx}">${h.icon} ${esc(h.name)} <small style="opacity:.75">${have}/${h.ids.length}</small></button>`;
+        }).join("")
+      : `<span class="muted" style="font-size:12px">No shops or pets match “${esc(searchQ)}”.</span>`;
     chipsEl.querySelectorAll("[data-shop]").forEach((b) => (b.onclick = () => visit(plots[+b.dataset.shop])));
   }
 
@@ -216,11 +236,21 @@ export function enterPetRow(o) {
     const pct = Math.round((have / Math.max(1, total)) * 100);
     const visits = Object.keys(pr.visited).length;
     const canStamp = visits >= 3 && !pr.stampDone;
+    const masteredCount = plots.filter((h) => {
+      const c = h.ids.filter((id) => !!x.pets?.[id]).length;
+      return c >= Math.ceil(h.ids.length * 0.25);
+    }).length;
+    const stipendMon = masteredCount * 10, stipendBells = masteredCount * 5;
+    const canStipend = masteredCount > 0 && pr.stipendDay !== today();
 
     openModal("🛂 Pet Row District Passport", `${have}/${total} total Pet Row friends (${pct}%) across ${shops.length} shops`, `
-      <div style="padding:10px 12px;border-radius:10px;background:rgba(255,210,122,.12);border:1px solid #ffd27a55;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="padding:10px 12px;border-radius:10px;background:rgba(255,210,122,.12);border:1px solid #ffd27a55;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <div><strong>📅 Daily Shop Stamp Rally (${Math.min(3, visits)}/3 shops visited today)</strong><div class="muted" style="font-size:12px">Step inside any 3 different Pet Row shops today for +120 mon &amp; +25 Snowbells!</div></div>
         <button type="button" class="btn btn-sm${canStamp ? " btn-accent" : ""}" id="pr-stamp" ${canStamp ? "" : "disabled"}>${pr.stampDone ? "Claimed ✓" : canStamp ? "Claim +120 mon!" : `${visits}/3 visited`}</button>
+      </div>
+      <div style="padding:10px 12px;border-radius:10px;background:rgba(127,224,255,.1);border:1px solid #7fe0ff44;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><strong>🏅 Daily Mastered-Shop Stipend (${masteredCount}/${shops.length} shops ≥25%)</strong><div class="muted" style="font-size:12px">Earn +10 mon &amp; +5 Snowbells per shop at 25%+ completion!</div></div>
+        <button type="button" class="btn btn-sm${canStipend ? " btn-accent" : ""}" id="pr-stipend" ${canStipend ? "" : "disabled"}>${pr.stipendDay === today() ? "Claimed ✓" : masteredCount ? `Claim +${stipendMon} mon!` : "Reach 25% in a shop"}</button>
       </div>
       <div style="display:grid;gap:7px;margin-bottom:14px">
         ${PASSPORT_MILESTONES.map((m) => {
@@ -244,6 +274,14 @@ export function enterPetRow(o) {
         pr.stampDone = 1; s.mon += 120; x.bells = (x.bells || 0) + 25;
         save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
         toast?.("Stamp Rally Complete! +120 mon & +25 Snowbells!");
+        openPassport();
+      };
+      const stB = el.querySelector("#pr-stipend");
+      if (stB) stB.onclick = () => {
+        if (!canStipend) return;
+        pr.stipendDay = today(); s.mon += stipendMon; x.bells = (x.bells || 0) + stipendBells;
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(`Mastered-Shop Stipend! +${stipendMon} mon & +${stipendBells} Snowbells!`);
         openPassport();
       };
       el.querySelectorAll("[data-pm]").forEach((b) => (b.onclick = () => {
@@ -641,8 +679,16 @@ export function enterPetRow(o) {
           dpr.pr.paws[pw.id] = 1;
           s.mon += 15;
           dpr.x.bells = (dpr.x.bells || 0) + 10;
-          save(); saveXmas(); refreshBar(); hud?.(); ping?.("blip");
-          toast?.(`🐾 Found Golden Pawprint (${Object.keys(dpr.pr.paws).length}/${PAWPRINTS.length})! +15 mon & +10 Snowbells!`);
+          const got = Object.keys(dpr.pr.paws).length;
+          if (got >= PAWPRINTS.length && !dpr.pr.pawBonus) {
+            dpr.pr.pawBonus = 1;
+            s.mon += 100;
+            dpr.x.bells += 40;
+            toast?.("🎉 All 6 Golden Pawprints found! Pet Row Parade Bonus: +100 mon & +40 Snowbells!");
+          } else {
+            toast?.(`🐾 Found Golden Pawprint (${got}/${PAWPRINTS.length})! +15 mon & +10 Snowbells!`);
+          }
+          save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
         }
       }
     }
