@@ -882,6 +882,7 @@ const ART = {
   poitou, valais, wensleydale, angora, buffalo, suri,
   falabella, racka, blackneck, yak,
   whitehighland, whitereindeer,
+  spottedpig: kunekune, minihorse: falabella, alpaca: suri,
 };
 const SIGNATURE = new Set(["shetland", "fjord", "falabella", "donkey", "poitou", "suffolk", "babydoll", "nigerian", "fainting", "blackneck", "kunekune", "mangalitsa", "highland", "beltie", "buffalo", "yak", "huacaya", "suri", "llama", "reindeer", "whitereindeer"]);
 

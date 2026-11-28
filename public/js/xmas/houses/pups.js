@@ -55,6 +55,9 @@ export default {
     ["pups_shibasesame", "Goma the Sesame Shiba", "chase", "trail", "#c9712f", "#faead0", "#33231c", "Canis lupus familiaris (Shiba Inu, sesame)", "Japan · the rarest classic Shiba coat", "Sprinkled with black-tipped fur and impossibly pleased about it."],
     ["pups_dachdapple", "Marble the Dapple", "chase", "snooze", "#6a3e28", "#d7924e", "#d9c3ae", "Canis lupus familiaris (long Dachshund, chocolate dapple)", "Germany · merle-patterned coat", "No two splotches match, and every one wants a tummy rub."],
     ["pups_puddlesprite", "Puddle Sprite Pup", "chase", "splash", "#6fd2f2", "#dcf8ff", "#2a8ed0", "Canis imaginarius (storybook)", "Rain puddles after a rainbow (storybook)", "Leaves tiny glowing paw prints that dry into sparkles."],
+    ["pups_pomsky", "Blue-Eyed Pomsky", "r", "trail", "#8c96a8", "#ffffff", "#6ac8ff", "Canis lupus familiaris (Pomeranian × Husky)", "USA · fox-faced mini husky", "Looks like a pocket-sized wolf cub with bright sky-blue eyes."],
+    ["pups_keeshond", "Fluffy Keeshond", "e", "splash", "#b4b8c4", "#eef0f6", "#2c2e38", "Canis lupus familiaris (Keeshond)", "Netherlands · spectacles markings & lion mane", "Wears neat dark 'spectacles' around bright smiling eyes."],
+    ["pups_borzoi", "Silken Borzoi", "r", "snooze", "#f8f4ec", "#ffffff", "#c89048", "Canis lupus familiaris (Borzoi)", "Russia · silky sighthound", "Lounges dramatically across two cushions at once."],
   ],
   behaviours: {
     pups_shiba: ["Shiba scream", "Mention a Bath!", "Shiba Inu are known for a dramatic high-pitched scream when they are upset or wildly excited."],

@@ -47,6 +47,9 @@ export default {
     ["amber_archaeopteryx", "Archaeopteryx", "chase", "ridge", "#2c2a36", "#e8e0d0", "#4a78c8", "Archaeopteryx lithographica", "Late Jurassic · Germany", "Part dinosaur, part bird, and entirely pleased about it."],
     ["amber_anchiornis", "Anchiornis", "chase", "ridge", "#34343c", "#f0ece4", "#d85428", "Anchiornis huxleyi", "Late Jurassic · China", "Flashes a rusty crest above black-and-white wing stripes."],
     ["amber_borealopelta", "Borealopelta", "chase", "fern", "#a8502c", "#f0c898", "#38201c", "Borealopelta markmitchelli", "Early Cretaceous · Alberta", "So beautifully preserved that its own colours left clues."],
+    ["amber_diplodocus", "Baby Diplodocus", "r", "fern", "#7c9468", "#d8e0b8", "#485838", "Diplodocus carnegii", "Late Jurassic · North America", "Cranes a long, gentle neck to nibble the highest fern fronds."],
+    ["amber_carnotaurus", "Pocket Carnotaurus", "e", "ridge", "#a84434", "#f4cbb8", "#3a1c18", "Carnotaurus sastrei", "Late Cretaceous · Patagonia", "Waves two comically tiny arms while sprinting down the ridge."],
+    ["amber_iguanodon", "Thumb-Spike Iguanodon", "r", "fern", "#6c8c58", "#d8e6c4", "#b87838", "Iguanodon bernissartensis", "Early Cretaceous · Belgium & England", "Gives a cheerful thumbs-up to every fern-snack visitor."],
   ],
   behaviours: {
     amber_compsognathus: ["Lizard chase", "Chase!", "One Compsognathus skeleton has a small lizard preserved in its belly, so it was quick enough to catch them."],

@@ -48,6 +48,9 @@ export default {
     ["glow_rubber_ducky", "Rubber Ducky Isopod", "e", "logs", "#5c4c48", "#ffd22e", "#f29a14", "Cubaris sp. 'Rubber Ducky'", "Limestone habitats of Thailand; not yet formally named", "Has a duckling's face and a woodlouse's love of damp bark."],
     ["glow_millipede", "Giant African Millipede", "c", "logs", "#3a2620", "#80503a", "#c4623a", "Archispirostreptus gigas", "East Africa", "Strolls with hundreds of legs and never once trips."],
     ["glow_grove_snail", "Grove Snail (Mollusc)", "c", "logs", "#f2cc42", "#e4c8a4", "#6a3a22", "Cepaea nemoralis", "Western and central Europe; a mollusc, not an insect", "The garden's one mollusc, taking everything at a comfortable glide."],
+    ["glow_luna_green", "Emerald Luna Moth", "e", "nectar", "#9ae89e", "#e8ffe6", "#c4749a", "Actias luna", "North America · pale lime silk tails", "Drifts past the glasshouse lamps trailing twisted ribbon tails."],
+    ["glow_clickbeetle", "Bioluminescent Click Beetle", "r", "nectar", "#4a3c34", "#ffe45c", "#a8ff78", "Pyrophorus noctilucus", "Americas · twin emerald headlights", "Blinks two bright green lanterns on its thorax and clicks into the air."],
+    ["glow_ladybug", "Seven-Spot Ladybird", "c", "nectar", "#e03830", "#fff4ec", "#1e1a20", "Coccinella septempunctata", "Eurasia & gardens · lucky red dome", "Climbs straight to the tip of your finger before opening its wings."],
   ],
   behaviours: {
     glow_monarch: ["Nectar sip", "Offer a flower!", "A monarch uncoils its straw-like proboscis to drink nectar, then curls it back into a neat spiral."],

@@ -1,49 +1,390 @@
-// Pet Row: a lantern-lit street of pet-house storefronts. Walk to a door (or tap it) to go inside.
-import { esc } from "../util.js";
-import { petUrl } from "../xmas/art.js";
-import { xs, loadXmas } from "../xmas/core.js";
+// Pet Row: a bustling lantern-lit promenade of 16+ pet-house storefronts, roaming pets,
+// Wishing Fountain, District Passport, Pet Salon, Talent Stage, and Treat Bakery Cart.
+import { esc, today } from "../util.js";
+import { petUrl, petSvg } from "../xmas/art.js";
+import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
+import { species } from "../xmas/data.js";
 
-// Two rows of shopfronts, each facing its own lane. The street grows sideways as shops are added and the
-// view follows the fox; every gap between columns joins the two lanes.
-const SHOP_W = 168, SHOP_H = 132, PITCH = 212, LEFT = 34;
-const ROW_TOP = [10, 232];
-const VIEW_W = 760;
+const SHOP_W = 168, SHOP_H = 132, PITCH = 212, LEFT = 40;
+const ROW_TOP = [12, 272];
+const VIEW_W = 780, VIEW_H = 470;
+
+const CAT_MAP = {
+  cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry",
+  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic",
+  birdhouse: "avian", reptilehouse: "reptile", grotto: "reptile", glow: "reptile",
+  amber: "mythic", mythic: "mythic",
+};
+
+const PASSPORT_MILESTONES = [
+  { id: "p10",  need: 10,  label: "🐾 Street Stroller (10 friends)",      mon: 80,  bells: 25 },
+  { id: "p25",  need: 25,  label: "🏮 Lantern Friend (25 friends)",       mon: 150, bells: 45 },
+  { id: "p50",  need: 50,  label: "🎀 Promenade Regular (50 friends)",    mon: 260, bells: 80 },
+  { id: "p100", need: 100, label: "👑 Pet Row Patron (100 friends)",      mon: 480, bells: 150 },
+  { id: "p160", need: 160, label: "🌟 Menagerie Archivist (160 friends)", mon: 750, bells: 240 },
+  { id: "p240", need: 240, label: "💎 Grand Pet Sovereign (240 friends)", mon: 1200, bells: 400 },
+];
+
+const TREATS = [
+  { id: "biscuit", name: "Honey Biscuit",   icon: "🍪", cost: 12, xp: 14, joy: 18, bells: 6 },
+  { id: "tart",    name: "Star-Berry Tart", icon: "🍓", cost: 20, xp: 24, joy: 28, bells: 10 },
+  { id: "kelp",    name: "Moon-Kelp Chew",  icon: "🌿", cost: 28, xp: 34, joy: 35, bells: 15 },
+  { id: "milk",    name: "Yuzu Cream Milk", icon: "🥛", cost: 35, xp: 44, joy: 45, bells: 20 },
+  { id: "truffle", name: "Royal Truffle",   icon: "🍄", cost: 50, xp: 68, joy: 60, bells: 32 },
+];
 
 export function enterPetRow(o) {
-  const { root, s, drawFox, fur, tailsN, ping, onLeave, onVisit, shops, from } = o;
+  const { root, s, drawFox, fur, tailsN, toast, ping, save, hud, onLeave, onVisit, shops, from } = o;
+
   const box = document.createElement("div");
   box.className = "rm rm-explore";
   box.tabIndex = -1;
   box.innerHTML = `
-    <div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at top,#34305c,#100e1e);padding:12px;box-sizing:border-box;overflow:auto">
-      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:820px;margin-bottom:8px;color:#fff;gap:8px;flex-wrap:wrap">
-        <strong style="font-size:15px">🏮 Pet Row</strong>
-        <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
+    <div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at top,#34305c,#100e1e);padding:10px;box-sizing:border-box;overflow:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:860px;margin-bottom:6px;color:#fff;gap:6px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:15px">🏮 Pet Row Promenade</strong>
+          <span class="pill" data-total></span>
+          <span class="pill" data-mon></span>
+          <span class="pill" data-bells></span>
+        </div>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-accent" data-kiosk="passport">🛂 Passport</button>
+          <button type="button" class="btn btn-sm" data-kiosk="fountain">⛲ Fountain</button>
+          <button type="button" class="btn btn-sm" data-kiosk="salon">🎀 Salon</button>
+          <button type="button" class="btn btn-sm" data-kiosk="stage">🏆 Talent</button>
+          <button type="button" class="btn btn-sm" data-kiosk="bakery">🥐 Treats</button>
+          <button type="button" class="btn btn-sm" data-sky>🌙 Dusk</button>
+          <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
+        </div>
       </div>
-      <div style="position:relative;width:100%;max-width:820px;aspect-ratio:760/460">
-        <canvas width="760" height="460" aria-label="Pet Row, a street of pet shops" style="width:100%;height:100%;border-radius:14px;border:2px solid #ffd27a;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#b9a58c;cursor:pointer;display:block;touch-action:none"></canvas>
+      <div style="position:relative;width:100%;max-width:860px;aspect-ratio:${VIEW_W}/${VIEW_H}">
+        <canvas width="${VIEW_W}" height="${VIEW_H}" aria-label="Pet Row, a bustling street of pet shops" style="width:100%;height:100%;border-radius:14px;border:2px solid #ffd27a;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#b9a58c;cursor:pointer;display:block;touch-action:none"></canvas>
+        <div data-modal role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(18,16,32,.97);border:2px solid #ffd27a;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
-      <nav class="chips" aria-label="Pet shops" style="margin-top:8px;justify-content:center">${shops.map((h, i) => `<button type="button" class="chip" data-shop="${i}">${h.icon} ${esc(h.name)}</button>`).join("")}</nav>
-      <div data-prompt style="margin-top:6px;min-height:36px;display:flex;align-items:center;justify-content:center;color:#fff"></div>
+      <div data-filters style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:6px"></div>
+      <nav class="chips" aria-label="Pet shops" style="margin-top:5px;justify-content:center;max-width:860px;max-height:76px;overflow:auto"></nav>
+      <div data-prompt style="margin-top:4px;min-height:34px;display:flex;align-items:center;justify-content:center;color:#fff"></div>
     </div>`;
   root.appendChild(box);
 
-  const cv = box.querySelector("canvas"), g = cv.getContext("2d"), promptEl = box.querySelector("[data-prompt]");
+  const $ = (sel) => box.querySelector(sel);
+  const cv = $("canvas"), g = cv.getContext("2d"), promptEl = $("[data-prompt]"), modalEl = $("[data-modal]");
+  const chipsEl = $("nav.chips"), filtersEl = $("[data-filters]");
+
   const cols = Math.max(4, Math.ceil(shops.length / 2));
   const streetW = Math.max(VIEW_W, LEFT * 2 + (cols - 1) * PITCH + SHOP_W);
   const plots = shops.map((h, i) => {
-    // Fill column by column so neighbouring entries stand face to face across the street.
     const x = LEFT + Math.floor(i / 2) * PITCH, y = ROW_TOP[i % 2];
     const sprites = h.show.slice(0, 2).map((id) => { const im = new Image(); im.src = petUrl(id, 1, "happy"); return im; });
-    return { ...h, x, y, door: { x: x + SHOP_W / 2, y: y + SHOP_H + 12 }, sprites };
+    return { ...h, x, y, cat: CAT_MAP[h.slug] || "furry", door: { x: x + SHOP_W / 2, y: y + SHOP_H + 12 }, sprites };
   });
-  // Come back out of the same door you went in by.
+
+  // 5 interactive street kiosks placed along the wide central promenade
+  const KIOSKS = [
+    { id: "passport", x: 160, y: 204, icon: "🛂", label: "Pet Row Passport & Stamps", col: "#ffd27a" },
+    { id: "fountain", x: 460, y: 204, icon: "⛲", label: "Wishing Fountain", col: "#7fe0ff" },
+    { id: "salon",    x: 780, y: 204, icon: "🎀", label: "Pet Salon & Grooming", col: "#ff9ed0" },
+    { id: "stage",    x: 1120, y: 204, icon: "🏆", label: "Pet Talent Stage", col: "#ffb84d" },
+    { id: "bakery",   x: 1460, y: 204, icon: "🥐", label: "Treat Bakery Cart", col: "#a8f08a" },
+  ];
+
+  // Ambient strolling pets on the promenade
+  const AMBIENT_IDS = ["cats_ginger", "pups_corgi", "fx_fennec", "tu_otter", "po_capybara", "my_kodama"];
+  const roamers = AMBIENT_IDS.map((id, i) => {
+    const im = new Image(); im.src = petUrl(id, 1, "happy");
+    return { id, im, x: 120 + i * 260, y: 185 + (i % 2) * 40, dir: i % 2 ? 1 : -1, spd: 22 + (i % 3) * 8 };
+  });
+
   const start = plots.find((h) => h.slug === from);
-  let px = start ? start.door.x : 380, py = start ? start.door.y + 14 : 190, dir = "down", step = 0, alive = true, raf = 0, last = performance.now();
-  let walkTarget = null, camX = 0;
+  let px = start ? start.door.x : 380, py = start ? start.door.y + 14 : 210, dir = "down", step = 0;
+  let petX = px - 26, petY = py + 8, activeIm = null, activeId = "";
+  let alive = true, raf = 0, last = performance.now(), walkTarget = null, camX = 0, skyMode = 0, filterCat = "all";
+  const SKY_LABELS = ["🌙 Dusk", "✨ Night", "☀️ Sunny"];
   const keys = new Set();
 
-  const isSolid = (x, y) => x < 14 || x > streetW - 14 || y < 150 || y > 446 || plots.some((h) => x > h.x - 6 && x < h.x + SHOP_W + 6 && y > h.y - 6 && y < h.y + SHOP_H + 4);
+  const isSolid = (x, y) =>
+    x < 14 || x > streetW - 14 || y < 148 || y > 454 ||
+    plots.some((h) => x > h.x - 6 && x < h.x + SHOP_W + 6 && y > h.y - 6 && y < h.y + SHOP_H + 4);
+
+  function ensurePR() {
+    const x = xs();
+    if (!x) return null;
+    const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0, milestones: {}, showsDay: "", shows: 0 });
+    if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
+    if (pr.showsDay !== today()) { pr.showsDay = today(); pr.shows = 0; }
+    pr.milestones ||= {};
+    return { x, pr };
+  }
+
+  function totalProgress() {
+    const x = xs();
+    let have = 0, total = 0;
+    for (const h of shops) {
+      total += h.ids.length;
+      if (x?.pets) have += h.ids.filter((id) => !!x.pets[id]).length;
+    }
+    return { have, total };
+  }
+
+  function refreshBar() {
+    const x = xs();
+    const { have, total } = totalProgress();
+    $("[data-total]").textContent = `🐾 ${have}/${total} friends`;
+    $("[data-mon]").textContent = `🪙 ${Number(s.mon || 0).toLocaleString()} mon`;
+    $("[data-bells]").textContent = `🔔 ${Number(x?.bells || 0).toLocaleString()} Bells`;
+    if (x?.active && x.active !== activeId) {
+      activeId = x.active;
+      activeIm = new Image();
+      activeIm.src = petUrl(activeId, x.pets?.[activeId]?.stage || 1, "happy");
+    }
+    renderShops();
+  }
+
+  function renderShops() {
+    const x = xs();
+    const cats = [
+      ["all", `All (${shops.length})`],
+      ["furry", "🐾 Furry"],
+      ["aquatic", "🌊 Aquatic"],
+      ["reptile", "🦎 Reptile & Bug"],
+      ["avian", "🐦 Birds"],
+      ["mythic", "🐉 Mythic & Dino"],
+      ["todo", "✨ Incomplete"],
+    ];
+    filtersEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip${filterCat === k ? " on" : ""}" data-cat="${k}" style="font-size:11.5px;padding:3px 9px">${lbl}</button>`).join("");
+    filtersEl.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { filterCat = b.dataset.cat; renderShops(); }));
+
+    const list = plots.filter((h) => {
+      if (filterCat === "all") return true;
+      if (filterCat === "todo") {
+        const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
+        return have < h.ids.length;
+      }
+      return h.cat === filterCat;
+    });
+    chipsEl.innerHTML = list.map((h) => {
+      const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
+      const idx = plots.indexOf(h);
+      return `<button type="button" class="chip" data-shop="${idx}">${h.icon} ${esc(h.name)} <small style="opacity:.75">${have}/${h.ids.length}</small></button>`;
+    }).join("");
+    chipsEl.querySelectorAll("[data-shop]").forEach((b) => (b.onclick = () => visit(plots[+b.dataset.shop])));
+  }
+
+  function closeModal() {
+    modalEl.hidden = true;
+    modalEl.innerHTML = "";
+    box.focus({ preventScroll: true });
+  }
+
+  function openModal(title, sub, body, bind) {
+    keys.clear();
+    walkTarget = null;
+    modalEl.hidden = false;
+    modalEl.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <div><h2 style="margin:0;font-size:19px">${title}</h2>${sub ? `<small class="muted">${sub}</small>` : ""}</div>
+        <button type="button" class="btn btn-sm" data-close>Close</button>
+      </div>
+      ${body}`;
+    modalEl.scrollTop = 0;
+    modalEl.querySelector("[data-close]").onclick = closeModal;
+    bind?.(modalEl);
+  }
+
+  function openPassport() {
+    const d = ensurePR();
+    if (!d) return toast?.("Loading Pet Row data...");
+    const { x, pr } = d;
+    const { have, total } = totalProgress();
+    const pct = Math.round((have / Math.max(1, total)) * 100);
+    const visits = Object.keys(pr.visited).length;
+    const canStamp = visits >= 3 && !pr.stampDone;
+
+    openModal("🛂 Pet Row District Passport", `${have}/${total} total Pet Row friends (${pct}%) across ${shops.length} shops`, `
+      <div style="padding:10px 12px;border-radius:10px;background:rgba(255,210,122,.12);border:1px solid #ffd27a55;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><strong>📅 Daily Shop Stamp Rally (${Math.min(3, visits)}/3 shops visited today)</strong><div class="muted" style="font-size:12px">Step inside any 3 different Pet Row shops today for +120 mon &amp; +25 Snowbells!</div></div>
+        <button type="button" class="btn btn-sm${canStamp ? " btn-accent" : ""}" id="pr-stamp" ${canStamp ? "" : "disabled"}>${pr.stampDone ? "Claimed ✓" : canStamp ? "Claim +120 mon!" : `${visits}/3 visited`}</button>
+      </div>
+      <div style="display:grid;gap:7px;margin-bottom:14px">
+        ${PASSPORT_MILESTONES.map((m) => {
+          const got = !!pr.milestones[m.id], can = have >= m.need && !got;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)">
+            <div><strong>${m.label}</strong><div class="muted" style="font-size:12px">+${m.mon} mon &amp; +${m.bells} Snowbells</div></div>
+            <button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-pm="${m.id}" ${can ? "" : "disabled"}>${got ? "Claimed ✓" : have >= m.need ? "Claim!" : `${have}/${m.need}`}</button>
+          </div>`;
+        }).join("")}
+      </div>
+      <h3 style="margin:0 0 8px;font-size:14px">All ${shops.length} Shops</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:7px">
+        ${plots.map((h) => {
+          const c = h.ids.filter((id) => !!x.pets?.[id]).length;
+          return `<button type="button" class="btn" data-jump="${h.slug}" style="justify-content:space-between;text-align:left;padding:8px 10px;height:auto"><span>${h.icon} ${esc(h.name)}</span><strong>${c}/${h.ids.length}</strong></button>`;
+        }).join("")}
+      </div>`, (el) => {
+      const sb = el.querySelector("#pr-stamp");
+      if (sb) sb.onclick = () => {
+        if (pr.stampDone || visits < 3) return;
+        pr.stampDone = 1; s.mon += 120; x.bells = (x.bells || 0) + 25;
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.("Stamp Rally Complete! +120 mon & +25 Snowbells!");
+        openPassport();
+      };
+      el.querySelectorAll("[data-pm]").forEach((b) => (b.onclick = () => {
+        const m = PASSPORT_MILESTONES.find((q) => q.id === b.dataset.pm);
+        if (!m || pr.milestones[m.id] || have < m.need) return;
+        pr.milestones[m.id] = 1; s.mon += m.mon; x.bells = (x.bells || 0) + m.bells;
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(`${m.label} claimed! +${m.mon} mon & +${m.bells} Snowbells!`);
+        openPassport();
+      }));
+      el.querySelectorAll("[data-jump]").forEach((b) => (b.onclick = () => visit({ slug: b.dataset.jump })));
+    });
+  }
+
+  function openFountain() {
+    const d = ensurePR();
+    if (!d) return;
+    const { x, pr } = d;
+    const used = pr.fountainDay === today();
+    openModal("⛲ Pet Row Wishing Fountain", "Toss 10 mon once a day for Snowbells, lucky mon, or Pet XP!", `
+      <div style="text-align:center;padding:16px">
+        <div style="font-size:54px;margin-bottom:8px">⛲✨</div>
+        <p class="muted" style="max-width:340px;margin:0 auto 14px">The golden fox-and-koi fountain shimmers in the middle of Pet Row. Make a daily wish!</p>
+        <button type="button" class="btn btn-accent" id="pr-wish" ${used || (s.mon || 0) < 10 ? "disabled" : ""}>${used ? "Wished today ✓" : "Toss 10 mon & Make a Wish"}</button>
+      </div>`, (el) => {
+      el.querySelector("#pr-wish").onclick = () => {
+        if (pr.fountainDay === today() || (s.mon || 0) < 10) return;
+        pr.fountainDay = today();
+        s.mon -= 10;
+        const roll = Math.random();
+        let msg = "";
+        if (roll < 0.35) {
+          const b = 20 + Math.floor(Math.random() * 25);
+          x.bells = (x.bells || 0) + b;
+          msg = `The water sparkles! +${b} Snowbells!`;
+        } else if (roll < 0.7) {
+          const m = 35 + Math.floor(Math.random() * 45);
+          s.mon += m;
+          msg = `Golden koi ripple! Found +${m} mon!`;
+        } else {
+          x.bells = (x.bells || 0) + 18;
+          if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 35;
+          msg = `Fountain blessing! +18 Snowbells & +35 Active Pet XP!`;
+        }
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(msg);
+        openFountain();
+      };
+    });
+  }
+
+  function openSalon() {
+    const d = ensurePR();
+    if (!d) return;
+    const { x, pr } = d;
+    const pet = x.active && x.pets?.[x.active];
+    const sp = pet ? species(x.active) : null;
+    const services = [
+      { id: "bath", name: "🫧 Sparkle Bubble Bath (Free 1×/day)", cost: 0, xp: 20, bells: 10, freeDaily: true },
+      { id: "ribbon", name: "🎀 Silk Bow & Groom", cost: 15, xp: 32, bells: 16 },
+      { id: "royal", name: "👑 Royal Velvet Brushing", cost: 28, xp: 55, bells: 28 },
+    ];
+    openModal("🎀 Pet Row Salon & Grooming", pet ? `Pampering ${esc(pet.name || sp[1])}` : "Set an active pet in Winterfest Pets to groom!", `
+      ${pet ? `<div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:12px">
+        <div>${petSvg(x.active, pet.stage || 1, "love", { size: 92 })}</div>
+        <div><strong>${esc(pet.name || sp[1])}</strong><div class="muted">Joy: ${pet.joy || 0}% · XP: ${pet.xp || 0}</div></div>
+      </div>` : `<p class="muted" style="text-align:center">No active pet selected yet!</p>`}
+      <div style="display:grid;gap:8px">
+        ${services.map((sv) => {
+          const dis = !pet || (sv.freeDaily && pr.salonDay === today()) || (s.mon || 0) < sv.cost;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)">
+            <div><strong>${sv.name}</strong><div class="muted" style="font-size:12px">+${sv.xp} Pet XP · +${sv.bells} Snowbells · 100% Joy</div></div>
+            <button type="button" class="btn btn-sm btn-accent" data-sv="${sv.id}" ${dis ? "disabled" : ""}>${sv.cost ? `${sv.cost} mon` : (pr.salonDay === today() ? "Used ✓" : "Free")}</button>
+          </div>`;
+        }).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-sv]").forEach((b) => (b.onclick = () => {
+        const sv = services.find((q) => q.id === b.dataset.sv);
+        if (!sv || !pet || (sv.freeDaily && pr.salonDay === today()) || (s.mon || 0) < sv.cost) return;
+        if (sv.freeDaily) pr.salonDay = today();
+        if (sv.cost) s.mon -= sv.cost;
+        pet.joy = 100; pet.hunger = Math.min(100, (pet.hunger || 0) + 25);
+        pet.xp = (pet.xp || 0) + sv.xp;
+        x.bells = (x.bells || 0) + sv.bells;
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(`${pet.name || sp[1]} is sparkling! +${sv.xp} XP & +${sv.bells} Snowbells!`);
+        openSalon();
+      }));
+    });
+  }
+
+  function openStage() {
+    const d = ensurePR();
+    if (!d) return;
+    const { x, pr } = d;
+    const pet = x.active && x.pets?.[x.active];
+    const sp = pet ? species(x.active) : null;
+    const left = Math.max(0, 3 - (pr.shows || 0));
+    const events = [
+      { id: "agility", name: "🌀 Agility Hoop Dash", base: 28 },
+      { id: "pose",    name: "✨ Cutest Pose Contest", base: 34 },
+      { id: "trick",   name: "🎩 Clever Trick Showcase", base: 42 },
+      { id: "finale",  name: "🌟 Starlight Grand Finale", base: 55 },
+    ];
+    openModal("🏆 Pet Row Talent Stage", `${left}/3 rewarded shows left today`, `
+      ${pet ? `<div style="text-align:center;margin-bottom:10px">${petSvg(x.active, pet.stage || 1, "happy", { size: 84 })}<div><strong>${esc(pet.name || sp[1])}</strong> (Stage ${pet.stage || 1})</div></div>`
+        : `<p class="muted" style="text-align:center">Pick an active pet first in Winterfest → Pets!</p>`}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px">
+        ${events.map((ev) => `<button type="button" class="btn btn-accent" data-ev="${ev.id}" ${!pet || !left ? "disabled" : ""} style="height:auto;padding:12px;flex-direction:column;gap:4px">
+          <strong>${ev.name}</strong><small style="opacity:.85">Perform for mon &amp; Bells</small>
+        </button>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-ev]").forEach((b) => (b.onclick = () => {
+        const ev = events.find((q) => q.id === b.dataset.ev);
+        if (!ev || !pet || !left) return;
+        pr.shows = (pr.shows || 0) + 1;
+        const rarBonus = { c: 0, r: 8, e: 16, l: 28 }[sp[2]] || 6;
+        const pay = ev.base + (pet.stage || 1) * 10 + rarBonus + Math.floor(Math.random() * 18);
+        const bells = 12 + Math.floor(pay / 4);
+        s.mon += pay; x.bells = (x.bells || 0) + bells;
+        pet.xp = (pet.xp || 0) + 25;
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(`Standing ovation for ${pet.name || sp[1]}! +${pay} mon, +${bells} Snowbells & +25 XP!`);
+        openStage();
+      }));
+    });
+  }
+
+  function openBakery() {
+    const d = ensurePR();
+    if (!d) return;
+    const { x } = d;
+    const pet = x.active && x.pets?.[x.active];
+    const sp = pet ? species(x.active) : null;
+    openModal("🥐 Pet Row Treat Bakery Cart", pet ? `Feeding ${esc(pet.name || sp[1])}` : "Select an active pet to feed treats!", `
+      <div style="display:grid;gap:8px">
+        ${TREATS.map((tr) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)">
+          <div><strong>${tr.icon} ${tr.name}</strong><div class="muted" style="font-size:12px">+${tr.xp} Pet XP · +${tr.joy}% Joy · +${tr.bells} Snowbells</div></div>
+          <button type="button" class="btn btn-sm btn-accent" data-tr="${tr.id}" ${!pet || (s.mon || 0) < tr.cost ? "disabled" : ""}>${tr.cost} mon</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-tr]").forEach((b) => (b.onclick = () => {
+        const tr = TREATS.find((q) => q.id === b.dataset.tr);
+        if (!tr || !pet || (s.mon || 0) < tr.cost) return;
+        s.mon -= tr.cost;
+        pet.xp = (pet.xp || 0) + tr.xp;
+        pet.joy = Math.min(100, (pet.joy || 0) + tr.joy);
+        pet.hunger = Math.min(100, (pet.hunger || 0) + tr.joy);
+        x.bells = (x.bells || 0) + tr.bells;
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("blip");
+        toast?.(`Yum! Fed ${pet.name || sp[1]} a ${tr.name} (+${tr.xp} XP, +${tr.bells} Snowbells)!`);
+        openBakery();
+      }));
+    });
+  }
+
+  const KIOSK_OPEN = { passport: openPassport, fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery };
 
   const leave = () => {
     if (!alive) return;
@@ -60,29 +401,49 @@ export function enterPetRow(o) {
     onVisit(h.slug);
   };
 
-  box.querySelector("[data-out]").onclick = leave;
-  box.querySelectorAll("[data-shop]").forEach((b) => (b.onclick = () => visit(plots[+b.dataset.shop])));
+  $("[data-out]").onclick = leave;
+  $("[data-sky]").onclick = (e) => { skyMode = (skyMode + 1) % 3; e.currentTarget.textContent = SKY_LABELS[skyMode]; };
+  box.querySelectorAll("[data-kiosk]").forEach((b) => (b.onclick = () => KIOSK_OPEN[b.dataset.kiosk]?.()));
+
   cv.addEventListener("pointerdown", (e) => {
+    if (!modalEl.hidden) return;
     const r = cv.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * VIEW_W + camX, y = ((e.clientY - r.top) / r.height) * 460;
+    const x = ((e.clientX - r.left) / r.width) * VIEW_W + camX, y = ((e.clientY - r.top) / r.height) * VIEW_H;
+    const k = KIOSKS.find((q) => Math.hypot(q.x - x, q.y - y) < 28);
+    if (k) return KIOSK_OPEN[k.id]?.();
     const shop = plots.find((h) => x > h.x && x < h.x + SHOP_W && y > h.y && y < h.y + SHOP_H);
-    // Tapping a shopfront goes straight in; tapping the street walks there.
     if (shop) return visit(shop);
-    walkTarget = { x: Math.max(20, Math.min(streetW - 20, x)), y: Math.max(154, Math.min(442, y)) };
+    walkTarget = { x: Math.max(20, Math.min(streetW - 20, x)), y: Math.max(152, Math.min(450, y)) };
   });
 
-  const near = () => plots.find((h) => Math.hypot(h.door.x - px, h.door.y - py) < 40);
+  const near = () => {
+    const k = KIOSKS.find((q) => Math.hypot(q.x - px, q.y - py) < 42);
+    if (k) return { type: "kiosk", ...k };
+    const h = plots.find((q) => Math.hypot(q.door.x - px, q.door.y - py) < 42);
+    if (h) return { type: "shop", ...h };
+    return null;
+  };
+
   const onKey = (e) => {
     if (!alive || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === "tab") return;
     e.stopPropagation();
-    if (k === "escape") { e.preventDefault(); leave(); return; }
+    if (k === "escape") {
+      e.preventDefault();
+      if (!modalEl.hidden) closeModal();
+      else leave();
+      return;
+    }
+    if (!modalEl.hidden) return;
     if (k === "e" || k === " " || k === "enter") {
       if (k !== "e" && e.target.closest?.("button")) return;
       e.preventDefault();
-      const h = near();
-      if (h && !e.repeat) visit(h);
+      const hit = near();
+      if (hit && !e.repeat) {
+        if (hit.type === "kiosk") KIOSK_OPEN[hit.id]?.();
+        else visit(hit);
+      }
       return;
     }
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
@@ -94,7 +455,9 @@ export function enterPetRow(o) {
   const onUp = (e) => keys.delete(e.key.toLowerCase());
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onUp, true);
-  loadXmas().catch(() => {});
+
+  loadXmas().then(() => { if (alive) refreshBar(); }).catch(() => {});
+  refreshBar();
   box.focus({ preventScroll: true });
 
   function pill(x, y, w, h, fill, stroke, r = 6) {
@@ -114,13 +477,11 @@ export function enterPetRow(o) {
   function drawShop(h, now) {
     const { x, y } = h;
     pill(x + 6, y + 34, SHOP_W - 12, SHOP_H - 34, h.front, "rgba(0,0,0,.3)", [4, 4, 2, 2]);
-    // Scalloped awning roof
     pill(x, y + 10, SHOP_W, 30, h.roof, h.accent, [18, 18, 2, 2]);
     g.fillStyle = h.roof;
     for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(x + 12 + i * 24, y + 40, 12, 0, Math.PI); g.fill(); }
     pill(x + 10, y, SHOP_W - 20, 24, "rgba(24,18,38,.94)", h.accent, 8);
     label(`${h.icon} ${h.name}`, x + SHOP_W / 2, y + 16, "#fff", "700 11px system-ui", SHOP_W - 30);
-    // Two lit windows with residents, and the door
     [x + 14, x + SHOP_W - 64].forEach((wx, i) => {
       pill(wx, y + 60, 50, 50, "#fff2c8", h.accent, [22, 22, 4, 4]);
       const im = h.sprites[i];
@@ -131,8 +492,18 @@ export function enterPetRow(o) {
     g.beginPath(); g.arc(x + SHOP_W / 2 + 9, y + 106, 2.5, 0, 7); g.fill();
     const have = h.ids.filter((id) => !!xs()?.pets?.[id]).length;
     pill(x + SHOP_W / 2 - 24, y + 47, 48, 16, "rgba(24,18,38,.85)", null, 8);
-    label(`${have}/${h.ids.length}`, x + SHOP_W / 2, y + 58, "#ffe896");
+    label(`${have}/${h.ids.length}`, x + SHOP_W / 2, y + 58, have === h.ids.length ? "#8cff98" : "#ffe896");
     pill(x + SHOP_W / 2 - 20, y + SHOP_H, 40, 8, "#8a3632", null, 2);
+  }
+
+  function drawKiosk(k, now) {
+    const b = Math.sin(now / 420 + k.x) * 2;
+    g.fillStyle = "rgba(0,0,0,.22)";
+    g.beginPath(); g.ellipse(k.x, k.y + 14, 22, 8, 0, 0, 7); g.fill();
+    pill(k.x - 18, k.y - 22 + b, 36, 32, "#241d3a", k.col, 10);
+    label(k.icon, k.x, k.y - 1 + b, "#fff", "18px system-ui");
+    pill(k.x - 42, k.y + 16, 84, 15, "rgba(20,16,32,.86)", null, 6);
+    label(k.label.split(" ")[0] + " " + (k.label.split(" ")[1] || ""), k.x, k.y + 27, k.col, "700 9.5px system-ui", 80);
   }
 
   const frame = (now) => {
@@ -149,7 +520,7 @@ export function enterPetRow(o) {
     }
     const moving = !!(ax || ay);
     if (moving) {
-      const m = Math.hypot(ax, ay), nx = px + (ax / m) * 220 * dt, ny = py + (ay / m) * 220 * dt;
+      const m = Math.hypot(ax, ay), nx = px + (ax / m) * 230 * dt, ny = py + (ay / m) * 230 * dt;
       let went = false;
       if (!isSolid(nx, py)) { px = nx; went = true; }
       if (!isSolid(px, ny)) { py = ny; went = true; }
@@ -158,39 +529,95 @@ export function enterPetRow(o) {
       step += dt * 12;
     }
 
+    petX += (px - 28 - petX) * Math.min(1, dt * 6);
+    petY += (py + 6 - petY) * Math.min(1, dt * 6);
+    for (const r of roamers) {
+      r.x += r.dir * r.spd * dt;
+      if (r.x < 60) r.dir = 1;
+      if (r.x > streetW - 60) r.dir = -1;
+    }
+
     camX = Math.max(0, Math.min(streetW - VIEW_W, px - VIEW_W / 2));
     g.save();
     g.translate(-Math.round(camX), 0);
-    // Cobbled street
-    g.fillStyle = "#b9a58c";
-    g.fillRect(0, 0, streetW, 460);
-    g.fillStyle = "rgba(90,70,56,.16)";
-    for (let ty = 0; ty < 460; ty += 18) for (let tx = (ty / 18) % 2 ? -12 : 0; tx < streetW; tx += 26) { g.beginPath(); g.roundRect(tx + 1, ty + 1, 23, 15, 6); g.fill(); }
-    // Lantern strings across the middle
+
+    // Cobblestone avenue + sidewalks + flower planters
+    g.fillStyle = skyMode === 2 ? "#cdb89c" : skyMode === 1 ? "#6f6478" : "#b9a58c";
+    g.fillRect(0, 0, streetW, VIEW_H);
+    g.fillStyle = "rgba(80,62,48,.16)";
+    for (let ty = 0; ty < VIEW_H; ty += 18) for (let tx = (ty / 18) % 2 ? -12 : 0; tx < streetW; tx += 26) { g.beginPath(); g.roundRect(tx + 1, ty + 1, 23, 15, 6); g.fill(); }
+
+    // Central promenade strip
+    g.fillStyle = "rgba(255,244,220,.22)";
+    g.fillRect(0, 172, streetW, 74);
+    g.fillStyle = "#8a6c54";
+    g.fillRect(0, 170, streetW, 3);
+    g.fillRect(0, 244, streetW, 3);
+
+    // Planters & benches between shops
+    for (let i = 1; i < cols; i++) {
+      const bx = LEFT + i * PITCH - 22;
+      pill(bx - 12, 154, 24, 10, "#5e3c24", "#3a2212", 3); // bench
+      pill(bx - 10, 250, 20, 10, "#4a7a42", "#2e4e28", 4); // planter
+      g.fillStyle = "#ff9eb8";
+      g.beginPath(); g.arc(bx - 4, 254, 2.5, 0, 7); g.arc(bx + 4, 254, 2.5, 0, 7); g.fill();
+    }
+
+    // Lantern strings across the promenade
     g.strokeStyle = "#4a3426";
     g.lineWidth = 1.5;
-    g.beginPath(); g.moveTo(0, 186); for (let i = 0; i * 100 < streetW; i++) g.quadraticCurveTo(i * 100 + 50, 206, i * 100 + 100, 186); g.stroke();
+    g.beginPath(); g.moveTo(0, 162); for (let i = 0; i * 100 < streetW; i++) g.quadraticCurveTo(i * 100 + 50, 178, i * 100 + 100, 162); g.stroke();
     for (let i = 0; 26 + i * 51 < streetW; i++) {
-      const lx = 26 + i * 51, ly = 196 + Math.sin(now / 700 + i) * 2;
-      g.globalAlpha = 0.25; g.fillStyle = "#ffd27a"; g.beginPath(); g.arc(lx, ly, 12, 0, 7); g.fill();
+      const lx = 26 + i * 51, ly = 170 + Math.sin(now / 700 + i) * 2;
+      g.globalAlpha = skyMode === 1 ? 0.42 : 0.24;
+      g.fillStyle = "#ffd27a"; g.beginPath(); g.arc(lx, ly, 13, 0, 7); g.fill();
       g.globalAlpha = 1; pill(lx - 5, ly - 7, 10, 14, i % 2 ? "#e8483c" : "#ffb83c", null, 5);
     }
+
     plots.forEach((h) => drawShop(h, now));
+    KIOSKS.forEach((k) => drawKiosk(k, now));
+
+    // Ambient strolling pets
+    for (const r of roamers) {
+      if (r.im.complete && r.im.naturalWidth) {
+        g.drawImage(r.im, r.x - 16, r.y - 26 + Math.sin(now / 260 + r.x) * 1.5, 32, 32);
+      }
+    }
+
+    // Active companion pet
+    if (activeIm?.complete && activeIm.naturalWidth) {
+      g.drawImage(activeIm, petX - 18, petY - 30 + Math.sin(now / 220) * 1.8, 36, 36);
+    }
+
     drawFox(g, px, py, dir, step, fur, tailsN, s.hat, now, moving);
+
+    // Night tint & warm fireflies
+    if (skyMode === 1) {
+      g.fillStyle = "rgba(12,14,42,.26)";
+      g.fillRect(camX, 0, VIEW_W, VIEW_H);
+    }
+    if (skyMode !== 2) {
+      for (let i = 0; i < 16; i++) {
+        const fx = (i * 137 + now * 0.025) % streetW;
+        const fy = 40 + ((i * 89) % 380) + Math.sin(now / 500 + i) * 10;
+        g.fillStyle = skyMode === 1 ? "rgba(255,230,120,.75)" : "rgba(255,200,220,.55)";
+        g.beginPath(); g.arc(fx, fy, 2.2, 0, 7); g.fill();
+      }
+    }
     g.restore();
-    // Chevrons hint that the street carries on
-    if (camX > 4) label("‹", 16, 200, "#7a2f2a", "900 30px system-ui");
-    if (camX < streetW - VIEW_W - 4) label("›", VIEW_W - 16, 200, "#7a2f2a", "900 30px system-ui");
+
+    if (camX > 4) label("‹", 16, 212, "#7a2f2a", "900 30px system-ui");
+    if (camX < streetW - VIEW_W - 4) label("›", VIEW_W - 16, 212, "#7a2f2a", "900 30px system-ui");
 
     const hit = near();
-    const lbl = hit ? hit.slug : "";
+    const lbl = hit ? (hit.type === "kiosk" ? hit.id : hit.slug) : "";
     if (promptEl.dataset.lbl !== lbl || !promptEl.firstChild) {
       promptEl.dataset.lbl = lbl;
       promptEl.innerHTML = hit
-        ? `<button type="button" class="btn btn-accent btn-sm" data-act><kbd>E</kbd> Enter ${esc(hit.name)}</button>`
-        : `<span class="muted">Walk to a door, or tap any shopfront.</span>`;
+        ? `<button type="button" class="btn btn-accent btn-sm" data-act><kbd>E</kbd> ${hit.type === "kiosk" ? `Use ${esc(hit.label)}` : `Enter ${esc(hit.name)}`}</button>`
+        : `<span class="muted">Walk to any shop or plaza booth, or tap it directly.</span>`;
       const act = promptEl.querySelector("[data-act]");
-      if (act) act.onclick = () => visit(hit);
+      if (act) act.onclick = () => (hit.type === "kiosk" ? KIOSK_OPEN[hit.id]?.() : visit(hit));
     }
     raf = requestAnimationFrame(frame);
   };

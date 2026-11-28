@@ -25,7 +25,9 @@ export function enterPetHouse(house, o) {
           <span class="pill" data-count></span><span class="pill" data-mon></span><span class="pill" data-bells></span>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <button type="button" class="btn btn-sm btn-accent" data-theatre>🎭 Behaviours</button>
+          <button type="button" class="btn btn-sm btn-accent" data-toy>🧸 Toy Box</button>
+          <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
+          <button type="button" class="btn btn-sm" data-theatre>🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" data-codex-open>Odds &amp; ${house.ids.length} Codex</button>
           <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
         </div>
@@ -134,14 +136,37 @@ export function enterPetHouse(house, o) {
     <button type="button" class="btn" data-codex>Full odds &amp; codex</button>`;
   function bindPods(el) {
     el.querySelectorAll("[data-buy]").forEach((b) => (b.onclick = () => { b.disabled = true; openPod(b.dataset.buy); }));
+    const gbtn = el.querySelector("[data-guar]");
+    if (gbtn) gbtn.onclick = () => {
+      const x = xs();
+      if (!x) return;
+      const a = ensureHouse(x, house.slug);
+      const missing = house.rows.filter((r) => !x.pets?.[r.id] && r.tier !== "chase" && r.tier !== "l");
+      if (a.guarDay === today() || !missing.length || (s.mon || 0) < 80) return;
+      a.guarDay = today();
+      s.mon -= 80;
+      const pick = missing[Math.floor(Math.random() * missing.length)];
+      const sp = species(pick.id);
+      x.pets[pick.id] = { id: pick.id, name: sp[1], stage: 1, xp: 0, joy: 100, hunger: 100, caught: Date.now() };
+      save(); saveXmas();
+      addBurst(380, 224, house.tiers[pick.tier].color, 55);
+      ping?.("done");
+      refreshHeader(); rebuildRoamers(); hud?.();
+      showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe: false });
+    };
     el.querySelector("[data-codex]").onclick = () => showCodex();
   }
 
   function showPods() {
     if (!xs()) return toast("Give the house a moment to open up.");
+    const x = xs(), a = ensureHouse(x, house.slug);
+    const missing = house.rows.filter((r) => !x.pets?.[r.id] && r.tier !== "chase" && r.tier !== "l");
+    const guarBtn = missing.length
+      ? `<button type="button" class="btn" data-guar ${a.guarDay === today() || (s.mon || 0) < 80 ? "disabled" : ""}>${a.guarDay === today() ? "Guaranteed New Pod (Used today)" : "✨ Guaranteed New Friend · 80 mon"}</button>`
+      : "";
     openModal(`${head(`${house.icon} ${esc(house.pod)}s`)}
       <p class="muted" style="margin-top:0">Each ${esc(house.pod)} welcomes one of <strong>${house.ids.length} ${esc(house.noun)}</strong> into your collection (${podsLeft()}/${DAILY_POD_CAP} left today).</p>
-      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}</div>`, bindPods);
+      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${guarBtn}</div>`, bindPods);
   }
   function showHatch(res) {
     const t = house.tiers[res.tier], m = res.meta;
@@ -173,6 +198,69 @@ export function enterPetHouse(house, o) {
     openModal(`${head(`🎭 Signature Behaviour Theatre (${stars.length} stars)`, "Press a button to watch the habit each one is known for.")}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px">${stars.map((r) => `<div>${petCard(house, r, x)}<small class="muted" style="display:block;padding:4px 6px"><strong style="color:#ffd84d">${esc(house.behaviours[r.id].tag)}:</strong> ${esc(house.behaviours[r.id].desc)}</small></div>`).join("")}</div>`, (el) => bindSignatures(house, el, x, ping));
   }
+  function playToyBox() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const toys = ["🧶", "🪶", "🎾", "⭐", "🔔"];
+    const toy = toys[Math.floor(Math.random() * toys.length)];
+    addBurst(px, py - 12, th.accent, 28);
+    roamers.forEach((b, i) => {
+      b.to = { x: clampX(px + Math.cos(i * 0.9) * 46), y: clampY(py + Math.sin(i * 0.9) * 28) };
+      b.wait = 0;
+      b.bubble = `${toy} yay!`;
+      b.actTimer = 2.5;
+      hearts.push({ x: b.x, y: b.y - 20, vy: -30, life: 1 });
+    });
+    ping?.("done");
+    if (a.toyDay === today()) return toast(`Tossed a ${toy}! Everyone chases it happily. (Daily playtime bonus claimed.)`);
+    a.toyDay = today();
+    s.mon += 20;
+    x.bells = (x.bells || 0) + 12;
+    if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 15;
+    save(); saveXmas(); refreshHeader(); hud?.();
+    toast(`Playtime with ${toy}! +20 mon, +12 Snowbells & +15 Active Pet XP!`);
+  }
+
+  function showMastery() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    a.mastery ||= {};
+    const have = mine().length, total = house.ids.length, pct = Math.round((have / Math.max(1, total)) * 100);
+    const tiers = [
+      { id: "m25", pct: 25, label: "🥉 Bronze Keeper (25%)", mon: 60, bells: 20 },
+      { id: "m50", pct: 50, label: "🥈 Silver Keeper (50%)", mon: 120, bells: 40 },
+      { id: "m75", pct: 75, label: "🥇 Gold Keeper (75%)", mon: 220, bells: 75 },
+      { id: "m100", pct: 100, label: "👑 Grandmaster (100%)", mon: 450, bells: 160 },
+    ];
+    openModal(`${head(`🏆 ${esc(house.name)} Mastery`, `${have}/${total} ${esc(house.noun)} (${pct}%)`)}
+      <div style="height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:14px">
+        <div style="height:100%;width:${pct}%;background:${th.accent};border-radius:99px"></div>
+      </div>
+      <div style="display:grid;gap:8px">
+        ${tiers.map((m) => {
+          const got = !!a.mastery[m.id], can = pct >= m.pct && !got;
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)">
+            <div><strong>${m.label}</strong><div class="muted" style="font-size:12px">+${m.mon} mon &amp; +${m.bells} Snowbells</div></div>
+            <button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-m="${m.id}" ${can ? "" : "disabled"}>${got ? "Claimed ✓" : pct >= m.pct ? "Claim!" : `${pct}/${m.pct}%`}</button>
+          </div>`;
+        }).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => {
+        const m = tiers.find((q) => q.id === b.dataset.m);
+        if (!m || a.mastery[m.id] || pct < m.pct) return;
+        a.mastery[m.id] = 1;
+        s.mon += m.mon;
+        x.bells = (x.bells || 0) + m.bells;
+        save(); saveXmas(); refreshHeader(); hud?.();
+        ping?.("done");
+        toast(`${m.label} claimed! +${m.mon} mon & +${m.bells} Snowbells!`);
+        showMastery();
+      }));
+    });
+  }
+
   function showGame() {
     if (!xs()) return toast("Give the house a moment to open up.");
     openModal(`${head(`${house.game.icon} ${esc(house.game.name)}`, esc(house.game.blurb))}<div data-stage></div>`, (el) => {
@@ -239,6 +327,8 @@ export function enterPetHouse(house, o) {
     onLeave?.();
   };
   $("[data-out]").onclick = leave;
+  $("[data-toy]").onclick = playToyBox;
+  $("[data-mastery]").onclick = showMastery;
   $("[data-codex-open]").onclick = () => showCodex();
   $("[data-theatre]").onclick = showTheatre;
   cv.addEventListener("pointerdown", (e) => {
@@ -309,7 +399,17 @@ export function enterPetHouse(house, o) {
   window.addEventListener("keyup", onUp, true);
 
   rebuildRoamers();
-  loadXmas().then(() => { if (alive) { refreshHeader(); rebuildRoamers(); } }).catch(() => {});
+  loadXmas().then(() => {
+    if (!alive) return;
+    const x = xs();
+    if (x) {
+      const pr = (x.petRow ||= { visited: {}, day: "" });
+      if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
+      if (!pr.visited[house.slug]) { pr.visited[house.slug] = 1; saveXmas(); }
+    }
+    refreshHeader();
+    rebuildRoamers();
+  }).catch(() => {});
   refreshHeader();
   box.focus({ preventScroll: true });
 

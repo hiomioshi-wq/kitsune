@@ -47,6 +47,9 @@ export default {
     ["cats_chimera", "Split-face Chimera", "chase", "parlour", "#262029", "#e08534", "#f6c88a", "Felis catus (chimera)", "Worldwide · two embryos fused into one cat", "Two coats, one cat, and twice the admirers."],
     ["cats_angora", "Odd-eyed Angora", "chase", "parlour", "#fbfaf6", "#ffffff", "#bcc4d8", "Felis catus (Turkish Angora, odd-eyed white)", "Ankara region, Turkey · one blue eye, one amber", "Drifts past like a silk scarf, looking at you two ways."],
     ["cats_lykoi", "Lykoi Roan", "chase", "loft", "#37323c", "#b9b4bd", "#8d7f86", "Felis catus (Lykoi)", "Tennessee, USA · sparse roan coat, bare mask", "Looks like a tiny werewolf and purrs like a kettle."],
+    ["cats_scottishfold", "Scottish Fold", "r", "parlour", "#c8ccd8", "#eef0f6", "#e8943a", "Felis catus (Scottish Fold)", "Scotland · folded owl-like ears", "Sits upright in a Buddha pose watching teacups go by."],
+    ["cats_birman", "Sacred Birman", "e", "parlour", "#f8ecd8", "#ffffff", "#6a4c3e", "Felis catus (Birman, seal point)", "Myanmar & France · white-gloved paws", "Trots politely on four snow-white mittens and sapphire eyes."],
+    ["cats_rustyspotted", "Rusty-Spotted Cat", "l", "wild", "#b88a68", "#f4e6d2", "#5c341e", "Prionailurus rubiginosus", "India & Sri Lanka · sanctuary ambassador", "Ties with the black-footed cat as the tiniest wild cat on Earth."],
   ],
   behaviours: {
     cats_mackerel: ["Slow blink", "Slow blink!", "A slow, narrowed-eye blink is a friendly signal, and studies found cats more likely to approach a person who blinks this way at them."],

@@ -58,6 +58,9 @@ export default {
     ["burrow_longjerboa", "Long-eared Jerboa", "l", "night", "#c8b092", "#fffaf2", "#3a2e2a", "Euchoreutes naso", "Deserts of China and Mongolia", "Mostly ears, legs and astonishment."],
     ["burrow_bfferret", "Black-footed Ferret", "l", "night", "#d9ae78", "#f8ead0", "#1e181a", "Mustela nigripes", "North American prairies; saved by captive breeding", "A masked night owl of a ferret, cared for by conservation teams."],
     ["burrow_leucistic", "Leucistic Sugar Glider", "chase", "night", "#fbf8f2", "#ffffff", "#ffd668", "Petaurus breviceps", "White colour form from captive breeding lines", "Snow-white with ink-drop eyes, happiest up where the moon is."],
+    ["burrow_chipmunk", "Striped Chipmunk", "c", "wood", "#b8743c", "#f6e6c8", "#2a1c14", "Tamias striatus", "North America · stretchy cheek pouches", "Packs six acorns into each cheek and still tries to whistle."],
+    ["burrow_harvestmouse", "Eurasian Harvest Mouse", "r", "wood", "#d48844", "#fff6e6", "#9a5828", "Micromys minutus", "Eurasia · prehensile tail & woven grass nest", "Weaves a golf-ball-sized grass nest halfway up a wheat stalk."],
+    ["burrow_capy", "Dwarf Mara", "e", "meadow", "#a88868", "#f0e2ce", "#3c2e24", "Dolichotis patagonum", "Patagonia · rabbit-eared cavy", "Lounges in sunbeams like a miniature deer-rabbit."],
   ],
   behaviours: {
     burrow_syrian: ["Pouch packing", "Stuff those cheeks!", "Hamsters carry food home in stretchy cheek pouches that reach back as far as their shoulders."],

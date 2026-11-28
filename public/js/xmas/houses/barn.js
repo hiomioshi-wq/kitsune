@@ -55,6 +55,9 @@ export default {
     ["barn_yak", "Tashi the Yak Calf", "l", "fell", "#3a2c2a", "#cbbcae", "#171011", "Bos grunniens (domestic yak calf)", "Tibetan Plateau and Himalaya · long skirted coat", "Grunts a small hello and sits on your boots to keep them warm."],
     ["barn_whitehighland", "Frost the White Highland", "chase", "wallow", "#f7eede", "#fffaf0", "#cfae8a", "Bos taurus (Highland calf, white)", "Scotland · pale Highland coat", "A snowy mop-topped calf who thinks she is a very large puppy."],
     ["barn_whitereindeer", "Aurora the White Reindeer", "chase", "fell", "#f6f6fb", "#ffffff", "#8e7c78", "Rangifer tarandus (white coat)", "Northern Scandinavia · rare pale reindeer", "Vanishes into snowfall, then reappears right beside the treat bin."],
+    ["barn_spottedpig", "Gloucester Spotted Piglet", "e", "wallow", "#f8d8cc", "#ffe8dc", "#2a2224", "Sus scrofa domesticus", "England · spotted orchard piglet", "Trots after fallen apples and naps in warm clover."],
+    ["barn_minihorse", "Pinto Miniature Horse", "r", "paddock", "#f6f2ea", "#ffffff", "#8c4a28", "Equus ferus caballus", "Europe & Americas · pocket-sized pony", "Trots right under the hayrack with a braided mane."],
+    ["barn_alpaca", "Rose-Grey Suri Alpaca", "r", "fell", "#d8c4c0", "#f8f0ee", "#8a6c68", "Vicugna pacos", "Andes · silky dreadlocked fleece", "Hums softly when offered fresh clover."],
   ],
   behaviours: {
     barn_shetland: ["Pony roll", "Roll Over, Conker!", "Ponies roll to scratch their backs, coat themselves in dust and loosen shedding hair."],

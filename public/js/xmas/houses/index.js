@@ -17,6 +17,18 @@ import glow from "./glow.js";
 import glowArt from "./glow-art.js";
 import amber from "./amber.js";
 import amberArt from "./amber-art.js";
+import foxes from "./foxes.js";
+import foxesArt from "./foxes-art.js";
+import turtles from "./turtles.js";
+import turtlesArt from "./turtles-art.js";
+import cephalopods from "./cephalopods.js";
+import cephalopodsArt from "./cephalopods-art.js";
+import pouch from "./pouch.js";
+import pouchArt from "./pouch-art.js";
+import crabs from "./crabs.js";
+import crabsArt from "./crabs-art.js";
+import mythic from "./mythic.js";
+import mythicArt from "./mythic-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -28,6 +40,12 @@ const PACKS = [
   [grotto, grottoArt, () => import("./grotto-game.js")],
   [glow, glowArt, () => import("./glow-game.js")],
   [amber, amberArt, () => import("./amber-game.js")],
+  [foxes, foxesArt, () => import("./foxes-game.js")],
+  [turtles, turtlesArt, () => import("./turtles-game.js")],
+  [cephalopods, cephalopodsArt, () => import("./cephalopods-game.js")],
+  [pouch, pouchArt, () => import("./pouch-game.js")],
+  [crabs, crabsArt, () => import("./crabs-game.js")],
+  [mythic, mythicArt, () => import("./mythic-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...pack, loadGame }, art));

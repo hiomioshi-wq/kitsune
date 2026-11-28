@@ -46,6 +46,9 @@ export default {
     ["grotto_axolotl_chimera", "Chimera Axolotl", "chase", "lagoon", "#ffd9e2", "#fff0f3", "#34303c", "Ambystoma mexicanum (chimera)", "Very rare: two embryos fused into one captive-hatched animal", "Two colours, one enormous smile, split right down the middle."],
     ["grotto_pacman_pineapple", "Pineapple Horned Frog", "chase", "burrow", "#ffd22a", "#fff2b8", "#f25a1e", "Ceratophrys cranwelli (albino)", "Captive-bred albino morph of a South American species", "A sunny fruit salad that will absolutely try to eat your sleeve."],
     ["grotto_whites_snowflake", "Snowflake Tree Frog", "chase", "canopy", "#4f9ec8", "#f4f8ff", "#ffffff", "Litoria caerulea (snowflake)", "Captive-bred morph of the Australian White's tree frog", "Looks freshly snowed on and expects to be admired for it."],
+    ["grotto_glassfrog", "Emerald Glass Frog", "e", "canopy", "#68d468", "#d8ffe0", "#ffe868", "Hyalinobatrachium fleischmanni", "Central & South America · translucent belly", "Clings to broad leaves like a drop of translucent lime jelly."],
+    ["grotto_bluepoison", "Blue Poison Dart Frog", "e", "canopy", "#2868e8", "#78b8ff", "#1c1e28", "Dendrobates tinctorius azureus", "Suriname · sapphire-and-ink spots", "Hops boldly across wet moss in vivid cobalt blue."],
+    ["grotto_siren", "Lesser Siren", "r", "lagoon", "#5e6a58", "#9ea894", "#c85868", "Siren intermedia", "Southeastern USA · eel-bodied & feathery gills", "Tucks into soft river silt with two tiny front legs."],
   ],
   behaviours: {
     grotto_axolotl_wild: ["Smile gulp", "Offer a worm!", "Axolotls feed by suction, snapping their mouths open so water and food rush straight in."],
