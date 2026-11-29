@@ -4,7 +4,7 @@ import { esc, today } from "../util.js";
 import { species } from "../xmas/data.js";
 import { petSvg, petUrl } from "../xmas/art.js";
 import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
-import { DAILY_POD_CAP, POD_PRICE, ensureHouse, owned, buyPod, tierSummary, oddsTiles, petCard, cardGrid, bindSignatures, filterChips, filterPets, mountGame } from "../xmas/petshop.js";
+import { DAILY_POD_CAP, POD_PRICE, ensureHouse, owned, buyPod, welcome, tierSummary, oddsTiles, petCard, cardGrid, bindSignatures, filterChips, filterPets, mountGame } from "../xmas/petshop.js";
 
 const TREAT_MON = 15;
 const BAY_AT = [[54, 72], [536, 72], [54, 286], [536, 286]];
@@ -181,6 +181,21 @@ export function enterPetHouse(house, o) {
       refreshHeader(); rebuildRoamers(); hud?.();
       showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe });
     };
+    const b3btn = el.querySelector("[data-bundle3]");
+    if (b3btn) b3btn.onclick = () => {
+      const x = xs();
+      if (!x) return;
+      const a = ensureHouse(x, house.slug);
+      if (podsLeft() < 3 || (s.mon || 0) < 150) return;
+      s.mon -= 150;
+      a.adopts = (a.adopts || 0) + 3;
+      const results = [welcome(house), welcome(house), welcome(house)];
+      save(); saveXmas();
+      addBurst(380, 224, th.accent, 70);
+      ping?.("done");
+      refreshHeader(); rebuildRoamers(); hud?.();
+      showMultiHatch(results);
+    };
     el.querySelector("[data-codex]").onclick = () => showCodex();
   }
 
@@ -192,9 +207,25 @@ export function enterPetHouse(house, o) {
       ? `<button type="button" class="btn" data-guar ${a.guarDay === today() || (s.mon || 0) < 80 ? "disabled" : ""}>${a.guarDay === today() ? "Guaranteed New Pod (Used today)" : "✨ Guaranteed New Friend · 80 mon"}</button>`
       : "";
     const luckyBtn = `<button type="button" class="btn" data-lucky ${a.luckyDay === today() || (s.mon || 0) < 70 ? "disabled" : ""}>${a.luckyDay === today() ? "Lucky Rare+ Pod (Used today)" : "🍀 Lucky Rare+ Pod · 70 mon"}</button>`;
+    const bundleBtn = `<button type="button" class="btn" data-bundle3 ${podsLeft() < 3 || (s.mon || 0) < 150 ? "disabled" : ""}>🎁 3-Pack Bundle · 150 mon</button>`;
     openModal(`${head(`${house.icon} ${esc(house.pod)}s`)}
       <p class="muted" style="margin-top:0">Each ${esc(house.pod)} welcomes one of <strong>${house.ids.length} ${esc(house.noun)}</strong> into your collection (${podsLeft()}/${DAILY_POD_CAP} left today).</p>
-      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${guarBtn}${luckyBtn}</div>`, bindPods);
+      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${bundleBtn}${guarBtn}${luckyBtn}</div>`, bindPods);
+  }
+  function showMultiHatch(results) {
+    openModal(`${head(`🎁 Triple ${esc(house.pod)} Hatch!`, "Three new surprises welcomed into your collection!")}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0">
+        ${results.map((res) => {
+          const t = house.tiers[res.tier];
+          return `<div style="padding:12px;border-radius:12px;border:1px solid ${t.color};background:rgba(255,255,255,.06);text-align:center">
+            <div style="margin:0 auto 6px;width:110px;height:110px;background:radial-gradient(circle,${t.color}44,transparent 70%);border-radius:14px;display:grid;place-items:center">${petSvg(res.id, 2, "love", { size: 100, act: house.behaviours[res.id] ? "signature" : "" })}</div>
+            <strong style="display:block;font-size:14px">${esc(res.sp[1])}</strong>
+            <span class="pill" style="color:${t.color};border-color:${t.color};margin:4px 0">${esc(t.label)}</span>
+            <small style="display:block;font-weight:700;color:${res.dupe ? "#ffd84d" : "#8cff98"}">${res.dupe ? "Dupe → +60 XP!" : "New friend!"}</small>
+          </div>`;
+        }).join("")}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${podButtons()}<button type="button" class="btn" data-bundle3 ${podsLeft() < 3 || (s.mon || 0) < 150 ? "disabled" : ""}>🎁 Another 3-Pack · 150 mon</button></div>`, bindPods);
   }
   function showHatch(res) {
     const t = house.tiers[res.tier], m = res.meta;
