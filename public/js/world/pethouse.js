@@ -29,6 +29,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-spotlight>🌟 Spotlight</button>
           <button type="button" class="btn btn-sm" data-game>${house.game.icon} Play</button>
           <button type="button" class="btn btn-sm" data-house-flock>💖 Flock</button>
+          <button type="button" class="btn btn-sm" data-bonds>⭐ Bonds</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -259,7 +260,51 @@ export function enterPetHouse(house, o) {
   }
   function showHabitat(hab) {
     const list = house.rows.filter((r) => r.zone === hab.id), x = xs();
-    openModal(`${head(`${hab.badge} ${esc(hab.name)} (${list.filter((r) => !!x?.pets?.[r.id]).length}/${list.length})`, esc(hab.desc))}${cardGrid(house, list, x)}`, (el) => bindSignatures(house, el, x, ping));
+    const a = x ? ensureHouse(x, house.slug) : null;
+    const care = a ? ((a.habCare ||= {})[hab.id] ||= { day: "", mask: 0, bonus: 0 }) : { day: "", mask: 0, bonus: 0 };
+    if (care.day !== today()) { care.day = today(); care.mask = 0; care.bonus = 0; }
+    const CARE_ACTS = [[1, "🍽️ Feed Habitat"], [2, "🫧 Mist & Clean"], [4, "🧸 Enrich & Play"]];
+    const doneCnt = CARE_ACTS.filter(([bit]) => (care.mask & bit) !== 0).length;
+    const careBar = x ? `<div style="padding:10px 12px;border-radius:10px;border:1px solid ${hab.color}88;background:rgba(255,255,255,.06);margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <strong style="font-size:13px">🌿 Habitat Care &amp; Enrichment (${doneCnt}/3 today)</strong>
+        <small class="muted">Each action: +12 mon, +8 Bells &amp; +15 XP to habitat pets · 3/3 Harmony: +35 mon &amp; +20 Bells!</small>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${CARE_ACTS.map(([bit, lbl]) => {
+          const got = (care.mask & bit) !== 0;
+          return `<button type="button" class="btn btn-sm${got ? "" : " btn-accent"}" data-hcare="${bit}" ${got ? "disabled" : ""}>${got ? "✓ " : ""}${lbl}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+    openModal(`${head(`${hab.badge} ${esc(hab.name)} (${list.filter((r) => !!x?.pets?.[r.id]).length}/${list.length})`, esc(hab.desc))}${careBar}${cardGrid(house, list, x)}`, (el) => {
+      bindSignatures(house, el, x, ping);
+      el.querySelectorAll("[data-hcare]").forEach((b) => (b.onclick = () => {
+        const bit = +b.dataset.hcare;
+        if (!x || (care.mask & bit)) return;
+        care.mask |= bit;
+        s.mon += 12; x.bells = (x.bells || 0) + 8;
+        let boosted = 0;
+        for (const r of list) {
+          if (x.pets?.[r.id]) {
+            x.pets[r.id].xp = (x.pets[r.id].xp || 0) + 15;
+            x.pets[r.id].joy = Math.min(100, (x.pets[r.id].joy || 0) + 10);
+            boosted++;
+          }
+        }
+        let msg = `Habitat cared for! +12 mon & +8 Bells${boosted ? ` (+15 XP to ${boosted} pets)` : ""}`;
+        if (care.mask === 7 && !care.bonus) {
+          care.bonus = 1;
+          s.mon += 35; x.bells = (x.bells || 0) + 20;
+          if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25;
+          msg = `✨ ${hab.name} Harmony 3/3! +47 mon, +28 Bells & +25 Active XP!`;
+          addBurst(380, 224, hab.color, 50);
+        }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(msg);
+        showHabitat(hab);
+      }));
+    });
   }
   function showCodex(filter = "all") {
     const x = xs();
@@ -509,11 +554,65 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showBonds() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    a.bondClaim ||= {};
+    const list = mine().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const totalStars = list.reduce((sum, r) => sum + (r.p.stars || 1), 0);
+    const MILESTONES = [
+      { id: "b10", need: 10, label: "⭐ 10 House Stars", mon: 100, bells: 35 },
+      { id: "b25", need: 25, label: "🌟 25 House Stars", mon: 250, bells: 90 },
+      { id: "b50", need: 50, label: "👑 50 House Stars", mon: 500, bells: 180 },
+    ];
+    openModal(`${head(`⭐ ${esc(house.name)} Star Bonds (${totalStars} ★)`, "Train residents up to ★5 to evolve their look & unlock Keeper Star Milestones!")}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        ${MILESTONES.map((m) => {
+          const got = !!a.bondClaim[m.id], can = totalStars >= m.need && !got;
+          return `<button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-bclaim="${m.id}" ${can ? "" : "disabled"}>${m.label}: ${got ? "Claimed ✓" : totalStars >= m.need ? `Claim +${m.mon}m/+${m.bells}B!` : `${totalStars}/${m.need}`}</button>`;
+        }).join("")}
+      </div>
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px">
+        ${list.map((r) => {
+          const st = Math.min(5, r.p.stars || 1), max = st >= 5;
+          return `<div style="padding:8px;border-radius:10px;border:1px solid ${max ? "#ffd27a" : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06);text-align:center">
+            <div>${petSvg(r.id, Math.min(3, st), "happy", { size: 58 })}</div>
+            <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+            <div style="color:#ffd84d;font-size:12px;margin:2px 0">${"★".repeat(st)}${"☆".repeat(5 - st)}</div>
+            <small class="muted" style="display:block;margin-bottom:6px">XP ${r.p.xp || 0}</small>
+            <button type="button" class="btn btn-sm${!max && (s.mon || 0) >= 40 ? " btn-accent" : ""}" data-train="${r.id}" ${max || (s.mon || 0) < 40 ? "disabled" : ""}>${max ? "Max ★5 ✓" : "Train ★+1 · 40 mon"}</button>
+          </div>`;
+        }).join("")}
+      </div>` : `<p class="muted">Hatch some ${esc(house.noun)} first to build Star Bonds!</p>`}`, (el) => {
+      el.querySelectorAll("[data-bclaim]").forEach((b) => (b.onclick = () => {
+        const m = MILESTONES.find((q) => q.id === b.dataset.bclaim);
+        if (!m || a.bondClaim[m.id] || totalStars < m.need) return;
+        a.bondClaim[m.id] = 1; s.mon += m.mon; x.bells = (x.bells || 0) + m.bells;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`${m.label} claimed! +${m.mon} mon & +${m.bells} Snowbells!`);
+        showBonds();
+      }));
+      el.querySelectorAll("[data-train]").forEach((b) => (b.onclick = () => {
+        const p = x.pets?.[b.dataset.train], sp = species(b.dataset.train);
+        if (!p || !sp || (p.stars || 1) >= 5 || (s.mon || 0) < 40) return;
+        s.mon -= 40;
+        p.stars = (p.stars || 1) + 1;
+        p.xp = (p.xp || 0) + 50;
+        p.joy = 100;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`⭐ ${p.name || sp[1]} reached ★${p.stars}! (+50 XP)`);
+        showBonds();
+      }));
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
   $("[data-game]").onclick = showGame;
   $("[data-house-flock]").onclick = showHouseFlock;
+  $("[data-bonds]").onclick = showBonds;
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
