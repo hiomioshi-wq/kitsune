@@ -24,6 +24,10 @@ const PASSPORT_MILESTONES = [
   { id: "p100", need: 100, label: "👑 Pet Row Patron (100 friends)",      mon: 480, bells: 150 },
   { id: "p160", need: 160, label: "🌟 Menagerie Archivist (160 friends)", mon: 750, bells: 240 },
   { id: "p240", need: 240, label: "💎 Grand Pet Sovereign (240 friends)", mon: 1200, bells: 400 },
+  { id: "p350", need: 350, label: "🦊 Twin-World Keeper (350 friends)",  mon: 1800, bells: 600 },
+  { id: "p500", need: 500, label: "🏮 Pet Row Legend (500 friends)",     mon: 2600, bells: 900 },
+  { id: "p700", need: 700, label: "✨ Celestial Curator (700 friends)",  mon: 3800, bells: 1300 },
+  { id: "p900", need: 900, label: "👑 Eternal Menagerie (900 friends)",  mon: 5500, bells: 2000 },
 ];
 
 const TREATS = [
@@ -173,8 +177,15 @@ export function enterPetRow(o) {
       ["todo", "✨ Incomplete"],
     ];
     filtersEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip${filterCat === k ? " on" : ""}" data-cat="${k}" style="font-size:11.5px;padding:3px 9px">${lbl}</button>`).join("")
+      + `<button type="button" class="chip" data-hop style="font-size:11.5px;padding:3px 9px;border-color:rgba(255,210,122,.55);color:#ffd27a">🎲 Surprise Shop</button>`
       + `<input type="search" data-search value="${esc(searchQ)}" placeholder="Search shops or pets…" aria-label="Search Pet Row shops or pets" style="padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:11.5px;width:155px;outline:none">`;
     filtersEl.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { filterCat = b.dataset.cat; renderShops(); }));
+    const hopBtn = filtersEl.querySelector("[data-hop]");
+    if (hopBtn) hopBtn.onclick = () => {
+      const todo = plots.filter((h) => !x?.pets || h.ids.some((id) => !x.pets[id]));
+      const pool = todo.length ? todo : plots;
+      visit(pool[Math.floor(Math.random() * pool.length)]);
+    };
     const sIn = filtersEl.querySelector("[data-search]");
     if (sIn) sIn.oninput = (e) => {
       searchQ = e.target.value;
@@ -204,7 +215,7 @@ export function enterPetRow(o) {
       ? list.map((h) => {
           const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
           const idx = plots.indexOf(h);
-          return `<button type="button" class="chip" data-shop="${idx}">${h.icon} ${esc(h.name)} <small style="opacity:.75">${have}/${h.ids.length}</small></button>`;
+          return `<button type="button" class="chip" data-shop="${idx}">${h.icon} ${esc(h.name)} <small style="opacity:.75">${have >= h.ids.length ? "👑 " : ""}${have}/${h.ids.length}</small></button>`;
         }).join("")
       : `<span class="muted" style="font-size:12px">No shops or pets match “${esc(searchQ)}”.</span>`;
     chipsEl.querySelectorAll("[data-shop]").forEach((b) => (b.onclick = () => visit(plots[+b.dataset.shop])));
