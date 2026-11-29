@@ -24,8 +24,11 @@ export function enterPetHouse(house, o) {
           <strong style="font-size:15px">${house.icon} ${esc(house.name)}</strong>
           <span class="pill" data-count></span><span class="pill" data-mon></span><span class="pill" data-bells></span>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <button type="button" class="btn btn-sm btn-accent" data-toy>🧸 Toy Box</button>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-accent" data-pods>🥚 Hatch</button>
+          <button type="button" class="btn btn-sm" data-game>${house.game.icon} Play</button>
+          <button type="button" class="btn btn-sm" data-house-flock>💖 Flock</button>
+          <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
           <button type="button" class="btn btn-sm" data-theatre>🎭 Behaviours</button>
@@ -81,7 +84,7 @@ export function enterPetHouse(house, o) {
   function rebuildRoamers() {
     const have = mine(), active = xs()?.active;
     const pool = [...(have.includes(active) ? [active] : []), ...have.filter((id) => house.behaviours[id]), ...have, ...house.ambassadors];
-    roamers = [...new Set(pool)].slice(0, 8).map((id, i) => {
+    roamers = [...new Set(pool)].slice(0, 12).map((id, i) => {
       const at = randomSpot();
       sprite(id);
       if (house.behaviours[id]) sprite(id, "signature");
@@ -384,7 +387,45 @@ export function enterPetHouse(house, o) {
     box.remove();
     onLeave?.();
   };
+  function showHouseFlock() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const list = mine().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    openModal(`${head(`💖 ${esc(house.name)} Flock (${list.length}/${house.ids.length})`, "Switch your active companion or pat your residents for +5 XP!")}
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${list.map((r) => {
+          const isAct = x.active === r.id;
+          return `<div style="padding:8px;border-radius:10px;border:1px solid ${isAct ? th.accent : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06);text-align:center">
+            <div>${petSvg(r.id, 1, "happy", { size: 58 })}</div>
+            <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+            <small class="muted" style="display:block;margin-bottom:6px">XP ${r.p.xp || 0} · Joy ${r.p.joy || 0}%</small>
+            <div style="display:flex;gap:4px;justify-content:center">
+              <button type="button" class="btn btn-sm${isAct ? " btn-accent" : ""}" data-hf-act="${r.id}" ${isAct ? "disabled" : ""}>${isAct ? "Active ✓" : "Follow"}</button>
+              <button type="button" class="btn btn-sm" data-hf-pat="${r.id}">Pat</button>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>` : `<p class="muted">You haven't hatched any ${esc(house.noun)} here yet — click 🥚 Hatch to welcome your first!</p>`}`, (el) => {
+      el.querySelectorAll("[data-hf-act]").forEach((b) => (b.onclick = () => {
+        x.active = b.dataset.hfAct;
+        saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("choice");
+        toast(`${species(x.active)?.[1] || x.active} is now following you!`);
+        showHouseFlock();
+      }));
+      el.querySelectorAll("[data-hf-pat]").forEach((b) => (b.onclick = () => {
+        const p = x.pets?.[b.dataset.hfPat];
+        if (!p) return;
+        p.xp = (p.xp || 0) + 5; p.joy = Math.min(100, (p.joy || 0) + 6);
+        saveXmas(); ping?.("blip");
+        showHouseFlock();
+      }));
+    });
+  }
+
   $("[data-out]").onclick = leave;
+  $("[data-pods]").onclick = showPods;
+  $("[data-game]").onclick = showGame;
+  $("[data-house-flock]").onclick = showHouseFlock;
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
