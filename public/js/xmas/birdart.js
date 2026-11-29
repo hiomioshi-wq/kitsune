@@ -460,6 +460,24 @@ const ART = {
     crown: peaCrest(k.a, "#ffd84d"),
     ex: 50, eyes: { iris: "#b58cff", r: 4.2 }, bill: bill.cone("#ffe0a0") }, m),
 };
+Object.assign(ART, {
+  euro_robin: (k, m) => ART.sparrow(k, m),
+  kinglet: (k, m) => ART.bluetit(k, m),
+  woodduck_av: (k, m) => ART.mandarinduck(k, m),
+  quakerparrot: (k, m) => ART.budgie(k, m),
+  snowyowl: (k, m, sig) => ART.barnowl(k, m, sig),
+  puffin_av: (k, m) => ART.mallard(k, m),
+  lorikeet: (k, m) => ART.sunconure(k, m),
+  beeeater: (k, m) => ART.kingfisher(k, m),
+  spoonbill: (k, m, sig) => ART.flamingo(k, m, sig),
+  peregrine_av: (k, m) => ART.amberkestrel(k, m),
+  gouldian: (k, m) => ART.goldfinch(k, m),
+  bluecrowned: (k, m, sig) => ART.peacock(k, m, sig),
+  condor: (k, m, sig) => ART.goldeneagle(k, m, sig),
+  stellers_av: (k, m, sig) => ART.baldeagle(k, m, sig),
+  lyrebird: (k, m, sig) => ART.peacock(k, m, sig),
+  albatross_av: (k, m) => ART.muteswan(k, m),
+});
 
 const BASE_CSS = `.bd-wing{transform-box:fill-box;transform-origin:50% 20%;animation:bdWing 3.2s ease-in-out infinite}.bd-head{animation:bdBob 3.6s ease-in-out infinite}.bd-tail{transform-origin:60px 96px;animation:bdSway 3.4s ease-in-out infinite}.bd-crest{transform-box:fill-box;transform-origin:50% 100%;animation:bdSway 2.8s ease-in-out infinite}.bd-fan{transform-origin:60px 92px;animation:bdSway 5s ease-in-out infinite}.bd-bglow{animation:bdGlow 2.6s ease-in-out infinite}.bd-wingblur{transform-origin:52px 76px;animation:bdBlur .16s linear infinite}@keyframes bdWing{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}@keyframes bdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.4px)}}@keyframes bdSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}@keyframes bdGlow{0%,100%{opacity:.18}50%{opacity:.42}}@keyframes bdBlur{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}`;
 

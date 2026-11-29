@@ -16,6 +16,10 @@ export const BIRD_SPECIES = [
   ["canary", "Domestic Canary", "c", "#ffd93a", "#fff1a8", "#e8a812", "bsmall", "fork", "Sunshine-yellow soloist who treats every morning as a concert."],
   ["speckledstarling", "Common Starling", "c", "#2c2c3c", "#34344a", "#f2c83a", "bsmall", "short", "Mimics the kettle, the post van, and once an entire argument."],
   ["chaffinch", "Common Chaffinch", "c", "#8a5a3c", "#d88068", "#7a9ab8", "bsmall", "fork", "Nests in the shutter hinge and considers the house its tenant."],
+  ["euro_robin", "European Robin", "c", "#8c6848", "#e85828", "#3a2c1c", "bsmall", "short", "Follows gardeners everywhere hoping a spade turns up a snack."],
+  ["kinglet", "Goldcrest", "c", "#7a8c4c", "#e8ecd4", "#ffd828", "bsmall", "short", "Tiny conifer acrobat wearing a bright glowing crown stripe."],
+  ["woodduck_av", "Wood Duck", "c", "#2c6858", "#f4ead8", "#c83838", "bduck", "sail", "Paddles across mirror ponds in emerald, burgundy, and ivory stripes."],
+  ["quakerparrot", "Monk Parakeet", "c", "#58b84c", "#d8e0e8", "#2c68c8", "bparrot", "long", "Weaves stick castles in the rafters and chatters at every guest."],
   // Rare
   ["barnowl", "Barn Owl", "r", "#d8a868", "#fbf4e6", "#9aa0ac", "bowl", "short", "Heart-faced ghost of the hayloft; hears a mouse blink."],
   ["kookaburra", "Laughing Kookaburra", "r", "#6e5038", "#f4efe2", "#5aa8d8", "bbill", "long", "Starts the sunrise laughing and never explains the joke."],
@@ -30,6 +34,10 @@ export const BIRD_SPECIES = [
   ["amberkestrel", "Common Kestrel", "r", "#b8642c", "#eccc96", "#8a9ab0", "braptor", "long", "Hovers over the path, pretending to be a weather vane."],
   ["oakjay", "Eurasian Jay", "r", "#bc8470", "#d4a890", "#3a9ae0", "bsmall", "long", "Buries an acorn for every one she steals, and forgets a few into oaks."],
   ["sunconure", "Sun Conure", "r", "#ffc81e", "#ff8a1e", "#2fa84a", "bparrot", "long", "A pocket sunrise with opinions about shoulders."],
+  ["snowyowl", "Snowy Owl", "r", "#fcfcff", "#ffffff", "#ffd838", "bowl", "short", "Blinks bright lemon eyes from a snow-white feathered cloak."],
+  ["puffin_av", "Atlantic Puffin", "r", "#242834", "#ffffff", "#f05a28", "bduck", "short", "Balances four silver sprats neatly in its bright rainbow bill."],
+  ["lorikeet", "Rainbow Lorikeet", "r", "#2888e8", "#ff6828", "#38c848", "bparrot", "long", "Hops upside-down on eucalyptus twigs sipping sweet nectar."],
+  ["beeeater", "European Bee-Eater", "r", "#38b8c8", "#ffd838", "#c84828", "bsmall", "long", "Painted in turquoise, saffron, and chestnut like a flying jewel."],
   // Epic
   ["scarletmacaw", "Scarlet Macaw", "e", "#e0242a", "#e8343a", "#2458c8", "bparrot", "long", "Flame-red, gold and blue, and loudly proud of all three."],
   ["toucan", "Toco Toucan", "e", "#17171e", "#fbfaf4", "#ff8a1e", "bbill", "short", "Balances an enormous bill like it weighs nothing at all."],
@@ -40,6 +48,10 @@ export const BIRD_SPECIES = [
   ["hornbill", "Great Hornbill", "e", "#1c1c22", "#f6f0d8", "#f8c428", "bbill", "long", "Wears a golden casque like a crown on a forest throne."],
   ["crownedcrane", "Grey Crowned Crane", "e", "#8e96a4", "#c4cad6", "#f0c030", "blong", "short", "Dances like a ballerina under a halo of golden bristles."],
   ["greyheron", "Grey Heron", "e", "#8a98a8", "#eef1f4", "#e8b83a", "blong", "short", "Stands in the shallows like a grey thought with legs."],
+  ["spoonbill", "Roseate Spoonbill", "e", "#ff88b0", "#fff0f4", "#ffd24a", "blong", "short", "Sweeps its flat wooden-spoon bill side-to-side in bubblegum pink."],
+  ["peregrine_av", "Peregrine Falcon", "e", "#546880", "#f8f4ec", "#ffd438", "braptor", "long", "Wears a neat dark aviator helmet and stoops faster than wind."],
+  ["gouldian", "Gouldian Finch", "e", "#38b868", "#ffd838", "#9838c8", "bsmall", "fork", "Emerald back, violet chest, and marigold tummy in one tiny package."],
+  ["bluecrowned", "Victoria Crowned Pigeon", "e", "#5878a8", "#98b8dc", "#ffffff", "bfan", "fan", "Fans a lacy sapphire-and-white crown like a royal tiara."],
   // Legendary
   ["baldeagle", "Bald Eagle", "l", "#4e3220", "#5e3e28", "#f8c41e", "braptor", "short", "White-headed sovereign who watches the whole valley at once."],
   ["shoebill", "Shoebill", "l", "#6e7c92", "#98a4b8", "#c8b494", "blong", "short", "Prehistoric statue with a clog-shaped bill and an unblinking stare."],
@@ -49,6 +61,10 @@ export const BIRD_SPECIES = [
   ["birdofparadise", "Raggiana Bird-of-Paradise", "l", "#7a361e", "#8e4428", "#ff5a1e", "bfan", "plume", "Throws open flame-orange plumes in a dance older than words."],
   ["goldeneagle", "Golden Eagle", "l", "#553520", "#68432a", "#dca040", "braptor", "short", "Rides the high wind and never once looks down in a hurry."],
   ["dawnphoenix", "Dawn Phoenix", "l", "#f26a1e", "#ffd45a", "#e0243c", "bfan", "stream", "Every feather is a small warm sunrise; it only sings at first light."],
+  ["condor", "Andean Condor", "l", "#24242c", "#ffffff", "#e88898", "braptor", "short", "Spreads vast slate wings above a fluffy snowy neck-scarf."],
+  ["stellers_av", "Steller's Sea Eagle", "l", "#24242c", "#ffffff", "#ffb828", "braptor", "short", "Perches like a coastal monarch with snow-white shoulders and golden bill."],
+  ["lyrebird", "Superb Lyrebird", "l", "#7c6450", "#d8ccb8", "#a88458", "bfan", "fan", "Mimics camera shutters, kettles, and twenty forest songs in a row."],
+  ["albatross_av", "Wandering Albatross", "l", "#fbfcff", "#ffffff", "#f4a8b8", "blong", "short", "Clacks its pink beak politely in a joyful seaside greeting dance."],
   // Chase
   ["hyacinthmacaw", "Hyacinth Macaw", "l", "#2436c0", "#3048d4", "#ffd81e", "bparrot", "long", "Cobalt giant of the wetlands with golden eye-rings and gentle manners."],
   ["spixmacaw", "Spix's Macaw", "l", "#4a7ec4", "#7aa8d8", "#b8c8dc", "bparrot", "long", "Soft sky-blue legend, once silent in the wild, now singing again."],

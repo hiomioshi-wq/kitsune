@@ -33,6 +33,10 @@ const ROWS = [
   ["canary", "Serinus canaria domestica", "Atlantic Island Stock", "c", "song"],
   ["speckledstarling", "Sturnus vulgaris", "Rooftops & Wires", "c", "song"],
   ["chaffinch", "Fringilla coelebs", "Woodland Eaves", "c", "song"],
+  ["euro_robin", "Erithacus rubecula", "Garden Hedges", "c", "song"],
+  ["kinglet", "Regulus regulus", "Conifer Canopy", "c", "song"],
+  ["woodduck_av", "Aix sponsa", "Wooded Ponds", "c", "water"],
+  ["quakerparrot", "Myiopsitta monachus", "Grassy Groves", "c", "tropic"],
 
   ["barnowl", "Tyto alba", "Old Rafters & Barns", "r", "raptor"],
   ["kookaburra", "Dacelo novaeguineae", "Eucalyptus Woodland", "r", "tropic"],
@@ -47,6 +51,10 @@ const ROWS = [
   ["amberkestrel", "Falco tinnunculus", "Open Verges & Cliffs", "r", "raptor"],
   ["oakjay", "Garrulus glandarius", "Oak Woods", "r", "song"],
   ["sunconure", "Aratinga solstitialis", "Northern South American Savanna", "r", "tropic"],
+  ["snowyowl", "Bubo scandiacus", "Arctic Tundra", "r", "raptor"],
+  ["puffin_av", "Fratercula arctica", "North Atlantic Sea Cliffs", "r", "water"],
+  ["lorikeet", "Trichoglossus moluccanus", "Australian Coastal Blossoms", "r", "tropic"],
+  ["beeeater", "Merops apiaster", "Sunny Riverbanks", "r", "song"],
 
   ["scarletmacaw", "Ara macao", "Rainforest Crowns", "e", "tropic"],
   ["toucan", "Ramphastos toco", "South American Woodland", "e", "tropic"],
@@ -57,6 +65,10 @@ const ROWS = [
   ["hornbill", "Buceros bicornis", "Asian Hill Forest", "e", "tropic"],
   ["crownedcrane", "Balearica regulorum", "East African Wetlands", "e", "water"],
   ["greyheron", "Ardea cinerea", "Reed Shallows", "e", "water"],
+  ["spoonbill", "Platalea ajaja", "Mangrove Lagoons", "e", "water"],
+  ["peregrine_av", "Falco peregrinus", "High Sea Cliffs", "e", "raptor"],
+  ["gouldian", "Chloebia gouldiae", "Northern Australian Savanna", "e", "song"],
+  ["bluecrowned", "Goura victoria", "New Guinea Rainforest", "e", "tropic"],
 
   ["baldeagle", "Haliaeetus leucocephalus", "North American Waterways", "l", "raptor"],
   ["shoebill", "Balaeniceps rex", "Central African Swamps", "l", "water"],
@@ -66,6 +78,10 @@ const ROWS = [
   ["birdofparadise", "Paradisaea raggiana", "New Guinea Forest", "l", "tropic"],
   ["goldeneagle", "Aquila chrysaetos", "High Ridge Thermals", "l", "raptor"],
   ["dawnphoenix", "Phoenix aurora (storybook)", "First Light Over the Ridge", "l", "tropic"],
+  ["condor", "Vultur gryphus", "High Andean Peaks", "l", "raptor"],
+  ["stellers_av", "Haliaeetus pelagicus", "Sea of Okhotsk Coasts", "l", "raptor"],
+  ["lyrebird", "Menura novaehollandiae", "Temperate Australian Rainforest", "l", "song"],
+  ["albatross_av", "Diomedea exulans", "Southern Ocean", "l", "water"],
 
   ["hyacinthmacaw", "Anodorhynchus hyacinthinus", "Pantanal Palm Wetlands", "chase", "tropic"],
   ["spixmacaw", "Cyanopsitta spixii", "Brazilian Caatinga", "chase", "tropic"],
