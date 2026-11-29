@@ -182,15 +182,55 @@ export function enterBirdHouse(o) {
   }
   function bindPods(el) {
     el.querySelectorAll("[data-buy]").forEach((b) => (b.onclick = () => { b.disabled = true; openPod(b.dataset.buy); }));
+    const gbtn = el.querySelector("[data-guar]");
+    if (gbtn) gbtn.onclick = () => {
+      const x = xs();
+      if (!x) return;
+      const av = ensureDawnAviary(x);
+      const missing = BIRD_LIST.filter((r) => !x.pets?.[r.id] && r.tier !== "chase" && r.tier !== "l");
+      if (av.guarDay === today() || !missing.length || (s.mon || 0) < 80) return;
+      av.guarDay = today(); s.mon -= 80;
+      const pick = missing[Math.floor(Math.random() * missing.length)];
+      const sp = species(pick.id);
+      x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
+      if (!x.active) x.active = pick.id;
+      save(); saveXmas(); addBurst(380, 224, BIRD_TIERS[pick.tier].color, 55); ping?.("done");
+      refreshHeader(); rebuildRoamers(); hud?.();
+      showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe: false });
+    };
+    const lbtn = el.querySelector("[data-lucky]");
+    if (lbtn) lbtn.onclick = () => {
+      const x = xs();
+      if (!x) return;
+      const av = ensureDawnAviary(x);
+      const pool = BIRD_LIST.filter((r) => ["r", "e", "l"].includes(r.tier));
+      if (av.luckyDay === today() || !pool.length || (s.mon || 0) < 70) return;
+      av.luckyDay = today(); s.mon -= 70;
+      const roll = Math.random(), want = roll < 0.65 ? "r" : roll < 0.92 ? "e" : "l";
+      const sub = pool.filter((r) => r.tier === want);
+      const pick = (sub.length ? sub : pool)[Math.floor(Math.random() * (sub.length ? sub.length : pool.length))];
+      const sp = species(pick.id), dupe = !!x.pets?.[pick.id];
+      if (dupe) { x.pets[pick.id].xp = (x.pets[pick.id].xp || 0) + 60; x.pets[pick.id].joy = 100; }
+      else { x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() }; if (!x.active) x.active = pick.id; }
+      save(); saveXmas(); addBurst(380, 224, BIRD_TIERS[pick.tier].color, 60); ping?.("done");
+      refreshHeader(); rebuildRoamers(); hud?.();
+      showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe });
+    };
     el.querySelector("[data-codex]").onclick = () => showCodex();
   }
 
   function showPods() {
     if (!xs()) return toast("The Nest Pods are still warming. Try again in a moment.");
+    const x = xs(), av = ensureDawnAviary(x);
+    const missing = BIRD_LIST.filter((r) => !x.pets?.[r.id] && r.tier !== "chase" && r.tier !== "l");
+    const guarBtn = missing.length
+      ? `<button type="button" class="btn" data-guar ${av.guarDay === today() || (s.mon || 0) < 80 ? "disabled" : ""}>${av.guarDay === today() ? "Guaranteed New Bird (Used today)" : "✨ Guaranteed New Bird · 80 mon"}</button>`
+      : "";
+    const luckyBtn = `<button type="button" class="btn" data-lucky ${av.luckyDay === today() || (s.mon || 0) < 70 ? "disabled" : ""}>${av.luckyDay === today() ? "Lucky Rare+ Pod (Used today)" : "🍀 Lucky Rare+ Pod · 70 mon"}</button>`;
     openModal(`${head("🪺 Woven Nest Pods")}
       <p class="muted" style="margin-top:0">Each pod welcomes one of <strong>${BIRD_IDS.length} birds</strong> into your collection (${nestsLeft()}/${DAILY_NEST_CAP} pods left today).</p>
       ${oddsTiles()}
-      <div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}</div>`, bindPods);
+      <div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${guarBtn}${luckyBtn}</div>`, bindPods);
   }
 
   function showHatch(res) {

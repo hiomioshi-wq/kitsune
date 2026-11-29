@@ -235,6 +235,9 @@ export function enterReptileHouse(o) {
     const left = Math.max(0, DAILY_POD_CAP - (sc.adopts || 0));
     const monOk = (s.mon || 0) >= 75 && left > 0;
     const bellOk = (xsState?.bells || 0) >= 50 && left > 0;
+    const missing = REPTILE_LIST.filter((r) => !xsState?.pets?.[r.id] && r.tier !== "chase" && r.tier !== "l");
+    const guarOk = (s.mon || 0) >= 80 && sc.guarDay !== today() && missing.length > 0;
+    const luckyOk = (s.mon || 0) >= 70 && sc.luckyDay !== today();
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <h2 style="margin:0">🥚 Central Terrarium Egg Pods</h2>
@@ -253,12 +256,41 @@ export function enterReptileHouse(o) {
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
         <button type="button" class="btn btn-accent" id="rh-buy-mon" ${monOk ? "" : "disabled"}>Hatch Terrarium Pod · 75 mon</button>
         <button type="button" class="btn btn-accent" id="rh-buy-bell" ${bellOk ? "" : "disabled"}>Hatch Terrarium Pod · 50 Snowbells</button>
+        ${missing.length ? `<button type="button" class="btn" id="rh-buy-guar" ${guarOk ? "" : "disabled"}>${sc.guarDay === today() ? "Guaranteed New Reptile (Used today)" : "✨ Guaranteed New Reptile · 80 mon"}</button>` : ""}
+        <button type="button" class="btn" id="rh-buy-lucky" ${luckyOk ? "" : "disabled"}>${sc.luckyDay === today() ? "Lucky Rare+ Pod (Used today)" : "🍀 Lucky Rare+ Pod · 70 mon"}</button>
         <button type="button" class="btn" id="rh-see-codex">Inspect Full Odds &amp; ${REPTILE_IDS.length} Codex</button>
       </div>
     `, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
       el.querySelector("#rh-buy-mon").onclick = () => doHatch("mon");
       el.querySelector("#rh-buy-bell").onclick = () => doHatch("bell");
+      const gb = el.querySelector("#rh-buy-guar");
+      if (gb) gb.onclick = () => {
+        if (!xsState || sc.guarDay === today() || !missing.length || (s.mon || 0) < 80) return;
+        sc.guarDay = today(); s.mon -= 80;
+        const pick = missing[Math.floor(Math.random() * missing.length)];
+        const sp = species(pick.id), meta = REPTILE_META[pick.id];
+        xsState.pets[pick.id] = { sp: pick.id, name: sp[1], xp: 0, hunger: 92, joy: 96, at: Date.now(), born: today() };
+        if (!xsState.active) xsState.active = pick.id;
+        save(); saveXmas(); addBurst(380, 224, REPTILE_TIERS[pick.tier].color, 55); ping?.("done");
+        refreshHeader(); rebuildRoamers(); hud?.();
+        showHatchModal({ dupe: false, id: pick.id, sp, tier: pick.tier, meta });
+      };
+      const lb = el.querySelector("#rh-buy-lucky");
+      if (lb) lb.onclick = () => {
+        const pool = REPTILE_LIST.filter((r) => ["r", "e", "l"].includes(r.tier));
+        if (!xsState || sc.luckyDay === today() || !pool.length || (s.mon || 0) < 70) return;
+        sc.luckyDay = today(); s.mon -= 70;
+        const roll = Math.random(), want = roll < 0.65 ? "r" : roll < 0.92 ? "e" : "l";
+        const sub = pool.filter((r) => r.tier === want);
+        const pick = (sub.length ? sub : pool)[Math.floor(Math.random() * (sub.length ? sub.length : pool.length))];
+        const sp = species(pick.id), meta = REPTILE_META[pick.id], dupe = !!xsState.pets?.[pick.id];
+        if (dupe) { xsState.pets[pick.id].xp = (xsState.pets[pick.id].xp || 0) + 60; xsState.pets[pick.id].joy = 100; }
+        else { xsState.pets[pick.id] = { sp: pick.id, name: sp[1], xp: 0, hunger: 92, joy: 96, at: Date.now(), born: today() }; if (!xsState.active) xsState.active = pick.id; }
+        save(); saveXmas(); addBurst(380, 224, REPTILE_TIERS[pick.tier].color, 60); ping?.("done");
+        refreshHeader(); rebuildRoamers(); hud?.();
+        showHatchModal({ dupe, id: pick.id, sp, tier: pick.tier, meta });
+      };
       el.querySelector("#rh-see-codex").onclick = () => showCodex();
     });
   }
