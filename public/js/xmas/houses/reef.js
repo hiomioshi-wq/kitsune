@@ -49,9 +49,9 @@ export default {
     ["reef_moonjelly", "Moon Jelly", "c", "moon", "#b8d4ff", "#e8f2ff", "#d87ac0", "Aurelia aurita", "Coastal seas worldwide", "Pulses along dreamily with four little rings glowing inside."],
     ["reef_manta", "Reef Manta Pup", "l", "moon", "#34405e", "#eef2fa", "#9fb0d0", "Mobula alfredi", "Tropical Indo-Pacific", "A gentle glider with an enormous grin and a one-track mind about plankton."],
     ["reef_dumbo", "Dumbo Octopus", "l", "moon", "#f29a8a", "#ffd0c0", "#c8546e", "Grimpoteuthis sp.", "Deep sea worldwide", "Flaps its ear-shaped fins and floats about looking pleasantly surprised."],
-    ["reef_leafy", "Leafy Pipefish", "e", "reef", "#58b878", "#d8ffe4", "#ffd24a", "Dunckerocampus dactyliophorus", "Indo-Pacific · banded coral pipefish", "Glides beside coral fans like a striped ribbon."],
+    ["reef_leafy", "Leafy Pipefish", "e", "coral", "#58b878", "#d8ffe4", "#ffd24a", "Dunckerocampus dactyliophorus", "Indo-Pacific · banded coral pipefish", "Glides beside coral fans like a striped ribbon."],
     ["reef_axolotlgold", "Golden Koi Carp", "r", "lily", "#ffd038", "#fff6c4", "#e87828", "Cyprinus rubrofuscus", "Japan · Yamabuki Ogon koi", "Glides beneath lily pads like a bar of sunlit gold."],
-    ["reef_bangai", "Banggai Cardinalfish", "r", "reef", "#dce4f0", "#ffffff", "#24242c", "Pterapogon kauderni", "Indonesia · silver-and-ink fin streamers", "Hovers gracefully among sea-urchin spines in tuxedo stripes."],
+    ["reef_bangai", "Banggai Cardinalfish", "r", "coral", "#dce4f0", "#ffffff", "#24242c", "Pterapogon kauderni", "Indonesia · silver-and-ink fin streamers", "Hovers gracefully among sea-urchin spines in tuxedo stripes."],
   ],
   behaviours: {
     reef_comet: ["Gravel sifting", "Sift Gravel!", "Goldfish scoop gravel into their mouths, filter out scraps of food and spit the stones back out."],
