@@ -61,6 +61,13 @@ export default {
     ["burrow_chipmunk", "Striped Chipmunk", "c", "wood", "#b8743c", "#f6e6c8", "#2a1c14", "Tamias striatus", "North America · stretchy cheek pouches", "Packs six acorns into each cheek and still tries to whistle."],
     ["burrow_harvestmouse", "Eurasian Harvest Mouse", "r", "wood", "#d48844", "#fff6e6", "#9a5828", "Micromys minutus", "Eurasia · prehensile tail & woven grass nest", "Weaves a golf-ball-sized grass nest halfway up a wheat stalk."],
     ["burrow_capy", "Dwarf Mara", "e", "meadow", "#a88868", "#f0e2ce", "#3c2e24", "Dolichotis patagonum", "Patagonia · rabbit-eared cavy", "Lounges in sunbeams like a miniature deer-rabbit."],
+    ["burrow_campbell", "Campbell's Dwarf Hamster", "c", "dunes", "#9c8268", "#f6ebd8", "#3a2c20", "Phodopus campbelli", "Central Asian steppes · fuzzy feet", "Trots in a sand-wheel wearing furry little snow-boots."],
+    ["burrow_teddybear", "Teddy-Bear Guinea Pig", "c", "meadow", "#b87848", "#f8e4c8", "#3a2416", "Cavia porcellus (Teddy)", "Short-kinked plush fleece", "Feels just like a warm felted woollen plush toy."],
+    ["burrow_angora_rab", "English Angora Rabbit", "r", "meadow", "#f6f2ec", "#ffffff", "#c8b8a8", "Oryctolagus cuniculus (Angora)", "Turkey & England · cloud-fluff bunny", "Looks like a round dandelion puff with two twitching ears."],
+    ["burrow_minirex", "Velvet Mini Rex", "r", "meadow", "#7c5840", "#e8d8c4", "#2c1e16", "Oryctolagus cuniculus (Mini Rex)", "France · plush velvet fur", "So silky-soft it feels like stroking warm velvet."],
+    ["burrow_flying_sq", "Southern Flying Squirrel", "e", "wood", "#9c8468", "#f8f0e2", "#2c241c", "Glaucomys volans", "North America · big dark night-eyes", "Glides silently from the curtain rod straight onto your shoulder."],
+    ["burrow_viscacha", "Mountain Viscacha", "l", "dunes", "#9c9484", "#ece6dc", "#3a3630", "Lagidium viscacia", "High Andes · curled-tail chinchilla cousin", "Suns itself on warm rocks with a curly squirrel tail."],
+    ["burrow_elephant_shrew", "Round-Eared Sengi", "l", "night", "#b89c7c", "#f4ead8", "#2c241c", "Macroscelides proboscideus", "Namib Desert · twitching mini-trunk", "Zips along neat pebble runways at top speed."],
   ],
   behaviours: {
     burrow_syrian: ["Pouch packing", "Stuff those cheeks!", "Hamsters carry food home in stretchy cheek pouches that reach back as far as their shoulders."],

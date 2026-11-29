@@ -52,6 +52,13 @@ export default {
     ["reef_leafy", "Leafy Pipefish", "e", "coral", "#58b878", "#d8ffe4", "#ffd24a", "Dunckerocampus dactyliophorus", "Indo-Pacific · banded coral pipefish", "Glides beside coral fans like a striped ribbon."],
     ["reef_axolotlgold", "Golden Koi Carp", "r", "lily", "#ffd038", "#fff6c4", "#e87828", "Cyprinus rubrofuscus", "Japan · Yamabuki Ogon koi", "Glides beneath lily pads like a bar of sunlit gold."],
     ["reef_bangai", "Banggai Cardinalfish", "r", "coral", "#dce4f0", "#ffffff", "#24242c", "Pterapogon kauderni", "Indonesia · silver-and-ink fin streamers", "Hovers gracefully among sea-urchin spines in tuxedo stripes."],
+    ["reef_guppy", "Fancy Cobra Guppy", "c", "river", "#f09038", "#ffe8a0", "#2888e8", "Poecilia reticulata", "Tropical streams · lace-patterned fan tail", "Flashes shimmering snakeskin patterns as it darts after flakes."],
+    ["reef_corydoras", "Panda Corydoras", "c", "river", "#f4efe4", "#ffffff", "#242228", "Corydoras panda", "Peruvian Amazon · bandit eye-mask", "Wiggles tiny whiskers along the river sand like a miniature panda."],
+    ["reef_royalgramma", "Royal Gramma", "r", "coral", "#9828c8", "#ffd428", "#481468", "Gramma loreto", "Caribbean reefs · violet-to-gold gradient", "Dips smoothly from royal purple to sunshine gold."],
+    ["reef_moorish", "Moorish Idol", "r", "coral", "#f8f4e4", "#ffffff", "#222026", "Zanclus cornutus", "Indo-Pacific reefs · trailing white dorsal plume", "Glides through coral arches waving a long silk banner fin."],
+    ["reef_nautilus_rf", "Chambered Nautilus", "e", "moon", "#f6ede0", "#ffffff", "#b84a28", "Nautilus pompilius", "Indo-Pacific · pearly Fibonacci spiral", "Bobs gently in the moonlit deep pool like an antique pocket watch."],
+    ["reef_coelacanth", "Sapphire Coelacanth Pup", "l", "moon", "#2c5498", "#a8c8f0", "#ffffff", "Latimeria chalumnae", "Deep reefs · living fossil with lobe fins", "Paddles slowly with ancient limb-like fins speckled in white."],
+    ["reef_narwhal_rf", "Moonbeam Narwhal Calf", "l", "moon", "#8898b0", "#e8f0fc", "#ffe8a0", "Monodon monoceros", "Arctic · spiralled ivory tusk", "Twirls its pearly spiral horn gently beneath the moonlit glass."],
   ],
   behaviours: {
     reef_comet: ["Gravel sifting", "Sift Gravel!", "Goldfish scoop gravel into their mouths, filter out scraps of food and spit the stones back out."],

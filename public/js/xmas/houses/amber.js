@@ -50,6 +50,13 @@ export default {
     ["amber_diplodocus", "Baby Diplodocus", "r", "fern", "#7c9468", "#d8e0b8", "#485838", "Diplodocus carnegii", "Late Jurassic · North America", "Cranes a long, gentle neck to nibble the highest fern fronds."],
     ["amber_carnotaurus", "Pocket Carnotaurus", "e", "ridge", "#a84434", "#f4cbb8", "#3a1c18", "Carnotaurus sastrei", "Late Cretaceous · Patagonia", "Waves two comically tiny arms while sprinting down the ridge."],
     ["amber_iguanodon", "Thumb-Spike Iguanodon", "r", "fern", "#6c8c58", "#d8e6c4", "#b87838", "Iguanodon bernissartensis", "Early Cretaceous · Belgium & England", "Gives a cheerful thumbs-up to every fern-snack visitor."],
+    ["amber_gallimimus", "Gallimimus", "c", "fern", "#c89054", "#f6e4c4", "#4a321c", "Gallimimus bullatus", "Late Cretaceous · Mongolia", "Sprints smoothly past the fern basket like a feather-light ostrich."],
+    ["amber_dilophosaurus", "Dilophosaurus", "c", "ridge", "#5c8c68", "#d8f0c8", "#e85838", "Dilophosaurus wetherilli", "Early Jurassic · Arizona", "Bobs twin coral-red head crests while chirping for snacks."],
+    ["amber_quetzalcoatlus", "Quetzalcoatlus", "r", "ridge", "#b89c7c", "#f4eadc", "#d85438", "Quetzalcoatlus northropi", "Late Cretaceous · Texas · giant pterosaur", "Folds long wings neatly like walking sticks to stroll the ridge."],
+    ["amber_therizinosaurus", "Therizinosaurus", "r", "fern", "#6c5444", "#e8d4b8", "#f0b848", "Therizinosaurus cheloniformis", "Late Cretaceous · Mongolia", "Uses three enormous golden garden-rake claws to pull down high leaves."],
+    ["amber_baryonyx", "Baryonyx", "e", "shallows", "#587a78", "#cfe4dc", "#2c3c3c", "Baryonyx walkeri", "Early Cretaceous · England", "Dips a crocodile snout into the ancient shallows for silver fish."],
+    ["amber_deinonychus", "Deinonychus", "l", "ridge", "#8c5438", "#f4d8b4", "#e8b438", "Deinonychus antirrhopus", "Early Cretaceous · Montana", "Perches alertly in rust-and-gold plumage with a raised sickle claw."],
+    ["amber_argentavis", "Argentavis Magnificens", "l", "camp", "#4c4844", "#e8e4dc", "#d89848", "Argentavis magnificens", "Miocene · Argentina · giant teratorn", "Spreads vast condor-like wings across the chilly Ice Age camp."],
   ],
   behaviours: {
     amber_compsognathus: ["Lizard chase", "Chase!", "One Compsognathus skeleton has a small lizard preserved in its belly, so it was quick enough to catch them."],

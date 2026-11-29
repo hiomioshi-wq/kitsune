@@ -49,6 +49,13 @@ export default {
     ["grotto_glassfrog", "Emerald Glass Frog", "e", "canopy", "#68d468", "#d8ffe0", "#ffe868", "Hyalinobatrachium fleischmanni", "Central & South America · translucent belly", "Clings to broad leaves like a drop of translucent lime jelly."],
     ["grotto_bluepoison", "Blue Poison Dart Frog", "e", "canopy", "#2868e8", "#78b8ff", "#1c1e28", "Dendrobates tinctorius azureus", "Suriname · sapphire-and-ink spots", "Hops boldly across wet moss in vivid cobalt blue."],
     ["grotto_siren", "Lesser Siren", "r", "lagoon", "#5e6a58", "#9ea894", "#c85868", "Siren intermedia", "Southeastern USA · eel-bodied & feathery gills", "Tucks into soft river silt with two tiny front legs."],
+    ["grotto_springpeeper", "Spring Peeper", "c", "canopy", "#b88a58", "#f4e6c8", "#5c3a1e", "Pseudacris crucifer", "Eastern North America · tiny X on back", "Sings a high, clear sleigh-bell 'peep!' every evening."],
+    ["grotto_spadefoot", "Eastern Spadefoot Toad", "c", "burrow", "#7c684c", "#e8dcc4", "#d89838", "Scaphiopus holbrookii", "Woodland sands · golden cat-eyes", "Backs straight down into damp moss in three quick wiggles."],
+    ["grotto_suriname", "Suriname Toad", "r", "lagoon", "#6c5c44", "#b4a488", "#3a3024", "Pipa pipa", "Amazon · flat leaf-shaped swimmer", "Floats flat as a maple leaf and waves star-shaped fingertips."],
+    ["grotto_hellbender", "Eastern Hellbender", "r", "lagoon", "#7a6850", "#c8b89c", "#3a2e22", "Cryptobranchus alleganiensis", "Appalachian streams · frilly lasagna sides", "Peeks happily out from under a flat river stone."],
+    ["grotto_kaiser", "Kaiser's Spotted Newt", "e", "hollow", "#242228", "#ffffff", "#ff6838", "Neurergus kaiseri", "Zagros Mountains · black, white & tangerine", "Wears crisp snow-white polka dots and bright orange boots."],
+    ["grotto_goliath", "Goliath Frogling", "l", "lagoon", "#687848", "#d8d898", "#384424", "Conraua goliath", "Cameroon & Equatorial Guinea · river pebble builder", "Stacks smooth river stones into its own private wading pool."],
+    ["grotto_purplefrog", "Indian Purple Frog", "l", "burrow", "#684278", "#b890c8", "#382042", "Nasikabatrachus sahyadrensis", "Western Ghats · plump plum-violet nose", "Looks like an adorable shiny plum with a tiny pointed snoot."],
   ],
   behaviours: {
     grotto_axolotl_wild: ["Smile gulp", "Offer a worm!", "Axolotls feed by suction, snapping their mouths open so water and food rush straight in."],

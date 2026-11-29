@@ -58,6 +58,13 @@ export default {
     ["pups_pomsky", "Blue-Eyed Pomsky", "r", "trail", "#8c96a8", "#ffffff", "#6ac8ff", "Canis lupus familiaris (Pomeranian × Husky)", "USA · fox-faced mini husky", "Looks like a pocket-sized wolf cub with bright sky-blue eyes."],
     ["pups_keeshond", "Fluffy Keeshond", "e", "splash", "#b4b8c4", "#eef0f6", "#2c2e38", "Canis lupus familiaris (Keeshond)", "Netherlands · spectacles markings & lion mane", "Wears neat dark 'spectacles' around bright smiling eyes."],
     ["pups_borzoi", "Silken Borzoi", "r", "snooze", "#f8f4ec", "#ffffff", "#c89048", "Canis lupus familiaris (Borzoi)", "Russia · silky sighthound", "Lounges dramatically across two cushions at once."],
+    ["pups_pug", "Pudge the Pug", "c", "snooze", "#d8be98", "#f8eedc", "#242024", "Canis lupus familiaris (Pug, fawn)", "China · wrinkly velvet face & curly tail", "Snorts happily like a tiny teapot whenever snacks appear."],
+    ["pups_bichon", "Cloud the Bichon Frisé", "c", "snooze", "#fcfcff", "#ffffff", "#d8dfe8", "Canis lupus familiaris (Bichon Frisé)", "Mediterranean · powder-puff curls", "Bounces across the rug like a cheerful cotton ball."],
+    ["pups_sheltie", "Heather the Sheltie", "r", "lawn", "#c87838", "#fff8ee", "#482c18", "Canis lupus familiaris (Shetland Sheepdog)", "Shetland Islands · fluffy sable collie", "Herds stray slippers into one tidy pile by the door."],
+    ["pups_toller", "Rusty the Duck Toller", "r", "splash", "#d86428", "#fff4e4", "#a84418", "Canis lupus familiaris (Nova Scotia Duck Toller)", "Nova Scotia · fox-red water retriever", "Dances along the pool edge waving a fluffy white-tipped tail."],
+    ["pups_komondor", "Mop the Komondor", "e", "lawn", "#f6f2e8", "#ffffff", "#c8bca4", "Canis lupus familiaris (Komondor)", "Hungary · corded mop-fleece", "Looks exactly like a friendly floor mop until it wags."],
+    ["pups_stbernard", "Brandy the St. Bernard", "l", "trail", "#b85c2c", "#fffaf2", "#281e1a", "Canis lupus familiaris (St. Bernard)", "Swiss Alps · gentle mountain rescue pup", "Carries a tiny wooden barrel of warm apple cider."],
+    ["pups_pharaoh", "Anubis the Pharaoh Hound", "l", "snooze", "#c86834", "#f8d8b4", "#ff8898", "Canis lupus familiaris (Pharaoh Hound)", "Malta · blushing nose & glowing amber eyes", "Blushes bright rosy pink on its nose and ears when delighted."],
   ],
   behaviours: {
     pups_shiba: ["Shiba scream", "Mention a Bath!", "Shiba Inu are known for a dramatic high-pitched scream when they are upset or wildly excited."],

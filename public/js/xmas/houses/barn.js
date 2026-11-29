@@ -58,6 +58,13 @@ export default {
     ["barn_spottedpig", "Gloucester Spotted Piglet", "e", "wallow", "#f8d8cc", "#ffe8dc", "#2a2224", "Sus scrofa domesticus", "England · spotted orchard piglet", "Trots after fallen apples and naps in warm clover."],
     ["barn_minihorse", "Pinto Miniature Horse", "r", "paddock", "#f6f2ea", "#ffffff", "#8c4a28", "Equus ferus caballus", "Europe & Americas · pocket-sized pony", "Trots right under the hayrack with a braided mane."],
     ["barn_alpaca", "Rose-Grey Suri Alpaca", "r", "fell", "#d8c4c0", "#f8f0ee", "#8a6c68", "Vicugna pacos", "Andes · silky dreadlocked fleece", "Hums softly when offered fresh clover."],
+    ["barn_mini_cow", "Miniature Jersey Calf", "c", "paddock", "#c8884c", "#f8e4c4", "#2c2018", "Bos taurus (Jersey)", "Channel Islands · doe-eyed caramel calf", "Blinks huge eyelashes and licks your sleeve for oat biscuits."],
+    ["barn_pygmy_goat", "Caramel Pygmy Goat", "c", "hayloft", "#b47c4c", "#f6ebd4", "#2c2018", "Capra hircus (Pygmy)", "West Africa · bouncy barrel-chested kid", "Hops sideways off every hay bale just to show off."],
+    ["barn_icelandic", "Tölt Icelandic Pony", "r", "paddock", "#d89c54", "#fff4dc", "#7c4820", "Equus ferus caballus (Icelandic)", "Iceland · five-gaited winter pony", "Smoothly tölts across the clover without spilling a drop of tea."],
+    ["barn_merino", "Fluffy Merino Lamb", "r", "hayloft", "#f6f0e4", "#ffffff", "#c8b498", "Ovis aries (Merino)", "Spain & Oceania · ultra-crimped cloud fleece", "Bounces around the hayloft in a cloud of ultra-soft wool."],
+    ["barn_kashmir_goat", "Cashmere Mountain Kid", "e", "fell", "#e8e2d8", "#ffffff", "#6c645c", "Capra hircus (Cashmere)", "Himalayas · downy undercoat & sweeping horns", "Climbs straight up the stone wall to greet visitors at eye level."],
+    ["barn_appaloosa", "Raindrop Appaloosa Foal", "l", "paddock", "#fcfaf6", "#ffffff", "#7c4c34", "Equus ferus caballus (Appaloosa)", "Palouse, USA · blanket-spotted coat", "Wears crisp chestnut raindrops across a snow-white blanket."],
+    ["barn_muskox", "Arctic Muskox Calf", "l", "fell", "#5c4438", "#d8c4a8", "#241a16", "Ovibos moschatus", "Arctic tundra · shaggy snow-skirt", "Charges playfully across the fell in a fluffy woollen skirt."],
   ],
   behaviours: {
     barn_shetland: ["Pony roll", "Roll Over, Conker!", "Ponies roll to scratch their backs, coat themselves in dust and loosen shedding hair."],

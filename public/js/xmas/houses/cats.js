@@ -50,6 +50,13 @@ export default {
     ["cats_scottishfold", "Scottish Fold", "r", "parlour", "#c8ccd8", "#eef0f6", "#e8943a", "Felis catus (Scottish Fold)", "Scotland · folded owl-like ears", "Sits upright in a Buddha pose watching teacups go by."],
     ["cats_birman", "Sacred Birman", "e", "parlour", "#f8ecd8", "#ffffff", "#6a4c3e", "Felis catus (Birman, seal point)", "Myanmar & France · white-gloved paws", "Trots politely on four snow-white mittens and sapphire eyes."],
     ["cats_rustyspotted", "Rusty-Spotted Cat", "l", "wild", "#b88a68", "#f4e6d2", "#5c341e", "Prionailurus rubiginosus", "India & Sri Lanka · sanctuary ambassador", "Ties with the black-footed cat as the tiniest wild cat on Earth."],
+    ["cats_chartreux", "Chartreux Blue", "c", "parlour", "#788496", "#aeb8c8", "#e89828", "Felis catus (Chartreux)", "France · woolly blue-grey coat & copper eyes", "Smiles serenely with a round teddy-bear cheeks and silent purr."],
+    ["cats_korat", "Silver-Tipped Korat", "c", "sill", "#7c8898", "#bcc8d8", "#58c868", "Felis catus (Korat)", "Thailand · heart-shaped face & jade eyes", "Brings good fortune and insists on inspecting every shopping bag."],
+    ["cats_bombay", "Patina Bombay", "r", "loft", "#1c1a22", "#2e2c36", "#f0a828", "Felis catus (Bombay)", "USA · patent-leather black coat & copper eyes", "Struts across the counter like a miniature parlour panther."],
+    ["cats_tonkinese", "Champagne Tonkinese", "r", "loft", "#d8be9e", "#f8eedc", "#6c5244", "Felis catus (Tonkinese)", "Canada & USA · aqua-eyed chatterbox", "Rides on shoulders while giving gentle nose-boops to visitors."],
+    ["cats_savannah", "F1 Savannah", "e", "loft", "#d8a458", "#f8ebd0", "#2c221c", "Felis catus × Leptailurus serval", "USA · tall spotted jumper", "Leaps straight onto the highest chandelier beam without effort."],
+    ["cats_margay", "Tree-Climbing Margay", "l", "wild", "#c89048", "#f6ebd4", "#2a1c14", "Leopardus wiedii", "Central & South America · rotating hind ankles", "Hangs upside-down from a branch by one hind paw like a squirrel."],
+    ["cats_caracal_cub", "Tufted Caracal Cub", "l", "wild", "#d48854", "#f8ebd8", "#241c18", "Caracal caracal", "Africa & Asia · tall black ear-tassels", "Flicks long silky ear-plumes like semaphore flags when excited."],
   ],
   behaviours: {
     cats_mackerel: ["Slow blink", "Slow blink!", "A slow, narrowed-eye blink is a friendly signal, and studies found cats more likely to approach a person who blinks this way at them."],

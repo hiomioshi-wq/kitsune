@@ -51,6 +51,13 @@ export default {
     ["glow_luna_green", "Emerald Luna Moth", "e", "nectar", "#9ae89e", "#e8ffe6", "#c4749a", "Actias luna", "North America · pale lime silk tails", "Drifts past the glasshouse lamps trailing twisted ribbon tails."],
     ["glow_clickbeetle", "Bioluminescent Click Beetle", "r", "nectar", "#4a3c34", "#ffe45c", "#a8ff78", "Pyrophorus noctilucus", "Americas · twin emerald headlights", "Blinks two bright green lanterns on its thorax and clicks into the air."],
     ["glow_ladybug", "Seven-Spot Ladybird", "c", "nectar", "#e03830", "#fff4ec", "#1e1a20", "Coccinella septempunctata", "Eurasia & gardens · lucky red dome", "Climbs straight to the tip of your finger before opening its wings."],
+    ["glow_cabbage", "Brimstone Butterfly", "c", "nectar", "#e8f058", "#ffffc8", "#98b838", "Gonepteryx rhamni", "Eurasia · leaf-veined lemon wings", "Folds sulphur-yellow wings that look just like fresh spring leaves."],
+    ["glow_carpenter", "Violet Carpenter Bee", "c", "nectar", "#2a2448", "#6858a8", "#3c88e8", "Xylocopa violacea", "Europe & Asia · iridescent violet wings", "Hums like a tiny bassoon while inspecting bluebells."],
+    ["glow_deathhead", "Death's-Head Hawkmoth", "r", "moonwalk", "#4c3828", "#f8c838", "#241c18", "Acherontia atropos", "Africa & Europe · squeaks when startled", "Squeaks like a tiny rubber ducky when tickled on its thorax."],
+    ["glow_mantidfly", "Wasp Mantidfly", "r", "orchid", "#e8b438", "#fff0a8", "#3a2818", "Climaciella brunnea", "North America · praying-mantis arms & lace wings", "Folds two tiny praying arms while fluttering crystal lace wings."],
+    ["glow_hercules", "Hercules Beetle", "e", "logs", "#c89c38", "#f0dc88", "#241e1c", "Dynastes hercules", "Central & South America · golden-olive shell", "Carries whole apple slices smoothly across the log on its horn."],
+    ["glow_comet_moth", "Madagascan Comet Moth", "l", "moonwalk", "#f8d43c", "#fff6a8", "#a84428", "Argema mittrei", "Madagascar · 20 cm trailing ribbon tails", "Glows bright saffron gold with long twin silk streamers."],
+    ["glow_rainbow_stag", "Rainbow Stag Beetle", "l", "logs", "#48b878", "#ffd44c", "#c83888", "Phalacrognathus muelleri", "Queensland · iridescent emerald-crimson armour", "Shimmers like a living stained-glass jewel on mossy bark."],
   ],
   behaviours: {
     glow_monarch: ["Nectar sip", "Offer a flower!", "A monarch uncoils its straw-like proboscis to drink nectar, then curls it back into a neat spiral."],
