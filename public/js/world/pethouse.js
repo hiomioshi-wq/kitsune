@@ -26,6 +26,7 @@ export function enterPetHouse(house, o) {
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" data-pods>🥚 Hatch</button>
+          <button type="button" class="btn btn-sm" data-spotlight>🌟 Spotlight</button>
           <button type="button" class="btn btn-sm" data-game>${house.game.icon} Play</button>
           <button type="button" class="btn btn-sm" data-house-flock>💖 Flock</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
@@ -196,6 +197,21 @@ export function enterPetHouse(house, o) {
       refreshHeader(); rebuildRoamers(); hud?.();
       showMultiHatch(results);
     };
+    const b5btn = el.querySelector("[data-bundle5]");
+    if (b5btn) b5btn.onclick = () => {
+      const x = xs();
+      if (!x) return;
+      const a = ensureHouse(x, house.slug);
+      if (podsLeft() < 5 || (s.mon || 0) < 240) return;
+      s.mon -= 240;
+      a.adopts = (a.adopts || 0) + 5;
+      const results = [welcome(house), welcome(house), welcome(house), welcome(house), welcome(house)];
+      save(); saveXmas();
+      addBurst(380, 224, th.accent, 90);
+      ping?.("done");
+      refreshHeader(); rebuildRoamers(); hud?.();
+      showMultiHatch(results);
+    };
     el.querySelector("[data-codex]").onclick = () => showCodex();
   }
 
@@ -207,13 +223,14 @@ export function enterPetHouse(house, o) {
       ? `<button type="button" class="btn" data-guar ${a.guarDay === today() || (s.mon || 0) < 80 ? "disabled" : ""}>${a.guarDay === today() ? "Guaranteed New Pod (Used today)" : "✨ Guaranteed New Friend · 80 mon"}</button>`
       : "";
     const luckyBtn = `<button type="button" class="btn" data-lucky ${a.luckyDay === today() || (s.mon || 0) < 70 ? "disabled" : ""}>${a.luckyDay === today() ? "Lucky Rare+ Pod (Used today)" : "🍀 Lucky Rare+ Pod · 70 mon"}</button>`;
-    const bundleBtn = `<button type="button" class="btn" data-bundle3 ${podsLeft() < 3 || (s.mon || 0) < 150 ? "disabled" : ""}>🎁 3-Pack Bundle · 150 mon</button>`;
+    const bundleBtn = `<button type="button" class="btn" data-bundle3 ${podsLeft() < 3 || (s.mon || 0) < 150 ? "disabled" : ""}>🎁 3-Pack · 150 mon</button>`;
+    const bundle5Btn = `<button type="button" class="btn" data-bundle5 ${podsLeft() < 5 || (s.mon || 0) < 240 ? "disabled" : ""}>🌟 5-Pack · 240 mon</button>`;
     openModal(`${head(`${house.icon} ${esc(house.pod)}s`)}
       <p class="muted" style="margin-top:0">Each ${esc(house.pod)} welcomes one of <strong>${house.ids.length} ${esc(house.noun)}</strong> into your collection (${podsLeft()}/${DAILY_POD_CAP} left today).</p>
-      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${bundleBtn}${guarBtn}${luckyBtn}</div>`, bindPods);
+      ${oddsTiles(house)}<div style="display:flex;gap:10px;flex-wrap:wrap">${podButtons()}${bundleBtn}${bundle5Btn}${guarBtn}${luckyBtn}</div>`, bindPods);
   }
   function showMultiHatch(results) {
-    openModal(`${head(`🎁 Triple ${esc(house.pod)} Hatch!`, "Three new surprises welcomed into your collection!")}
+    openModal(`${head(`🎁 ${results.length}× ${esc(house.pod)} Hatch!`, `${results.length} new surprises welcomed into your collection!`)}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0">
         ${results.map((res) => {
           const t = house.tiers[res.tier];
@@ -453,8 +470,48 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showSpotlight() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const pool = house.rows.filter((r) => r.tier !== "chase");
+    const seed = [...`${today()}:${house.slug}`].reduce((acc, c) => (acc * 33 + c.charCodeAt(0)) >>> 0, 17);
+    const pick = pool[seed % pool.length];
+    const sp = species(pick.id), t = house.tiers[pick.tier], own = !!x.pets?.[pick.id], done = a.spotDay === today();
+    openModal(`${head(`🌟 Today's ${esc(house.name)} Spotlight`, `Featured resident for ${today()}`)}
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:10px 0">
+        <div style="width:140px;height:140px;flex:0 0 140px;background:radial-gradient(circle,${t.color}55,transparent 70%);border-radius:16px;display:grid;place-items:center">${petSvg(pick.id, 2, "love", { size: 130, act: house.behaviours[pick.id] ? "signature" : "" })}</div>
+        <div style="flex:1;min-width:210px">
+          <strong style="font-size:18px;display:block">${esc(sp[1])}</strong>
+          <span class="pill" style="color:${t.color};border-color:${t.color};margin:4px 0">${esc(t.label)} · <i>${esc(pick.sci)}</i></span>
+          <p style="margin:8px 0">${esc(sp[8])}</p>
+          <button type="button" class="btn btn-accent" id="ph-spot-go" ${done || (!own && (s.mon || 0) < 65) ? "disabled" : ""}>${done ? "Spotlight Claimed Today ✓" : own ? "🌟 Give Spotlight Treat (+45 XP & +20 Bells)" : "🌟 Adopt Spotlight Friend · 65 mon"}</button>
+        </div>
+      </div>`, (el) => {
+      el.querySelector("#ph-spot-go").onclick = () => {
+        if (a.spotDay === today()) return;
+        if (!own) {
+          if ((s.mon || 0) < 65) return toast("Need 65 mon to adopt today's Spotlight friend!");
+          s.mon -= 65; a.spotDay = today();
+          x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 15, joy: 100, hunger: 100, at: Date.now(), born: today() };
+          if (!x.active) x.active = pick.id;
+          toast(`🌟 Adopted Spotlight friend ${sp[1]}!`);
+        } else {
+          a.spotDay = today();
+          x.pets[pick.id].xp = (x.pets[pick.id].xp || 0) + 45;
+          x.pets[pick.id].joy = 100;
+          x.bells = (x.bells || 0) + 20;
+          toast(`🌟 Spotlight Treat! ${sp[1]} gained +45 XP & +20 Snowbells!`);
+        }
+        save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
+        showSpotlight();
+      };
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
+  $("[data-spotlight]").onclick = showSpotlight;
   $("[data-game]").onclick = showGame;
   $("[data-house-flock]").onclick = showHouseFlock;
   $("[data-toy]").onclick = playToyBox;
