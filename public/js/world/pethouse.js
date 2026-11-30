@@ -36,6 +36,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-studio>📸 Studio</button>
           <button type="button" class="btn btn-sm" data-playdate>🎀 Playdate</button>
           <button type="button" class="btn btn-sm" data-wheel>🎡 Wheel</button>
+          <button type="button" class="btn btn-sm" data-expedition>🧭 Expedition</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -876,6 +877,93 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  let expTimer = null;
+  function showExpedition(lastMsg = "") {
+    if (expTimer) { clearInterval(expTimer); expTimer = null; }
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const TIERS = {
+      stroll: { label: "🌿 Quick Stroll", sec: 15, mon: 14, bells: 8, xp: 15, ks: 0 },
+      forage: { label: "🗺️ Habitat Forage", sec: 45, mon: 32, bells: 18, xp: 35, ks: 0 },
+      deep:   { label: "🏔️ Deep Trail", sec: 90, mon: 65, bells: 35, xp: 75, ks: 1 },
+    };
+    const pool = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const choices = pool.length ? pool : house.ambassadors.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    if (a.exp && TIERS[a.exp.tier]) {
+      const t = TIERS[a.exp.tier];
+      const sp = species(a.exp.pid);
+      const leftMs = Math.max(0, a.exp.endAt - Date.now());
+      const pct = Math.min(100, Math.round(((t.sec * 1000 - leftMs) / (t.sec * 1000)) * 100));
+      const ready = leftMs <= 0;
+      openModal(`${head(`🧭 ${esc(house.name)} Expedition`, `${t.label} · Keepsakes: ${a.keepsakes || 0}`)}
+        <div style="text-align:center;padding:10px 0">
+          <div>${petSvg(a.exp.pid, 2, ready ? "love" : "happy", { size: 96 })}</div>
+          <strong style="font-size:15px;display:block;margin:6px 0">${esc(sp?.[1] || "Explorer")}</strong>
+          <div style="max-width:340px;margin:8px auto;height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">
+            <div id="ph-exp-bar" style="height:100%;width:${pct}%;background:linear-gradient(90deg,#6fd38a,#ffd84d);transition:width .3s"></div>
+          </div>
+          <div id="ph-exp-eta" class="muted" style="font-size:13px;margin-bottom:12px">${ready ? "Expedition complete! Ready to claim." : `${Math.ceil(leftMs / 1000)}s remaining…`}</div>
+          ${ready
+            ? `<button type="button" class="btn btn-accent" id="ph-exp-claim">🎁 Claim Rewards (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.ks ? ", +1 Keepsake" : ""})</button>`
+            : `<button type="button" class="btn btn-sm" id="ph-exp-rush" ${(s.mon || 0) >= 10 ? "" : "disabled"}>⚡ Rush Finish · 10 mon</button>`}
+        </div>`, (el) => {
+        const claimBtn = el.querySelector("#ph-exp-claim");
+        const rushBtn = el.querySelector("#ph-exp-rush");
+        const claim = () => {
+          s.mon += t.mon; x.bells = (x.bells || 0) + t.bells;
+          if (t.ks) a.keepsakes = (a.keepsakes || 0) + t.ks;
+          if (x.pets?.[a.exp.pid]) { x.pets[a.exp.pid].xp = (x.pets[a.exp.pid].xp || 0) + t.xp; x.pets[a.exp.pid].joy = 100; }
+          else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
+          a.exp = null;
+          save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#6fd38a", 60);
+          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.ks ? ", +1 Field Keepsake!" : "!"}`);
+        };
+        if (claimBtn) claimBtn.onclick = claim;
+        if (rushBtn) rushBtn.onclick = () => {
+          if ((s.mon || 0) < 10 || !a.exp) return;
+          s.mon -= 10; a.exp.endAt = Date.now();
+          save(); refreshHeader(); showExpedition();
+        };
+        if (!ready) {
+          expTimer = setInterval(() => {
+            if (!el.isConnected || !a.exp) { clearInterval(expTimer); expTimer = null; return; }
+            const rem = Math.max(0, a.exp.endAt - Date.now());
+            const bar = el.querySelector("#ph-exp-bar"), eta = el.querySelector("#ph-exp-eta");
+            if (bar) bar.style.width = `${Math.min(100, Math.round(((t.sec * 1000 - rem) / (t.sec * 1000)) * 100))}%`;
+            if (eta) eta.textContent = rem <= 0 ? "Expedition complete! Ready to claim." : `${Math.ceil(rem / 1000)}s remaining…`;
+            if (rem <= 0) { clearInterval(expTimer); expTimer = null; showExpedition(); }
+          }, 500);
+        }
+      });
+      return;
+    }
+    openModal(`${head(`🧭 ${esc(house.name)} Expeditions`, `Send a companion out to gather mon, Snowbells & Keepsakes! (Keepsakes: ${a.keepsakes || 0})`)}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(111,211,138,.14);border:1px solid #6fd38a;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <label style="font-size:13px">Companion:
+          <select id="ph-exp-pet" style="margin-left:6px;padding:4px 8px;border-radius:8px;background:#1d192b;color:#fff;border:1px solid rgba(255,255,255,.25)">
+            ${choices.map((r) => `<option value="${r.id}">${esc(r.p?.name || r.sp[1])}</option>`).join("")}
+          </select>
+        </label>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px">
+        ${Object.entries(TIERS).map(([k, t]) => `<div style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <strong style="display:block;font-size:14px">${t.label}</strong>
+          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.ks ? " · +1 Keepsake" : ""}</div>
+          <button type="button" class="btn btn-sm btn-accent" data-go-exp="${k}" style="margin-top:6px">Send Out</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-go-exp]").forEach((b) => (b.onclick = () => {
+        const tier = b.dataset.goExp, pid = el.querySelector("#ph-exp-pet").value;
+        if (!TIERS[tier] || !pid) return;
+        a.exp = { pid, tier, endAt: Date.now() + TIERS[tier].sec * 1000 };
+        saveXmas(); ping?.("tap");
+        showExpedition();
+      }));
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
@@ -888,6 +976,7 @@ export function enterPetHouse(house, o) {
   $("[data-studio]").onclick = showStudio;
   $("[data-playdate]").onclick = showPlaydate;
   $("[data-wheel]").onclick = () => showWheel("");
+  $("[data-expedition]").onclick = () => showExpedition("");
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;

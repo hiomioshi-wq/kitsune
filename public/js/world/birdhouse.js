@@ -14,6 +14,7 @@ import {
   DAILY_NEST_CAP,
   NEST_PRICE,
   ensureDawnAviary,
+  rollBirdPod,
 } from "../xmas/birddata.js";
 import { buyNest, podMessage, oddsTiles, cardGrid, birdCard, bindSignatures, FILTERS, filterBirds, mountChorus } from "../xmas/birds.js";
 
@@ -55,6 +56,7 @@ export function enterBirdHouse(o) {
           <button type="button" class="btn btn-sm" id="bd-supply-btn">🪄 Supply</button>
           <button type="button" class="btn btn-sm" id="bd-talent-btn">🎪 Show</button>
           <button type="button" class="btn btn-sm" id="bd-playdate-btn">🎀 Playdate</button>
+          <button type="button" class="btn btn-sm" id="bd-wheel-btn">🎡 Wheel</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
@@ -651,6 +653,46 @@ export function enterBirdHouse(o) {
     });
   }
 
+  function showWheel(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    const free = av.wheelDay !== today();
+    const canPaid = (s.mon || 0) >= 25;
+    openModal(`${head("🎡 Dawn Aviary Lucky Wheel", "1 Free Spin daily, or spin again for 25 mon!")}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🪙 +25 mon</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🔔 +18 Snowbells</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">✨ +45 Active XP</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🥚 Free Nest Pod!</div>
+      </div>
+      <div style="text-align:center">
+        <button type="button" class="btn btn-accent" id="bd-spin" ${free || canPaid ? "" : "disabled"}>${free ? "🎡 Free Daily Spin!" : "🎡 Spin Again · 25 mon"}</button>
+      </div>`, (el) => {
+      el.querySelector("#bd-spin").onclick = () => {
+        if (!free && (s.mon || 0) < 25) return;
+        if (free) av.wheelDay = today();
+        else s.mon -= 25;
+        const r = Math.random();
+        let msg = "";
+        if (r < 0.30) { s.mon += 25; msg = "🪙 Won +25 mon!"; }
+        else if (r < 0.58) { x.bells = (x.bells || 0) + 18; msg = "🔔 Won +18 Snowbells!"; }
+        else if (r < 0.84) {
+          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 45; x.pets[x.active].joy = 100; }
+          else s.mon += 20;
+          msg = x.active ? `✨ +45 XP for ${species(x.active)?.[1] || "your pet"}!` : "🪙 Won +20 mon!";
+        } else {
+          const res = rollBirdPod({ xs, save: saveXmas });
+          msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New bird!"})`;
+          addBurst(380, 224, BIRD_TIERS[res.tier].color, 65);
+        }
+        save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
+        showWheel(msg);
+      };
+    });
+  }
+
   $("#bd-out").onclick = leave;
   $("#bd-toy-btn").onclick = playToyBox;
   $("#bd-quest-btn").onclick = showQuest;
@@ -659,6 +701,7 @@ export function enterBirdHouse(o) {
   $("#bd-supply-btn").onclick = showSupply;
   $("#bd-talent-btn").onclick = showTalent;
   $("#bd-playdate-btn").onclick = showPlaydate;
+  $("#bd-wheel-btn").onclick = () => showWheel("");
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;

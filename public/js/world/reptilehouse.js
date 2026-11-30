@@ -50,6 +50,7 @@ export function enterReptileHouse(o) {
           <button type="button" class="btn btn-sm" id="rh-supply-btn">🪄 Supply</button>
           <button type="button" class="btn btn-sm" id="rh-talent-btn">🎪 Show</button>
           <button type="button" class="btn btn-sm" id="rh-playdate-btn">🎀 Playdate</button>
+          <button type="button" class="btn btn-sm" id="rh-wheel-btn">🎡 Wheel</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
@@ -1075,6 +1076,48 @@ export function enterReptileHouse(o) {
     });
   }
 
+  function showWheel(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    const free = sc.wheelDay !== today();
+    const canPaid = (s.mon || 0) >= 25;
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎡 Sunscale Lucky Wheel</h3><button type="button" class="btn btn-sm" id="rh-wclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">1 Free Spin daily, or spin again for 25 mon!</p>
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🪙 +25 mon</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🔔 +18 Snowbells</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">✨ +45 Active XP</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🥚 Free Terrarium Pod!</div>
+      </div>
+      <div style="text-align:center">
+        <button type="button" class="btn btn-accent" id="rh-spin" ${free || canPaid ? "" : "disabled"}>${free ? "🎡 Free Daily Spin!" : "🎡 Spin Again · 25 mon"}</button>
+      </div>`, (el) => {
+      el.querySelector("#rh-wclose").onclick = closeModal;
+      el.querySelector("#rh-spin").onclick = () => {
+        if (!free && (s.mon || 0) < 25) return;
+        if (free) sc.wheelDay = today();
+        else s.mon -= 25;
+        const r = Math.random();
+        let msg = "";
+        if (r < 0.30) { s.mon += 25; msg = "🪙 Won +25 mon!"; }
+        else if (r < 0.58) { x.bells = (x.bells || 0) + 18; msg = "🔔 Won +18 Snowbells!"; }
+        else if (r < 0.84) {
+          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 45; x.pets[x.active].joy = 100; }
+          else s.mon += 20;
+          msg = x.active ? `✨ +45 XP for ${species(x.active)?.[1] || "your pet"}!` : "🪙 Won +20 mon!";
+        } else {
+          const res = rollReptilePod(XAdapter);
+          msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New reptile!"})`;
+          addBurst(380, 224, "#9be36d", 65);
+        }
+        save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
+        showWheel(msg);
+      };
+    });
+  }
+
   box.querySelector("#rh-toy-btn").onclick = playToyBox;
   box.querySelector("#rh-quest-btn").onclick = showDailyQuest;
   box.querySelector("#rh-bonds-btn").onclick = showBonds;
@@ -1082,6 +1125,7 @@ export function enterReptileHouse(o) {
   box.querySelector("#rh-supply-btn").onclick = showSupply;
   box.querySelector("#rh-talent-btn").onclick = showTalent;
   box.querySelector("#rh-playdate-btn").onclick = showPlaydate;
+  box.querySelector("#rh-wheel-btn").onclick = () => showWheel("");
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 
