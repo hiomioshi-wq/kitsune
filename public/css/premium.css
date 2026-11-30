@@ -2553,3 +2553,21 @@ html.eink,html.eink *{animation:none!important;transition:none!important;scroll-
 @media (max-width: 700px) {
   .rm-explore div:has(> [role="dialog"]), .rm-explore div:has(> #rh-modal) { position: static !important; }
 }
+
+/* ---------- Accessibility: contrast, forced colors, touch targets ---------- */
+.field:focus-visible, .palette-input input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.flow:focus-visible, .at-star:focus-visible, .ink-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (pointer: coarse) {
+  .icon-btn, .btn, .profile-dot { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: currentColor; }
+  .btn, .field, .card { border-color: currentColor; }
+  :focus-visible { outline-width: 3px; }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; }
+  .btn-accent, .btn { border: 1px solid ButtonText; }
+  .skip-link:focus { outline-color: Highlight; }
+}

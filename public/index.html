@@ -97,15 +97,15 @@
 </svg>
 
 <div class="app">
-  <aside class="side" aria-label="Main">
+  <aside class="side" aria-label="Sidebar">
     <a class="brand" href="#home" aria-label="Kitsune home">
-      <svg class="brand-mark"><use href="#fox"/></svg>
+      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#fox"/></svg>
       <span class="brand-word">KITSUNE</span>
     </a>
-    <nav class="nav" id="nav"></nav>
+    <nav class="nav" id="nav" aria-label="Primary"></nav>
     <div class="side-foot">
       <button class="profile-chip" type="button" id="profile-btn" aria-label="Switch profile"></button>
-      <button class="side-search" type="button" id="open-palette"><svg class="i"><use href="#i-search"/></svg><span>Search everything</span><kbd>⌘K</kbd></button>
+      <button class="side-search" type="button" id="open-palette"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Search everything</span><kbd>⌘K</kbd></button>
       <p class="side-note" id="side-note"></p>
     </div>
   </aside>
@@ -113,18 +113,18 @@
   <div class="main">
     <header class="topbar">
       <div class="topbar-in">
-        <a class="brand brand-mobile" href="#home" aria-label="Kitsune home"><svg class="brand-mark"><use href="#fox"/></svg><span class="brand-word">KITSUNE</span></a>
+        <a class="brand brand-mobile" href="#home" aria-label="Kitsune home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#fox"/></svg><span class="brand-word">KITSUNE</span></a>
         <div class="crumbs" id="crumbs"></div>
         <button class="profile-dot" type="button" id="profile-btn-m" aria-label="Switch profile"></button>
-        <button class="icon-btn" type="button" id="open-palette-m" aria-label="Search everything"><svg class="i"><use href="#i-search"/></svg></button>
-        <button class="btn btn-accent" type="button" id="add-btn"><svg class="i"><use href="#i-plus"/></svg><span>Add</span></button>
+        <button class="icon-btn" type="button" id="open-palette-m" aria-label="Search everything"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></button>
+        <button class="btn btn-accent" type="button" id="add-btn"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span>Add</span></button>
       </div>
     </header>
-    <main id="view" tabindex="-1" aria-live="off"></main>
+    <main id="view" tabindex="-1" aria-label="Kitsune content" aria-live="off"></main>
   </div>
 </div>
 
-<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<nav class="tabbar" id="tabbar" aria-label="Mobile"></nav>
 
 <div class="player" id="player" hidden></div>
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Manga reader"></div>
