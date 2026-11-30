@@ -54,6 +54,10 @@ import otters from "./otters.js";
 import ottersArt from "./otters-art.js";
 import camelids from "./camelids.js";
 import camelidsArt from "./camelids-art.js";
+import sealions from "./sealions.js";
+import sealionsArt from "./sealions-art.js";
+import redpandas from "./redpandas.js";
+import redpandasArt from "./redpandas-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -83,6 +87,8 @@ const PACKS = [
   [sharks, sharksArt, () => import("./sharks-game.js")],
   [otters, ottersArt, () => import("./otters-game.js")],
   [camelids, camelidsArt, () => import("./camelids-game.js")],
+  [sealions, sealionsArt, () => import("./sealions-game.js")],
+  [redpandas, redpandasArt, () => import("./redpandas-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...expandPetRowPack(pack), loadGame }, art));
