@@ -46,6 +46,7 @@ export function enterReptileHouse(o) {
           <button type="button" class="btn btn-sm btn-accent" id="rh-toy-btn">🧸 Toy Box</button>
           <button type="button" class="btn btn-sm" id="rh-quest-btn">📋 Quest</button>
           <button type="button" class="btn btn-sm" id="rh-bonds-btn">⭐ Bonds</button>
+          <button type="button" class="btn btn-sm" id="rh-quiz-btn">📖 Quiz</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
@@ -924,9 +925,50 @@ export function enterReptileHouse(o) {
     });
   }
 
+  function showQuiz(qi = 0, score = 0) {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    if (sc.quizDay === today()) {
+      return openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">📖 Sunscale Trivia Quiz</h3><button type="button" class="btn btn-sm" id="rh-qzclose">Close</button></div><p style="margin:8px 0">Already completed today's reptile quiz! Come back tomorrow.</p>`, (el) => { el.querySelector("#rh-qzclose").onclick = closeModal; });
+    }
+    if (qi >= 3) {
+      sc.quizDay = today();
+      const win = score >= 2, monR = win ? 35 : 12, bellR = win ? 18 : 6;
+      s.mon += monR; x.bells = (x.bells || 0) + bellR;
+      if (win && x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25;
+      save(); saveXmas(); refreshHeader(); hud?.(); ping?.(win ? "done" : "choice");
+      return openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">📖 Quiz Complete: ${score}/3</h3><button type="button" class="btn btn-sm" id="rh-qzclose">Close</button></div><p style="margin:8px 0">Earned <strong>+${monR} mon</strong> &amp; <strong>+${bellR} Snowbells</strong>${win ? " +25 Active Pet XP!" : ""}!</p>`, (el) => { el.querySelector("#rh-qzclose").onclick = closeModal; });
+    }
+    const seed = [...`${today()}:reptilehouse:${qi}`].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 19);
+    const target = REPTILE_LIST[seed % REPTILE_LIST.length], sp = species(target.id), hab = HABITATS[target.zone] || HABITATS.mesa;
+    const others = REPTILE_LIST.filter((r) => r.id !== target.id);
+    const decoys = [others[(seed + 3) % others.length], others[(seed + 7) % others.length], others[(seed + 13) % others.length]];
+    const prompt = qi % 2 === 0
+      ? `Which reptile has the scientific name <i>${esc(target.sci)}</i>?`
+      : `Which reptile lives in the <strong>${esc(hab.name)}</strong> (${esc(target.habit)})?`;
+    const opts = [target, ...decoys].map((r, i) => ({ r, ok: i === 0, k: (seed + i * 17) % 97 })).sort((a1, b1) => a1.k - b1.k);
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">📖 Sunscale Quiz (${qi + 1}/3) · Score ${score}/${qi}</h3><button type="button" class="btn btn-sm" id="rh-qzclose">Close</button></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0">
+        <div style="width:96px;height:96px;border-radius:14px;background:rgba(255,255,255,.06);display:grid;place-items:center">${petSvg(target.id, 1, "happy", { size: 84 })}</div>
+        <p style="flex:1;min-width:200px;font-size:15px;margin:0">${prompt}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px">
+        ${opts.map((o, idx) => `<button type="button" class="btn" data-rqopt="${idx}">${esc(species(o.r.id)?.[1] || o.r.id)}</button>`).join("")}
+      </div>`, (el) => {
+      el.querySelector("#rh-qzclose").onclick = closeModal;
+      el.querySelectorAll("[data-rqopt]").forEach((b) => (b.onclick = () => {
+        const ok = opts[+b.dataset.rqopt]?.ok;
+        ping?.(ok ? "done" : "blip"); toast(ok ? `✓ Correct! ${sp[1]}!` : `✗ It was ${sp[1]}!`);
+        showQuiz(qi + 1, score + (ok ? 1 : 0));
+      }));
+    });
+  }
+
   box.querySelector("#rh-toy-btn").onclick = playToyBox;
   box.querySelector("#rh-quest-btn").onclick = showDailyQuest;
   box.querySelector("#rh-bonds-btn").onclick = showBonds;
+  box.querySelector("#rh-quiz-btn").onclick = () => showQuiz(0, 0);
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 

@@ -32,6 +32,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-bonds>⭐ Bonds</button>
           <button type="button" class="btn btn-sm" data-quiz>📖 Quiz</button>
           <button type="button" class="btn btn-sm" data-exchange>🪄 Supply</button>
+          <button type="button" class="btn btn-sm" data-talent>🎪 Show</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -710,6 +711,42 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showTalent() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const list = mine().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    if (a.talentDay === today()) {
+      return openModal(`${head(`🎪 ${esc(house.name)} Talent Show`, "Daily show complete!")}
+        <p style="margin:8px 0">Your residents already performed in today's ${esc(house.name)} Talent Show! Come back tomorrow.</p>`, () => {});
+    }
+    openModal(`${head(`🎪 ${esc(house.name)} Talent Show`, "Pick a resident to perform for mon & Snowbells! (Higher ★ Stars & XP boost scores)")}
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${list.map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <div>${petSvg(r.id, Math.min(3, r.p.stars || 1), "love", { size: 58, act: house.behaviours[r.id] ? "signature" : "" })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+          <small class="muted" style="display:block;margin-bottom:6px">★${r.p.stars || 1} · XP ${r.p.xp || 0}</small>
+          <button type="button" class="btn btn-sm btn-accent" data-perform="${r.id}">Perform!</button>
+        </div>`).join("")}
+      </div>` : `<p class="muted">Hatch at least one ${esc(house.noun.replace(/s$/, ""))} here first to enter the Talent Show!</p>`}`, (el) => {
+      el.querySelectorAll("[data-perform]").forEach((b) => (b.onclick = () => {
+        const id = b.dataset.perform, p = x.pets?.[id], sp = species(id);
+        if (!p || !sp || a.talentDay === today()) return;
+        a.talentDay = today();
+        const score = Math.min(100, 45 + (p.stars || 1) * 8 + Math.min(20, Math.floor((p.xp || 0) / 25)) + Math.floor(Math.random() * 20));
+        const tier = score >= 82 ? ["🥇 Gold Ribbon", 60, 25] : score >= 65 ? ["🥈 Silver Ribbon", 35, 14] : ["🥉 Bronze Ribbon", 20, 8];
+        s.mon += tier[1]; x.bells = (x.bells || 0) + tier[2]; p.xp = (p.xp || 0) + 30; p.joy = 100;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        addBurst(380, 224, th.accent, 60);
+        openModal(`${head(`🎪 ${tier[0]}!`, `${esc(p.name || sp[1])} scored ${score}/100!`)}
+          <div style="text-align:center;margin:12px 0">
+            <div style="margin:0 auto 8px;width:120px;height:120px;display:grid;place-items:center">${petSvg(id, Math.min(3, p.stars || 1), "love", { size: 112, act: house.behaviours[id] ? "signature" : "" })}</div>
+            <p style="font-weight:700;color:#8cff98">+${tier[1]} mon, +${tier[2]} Snowbells &amp; +30 XP!</p>
+          </div>`, () => {});
+      }));
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
@@ -718,6 +755,7 @@ export function enterPetHouse(house, o) {
   $("[data-bonds]").onclick = showBonds;
   $("[data-quiz]").onclick = () => showQuiz(0, 0);
   $("[data-exchange]").onclick = showExchange;
+  $("[data-talent]").onclick = showTalent;
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
