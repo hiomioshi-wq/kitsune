@@ -1,6 +1,5 @@
 // Explorable 2D Sunscale Reptile House interior: sunlit conservatory pet shop with 4 live glass biome bays,
 // central Terrarium Egg Pods, wandering hatched reptiles, Rarity Odds & Herpetarium Codex, and Cricket Catch.
-import { REPTILE_ARRIVALS } from "../xmas/petrow-species.js";
 import { recordPetRowVisit } from "./petrow-state.js";
 import { esc, keepTabIn, today } from "../util.js";
 import { species, RARITY } from "../xmas/data.js";
@@ -19,20 +18,33 @@ import {
   DAILY_CRICKET_CAP,
   ensureSanctuary,
   rollReptilePod,
+  MORPH_STUDY_COST,
+  morphFieldwork,
+  collectMorphNote,
+  redeemMorphStudy,
+  MORPH_EXHIBITS,
+  MORPH_LAB_CATALOG,
+  completeMorphExhibit,
+  morphExhibitPortfolio,
+  claimMorphExhibitAward,
+  canEarnMorphSurveyNote,
+  recordMorphSurvey,
+  dailyMorphQuiz,
+  finishMorphQuiz,
 } from "../xmas/reptiledata.js";
 
 const BAY_SPECIES = {
   mesa: ["pr_apricot_gecko", "beardeddragon", "leopardgecko", "uromastyx", "radiatedtortoise", "gilamonster", "spiderviper"],
   canopy: ["pr_lichen_gecko", "pantherchameleon", "leaftailgecko", "emeraldtreeboa", "veiledchameleon", "bluepitviper", "boomslang"],
-  tortoise: ["galapagostortoise", "aldabratortoise", "sulcatatortoise", "redfoottortoise", "radiatedtortoise", "boxturtle"],
+  tortoise: ["galapagostortoise", "aldabra", "sulcata", "redfoottortoise", "radiatedtortoise", "boxturtle"],
   serpent: ["reticpython", "kingcobra", "blackmamba", "rainbowboa", "eyelashviper", "fwc_patternless"],
   lagoon: ["pr_copper_iguana", "matamata", "alligatorsnapper", "fwc_lavender", "gharial", "pignoseturtle", "spectacledcaiman"],
   outback: ["pr_ember_monitor", "crocmonitor", "frilledlizard", "bluetongueskink", "ackiemonitor", "komodo", "blackdragon"],
 };
 
 const EXTRA_HABITATS = {
-  tortoise: { name: "Volcanic Tortoise Caldera", color: "#e09145", floor: "#5b3b27", desc: "Warm basalt terraces where giant island tortoises graze on hibiscus." },
-  serpent:  { name: "Serpent Emerald Vault", color: "#58d68d", floor: "#1c4a35", desc: "Lush misted vines & hollow logs housing rare boas, pythons & vipers." },
+  tortoise: { name: "Volcanic Tortoise Caldera", badge: "🐢", color: "#e09145", floor: "#5b3b27", desc: "Warm basalt terraces where giant island tortoises graze on hibiscus." },
+  serpent:  { name: "Serpent Emerald Vault", badge: "🐍", color: "#58d68d", floor: "#1c4a35", desc: "Lush misted vines & hollow logs housing rare boas, pythons & vipers." },
 };
 
 const AMBASSADORS = ["hognose", "frilledlizard", "armadillolizard", "bluetongueskink", "fwc_normal", "pantherchameleon"];
@@ -258,7 +270,7 @@ export function enterReptileHouse(o) {
       saveXmas();
       toast(`👑 Grand Herpetologist! Collected all ${REPTILE_IDS.length} reptiles: +1,000 Snowbells!`);
     }
-    addBurst(380, 224, REPTILE_TIERS[res.tier].color, 42);
+    addBurst(680, 396, REPTILE_TIERS[res.tier].color, 42);
     ping?.("done");
     refreshHeader();
     rebuildRoamers();
@@ -309,7 +321,7 @@ export function enterReptileHouse(o) {
         const sp = species(pick.id), meta = REPTILE_META[pick.id];
         xsState.pets[pick.id] = { sp: pick.id, name: sp[1], xp: 0, hunger: 92, joy: 96, at: Date.now(), born: today() };
         if (!xsState.active) xsState.active = pick.id;
-        save(); saveXmas(); addBurst(380, 224, REPTILE_TIERS[pick.tier].color, 55); ping?.("done");
+        save(); saveXmas(); addBurst(680, 396, REPTILE_TIERS[pick.tier].color, 55); ping?.("done");
         refreshHeader(); rebuildRoamers(); hud?.();
         showHatchModal({ dupe: false, id: pick.id, sp, tier: pick.tier, meta });
       };
@@ -324,7 +336,7 @@ export function enterReptileHouse(o) {
         const sp = species(pick.id), meta = REPTILE_META[pick.id], dupe = !!xsState.pets?.[pick.id];
         if (dupe) { xsState.pets[pick.id].xp = (xsState.pets[pick.id].xp || 0) + 60; xsState.pets[pick.id].joy = 100; }
         else { xsState.pets[pick.id] = { sp: pick.id, name: sp[1], xp: 0, hunger: 92, joy: 96, at: Date.now(), born: today() }; if (!xsState.active) xsState.active = pick.id; }
-        save(); saveXmas(); addBurst(380, 224, REPTILE_TIERS[pick.tier].color, 60); ping?.("done");
+        save(); saveXmas(); addBurst(680, 396, REPTILE_TIERS[pick.tier].color, 60); ping?.("done");
         refreshHeader(); rebuildRoamers(); hud?.();
         showHatchModal({ dupe, id: pick.id, sp, tier: pick.tier, meta });
       };
@@ -369,7 +381,7 @@ export function enterReptileHouse(o) {
     });
   }
 
-  function showHabitatModal(zoneId) {
+  function showHabitatModal(zoneId, fromMorphLab = false) {
     const hab = HABITATS[zoneId] || EXTRA_HABITATS[zoneId];
     const list = HABITATS[zoneId]
       ? REPTILE_LIST.filter((r) => r.zone === zoneId)
@@ -399,7 +411,7 @@ export function enterReptileHouse(o) {
           <h2 style="margin:0">${hab.badge} ${esc(hab.name)} (${gotN}/${list.length})</h2>
           <small class="muted">${esc(hab.desc)}</small>
         </div>
-        <button type="button" class="btn btn-sm" id="rh-mclose">Close</button>
+        <button type="button" class="btn btn-sm" id="rh-mclose">${fromMorphLab ? "Back to Morph Lab" : "Close"}</button>
       </div>
       ${careBar}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px">
@@ -420,11 +432,11 @@ export function enterReptileHouse(o) {
         }).join("")}
       </div>
     `, (el) => {
-      el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelector("#rh-mclose").onclick = fromMorphLab ? () => showMorphLab() : closeModal;
       el.querySelectorAll("[data-rcare]").forEach((b) => (b.onclick = () => {
         const bit = +b.dataset.rcare;
         if (!xsState || (care.mask & bit)) return;
-        if (care.day !== today()) return showHabitatModal(zoneId);
+        if (care.day !== today()) return showHabitatModal(zoneId, fromMorphLab);
         care.mask |= bit; s.mon += 12; xsState.bells = (xsState.bells || 0) + 8;
         let boosted = 0;
         for (const r of list) if (xsState.pets?.[r.id]) { xsState.pets[r.id].xp = (xsState.pets[r.id].xp || 0) + 15; xsState.pets[r.id].joy = Math.min(100, (xsState.pets[r.id].joy || 0) + 10); boosted++; }
@@ -433,10 +445,10 @@ export function enterReptileHouse(o) {
           care.bonus = 1; s.mon += 35; xsState.bells = (xsState.bells || 0) + 20;
           if (xsState.active && xsState.pets?.[xsState.active]) xsState.pets[xsState.active].xp = (xsState.pets[xsState.active].xp || 0) + 25;
           msg = `✨ ${hab.name} Harmony 3/3! +47 mon, +28 Bells & +25 Active XP!`;
-          addBurst(380, 224, hab.color, 50);
+          addBurst(680, 396, hab.color, 50);
         }
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); toast(msg);
-        showHabitatModal(zoneId);
+        showHabitatModal(zoneId, fromMorphLab);
       }));
     });
   }
@@ -1089,7 +1101,7 @@ export function enterReptileHouse(o) {
         const score = Math.min(100, 45 + (p.stars || 1) * 8 + Math.min(20, Math.floor((p.xp || 0) / 25)) + Math.floor(Math.random() * 20));
         const tier = score >= 82 ? ["🥇 Gold Scale", 60, 25] : score >= 65 ? ["🥈 Silver Scale", 35, 14] : ["🥉 Bronze Scale", 20, 8];
         s.mon += tier[1]; x.bells = (x.bells || 0) + tier[2]; p.xp = (p.xp || 0) + 30; p.joy = 100;
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#9be36d", 60);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#9be36d", 60);
         openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎪 ${tier[0]}!</h3><button type="button" class="btn btn-sm" id="rh-tclose">Close</button></div><p style="text-align:center;font-weight:700;color:#8cff98">${esc(p.name || sp[1])} scored ${score}/100! +${tier[1]} mon, +${tier[2]} Snowbells &amp; +30 XP!</p>`, (el2) => { el2.querySelector("#rh-tclose").onclick = closeModal; });
       }));
     });
@@ -1122,7 +1134,7 @@ export function enterReptileHouse(o) {
         sc.playdateDay = today(); s.mon += 20; x.bells = (x.bells || 0) + 12;
         if (apId && x.pets?.[apId]) { x.pets[apId].xp = (x.pets[apId].xp || 0) + 25; x.pets[apId].joy = 100; }
         if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 25; x.pets[pid].joy = 100; }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ff8fc0", 55);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#ff8fc0", 55);
         openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎀 Best Playdate Ever!</h3><button type="button" class="btn btn-sm" id="rh-pclose">Close</button></div><p style="text-align:center;font-weight:700;color:#8cff98">${esc(apName)} &amp; ${esc(sp[1])} are best friends! +20 mon, +12 Snowbells &amp; +25 XP!</p>`, (el2) => { el2.querySelector("#rh-pclose").onclick = closeModal; });
       }));
     });
@@ -1162,7 +1174,7 @@ export function enterReptileHouse(o) {
         } else {
           const res = rollReptilePod(XAdapter);
           msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New reptile!"})`;
-          addBurst(480, 286, "#9be36d", 65);
+          addBurst(680, 396, "#9be36d", 65);
         }
         save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
         showWheel(msg);
@@ -1198,7 +1210,7 @@ export function enterReptileHouse(o) {
         s.mon += 15; x.bells = (x.bells || 0) + 10;
         if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 30; x.pets[pid].joy = 100; }
         else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 30; }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(90, 272, "#ffd84d", 48);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(355, 272, "#ffd84d", 48);
         showBasking(`☀️ ${esc(sp[1])} soaked up golden UV-B warmth! +15 mon, +10 Snowbells & +30 XP!`);
       }));
     });
@@ -1209,10 +1221,10 @@ export function enterReptileHouse(o) {
     if (!x) return toast("Loading reptile data...");
     const sc = ensureSanctuary(x);
     const TIERS = {
-      mesa:     { label: "🏜️ Mesa Trek", sec: 15, mon: 14, bells: 8, xp: 15, fossil: 0 },
-      canopy:   { label: "🌿 Canopy Survey", sec: 45, mon: 32, bells: 18, xp: 35, fossil: 0 },
-      mangrove: { label: "🐊 Mangrove Deep Dive", sec: 90, mon: 65, bells: 35, xp: 75, fossil: 1 },
-      outback:  { label: "🦎 Outback Ridge Survey", sec: 150, mon: 95, bells: 52, xp: 110, fossil: 2 },
+      mesa:     { zone: "mesa", label: "🏜️ Mesa Trek", sec: 15, mon: 14, bells: 8, xp: 15, fossil: 0 },
+      canopy:   { zone: "canopy", label: "🌿 Canopy Survey", sec: 45, mon: 32, bells: 18, xp: 35, fossil: 0 },
+      mangrove: { zone: "lagoon", label: "🐊 Mangrove Deep Dive", sec: 90, mon: 65, bells: 35, xp: 75, fossil: 1 },
+      outback:  { zone: "outback", label: "🦎 Outback Ridge Survey", sec: 150, mon: 95, bells: 52, xp: 110, fossil: 2 },
     };
     const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
     const choices = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
@@ -1222,6 +1234,7 @@ export function enterReptileHouse(o) {
       const leftMs = Math.max(0, sc.exp.endAt - Date.now());
       const pct = Math.min(100, Math.round(((t.sec * 1000 - leftMs) / (t.sec * 1000)) * 100));
       const ready = leftMs <= 0;
+      const surveyNote = canEarnMorphSurveyNote(x, t.zone, job.pid);
       openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🧭 Herp Expedition · ${t.label}</h3><button type="button" class="btn btn-sm" id="rh-eclose">Close</button></div>
         <div style="text-align:center;padding:10px 0">
           <div>${petSvg(sc.exp.pid, 2, ready ? "love" : "happy", { size: 96 })}</div>
@@ -1230,6 +1243,7 @@ export function enterReptileHouse(o) {
             <div id="rh-exp-bar" style="height:100%;width:${pct}%;background:linear-gradient(90deg,#9be36d,#ffd84d);transition:width .3s"></div>
           </div>
           <div id="rh-exp-eta" class="muted" style="font-size:13px;margin-bottom:12px">${ready ? "Expedition complete! Ready to claim." : `${Math.ceil(leftMs / 1000)}s remaining…`}</div>
+          ${surveyNote ? "<p>Research bonus · +1 habitat field note on claim</p>" : ""}
           ${ready
             ? `<button type="button" class="btn btn-accent" id="rh-exp-claim">🎁 Claim (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}` : ""})</button>`
             : `<button type="button" class="btn btn-sm" id="rh-exp-rush" ${(s.mon || 0) >= 10 ? "" : "disabled"}>⚡ Rush Finish · 10 mon</button>`}
@@ -1242,8 +1256,9 @@ export function enterReptileHouse(o) {
           if (t.fossil) sc.fossils = (sc.fossils || 0) + t.fossil;
           if (x.pets?.[sc.exp.pid]) { x.pets[sc.exp.pid].xp = (x.pets[sc.exp.pid].xp || 0) + t.xp; x.pets[sc.exp.pid].joy = 100; }
           else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
-          sc.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(870, 272, "#9be36d", 55);
-          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}!` : "!"}`);
+          const foundNote = recordMorphSurvey(x, t.zone, job.pid);
+          sc.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(1005, 272, "#9be36d", 55);
+          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}!` : "!"}${foundNote ? ` +1 field note for ${esc(HABITATS[t.zone].name)}.` : ""}`);
         };
         if (rushBtn) rushBtn.onclick = () => {
           if ((s.mon || 0) < 10 || sc.exp !== job) return;
@@ -1268,16 +1283,25 @@ export function enterReptileHouse(o) {
       <p class="muted" style="font-size:13px;margin:0 0 10px">Dispatch a reptile to gather mon, Snowbells &amp; Amber Fossils! (Amber Fossils: ${sc.fossils || 0})</p>
       ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(155,227,109,.14);border:1px solid #9be36d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
       <div style="margin-bottom:10px"><label style="font-size:13px">Explorer: <select id="rh-exp-pet" style="margin-left:6px;padding:4px 8px;border-radius:8px;background:#14201a;color:#fff;border:1px solid rgba(255,255,255,.25)">${choices.map((r) => `<option value="${r.id}">${esc(r.p?.name || r.sp[1])}</option>`).join("")}</select></label></div>
+      <p class="muted">Send an owned Morph Lab specimen to its home habitat to earn one extra field note per habitat per day.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px">
         ${Object.entries(TIERS).map(([k, t]) => `<div style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
           <strong style="display:block;font-size:14px">${t.label}</strong>
           <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.fossil ? ` · +${t.fossil} Fossil${t.fossil > 1 ? "s" : ""}` : ""}</div>
+          <div data-survey-status="${k}" aria-live="polite" style="font-size:12px"></div>
           <button type="button" class="btn btn-sm btn-accent" data-rhe="${k}" style="margin-top:6px">Send Out</button>
         </div>`).join("")}
       </div>`, (el) => {
       el.querySelector("#rh-eclose").onclick = closeModal;
+      const explorer = el.querySelector("#rh-exp-pet");
+      const updateSurveyStatus = () => el.querySelectorAll("[data-survey-status]").forEach((status) => {
+        const route = TIERS[status.dataset.surveyStatus];
+        status.textContent = canEarnMorphSurveyNote(x, route.zone, explorer.value) ? "Research bonus · +1 habitat field note" : "";
+      });
+      explorer.onchange = updateSurveyStatus;
+      updateSurveyStatus();
       el.querySelectorAll("[data-rhe]").forEach((b) => (b.onclick = () => {
-        const tier = b.dataset.rhe, pid = el.querySelector("#rh-exp-pet").value;
+        const tier = b.dataset.rhe, pid = explorer.value;
         if (sc.exp || !TIERS[tier] || !choices.some((choice) => choice.id === pid)) return;
         sc.exp = { pid, tier, endAt: Date.now() + TIERS[tier].sec * 1000 };
         saveXmas(); ping?.("tap"); showExpedition();
@@ -1331,7 +1355,7 @@ export function enterReptileHouse(o) {
           sc.photoDay = today(); s.mon += 15; x.bells = (x.bells || 0) + 10;
           msg += " (+15 mon & +10 Snowbells!)";
         }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(308, 480, "#ffd27a", 45);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(420, 620, "#ffd27a", 45);
         showStudio(pid, bgKey, pose, msg);
       };
     });
@@ -1341,27 +1365,35 @@ export function enterReptileHouse(o) {
     const x = xs();
     if (!x) return toast("Loading reptile data...");
     const sc = ensureSanctuary(x);
-    const MORPHS = [
-      ["fwc_hypo", "Hypomelanistic FWC", "Reduced black pigment; warm caramel saddles."],
-      ["fwc_superhypo", "Super Hypo FWC", "Homozygous hypo; bright amber & cream bands."],
-      ["fwc_truehypo", "True Hypo FWC", "Clean translucent scales & ruby-amber eyes."],
-      ["fwc_lavender", "Lavender FWC", "Cool lilac-grey ground with soft violet markings."],
-      ["fwc_patternless", "Patternless Lavender FWC", "Ultra-rare solid lavender shimmer with zero pattern."],
-      ["blackdragon", "Black Dragon (Water Monitor)", "Melanistic obsidian scales across every crest."],
-      ["bluepitviper", "Blue Island Pit Viper", "Cyan-blue Komodo island morph with gold iris."],
-      ["pr_chase_violet_viper", "Violet Glass Viper", "Violet scales with a pale lilac belly."],
-      ...REPTILE_ARRIVALS.filter(({ morph }) => morph).map(({ row: [id, name, , , , , , , note] }) => [id, name, note]),
-      ["eyelashviper", "Golden Eyelash Viper", "Oropel sunlit yellow phase with horned scales."],
-    ];
-    const grants = [[6, 60, 25], [12, 125, 50], [18, 220, 90]];
+
+    const grants = [[6, 60, 25], [12, 125, 50], [18, 220, 90], [25, 340, 130]];
     const claimed = (sc.morphGrants ||= {});
     const studyReady = sc.morphDay !== today();
-    const ownedMorphs = MORPHS.filter(([id]) => !!x.pets?.[id]).length;
+    const ownedMorphs = MORPH_LAB_CATALOG.filter(([id]) => !!x.pets?.[id]).length;
     openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#c583ff">🧬 Genetics &amp; Morph Lab</h3><button type="button" class="btn btn-sm" id="rh-mclose">Close</button></div>
-      <p class="muted" style="font-size:13px;margin:0 0 10px">Color Morphs Discovered: <strong>${ownedMorphs}/${MORPHS.length}</strong> · Run a daily genetic scan for +12 mon &amp; +20 Active XP!</p>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Color Morphs Discovered: <strong>${ownedMorphs}/${MORPH_LAB_CATALOG.length}</strong> · Run a daily genetic scan for +12 mon &amp; +20 Active XP!</p>
       ${lastMsg ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(197,131,255,.16);border:1px solid #c583ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <button type="button" class="btn btn-sm btn-accent" id="rh-lab-exhibit">Curate a morph exhibit</button>
+      <button type="button" class="btn btn-sm" id="rh-lab-quiz">Daily morph identification</button>
+      <h4>Habitat fieldwork</h4>
+      <p class="muted">Finish all three daily care tasks to collect a field note. A matching Morph Lab specimen can earn a second note on a habitat expedition. Trade ${MORPH_STUDY_COST} notes from that habitat for a missing morph from its study list.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:12px">
+        ${Object.values(HABITATS).map((habitat) => {
+          const { notes, collected, canCollect, missing } = morphFieldwork(x, habitat.id);
+          return `<article style="padding:10px;border:1px solid ${habitat.color}88;border-radius:9px">
+            <strong>${habitat.badge} ${esc(habitat.name)}</strong> · ${notes} notes
+            <div class="chips">
+              <button type="button" class="btn btn-sm" data-study-care="${habitat.id}">Habitat care</button>
+              <button type="button" class="btn btn-sm" data-study-note="${habitat.id}" ${canCollect ? "" : "disabled"}>${collected ? "Note collected today" : "Collect field note"}</button>
+            </div>
+            ${missing.length ? `<label>Study morph <select aria-label="Study morph for ${esc(habitat.name)}" data-study-pick="${habitat.id}">${missing.map(({ row: [id, name] }) => `<option value="${id}">${esc(name)}</option>`).join("")}</select></label>
+              <button type="button" class="btn btn-sm btn-accent" data-study-redeem="${habitat.id}" ${notes >= MORPH_STUDY_COST ? "" : "disabled"}>Redeem ${MORPH_STUDY_COST} notes</button>` : "<p>Study list complete.</p>"}
+          </article>`;
+        }).join("")}
+      </div>
+      <h4>Morph collection</h4>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:12px">
-        ${MORPHS.map(([id, title, note]) => {
+        ${MORPH_LAB_CATALOG.map(([id, title, note]) => {
           const pet = x.pets?.[id], got = !!pet;
           const tier = REPTILE_TIERS[REPTILE_META[id][2]];
           return `<div style="padding:9px;border-radius:10px;border:1px solid ${got ? "#c583ff" : "rgba(255,255,255,.14)"};background:${got ? "rgba(197,131,255,.1)" : "rgba(255,255,255,.04)"}">
@@ -1380,11 +1412,27 @@ export function enterReptileHouse(o) {
         </button>`).join("")}</div>
       <div style="text-align:center"><button type="button" class="btn btn-accent" id="rh-morph-scan" ${studyReady ? "" : "disabled"}>${studyReady ? "🧬 Run Daily Morph Scan (+12 mon, +20 XP)" : "Daily Morph Scan Complete ✓"}</button></div>`, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelector("#rh-lab-quiz").onclick = () => showMorphIdentification();
+      el.querySelector("#rh-lab-exhibit").onclick = () => showMorphExhibit();
+      el.querySelectorAll("[data-study-care]").forEach((button) => (button.onclick = () => showHabitatModal(button.dataset.studyCare, true)));
+      el.querySelectorAll("[data-study-note]").forEach((button) => (button.onclick = () => {
+        if (!collectMorphNote(x, button.dataset.studyNote)) return;
+        saveXmas();
+        showMorphLab("Field note recorded.");
+      }));
+      el.querySelectorAll("[data-study-redeem]").forEach((button) => (button.onclick = () => {
+        const zone = button.dataset.studyRedeem;
+        const pick = el.querySelector(`[data-study-pick="${zone}"]`);
+        const result = pick && redeemMorphStudy(XAdapter, zone, pick.value);
+        if (!result) return;
+        refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
+        showMorphLab(`${esc(result.sp[1])} joined your collection.`);
+      }));
       el.querySelectorAll("[data-morph-grant]").forEach((button) => (button.onclick = () => {
         const reward = grants.find(([need]) => need === +button.dataset.morphGrant);
         if (!reward) return;
         const [need, mon, bells] = reward;
-        if (claimed[need] || MORPHS.filter(([id]) => x.pets?.[id]).length < need) return;
+        if (claimed[need] || MORPH_LAB_CATALOG.filter(([id]) => x.pets?.[id]).length < need) return;
         claimed[need] = true;
         s.mon += mon;
         x.bells = (x.bells || 0) + bells;
@@ -1398,6 +1446,108 @@ export function enterReptileHouse(o) {
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(940, 620, "#c583ff", 50);
         showMorphLab("🧬 Morph scan logged! +12 mon & +20 Active XP!");
       };
+    });
+  }
+
+  function showMorphExhibit() {
+    const x = xs();
+    const sc = ensureSanctuary(x);
+    const owned = MORPH_LAB_CATALOG.filter(([id]) => x.pets[id]);
+    const submitted = sc.morphExhibit?.day === today();
+    const options = owned.map(([id, name]) => `<option value="${id}">${esc(x.pets[id].name || name)} · ${esc(HABITATS[REPTILE_META[id][4]].name)}</option>`).join("");
+    const eligible = owned.length >= 2 && !submitted;
+    const portfolio = morphExhibitPortfolio(x);
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h3 style="margin:0;color:#c583ff">Morph Exhibit</h3>
+        <button type="button" class="btn btn-sm" id="rh-exhibit-back">Back to Morph Lab</button>
+      </div>
+      <p>${submitted ? "Today's exhibit is on display." : "Choose a brief and display two different morphs from your collection. One rewarded exhibit per day."} · ${sc.morphExhibit?.total || 0} exhibits curated</p>
+      ${submitted ? `<p><strong>${MORPH_EXHIBITS.find(({ id }) => id === sc.morphExhibit.brief)?.name || "Today's exhibit"}</strong></p>
+        <div class="chips">${sc.morphExhibit.pair.map((id) => {
+          const pet = x.pets[id];
+          return `<figure style="margin:0;padding:10px;text-align:center;border:1px solid #c583ff66;border-radius:10px">
+            ${petSvg(id, pet ? petStage(petLevel(pet).level) : 1, "happy", { size: 86, variant: pet?.variant })}
+            <figcaption>${esc(pet?.name || species(id)?.[1] || id)}</figcaption>
+          </figure>`;
+        }).join("")}</div>` : `
+        ${owned.length < 2 ? "<p>Collect at least two morphs to open an exhibit.</p>" : ""}
+        <fieldset ${eligible ? "" : "disabled"} style="display:grid;gap:8px">
+          <legend>Exhibit brief</legend>
+          ${MORPH_EXHIBITS.map((brief, index) => `<label><input type="radio" name="rh-exhibit-brief" value="${brief.id}" ${index === 0 ? "checked" : ""}> <strong>${brief.name}</strong> · ${brief.rule} +${brief.mon} mon and +${brief.bells} Snowbells.</label>`).join("")}
+          <label>First morph <select id="rh-exhibit-first"><option value="">Choose a morph</option>${options}</select></label>
+          <label>Second morph <select id="rh-exhibit-second"><option value="">Choose a morph</option>${options}</select></label>
+          <button type="button" class="btn btn-accent" id="rh-exhibit-submit">Open exhibit</button>
+          <p id="rh-exhibit-feedback" role="status">Each exhibited morph earns 20 XP.</p>
+        </fieldset>`}
+      <h4>Exhibit portfolio</h4>
+      <div style="display:grid;gap:8px">${portfolio.awards.map(({ id, name, count, need, mon, bells, claimed }) => `
+        <div><strong>${name}</strong> · ${Math.min(count, need)}/${need}
+          <button type="button" class="btn btn-sm" data-exhibit-award="${id}" ${claimed || count < need ? "disabled" : ""}>${claimed ? "Claimed" : `Claim +${mon} mon and +${bells} Snowbells`}</button>
+        </div>`).join("")}</div>
+      ${portfolio.specimens.length ? `<details><summary>Displayed specimens (${portfolio.specimens.length})</summary>
+        <ul>${portfolio.specimens.map((id) => `<li>${esc(x.pets[id]?.name || species(id)[1])}</li>`).join("")}</ul></details>` : ""}
+    `, (el) => {
+      el.querySelector("#rh-exhibit-back").onclick = () => showMorphLab();
+      el.querySelectorAll("[data-exhibit-award]").forEach((button) => (button.onclick = () => {
+        const award = claimMorphExhibitAward(x, button.dataset.exhibitAward);
+        if (!award) return;
+        s.mon += award.mon;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`${award.name}: +${award.mon} mon and +${award.bells} Snowbells.`);
+        showMorphExhibit();
+      }));
+      if (!eligible) return;
+      el.querySelector("#rh-exhibit-submit").onclick = () => {
+        const briefId = el.querySelector('input[name="rh-exhibit-brief"]:checked')?.value;
+        const pair = ["#rh-exhibit-first", "#rh-exhibit-second"].map((selector) => el.querySelector(selector).value);
+        const reward = completeMorphExhibit(x, briefId, pair);
+        if (!reward) {
+          el.querySelector("#rh-exhibit-feedback").textContent = "Choose two different morphs that meet the selected brief.";
+          return;
+        }
+        s.mon += reward.mon;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        showMorphExhibit();
+      };
+    });
+  }
+
+  function showMorphIdentification(answers = [], day = today(), reward = null) {
+    const x = xs();
+    const sc = ensureSanctuary(x);
+    const quiz = dailyMorphQuiz(day);
+    const finished = sc.morphQuiz?.day === day;
+    const question = quiz[answers.length];
+    const title = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h3 style="margin:0;color:#c583ff">Daily Morph Identification</h3>
+      <button type="button" class="btn btn-sm" id="rh-id-back">Back to Morph Lab</button>
+    </div>`;
+    openModal(`${title}${finished ? `
+      <p><strong>${sc.morphQuiz.score}/${quiz.length} correct</strong> · ${sc.morphQuiz.perfect} perfect days</p>
+      ${reward ? `<p role="status">Earned ${reward.mon} mon and ${reward.bells} Snowbells.</p>` : ""}
+      <ol>${quiz.map(({ id, note }, index) => {
+        const guess = sc.morphQuiz.answers[index];
+        return `<li><strong>${esc(species(id)[1])}</strong> · ${esc(note)}
+          <br><small>${guess === id ? "Correct" : `Your answer: ${esc(species(guess)?.[1] || "Unknown")}`}</small></li>`;
+      }).join("")}</ol>
+      <p>A new set opens tomorrow.</p>` : `
+      <p>Specimen ${answers.length + 1} of ${quiz.length}. Identify each morph from its appearance and field notes.</p>
+      <div aria-hidden="true">${petSvg(question.id, 1, "happy", { size: 110 })}</div>
+      <p><strong>${esc(HABITATS[question.zone].name)}</strong> · ${esc(question.note)}</p>
+      <div class="chips">${question.choices.map((id) => `<button type="button" class="btn btn-sm" data-morph-guess="${id}">${esc(species(id)[1])}</button>`).join("")}</div>`}`, (el) => {
+      el.querySelector("#rh-id-back").onclick = () => showMorphLab();
+      el.querySelectorAll("[data-morph-guess]").forEach((button) => (button.onclick = () => {
+        if (day !== today()) return showMorphIdentification();
+        const next = [...answers, button.dataset.morphGuess];
+        if (next.length < quiz.length) return showMorphIdentification(next, day);
+        const result = finishMorphQuiz(x, next, day);
+        if (result) {
+          s.mon += result.mon;
+          save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        }
+        showMorphIdentification([], day, result);
+      }));
     });
   }
 
@@ -1640,9 +1790,11 @@ export function enterReptileHouse(o) {
     const bgCols = {
       mesa: ["#d88f54", "#8f4d28"],
       canopy: ["#267848", "#103a24"],
+      tortoise: ["#c9773e", "#5b321d"],
+      serpent: ["#216d47", "#0d2b1d"],
       lagoon: ["#227aa0", "#0e3c56"],
       outback: ["#b85838", "#583420"],
-    }[zoneId];
+    }[zoneId] || ["#446655", "#1c2d24"];
     const grd = g.createLinearGradient(x, y, x, y + h);
     grd.addColorStop(0, bgCols[0]);
     grd.addColorStop(1, bgCols[1]);
