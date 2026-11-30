@@ -12,6 +12,10 @@ const PROMPTS = [
   { id: "lake_pic", title: "Moonwake Pier", desc: "Snap a photo by Moonwake Lake.", check: (s, reg) => reg === "lake", pay: 45 },
   { id: "bw_pic", title: "Blackwood Graduate", desc: "Snap a photo after discovering 15 Blackwood locations.", check: (s) => Object.keys(s.realm?.blackwood?.visited || {}).length >= 15, pay: 75 },
   { id: "sea_pic", title: "Island Cartographer", desc: "Snap a photo after charting 2 High Seas Ocean Islands.", check: (s) => Object.keys(s.sea?.islands || {}).length >= 2, pay: 75 },
+  { id: "cinderbell_pic", title: "Seventh Bell Witness", desc: "Snap a photo after visiting Cinderbell Academy.", check: (s) => Object.keys(s.realm?.cinderbell?.visited || {}).length >= 1, pay: 70 },
+  { id: "bureau_pic", title: "When, Rear", desc: "Snap a photo after visiting The Bureau of Small Delays.", check: (s) => Object.keys(s.realm?.bureau?.visited || {}).length >= 1, pay: 70 },
+  { id: "dreadco_pic", title: "Zero Screams", desc: "Snap a photo after visiting DreadCo Tower.", check: (s) => Object.keys(s.realm?.dreadco?.visited || {}).length >= 1, pay: 70 },
+  { id: "switchboard_pic", title: "Trunk 19 Operator", desc: "Snap a photo after visiting The Midnight Switchboard.", check: (s) => Object.keys(s.realm?.["midnight-switchboard"]?.visited || {}).length >= 1, pay: 70 },
 ];
 
 const FILTERS = [
@@ -23,6 +27,8 @@ const FILTERS = [
   { id: "gothic", name: "Gothic Gloom", css: "contrast(1.2) saturate(0.75) hue-rotate(250deg)" },
   { id: "meridian", name: "Meridian Frost", css: "saturate(0.8) brightness(1.08) hue-rotate(175deg)" },
   { id: "amber", name: "Amber Sunset", css: "sepia(0.55) saturate(1.45) contrast(1.08)" },
+  { id: "moonlight_ink", name: "Moonlight Ink", css: "saturate(1.15) contrast(1.12) hue-rotate(35deg)" },
+  { id: "board4_copper", name: "Board 4 Copper", css: "sepia(0.65) contrast(1.15) brightness(0.95)" },
 ];
 
 export function createPhotoClub(o) {

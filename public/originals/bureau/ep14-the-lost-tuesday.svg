@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bu14" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#19211b"/><stop offset=".6" stop-color="#263329"/><stop offset="1" stop-color="#0f1410"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bu14)"/>
+  <rect x="180" y="405" width="240" height="270" rx="8" fill="#5c422b" stroke="#e2c088" stroke-width="5"/>
+  <rect x="265" y="380" width="70" height="170" fill="#f3ebd6" stroke="#8a6c44" stroke-width="3" transform="rotate(-8 300 465)"/>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#e2c088" letter-spacing="5">THE BUREAU OF SMALL DELAYS</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#a8e6b8" letter-spacing="4">EPISODE FOURTEEN</text>
+  <text x="300" y="275" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2">The Lost Tuesday</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#e2c088" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

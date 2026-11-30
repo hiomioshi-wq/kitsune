@@ -17,11 +17,36 @@ export const getRead = async () => new Set((await kvGet("feedRead", [])) || []);
 export const setRead = (set) => kvSet("feedRead", [...set].slice(-6000));
 export const getStars = async () => (await kvGet("feedStars", {})) || {};
 export const setStars = (m) => kvSet("feedStars", m);
+export const getRules = async () => (await kvGet("feedRules", { mute: [], highlight: [] })) || { mute: [], highlight: [] };
+export const setRules = (r) => kvSet("feedRules", r);
+export const getNotes = async () => (await kvGet("feedNotes", {})) || {};
+export const setNotes = (n) => kvSet("feedNotes", n);
+export const getMediaPos = async () => (await kvGet("feedMediaPos", {})) || {};
+export const setMediaPos = (m) => kvSet("feedMediaPos", m);
+export const getReaderPrefs = async () => ({ font: "serif", size: 17, width: "medium", density: "comfortable", sort: "newest", theme: "auto", hideEmptyFeeds: false, refreshMinutes: 30, ...((await kvGet("feedReaderPrefs", {})) || {}) });
+export const setReaderPrefs = (p) => kvSet("feedReaderPrefs", p);
 
 // ---------- reading a feed ----------
 function parseJsonFeed(j, url) {
   const feedId = "f" + hash(url), who = (x) => [].concat(x?.authors || x?.author || []).map((a) => a?.name || a || "").filter(Boolean).join(", "), av = (i) => (i.attachments || []).find((a) => /^(audio|video)/.test(a.mime_type || ""));
-  return { title: j.title || "", site: j.home_page_url || "", author: who(j), items: (j.items || []).slice(0, 80).map((i) => ({ id: feedId + ":" + hash(String(i.id || i.url || i.external_url || i.title)), title: i.title || snippet(i.content_html || i.content_text || "", 70), link: i.url || i.external_url || "", date: Date.parse(i.date_published || i.date_modified || "") || 0, author: who(i) || who(j), html: (i.content_html || `<p>${(i.content_text || "").replace(/\n/g, "<br>")}</p>`).slice(0, 60000), thumb: i.image || i.banner_image || "", media: av(i) ? { url: av(i).url, type: av(i).mime_type } : undefined })) };
+  return {
+    title: j.title || "", site: j.home_page_url || "", author: who(j),
+    description: j.description || "", icon: abs(j.icon || j.favicon || "", url),
+    items: (j.items || []).slice(0, 80).map((i) => {
+      const a = av(i);
+      return {
+        id: feedId + ":" + hash(String(i.id || i.url || i.external_url || i.title)),
+        title: i.title || snippet(i.content_html || i.content_text || "", 70),
+        link: i.url || i.external_url || "",
+        date: Date.parse(i.date_published || i.date_modified || "") || 0,
+        author: who(i) || who(j),
+        tags: [...new Set((i.tags || []).map((t) => String(t).trim()).filter(Boolean))].slice(0, 6),
+        html: (i.content_html || `<p>${(i.content_text || "").replace(/\n/g, "<br>")}</p>`).slice(0, 60000),
+        thumb: i.image || i.banner_image || "",
+        media: a ? { url: a.url, type: a.mime_type, ...(a.duration_in_seconds ? { duration: a.duration_in_seconds } : {}) } : undefined,
+      };
+    }),
+  };
 }
 function parseXml(text, url) {
   const doc = new DOMParser().parseFromString(text, "application/xml");
@@ -32,6 +57,8 @@ function parseXml(text, url) {
   const own = (s) => [...chan.children].find((c) => c.tagName === s);
   const siteLink = isAtom ? [...chan.children].find((c) => c.tagName === "link" && (!c.getAttribute("rel") || c.getAttribute("rel") === "alternate"))?.getAttribute("href") : own("link")?.textContent;
   const pod = { author: txt(own("itunes:author")?.textContent) || "", cat: [...chan.children].filter((c) => c.tagName === "itunes:category").map((c) => c.getAttribute("text") || "").filter(Boolean).join(", "), art: own("itunes:image")?.getAttribute("href") || "" };
+  const chanDesc = txt(own("description")?.textContent || own("subtitle")?.textContent || "");
+  const chanIcon = abs(own("icon")?.textContent || own("logo")?.textContent || own("image")?.getElementsByTagName("url")[0]?.textContent || pod.art || "", url);
   const items = [...doc.querySelectorAll("item, entry")].slice(0, 80).map((n) => {
     const link = isAtom ? ([...n.getElementsByTagName("link")].find((l) => !l.getAttribute("rel") || l.getAttribute("rel") === "alternate")?.getAttribute("href") || "") : (q(n, "link")?.textContent || "").trim();
     const raw = (q(n, "content:encoded") || q(n, "content") || q(n, "description") || q(n, "summary"))?.textContent || "";
@@ -40,9 +67,11 @@ function parseXml(text, url) {
     const media = q(n, "media:thumbnail")?.getAttribute("url") || [...n.getElementsByTagName("media:content")].find((m) => /image/.test(m.getAttribute("medium") || m.getAttribute("type") || ""))?.getAttribute("url") || [...n.getElementsByTagName("enclosure")].find((e) => /^image/.test(e.getAttribute("type") || ""))?.getAttribute("url") || "";
     const enc = [...n.getElementsByTagName("enclosure")].find((e) => /^(audio|video)/.test(e.getAttribute("type") || "") || /\.(mp3|m4a|ogg|opus|mp4|webm)(\?|$)/i.test(e.getAttribute("url") || "")) || [...n.getElementsByTagName("media:content")].find((m) => /^(audio|video)/.test(m.getAttribute("type") || m.getAttribute("medium") || "") || /\.(mp3|m4a|ogg|opus|mp4|webm)(\?|$)/i.test(m.getAttribute("url") || ""));
     const firstImg = (raw.match(/<img[^>]+src=["']([^"']+)/i) || [])[1] || "";
-    return { id: feedId + ":" + hash(guid.trim()), title: txt(q(n, "title")?.textContent) || snippet(raw, 70), link: abs(link, url), date, author: txt(q(n, "dc:creator")?.textContent || q(n, "author")?.textContent || q(n, "name")?.textContent || "") || pod.author, html: raw.slice(0, 60000), thumb: abs(media || q(n, "itunes:image")?.getAttribute("href") || firstImg || pod.art, link || url), media: enc ? { url: enc.getAttribute("url"), type: enc.getAttribute("type") || "" } : undefined };
+    const tags = [...new Set([...n.getElementsByTagName("category")].map((c) => txt(c.getAttribute("term") || c.textContent)).filter(Boolean))].slice(0, 6);
+    const dur = txt(q(n, "itunes:duration")?.textContent || "");
+    return { id: feedId + ":" + hash(guid.trim()), title: txt(q(n, "title")?.textContent) || snippet(raw, 70), link: abs(link, url), date, author: txt(q(n, "dc:creator")?.textContent || q(n, "author")?.textContent || q(n, "name")?.textContent || "") || pod.author, tags, html: raw.slice(0, 60000), thumb: abs(media || q(n, "itunes:image")?.getAttribute("href") || firstImg || pod.art, link || url), media: enc ? { url: enc.getAttribute("url"), type: enc.getAttribute("type") || "", ...(dur ? { duration: dur } : {}) } : undefined };
   });
-  return { title: txt(own("title")?.textContent), site: abs(siteLink || "", url), author: pod.author, category: pod.cat, items };
+  return { title: txt(own("title")?.textContent), site: abs(siteLink || "", url), author: pod.author, category: pod.cat, description: chanDesc, icon: chanIcon, items };
 }
 export function parseFeed(text, url) {
   const t = text.trim();
@@ -60,11 +89,18 @@ async function fetchText(url) {
 }
 export async function loadFeed(url) { return parseFeed(await fetchText(url), url); }
 
-// Find a feed from a site's address: links in the page's head first, then the usual places.
+// Find a feed from a site's address: smart platform shortcuts, links in the page's head, then the usual places.
 export async function discover(input) {
   let url = input.trim(); if (!/^https?:\/\//i.test(url)) url = "https://" + url;
   try { return { url, ...(await loadFeed(url)) }; } catch {}
   const found = [];
+  try {
+    const u = new URL(url), host = u.hostname.replace(/^www\./, ""), segs = u.pathname.split("/").filter(Boolean);
+    if ((host === "reddit.com" || host === "old.reddit.com") && segs[0] === "r" && segs[1]) found.push(`https://www.reddit.com/r/${segs[1]}/.rss`);
+    else if (host === "github.com" && segs.length === 2) found.push(`https://github.com/${segs[0]}/${segs[1]}/releases.atom`, `https://github.com/${segs[0]}/${segs[1]}/commits.atom`);
+    else if (host === "youtube.com" && segs[0] === "channel" && segs[1]) found.push(`https://www.youtube.com/feeds/videos.xml?channel_id=${segs[1]}`);
+    else if (/^@[^/]+$/.test(segs[0] || "") && segs.length === 1) found.push(`${u.origin}/${segs[0]}.rss`);
+  } catch {}
   try {
     const r = await (await fetch("/api/browse?url=" + encodeURIComponent(url))).json();
     if (r.html) {
@@ -75,15 +111,41 @@ export async function discover(input) {
   } catch {}
   const o = new URL(url);
   for (const p of ["/feed", "/feed/", "/rss", "/rss.xml", "/atom.xml", "/feed.xml", "/index.xml", "/feed.json"]) found.push(o.origin + p);
-  for (const f of [...new Set(found.filter(Boolean))].slice(0, 10)) { try { return { url: f, ...(await loadFeed(f)) }; } catch {} }
+  for (const f of [...new Set(found.filter(Boolean))].slice(0, 12)) { try { return { url: f, ...(await loadFeed(f)) }; } catch {} }
   throw new Error("Couldn't find a feed there. Try the feed's own address.");
+}
+
+export function htmlToMarkdown(html, title = "", url = "") {
+  const d = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html");
+  const walk = (n) => {
+    if (n.nodeType === 3) return n.textContent;
+    if (n.nodeType !== 1) return "";
+    const tag = n.tagName.toLowerCase(), inner = [...n.childNodes].map(walk).join("");
+    if (tag === "h1") return `\n# ${inner.trim()}\n\n`;
+    if (tag === "h2") return `\n## ${inner.trim()}\n\n`;
+    if (tag === "h3" || tag === "h4") return `\n### ${inner.trim()}\n\n`;
+    if (tag === "p" || tag === "div") return `${inner.trim()}\n\n`;
+    if (tag === "br") return "\n";
+    if (tag === "strong" || tag === "b") return `**${inner}**`;
+    if (tag === "em" || tag === "i") return `*${inner}*`;
+    if (tag === "code" && n.parentElement?.tagName.toLowerCase() !== "pre") return `\`${inner}\``;
+    if (tag === "pre") return `\n\`\`\`\n${n.textContent.trim()}\n\`\`\`\n\n`;
+    if (tag === "blockquote") return inner.trim().split("\n").map((l) => `> ${l}`).join("\n") + "\n\n";
+    if (tag === "li") return `- ${inner.trim()}\n`;
+    if (tag === "ul" || tag === "ol") return `${inner}\n`;
+    if (tag === "a") { const href = n.getAttribute("href"); return href ? `[${inner}](${href})` : inner; }
+    if (tag === "img") { const src = n.getAttribute("src"); return src ? `![${n.getAttribute("alt") || ""}](${src})` : ""; }
+    return inner;
+  };
+  const head = (title ? `# ${title}\n\n` : "") + (url ? `Source: <${url}>\n\n` : "");
+  return (head + walk(d.body.firstElementChild)).replace(/\n{3,}/g, "\n\n").trim();
 }
 
 // ---------- subscribing ----------
 export async function subscribe(input, folder = "") {
   const subs = await getSubs(), f = await discover(input);
   if (subs.some((s) => s.url === f.url)) return { sub: subs.find((s) => s.url === f.url), items: f.items, existed: true };
-  const sub = { id: "f" + hash(f.url), url: f.url, title: f.title || new URL(f.url).hostname.replace(/^www\./, ""), site: f.site, folder, added: Date.now(), ...(f.author && { author: f.author }), ...(f.category && { category: f.category }) };
+  const sub = { id: "f" + hash(f.url), url: f.url, title: f.title || new URL(f.url).hostname.replace(/^www\./, ""), site: f.site, folder, added: Date.now(), ...(f.author && { author: f.author }), ...(f.category && { category: f.category }), ...(f.description && { description: f.description }), ...(f.icon && { icon: f.icon }) };
   subs.push(sub); await setSubs(subs);
   const items = await getItems(); items[sub.id] = f.items; await setItems(items);
   return { sub, items: f.items, existed: false };
@@ -125,10 +187,34 @@ export function toOpml(subs) {
 }
 
 export const STARTERS = [
-  ["Standard Ebooks", "https://standardebooks.org/feeds/rss/new-releases", "Books"], ["Hacker News", "https://hnrss.org/frontpage", "Tech"], ["Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "Tech"],
-  ["xkcd", "https://xkcd.com/atom.xml", "Comics"], ["NASA Breaking News", "https://www.nasa.gov/rss/dyn/breaking_news.rss", "Science"], ["Smithsonian Magazine", "https://www.smithsonianmag.com/rss/latest_articles/", "Science"],
-  ["The Marginalian", "https://www.themarginalian.org/feed/", "Reading"], ["Public Domain Review", "https://publicdomainreview.org/rss.xml", "Reading"], ["Aeon", "https://aeon.co/feed.rss", "Reading"],
-  ["Wikipedia: featured article", "https://en.wikipedia.org/w/api.php?action=featuredfeed&feed=featured&feedformat=atom", "Reading"], ["BBC World", "http://feeds.bbci.co.uk/news/world/rss.xml", "News"], ["NPR News", "https://feeds.npr.org/1001/rss.xml", "News"],
-  ["Anime News Network", "https://www.animenewsnetwork.com/all/rss.xml", "Anime & manga"], ["Pepper&Carrot", "https://www.peppercarrot.com/en/rss/feed.xml", "Comics"], ["Quanta Magazine", "https://api.quantamagazine.org/feed/", "Science"],
-  ["99% Invisible (podcast)", "https://feeds.simplecast.com/BqbsxVfO", "Podcasts"], ["Planet Money (podcast)", "https://feeds.npr.org/510289/podcast.xml", "Podcasts"], ["LibriVox new releases", "https://librivox.org/rss/latest_releases", "Audiobooks"],
+  ["Standard Ebooks", "https://standardebooks.org/feeds/rss/new-releases", "Books"],
+  ["Project Gutenberg", "https://www.gutenberg.org/cache/epub/feeds/today.rss", "Books"],
+  ["Literary Hub", "https://lithub.com/feed/", "Books"],
+  ["Hacker News", "https://hnrss.org/frontpage", "Tech"],
+  ["Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "Tech"],
+  ["Lobsters", "https://lobste.rs/rss", "Tech"],
+  ["CSS-Tricks", "https://css-tricks.com/feed/", "Tech"],
+  ["xkcd", "https://xkcd.com/atom.xml", "Comics"],
+  ["Pepper&Carrot", "https://www.peppercarrot.com/en/rss/feed.xml", "Comics"],
+  ["SMBC Comics", "https://www.smbc-comics.com/comic/rss", "Comics"],
+  ["NASA Breaking News", "https://www.nasa.gov/rss/dyn/breaking_news.rss", "Science"],
+  ["Smithsonian Magazine", "https://www.smithsonianmag.com/rss/latest_articles/", "Science"],
+  ["Quanta Magazine", "https://api.quantamagazine.org/feed/", "Science"],
+  ["APOD (NASA Astronomy)", "https://apod.nasa.gov/apod.rss", "Science"],
+  ["The Marginalian", "https://www.themarginalian.org/feed/", "Reading"],
+  ["Public Domain Review", "https://publicdomainreview.org/rss.xml", "Reading"],
+  ["Aeon", "https://aeon.co/feed.rss", "Reading"],
+  ["Wikipedia: featured article", "https://en.wikipedia.org/w/api.php?action=featuredfeed&feed=featured&feedformat=atom", "Reading"],
+  ["BBC World", "http://feeds.bbci.co.uk/news/world/rss.xml", "News"],
+  ["NPR News", "https://feeds.npr.org/1001/rss.xml", "News"],
+  ["Reuters World", "https://www.reutersagency.com/feed/?best-topics=world&post_type=best", "News"],
+  ["Anime News Network", "https://www.animenewsnetwork.com/all/rss.xml", "Anime & manga"],
+  ["Crunchyroll News", "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss", "Anime & manga"],
+  ["99% Invisible (podcast)", "https://feeds.simplecast.com/BqbsxVfO", "Podcasts"],
+  ["Planet Money (podcast)", "https://feeds.npr.org/510289/podcast.xml", "Podcasts"],
+  ["Radiolab (podcast)", "https://feeds.simplecast.com/EmVW7vgp", "Podcasts"],
+  ["LibriVox new releases", "https://librivox.org/rss/latest_releases", "Audiobooks"],
+  ["Colossal", "https://www.thisiscolossal.com/feed/", "Design & Art"],
+  ["It's Nice That", "https://www.itsnicethat.com/rss", "Design & Art"],
+  ["Rock Paper Shotgun", "https://www.rockpapershotgun.com/feed", "Games"],
 ];

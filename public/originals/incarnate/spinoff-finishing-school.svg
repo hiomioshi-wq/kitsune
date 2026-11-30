@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="incFs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a14"/><stop offset=".6" stop-color="#14182b"/><stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+    <radialGradient id="fsGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5ad8ff" stop-opacity=".4"/><stop offset="1" stop-color="#5ad8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#incFs)"/>
+  <circle cx="300" cy="540" r="195" fill="url(#fsGlow)"/>
+  <path d="M 180 680 L 180 470 Q 180 390 300 390 Q 420 390 420 470 L 420 680 Z" fill="#0c1120" stroke="#d9c6a3" stroke-width="5"/>
+  <path d="M 300 390 L 300 680 M 180 535 L 420 535" stroke="#d9c6a3" stroke-width="3" opacity=".5"/>
+  <path d="M 255 835 L 270 812 L 284 828 L 300 806 L 316 828 L 330 812 L 345 835 Z" fill="#f0d060" opacity=".85" transform="rotate(-5 300 822)"/>
+  <text x="300" y="120" text-anchor="middle" font-size="26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="10">INCARNATE</text>
+  <text x="300" y="150" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#5ad8ff" letter-spacing="8">THE CORRUPTION SAGA</text>
+  <text x="300" y="290" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#5ad8ff" letter-spacing="5">A SPINOFF</text>
+  <text x="300" y="350" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f5ece0">Finishing School</text>
+</svg>

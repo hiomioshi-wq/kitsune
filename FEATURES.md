@@ -2253,3 +2253,19 @@ Every solve also gives +20 Renown. A missed lock reveals its answer and a new on
 - Astral Arena, World Codex, Country Life, Roulette, the hedge maze and the pet-card grids now fit phone screens
 - Aviary: the feeder can only be stocked once a day (a second stocking took 12 mon for nothing)
 - Lantern Loom: no more error after the day's commission, practice cloth stays available, and your last weave stays selected
+
+
+## 61. Quiet Custom Alerts, Spaces & Private Briefing (Feeds & Watchers)
+
+A privacy-first, 100% on-device update for Feeds (`#feeds/alerts`), Home, the built-in Browser, and `⌘K` Command Palette — no cloud profiling, no telemetry, and no hallucinated notifications:
+
+- **Quiet Custom Alerts (`public/js/alerts.js`)**: conditional rules that stay silent unless a condition matches or changes:
+  - **Topic / Keyword Alert**: watch feeds or folders for keywords or `/regex/` patterns (with exclude words and 24-hour snooze).
+  - **Page / Price Watcher**: watch any web page or CSS selector via `/api/browse` and alert only when text changes, contains a keyword, or an extracted number drops `≤` or rises `≥` a target.
+  - **Quiet Unread Threshold**: alert only when unread items in a folder or across feeds pass a limit.
+  - **Shelf Release Radar**: one-click alert pre-filled from the manga series on your own shelf.
+  - Every triggered alert logs **verifiable evidence** (the exact matched token or before/after value) in the local Alert Inbox.
+- **Custom Spaces**: Muse-inspired personal hubs in the Feeds sidebar (*Release Radar*, *Quick Reads*, *Deep Dives*, *Podcasts & Media*, or custom rules) with live unread counts, "matched keyword" badges on cards, and optional Quiet Alert sync.
+- **Private Briefing**: deterministic local summary of unread alerts, Space highlights, **Autonomous Radar** (emerging cross-feed topics & shelf mentions), and 24-hour fresh articles, with Markdown copy and an optional user-triggered AI summary via `ai.js` (clearly labeled On-Device vs. Cloud).
+- **Kitsune Local Agent (`✦ Agent`)**: plain-English multi-step workflow planner and executor (`create_space`, `create_alert`, `snooze_noisy`, `mark_old_read`, `eval_feeds`, `run_page_watches`, `open_briefing`) with step-by-step preview, **Undo run** rollback, optional **On-Device AI** planning, and a local **Scout log** audit trail.
+- **Privacy, Quiet Hours & Autonomous Triage**: pause all alerts, respect Incognito mode, set Quiet Hours (log silently without popups), enable optional **Autonomous daily briefing** & **Autonomous background triage** (auto-snooze noisy rules firing 8+ times in 24h), clear history from Feeds or **Settings → Privacy**, and export/import alert & Space bundles locally.

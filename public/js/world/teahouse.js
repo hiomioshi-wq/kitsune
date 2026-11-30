@@ -9,6 +9,8 @@ const TEAS = [
   { id: "jasmine", name: "Midnight Jasmine", icon: "🌙", cost: 26, need: { herb: 2, poppy: 1 }, speed: 210, luck: 3, ren: 25 },
   { id: "blackwood_iced", name: "Imani's Iced Leaf", icon: "🧊", cost: 24, need: { herb: 2, berry: 1 }, speed: 195, luck: 3, ren: 22 },
   { id: "meridian", name: "Meridian Ember-Chai", icon: "🔥", cost: 28, need: { herb: 1, mushroom: 1, honey: 1 }, speed: 220, luck: 4, ren: 28 },
+  { id: "chesney_tea", name: "Chesney's Yesterday Brew", icon: "⏳", cost: 24, need: { herb: 2, honey: 1 }, speed: 200, luck: 3, ren: 24 },
+  { id: "stabilizer_tea", name: "Cinderbell Stabilizer Tonic", icon: "⚡", cost: 26, need: { herb: 1, berry: 1, kelp: 1 }, speed: 210, luck: 4, ren: 26 },
 ];
 const SECRET_TEA = { id: "starblossom", name: "Starlight Blossom Blend", icon: "✨", cost: 34, need: { herb: 2, honey: 1, poppy: 1 }, speed: 280, luck: 5, ren: 40 };
 
@@ -20,6 +22,8 @@ const REGULARS = [
   { id: "imani", name: "Imani (Off Duty)", fav: "blackwood_iced", hint: "wants one clean leaf over ice, no emotions attached" },
   { id: "simone", name: "Simone of Meridian", fav: "meridian", hint: "misses warm spiced tea from before the cold" },
   { id: "yuki", name: "Inspector Yuki", fav: "matcha", hint: "needs strong green tea before auditing Tray Three" },
+  { id: "merrit_reg", name: "Merrit Loop", fav: "chesney_tea", hint: "misses tea boiled yesterday by Chesney" },
+  { id: "mina_cb", name: "Mina Park", fav: "stabilizer_tea", hint: "needs a steady tonic for twelve jars of storm-moths" },
 ];
 
 const FORTUNES = [

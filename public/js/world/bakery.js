@@ -12,6 +12,9 @@ const PASTRIES = [
   { id: "macaron", name: "Emerald Macaron", icon: "🟢", cost: 24, need: { poppy: 1, honey: 1 }, speedSec: 180, luck: 2 },
   { id: "aubergine", name: "Saffron's Aubergine Tart", icon: "🍆", cost: 26, need: { mushroom: 1, herb: 2 }, speedSec: 210, luck: 3 },
   { id: "moonbun", name: "Starfall Moon-Bun", icon: "🥮", cost: 32, need: { pearl: 1, honey: 1 }, speedSec: 240, luck: 4 },
+  { id: "apology_sourdough", name: "Plum Alley Apology Sourdough", icon: "🍞", cost: 24, need: { honey: 1, herb: 1 }, speedSec: 180, luck: 3 },
+  { id: "spare_sunday", name: "Canal Street Spare-Sunday Loaf", icon: "🥖", cost: 26, need: { acorn: 2, honey: 1 }, speedSec: 195, luck: 3 },
+  { id: "cobbler", name: "Colly's Apple Cobbler", icon: "🥧", cost: 28, need: { berry: 2, honey: 1 }, speedSec: 210, luck: 3 },
 ];
 
 const bakerRank = (n) => (n >= 40 ? "Grand Confectioner" : n >= 20 ? "Master Patissier" : n >= 8 ? "Hearth-Keeper" : "Apprentice Baker");

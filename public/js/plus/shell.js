@@ -3,8 +3,8 @@ import { $, ls, toast } from "../util.js";
 import { kvGet } from "../store.js";
 import { pref, setPref, plus } from "./core.js";
 
-export const NAV_IDS = ["home", "library", "discover", "comics", "web", "feeds", "books", "wiki", "vn", "story", "xmas", "world", "shrine", "lore", "find", "link", "create", "ai", "notebook", "stats", "tools", "den", "atlas", "plus", "settings"];
-export const PRESETS = { pure: ["Pure Reader", "Just your shelf and your notes.", ["home", "library", "books", "notebook", "plus", "settings"]], cozy: ["Cozy Mode", "Reading plus the gentle extras.", ["home", "library", "discover", "comics", "feeds", "books", "wiki", "vn", "shrine", "find", "link", "notebook", "stats", "den", "plus", "settings"]], full: ["Full Kitsune OS", "Everything, including the games.", NAV_IDS] };
+export const NAV_IDS = ["home", "library", "manga", "discover", "comics", "web", "feeds", "books", "wiki", "vn", "story", "xmas", "world", "shrine", "lore", "find", "link", "create", "ai", "notebook", "stats", "tools", "den", "atlas", "plus", "settings"];
+export const PRESETS = { pure: ["Pure Reader", "Just your shelf and your notes.", ["home", "library", "manga", "books", "notebook", "plus", "settings"]], cozy: ["Cozy Mode", "Reading plus the gentle extras.", ["home", "library", "manga", "discover", "comics", "feeds", "books", "wiki", "vn", "shrine", "find", "link", "notebook", "stats", "den", "plus", "settings"]], full: ["Full Kitsune OS", "Everything, including the games.", NAV_IDS] };
 export const navVisible = () => { const p = ls.get("plus:preset") || "full"; if (p === "custom") return new Set([...(ls.get("plus:navShow") || NAV_IDS), "settings", "plus"]); return new Set(PRESETS[p]?.[2] || NAV_IDS); };
 export const navPins = () => ls.get("plus:navPins") || [];
 

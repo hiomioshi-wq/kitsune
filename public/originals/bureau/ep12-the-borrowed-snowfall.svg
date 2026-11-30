@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bu12" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17202b"/><stop offset=".6" stop-color="#223040"/><stop offset="1" stop-color="#0e141b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bu12)"/>
+  <g stroke="#d9ecff" stroke-width="5" stroke-linecap="round">
+    <path d="M 300 410 L 300 590 M 222 455 L 378 545 M 378 455 L 222 545"/>
+    <path d="M 282 430 L 300 448 L 318 430 M 282 570 L 300 552 L 318 570"/>
+  </g>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#e2c088" letter-spacing="5">THE BUREAU OF SMALL DELAYS</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#b8dcff" letter-spacing="4">EPISODE TWELVE</text>
+  <text x="300" y="275" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2"><tspan x="300" dy="0">The Borrowed</tspan><tspan x="300" dy="50">Snowfall</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#e2c088" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

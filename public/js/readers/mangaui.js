@@ -24,7 +24,7 @@ function groupControls() {
 export function quickMenu() {
   const seen = new Set(), list = [];
   const add = (b) => { if (!b?.id || seen.has(b.id) || b.id === "r-quick") return; const label = (b.textContent.trim() || b.getAttribute("aria-label") || b.title || "").replace(/\s+/g, " "); if (!label) return; seen.add(b.id); const k = label.match(/\(([A-Z])\)/)?.[1] || KEYS[b.id] || ""; list.push({ id: b.id, label: label.replace(/\s*\([A-Z]\)/, ""), k }); };
-  ["r-bm", "r-thumbs-btn", "r-text", "r-zoom", "r-guided", "r-mag"].forEach((id) => add(document.getElementById(id)));
+  ["r-bm", "r-thumbs-btn", "r-text", "r-zoom", "r-guided", "r-mag", "r-info"].forEach((id) => add(document.getElementById(id)));
   GROUPS.flatMap((g) => g[1]).forEach((id) => add(document.getElementById(id)));
   const m = modal({ title: "Quick menu", body: `<input class="field" type="text" id="qm-q" placeholder="What do you want to do?" aria-label="Search reader actions" style="width:100%"><div id="qm-l" role="listbox" aria-label="Reader actions" style="display:grid;gap:2px;margin-top:8px;max-height:52vh;overflow:auto"></div>` });
   const q = $("#qm-q", m.root), l = $("#qm-l", m.root); let at = 0, shown = [];

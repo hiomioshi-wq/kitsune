@@ -114,12 +114,22 @@ const kb={fetch:u=>call("fetch",u),notify:t=>call("notify",String(t)),get:k=>cal
 let timer = 0;
 export function start() {
   clearInterval(timer);
-  const tick = async () => { const now = Date.now(); for (const d of await all()) if (d.enabled && now - (d.lastRun || 0) >= Math.max(5, d.every || 30) * 60_000) await runOne(d); };
+  const tick = async () => {
+    const now = Date.now();
+    for (const d of await all()) if (d.enabled && now - (d.lastRun || 0) >= Math.max(5, d.every || 30) * 60_000) await runOne(d);
+    try {
+      const A = await import("./alerts.js");
+      await A.runDuePageWatches(false);
+      await A.checkScheduledBriefing();
+      await A.runDueMissions();
+    } catch {}
+  };
   setTimeout(tick, 15_000); timer = setInterval(tick, 60_000);
 }
 
 export async function manager(prefillUrl = "") {
-  const m = modal({ title: "Daemons", wide: true, body: `<p class="muted" style="margin-top:0">Background helpers that run every so often while Kitsune is open: watch a page, follow a feed, keep an eye on your reading and feeds, or run your own script in a sealed sandbox.</p><div id="dm"></div>` });
+  const m = modal({ title: "Daemons", wide: true, body: `<p class="muted" style="margin-top:0">Background helpers that run every so often while Kitsune is open: watch a page, follow a feed, keep an eye on your reading and feeds, or run your own script in a sealed sandbox. <button type="button" class="btn btn-sm" id="dm-alerts">Quiet Custom Alerts…</button></p><div id="dm"></div>` });
+  $("#dm-alerts", m.root)?.addEventListener("click", () => { m.close(); location.hash = "feeds/alerts"; });
   const draw = async () => {
     const list = await all();
     $("#dm", m.root).innerHTML = `<div class="toolbar" style="margin:0 0 10px">${Object.entries(KINDS).map(([k, v]) => `<button class="btn btn-sm" type="button" data-add="${k}">${icon("plus")}${v.name}</button>`).join("")}</div>

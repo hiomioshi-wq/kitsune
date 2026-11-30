@@ -12,6 +12,11 @@ const TRACKS = [
   { id: "abyss", name: "The Abyss Bar Jukebox", bpm: 128, notes: [196.0, 233.1, 293.7, 349.2, 311.1, 261.6, 233.1, 196.0], wave: "sawtooth" },
   { id: "highseas", name: "Elysian Sovereign Shanty", bpm: 136, notes: [293.7, 349.2, 440.0, 440.0, 523.3, 440.0, 392.0, 349.2], wave: "square" },
   { id: "moonwake", name: "Moonwake Tide-Chime", bpm: 98, notes: [392.0, 493.9, 587.3, 784.0, 659.3, 587.3, 493.9, 440.0], wave: "sine" },
+  { id: "cinderbell", name: "Seventh Bell Prelude", bpm: 108, notes: [329.6, 392.0, 493.9, 587.3, 659.3, 587.3, 493.9, 392.0], wave: "triangle" },
+  { id: "bureau", name: "Brask Three-Second Waltz", bpm: 96, notes: [261.6, 329.6, 392.0, 349.2, 329.6, 293.7, 261.6, 246.9], wave: "sine" },
+  { id: "dreadco", name: "Forty-First Floor Muzak", bpm: 114, notes: [246.9, 293.7, 349.2, 392.0, 349.2, 293.7, 261.6, 246.9], wave: "triangle" },
+  { id: "switchboard", name: "Board 4 Midnight Hum", bpm: 88, notes: [196.0, 246.9, 293.7, 392.0, 349.2, 293.7, 246.9, 220.0], wave: "sine" },
+  { id: "calypso", name: "Three Bright Notes (Calypso)", bpm: 122, notes: [329.6, 392.0, 440.0, 392.0, 329.6, 440.0, 493.9, 440.0], wave: "sine" },
 ];
 
 export function createJukebox(o) {

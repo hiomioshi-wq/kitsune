@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05050a"/>
+      <stop offset=".6" stop-color="#140c1a"/>
+      <stop offset="1" stop-color="#060409"/>
+    </linearGradient>
+    <radialGradient id="neon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd25a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffd25a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <circle cx="300" cy="610" r="220" fill="url(#neon)"/>
+  <rect x="130" y="485" width="340" height="230" rx="14" fill="#0d0a14" stroke="#5ad8ff" stroke-width="4" opacity=".9"/>
+  <rect x="148" y="503" width="304" height="194" rx="8" fill="none" stroke="#ffd25a" stroke-width="2" opacity=".75"/>
+  <text x="300" y="575" text-anchor="middle" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#ffd25a" letter-spacing="4">OPEN 24 HRS</text>
+  <path d="M 215 660 L 385 660 M 245 660 L 245 685 M 355 660 L 355 685" stroke="#5ad8ff" stroke-width="3" opacity=".8"/>
+  <path d="M 265 655 L 300 610 L 335 655 Z" fill="#c92a42" stroke="#f0d060" stroke-width="2"/>
+  <path d="M 255 835 L 270 812 L 284 828 L 300 806 L 316 828 L 330 812 L 345 835 Z" fill="#f0d060" opacity=".85" transform="rotate(8 300 822)"/>
+  <text x="300" y="120" text-anchor="middle" font-size="26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="10">INCARNATE</text>
+  <text x="300" y="150" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#5ad8ff" letter-spacing="8">THE CORRUPTION SAGA</text>
+  <text x="300" y="295" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#5ad8ff" letter-spacing="5">A SPINOFF</text>
+  <text x="300" y="360" text-anchor="middle" font-size="54" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f5ece0"><tspan x="300" dy="0">Afterparty</tspan></text>
+</svg>

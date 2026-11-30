@@ -10,6 +10,7 @@ import { currentProfile, getProfiles, isKids, switchProfile } from "./profiles.j
 const NAV_ALL = [
   ["home", "Home", "home"],
   ["library", "Library", "shelf"],
+  ["manga", "Manga", "pages"],
   ["discover", "Discover", "compass"],
   ["comics", "Comics", "comics"],
   ["web", "Browser", "browser"],
@@ -46,7 +47,7 @@ const ROUTE_MODS = {
   comics: "./views/comics.js",
   web: "./views/web.js",
   feeds: "./views/feeds.js",
-  manga: "./views/discover.js",
+  manga: "./views/manga.js",
   books: "./views/books.js",
   gutenberg: "./views/books.js",
   scan: "./views/books.js",
@@ -140,7 +141,7 @@ function renderNav() {
 }
 
 export const refreshNav = () => renderNav();
-const SECTION_OF = { own: "link", panels: "create", write: "create", studio: "settings", sources: "link", accounts: "link", item: "library", series: "library", manga: "discover", gutenberg: "books", scan: "books", loc: "books", audiobook: "books" };
+const SECTION_OF = { own: "link", panels: "create", write: "create", studio: "settings", sources: "link", accounts: "link", item: "library", series: "library", gutenberg: "books", scan: "books", loc: "books", audiobook: "books" };
 function markNav() {
   const r = location.hash.slice(1).split("/")[0] || "home";
   const sec = SECTION_OF[r] || r;
@@ -267,7 +268,7 @@ async function pickUpShared() {
 export function showShortcuts() {
   const groups = [
     ["Anywhere", [["⌘K  /", "Search everything"], ["1 – 5", "Home, Library, Discover, Books, Link"], ["6 / 7", "Den, Atlas"], ["?", "This list"], ["K", "Play or pause the audiobook"]]],
-    ["Manga reader", [["← →", "Turn the page"], ["Space", "Next page"], ["Home / End", "First / last page"], ["T", "All pages"], ["B", "Bookmark"], ["Z  + −", "Zoom"], ["M", "Magnifier"], ["N", "Night colours"], ["G", "Guided view"], ["O", "Page text"], ["D", "Save page"], ["C", "Clip a panel"], ["A", "Auto-turn"], ["J", "Go to page"], ["K", "Note on this page"], ["L", "Notes and bookmarks"], ["I", "Your pace"], ["R", "Random page you have read"], ["W", "Cycle fit"], ["E", "Rotate page"], ["V", "All volumes"], ["U", "Goal for this sitting"], ["H", "Auto-hide controls"], ["Y", "Save spread"], ["X", "Contact sheet"], ["P", "Pages you lingered on"], ["Q", "Cast notebook"], ["/", "Quick menu"], ["[ ]", "Previous / next volume"], ["F", "Full screen"], ["S", "Settings"], ["?", "Help"], ["Esc", "Close"]]],
+    ["Manga reader", [["← →", "Turn the page"], ["Space", "Next page"], ["Home / End", "First / last page"], ["T", "All pages"], ["B", "Bookmark"], ["Z  + −", "Zoom"], ["M", "Magnifier"], ["N", "Night colours"], ["G", "Guided view"], ["O", "Page text"], ["D", "Save page"], ["C", "Clip a panel"], ["A", "Auto-turn"], ["J", "Go to page"], ["K", "Note on this page"], ["L", "Notes and bookmarks"], ["I", "Your pace"], ["R", "Random page you have read"], ["W", "Cycle fit"], ["E", "Rotate page"], ["V", "All volumes"], ["U", "Goal for this sitting"], ["H", "Auto-hide controls"], ["Y", "Save spread"], ["X", "Contact sheet"], ["P", "Pages you lingered on"], ["Q", "Cast notebook"], ["/", "Quick menu"], ["[ ]", "Previous / next volume or chapter"], ["F", "Full screen"], ["S", "Settings"], ["?", "Help"], ["Esc", "Close"]]],
     ["Book reader", [["G", "Go to a percentage"], ["Q", "Quote card from selection"], ["W", "About this book"], ["K", "Quick menu"], ["V", "Chapter map"], ["H", "Highlights sheet"], ["C", "Cast notebook"], ["← →", "Turn the page (page layout)"], ["T", "Contents"], ["X", "X-Ray: people and places"], ["/", "Search in the book"], ["B", "Bookmark"], ["R", "Read aloud (each word lights up as it's read)"], ["S", "Sleep timer"], ["M", "Soundscape on / off"], ["A", "Auto-scroll"], ["[  ]", "Auto-scroll slower / faster"], ["L", "Reading ruler"], ["D", "Define, translate or look up"], ["+ −", "Text size"], ["Esc", "Close"]]],
     ["Flashcards", [["Space", "Show the meaning"], ["1", "Didn't know"], ["2", "Knew it"]]],
   ];

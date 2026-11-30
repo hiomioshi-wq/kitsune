@@ -46,8 +46,15 @@ const SOURCES = [
   { key: "manga", name: "Manga on AniList", icon: "compass", grid: true, adult: true,
     run: async (q) => (await api("manga?q=" + enc(q))).results.slice(0, 12).map((m) => card("#manga/" + m.id, m.cover, m.title, [m.year, m.format].filter(Boolean).join(" · "))),
     all: (q) => "discover/search/" + enc(q) },
-  { key: "wikipedia", name: "Wikipedia", icon: "globe",
-    run: async (q) => { const { search } = await import("../mediawiki.js"); return (await search({ api: "https://en.wikipedia.org/w/api.php" }, q)).results.slice(0, 6).map((r) => row("#wiki/en-wikipedia-org/" + enc(r.title.replace(/ /g, "_")), r.title, r.snippet)); },
+  { key: "wikipedia", name: "Your wikis", icon: "globe",
+    run: async (q) => {
+      const [{ search }, { kvGet }] = await Promise.all([import("../mediawiki.js"), import("../store.js")]);
+      const saved = await kvGet("wikis", null);
+      const wikis = saved?.length ? saved.slice(0, 6) : [{ id: "en-wikipedia-org", name: "Wikipedia", api: "https://en.wikipedia.org/w/api.php" }];
+      const res = await Promise.allSettled(wikis.map(async (w) => (await search(w, q)).results.slice(0, wikis.length > 1 ? 3 : 6).map((r) => ({ w, r }))));
+      return res.flatMap((x) => x.status === "fulfilled" ? x.value : [])
+        .map(({ w, r }) => row(`#wiki/${w.id}/${enc(r.title.replace(/ /g, "_"))}`, r.title, `${wikis.length > 1 ? w.name + " · " : ""}${r.snippet}`));
+    },
     all: (q) => "wiki" },
   { key: "poems", name: "Poems", icon: "type",
     run: async (q) => { const e = enc(q); const [a, t] = await Promise.all([getJSON(`https://poetrydb.org/author/${e}/title,author`).catch(() => []), getJSON(`https://poetrydb.org/title/${e}/title,author`).catch(() => [])]);

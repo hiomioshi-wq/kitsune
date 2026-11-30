@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="incBf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060810"/><stop offset=".6" stop-color="#121c30"/><stop offset="1" stop-color="#04060b"/>
+    </linearGradient>
+    <radialGradient id="bfGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5ad8ff" stop-opacity=".45"/><stop offset="1" stop-color="#5ad8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#incBf)"/>
+  <circle cx="300" cy="540" r="195" fill="url(#bfGlow)"/>
+  <path d="M 210 475 L 390 475 L 415 660 L 185 660 Z" fill="#10253d" stroke="#5ad8ff" stroke-width="5"/>
+  <path d="M 255 475 Q 255 415 300 415 Q 345 415 345 475" fill="none" stroke="#f0d060" stroke-width="6"/>
+  <text x="300" y="580" text-anchor="middle" font-size="30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f0d060" letter-spacing="3">50% OFF</text>
+  <text x="300" y="120" text-anchor="middle" font-size="26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="10">INCARNATE</text>
+  <text x="300" y="150" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#5ad8ff" letter-spacing="8">THE CORRUPTION SAGA</text>
+  <text x="300" y="290" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#5ad8ff" letter-spacing="5">A SPINOFF</text>
+  <text x="300" y="350" text-anchor="middle" font-size="50" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f5ece0">Black Friday</text>
+</svg>

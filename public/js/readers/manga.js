@@ -1,5 +1,5 @@
 // Manga / comic reader.
-import { $, $$, esc, icon, toast, clamp, coverHtml, topModal } from "../util.js";
+import { $, $$, esc, icon, toast, clamp, coverHtml, topModal, modal } from "../util.js";
 import { settings, saveSettings, pageSrc, getProgress, setProgress, logStat, sessionTimer, getMarks, setMarks, seriesGroups, coverSrc, progressPct, allProgress, kvGet, kvSet, seriesKey } from "../store.js";
 
 const R = { item: null, i: 0, seen: new Set(), timer: null, io: null, lazy: null, zoom: 1, tx: 0, ty: 0, auto: 0, autoRaf: 0, marks: [], loadSeq: 0, seq: 0 };
@@ -10,6 +10,9 @@ export async function openManga(item, opts = {}) {
   if (!item?.pages) { if (item) toast("This volume has no pages."); return; }
   const seq = ++R.seq;
   R.item = item;
+  R.onNext = opts.onNext || null;
+  R.onPrev = opts.onPrev || null;
+  R.nextLabel = opts.nextLabel || "";
   const saved = await getProgress(item.id);
   if (R.seq !== seq) return;
   R.i = opts.from != null ? clamp(opts.from, 0, item.pages - 1) : saved && saved.pos < item.pages ? saved.pos : 0;
@@ -59,7 +62,7 @@ function build() {
   el().innerHTML = `
     <div class="r-bar">
       <button class="icon-btn" id="r-close" aria-label="Close reader">${icon("back")}</button>
-      <div class="r-title"><strong>${esc(it.title)}</strong><span>${esc(it.series || it.author || "")}</span></div>
+      <div class="r-title"><strong>${esc(it.title)}</strong><span>${esc([it.series || it.author, it.credit?.license].filter(Boolean).join(" · "))}</span></div>
       <span class="r-count" id="r-count"></span>
       <button class="icon-btn" id="r-note-dot" hidden aria-label="This page has a note (K)" title="Your note on this page (K)" style="font-size:16px">📝</button>
       <button class="icon-btn" id="r-bm" aria-label="Bookmark this page (B)" title="Bookmark (B)">${icon("bookmark")}</button>
@@ -69,6 +72,7 @@ function build() {
       <button class="icon-btn" id="r-guided" aria-label="Guided view, panel by panel (G)" title="Guided view (G)" aria-pressed="false">${icon("pages")}</button>
       <button class="icon-btn" id="r-full" aria-label="Full screen (F)" title="Full screen (F)">${icon("expand")}</button>
       <button class="icon-btn" id="r-quick" aria-label="Quick menu (/)" title="Quick menu (/)">${icon("search")}</button>
+      <button class="icon-btn" id="r-info" aria-label="Source, license & attribution" title="Source & license">${icon("globe")}</button>
       <button class="icon-btn" id="r-set-btn" aria-label="Reader settings (S)" aria-expanded="false" title="Settings (S)">${icon("sliders")}</button>
     </div>
     <div class="r-panel" id="r-panel" hidden>
@@ -116,7 +120,7 @@ function applyLayout() {
   $$("#r-panel [data-k]").forEach((g) => $$("button", g).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === ({ mode: mode(), dir: dir(), fit: m.fit })[g.dataset.k]))));
   $("#r-enhance").checked = !!m.enhance; $("#r-invert").checked = !!m.invertTaps; $("#r-series").checked = m.seriesMemory !== false;
   $$("#r-zones button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === (m.zones || "sides"))));
-  { const nx = nextVolume(); $("#r-nextvol").hidden = !nx; if (nx) $("#r-nextvol").title = nx.title; }
+  { const nx = nextVolume(); $("#r-nextvol").hidden = !nx && !R.onNext; if (nx || R.nextLabel) $("#r-nextvol").title = R.nextLabel || nx?.title || "Next"; }
   $("#r-offset").checked = !!m.offset; $("#r-gap").checked = !!m.gap; $("#r-lightbg").checked = !!m.lightBg; $("#r-trim").checked = !!m.trim;
   $("#r-bri").value = m.brightness; $("#r-warm").value = m.warmth;
   $("#r-bri-v").textContent = m.brightness + "%"; $("#r-warm-v").textContent = m.warmth ? m.warmth + "%" : "off";
@@ -263,6 +267,8 @@ function onPage() {
   const nd = $("#r-note-dot"); if (nd) nd.hidden = !pages.some((q) => R.notes?.[q]);
   if (R.plusOn && pages.at(-1) >= n - 1) plus((m) => m.sleepAtEnd(plusCtx()));
   if (R.plusOn) plus((m) => m.goalTick(plusCtx()));
+  const pc = R.item.pageCredits?.[pages[0]], sub = $(".r-title span");
+  if (sub) sub.textContent = pc ? [pc.title, pc.creator, pc.license].filter(Boolean).join(" · ") : [R.item.series || R.item.author, R.item.credit?.license].filter(Boolean).join(" · ");
   $("#r-slider").value = R.i + 1;
   $("#r-bm").setAttribute("aria-pressed", String(R.marks.some((b) => pages.includes(b.pos))));
   let fresh = 0;
@@ -330,7 +336,40 @@ async function showEnd() {
 }
 
 // ---------- thumbnails ----------
-async function showThumbs() {
+async function showAttribution() {
+  const it = R.item, cr = it.credit || {}, pc = it.pageCredits?.[R.i] || null;
+  const creator = pc?.creator || cr.creator || it.author || "";
+  const license = pc?.license || cr.license || (it.origin ? `Provided by ${it.origin}` : "Personal / local file");
+  const url = pc?.url || cr.url || it.source?.url || "";
+  const note = pc?.note || cr.note || it.description || "";
+  const cite = [pc?.title || it.title, creator ? `by ${creator}` : "", license, url].filter(Boolean).join(" — ");
+  const { getItem, saveItem } = await import("../store.js");
+  const canSave = it.source?.kind === "urls" && !getItem(it.id);
+  const m = modal({
+    title: "Source, license & attribution",
+    body: `<dl class="facts" style="margin:0 0 12px">
+      <div><dt>Title</dt><dd>${esc(it.title)}</dd></div>
+      ${pc?.title ? `<div><dt>Current plate (p. ${R.i + 1})</dt><dd>${esc(pc.title)}</dd></div>` : ""}
+      ${it.series ? `<div><dt>Series</dt><dd>${esc(it.series)}</dd></div>` : ""}
+      ${creator ? `<div><dt>Creator / Artist</dt><dd>${esc(creator)}</dd></div>` : ""}
+      <div><dt>License / Rights</dt><dd>${esc(license)}</dd></div>
+      ${it.origin ? `<div><dt>Source</dt><dd>${esc(it.origin)}</dd></div>` : ""}
+    </dl>${note ? `<p class="muted" style="font-size:13.5px;line-height:1.5;margin:0 0 12px">${esc(note.slice(0, 500))}</p>` : ""}`,
+    actions: `<button class="btn" type="button" id="at-copy">Copy attribution</button>${canSave ? `<button class="btn" type="button" id="at-shelf">Save to shelf</button>` : ""}${url ? `<a class="btn btn-accent" href="${esc(url)}" target="_blank" rel="noopener">Open original source ↗</a>` : `<button class="btn btn-accent" type="button" data-close>Close</button>`}`,
+  });
+  $("#at-copy", m.root).onclick = async () => {
+    try { await navigator.clipboard.writeText(cite); toast("Attribution copied."); }
+    catch { toast("Couldn't copy automatically."); }
+  };
+  $("#at-shelf", m.root)?.addEventListener("click", async () => {
+    await saveItem({ ...it, added: Math.floor(Date.now() / 1000), status: "reading", tags: it.tags || [], rating: it.rating || 0 });
+    $("#at-shelf", m.root).disabled = true;
+    $("#at-shelf", m.root).textContent = "Saved ✓";
+    toast(`Saved “${it.title}” to your Manga Shelf.`);
+  });
+}
+
+function showThumbs() {
   const t = $("#r-thumbs");
   if (!t.hidden) { t.hidden = true; return; }
   const n = R.item.pages;
@@ -515,6 +554,7 @@ function wire() {
   $("#r-full").onclick = toggleFull;
   $("#r-text").onclick = openText;
   $("#r-zoom").onclick = () => (R.zoom > 1 ? resetZoom() : zoomAt(2));
+  $("#r-info").onclick = showAttribution;
   $("#r-set-btn").onclick = () => { const p = $("#r-panel"); p.hidden = !p.hidden; $("#r-set-btn").setAttribute("aria-expanded", String(!p.hidden)); };
   $("#r-panel").addEventListener("click", (e) => { const b = e.target.closest("[data-k] button"); if (b) setPref(b.parentElement.dataset.k, b.dataset.v); });
   $("#r-enhance").onchange = (e) => { settings.manga.enhance = e.target.checked; saveSettings(); applyLayout(); };
@@ -524,7 +564,7 @@ function wire() {
     if (!e.target.checked) { const sk = R.sk; R.sp = {}; kvGet("seriesPrefs", {}).then((all) => { const rest = { ...all }; Reflect.deleteProperty(rest, sk); kvSet("seriesPrefs", rest); }); applyLayout(); }
   };
   $("#r-zones").onclick = (e) => { const b = e.target.closest("[data-z]"); if (!b) return; settings.manga.zones = b.dataset.z; saveSettings(); applyLayout(); };
-  $("#r-nextvol").onclick = () => openVolume(nextVolume(), "next");
+  $("#r-nextvol").onclick = () => (R.onNext ? R.onNext() : openVolume(nextVolume(), "next"));
   $("#r-offset").onchange = (e) => { settings.manga.offset = e.target.checked; saveSettings(); applyLayout(); };
   $("#r-gap").onchange = (e) => { settings.manga.gap = e.target.checked; saveSettings(); applyLayout(); };
   $("#r-lightbg").onchange = (e) => { settings.manga.lightBg = e.target.checked; saveSettings(); applyLayout(); };
@@ -633,8 +673,8 @@ document.addEventListener("keydown", (e) => {
   else if (k === "ArrowRight") { e.preventDefault(); keyRight(); }
   else if (k === "AudioVolumeDown" || k === "MediaTrackNext" || k === "MediaFastForward") { e.preventDefault(); go(1); }
   else if (k === "AudioVolumeUp" || k === "MediaTrackPrevious" || k === "MediaRewind") { e.preventDefault(); go(-1); }
-  else if (k === "]") openVolume(nextVolume(), "next");
-  else if (k === "[") openVolume(prevVolume(), "prev");
+  else if (k === "]") (R.onNext ? R.onNext() : openVolume(nextVolume(), "next"));
+  else if (k === "[") (R.onPrev ? R.onPrev() : openVolume(prevVolume(), "prev"));
   else if ((k === " " || k === "PageDown") && mode() !== "scroll") { e.preventDefault(); go(e.shiftKey ? -1 : 1); }
   else if (k === "PageUp" && mode() !== "scroll") { e.preventDefault(); go(-1); }
   else if (k === "Home") { e.preventDefault(); jump(0); }

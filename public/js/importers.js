@@ -171,13 +171,27 @@ export async function importIIIF(url, opts = {}) {
       const svc = svcUrl(b?.service);
       pages.push(svc ? `${svc.replace(/\/$/, "")}/full/1400,/0/default.jpg` : b?.id);
     }
+  } else if (Array.isArray(m)) {
+    pages = m.map((u) => (typeof u === "string" ? u : u?.url || u?.src || u?.href)).filter(Boolean);
+  } else if (Array.isArray(m.pages) || Array.isArray(m.images)) {
+    pages = (m.pages || m.images).map((u) => (typeof u === "string" ? u : u?.url || u?.src || u?.href)).filter(Boolean);
+  } else if (m.readingOrder || m.spine) {
+    const baseUrl = url;
+    for (const r of (m.readingOrder || m.spine || [])) {
+      if (r.href && (!r.type || /^image\//i.test(r.type) || IMG_RE.test(r.href))) {
+        pages.push(new URL(r.href, baseUrl).href);
+      }
+    }
   }
   pages = pages.filter(Boolean);
   if (!pages.length) throw new Error("That manifest has no page images.");
-  const rtl = (m.viewingDirection || m.sequences?.[0]?.viewingDirection) === "right-to-left";
-  const title = opts.title || label(m.label) || "IIIF volume";
+  const rtl = (m.viewingDirection || m.sequences?.[0]?.viewingDirection || m.metadata?.readingProgression) === "right-to-left" || m.metadata?.readingProgression === "rtl";
+  const title = opts.title || label(m.label || m.metadata?.title) || "IIIF volume";
+  const rights = m.rights || m.license || label(m.attribution || m.requiredStatement?.value) || "Library / Museum IIIF";
+  const creator = label(m.metadata?.author || m.provider?.[0]?.label) || "";
   return saveItem({ ...base(opts), type: "manga", title, series: opts.series || title, source: { kind: "urls", urls: pages }, pages: pages.length,
-    dir: rtl ? "rtl" : null, origin: opts.origin || "IIIF (" + new URL(url).hostname + ")", description: label(m.summary || m.description) });
+    dir: rtl ? "rtl" : null, origin: opts.origin || "IIIF (" + new URL(url).hostname + ")", description: label(m.summary || m.description),
+    credit: { creator, license: String(rights).slice(0, 140), url, note: label(m.attribution || m.requiredStatement?.value) || "" } });
 }
 
 // One box for any library link: works out which library it is and loads it.
@@ -206,9 +220,34 @@ export async function importLibraryLink(input, opts = {}) {
     const id = `ws-${lang}-${title}`.slice(0, 120);
     return lib.items.find((i) => i.id === id) || saveItem({ id, type: "book", title: title.split("/")[0], author: "", lang, source: { kind: "wikisource", lang, title: title.split("/")[0] }, origin: "Wikisource", tags: [], status: "reading", rating: 0, added: now() });
   }
+  if ((m = url.match(/mangadex\.org\/chapter\/([\w-]+)/))) {
+    const d = await api("mangadex/chapter/" + encodeURIComponent(m[1]));
+    const title = opts.title || "MangaDex chapter";
+    return saveItem({ ...base(opts), type: "manga", title, series: opts.series || title, source: { kind: "urls", urls: d.pages }, pages: d.pages.length, dir: "rtl", origin: "MangaDex" });
+  }
   if (/archive\.org\/(details|download|embed)\//.test(url) || /^[\w.-]+$/.test(url)) return importArchiveItem(url, opts);
   if (/manifest|iiif/i.test(url) || /\.json(\?|$)/.test(url)) return importIIIF(url, opts);
+  if (/\.(rss|xml|atom)(\?|$)|\/(feed|rss|atom)(\/|\?|$)/i.test(url)) {
+    const feed = await api("feed?as=json&url=" + encodeURIComponent(url));
+    const urls = (feed.items || []).map((it) => it.image || it.enclosure).filter((u) => u && /^https?:/.test(u));
+    if (!urls.length) throw new Error("That feed has no comic images.");
+    const title = opts.title || feed.title || "Webcomic feed";
+    return saveItem({ ...base(opts), type: "manga", title, series: opts.series || title, source: { kind: "urls", urls }, pages: urls.length, origin: "Comic feed (" + new URL(url).hostname + ")", description: feed.description || "",
+      credit: { creator: feed.author || title, license: "© Respective creator (official RSS/Atom feed)", url: feed.link || url, note: "Imported from official RSS/Atom feed." } });
+  }
   if (IMG_RE.test(url.split("?")[0]) || /\{\d+\.\.\d+\}/.test(url)) return importLinks(url, opts);
+  if (/^https?:\/\//i.test(url)) {
+    const page = await api("browse?url=" + encodeURIComponent(url));
+    const doc = new DOMParser().parseFromString(page.html || "", "text/html");
+    const imgs = [...doc.querySelectorAll("img")].map((im) => im.getAttribute("data-src") || im.getAttribute("src") || "").filter(Boolean)
+      .map((s) => { try { return new URL(s, page.url || url).href; } catch { return ""; } })
+      .filter((u) => /^https?:/.test(u) && !/avatar|icon|logo|emoji|badge|spinner|1x1/i.test(u));
+    const uniq = [...new Set(imgs)];
+    if (uniq.length >= 2) {
+      const title = opts.title || page.title || new URL(url).hostname;
+      return saveItem({ ...base(opts), type: "manga", title, series: opts.series || title, source: { kind: "urls", urls: uniq }, pages: uniq.length, origin: "Web gallery (" + new URL(url).hostname + ")" });
+    }
+  }
   throw new Error("Kitsune doesn't recognise that link. It understands archive.org, NDL Digital Collections, the Library of Congress, Gallica, Project Gutenberg, Wikisource, IIIF manifests and image links.");
 }
 

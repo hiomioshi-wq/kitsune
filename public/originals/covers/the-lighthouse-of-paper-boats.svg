@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="pbBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132230"/><stop offset=".6" stop-color="#1d364a"/><stop offset="1" stop-color="#0b151f"/>
+    </linearGradient>
+    <radialGradient id="pbGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe19c" stop-opacity=".45"/><stop offset="1" stop-color="#ffe19c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#pbBg)"/>
+  <circle cx="300" cy="370" r="195" fill="url(#pbGlow)"/>
+  <path d="M 0 510 Q 150 490 300 510 T 600 510 L 600 660 L 0 660 Z" fill="#0d1b26"/>
+  <path d="M 160 470 L 440 470 L 390 525 L 210 525 Z" fill="#f5efe2" stroke="#8a6c44" stroke-width="4"/>
+  <path d="M 225 470 L 300 345 L 375 470 Z" fill="#fff9ed" stroke="#8a6c44" stroke-width="4"/>
+  <rect x="30" y="640" width="540" height="200" fill="#f7efe2" stroke="#0b151f" stroke-width="6"/>
+  <text x="50" y="700" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#132230"><tspan x="50" dy="0">The Lighthouse of</tspan><tspan x="50" dy="46">Paper Boats</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#2b5a82" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

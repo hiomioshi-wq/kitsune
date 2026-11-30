@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bw32" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e0c0a"/><stop offset=".6" stop-color="#331510"/><stop offset="1" stop-color="#0f0605"/>
+    </linearGradient>
+    <radialGradient id="boilGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff6b3b" stop-opacity=".6"/><stop offset="1" stop-color="#ff6b3b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bw32)"/>
+  <circle cx="300" cy="520" r="190" fill="url(#boilGlow)"/>
+  <rect x="200" y="420" width="200" height="230" rx="16" fill="#221c1c" stroke="#d4a359" stroke-width="6"/>
+  <circle cx="300" cy="490" r="42" fill="#f7efe2" stroke="#d4a359" stroke-width="5"/>
+  <path d="M 300 490 L 328 470" stroke="#d93b3b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="245" y="565" width="110" height="55" rx="6" fill="#ff6b3b"/>
+  <text x="300" y="115" text-anchor="middle" font-size="24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="6">BLACKWOOD UNIVERSITY</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ff9e66" letter-spacing="4">EPISODE 32</text>
+  <text x="300" y="265" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2"><tspan x="300" dy="0">The Boiler</tspan><tspan x="300" dy="48">Strike</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#d9b36c" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

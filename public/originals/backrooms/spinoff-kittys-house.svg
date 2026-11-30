@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="brKh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1624"/><stop offset=".6" stop-color="#422036"/><stop offset="1" stop-color="#170b13"/>
+    </linearGradient>
+    <radialGradient id="khGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb8df" stop-opacity=".45"/><stop offset="1" stop-color="#ffb8df" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#brKh)"/>
+  <circle cx="300" cy="510" r="190" fill="url(#khGlow)"/>
+  <path d="M 225 465 L 245 410 L 275 445 L 325 445 L 355 410 L 375 465 Q 385 570 300 585 Q 215 570 225 465 Z" fill="#fff5fa" stroke="#ff9ed2" stroke-width="5"/>
+  <circle cx="270" cy="505" r="8" fill="#170b13"/>
+  <circle cx="330" cy="505" r="8" fill="#170b13"/>
+  <text x="300" y="115" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8dc9e" letter-spacing="5">BACKROOMS</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ff9ed2" letter-spacing="4">SPINOFF</text>
+  <text x="300" y="265" text-anchor="middle" font-size="50" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#fff5fa">Kitty's House</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#e8dc9e" letter-spacing="4">NO WIND RESISTANCE</text>
+</svg>

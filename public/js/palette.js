@@ -4,6 +4,11 @@ import { lib, coverSrc, kvGet } from "./store.js";
 
 const PAGES = [
   ["Home", "home", "home"], ["Ask AI", "ai", "spark"], ["Originals wiki", "lore", "list"], ["Blackwood University wiki", "lore/s/blackwood", "list"], ["Incarnate wiki", "lore/s/incarnate", "list"], ["Imagine pictures (AI)", "ai/imagine", "star"], ["Library", "library", "shelf"], ["Series", "library/series", "shelf"], ["AniList tracking", "library/tracking", "star"],
+  ["Manga: Spotlight", "manga", "spark"], ["Manga: Read Now (Sources)", "manga/sources", "book"], ["Manga: Browse & Filter", "manga/browse", "compass"], ["Manga: Charts & Rankings", "manga/charts", "chart"],
+  ["Manga: Creators & Mangaka", "manga/creators", "edit"], ["Manga: New & Upcoming", "manga/releases", "fire"],
+  ["Manga: Lists & Reading Guides", "manga/lists", "list"], ["Manga: Tracker & Bingo", "manga/tracker", "check"],
+  ["Manga: Kitsu Delivers (Originals)", "manga/originals", "star"], ["Manga: Classic & Public Domain", "manga/classic", "pages"],
+  ["Manga: Your Shelf", "manga/shelf", "shelf"],
   ["Discover: trending", "discover", "compass"], ["Classic manga (public domain)", "discover/classic", "compass"],
   ["Ebooks (Project Gutenberg)", "books", "book"], ["Scanned books (Internet Archive)", "books/scans", "book"], ["Audiobooks (LibriVox)", "books/audio", "headphones"],
   ["Link & import", "link", "link"], ["Up next", "library/queue", "clock"], ["Notebook: highlights & notes", "notebook", "highlight"],
@@ -69,6 +74,11 @@ const ACTIONS = [
   ["Pepper&Carrot: read the whole series", "comics", () => (location.hash = "comics/pepper")],
   ["Favourite comic strips", "star", () => (location.hash = "comics/favs")],
   ["Recently deleted", "trash", () => (location.hash = "library/trash")],
+  ["Feeds: Quiet Alerts & Watchers", "clock", () => (location.hash = "feeds/alerts")],
+  ["Feeds: Local Agent…", "spark", async () => (await import("./alerts.js")).openAgentModal()],
+  ["Feeds: New Quiet Alert…", "plus", async () => (await import("./alerts.js")).openAlertDialog()],
+  ["Feeds: New Custom Space…", "plus", async () => { const [A, F] = await Promise.all([import("./alerts.js"), import("./feedlib.js")]); A.openSpaceDialog({ subs: await F.getSubs(), onSaved: () => { location.hash = "feeds"; } }); }],
+  ["Feeds: Private Briefing", "spark", async () => { const [A, F] = await Promise.all([import("./alerts.js"), import("./feedlib.js")]); A.openBriefingModal(await F.getSubs(), await F.getItems(), await F.getRead(), null, () => { location.hash = "feeds"; }); }],
   ["Reading reminder", "clock", () => (location.hash = "settings/reminder")],
   ["Find duplicates in my library", "list", async () => (await import("./views/common.js")).findDuplicates()],
   ["Focus timer: 25 minutes", "clock", async () => (await import("./focus.js")).startFocus(25)],

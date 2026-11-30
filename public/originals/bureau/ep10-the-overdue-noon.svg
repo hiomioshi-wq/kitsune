@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bu10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1a12"/><stop offset=".6" stop-color="#2e2618"/><stop offset="1" stop-color="#120f0a"/>
+    </linearGradient>
+    <radialGradient id="noonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe680" stop-opacity=".75"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bu10)"/>
+  <circle cx="300" cy="495" r="195" fill="url(#noonGlow)"/>
+  <rect x="215" y="405" width="170" height="230" rx="20" fill="#ffd966" fill-opacity=".25" stroke="#ffe680" stroke-width="5"/>
+  <rect x="235" y="375" width="130" height="30" rx="6" fill="#9e7444" stroke="#ffe680" stroke-width="3"/>
+  <circle cx="300" cy="520" r="46" fill="#ffe680" opacity=".85"/>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#e2c088" letter-spacing="5">THE BUREAU OF SMALL DELAYS</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ffe680" letter-spacing="4">EPISODE TEN</text>
+  <text x="300" y="275" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2">The Overdue Noon</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#e2c088" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

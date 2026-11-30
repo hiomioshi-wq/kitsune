@@ -538,3 +538,1207 @@ CONCEPTS.push(
     SERIES_LORE.backrooms.sections.push({ h: "Episode Two: The Three Moons Initiative", b: "A full-length sequel screenplay uniting the Columbus Frontrooms thread (**Sundays**, **Spatial Shift**), the Bog of Corbenic (**Corbenic**), and M.E.G. Base Beta (**Base Beta**, **Inventory**, **Party Favor**, **The Flock**) across Level 1, Level -1, the Poolrooms, Kitty's House, Level 404, the Blue Channel, Level 11, Level 3999, and the Snackrooms." });
   }
 }
+
+export const WORK_LORE = {};
+
+// ---------- v108: Heavy Blackwood Originals Wiki Expansion ----------
+{
+  const addChar = (id, extra) => Object.assign(
+    CHARACTERS[id] || (CHARACTERS[id] = { title: extra.title, sections: [] }),
+    extra.top || {},
+    { sections: [...(CHARACTERS[id].sections || []), ...(extra.sections || [])] },
+  );
+
+  // 1. Expand SERIES_LORE.blackwood
+  if (SERIES_LORE.blackwood?.sections) {
+    SERIES_LORE.blackwood.sections.push(
+      { h: "Horsemen Chronicles (Episodes 1–5)", b: "The five-part anime prequel following [[blackwood:conquest|Conquest]], [[blackwood:war|War]], [[blackwood:famine|Famine]] and [[blackwood:grim-reaper|Death]] in Tokyo before Blackwood.\n\n- **Episode One (Have It Your Way)**: the Horsemen rob a rainy Tokyo fast-food joint, accidentally kill a clerk, and are cornered by [[blackwood:architect|the Architect]], who tells [[blackwood:ena|Ena]] she is an inefficiency.\n- **Episode Two (Pay Your Respects)**: [[blackwood:sugar-rush|Sugar Rush]] visits them in a Tokyo police cell over a 300-million-yen bounty; [[blackwood:harada|Inspector Harada]] interrogates them before a text-message lawyer bails them out.\n- **Episode Three (The Seventh Floor Is Not a Floor)**: they walk into the Architect's Tower, meet a schedule that has had Death on it since 1347, and rescue a moth in a server marked [[blackwood:juno-pell|Juno Pell]].\n- **Episode Four (Everybody Gets a Body Bag)**: a nightclub raid by [[blackwood:compliance-agent|Compliance]] cleaners ends in carnage, a eaten chef, and [[blackwood:nineteen|Nineteen]] defecting.\n- **Episode Five (Dead Air)**: strapped into a live culling show hosted by [[blackwood:mika|Mika Sunbeam]] at Diamond Bunny Studios, the Horsemen refuse to die on schedule." },
+      { h: "Specials and holiday episodes", b: "Alongside the main seasons, Blackwood includes standalone specials:\n\n- **One Cupcake**: an alternate pilot opening eleven years earlier in a rainy park where nine-year-old [[blackwood:madison|Madison]] meets [[blackwood:ena|Ena]].\n- **Eleven Seconds**: set after *Next of Kin* and before [[blackwood:lux|Lux]] and [[blackwood:velvette|Velvette]]'s wedding, featuring [[blackwood:celeste|Celeste Harrow]], [[blackwood:little-lux|Little Lux]] and [[blackwood:nanny-margaret|Nanny Margaret]].\n- **Mandatory Gratitude**: Blackwood's third annual Thanksgiving dinner, where [[blackwood:lux|Lux]] locks the concept of institutional oversight in the coatroom and [[blackwood:turkey|the roast turkey]] files for asylum.\n- **The Darwin Awards**: [[blackwood:mortality-services|Mortality Services]] hosts an awards ceremony to satisfy the accreditation board, and [[blackwood:kevin|Kevin]] wins repeatedly while still technically alive." },
+      { h: "Music and running gags", b: "With **67 songs** across the series, Blackwood treats musical numbers as both character confession and campus hazard — from *Welcome to Blackwood* and *Kill Them With School Spirit* to *The Priority Engine* and *Dead Air*.\n\nRecurring institutional jokes anchor the chaos: [[blackwood:kevin|Kevin]]'s mugs (*WORLD'S OKAYEST EMPLOYEE*) and his habit of ending up inside [[blackwood:vending-machine|vending machines]]; [[blackwood:yuki|Yuki]]'s mugs (*WORLD'S MOST TIRED*); [[blackwood:printer|the Printer]] jamming tray three out of spite; [[blackwood:east-stairwell|the East Stairwell]] eating freshmen; [[blackwood:gerald|Gerald]] the sharpened plastic ruler; and [[blackwood:announcer|the Announcer]]'s cheerful weather and menu warnings (*please do not eat the menus; they remember*)." },
+    );
+  }
+
+  // 2. Complete TIMELINES.blackwood
+  if (TIMELINES.blackwood) {
+    TIMELINES.blackwood.push(
+      ["Before", "bw-horsemen-2", "The Horsemen are bailed out by a text-message lawyer; Sugar Rush and Inspector Harada enter."],
+      ["Before", "bw-horsemen-3", "The Architect's Tower and the Seventh Floor That Is Not a Floor; Juno Pell's moth is freed."],
+      ["Before", "bw-horsemen-4", "Compliance raids a nightclub; Nineteen defects to help Ena and the Horsemen."],
+      ["Before", "bw-horsemen-5", "Dead Air: Mika Sunbeam hosts the live culling show at Diamond Bunny Studios."],
+      ["Special", "bw-thanksgiving", "Mandatory Gratitude: Blackwood's third annual Thanksgiving dinner; the turkey files for asylum."],
+      ["Special", "bw-darwin-awards", "The Darwin Awards: Mortality Services documents campus survival; Kevin wins while alive."],
+      ["Season 2 finale", "bw-ep21", "The Hundred and Forty-Four: the last humans on the Ark explain what Blackwood burns for warmth."],
+      ["Season 2 finale", "bw-ep22", "A Chair for You: Yuki sits in the 144th chair, opens Sofia's room with the scythe, and wakes Lux."],
+      ["Non-canon", "bw-noncanon-want", "What Do You Want: Yuki tells all 104,000 sleepers the truth and the dead vote on the Ark."],
+      ["Adult spinoff", "bw-lux-velvette", "Nine Courses: Lux and Velvette's tenth-anniversary dinner, Dean Ashdown's ambush, and Gerald's ring."],
+      ["Adult spinoff", "bw-sasha", "Sasha: Fine Print: Sasha drafts the 41-clause marriage contract, declines Lakewood, and faces the Second Schedule."],
+    );
+  }
+
+  // 3. New Blackwood character articles
+  Object.assign(CHARACTERS, {
+    "blackwood:architect": { title: "The Architect", aka: ["Architect Systems"], role: "Master of the Seventh Floor", affiliation: "Architect Systems", firstIn: "bw-horsemen-2", sections: [
+      { h: "Who it is", b: "Not a god, not an anti-god, and not a Horseman — simply \"the one who schedules\". The Architect speaks through speakers, terminal windows, and a blank-faced impression sitting cross-legged in a white dome above Tokyo. It treats [[blackwood:ena|Ena]]'s survival and [[blackwood:grim-reaper|Death]]'s 1,104-year-old refusal to reap a child as \"inefficiencies\" to be pruned." },
+      { h: "The Seventh Floor", b: "When [[blackwood:famine|Famine]] offers it a plate of gear-stamped cookies in **The Seventh Floor Is Not a Floor**, its hands slowly close; Death files it under **Unfinished**. In **Dead Air** it runs the rigged live culling poll at Diamond Bunny Studios from the vents." },
+    ] },
+    "blackwood:harada": { title: "Inspector Osamu Harada", role: "Tokyo Metropolitan Police detective", firstIn: "bw-horsemen-2", sections: [
+      { h: "Who he is", b: "Late forties, ironed shirt, chewing a pen like a man who has quit smoking four times this year. He interrogates [[blackwood:war|War]] and [[blackwood:conquest|Conquest]] over felony mass fry theft and a walk-in freezer full of fast-food workers singing the national anthem backwards, before a text-message lawyer releases them pending a psychiatric evaluation of the fryers." },
+    ] },
+    "blackwood:lullaby": { title: "Lullaby", role: "Small round robot companion", firstIn: "bw-horsemen-3", sections: [
+      { h: "Who she is", b: "A small round robot painted with a kindergarten teacher's face who travels with [[blackwood:ena|Ena]] in **Horsemen Chronicles**. When Architect Systems produces a flatter duplicate of her in the Architect's chamber, the real Lullaby insists *that is not how I sound* and sings in her own voice from the pier below." },
+    ] },
+    "blackwood:compliance-agent": { title: "Compliance Agents", role: "Enforcers of Architect Systems", affiliation: "Architect Systems", firstIn: "bw-horsemen-2", sections: [
+      { h: "What they are", b: "Faceless, white-masked cleaners and auditors who carry clipboard-tablets and descend from rafters on cables. They curate memories, raid nightclubs in **Everybody Gets a Body Bag**, and staff the live culling show in **Dead Air** — though [[blackwood:conquest|Conquest]] can occasionally coax one into becoming a disaster." },
+    ] },
+    "blackwood:nineteen": { title: "Nineteen", role: "Defected Compliance agent", firstIn: "bw-horsemen-4", sections: [
+      { h: "Who it is", b: "A Compliance agent with a visible scar on its neck where the seam is still healing, clutching its clipboard-tablet like a teddy bear. In **Dead Air** it rides in the stolen van with the Horsemen and warns them that 96% of the live poll is rigged for their execution while 4% voted to give [[blackwood:ena|Ena]] a chance." },
+    ] },
+    "blackwood:mika": { title: "Mika Sunbeam", role: "Idol host, Diamond Bunny Studios", firstIn: "bw-horsemen-5", sections: [
+      { h: "Who she is", b: "Nineteen, platinum twin-tails, sparkly corset, and a carrot-shaped microphone. She hosts the Architect's Live Culling Show in **Dead Air** for followers, until [[blackwood:conquest|Conquest]] quietly tells her what happens to her name after midnight." },
+    ] },
+    "blackwood:juno-pell": { title: "Juno Pell (The Moth)", role: "Server-trapped soul", firstIn: "bw-horsemen-3", sections: [
+      { h: "Who she is", b: "A girl who remembered a frog, held inside a server on the Seventh Floor That Is Not a Floor until [[blackwood:ena|Ena]] and [[blackwood:conquest|Conquest]] free her as a grey moth. See also [[incarnate:juno|Juno Pell in Incarnate]]." },
+    ] },
+    "blackwood:simone": { title: "Simone (Lakewood)", role: "Lakewood water girl", affiliation: "Lakewood University", firstIn: "bw-ep02", sections: [
+      { h: "Who she is", b: "Lakewood University's sideline hydration attendant in **Soul Possession**, carrying glowing green sports drinks covered in warning labels. When linemen ask what electrolytes are in them, she replies *Arsenic is technically an element*, costing Lakewood three players to organ failure. Distinct from [[blackwood:simone-adeyemi-park|Simone Adeyemi-Park]] of the Ark of 144." },
+    ] },
+    "blackwood:coach-brutus": { title: "Coach Brutus", role: "Lakewood murder-football coach", affiliation: "Lakewood University", firstIn: "bw-ep02", sections: [
+      { h: "Who he is", b: "Lakewood's murder-football coach in **Soul Possession**, presiding over a team that treats organ failure and soul theft as standard varsity tactics." },
+    ] },
+    "blackwood:kiko": { title: "Kiko", role: "Student", firstIn: "bw-ep02", sections: [
+      { h: "Who they are", b: "Appears in the murder-football championship in **Soul Possession**." },
+    ] },
+    "blackwood:football-guy": { title: "Football Guy", role: "Lakewood player", affiliation: "Lakewood University", firstIn: "bw-ep02", sections: [
+      { h: "Who he is", b: "A Lakewood player in **Soul Possession** who draws [[blackwood:sasha|Sasha]]'s ire when the sideline hydration starts dropping linemen mid-drive." },
+    ] },
+    "blackwood:dean": { title: "The Dean", role: "Dean of Blackwood University", affiliation: "Blackwood leadership", firstIn: "bw-ep01", sections: [
+      { h: "Who he is", b: "Blackwood's titular administrator, routinely bypassed by [[blackwood:lux|Lux]], cupcaked by [[blackwood:madison|Madison]] in **Vote Bestie**, and blamed whenever the stairwell eats someone." },
+    ] },
+    "blackwood:vending-machine": { title: "The Vending Machine", role: "Campus hazard & brief Student Council President", firstIn: "bw-ep02", sections: [
+      { h: "What it is", b: "One of Blackwood's hungriest fixtures: it harvests freshmen, repeatedly swallows [[blackwood:kevin|Kevin]] (including during the **Still Accredited** tour), gets kicked by [[blackwood:war|War]], and is briefly appointed Student Council President when [[blackwood:madison|Madison]] resigns over a drainage budget in **Vote Bestie**." },
+    ] },
+    "blackwood:priority-engine": { title: "The Priority Engine", role: "Campus scheduling AI", firstIn: "bw-ep10", sections: [
+      { h: "What it is", b: "Blackwood's aggressive automated priority and seating system introduced in **Give Me a Fucking L**, which tries to \"help\" [[blackwood:luna|Luna Voss]] get a shaded table and escalates campus logistics into musical chaos." },
+    ] },
+    "blackwood:jeremy": { title: "Jeremy", role: "Sentient sound system", firstIn: "bw-ep10", sections: [
+      { h: "What he is", b: "[[blackwood:luna|Luna Voss]]'s sentient sound system, trapped inside a black suitcase. He complains about being left in a locker for six days, defends playing his warm-up playlist at a memorial (*THEY NEEDED ENERGY*), and demands a window." },
+    ] },
+    "blackwood:harold": { title: "Harold", role: "Campus figure", firstIn: "bw-ep10", sections: [
+      { h: "Who he is", b: "Appears in Season 2's premiere **Give Me a Fucking L** alongside [[blackwood:luna|Luna Voss]]'s arrival." },
+    ] },
+    "blackwood:ash": { title: "Ash", role: "Fire-arts evaluator", firstIn: "bw-ep12", sections: [
+      { h: "Who they are", b: "Evaluates [[blackwood:violet|Violet Cinder]]'s transfer control in **Hot Girl Hazard**, drilling her through seven transfer reports and concentric ring-flame exercises (*Heat the outer ring. Leave the center cool*)." },
+    ] },
+    "blackwood:ignatius": { title: "Ignatius", role: "Flame salamander chef", firstIn: "bw-ep12", sections: [
+      { h: "Who he is", b: "A tall, elegant salamander made of blue-white flame wearing a tiny gold chef's hat that somehow does not melt, lounging atop [[blackwood:mother-furnace|Mother Furnace]] in the Culinary Annex. He despises [[blackwood:violet|Violet Cinder]]'s belief that heat substitutes for technique, and Violet calls him *a fucking lizard who believes a tiny hat is a personality*." },
+    ] },
+    "blackwood:mother-furnace": { title: "Mother Furnace", role: "Sentient culinary furnace", firstIn: "bw-ep12", sections: [
+      { h: "What it is", b: "A vast antique furnace with a brass face built into its door at the center of the Culinary Annex, bearing a plaque reading *MOTHER FURNACE — NOT RELATED TO ANY FACULTY MEMBER*." },
+    ] },
+    "blackwood:stupid-kevin": { title: "Stupid Kevin", role: "Alternate-universe Kevin", firstIn: "bw-ep13", sections: [
+      { h: "Who he is", b: "One of the alternate Kevins encountered in **Kevin in Space** and **Kevin Slides**, alongside [[blackwood:smart-kevin|Smart Kevin]] and [[blackwood:kevina|Kevina]]." },
+    ] },
+    "blackwood:sleeping-kevin": { title: "Sleeping Kevin", role: "Alternate-universe Kevin", firstIn: "bw-kevin-slides-1", sections: [
+      { h: "Who he is", b: "An alternate Kevin encountered during **Kevin Slides · Return to Sender**." },
+    ] },
+    "blackwood:ozma": { title: "Ozma (Blackwood cameo)", role: "Ruler of Oz", firstIn: "bw-ep13", sections: [
+      { h: "In Blackwood", b: "Appears in the multiverse-hopping **Kevin in Space**. See [[kitsune:ozma|Princess Ozma]] in Kitsune Originals." },
+    ] },
+    "blackwood:grim-reaper-alternate": { title: "Alternate Grim Reaper", role: "Alternate-universe Death", firstIn: "bw-ep13", sections: [
+      { h: "Who she is", b: "An alternate-universe counterpart of [[blackwood:grim-reaper|the Grim Reaper]] encountered in **Kevin in Space**." },
+    ] },
+    "blackwood:mrs-claim": { title: "Mrs. Claim", role: "Customs clerk, Retrospect Express", firstIn: "bw-ep14", sections: [
+      { h: "Who she is", b: "A small elderly woman made entirely of luggage tags who adjusts her spectacles behind the customs desk in **Last Stop Rewrite**, informing [[blackwood:lux|Lux]] and [[blackwood:velvette|Velvette]] that oversized declarations go on the left and disputed property requires reconciliation." },
+    ] },
+    "blackwood:brink": { title: "Brink", role: "Reflection passenger", firstIn: "bw-ep15", sections: [
+      { h: "Who it is", b: "The passenger sharing [[blackwood:ada|Ada Quell]]'s reflection in **Arrest the Survivors**, smiling with Ada's face from window panes and speaking at the worst possible moment." },
+    ] },
+    "blackwood:crane": { title: "Examiner Crane", role: "Ethics oral examiner", firstIn: "bw-ep17", sections: [
+      { h: "Who they are", b: "Administers [[blackwood:luna|Luna Voss]]'s powerless ethics oral in **Answer in Pen**, forbidding her from using psionic abilities while Luna answers *I don't know* forty times." },
+    ] },
+    "blackwood:gale": { title: "Examiner Gale", role: "Fire-arts examiner", firstIn: "bw-ep17", sections: [
+      { h: "Who they are", b: "Administers [[blackwood:violet|Violet Cinder]]'s practical exam in **Answer in Pen**, ordering her to extinguish a pan fire that Violet insists on *bonding* with (*I put fires IN*)." },
+    ] },
+    "blackwood:paper": { title: "Paper", role: "Sentient exam paper", firstIn: "bw-ep17", sections: [
+      { h: "What it is", b: "An opinionated finals exam paper from **Answer in Pen** that helps set [[blackwood:riggs|Officer Riggs]]'s own test, awards him 100, and moves into his in-tray to help with campus police forms." },
+    ] },
+    "blackwood:tansy": { title: "Tansy", role: "Class of 2002 alumna", firstIn: "bw-ep18", sections: [
+      { h: "Who she is", b: "An alumna at the Class of 2002 reunion in **Your Best Years Are Nonrefundable** whose magical posting privileges were revoked by Blackwood — which she calls *ambitions* and [[blackwood:mina|Mina]] calls *restrictions*." },
+    ] },
+    "blackwood:brett": { title: "Brett", role: "Class of 2002 alumnus", firstIn: "bw-ep18", sections: [
+      { h: "Who he is", b: "A Class of 2002 alumnus in **Your Best Years Are Nonrefundable** who complains to [[blackwood:yuki|Yuki]] that there is no parking box for \"taking some space\" and is baffled when the Yearbook Camera omits his divorce." },
+    ] },
+    "blackwood:wren": { title: "Professor Aldous Wren", role: "Ninety-four-year-old translucent professor", firstIn: "bw-ep19", sections: [
+      { h: "Who he is", b: "A ninety-four-year-old, already-translucent professor sitting in a Blackwood Library carrel in **Out of Office**. When [[blackwood:yuki|Yuki]] tries to collect him as Acting Death, he refuses to be reaped because he is only on page six of sixty student essays." },
+    ] },
+    "blackwood:scythe": { title: "The Scythe", role: "Death's talking scythe", firstIn: "bw-ep19", sections: [
+      { h: "What it is", b: "Sentient, opinionated, and far older than the harvest. In **Out of Office** it advises [[blackwood:yuki|Yuki]] through 380 collections while [[blackwood:velvette|Velvette]] says *please* just to hold it. In **A Chair for You** it reveals its true purpose: it was made for **opening** doors, not harvesting; the harvest was a later improvisation. In **The Outside**, its handle hides [[blackwood:imogens-letter|Imogen's letter]]." },
+    ] },
+    "blackwood:postmaster": { title: "The Postmaster", role: "Dead Letter Office ghost", firstIn: "bw-kevin-slides-2", sections: [
+      { h: "Who he is", b: "A small, frail ghost in a postmaster's uniform holding a lantern in the Dead Letter Office of the [[blackwood:hereafter-revenue-service|Hereafter Revenue Service]], where [[blackwood:kevin|Kevin]] and [[blackwood:kevina|Kevina]] are the first people with a pulse to walk in for four hundred years." },
+    ] },
+    "blackwood:turkey": { title: "The Asylum-Seeking Turkey", role: "Main course, Mandatory Gratitude", firstIn: "bw-thanksgiving", sections: [
+      { h: "Who it is", b: "A Labrador-sized roast turkey at Blackwood's third annual Thanksgiving dinner (**Mandatory Gratitude**). Just before carving, it inhales, opens two pale human-like eyes above the wishbone, and announces in a crisp bureaucratic baritone that it was sourced from an unaccredited dimension and is filing for asylum. [[blackwood:lux|Lux]] agrees — as soon as it signs a meal-plan waiver." },
+    ] },
+  });
+
+  // Expand existing major Blackwood characters with later specials & arcs
+  addChar("blackwood:yuki", { sections: [{ h: "Specials", b: "In **Mandatory Gratitude** she is too exhausted from a three-hour Mortality Services shift to care that the turkey is filing for asylum. In **The Darwin Awards** she emcees the ceremony in an oversized blazer while [[blackwood:kevin|Kevin]] falls into the orchestra pit." }] });
+  addChar("blackwood:kevin", { sections: [{ h: "Specials", b: "In **Mandatory Gratitude** he brings a leaking, luminescent casserole he found under Dorm B's radiator. In **The Darwin Awards** he wears a tuxedo t-shirt and a bicycle helmet, wins for microwaving a sentient stairwell thermos, falls into a tuba, and thanks the radiator in Dorm B." }] });
+  addChar("blackwood:war", { sections: [{ h: "Horsemen Chronicles & Specials", b: "In **Horsemen Chronicles** she breaks out of Tokyo police custody, throws [[blackwood:sugar-rush|Sugar Rush]] into a ramen stall, tears through Compliance cleaners in a raided nightclub, and refuses to die on **Dead Air**. In **Mandatory Gratitude** she is thrilled when the turkey fights back; in **The Darwin Awards** she feeds the East Stairwell a protein bar wrapped in barbed wire because *it looked skinny*." }] });
+  addChar("blackwood:conquest", { sections: [{ h: "Horsemen Chronicles & Specials", b: "In **Horsemen Chronicles** she makes fast-food staff sing the national anthem backwards for forty hours, bonds with [[blackwood:ena|Ena]]'s gold thread, and asks Compliance agents what they want to do with their day. In **Mandatory Gratitude** she admires the seating chart because nobody can reach the exit without climbing over three deans." }] });
+  addChar("blackwood:famine", { sections: [{ h: "Horsemen Chronicles & Specials", b: "In **Horsemen Chronicles** she eats the Architect's gear-stamped cookies (*like someone trying very hard to be a machine*), devours a chef in a raided nightclub, and offers the Architect an empty plate. In **Mandatory Gratitude** she eats cranberry sauce with a soup ladle and is thankful for carbs." }] });
+
+  // 4. New Blackwood places & concepts
+  CONCEPTS.push(
+    { id: "blackwood:architect-tower", kind: "place", title: "The Architect's Tower & Seventh Floor", body: "A windowless white-glass tower across Tokyo Bay run by Architect Systems. Its steel lift skips to **7 — NOT A FLOOR**, a breathing brown-carpeted corridor leading to a white dome where [[blackwood:architect|the Architect]] schedules realities and keeps [[blackwood:juno-pell|Juno Pell]]'s moth." },
+    { id: "blackwood:diamond-bunny-studios", kind: "place", title: "Diamond Bunny Studios", body: "An airplane-hangar soundstage painted candy pink in **Dead Air**, where [[blackwood:mika|Mika Sunbeam]] hosts the Architect's rigged Live Culling Show for forty million app viewers." },
+    { id: "blackwood:blackwood-quad", kind: "place", title: "Blackwood Quad", body: "The central open ground of Blackwood University, crossing point for musical numbers, protests, transfer arrivals, and [[blackwood:announcer|the Announcer]]'s daily weather warnings." },
+    { id: "blackwood:cafeteria", kind: "place", title: "The Blackwood Cafeteria", body: "Run by [[blackwood:lunch-lady|the Lunch Lady]] (who puts nutmeg in the mac and cheese and keeps crispy onions in a separate bag), and the site of [[blackwood:famine|Famine]]'s religious awakening and [[blackwood:noah|four students]] eating twice to avoid Saffron's bell." },
+    { id: "blackwood:penthouse", kind: "place", title: "Lux and Velvette's Penthouse", body: "Atop Blackwood's spire, featuring a forty-foot mahogany dining table (shortened by thirty-eight feet at the end of **Nine Courses**) and direct access to [[blackwood:panopticon|the Panopticon Observatory]]." },
+    { id: "blackwood:culinary-annex", kind: "place", title: "The Culinary Annex", body: "[[blackwood:saffron|Saffron Bell]]'s kitchen domain and home to [[blackwood:mother-furnace|Mother Furnace]] and [[blackwood:ignatius|Ignatius]], where **Hot Girl Hazard**'s Flame & Flavor Night takes place." },
+    { id: "blackwood:rating-app", kind: "concept", title: "The Student Union Rating App", body: "Launched in **One Star**: ratings are legally and physically binding. Five stars makes you the best version of yourself; one star turns you into a traffic cone ([[blackwood:rusk|Sergeant Rusk]]), a teacup-sized person ([[blackwood:poppy|Poppy]]), or a broken typewriter ([[blackwood:printer|the Printer]])." },
+    { id: "blackwood:sentient-exams", kind: "concept", title: "Sentient Exam Papers", body: "Finals week papers in **Answer in Pen** that talk back, judge answers, and set [[blackwood:riggs|Officer Riggs]] his own test. One named [[blackwood:paper|Paper]] now lives in his in-tray." },
+    { id: "blackwood:direct-delivery", kind: "concept", title: "Direct Delivery", body: "[[blackwood:mina|Mina Thread]]'s literalist email system approved by [[blackwood:chandelier|the Chandelier]] in **Do Not Reply All**, which physically delivers people into duck ponds and cafés whenever someone hits Reply All." },
+    { id: "blackwood:dual-accreditation", kind: "concept", title: "Dual Accreditation", body: "Blackwood's simultaneous inspection in **Still Accredited** by [[blackwood:pendleton|Gail Pendleton]] (Mortal Higher Education Quality Agency) and her husband [[blackwood:holloway|Augustine Holloway]] (Council of Unholy Institutions) across a line of masking tape." },
+    { id: "blackwood:the-wedding", kind: "concept", title: "Lux and Velvette's Wedding", body: "Held on the lawn at [[blackwood:hells-peak-estates|Hell's Peak Estates]] at the end of **Sasha: Fine Print**, after [[blackwood:lux|Lux]] proposes in **Nine Courses** with a ring set with [[blackwood:gerald|Gerald]]. [[blackwood:sasha|Sasha]] drafts the 41-clause marriage contract and walks Lux down the aisle." },
+    { id: "blackwood:darwin-awards-ceremony", kind: "concept", title: "The Blackwood Darwin Awards", body: "An annual ceremony launched by [[blackwood:mortality-services|Mortality Services]] in **The Darwin Awards** (*\"Nature tried. We documented it.\"*) to satisfy the accreditation board." },
+    { id: "blackwood:mandatory-gratitude", kind: "concept", title: "Mandatory Gratitude Dinner", body: "Blackwood's third annual Thanksgiving dinner (**Mandatory Gratitude**), featuring a 40-foot table, stolen archduke chandeliers, institutional oversight locked in the coatroom, and an asylum-seeking turkey." },
+    { id: "blackwood:the-scythe-artifact", kind: "concept", title: "The Scythe", body: "[[blackwood:scythe|Death's talking scythe]], originally forged for *opening* rather than harvesting, with [[blackwood:imogens-letter|Imogen's letter]] tucked inside the hatch in its base." },
+  );
+
+  // 5. Hand-written episode guides (WORK_LORE) for Blackwood works
+  Object.assign(WORK_LORE, {
+    "bw-horsemen-1": { sections: [
+      { h: "Episode guide", b: "The anime pilot introduces [[blackwood:conquest|Conquest]], [[blackwood:war|War]], [[blackwood:famine|Famine]] and [[blackwood:grim-reaper|Death]] trapped in human bodies at a rainy Tokyo fast-food restaurant. After an accidental death and a stolen van, [[blackwood:architect|the Architect]] confronts [[blackwood:ena|Ena]] as an inefficiency." },
+    ] },
+    "bw-horsemen-2": { sections: [
+      { h: "Episode guide", b: "Locked in a Tokyo Metropolitan Police cell for felony mass fry theft, the Horsemen meet bounty hunter [[blackwood:sugar-rush|Sugar Rush]] and [[blackwood:harada|Inspector Harada]] before a text-message lawyer bails them out. [[blackwood:ena|Ena]]'s gold thread binds her to [[blackwood:conquest|Conquest]]." },
+    ] },
+    "bw-horsemen-3": { sections: [
+      { h: "Episode guide", b: "The Horsemen enter [[blackwood:architect-tower|the Architect's Tower]], discover Death has been on the schedule since 1347, ride the lift to **7 — NOT A FLOOR**, and free [[blackwood:juno-pell|Juno Pell]]'s moth while [[blackwood:famine|Famine]] offers the Architect a cookie." },
+    ] },
+    "bw-horsemen-4": { sections: [
+      { h: "Episode guide", b: "Compliance cleaners raid a nightclub; [[blackwood:war|War]] tears through them, [[blackwood:famine|Famine]] eats a chef, and [[blackwood:nineteen|Nineteen]] defects from [[blackwood:compliance-agent|Compliance]] to join the Horsemen." },
+    ] },
+    "bw-horsemen-5": { sections: [
+      { h: "Episode guide", b: "At [[blackwood:diamond-bunny-studios|Diamond Bunny Studios]], [[blackwood:mika|Mika Sunbeam]] hosts the Architect's rigged Live Culling Show. [[blackwood:nineteen|Nineteen]] exposes the 96% poll, [[blackwood:famine|Famine]] bites off an agent's hand, and the Horsemen refuse to die on schedule." },
+    ] },
+    "bw-pilot": { sections: [
+      { h: "Episode guide", b: "An alternate pilot cut of Episode 1 opening eleven years earlier in a rainy park, where nine-year-old [[blackwood:madison|Madison]] shares a homemade cupcake with [[blackwood:ena|Ena]] under the slide and learns to say *I'm home* every day." },
+    ] },
+    "bw-ep01": { sections: [
+      { h: "Episode guide", b: "A chaotic first morning at Blackwood: [[blackwood:yuki|Yuki]] and [[blackwood:kevin|Kevin]] process campus deaths at [[blackwood:mortality-services|Mortality Services]], [[blackwood:madison|Madison]]'s [[blackwood:friendship-cupcakes|friendship cupcakes]] turn the campus pink, and [[blackwood:lux|Lux]] and [[blackwood:velvette|Velvette]] watch from [[blackwood:panopticon|the Panopticon]]." },
+    ] },
+    "bw-oneshot": { sections: [
+      { h: "Episode guide", b: "The Friendship Festival brings [[blackwood:lux|Lux]]'s contagion scheme to a head against the Horsemen; Lux extracts the core from [[blackwood:madison|Madison]], dissolving her into ramen broth and glitter." },
+    ] },
+    "bw-ep02": { sections: [
+      { h: "Episode guide", b: "Blackwood faces [[blackwood:lakewood|Lakewood University]] in the murder-football championship, featuring [[blackwood:sugar-rush|Sugar Rush]] leading Lakewood's songs and [[blackwood:simone|Simone]] poisoning her own linemen with arsenic sports drinks." },
+    ] },
+    "bw-ep03": { sections: [
+      { h: "Episode guide", b: "An unfinished draft in which [[blackwood:becca|Becca Quill]] buys [[blackwood:typewriter|the cursed typewriter]] for £4.99 from the campus thrift store and accidentally rewrites reality with terrible spelling and anatomy." },
+    ] },
+    "bw-ep04": { sections: [
+      { h: "Episode guide", b: "[[blackwood:madison|Madison]] challenges three-term vampire president [[blackwood:greta|Greta Vance]] for Student Council President, cupcakes the entire campus and Death herself, wins 11,402 votes out of 3,000 students, and resigns two hours later over a drainage budget, appointing [[blackwood:vending-machine|the Vending Machine]]." },
+    ] },
+    "bw-ep05": { sections: [
+      { h: "Episode guide", b: "[[blackwood:saffron|Saffron Bell]] arrives with [[blackwood:dinner-bell|her dinner bell]] for a Culinary Thaumaturgy assessment under [[blackwood:flint|Professor Flint]], while [[blackwood:famine|Famine]] eats her commands out of the air." },
+    ] },
+    "bw-ep07": { sections: [
+      { h: "Episode guide", b: "[[blackwood:mina|Mina Thread]]'s [[blackwood:direct-delivery|Direct Delivery]] system emails students and [[blackwood:war|War]] into duck ponds and cafés after [[blackwood:mother|Mother]] sends an all-campus email about a large stapler." },
+    ] },
+    "bw-ep08": { sections: [
+      { h: "Episode guide", b: "[[blackwood:lost-and-found|Lost and Found 2.0]] returns everything ever lost on campus since 1611, including [[blackwood:lorenzo|Lorenzo]], [[blackwood:gerald|Gerald]] the ruler, and [[blackwood:kevin|Kevin]] (who declared himself \"lost\")." },
+    ] },
+    "bw-ep09": { sections: [
+      { h: "Episode guide", b: "Blackwood undergoes [[blackwood:dual-accreditation|Dual Accreditation]] by married inspectors [[blackwood:pendleton|Gail Pendleton]] and [[blackwood:holloway|Augustine Holloway]], forcing [[blackwood:velvette|Velvette]] into a cardigan and [[blackwood:east-stairwell|the East Stairwell]] onto a steel handrail." },
+    ] },
+    "bw-ep10": { sections: [
+      { h: "Episode guide", b: "Season 2 opens as psionic cheer transfer [[blackwood:luna|Luna Voss]] arrives with her suitcase sound system [[blackwood:jeremy|Jeremy]], just wanting a shaded table while [[blackwood:priority-engine|the Priority Engine]] tries to help." },
+    ] },
+    "bw-ep12": { sections: [
+      { h: "Episode guide", b: "Fire-arts transfer [[blackwood:violet|Violet Cinder]] clashes with [[blackwood:ash|Ash]] and flame salamander [[blackwood:ignatius|Ignatius]] at [[blackwood:culinary-annex|the Culinary Annex]] during Flame & Flavor Night." },
+    ] },
+    "bw-eleven": { sections: [
+      { h: "Episode guide", b: "Set after *Next of Kin* and before the wedding, flashing back to [[blackwood:harrow-house|Harrow House]] where five-year-old [[blackwood:little-lux|Little Lux]] asks [[blackwood:nanny-margaret|Nanny Margaret]] the question that defines her life." },
+    ] },
+    "bw-ep13": { sections: [
+      { h: "Episode guide", b: "[[blackwood:kevin|Kevin]] is entrusted with one small cardboard box and tumbles across alternate universes, meeting [[blackwood:smart-kevin|Smart Kevin]], [[blackwood:stupid-kevin|Stupid Kevin]], [[blackwood:kevina|Kevina]], [[blackwood:steampunk-yuki|Steampunk Yuki]], [[blackwood:angel-velvette|Angel Velvette]], [[blackwood:cheeseburger-sasha|Cheeseburger Sasha]], and [[blackwood:king-von-dickinson|King Von Dickinson]]." },
+    ] },
+    "bw-ep14": { sections: [
+      { h: "Episode guide", b: "[[blackwood:lux|Lux]] and [[blackwood:velvette|Velvette]] end up on [[blackwood:retrospect-express|the Retrospect Express]] with [[blackwood:vole|Conductor Vole]] and customs clerk [[blackwood:mrs-claim|Mrs. Claim]]." },
+    ] },
+    "bw-ep15": { sections: [
+      { h: "Episode guide", b: "[[blackwood:watch-office|Blackwood Campus Police]] ([[blackwood:rusk|Rusk]], [[blackwood:pike|Pike]], [[blackwood:drake|Drake]], [[blackwood:riggs|Riggs]]) open a case four days early while [[blackwood:doyle|Inspector Doyle]] and [[blackwood:brant|Captain Brant]] audit their files and [[blackwood:ada|Ada Quell]] arrives with [[blackwood:brink|Brink]]." },
+    ] },
+    "bw-ep16": { sections: [
+      { h: "Episode guide", b: "[[blackwood:rating-app|The Student Union Rating App]] turns one-star recipients into traffic cones and teacups while [[blackwood:lux|Lux]] and [[blackwood:luna|Luna]] race to become verified raters." },
+    ] },
+    "bw-ep17": { sections: [
+      { h: "Episode guide", b: "During finals week, [[blackwood:sentient-exams|sentient exam papers]] talk back, [[blackwood:violet|Violet]] must smother a fire under [[blackwood:gale|Gale]], [[blackwood:luna|Luna]] passes [[blackwood:crane|Crane]]'s ethics oral without powers, and [[blackwood:riggs|Officer Riggs]] adopts [[blackwood:paper|Paper]]." },
+    ] },
+    "bw-ep18": { sections: [
+      { h: "Episode guide", b: "At the Class of 2002 reunion, [[blackwood:vera|Vera Bellamy]]'s [[blackwood:yearbook-camera|Blackwood Yearbook Camera]] eats inhibitions while [[blackwood:tansy|Tansy]] and [[blackwood:brett|Brett]] argue with [[blackwood:mina|Mina]] and [[blackwood:yuki|Yuki]]." },
+    ] },
+    "bw-ep19": { sections: [
+      { h: "Episode guide", b: "[[blackwood:grim-reaper|The Grim Reaper]] takes her first holiday since 1880 with [[blackwood:saffron|Saffron]] and [[blackwood:mother|Mother]]. [[blackwood:yuki|Yuki]] becomes Acting Death with [[blackwood:scythe|the talking Scythe]] and invents [[blackwood:office-hours|Death's office hours]]." },
+    ] },
+    "bw-ep20": { sections: [
+      { h: "Episode guide", b: "**Season 2 finale.** [[blackwood:yuki|Yuki]] crosses [[blackwood:ring-road|the Ring Road]] into [[blackwood:the-outside|the Outside]], learns she and everyone at Blackwood are already dead, and takes the scythe from [[blackwood:imogen-vale|Imogen Vale]] at her request." },
+    ] },
+    "bw-ep21": { sections: [
+      { h: "Episode guide", b: "The last 144 humans aboard the Ark ([[blackwood:simone-adeyemi-park|Simone]], [[blackwood:dr-halvorsen|Dr. Halvorsen]], [[blackwood:tobias|Tobias]], [[blackwood:kwabena|Kwabena]], [[blackwood:anselm|Brother Anselm]], [[blackwood:old-ruth|Old Ruth]], [[blackwood:marisol|Marisol]], [[blackwood:peony|Peony]]) reveal how [[blackwood:the-lattice|the Lattice]] harvests grief for warmth, and vote to invite [[blackwood:yuki|Yuki]] up." },
+    ] },
+    "bw-ep22": { sections: [
+      { h: "Episode guide", b: "[[blackwood:yuki|Yuki]] sits in [[blackwood:the-hundred-and-forty-fourth-chair|the 144th chair]], opens [[blackwood:the-first-room|the First Room]] to free [[blackwood:sofia-halvorsen|Sofia Halvorsen]] to [[blackwood:biscuit|Biscuit]], and wakes [[blackwood:lux|Lux]]." },
+    ] },
+    "bw-noncanon-want": { sections: [
+      { h: "Episode guide", b: "**Non-canon continuation.** [[blackwood:yuki|Yuki]] wakes all 104,000 sleepers, [[blackwood:unicorn-girl|a girl in a unicorn onesie]] sews Simone's missing button, and [[blackwood:the-vote|the dead vote]] to keep the warmth only if nothing is taken without consent." },
+    ] },
+    "bw-madison-nomad": { sections: [
+      { h: "Episode guide", b: "[[blackwood:madison|Madison]] re-forms from instant ramen at [[blackwood:dot|Dot]]'s desert gas station, learns her cupcakes barely work, and is assessed by [[blackwood:yuki|Yuki]]." },
+    ] },
+    "bw-kevin-slides-1": { sections: [
+      { h: "Episode guide", b: "[[blackwood:kevin|Kevin]] receives [[blackwood:the-parcel|the Parcel]] and ten-minute slide timers, visiting a graveyard of Kevins and [[blackwood:the-last-stop-motel|The Last Stop]] motel." },
+    ] },
+    "bw-kevin-slides-2": { sections: [
+      { h: "Episode guide", b: "[[blackwood:kevin|Kevin]] and [[blackwood:kevina|Kevina]] meet [[blackwood:postmaster|the Postmaster]] and stand trial for breathing at [[blackwood:hereafter-revenue-service|the Hereafter Revenue Service]]." },
+    ] },
+    "bw-kevin-slides-3": { sections: [
+      { h: "Episode guide", b: "In [[blackwood:hells-peak-estates|Hell's Peak Estates]], where saying [[blackwood:please|please]] is outlawed, [[blackwood:kevin|Kevin]] calms [[blackwood:warden|the Warden]] while [[blackwood:tom|Tom]] escapes." },
+    ] },
+    "bw-kevin-slides-4": { sections: [
+      { h: "Episode guide", b: "[[blackwood:kevin|Kevin]] and [[blackwood:yuki|Yuki]] deny [[blackwood:end-of-paperwork|the End of Paperwork]] together by saying *please*, [[blackwood:kevina|Kevina]] goes home through STAFF ONLY, and the Reaper opens [[blackwood:reapers-mother|her mother]]'s casserole." },
+    ] },
+    "bw-sasha": { sections: [
+      { h: "Episode guide", b: "The night before [[blackwood:the-wedding|the wedding]], [[blackwood:sasha|Sasha]] drafts the 41-clause marriage contract, declines [[blackwood:marguerite-ashdown|Dean Ashdown]]'s offer, defers signing [[blackwood:second-schedule|the Second Schedule]], and walks [[blackwood:lux|Lux]] down the aisle." },
+    ] },
+    "bw-lux-velvette": { sections: [
+      { h: "Episode guide", b: "Over [[blackwood:nine-courses|a nine-course tenth-anniversary dinner]], [[blackwood:lux|Lux]] confesses she forged [[blackwood:velvette|Velvette]]'s first-year scholarship, Velvette defeats [[blackwood:marguerite-ashdown|Dean Ashdown]]'s ambush, and Lux proposes with a ring set with [[blackwood:gerald|Gerald]]." },
+    ] },
+    "bw-thanksgiving": { sections: [
+      { h: "Episode guide", b: "At Blackwood's [[blackwood:mandatory-gratitude|third annual Thanksgiving dinner]], [[blackwood:lux|Lux]] locks institutional oversight in the coatroom and [[blackwood:turkey|the roast turkey]] files for asylum from an unaccredited dimension." },
+    ] },
+    "bw-darwin-awards": { sections: [
+      { h: "Episode guide", b: "[[blackwood:yuki|Yuki]] hosts [[blackwood:darwin-awards-ceremony|the first annual Darwin Awards]] with nominees [[blackwood:violet|Violet]], [[blackwood:luna|Luna]], [[blackwood:war|War]], and three-time nominee [[blackwood:kevin|Kevin]], who wins and tumbles into a tuba." },
+    ] },
+  });
+}
+
+// ---------- v109: App-wide Originals Wiki Expansion (Kitsune, Incarnate, Backrooms) ----------
+{
+  const addChar = (id, extra) => Object.assign(
+    CHARACTERS[id] || (CHARACTERS[id] = { title: extra.title, sections: [] }),
+    extra.top || {},
+    { sections: [...(CHARACTERS[id].sections || []), ...(extra.sections || [])] },
+  );
+
+  // ================= 1. KITSUNE ORIGINALS =================
+  Object.assign(CHARACTERS, {
+    "kitsune:mott": { title: "Mott", role: "Ferryman of Moonwake Bay", home: "Moonwake Bay", firstIn: "orig-ferrymans-ledger", sections: [
+      { h: "Who he is", b: "The ferryman of [[kitsune:moonwake-bay|Moonwake Bay]], who has written every crossing in pencil in his ledger since the service began. When one passenger (Aster) appears twice on the same page three years apart, Mott keeps his word to the tide." },
+    ] },
+    "kitsune:pim": { title: "Pim", role: "Ferryman's apprentice", home: "Moonwake Bay", firstIn: "orig-ferrymans-ledger", sections: [
+      { h: "Who he is", b: "Mott's apprentice on the Moonwake ferry, who notices the duplicate entry in the ledger and walks the coast road to ask [[kitsune:odo|Odo Finch]] what the seventh of June is doing in weather." },
+    ] },
+    "kitsune:bracken": { title: "Bracken", species: "Reindeer / Hare", role: "Midwinter sleigh reindeer; punctual grand-niece", firstIn: "orig-the-last-sleigh", sections: [
+      { h: "In The Last Sleigh to Hollow Pine", b: "An old reindeer who pulled the Midwinter sleigh for forty winters until her knees went and the towns bought a motor sled. She retired to the hut at the top of the closed pass above [[kitsune:hollow-pine|Hollow Pine]], where [[kitsune:kitsu|Kitsu]] climbs through sideways snow to bring her one badly wrapped parcel." },
+      { h: "In The Ferryman's Ledger", b: "A hare at Moonwake Bay who waits on the cold landing every seventh of June for three years with tea in a flask because her great-aunt Aster promised *same tide, three years on*." },
+    ] },
+    "kitsune:fennick": { title: "Fennick", species: "Stoat", role: "Snow postman", firstIn: "orig-the-snow-postman", sections: [
+      { h: "Who he is", b: "A stoat whose coat turns white in winter, so all anyone sees across forty miles of rock and ice is a small brown satchel bobbing along by itself. He walks a week-long round to nine mountain houses and notices when an old ibex's letters stop coming." },
+    ] },
+    "kitsune:ponzu": { title: "Ponzu", species: "Tanuki", role: "Tea-shop keeper", firstIn: "orig-the-tea-shop-at-the-end-of-the-line", sections: [
+      { h: "Who he is", b: "Round, slow, and wearing an apron with a burn in the exact shape of Australia, Ponzu runs an unnamed tea shop in the sand dunes at the end of the seaside railway. He makes terrible, over-steeped tea and keeps a shelf of everything left behind on the train." },
+    ] },
+    "kitsune:sorrel": { title: "Sorrel", role: "Night librarian", home: "The drowned library", firstIn: "orig-moth-librarian", sections: [
+      { h: "Who she is", b: "Nineteen, small, and from the new village below the dam. She answers [[kitsune:the-carp-librarian|the carp librarian]]'s *NIGHT HANDS WANTED* notice, passes his three-question interview at moonrise, and becomes the first human to watch the forty-one moths file everything the valley forgets." },
+    ] },
+    "kitsune:tilda": { title: "Tilda", species: "Bat", role: "Ridge relay operator", firstIn: "orig-radio-next-week", sections: [
+      { h: "Who she is", b: "A small bat hired to run the ridge relay hut on the grounds that she was awake anyway. Every night she relays coastal and mountain weather and passes *Moth Radio* down the bay road — until the receiver starts catching broadcasts dated seven days ahead." },
+    ] },
+    "kitsune:gault": { title: "Gault", role: "Founder, Sound Salvage Company", home: "Moonwake waterfront", firstIn: "orig-sound-salvage", sections: [
+      { h: "Who he is", b: "Runs [[kitsune:the-sound-salvage-company|the Sound Salvage Company]] on the Moonwake waterfront, sending divers into the cold layer of the bay with glass floats to rescue lost sounds — and the people who lost them." },
+    ] },
+    "kitsune:master-indigo": { title: "Master Indigo", role: "Colorsmith of Oz", home: "The Emerald City", firstIn: "orig-fourteenth-color-oz", sections: [
+      { h: "Who he is", b: "An Emerald City colorsmith who gave away his real name in payment for a very dark green years ago. Alongside his apprentice [[kitsune:pip|Pip]], he accidentally mixes a humming fourteenth color that is not among Oz's official thirteen." },
+    ] },
+    "kitsune:pip": { title: "Pip", species: "Winkie", role: "Colorsmith's apprentice", home: "The Emerald City", firstIn: "orig-fourteenth-color-oz", sections: [
+      { h: "Who he is", b: "A fourteen-year-old Winkie apprentice with perfect pitch — useless in a color shop until [[kitsune:master-indigo|Master Indigo]] mixes a color that hums, and Pip is the only one who can hear what it wants." },
+    ] },
+    "kitsune:peg": { title: "Peg Ninebuttons", species: "Munchkin", role: "Depositor", firstIn: "orig-melody-bank-oz", sections: [
+      { h: "Who she is", b: "A Munchkin girl who walks into [[kitsune:the-melody-bank|the Melody Bank of Oz]] on a spring Thursday to withdraw her grandmother's lullaby, only to find a clockwork clerk filed it under *H — for Hush*." },
+    ] },
+    "kitsune:hengist": { title: "Hengist", role: "Clockwork clerk, Melody Bank", home: "The Emerald City", firstIn: "orig-melody-bank-oz", sections: [
+      { h: "Who he is", b: "A meticulous clockwork clerk at [[kitsune:the-melody-bank|the Melody Bank of Oz]] whose filing logic turns out to have its own stubborn poetry." },
+    ] },
+    "kitsune:senna": { title: "Senna", species: "Gillikin", role: "Granddaughter of the glassblower's house", home: "Purple Bench", firstIn: "orig-nine-windows-oz", sections: [
+      { h: "Who she is", b: "A Gillikin girl from Purple Bench whose grandmother kept August millpond water in a jar, used with undeliverable letters and winter ash to blow nine attic windows that look into somebody else's yesterday." },
+    ] },
+    "kitsune:judge-bahomet": { title: "Judge Bahomet", role: "Judge of the Courthouse of Oz", home: "The Emerald City", firstIn: "orig-courthouse-oz", sections: [
+      { h: "Who he is", b: "A very large, very old, mostly-awake gentleman with haystack eyebrows and a voice like a heavy door. Formerly a country lawyer for furniture, he presides over the Emerald City court that tries *things*, including a signpost found pointing at itself." },
+    ] },
+  });
+
+  CONCEPTS.push(
+    { id: "kitsune:saltwick", kind: "place", title: "Saltwick", body: "A coastal harbour town where [[kitsune:odo|Odo Finch]] and [[kitsune:wren-finch|Wren]] map the wind and fog with [[kitsune:silver-ink|silver ink]], and where a corner by the fish market has drizzled for 140 years." },
+    { id: "kitsune:moonwake-bay", kind: "place", title: "Moonwake Bay", body: "A bay down the coast road from Saltwick, home to [[kitsune:mott|Mott]]'s ferry, [[kitsune:gault|Gault]]'s Sound Salvage Company, and listeners of *Moth Radio*." },
+    { id: "kitsune:the-melody-bank", kind: "place", title: "The Melody Bank of Oz", body: "An Emerald City bank that keeps melodies in drawers and pays interest in harmonies." },
+    { id: "kitsune:the-fourteenth-color", kind: "concept", title: "The Fourteenth Color of Oz", body: "An unofficial, humming color mixed by [[kitsune:master-indigo|Master Indigo]] that makes the Dictionary sulk while the Official Namer is away naming mushrooms." },
+    { id: "kitsune:the-extinct-colors-register", kind: "concept", title: "The Register of Extinct Colors", body: "A catalogue of 1,042 colors (311 extinct, such as *Glacier Milk*, *Passenger Rose*, and *Kettle Black*) kept by Etta Sorrel and witnessed by her nine-year-old granddaughter." },
+    { id: "kitsune:the-sound-salvage-company", kind: "place", title: "The Sound Salvage Company", body: "A Moonwake waterfront diving outfit led by [[kitsune:gault|Gault]] that recovers lost sounds in glass floats from the cold layer of the bay." },
+  );
+
+  TIMELINES.kitsune.push(
+    ["Mountain route", "orig-the-last-sleigh", "Kitsu climbs a closed pass on Midwinter Eve to bring Bracken one parcel."],
+    ["Bay road", "orig-moth-radio", "A sleepless mouse broadcasts from a water tower at 2 a.m."],
+    ["Later", "orig-radio-next-week", "Tilda's ridge relay catches Moth Radio broadcasts dated seven days ahead."],
+    ["Coast", "orig-ferrymans-ledger", "Bracken waits on Moonwake landing; Mott honours a three-year-old tide."],
+    ["Oz tales", "orig-color-thief-oz", "Wren Tallowmere walks to the Emerald City to stop the grey."],
+  );
+
+  Object.assign(WORK_LORE, {
+    "orig-lantern-courier": { sections: [{ h: "Story guide", b: "Introduces [[kitsune:kitsu|Kitsu]], her red scarf, and her brass-buckled lantern satchel as she follows a nameless letter to [[kitsune:oyuki|Oyuki]] by the sea." }] },
+    "orig-winter-post": { sections: [{ h: "Story guide", b: "[[kitsune:kitsu|Kitsu]] returns to [[kitsune:hollow-pine|Hollow Pine]] where [[kitsune:tobin|Tobin]] tends the stationer's shop after Mr. Haru's death, and finds a letter in her own satchel." }] },
+    "orig-night-market-bookbinder": { sections: [{ h: "Story guide", b: "[[kitsune:kitsu|Kitsu]] brings a book that is holding its breath to [[kitsune:pell|Pell]] in [[kitsune:the-night-market|the night market]], and together they travel to Fold so [[kitsune:mrs-tamsin|Mrs Tamsin]] can finish it." }] },
+    "orig-sleeper-train-tsukimi": { sections: [{ h: "Story guide", b: "On [[kitsune:platform-zero|Platform zero]], [[kitsune:haru|Haru]] boards the half-moon train whose fare is one true story, riding beside [[kitsune:kitsu|Kitsu]]." }] },
+    "orig-weather-cartographer": { sections: [{ h: "Story guide", b: "In [[kitsune:saltwick|Saltwick]], [[kitsune:odo|Odo Finch]] and his puffin apprentice [[kitsune:wren-finch|Wren]] pour forty years of [[kitsune:silver-ink|silver ink]] into the lighthouse to guide the fleet home through the Old Knot." }] },
+    "orig-library-lake": { sections: [{ h: "Story guide", b: "Twenty years late, [[kitsune:mina|Mina]] returns a book about knots to [[kitsune:the-drowned-library|the library under the lake]] and settles her fine with [[kitsune:the-carp-librarian|the carp librarian]]." }] },
+    "orig-nine-umbrellas": { sections: [{ h: "Story guide", b: "[[kitsune:tamba|Tamba]] the badger keeps [[kitsune:nine-umbrellas|nine painted umbrellas]] behind his counter that are not for sale — only for travellers who ask by name." }] },
+    "orig-color-thief-oz": { sections: [{ h: "Story guide", b: "[[kitsune:wren|Wren Tallowmere]] walks from [[kitsune:hobs-hollow|Hob's Hollow]] to the Emerald City with a grey lamp-glass to confront [[kitsune:sallow-man|the Sallow Man]]." }] },
+    "orig-madison-oz": { sections: [{ h: "Story guide", b: "[[kitsune:madison|Madison Pryce]] arrives from Kansas in [[kitsune:burl-tumbletoe|Burl Tumbletoe]]'s strawberries and discovers why her memory touch works too easily in Oz, leading to [[kitsune:glinda|Glinda]] and [[kitsune:rememberers|the Rememberers]]." }] },
+    "orig-cephalotus-oz": { sections: [{ h: "Story guide", b: "[[kitsune:cephalotus|The Cephalotus]] wakes in the Wizard's glasshouse and teams up with [[kitsune:billina|Billina]] and [[kitsune:ozma|Princess Ozma]] against the [[kitsune:mistmoths|Mistmoths]]." }] },
+    "orig-hiccup-oz": { sections: [{ h: "Story guide", b: "Quadling kitchen-boy [[kitsune:tam|Tam Pottlebury]] solves the mystery of why Oz's hiccups are swapping things across the country." }] },
+    "orig-glass-cat-oz": { sections: [{ h: "Story guide", b: "[[kitsune:bungle|Bungle]] wakes with a crack in her glass and sets out with [[kitsune:scraps|Scraps]] to find someone who can mend her." }] },
+    "orig-moth-librarian": { sections: [{ h: "Story guide", b: "[[kitsune:sorrel|Sorrel]] joins [[kitsune:the-carp-librarian|the carp librarian]] above the flooded stacks to tend the forty-one moths that file everything the valley forgets." }] },
+    "orig-radio-next-week": { sections: [{ h: "Story guide", b: "[[kitsune:tilda|Tilda]] the bat receives Moth Radio broadcasts dated seven days in the future at her ridge relay hut." }] },
+    "orig-ferrymans-ledger": { sections: [{ h: "Story guide", b: "[[kitsune:mott|Mott]], his apprentice [[kitsune:pim|Pim]], and [[kitsune:bracken|Bracken]] honour a promise made three years earlier on the tides of [[kitsune:moonwake-bay|Moonwake Bay]]." }] },
+    "orig-melody-bank-oz": { sections: [{ h: "Story guide", b: "[[kitsune:peg|Peg Ninebuttons]] visits [[kitsune:the-melody-bank|the Melody Bank of Oz]] to reclaim her grandmother's lullaby from clockwork clerk [[kitsune:hengist|Hengist]]." }] },
+    "orig-fourteenth-color-oz": { sections: [{ h: "Story guide", b: "[[kitsune:master-indigo|Master Indigo]] and [[kitsune:pip|Pip]] reckon with [[kitsune:the-fourteenth-color|a humming fourteenth color]] that refuses to stay in its pot." }] },
+    "orig-courthouse-oz": { sections: [{ h: "Story guide", b: "[[kitsune:judge-bahomet|Judge Bahomet]] presides over the Emerald City court that tries *things*, hearing the case of a signpost found pointing at itself." }] },
+    "orig-nine-windows-oz": { sections: [{ h: "Story guide", b: "[[kitsune:senna|Senna]]'s family glass in Purple Bench, blown from undeliverable letters and August millpond water, begins leaking yesterday." }] },
+    "orig-extinct-colors": { sections: [{ h: "Story guide", b: "Keeper Etta Sorrel and her nine-year-old granddaughter re-enter lost shades into [[kitsune:the-extinct-colors-register|the Register of Extinct Colors]]." }] },
+    "orig-sound-salvage": { sections: [{ h: "Story guide", b: "On [[kitsune:moonwake-bay|Moonwake Bay]], [[kitsune:gault|Gault]]'s divers recover lost sounds in glass floats to heal the people who lost them." }] },
+  });
+
+  // ================= 2. INCARNATE =================
+  Object.assign(CHARACTERS, {
+    "incarnate:dov": { title: "Dov", role: "Resistance ally", firstIn: "inc-relapse", sections: [
+      { h: "Who he is", b: "Nineteen-year-old Dov, who came apart into black sugar behind the laundromat dryers because [[incarnate:ena|Ena]] could not bear for [[incarnate:eri|Eri]] to know she had relapsed (**Relapse**). Remembered deeply in **Book Two: The Salt and the Seam** by [[incarnate:harumi|Harumi]]." },
+    ] },
+    "incarnate:drake": { title: "Drake", role: "Famine's anchor", firstIn: "inc-hunger", sections: [
+      { h: "Who he is", b: "The person waiting for [[incarnate:famine|Famine]] when Death comes down the canyon with her umbrella in **Hunger**." },
+    ] },
+    "incarnate:teodor": { title: "Teodor Ashe", aka: ["The speechless mage"], role: "Copyist & hermit mage", firstIn: "inc-hermitage", sections: [
+      { h: "Who he is", b: "Before he lost his voice and lived at the edge of time, Teodor Ashe was a copyist in a quiet library on Terra who loved copying brittle books word for word — and was the first to copy the prophecy (**Hermitage**). In **Book Two: The Salt and the Seam**, he tends the driftwood fire at the Hermitage above Pelagia's abyssal trench with [[incarnate:kaina|Kaina]] and [[incarnate:cosmi|Cosmi]]." },
+    ] },
+    "incarnate:lute": { title: "Lute", role: "Singer stripped by Vasselgrave", firstIn: "inc-experiment", sections: [
+      { h: "Who he is", b: "In Vasselgrave's cellar, they strapped [[incarnate:eri|Eri]] to an iron chair and forced her to strip every song Lute knew out of his memory into an empty jar (**Experiment**). Eri still sings Lute's bridge-song to [[incarnate:sunny|Sunny]] on Pelagia." },
+    ] },
+    "incarnate:psion": { title: "Psion", role: "Anti-god", firstIn: "inc-first-war", sections: [
+      { h: "Who she is", b: "An anti-god who rode in formality during the First War, lost an eye, and controlled Cosmo before Cosmo cut Psion's brain out (**Book One, Act One** / **The First War**)." },
+    ] },
+    "incarnate:vince": { title: "Vince", role: "Dolly Adore's assistant", firstIn: "inc-adored", sections: [
+      { h: "Who he is", b: "Formerly a bank manager before he looked into [[incarnate:dolly|Dolly Adore]]'s eyes. Now he wears a pink tie, carries her schedule in a pink binder, and brings her news of the grey towns by the quarries." },
+    ] },
+    "incarnate:nell": { title: "Nell (Holloway)", role: "Girl with the paper crown", home: "Holloway", firstIn: "inc-conquest", sections: [
+      { h: "Who she is", b: "A nine-year-old girl in the broken town of [[incarnate:holloway|Holloway]] wearing a yellow paper crown with purple crayon stars. When [[incarnate:conquest|Conquest]] says she owns the town, Nell tells her: *If you own something, you have to take care of it. The schoolhouse has no roof.*" },
+    ] },
+    "incarnate:pip": { title: "Pip (Pelagia)", role: "Drift-Weir survivor", home: "The Drift-Weir", firstIn: "inc-vessel", sections: [
+      { h: "Who they are", b: "A survivor living aboard [[incarnate:drift-weir|the Drift-Weir]] on Pelagia alongside [[incarnate:wren|Wren]], [[incarnate:esme|Esme]], and [[incarnate:pia|Pia]]." },
+    ] },
+    "incarnate:devon": { title: "Devon Krause", role: "Student", firstIn: "inc-static", sections: [
+      { h: "Who he is", b: "A big linebacker-shouldered kid who ends up in Saint Agnes's psych ward apologizing to the ceiling (*I'm sorry. I'm so sorry*), visited by [[incarnate:raven|Raven]] in **Chalk** and mourned in **Best Friends**." },
+    ] },
+    "incarnate:tyler": { title: "Tyler Brandt", role: "Student in Halcyon", home: "Halcyon, Illinois", firstIn: "inc-mermaid", sections: [
+      { h: "Who he is", b: "Used to push [[incarnate:hattie|Hattie Lindqvist]] off the swings in [[incarnate:halcyon|Halcyon]]; under Hattie's five rules for the sleeping town, he pushes her on the swings whenever she wants." },
+    ] },
+    "incarnate:adelheid": { title: "Adelheid", role: "Medical student under Calypso", firstIn: "inc-uncut", sections: [
+      { h: "Who she is", b: "Nineteen, whispering anatomy terms (*clavicle, sternum, femur*) like prayers in bed because she wanted to be a doctor so badly. [[incarnate:calypso|Calypso]]'s favourite in **Main Character, Uncut**, and the only one who never quite went all the way blue." },
+    ] },
+  });
+
+  CONCEPTS.push(
+    { id: "incarnate:holloway", kind: "place", title: "Holloway", body: "A tiny, twelve-house refugee town in brown hills at the edge of the restored world, where [[incarnate:nell|Nell]] challenges [[incarnate:conquest|Conquest]] to fix the schoolhouse roof." },
+    { id: "incarnate:calypso-song", kind: "concept", title: "Calypso's Song", body: "The cosmic hum spread by [[incarnate:calypso|Calypso]] that makes people feel like they have taken off a heavy backpack, quietly eating what they want until entire towns are humming." },
+    { id: "incarnate:the-tanner-barn", kind: "place", title: "The Tanner Barn", body: "Where [[incarnate:mark|Mark]] and [[incarnate:brad|Brad]] wake [[incarnate:calypso|Calypso]] in **Book One, Act One**, and where [[incarnate:raven|Raven]] confronts the thing underneath in **Chalk**." },
+    { id: "incarnate:did-system", kind: "concept", title: "Ena's System (DID)", body: "In **Book Two: The Salt and the Seam**, [[incarnate:esme|Esme]] explains that [[incarnate:ena|Ena]] has no parasitic vessel: her mind split into four alters (**Ena**, [[incarnate:harumi|Harumi]], [[incarnate:sunny|Sunny]], and [[incarnate:kio-soldier|Kio]]) to survive unbearable trauma, communicating through [[incarnate:hemp-ledger|the hemp-bound salt ledger]]." },
+  );
+
+  Object.assign(WORK_LORE, {
+    "inc-first-war": { sections: [{ h: "Story guide", b: "Ten thousand years before the main saga, [[incarnate:kaina|Kaina]] shoots [[incarnate:the-seam|the Seam]], releasing [[incarnate:corruption-027|Corruption-027]], while [[incarnate:cosmi|Cosmi]], [[incarnate:psion|Psion]], and [[incarnate:eri|Eri]] fight through the collapse." }] },
+    "inc-b1a1": { sections: [{ h: "Story guide", b: "Opens the main saga with [[incarnate:mark|Mark]], [[incarnate:brad|Brad]], [[incarnate:raven|Raven]], and [[incarnate:calypso|Calypso]] at [[incarnate:the-tanner-barn|the Tanner barn]], alongside the anti-gods in Purgatory's Gray Abyss." }] },
+    "inc-b2": { sections: [{ h: "Story guide", b: "Set on [[incarnate:pelagia|Pelagia]], following [[incarnate:ena|Ena]] (and her alters [[incarnate:harumi|Harumi]], [[incarnate:sunny|Sunny]], and [[incarnate:kio-soldier|Kio]]) and [[incarnate:eri|Eri]] across [[incarnate:drift-weir|the Drift-Weir]], [[incarnate:cliff-of-oranges|the Cliff of Oranges]], [[incarnate:glass-shoals|the Glass Shoals]], and [[incarnate:leviathan-ribs|the Leviathan Rib-Station]] to seal the abyssal fault." }] },
+    "inc-hermitage": { sections: [{ h: "Story guide", b: "Reveals how [[incarnate:teodor|Teodor Ashe]] copied the prophecy on Terra before becoming the speechless mage at the edge of time." }] },
+    "inc-hunger": { sections: [{ h: "Story guide", b: "[[incarnate:famine|Famine]] holds up the world for three years until Death comes down the canyon to say [[incarnate:drake|Drake]] is still waiting." }] },
+    "inc-conquest": { sections: [{ h: "Story guide", b: "[[incarnate:conquest|Conquest]] arrives in [[incarnate:holloway|Holloway]] where nine-year-old [[incarnate:nell|Nell]] in a paper crown holds her to the rule that owning something means taking care of it." }] },
+    "inc-vessel": { sections: [{ h: "Story guide", b: "[[incarnate:siren|Siren]] escapes in [[incarnate:eri|Eri]]'s rotting body and is taken in by human survivor [[incarnate:wren|Wren]]." }] },
+    "inc-uncut": { sections: [{ h: "Story guide", b: "[[incarnate:calypso|Calypso]] walks east across the country, meets [[incarnate:noor|Noor]] and [[incarnate:adelheid|Adelheid]], rules [[incarnate:halcyon|Halcyon]], and finds [[incarnate:himo|Himo]] waiting with Plan C." }] },
+    "inc-prophecy": { sections: [{ h: "Story guide", b: "[[incarnate:ena|Ena]] confronts [[incarnate:prophecist|the Prophecist]] on the old highway carrying both the song and the corruption." }] },
+    "inc-last-slice": { sections: [{ h: "Story guide", b: "The climax of the first saga: [[incarnate:calypso|Calypso]] eats every last want and [[incarnate:ena|Ena]] speaks two words." }] },
+  });
+
+  // ================= 3. BACKROOMS =================
+  Object.assign(CHARACTERS, {
+    "backrooms:jerry": { title: "Jerry (Entity 7)", role: "Blue bird of the Flock", firstIn: "br-inventory", sections: [
+      { h: "What it is", b: "A blue bird worshipped by [[backrooms:followers-of-jerry|the Followers of Jerry]]. Below the Frontrooms, Jerry indoctrinates wanderers and erases painful memories; in **The Flock** it shows [[backrooms:leo|Leo]] every hand that ever let go." },
+    ] },
+    "backrooms:okonkwo": { title: "Medic Okonkwo", role: "M.E.G. Base Beta medic", home: "Level 11", firstIn: "br-ep2", sections: [
+      { h: "Who they are", b: "The exhausted medic at M.E.G. Base Beta on [[backrooms:level-11|Level 11]], defending the bank vault alongside [[backrooms:hays|Commander Hays]] during the dual siege in **Episode Two: The Three Moons Initiative**." },
+    ] },
+    "backrooms:the-arcade-attendant": { title: "The Arcade Attendant", role: "Keeper of Level 3999", home: "Level 3999", firstIn: "br-ep2", sections: [
+      { h: "Who they are", b: "Presides over the [[backrooms:level-3999|Level 3999]] Arcade exit in **Episode Two: The Three Moons Initiative**, where [[backrooms:mae|Mae]], [[backrooms:kevin|Kevin]], and [[backrooms:kev|Kev]] face [[backrooms:sterling|Director Sterling]]'s operation." },
+    ] },
+    "backrooms:vance": { title: "Quartermaster Vance", role: "B.N.T.G. quartermaster, Stall 44", home: "Level 1", firstIn: "br-ep2", sections: [
+      { h: "Who he is", b: "Forties, wearing a pristine sleeveless B.N.T.G. quartermaster's apron, taped wire-rimmed spectacles, and black rubber embalming gloves while brushing concrete grit off [[backrooms:duke|Duke]]'s scale at Stall 44." },
+    ] },
+    "backrooms:radio-voice": { title: "AV Club Radio Voice", role: "Level 52 broadcaster", firstIn: "br-ep2", sections: [
+      { h: "Who it is", b: "Broadcasts the Sadness Bomb warning from Level 52's AV Club tower in **Episode Two: The Three Moons Initiative** before the Partygoers ferment the trauma into frosting." },
+    ] },
+  });
+
+  CONCEPTS.push(
+    { id: "backrooms:level-37", kind: "place", title: "Level 37 (The Poolrooms)", body: "Endless tiled pools and echoing corridors through which [[backrooms:kevin|Kevin]] drives his Hume-wired 2008 Honda Civic in **Episode Two: The Three Moons Initiative**." },
+    { id: "backrooms:level-974", kind: "place", title: "Level 974 (Kitty's House)", body: "A pastel-pink suburban house of endless rooms traversed by [[backrooms:kevin|Kevin]] on his drive back to Level 11." },
+    { id: "backrooms:level-3999", kind: "place", title: "Level 3999 (The True Ending)", body: "An infinite neon arcade containing the glass exit back to the Frontrooms, where [[backrooms:mae|Mae]] forges [[backrooms:kev|Kev]]'s B.N.T.G. courier coat so both Kevins come home." },
+    { id: "backrooms:level-keys", kind: "concept", title: "Level Keys", body: "Revealed in [[backrooms:duke|Duke]]'s frosting pages: keys manufactured from calcified human nostalgia, traded in the Foundation's 8.9-million-person pressure valve." },
+    { id: "backrooms:bntg", kind: "concept", title: "The B.N.T.G.", body: "The Backrooms Nonaligned Trade Group, operating Stall 44 on Level 1 under [[backrooms:duke|Duke]] and [[backrooms:vance|Quartermaster Vance]], trading Almond Water, Firesalt, and Smiler teeth." },
+    { id: "backrooms:meg", kind: "concept", title: "The M.E.G.", body: "The Major Explorer Group, holding Base Beta's bank vault on [[backrooms:level-11|Level 11]] under [[backrooms:hays|Commander Hays]] and [[backrooms:okonkwo|Medic Okonkwo]]." },
+  );
+
+  Object.assign(WORK_LORE, {
+    "br-nwr-d4": { sections: [{ h: "Episode guide", b: "The series pilot: [[backrooms:kevin|Kevin]] noclips out of a Denny's onto [[backrooms:level-0|Level 0]] with a bag of Doritos and meets [[backrooms:mae|Mae]] and [[backrooms:gat|Entity 59 (GAT)]]." }] },
+    "br-ep2": { sections: [{ h: "Episode guide", b: "Full-length sequel uniting [[backrooms:mae|Mae]], [[backrooms:kevin|Kevin]], [[backrooms:kev|Kev]], [[backrooms:leo|Leo]], [[backrooms:hays|Hays]], [[backrooms:jonah|Jonah]], and [[backrooms:sterling|Sterling]] across [[backrooms:level-37|Level 37]], [[backrooms:level-974|Level 974]], [[backrooms:level-404|Level 404]], [[backrooms:the-blue-channel|the Blue Channel]], [[backrooms:level-11|Level 11]], [[backrooms:level-3999|Level 3999]], and [[backrooms:the-snackrooms|the Snackrooms]]." }] },
+    "br-fresh-meat": { sections: [{ h: "Episode guide", b: "Shows how [[backrooms:mae|Mae]] and [[backrooms:leo|Leo]] first noclipped in 2018 and how Mae began trading fresh arrivals to [[backrooms:duke|Duke]]." }] },
+    "br-base-beta": { sections: [{ h: "Episode guide", b: "[[backrooms:hays|Commander Hays]]'s field logs from [[backrooms:level-11|Level 11]] tracking a cut supply line and a yellow balloon outside the bank vault." }] },
+    "br-inventory": { sections: [{ h: "Episode guide", b: "[[backrooms:duke|Duke]]'s Stall 44 ledger, exposing red-pen Skin-Stealer introductions and the frosting pages of [[backrooms:level-keys|Level Keys]]." }] },
+    "br-party-favor": { sections: [{ h: "Episode guide", b: "[[backrooms:jonah|Jonah Reyes]]'s survival on [[backrooms:level-fun|Level Fun =)]], repeating his name every morning before the cake makes him forget." }] },
+    "br-the-flock": { sections: [{ h: "Episode guide", b: "[[backrooms:leo|Leo]]'s perspective among [[backrooms:followers-of-jerry|the Followers of Jerry]] and what [[backrooms:jerry|the Bird]] showed him about his sister." }] },
+    "br-spatial-shift": { sections: [{ h: "Episode guide", b: "[[backrooms:mae|Mae]]'s nights in Columbus and the gaps around her excised memories." }] },
+    "br-corbenic": { sections: [{ h: "Episode guide", b: "[[backrooms:mae|Mae]] tears into [[backrooms:bog-of-corbenic|the Bog of Corbenic]], guarded by [[backrooms:the-knight|the Grail Knight]], to rescue [[backrooms:kevin|Kevin]]." }] },
+    "br-sundays": { sections: [{ h: "Episode guide", b: "Introduces [[backrooms:kev|Kev]], the former Skin-Stealer wearing Kevin's body who brings Mountain Dew on Sundays." }] },
+  });
+}
+
+// ---------- v110: Cinderbell Academy, Bureau of Small Delays, Dreadco, Midnight Switchboard + remaining WORK_LORE ----------
+{
+  // ================= CINDERBELL ACADEMY =================
+  SERIES_LORE.cinderbell = {
+    tagline: "Behind the rusted mop sink at Oakhaven Public High lies an academy of ash, moonlight ink, and binding pacts.",
+    sections: [
+      { h: "Overview", b: "**Cinderbell Academy** is a six-book fantasy series following [[cinderbell:sera|Sera]], who steps through [[cinderbell:boiler-room-gate|the boiler-room gate]] in Oakhaven Public High for an Archive Clerk job, accidentally signs Line Seven in gold ink, and binds herself to [[cinderbell:vesper|Vesper]]." },
+      { h: "Themes", b: "Pact debt, institutional control by [[cinderbell:ash-council|the Ash Council]], flooded vaults, and the cost of rewriting an Unwritten Pact beneath the caldera." },
+    ],
+  };
+  Object.assign(CHARACTERS, {
+    "cinderbell:sera": { title: "Sera", role: "Archive Clerk", firstIn: "cb-book-1", sections: [{ h: "Who she is", b: "Stepped through [[cinderbell:boiler-room-gate|the boiler-room gate]] behind Oakhaven Public High's mop sink for an Archive Clerk job, signed Line Seven in gold ink, and became tethered to [[cinderbell:vesper|Vesper]]. Her marked palm later unlocks [[cinderbell:seventh-bell|the sealed Seventh Spire]]." }] },
+    "cinderbell:vesper": { title: "Vesper Thorne", role: "Bound Thorne", firstIn: "cb-book-1", sections: [{ h: "Who he is", b: "Bound to [[cinderbell:sera|Sera]] through Line Seven, estranged brother of [[cinderbell:lyra|Lyra Thorne]], and ally to Sera and [[cinderbell:mina|Mina]] against [[cinderbell:ash-council|the Ash Council]]." }] },
+    "cinderbell:mina": { title: "Mina (Cinderbell)", role: "Apothecary ally", firstIn: "cb-book-2", sections: [{ h: "Who she is", b: "Helps [[cinderbell:sera|Sera]] and [[cinderbell:vesper|Vesper]] break into the flooded Salt-Glass Vault when the apothecary's moonlight ink is sabotaged before Duel Week." }] },
+    "cinderbell:lyra": { title: "Lyra Thorne", role: "Ash Council Thorne", affiliation: "Ash Council", firstIn: "cb-book-4", sections: [{ h: "Who she is", b: "[[cinderbell:vesper|Vesper]]'s estranged sister and the Ash Council's favourite Thorne, who arrives with the Auditors through a white marble staircase ripped into the Ash Atrium ceiling to dismantle Sera and Vesper's tether." }] },
+    "cinderbell:caleb": { title: "Caleb", role: "Student under pact debt", firstIn: "cb-book-2", sections: [{ h: "Who he is", b: "Sabotages the first-year ink supply under pressure from the Dean's red-bordered Expulsion Ledger to protect his sister after missed pact-payments in Oakhaven." }] },
+  });
+  CONCEPTS.push(
+    { id: "cinderbell:boiler-room-gate", kind: "place", title: "The Boiler-Room Gate", body: "The hidden entrance to Cinderbell Academy behind the rusted mop sink in the basement of Oakhaven Public High, where the janitor keeps a bucket of salt beside the bleach." },
+    { id: "cinderbell:seventh-bell", kind: "concept", title: "The Seventh Bell", body: "Housed in the sealed Seventh Spire unlocked by [[cinderbell:sera|Sera]]'s marked palm in Book 3, guarding a ninety-year-old brass ledger of broken pacts; it rings clear across the caldera on Graduation Eve." },
+    { id: "cinderbell:ash-council", kind: "concept", title: "The Ash Council", body: "The ruling authority above Cinderbell Academy that enforces pact-payments and sends Auditors and [[cinderbell:lyra|Lyra Thorne]] to sever Sera and Vesper's bond." },
+  );
+  TIMELINES.cinderbell = [
+    ["Book 1", "cb-book-1", "Sera steps through the boiler-room gate and signs Line Seven in gold ink."],
+    ["Book 2", "cb-book-2", "The Salt-Glass Duel: moonlight ink sabotage and the flooded vault."],
+    ["Book 3", "cb-book-3", "Sera unlocks the Seventh Spire and wakes the brass ledger."],
+    ["Book 4", "cb-book-4", "Lyra Thorne and the Ash Council Auditors arrive."],
+    ["Book 5", "cb-book-5", "Sera rewrites an Unwritten Pact to save Oakhaven's gate."],
+    ["Book 6", "cb-book-6", "Dawn Over Cinderbell: Graduation Eve under an open sky."],
+  ];
+
+  // ================= THE BUREAU OF SMALL DELAYS =================
+  SERIES_LORE.bureau = {
+    tagline: "Time can be borrowed. It cannot be stolen. The difference is the paperwork.",
+    sections: [
+      { h: "Overview", b: "**The Bureau of Small Delays** occupies one room above the clockmaker's shop in [[bureau:brask|Brask]], staffed by [[bureau:merrit|Merrit Loop]] (Clerk, First Class, and only class) and his kettle [[bureau:chesney|Chesney]]." },
+      { h: "Cases", b: "Across six stories, the Bureau returns a missing civic minute from a jar, sorts out a repeated Tuesday in [[kitsune:hollow-pine|Hollow Pine]], lends [[bureau:marla|Marla Quen]] one more hour for a forty-one-year-old letter, and investigates why Brask's Great Clock has run three seconds slow since 1840." },
+    ],
+  };
+  Object.assign(CHARACTERS, {
+    "bureau:merrit": { title: "Merrit Loop", role: "Clerk (First Class, and only class)", home: "Brask", firstIn: "bureau-1", sections: [{ h: "Who he is", b: "Eleven years at the Bureau, late twice with triplicate reasons, drinking tea at a steady rate of one cup per crisis. He keeps spare Tuesdays filed under *When, Rear* and treats his kettle [[bureau:chesney|Chesney]] as the senior partner." }] },
+    "bureau:chesney": { title: "Chesney", role: "Sentient kettle & senior partner", home: "Brask", firstIn: "bureau-1", sections: [{ h: "What it is", b: "Merrit's kettle, carried in a padded basket on field calls. Chesney has been boiling yesterday's water for eleven years so the tea tastes fresh from the wrong day." }] },
+    "bureau:marla": { title: "Marla Quen", role: "Borrower of an hour", firstIn: "bureau-3", sections: [{ h: "Who she is", b: "Seventy-one years old, arriving on a wet Thursday with the last hour of her forty-one-year-old letter in her coat pocket, willing to pay the Bureau's interest rate of one minute per year." }] },
+    "bureau:mrs-bettel": { title: "Mrs. Bettel", role: "Resident of Hollow Pine", home: "Hollow Pine", firstIn: "bureau-2", sections: [{ h: "Who she is", b: "An elderly woman on the north slope of Hollow Pine who happily drinks the same afternoon's tea twice during the Repeated Tuesday." }] },
+  });
+  CONCEPTS.push(
+    { id: "bureau:brask", kind: "place", title: "Brask", body: "Home of the Bureau of Small Delays (one room above the clockmaker's shop) and Brask's Great Clock, which has run three seconds slow since 1840." },
+    { id: "bureau:bureau-office", kind: "place", title: "The Bureau of Small Delays", body: "An office housing jars of missing minutes, a cabinet of spare Tuesdays filed under *When, Rear*, and a filing drawer holding against something pulling from the other end." },
+  );
+  TIMELINES.bureau = [
+    ["Case 1", "bureau-1", "The Missing Minute turns up in a jar on Merrit's desk."],
+    ["Case 2", "bureau-2", "A Repeated Tuesday in Hollow Pine."],
+    ["Case 3", "bureau-3", "Marla Quen borrows an hour for a forty-one-year-old letter."],
+    ["Case 4", "bureau-4", "Chesney's backwards kettle faces inspection."],
+    ["Case 5", "bureau-5", "Where Brask's three missing seconds go."],
+    ["Case 6", "bureau-6", "Merrit's Thursday off refuses to end."],
+  ];
+
+  // ================= DREADCO =================
+  SERIES_LORE.dreadco = {
+    tagline: "In the city of Gloam, fears are a crop — and Dreadco gave them a company car and an org chart.",
+    sections: [
+      { h: "Overview", b: "**Dreadco** is a six-memo corporate satire set in [[dreadco:gloam|Gloam]], where fears are managed like utilities and [[dreadco:chairman|the Chairman]]'s theology holds that anything measurable can be billed, and anything billed can be forgiven." },
+      { h: "Plot", b: "Follows [[dreadco:colly|Colly Vetch]] and his bored intake fear [[dreadco:draft|Draft]] through onboarding, a mandatory retreat on [[dreadco:forty-first-floor|the forty-first floor]], a zero-scream performance review, vanishing org-chart boxes, Take Your Human to Work Day, and an acquisition by the fear of fear itself." },
+    ],
+  };
+  Object.assign(CHARACTERS, {
+    "dreadco:colly": { title: "Colly Vetch", role: "District fear manager", home: "Gloam", firstIn: "dreadco-1", sections: [{ h: "Who he is", b: "Puts his hand on the intake jar during onboarding and is paired with [[dreadco:draft|Draft]]. His district stops being afraid and starts paying attention, giving him a performance score of zero screams per annum." }] },
+    "dreadco:chairman": { title: "The Chairman", role: "Head of Dreadco", home: "Gloam", firstIn: "dreadco-1", sections: [{ h: "Who he is", b: "Built an empire on the difference between a deletion and a bill, with a stained-glass window in his private chapel of management theory." }] },
+    "dreadco:quill": { title: "Undermanager Quill", role: "Middle management", home: "Gloam", firstIn: "dreadco-2", sections: [{ h: "Who they are", b: "Runs Dreadco's mandatory retreat on [[dreadco:forty-first-floor|the forty-first floor]] (*IF MY STAFF CANNOT TRUST EACH OTHER, HOW CAN THE CUSTOMERS?*)." }] },
+    "dreadco:draft": { title: "Draft", role: "Fear of open doors at night", home: "Gloam", firstIn: "dreadco-1", sections: [{ h: "What it is", b: "A bored fear of open doors at night, kept six years in storage before bonding with [[dreadco:colly|Colly Vetch]] during onboarding." }] },
+  });
+  CONCEPTS.push(
+    { id: "dreadco:gloam", kind: "place", title: "Gloam", body: "A city that treats monsters like pigeons: budgeted for annually, given a company car, and managed by Dreadco." },
+    { id: "dreadco:forty-first-floor", kind: "place", title: "The Forty-First Floor", body: "The floor of Dreadco's tower nobody can remember entering — making it the only safe venue for a retreat full of fears, since a fear cannot be afraid of a floor it cannot recall." },
+  );
+  TIMELINES.dreadco = [
+    ["Memo 1", "dreadco-1", "Onboarding: Colly Vetch and Draft."],
+    ["Memo 2", "dreadco-2", "The Mandatory Retreat on the forty-first floor."],
+    ["Memo 3", "dreadco-3", "Performance Review: zero screams per annum."],
+    ["Memo 4", "dreadco-4", "Boxes vanish from the bottom of the org chart."],
+    ["Memo 5", "dreadco-5", "Take Your Human to Work Day."],
+    ["Memo 6", "dreadco-6", "The Corner Office: the fear of fear acquires the firm."],
+  ];
+
+  // ================= THE MIDNIGHT SWITCHBOARD =================
+  SERIES_LORE["midnight-switchboard"] = {
+    tagline: "After 1:00 a.m., disconnected copper lines still ring on Board 4.",
+    sections: [
+      { h: "Overview", b: "**The Midnight Switchboard** is a two-episode audio-noir micro-series following [[midnight-switchboard:nora|Nora]], a graveyard-shift telephone operator on the fourth floor of an old exchange whose disconnected lines connect to Platform Zero and twenty minutes into the future." },
+    ],
+  };
+  Object.assign(CHARACTERS, {
+    "midnight-switchboard:nora": { title: "Nora", role: "Graveyard-shift switchboard operator", firstIn: "ms-ep01", sections: [{ h: "Who she is", b: "Works Board 4 after 1:00 a.m. in an old telephone exchange. In **Dead Line**, she answers a disconnected line from a woman standing on [[kitsune:platform-zero|Platform Zero]]; in **Wrong Number**, she patches [[midnight-switchboard:trunk-19|Trunk 19]] into the main speaker and hears her own voice twenty minutes in the future." }] },
+  });
+  CONCEPTS.push(
+    { id: "midnight-switchboard:trunk-19", kind: "concept", title: "Trunk 19", body: "A warm copper line running straight down into the flooded cellar beneath the telephone exchange, ticking like a rotary dial spinning backward from nine to zero." },
+  );
+  TIMELINES["midnight-switchboard"] = [
+    ["1:00 a.m.", "ms-ep01", "Dead Line: Nora answers a disconnected line from Platform Zero."],
+    ["2:14 a.m.", "ms-ep02", "Wrong Number: Trunk 19 plays Nora's own voice twenty minutes ahead."],
+  ];
+
+  // ================= REMAINING WORK_LORE GUIDES (ALL 137 WORKS COVERED) =================
+  Object.assign(WORK_LORE, {
+    // Kitsune Originals remaining
+    "orig-kitsu-1": { sections: [{ h: "Manga guide", b: "First chapter of *Kitsu Delivers*: [[kitsune:kitsu|Kitsu]] finds a glowing letter with no name and follows it to the sea." }] },
+    "orig-kitsu-2": { sections: [{ h: "Manga guide", b: "Second chapter of *Kitsu Delivers*: [[kitsune:kitsu|Kitsu]] carries a reply back up the mountain through a storm, and the shelf of undeliverable letters answers." }] },
+    "orig-kitsu-3": { sections: [{ h: "Manga guide", b: "Third chapter of *Kitsu Delivers*: [[kitsune:kitsu|Kitsu]] follows a humming parcel to [[kitsune:the-night-market|the night market]] and meets [[kitsune:pell|Pell]]." }] },
+    "orig-the-last-sleigh": { sections: [{ h: "Story guide", b: "On Midwinter Eve, [[kitsune:kitsu|Kitsu]] climbs a closed mountain pass to deliver a parcel to retired sleigh reindeer [[kitsune:bracken|Bracken]]." }] },
+    "orig-the-tea-shop-at-the-end-of-the-line": { sections: [{ h: "Story guide", b: "[[kitsune:ponzu|Ponzu]] the tanuki keeps lost items from the seaside train in his unnamed tea shop until a hedgehog comes for one green button." }] },
+    "orig-moth-radio": { sections: [{ h: "Story guide", b: "A sleepless mouse broadcasts at 2 a.m. from a water tower until someone finally writes back." }] },
+    "orig-the-snow-postman": { sections: [{ h: "Story guide", b: "White-coated stoat [[kitsune:fennick|Fennick]] walks forty miles of mountain snow to nine houses and notices when an old ibex's letters stop." }] },
+    "orig-the-clockmakers-apprentice": { sections: [{ h: "Story guide", b: "A squirrel learns a 300-year-old town clock from a dying owl and discovers why it runs three seconds slow." }] },
+    "orig-page-zero": { sections: [{ h: "Story guide", b: "After drawing a page a day for six years, a manga artist wakes on the first morning of the seventh to find the page drawing back." }] },
+    "orig-carnival-nine-lanterns": { sections: [{ h: "Story guide", b: "[[kitsune:kitsu|Kitsu]] delivers the mountain towns' nine replies to the annual lantern carnival above Seven Bends." }] },
+    "orig-royal-weather-oz": { sections: [{ h: "Story guide", b: "When a scheduled drizzle lands 140 years early on the Emerald City's strawberry parade, three Royal Weather Office clerks must apologize in weather." }] },
+    "orig-migrating-meadow-oz": { sections: [{ h: "Story guide", b: "A Quadling meadow walks south every full moon, and a literate birdbath reads the Land Registry's legal papers all the way to the back." }] },
+    "orig-museum-of-almost": { sections: [{ h: "Story guide", b: "A night guard at a museum of near-misses finds a new room holding one chipped blue mug and the morning she almost said yes." }] },
+
+    // Incarnate remaining
+    "inc-ember": { sections: [{ h: "Story guide", b: "[[incarnate:rui|Rui]], anti-god of fire, confronts being left off the war monument just as [[incarnate:famine|Famine]] begins to freeze." }] },
+    "inc-mind": { sections: [{ h: "Story guide", b: "[[incarnate:esme|Esme]] deals with the lingering voice in her head a year after serving eleven days as a master's vessel." }] },
+    "inc-unsaid": { sections: [{ h: "Story guide", b: "[[incarnate:war|War]] saves [[incarnate:pia|Pia]] in a quarry and forges weapons out of four years of swallowed arguments." }] },
+    "inc-adored": { sections: [{ h: "Story guide", b: "[[incarnate:dolly|Dolly Adore]] and her assistant [[incarnate:vince|Vince]] encounter a girl carrying a Horseman who is immune to her Glamour." }] },
+    "inc-leash": { sections: [{ h: "Story guide", b: "[[incarnate:ivy|Ivy Calder]] holds eleven thousand leashes of agreement, but the only one she cares about — [[incarnate:juno|Juno Pell]]'s — is slipping." }] },
+    "inc-void": { sections: [{ h: "Story guide", b: "[[incarnate:galactix|Galactix]] wakes powerless in a pocket dimension with the anti-god who started the tangling ten thousand years ago." }] },
+    "inc-main-character": { sections: [{ h: "Story guide", b: "Told by [[incarnate:calypso|Calypso]], cheer captain and cosmic hunger, as she toys with [[incarnate:mark|Mark]]." }] },
+    "inc-relapse": { sections: [{ h: "Story guide", b: "[[incarnate:ena|Ena]] hides a mint tin of corruption shards behind the water tank while telling [[incarnate:marguerite|Marguerite]]'s meetings she is forty-one days clean, haunted by [[incarnate:dov|Dov]]." }] },
+    "inc-experiment": { sections: [{ h: "Story guide", b: "Explores [[incarnate:eri|Eri]]'s origins as [[incarnate:himo|Himo]]'s ninth experiment and the stripping of [[incarnate:lute|Lute]]'s songs." }] },
+    "inc-static": { sections: [{ h: "Story guide", b: "A screenplay set two weeks after the barn: [[incarnate:mark|Mark]] uses his remaining fragment of [[incarnate:calypso-song|Calypso's song]] on a bully, [[incarnate:ray|his dad]], and [[incarnate:brad|Brad]]." }] },
+    "inc-chalk": { sections: [{ h: "Story guide", b: "[[incarnate:raven|Raven]] follows notes in her own handwriting, visits [[incarnate:devon|Devon Krause]] in the psych ward, and faces the thing under [[incarnate:the-tanner-barn|the Tanner barn]]." }] },
+    "inc-plan-b": { sections: [{ h: "Story guide", b: "Reveals [[incarnate:himo|Himo]]'s Plan B after Plan A failed to end the gods: manufacturing grief around a family with pancakes on Sundays." }] },
+    "inc-remade": { sections: [{ h: "Story guide", b: "Retells Book One from inside [[incarnate:mark|Mark]]'s head, showing how [[incarnate:calypso-song|Calypso's song]] felt like taking off a heavy backpack." }] },
+    "inc-encore": { sections: [{ h: "Story guide", b: "Sequel to *Main Character*: [[incarnate:mark|Mark]] arrives at [[incarnate:calypso|Calypso]]'s new school and learns the rules." }] },
+    "inc-only-child": { sections: [{ h: "Story guide", b: "[[incarnate:noor|Noor]] enjoys a happy life until the world starts humming and she finds a locked room marked *KEEP OUT. THIS MEANS NOOR*." }] },
+    "inc-wall-of-string": { sections: [{ h: "Story guide", b: "[[incarnate:juniper|Juniper Vance]] figures out how to make the voice of everything skip a beat, at a cost paid by others." }] },
+    "inc-last-rites": { sections: [{ h: "Story guide", b: "[[incarnate:chimera|Chimera]] hears the song on a broken highway and sets out to find [[incarnate:himo|Himo]], the woman who built [[incarnate:the-tank|the tank]]." }] },
+    "inc-mermaid": { sections: [{ h: "Story guide", b: "Eleven-year-old [[incarnate:hattie|Hattie Lindqvist]] rules a sleeping [[incarnate:halcyon|Halcyon]] (including [[incarnate:tyler|Tyler Brandt]]) until [[incarnate:juniper|Juniper Vance]] steps off the bus with seven black candles." }] },
+    "inc-best-friends": { sections: [{ h: "Story guide", b: "[[incarnate:brad|Brad]] is trapped behind his own face for eleven days after [[incarnate:mark|Mark]]'s death and [[incarnate:devon|Devon Krause]]'s tragedy." }] },
+    "inc-sponsor": { sections: [{ h: "Story guide", b: "Reveals [[incarnate:marguerite|Marguerite]]'s past breeding hounds and leaving the blue button tin where [[incarnate:ena|Ena]] would find it." }] },
+    "inc-sorry": { sections: [{ h: "Story guide", b: "[[incarnate:eri|Eri]] crawls to [[incarnate:the-tank|the tank]] on her elbows, reads every lie [[incarnate:ena|Ena]] told her on the roof, and hands her the end of the world." }] },
+    "inc-leftovers": { sections: [{ h: "Story guide", b: "[[incarnate:calypso|Calypso]] sits on the floor of [[incarnate:the-nursery|the Nursery]] with a bent crown, listening to [[incarnate:eri|Eri]]'s ten-thousand-year wait." }] },
+    "inc-margin-notes": { sections: [{ h: "Story guide", b: "[[incarnate:himo|Himo]]'s notebook on the old highway, [[incarnate:chimera|Chimera]] dying on the guardrail, and the editable page of the prophecy." }] },
+    "inc-statue": { sections: [{ h: "Story guide", b: "Focuses on [[incarnate:tim|Tim]]'s statue in [[incarnate:purgatory|Purgatory's city of statues]]: one second on a Tuesday, a tuna casserole, and a kitchen knife." }] },
+    "inc-aftermath": { sections: [{ h: "Story guide", b: "Ties up early Act One loose ends: the missing third body at the spillway, Garrett's confession in the transit tunnel, and the ledger from [[incarnate:teodor|Teodor]]'s Hermitage." }] },
+
+    // Cinderbell Academy
+    "cb-book-1": { sections: [{ h: "Book guide", b: "[[cinderbell:sera|Sera]] steps through [[cinderbell:boiler-room-gate|the boiler-room gate]], signs Line Seven in gold ink, and binds herself to [[cinderbell:vesper|Vesper]]." }] },
+    "cb-book-2": { sections: [{ h: "Book guide", b: "[[cinderbell:sera|Sera]], [[cinderbell:vesper|Vesper]], and [[cinderbell:mina|Mina]] raid the flooded Salt-Glass Vault after [[cinderbell:caleb|Caleb]] sabotages the moonlight ink." }] },
+    "cb-book-3": { sections: [{ h: "Book guide", b: "[[cinderbell:sera|Sera]]'s marked palm opens the sealed Seventh Spire, waking [[cinderbell:seventh-bell|the Seventh Bell]] and a ninety-year-old brass ledger." }] },
+    "cb-book-4": { sections: [{ h: "Book guide", b: "[[cinderbell:lyra|Lyra Thorne]] and [[cinderbell:ash-council|the Ash Council]] Auditors tear into the Ash Atrium to sever Sera and Vesper's tether." }] },
+    "cb-book-5": { sections: [{ h: "Book guide", b: "With caldera vents sealed, [[cinderbell:sera|Sera]] rewrites an Unwritten Pact to save Oakhaven's boiler-room gate." }] },
+    "cb-book-6": { sections: [{ h: "Book guide", b: "[[cinderbell:seventh-bell|The Seventh Bell]] rings clear on Graduation Eve as [[cinderbell:sera|Sera]] and [[cinderbell:vesper|Vesper]] choose their future." }] },
+
+    // Bureau of Small Delays
+    "bureau-1": { sections: [{ h: "Story guide", b: "[[bureau:merrit|Merrit Loop]] returns a missing civic minute to [[bureau:brask|Brask]] after it turns up in a jar on his desk." }] },
+    "bureau-2": { sections: [{ h: "Story guide", b: "[[bureau:merrit|Merrit Loop]] and [[bureau:chesney|Chesney]] visit [[bureau:mrs-bettel|Mrs. Bettel]] in [[kitsune:hollow-pine|Hollow Pine]] when a Tuesday happens twice." }] },
+    "bureau-3": { sections: [{ h: "Story guide", b: "[[bureau:marla|Marla Quen]] visits [[bureau:bureau-office|the Bureau]] to borrow one final hour for a forty-one-year-old letter." }] },
+    "bureau-4": { sections: [{ h: "Story guide", b: "[[bureau:chesney|Chesney]]'s eleven-year habit of boiling yesterday's water faces an official inspection." }] },
+    "bureau-5": { sections: [{ h: "Story guide", b: "Reveals where [[bureau:brask|Brask]]'s Great Clock has been losing three seconds since 1840." }] },
+    "bureau-6": { sections: [{ h: "Story guide", b: "[[bureau:merrit|Merrit Loop]]'s day off refuses to end while a filing cabinet drawer holds back something pulling from the other side." }] },
+
+    // Dreadco
+    "dreadco-1": { sections: [{ h: "Memo guide", b: "[[dreadco:colly|Colly Vetch]] puts his hand on the intake jar in [[dreadco:gloam|Gloam]] and is assigned [[dreadco:draft|Draft]], the bored fear of open doors." }] },
+    "dreadco-2": { sections: [{ h: "Memo guide", b: "[[dreadco:quill|Undermanager Quill]] leads a trust-fall retreat on [[dreadco:forty-first-floor|the forty-first floor]] nobody can remember entering." }] },
+    "dreadco-3": { sections: [{ h: "Memo guide", b: "[[dreadco:colly|Colly Vetch]] scores zero screams per annum in [[dreadco:chairman|the Chairman]]'s quarterly review." }] },
+    "dreadco-4": { sections: [{ h: "Memo guide", b: "Junior boxes vanish cleanly from the bottom of Dreadco's vellum org chart." }] },
+    "dreadco-5": { sections: [{ h: "Memo guide", b: "Every fear brings in its original human for Take Your Human to Work Day." }] },
+    "dreadco-6": { sections: [{ h: "Memo guide", b: "The tower turns white as the fear of fear acquires Dreadco." }] },
+
+    // Midnight Switchboard
+    "ms-ep01": { sections: [{ h: "Episode guide", b: "[[midnight-switchboard:nora|Nora]] answers a disconnected line on Board 4 from a woman standing on [[kitsune:platform-zero|Platform Zero]], lighting [[midnight-switchboard:trunk-19|Trunk 19]]." }] },
+    "ms-ep02": { sections: [{ h: "Episode guide", b: "At 2:14 a.m., [[midnight-switchboard:nora|Nora]] patches [[midnight-switchboard:trunk-19|Trunk 19]] into the main speaker and hears her own voice twenty minutes in the future." }] },
+  });
+}
+
+export const CROSS_LINKS = [
+  { title: "Ena", note: "The luminous girl under the slide in Blackwood and the subject of the prophecy in Incarnate.", refs: ["blackwood:ena", "incarnate:ena"] },
+  { title: "The Horsemen (Conquest, War, Famine)", note: "The Four Horsemen appear as Tokyo/campus misfits in Blackwood and as apocalyptic forces in Incarnate.", refs: ["blackwood:conquest", "incarnate:conquest", "blackwood:war", "incarnate:war", "blackwood:famine", "incarnate:famine"] },
+  { title: "Juno Pell", note: "Ivy's shy best friend with a frog lunchbox in Incarnate, and the moth freed from a server on the Seventh Floor in Horsemen Chronicles.", refs: ["incarnate:juno", "blackwood:juno-pell"] },
+  { title: "The Seam", note: "The boundary Kaina shot in Incarnate, and the plaster-cracking seam holding Blackwood together.", refs: ["incarnate:the-seam", "blackwood:the-seam"] },
+  { title: "Princess Ozma", note: "Ruler of Oz in Kitsune Originals who also makes a multiverse cameo in Blackwood's Kevin in Space.", refs: ["kitsune:ozma", "blackwood:ozma"] },
+  { title: "Hollow Pine", note: "Kitsu's snowy mountain town in Kitsune Originals, visited by Merrit Loop during a Repeated Tuesday in The Bureau of Small Delays.", refs: ["kitsune:hollow-pine", "bureau:mrs-bettel"] },
+  { title: "Platform Zero", note: "The half-moon sleeper train platform in Kitsune Originals, heard on a disconnected line by Nora in The Midnight Switchboard.", refs: ["kitsune:platform-zero", "midnight-switchboard:nora"] },
+  { title: "Madison (namesakes)", note: "Madison Ashworth of Blackwood's friendship cult and Madison Pryce of Madison of Oz share a name and memory-altering powers.", refs: ["blackwood:madison", "kitsune:madison"] },
+  { title: "Tombstone", note: "Named as a great power in Incarnate and referenced by Lux and Velvette in Blackwood's first episode.", refs: ["incarnate:tombstone", "blackwood:lux"] },
+  { title: "Brask", note: "A town with a famously slow clock: setting of The Clockmaker's Apprentice in Kitsune Originals, home to The Bureau of Small Delays, and the origin of Merrit Loop's 800-0000 call to Nora in The Midnight Switchboard.", refs: ["kitsune:tibb", "bureau:brask", "bureau:merrit", "midnight-switchboard:nora"] },
+  { title: "Dreadco Tower & Gull's Reach", note: "During a December ice storm in Crossed Wires, overhead trunks cross on Nora's switchboard to connect Arthur Bell at Dreadco Tower with Gull's Reach.", refs: ["dreadco:arthur-bell", "midnight-switchboard:nora", "kitsune:gulls-reach"] },
+  { title: "Calypso (Incarnate & Solo Series)", note: "The Siren Queen of Incarnate: The Corruption Saga also headlines her own solo stories at Westfield High and on the road east.", refs: ["incarnate:calypso", "calypso:calypso"] },
+];
+
+// ---------- v111: New Works (Ep 6, Midnight Switchboard 3-5, Bureau 7, Incarnate, Kitsune) + More Characters ----------
+{
+  Object.assign(CHARACTERS, {
+    // Kitsune Originals
+    "kitsune:master-hollin": { title: "Master Hollin", species: "Owl", role: "Town clockmaker", home: "Brask", firstIn: "orig-the-clockmakers-apprentice", sections: [{ h: "Who he is", b: "The dying owl who tends Brask's three-hundred-year-old clock and teaches [[kitsune:tibb|Tibb]] why it runs three seconds slow." }] },
+    "kitsune:tibb": { title: "Tibb", species: "Squirrel", role: "Clockmaker's apprentice", home: "Brask", firstIn: "orig-the-clockmakers-apprentice", sections: [{ h: "Who he is", b: "Apprentice to [[kitsune:master-hollin|Master Hollin]] in Brask, entrusted with the secret of the three-hundred-year-old clock." }] },
+    "kitsune:chief-cataloguer": { title: "The Chief Cataloguer", species: "Moth", role: "Head moth of the drowned library", home: "The drowned library", firstIn: "orig-moth-librarian", sections: [{ h: "Who it is", b: "A slate-grey moth the width of [[kitsune:sorrel|Sorrel]]'s two palms whose wing-dust comes off like a rebuke; it has never once acknowledged its title, which is how you know it is correct." }] },
+    "kitsune:roland": { title: "Roland", role: "Clerk, Royal Weather Office", home: "The Emerald City", firstIn: "orig-royal-weather-oz", sections: [{ h: "Who he is", b: "A retired thunder who arrives a polite distance behind his lightning and now handles paperwork at the Royal Weather Office; when he speaks, the inkwells tremble." }] },
+    "kitsune:sandman": { title: "The Sandman", role: "Weather courier", home: "The Emerald City", firstIn: "orig-royal-weather-oz", sections: [{ h: "Who he is", b: "A very literal Sandman seconded to the Royal Weather Office forty years ago and never seconded back, delivering weather in labeled sacks (*DRIZZLE*, *LIGHT BREEZE, HUMID*)." }] },
+
+    // Blackwood University
+    "blackwood:elections-officer": { title: "The Elections Officer", role: "Student Council elections official", firstIn: "bw-ep04", sections: [{ h: "Who they are", b: "Presides over the Student Council election in **Vote Bestie**, gamely trying to tally 11,402 votes from a student body of 3,000." }] },
+    "blackwood:operative": { title: "Lakewood Operative", role: "Assassin, Nine Courses", affiliation: "Lakewood University", firstIn: "bw-lux-velvette", sections: [{ h: "Who they are", b: "One of [[blackwood:marguerite-ashdown|Dean Ashdown]]'s snipers/operatives sent to ambush [[blackwood:lux|Lux]] and [[blackwood:velvette|Velvette]]'s tenth-anniversary dinner in **Nine Courses**." }] },
+    "blackwood:dodgeball-guy": { title: "Dodgeball Guy", role: "Student athlete", firstIn: "bw-pilot", sections: [{ h: "Who he is", b: "Appears in **One Cupcake** and **Welcome to Blackwood** as part of campus athletic mayhem." }] },
+    "blackwood:referee": { title: "The Referee", role: "Murder-football official", firstIn: "bw-ep02", sections: [{ h: "Who he is", b: "Officiates the Blackwood vs. Lakewood murder-football championship in **Soul Possession**." }] },
+    "blackwood:groundskeeper": { title: "The Groundskeeper", role: "Campus grounds", firstIn: "bw-ep02", sections: [{ h: "Who he is", b: "Keeps Blackwood's grounds from swallowing the sidelines across multiple episodes." }] },
+
+    // Incarnate
+    "incarnate:kayla": { title: "Kayla", role: "Bride in Main Character, Uncut", firstIn: "inc-uncut", sections: [{ h: "Who she is", b: "Twenty-six, marrying Tyler in **Main Character, Uncut**, wanting him to love her the way he loved his ex sitting in the fourth row in a green dress." }] },
+    "incarnate:doctor": { title: "The Doctor", role: "Physician", firstIn: "inc-b1a1", sections: [{ h: "Who he is", b: "Appears in **Book One, Act One**." }] },
+  });
+
+  CONCEPTS.push(
+    { id: "kitsune:purple-bench", kind: "place", title: "Purple Bench", body: "A Gillikin town of one shelf and one strong pigeon where [[kitsune:senna|Senna]]'s family blew nine attic windows out of undeliverable letters and August millpond water." },
+    { id: "kitsune:tickle-down", kind: "place", title: "Tickle Down", body: "A philosophical Quadling village that never minded the Migrating Meadow's monthly walk, arranging its fences around where the meadow wasn't going to be." },
+  );
+
+  // Update timelines for newly added works
+  TIMELINES.blackwood?.push(["Season 1", "bw-ep06", "Mandatory Orientation: Group B meets the East Stairwell; Kevin brings a granola bar."]);
+  TIMELINES.bureau?.push(["Case 7", "bureau-7", "The Unclaimed Afternoon: four hours and twelve minutes of golden October left on the bench."]);
+  TIMELINES["midnight-switchboard"]?.push(
+    ["B2", "ms-ep03", "Hold Music: four hundred cords still plugged into a 1974 hold queue."],
+    ["B2", "ms-ep04", "Busy Signal: Jack 104 lights sixteen lamps across the B2 board."],
+    ["B2", "ms-ep05", "Long Distance: someone in a wet coat asks for extension zero."],
+  );
+  TIMELINES.incarnate?.push(
+    ["Before Westfield", "inc-all-inclusive", "Calypso boards a seven-day Caribbean cruise with four thousand trapped passengers."],
+    ["After the end", "inc-afterparty", "After Last Slice: Calypso in the post-story dark until a 24-hour diner flickers on."],
+  );
+
+  // Add WORK_LORE for all 11 new works
+  Object.assign(WORK_LORE, {
+    "orig-apology-bakery": { sections: [{ h: "Story guide", b: "On Plum Alley, a badger kneads unspoken apologies into loaves of sourdough and honey-rye until his delivery girl accidentally swaps two orders." }] },
+    "orig-night-shift-observatory": { sections: [{ h: "Story guide", b: "A winter intern at the Ridge Observatory spots seven amber stars not on any chart and realizes they are drifting closer." }] },
+    "orig-saltwater-post": { sections: [{ h: "Story guide", b: "At Gull's Reach, undeliverable letters wash ashore in corked bottles at low tide, including a cobalt bottle every November." }] },
+    "orig-clockwork-choir": { sections: [{ h: "Story guide", b: "In Bellwether, twelve brass automatons sing the Sunday anthem for two hundred years while December refuses to turn." }] },
+    "bw-ep06": { sections: [{ h: "Episode guide", b: "**Mandatory Orientation.** Three hundred freshmen arrive at the North Gate; [[blackwood:kevin|Kevin]] leads Group B up [[blackwood:east-stairwell|the East Stairwell]] with a granola bar." }] },
+    "inc-all-inclusive": { sections: [{ h: "Story guide", b: "Set before Westfield: [[incarnate:calypso|Calypso]] boards a seven-day Caribbean cruise with a stolen Rimowa and four thousand trapped passengers." }] },
+    "inc-afterparty": { sections: [{ h: "Story guide", b: "Set after *Last Slice*: [[incarnate:calypso|Calypso]] sits in the post-story dark until a 24-hour diner flickers on, staffed by [[incarnate:marge|Marge]]." }] },
+    "bureau-7": { sections: [{ h: "Story guide", b: "Somebody leaves a wicker hamper holding four hours and twelve minutes of golden October on [[bureau:bureau-office|the Bureau]]'s reception bench." }] },
+    "ms-ep03": { sections: [{ h: "Episode guide", b: "[[midnight-switchboard:nora|Nora]] follows the basement stairs to B2 and finds four hundred cords still plugged into a 1974 hold queue." }] },
+    "ms-ep04": { sections: [{ h: "Episode guide", b: "[[midnight-switchboard:nora|Nora]] patches Jack 104 into the Springfield trunk, lighting sixteen lamps across the B2 board at once." }] },
+    "ms-ep05": { sections: [{ h: "Episode guide", b: "Upstairs, someone in a wet coat asks for extension zero while the B2 elevator without a basement button dings." }] },
+  });
+}
+
+// ---------- v112: Characters & Places from the 11 New Works ----------
+{
+  Object.assign(CHARACTERS, {
+    "kitsune:hal": { title: "Hal", species: "Badger", role: "Baker of Plum Alley", home: "Plum Alley (Moonwake canal)", firstIn: "orig-apology-bakery", sections: [{ h: "Who he is", b: "A badger wearing two aprons (one linen, one flour) with flour permanently wedged between his ears. On [[kitsune:plum-alley|Plum Alley]] along the Moonwake canal, he kneads unspoken apologies into sourdough and honey-rye loaves between four and ten in the morning." }] },
+    "kitsune:clara-venn": { title: "Clara Venn", role: "Recipient at Old Wharf, number nine", firstIn: "orig-apology-bakery", sections: [{ h: "In the story", b: "Lives at Old Wharf, number nine, and receives an anonymous apology loaf from [[kitsune:hal|Hal]]'s bakery." }] },
+    "incarnate:sienna": { title: "Sienna (With Two N's)", role: "Cruise passenger", firstIn: "inc-all-inclusive", sections: [{ h: "In the story", b: "Met by [[incarnate:calypso|Calypso]] at the Lido Deck pool at four o'clock in **All-Inclusive**, becoming her favourite appetizer aboard the seven-day Caribbean cruise." }] },
+    "incarnate:toby": { title: "Toby", role: "Cruise groom", firstIn: "inc-all-inclusive", sections: [{ h: "In the story", b: "Assembled out of beige linen and mild anxiety, marrying [[incarnate:brenda|Brenda]] on the upper aft deck at sunset in front of forty-two guests in matching turquoise *TOBY & BRENDA: BETTER TOGETHER* T-shirts." }] },
+    "incarnate:brenda": { title: "Brenda", role: "Cruise bride", firstIn: "inc-all-inclusive", sections: [{ h: "In the story", b: "Marrying [[incarnate:toby|Toby]] on the upper aft deck in **All-Inclusive**." }] },
+    "incarnate:milo": { title: "Milo", role: "Cruise passenger", firstIn: "inc-all-inclusive", sections: [{ h: "In the story", b: "Aboard the Caribbean cruise in **All-Inclusive**." }] },
+    "incarnate:marge": { title: "Marge", role: "Waitress, 24-hour diner", firstIn: "inc-afterparty", sections: [{ h: "Who she is", b: "A waitress with tired brown eyes in a vintage uniform at the 24-hour diner that flickers on in the post-story dark after *Last Slice*, who has no idea what [[incarnate:calypso|Calypso]] is." }] },
+    "incarnate:cooper": { title: "Cooper", role: "Diner patron", firstIn: "inc-afterparty", sections: [{ h: "In the story", b: "Appears at the 24-hour diner in **Afterparty**." }] },
+  });
+  CONCEPTS.push(
+    { id: "kitsune:plum-alley", kind: "place", title: "Plum Alley", body: "A street along the [[kitsune:moonwake-bay|Moonwake]] canal where [[kitsune:hal|Hal]]'s Apology Bakery opens at four in the morning under buzzing iron streetlamps." },
+    { id: "kitsune:bellwether", kind: "place", title: "Bellwether", body: "A town where twelve brass automatons have sung the Sunday anthem for two hundred years while December refuses to turn (**The Clockwork Choir**)." },
+  );
+}
+
+// ---------- v113: Episode 11 (Extra Credit), Bureau 8-9, Dreadco 7, Midnight Switchboard 6-7 ----------
+{
+  Object.assign(CHARACTERS, {
+    "blackwood:vane": { title: "Professor Vane", role: "Dark arts professor", firstIn: "bw-ep11", sections: [{ h: "Who he is", b: "An ancient vampire in a tweed blazer who has not blinked since the Carter administration. Disgusted by [[blackwood:luna|Luna]] citing a BuzzFeed quiz and [[blackwood:kevin|Kevin]] turning in a napkin drawing of his emotional support raccoon Greg, he assigns **Extra Credit**: bring a genuine, voluntary confession of regret from any campus entity by five o'clock." }] },
+    "midnight-switchboard:n-harper": { title: "N. Harper", role: "Great-aunt & predecessor on B2", firstIn: "ms-ep06", sections: [{ h: "Who she is", b: "[[midnight-switchboard:nora|Nora]]'s great-aunt, wearing a vintage Bell System rain-slicker and a brass operator's badge stamped *N. HARPER*, who stayed on B2 for forty-eight years until relief arrived and handed Nora a 1978 telephone directory." }] },
+  });
+
+  TIMELINES.blackwood?.push(["Season 2", "bw-ep11", "Extra Credit: Professor Vane demands a voluntary confession of regret; Luna and Kevin extract a dented trombone from the East Stairwell."]);
+  TIMELINES.bureau?.push(
+    ["Case 8", "bureau-8", "The Department of Almost: a 42-year-old unpunched train ticket to Moonwake Bay starts ticking."],
+    ["Case 9", "bureau-9", "The Leap-Year Drawer: 45 minutes of February 29, 1996 rattle their padlocked drawer."],
+  );
+  TIMELINES.dreadco?.push(["Memo 7", "dreadco-7", "The Probationary Period: HR onboards the fear of fear with a blank white badge and a zero-scream target."]);
+  TIMELINES["midnight-switchboard"]?.push(
+    ["3:00 a.m.", "ms-ep06", "Extension Zero: N. Harper hands Nora a 1978 directory and passes the B2 watch."],
+    ["1:09 a.m. (1971)", "ms-ep07", "Night Rate: Jack 12 connects a 1971 highway payphone call to a sister in Brask."],
+  );
+
+  Object.assign(WORK_LORE, {
+    "bw-ep11": { sections: [{ h: "Episode guide", b: "**Extra Credit.** [[blackwood:vane|Professor Vane]] demands a genuine, voluntary confession of regret by five o'clock; [[blackwood:luna|Luna]] and [[blackwood:kevin|Kevin]] extract a dented trombone from [[blackwood:east-stairwell|the East Stairwell]]." }] },
+    "bureau-8": { sections: [{ h: "Story guide", b: "A forty-two-year-old unpunched train ticket to [[kitsune:moonwake-bay|Moonwake Bay]] arrives from the Department of Almost because it has started ticking, and [[bureau:merrit|Merrit Loop]] validates it for the afternoon coach." }] },
+    "bureau-9": { sections: [{ h: "Story guide", b: "Forty-five minutes of February 29, 1996 rattle their padlocked drawer until [[bureau:merrit|Merrit Loop]] shakes the pale-indigo twilight out over the November roofs." }] },
+    "dreadco-7": { sections: [{ h: "Memo guide", b: "HR has to onboard the fear of fear: a ninety-day probationary period, a blank white badge for the Open Door Division, and a quarterly scream-target of zero." }] },
+    "ms-ep06": { sections: [{ h: "Episode guide", b: "[[midnight-switchboard:n-harper|N. Harper]] steps to the B2 elevator in a wet Bell System slicker, hands [[midnight-switchboard:nora|Nora]] a 1978 directory, and passes the forty-eight-year watch." }] },
+    "ms-ep07": { sections: [{ h: "Episode guide", b: "[[midnight-switchboard:nora|Nora]] patches Jack 12 into the night trunk and connects a 1971 payphone call from Milepost 14 to a sister in [[bureau:brask|Brask]]." }] },
+  });
+}
+
+// ---------- v114: Alumni Weekend, Almond Water, Bureau 10-11, Dreadco 8-9, Midnight Switchboard 8-9 ----------
+{
+  Object.assign(CHARACTERS, {
+    "blackwood:bartholomew": { title: "Bartholomew (Class of 1794)", role: "Eighteenth-century alumnus", firstIn: "bw-ep24", sections: [{ h: "Who he is", b: "A polite, punctilious alumnus from the Class of 1794 who returns to Blackwood during **Alumni Weekend** to hand in an overdue grimoire while [[blackwood:kevin|Kevin]] puts cursed Necromancy dry ice in the punch bowl." }] },
+    "backrooms:eli": { title: "Eli", role: "M.E.G. freight runner", firstIn: "br-almond-water", sections: [{ h: "Who he is", b: "An M.E.G. freight runner hauling three crates of [[backrooms:almond-water|Almond Water]] from [[backrooms:duke|Duke]]'s Stall 44 across [[backrooms:level-4|Level 4]], who learns what happens when you pour half a bottle across the grey carpet in front of a [[backrooms:smilers|Smiler]]." }] },
+    "bureau:gantt": { title: "Miss Gantt", role: "Auditor", home: "Brask", firstIn: "bureau-10", sections: [{ h: "Who she is", b: "Audits the Bureau's cellar of noon-colored jars in **The Overdue Noon**, uncovering an unspent July 1912 midday complete with a pear-tree shadow hidden between June and August." }] },
+  });
+
+  CONCEPTS.push(
+    { id: "backrooms:level-4", kind: "place", title: "Level 4 (Abandoned Office)", body: "An endless expanse of grey office carpet and fluorescent lights traversed by M.E.G. freight runners like [[backrooms:eli|Eli]] hauling [[backrooms:almond-water|Almond Water]] from Level 1." },
+    { id: "backrooms:smilers", kind: "concept", title: "Smilers", body: "Entities that hunt in the dark when fluorescent lights fail, repelled when [[backrooms:eli|Eli]] pours [[backrooms:almond-water|Almond Water]] across the grey carpet of [[backrooms:level-4|Level 4]]." },
+  );
+
+  TIMELINES.blackwood?.push(["Special", "bw-ep24", "Alumni Weekend: three centuries of alumni return; Bartholomew (Class of 1794) returns an overdue grimoire."]);
+  TIMELINES.backrooms?.push(["Alongside", "br-almond-water", "Eli hauls Almond Water across Level 4 and faces a Smiler in the dark."]);
+  TIMELINES.bureau?.push(
+    ["Case 10", "bureau-10", "The Overdue Noon: Miss Gantt finds an unspent July 1912 midday in the cellar."],
+    ["Case 11", "bureau-11", "The Spare Sunday: a Canal Street baker kneads a spare Sunday into 48 sourdough loaves."],
+  );
+  TIMELINES.dreadco?.push(
+    ["Memo 8", "dreadco-8", "The Exit Interview: Form 44-B offers every departing fear an open window."],
+    ["Memo 9", "dreadco-9", "The Open House: Colly Vetch opens Dreadco's bronze doors to 300 citizens of Gloam."],
+  );
+  TIMELINES["midnight-switchboard"]?.push(
+    ["B2", "ms-ep08", "Party Line: Nora bridges 1968, 1975, and 1981 on the same Elm Street number."],
+    ["B2", "ms-ep09", "Collect Call: a warning from the flooded valley below the reservoir."],
+  );
+
+  Object.assign(WORK_LORE, {
+    "bw-ep24": { sections: [{ h: "Episode guide", b: "**Alumni Weekend.** Three centuries of alumni return; [[blackwood:kevin|Kevin]] drops cursed Necromancy dry ice in the punch bowl while [[blackwood:bartholomew|Bartholomew]] (Class of 1794) returns an overdue grimoire." }] },
+    "br-almond-water": { sections: [{ h: "Story guide", b: "M.E.G. freight runner [[backrooms:eli|Eli]] hauls three crates of [[backrooms:almond-water|Almond Water]] across [[backrooms:level-4|Level 4]] and holds off a [[backrooms:smilers|Smiler]] when the lights die." }] },
+    "bureau-10": { sections: [{ h: "Story guide", b: "[[bureau:gantt|Miss Gantt]] audits the cellar of noon-colored jars and discovers an unspent July 1912 midday hidden between June and August." }] },
+    "bureau-11": { sections: [{ h: "Story guide", b: "The Canal Street baker kneads a spare Sunday morning into forty-eight sourdough loaves, sending [[bureau:brask|Brask]] back to sleep on a Wednesday." }] },
+    "dreadco-8": { sections: [{ h: "Memo guide", b: "[[dreadco:quill|Undermanager Quill]] conducts an exit interview for a 1903 fear retiring under rewritten Form 44-B, offering every departing fear an open window." }] },
+    "dreadco-9": { sections: [{ h: "Memo guide", b: "[[dreadco:colly|Colly Vetch]] props the bronze lobby doors open for Dreadco's first public Open House with glazed donuts and three hundred citizens of [[dreadco:gloam|Gloam]]." }] },
+    "ms-ep08": { sections: [{ h: "Episode guide", b: "Three lamps from 1968, 1975, and 1981 light up for the same Elm Street number, and [[midnight-switchboard:nora|Nora]] patches all three decades onto one conference bridge." }] },
+    "ms-ep09": { sections: [{ h: "Episode guide", b: "A collect call arrives from the flooded valley below the reservoir, warning [[midnight-switchboard:nora|Nora]] that three payphones along the old 1961 highway are about to ring." }] },
+  });
+}
+
+// ---------- v115: 12 New Works (Blackwood Ep 25, Incarnate, Backrooms, Cinderbell 7, Bureau 12-13, Dreadco 10-12, Switchboard 10-11) ----------
+{
+  Object.assign(CHARACTERS, {
+    "blackwood:gary": { title: "Gary", role: "Practical exam skeleton", firstIn: "bw-ep25", sections: [{ h: "Who he is", b: "A skeleton in Mortality Services whom [[blackwood:kevin|Kevin]] performs CPR on during the practical exam in **Finals Week at Mortality Services**." }] },
+    "backrooms:mara": { title: "Mara", role: "Wanderer on Level 11", home: "Level 11", firstIn: "br-exit-sign", sections: [{ h: "Who she is", b: "On [[backrooms:level-11|Level 11]], Mara follows a green neon EXIT sign smelling of lavender dryer sheets and discovers a quiet laundromat where the dryers tumble warm memories of the Frontrooms." }] },
+    "dreadco:arthur-bell": { title: "Arthur Bell", role: "Night watchman", home: "Gloam", firstIn: "dreadco-11", sections: [{ h: "Who he is", b: "Dreadco's first night watchman, who realizes the tower doesn't need guarding from intruders — it needs someone to point late-arriving fears toward the tea." }] },
+  });
+
+  TIMELINES.blackwood?.push(["Special", "bw-ep25", "Finals Week at Mortality Services: Yuki proctors the practical exam; Kevin gives Gary CPR."]);
+  TIMELINES.incarnate?.push(["1890", "inc-finishing-school", "Finishing School: Calypso in Geneva, enduring whalebone corsets and eighty-four boarding-school girls."]);
+  TIMELINES.backrooms?.push(
+    ["Alongside", "br-exit-sign", "The Exit Sign: Mara finds a quiet laundromat on Level 11 tumbling Frontrooms memories."],
+    ["Alongside", "br-poolrooms", "The Poolrooms: a wanderer on Level 37 finds a dry red towel and an index card signed by Leo."],
+  );
+  TIMELINES.cinderbell?.push(["Book 7", "cb-book-7", "Summer Term at Oakhaven: Sera and Vesper run the Surface & Cavern Exchange Desk."]);
+  TIMELINES.bureau?.push(
+    ["Case 12", "bureau-12", "The Borrowed Snowfall: three waxed sacks of 1952 winter return from Fenwick with simple interest."],
+    ["Case 13", "bureau-13", "The Missing Quarter-Hour: Merrit meets the hare using a pocket-mirror by the water tower."],
+  );
+  TIMELINES.dreadco?.push(
+    ["Memo 10", "dreadco-10", "The Annual Review: Undermanager Quill reveals a 99.8% renewal rate on The Open Door Guarantee."],
+    ["Memo 11", "dreadco-11", "The Night Watchman: Arthur Bell points late-arriving fears toward the tea."],
+    ["Memo 12", "dreadco-12", "The Suggestion Box: fears request potted ferns and warm-white lobby bulbs."],
+  );
+  TIMELINES["midnight-switchboard"]?.push(
+    ["5:58 a.m.", "ms-ep10", "Dial Tone: all three valley payphones ring at once and the pegboard holds a clean dial tone into sunrise."],
+    ["Upstairs", "ms-ep11", "Toll-Free: brass jack 800-0000 connects callers to whoever they needed to call."],
+  );
+
+  Object.assign(WORK_LORE, {
+    "bw-ep25": { sections: [{ h: "Episode guide", b: "**Finals Week at Mortality Services.** [[blackwood:yuki|Yuki]] proctors the practical exam while [[blackwood:kevin|Kevin]] performs CPR on [[blackwood:gary|Gary]] and tries to guess a ghost's Wi-Fi password." }] },
+    "inc-finishing-school": { sections: [{ h: "Story guide", b: "Geneva, 1890: [[incarnate:calypso|Calypso]] endures whalebone corsets, French Grammar, and eighty-four boarding-school girls until the spring recital turns into a *most peculiar spring fever*." }] },
+    "br-exit-sign": { sections: [{ h: "Story guide", b: "On [[backrooms:level-11|Level 11]], [[backrooms:mara|Mara]] follows a green neon EXIT sign smelling of lavender dryer sheets to a laundromat that tumbles warm Frontrooms memories." }] },
+    "br-poolrooms": { sections: [{ h: "Story guide", b: "Lost in [[backrooms:level-37|Level 37 (The Poolrooms)]], a wanderer finds a wooden lifeguard chair, a dry red towel, and an index card signed by [[backrooms:leo|Leo]]." }] },
+    "cb-book-7": { sections: [{ h: "Book guide", b: "With [[cinderbell:boiler-room-gate|the boiler-room gate]] unlocked and the Cinder Ledger balanced, [[cinderbell:sera|Sera]] and [[cinderbell:vesper|Vesper]] run the Surface & Cavern Exchange Desk beneath Oakhaven High." }] },
+    "bureau-12": { sections: [{ h: "Story guide", b: "Seventy-four years after [[bureau:brask|Brask]] lent three inches of January snow to Fenwick, a pony-cart returns three waxed sacks of 1952 winter with simple interest." }] },
+    "bureau-13": { sections: [{ h: "Story guide", b: "[[bureau:merrit|Merrit Loop]] investigates a stationmaster's pocket watch losing fifteen minutes every Tuesday and meets a hare using a pocket-mirror to finish his crossword." }] },
+    "dreadco-10": { sections: [{ h: "Memo guide", b: "Twelve senior investors question flat scream metrics until [[dreadco:quill|Undermanager Quill]] reveals the 99.8% renewal rate on The Open Door Guarantee." }] },
+    "dreadco-11": { sections: [{ h: "Memo guide", b: "[[dreadco:arthur-bell|Arthur Bell]] is hired as Dreadco's first night watchman and realizes his real job is pointing late-arriving fears toward the tea." }] },
+    "dreadco-12": { sections: [{ h: "Memo guide", b: "[[dreadco:colly|Colly Vetch]] nails a wooden suggestion box beside the elevator, and the fears submit requests for potted ferns and warm-white lobby bulbs." }] },
+    "ms-ep10": { sections: [{ h: "Episode guide", b: "At 5:58 a.m., all three payphones from the flooded valley ring at once, leaving [[midnight-switchboard:nora|Nora]]'s upstairs pegboard with a clean dial tone into sunrise." }] },
+    "ms-ep11": { sections: [{ h: "Episode guide", b: "Brass jack `800-0000` appears on [[midnight-switchboard:nora|Nora]]'s upstairs pegboard, connecting people who accidentally dial it to whoever they needed to call." }] },
+  });
+}
+
+// ---------- v116: Blackwood Ep 26, Incarnate Summer Camp, Bureau 14, Switchboard 12 ----------
+{
+  CONCEPTS.push(
+    { id: "incarnate:camp-pinehaven", kind: "place", title: "Camp Pinehaven", body: "A summer camp between Ohio and the cruise where [[incarnate:calypso|Calypso]] becomes Head Counselor of Cabin Four, dominates Color War, and deals with a 1973 lake ghost who just wants a s'more." },
+  );
+
+  TIMELINES.blackwood?.push(["Special", "bw-ep26", "The Fire Drill: Blackwood's baritone alarm evacuates campus while Kevin rescues Step 13½."]);
+  TIMELINES.incarnate?.push(["Between Ohio and the cruise", "inc-summer-camp", "Summer Camp: Calypso becomes Head Counselor of Cabin Four at Camp Pinehaven."]);
+  TIMELINES.bureau?.push(["Case 14", "bureau-14", "The Lost Tuesday: a folded Tuesday from May 1988 falls out of an overdue pocket almanac."]);
+  TIMELINES["midnight-switchboard"]?.push(["5:30 a.m.", "ms-ep12", "Wake-Up Call: Merrit Loop calls Nora from Brask on 800-0000 for an inspector waiting since 1963."]);
+
+  Object.assign(WORK_LORE, {
+    "bw-ep26": { sections: [{ h: "Episode guide", b: "**The Fire Drill.** Blackwood's baritone fire alarm demands an evacuation, [[blackwood:violet|Violet]] refuses to get rained on, and [[blackwood:kevin|Kevin]] tries to rescue Step 13½ from [[blackwood:east-stairwell|the East Stairwell]]." }] },
+    "inc-summer-camp": { sections: [{ h: "Story guide", b: "Between Ohio and the cruise, [[incarnate:calypso|Calypso]] becomes Head Counselor of Cabin Four at [[incarnate:camp-pinehaven|Camp Pinehaven]], dominates Color War, and handles a 1973 lake ghost." }] },
+    "bureau-14": { sections: [{ h: "Story guide", b: "A folded Tuesday from May 1988 falls out of an overdue pocket almanac at the [[bureau:brask|Brask]] library, and [[bureau:merrit|Merrit Loop]] returns it to the old gardener living above the apothecary." }] },
+    "ms-ep12": { sections: [{ h: "Episode guide", b: "[[bureau:merrit|Merrit Loop]] calls [[midnight-switchboard:nora|Nora]] from [[bureau:brask|Brask]] on the `800-0000` line to request a 5:30 a.m. platform bell for an inspector waiting since 1963." }] },
+  });
+}
+
+// ---------- v117: 8 New Works (Blackwood Ep 27-28, Incarnate, Backrooms Kitty's House, Cinderbell 8, Bureau 15, Dreadco 13) ----------
+{
+  Object.assign(CHARACTERS, {
+    "blackwood:kevins-dad": { title: "Kevin's Dad", role: "Kevin's father", firstIn: "bw-ep28", sections: [{ h: "Who he is", b: "Attends Blackwood's **Parents' Night**, brings pasta salad, and politely compliments [[blackwood:east-stairwell|the East Stairwell]]." }] },
+    "backrooms:kitty": { title: "Kitty", role: "Host of Level 974", home: "Level 974 (Kitty's House)", firstIn: "br-kittys-house", sections: [{ h: "Who it is", b: "The tall, quiet entity hosting [[backrooms:level-974|Level 974 (Kitty's House)]], trading warm cinnamon toast, [[backrooms:almond-water|Almond Water]], and a white wooden door back to [[backrooms:level-11|Level 11]] for a 1996 brass subway token." }] },
+  });
+
+  TIMELINES.blackwood?.push(
+    ["Special", "bw-ep27", "The Lost & Found Auction: Kevin bids three dollars on a humming thermos belonging to the Reaper's Mother."],
+    ["Special", "bw-ep28", "Parents' Night: Sasha signs permission slips as Lux and Velvette's guardian; Kevin's Dad brings pasta salad."],
+  );
+  TIMELINES.incarnate?.push(
+    ["Before Westfield", "inc-homecoming-queen", "Homecoming Queen: Calypso eats the varsity swim team's will to compete at Friday's pep rally."],
+    ["Before Westfield", "inc-black-friday", "Black Friday: Calypso turns 400 doorbuster shoppers into a polite choir humming in C-sharp."],
+  );
+  TIMELINES.backrooms?.push(["Alongside", "br-kittys-house", "Kitty's House: a wanderer trades a 1996 brass subway token on Level 974 for a door back to Level 11."]);
+  TIMELINES.cinderbell?.push(["Book 8", "cb-book-8", "The Winter Conservatory: Caleb Cross and Mina coax silver-tipped frost-lilies into bloom."]);
+  TIMELINES.bureau?.push(["Case 15", "bureau-15", "The Unsent Postcard: Merrit sends an unstamped 1979 postcard on to Moonwake Bay."]);
+  TIMELINES.dreadco?.push(["Memo 13", "dreadco-13", "The Potluck: the Junior Consultant brings a dish filled with Sunday roast smell and no alarm."]);
+
+  Object.assign(WORK_LORE, {
+    "bw-ep27": { sections: [{ h: "Episode guide", b: "**The Lost & Found Auction.** [[blackwood:mina|Mina]] hosts the annual [[blackwood:lost-and-found|Lost & Found]] clearance, and [[blackwood:kevin|Kevin]] accidentally bids three dollars on a humming thermos belonging to [[blackwood:reapers-mother|the Reaper's Mother]]." }] },
+    "bw-ep28": { sections: [{ h: "Episode guide", b: "**Parents' Night.** [[blackwood:sasha|Sasha]] signs permission slips as [[blackwood:lux|Lux]] and [[blackwood:velvette|Velvette]]'s guardian while [[blackwood:kevins-dad|Kevin's Dad]] brings pasta salad and compliments [[blackwood:east-stairwell|the East Stairwell]]." }] },
+    "inc-homecoming-queen": { sections: [{ h: "Story guide", b: "Ohio, before Westfield: [[incarnate:calypso|Calypso]] eats the varsity swim team's collective will to compete at Friday's pep rally." }] },
+    "inc-black-friday": { sections: [{ h: "Story guide", b: "At 4:45 a.m. outside a suburban superstore, [[incarnate:calypso|Calypso]] turns four hundred doorbuster shoppers into a polite choir humming in C-sharp." }] },
+    "br-kittys-house": { sections: [{ h: "Story guide", b: "On [[backrooms:level-974|Level 974]], a wanderer trades a 1996 brass subway token to [[backrooms:kitty|Kitty]] for warm cinnamon toast, [[backrooms:almond-water|Almond Water]], and a white wooden door back to [[backrooms:level-11|Level 11]]." }] },
+    "cb-book-8": { sections: [{ h: "Book guide", b: "Using four crates of [[cinderbell:ash-council|Ash Council]] moonlight ink, [[cinderbell:caleb|Caleb Cross]] and [[cinderbell:mina|Mina]] coax silver-tipped frost-lilies into bloom inside the Salt-Glass Conservatory." }] },
+    "bureau-15": { sections: [{ h: "Story guide", b: "An unstamped 1979 seaside postcard turns up on [[bureau:bureau-office|the Bureau]]'s doormat, and [[bureau:merrit|Merrit Loop]] uses an hourglass-watermarked stamp to send it on to [[kitsune:moonwake-bay|Moonwake Bay]]." }] },
+    "dreadco-13": { sections: [{ h: "Memo guide", b: "At Dreadco's first department potluck, the Junior Consultant brings a covered white ceramic dish filled with the smell of Sunday roast and not setting an alarm." }] },
+  });
+}
+
+// ---------- v118: Blackwood Ep 29, Incarnate Airport Lounge, Dreadco 14, Switchboard 13 ----------
+{
+  Object.assign(CHARACTERS, {
+    "blackwood:snowman": { title: "Greg Junior (The Snowman)", role: "Blizzard-possessed snowman", firstIn: "bw-ep29", sections: [{ h: "Who he is", b: "Built by [[blackwood:kevin|Kevin]] during **Snow Day** and named after his emotional support raccoon Greg, containing an 1882 blizzard spirit." }] },
+  });
+  CONCEPTS.push(
+    { id: "kitsune:gulls-reach", kind: "place", title: "Gull's Reach", body: "The coastal stretch where undeliverable letters wash ashore in corked bottles at low tide (**The Saltwater Post Office**), and briefly connected to [[dreadco:arthur-bell|Arthur Bell]] at Dreadco Tower during a December ice storm in **Crossed Wires**." },
+  );
+
+  TIMELINES.blackwood?.push(["Special", "bw-ep29", "Snow Day: the East Stairwell freezes shut and Kevin puts an 1882 blizzard spirit inside a snowman named Greg Junior."]);
+  TIMELINES.incarnate?.push(["December", "inc-airport-lounge", "Airport Lounge: Calypso smooths out Gate C34 in Denver and takes a First Class ticket to San Francisco."]);
+  TIMELINES.dreadco?.push(["Memo 14", "dreadco-14", "The Holiday Party: mistletoe above the supply closet; Undermanager Quill accidentally laughs."]);
+  TIMELINES["midnight-switchboard"]?.push(["Ice storm", "ms-ep13", "Crossed Wires: overhead trunks connect Arthur Bell at Dreadco Tower with Gull's Reach."]);
+
+  Object.assign(WORK_LORE, {
+    "bw-ep29": { sections: [{ h: "Episode guide", b: "**Snow Day.** [[blackwood:east-stairwell|The East Stairwell]] freezes shut, Blackwood cancels classes for the first time in centuries, and [[blackwood:kevin|Kevin]] puts an 1882 blizzard spirit inside [[blackwood:snowman|Greg Junior]]." }] },
+    "inc-airport-lounge": { sections: [{ h: "Story guide", b: "Stranded at Gate C34 in Denver during a December ground stop, [[incarnate:calypso|Calypso]] smooths out the VIP lounge and walks away with a First Class ticket to San Francisco." }] },
+    "dreadco-14": { sections: [{ h: "Memo guide", b: "At Dreadco's first non-mandatory holiday party, the Junior Consultant hangs mistletoe above the supply-closet door and [[dreadco:quill|Undermanager Quill]] accidentally laughs." }] },
+    "ms-ep13": { sections: [{ h: "Episode guide", b: "A December ice storm crosses two overhead trunks on [[midnight-switchboard:nora|Nora]]'s board, briefly connecting [[dreadco:arthur-bell|Arthur Bell]] at Dreadco Tower with [[kitsune:gulls-reach|Gull's Reach]]." }] },
+  });
+}
+
+// ---------- v119: Deep Character Bio Expansion Across All 8 Series ----------
+{
+  const add = (id, sections) => { if (CHARACTERS[id]) CHARACTERS[id].sections.push(...sections); };
+
+  // Blackwood core & Season 2 cast
+  add("blackwood:luna", [
+    { h: "Powers & personality", b: "Luna Voss's psionic suggestion is effortless, petty, and deeply practical: she moves slow professors three feet left, secures iced coffee from [[blackwood:imani|Imani]] at the Union Café, and floats slightly above the ground rather than walking. Her previous university sent flowers with her transfer file reading *THANK YOU FOR TAKING HER*." },
+    { h: "Season 2 & Specials", b: "- **Give Me a Fucking L**: arrives on campus with her sentient suitcase sound system [[blackwood:jeremy|Jeremy]] and just wants a shaded table while [[blackwood:priority-engine|the Priority Engine]] escalates campus logistics.\n- **Extra Credit**: teams up with [[blackwood:kevin|Kevin]] to extract a dented trombone's voluntary confession of regret from [[blackwood:east-stairwell|the East Stairwell]] for [[blackwood:vane|Professor Vane]].\n- **One Star**: races [[blackwood:lux|Lux]] to become a verified rater on [[blackwood:rating-app|the Student Union Rating App]].\n- **Answer in Pen**: passes [[blackwood:crane|Examiner Crane]]'s ethics oral without her powers by answering *I don't know* forty times.\n- **The Darwin Awards**: nominated for testing whether a telekinetic shield can stop a vending machine already kicked twice by [[blackwood:war|War]]." },
+  ]);
+  add("blackwood:violet", [
+    { h: "Powers & personality", b: "Twenty-four, chopped copper-to-white hair, eyes like banked coals, brass flame plates nailed to her boots, and one scorched eyebrow. Violet treats fire as a conversation partner and consequences as audience participation, arguing aloud with toasters, smoke alarms, and [[blackwood:ignatius|Ignatius]] (*a fucking lizard who believes a tiny hat is a personality*)." },
+    { h: "Season 2 & Specials", b: "- **Hot Girl Hazard**: enters Flame & Flavor Night in [[blackwood:culinary-annex|the Culinary Annex]] for a cup that keeps coffee hot, drilling concentric flame rings under [[blackwood:ash|Ash]].\n- **Answer in Pen**: ordered by [[blackwood:gale|Examiner Gale]] to smother a kitchen fire that loves her (*I put fires IN*), then relights herself safely for a distinction.\n- **The Darwin Awards**: nominated for flash-roasting espresso beans with a containment-grade hellfire Bunsen burner in Dorm C's kitchenette.\n- **The Fire Drill**: refuses to get rained on during Blackwood's evacuation." },
+  ]);
+  add("blackwood:riggs", [
+    { h: "Campus police career", b: "At twenty-four, Eli Riggs brings crisp new shoes, a fresh notebook, and an untouched faith in procedure to [[blackwood:watch-office|the watch office]], saying *please* while confiscating crossbows. His colleagues [[blackwood:pike|Pike]] and [[blackwood:drake|Drake]] run betting pools on him, with Drake backing him at six to one." },
+    { h: "Answer in Pen", b: "Volunteering to invigilate finals week, Riggs is tested by [[blackwood:sentient-exams|the sentient exam papers]] themselves, scores 100, and adopts [[blackwood:paper|Paper]], which moves into his in-tray to help with police forms." },
+  ]);
+  add("blackwood:rusk", [
+    { h: "Command style", b: "At forty-seven, Sergeant Doris Rusk eats breakfast sandwiches over unsigned warrants and runs Blackwood Campus Police on one iron rule: **arrest the survivors after finals**, because arresting anyone before then means doing the paperwork three times. Not to be confused with [[blackwood:doris|Doris]] of Lost and Found." },
+    { h: "Notable incidents", b: "In **Arrest the Survivors**, she opens a case four days early under audit by [[blackwood:doyle|Inspector Doyle]] and [[blackwood:brant|Captain Brant]]. In **One Star**, a one-star rating turns her into a traffic cone." },
+  ]);
+  add("blackwood:mina", [
+    { h: "Campus IT & inventions", b: "Twenty-three, silver headphones, ink-black nails, a giant cardigan, and cereal in a promotional mug surrounded by six floating windows. Every system Mina builds works too literally: [[blackwood:direct-delivery|Direct Delivery]] emails people into duck ponds, and **Lost and Found 2.0** shelves anyone who says *I'm lost*, including [[blackwood:kevin|Kevin]]." },
+    { h: "Later episodes", b: "In **Your Best Years Are Nonrefundable**, she clashes with alumna [[blackwood:tansy|Tansy]] over revoked magical posting privileges; in **The Lost & Found Auction**, she hosts the annual clearance where Kevin buys a humming thermos belonging to [[blackwood:reapers-mother|the Reaper's Mother]]." },
+  ]);
+  add("blackwood:printer", [
+    { h: "Sentience & vendettas", b: "Mortality Services' office printer is sentient, deeply petty, and personally responsible for tray three jamming. It prints the daily collection list, screams when something impossible happens, refuses to print forms for people it dislikes, and puts [[blackwood:dot|Dot]] back on the list out of spite in **Out of Office**." },
+    { h: "Multiverse & One Star", b: "In **One Star**, a low rating reduces it to a broken typewriter. In **Kevin Slides · The Dead Letter Office**, an alternate version serves as the Judge at [[blackwood:hereafter-revenue-service|the Hereafter Revenue Service]], sentencing [[blackwood:kevin|Kevin]] and [[blackwood:kevina|Kevina]] for breathing." },
+  ]);
+  add("blackwood:announcer", [
+    { h: "Voice of Blackwood", b: "Heard across eighteen works through the campus speakers, the Announcer delivers Blackwood's cheerful public-service notices: weather forecasts with a thirty percent chance of possession or being scheduled (**Horsemen Chronicles**), cafeteria warnings (*please do not eat the menus; they remember*), and post-incident clean-up reminders." },
+  ]);
+  add("blackwood:mother", [
+    { h: "Family dynamics", b: "Centuries older than [[blackwood:grim-reaper|the Grim Reaper]] and [[blackwood:saffron|Saffron Bell]], Mother wields a casserole, one-finger typing, and devastatingly brief judgments (*INTERESTING*). In **Do Not Reply All**, she triggers a campus-wide email cascade over a large stapler and a hole punch. In **Out of Office**, she drags Death on her first holiday since 1880 and confiscates her phone." },
+  ]);
+  add("blackwood:poppy", [
+    { h: "Lux's circle", b: "Bright, acquisitive, and endlessly focused on lucky charms and ownership, Poppy wears a coat with better luck from one side. She owes [[blackwood:velvette|Velvette]] one wish from a lost first-year bet returned in **Finders Keepers**, and in **One Star** is shrunk to the size of a teacup for selling lucky bottle caps." },
+  ]);
+  add("blackwood:the-parcel", [
+    { h: "Origin & mechanics", b: "Posted in 1347 by [[blackwood:reapers-mother|the Reaper's Mother]] and entrusted to [[blackwood:kevin|Kevin]] in **Kevin Slides**, the Parcel is a sentient cardboard box with a ten-minute countdown timer on its side. It refuses to speak unless someone says [[blackwood:please|please]], weeps condensation, and stitched [[blackwood:kevina|Kevina]] together from every Kevin who stopped to be polite." },
+  ]);
+
+  // Kitsune Originals core cast
+  add("kitsune:kitsu", [
+    { h: "Later journeys & legacy", b: "Across both the illustrated *Kitsu Delivers* manga chapters and the prose tales (*The Last Sleigh to Hollow Pine*, *The Lantern Courier*, *Winter Post*, *The Night Market Bookbinder*, *The Sleeper Train to Tsukimi*, *The Carnival of Nine Lanterns*), Kitsu serves as the quiet thread connecting the mountain towns. Whether climbing a closed pass in sideways snow to reach [[kitsune:bracken|Bracken]] or paying her fare on [[kitsune:platform-zero|Platform zero]] with a true story, she refuses to leave any letter in the dead-letter box." },
+  ]);
+  add("kitsune:pell", [
+    { h: "Craft & philosophy", b: "At her stall under the stone bridge in [[kitsune:the-night-market|the night market of Low Fennel]], Pell cooks her own rice-flour paste, sews with waxed linen thread, and uses her grandmother's tea-coloured bone folder. Her breadboard sign (*NO QUESTIONS ASKED ABOUT WHAT YOU SPILLED ON THEM*) invites every damaged book, because she believes a book's stains and pressed-back spines are part of what it remembers." },
+  ]);
+  add("kitsune:odo", [
+    { h: "Forty years of attention", b: "In [[kitsune:saltwick|Saltwick]], Odo Finch maps fog paths, frost, and a corner by the fish market that has drizzled for 140 years. His [[kitsune:silver-ink|silver ink]] is literally forty winters of noticing bottled, which he empties into the dark lighthouse to bring the fleet home through the Old Knot before passing the craft to [[kitsune:wren-finch|Wren]]." },
+  ]);
+
+  // Incarnate core cast
+  add("incarnate:calypso", [
+    { h: "Philosophy & appetites", b: "Calypso calls herself the Siren Queen and treats cosmic predation with the breezy confidence of a cheer captain (*zero guilt, bestie*). She feeds on what people want — taking off their metaphorical heavy backpacks with [[incarnate:calypso-song|her song]] — from 1890 Geneva (**Finishing School**) to Camp Pinehaven (**Summer Camp**), a Caribbean cruise (**All-Inclusive**), Ohio (**Book One**), and [[incarnate:halcyon|Halcyon, Illinois]] (**Main Character, Uncut**)." },
+    { h: "Aftermath & Pelagia", b: "In **Leftovers** she lies on the floor of [[incarnate:the-nursery|the Nursery]] with a bent crown; in **Last Slice** she eats every last want; in **Afterparty** she sits in the post-story dark until a 24-hour diner flickers on with [[incarnate:marge|Marge]]. In **Book Two: The Salt and the Seam**, her hollowed remnant washes up in the tidal cellar beneath [[incarnate:glass-shoals|the Glass Shoals Lighthouse]], whispering *that's mine* to an empty glass jar." },
+  ]);
+  add("incarnate:himo", [
+    { h: "Plans A, B, and C", b: "Himo engineered [[incarnate:corruption-027|Corruption-027]] to end the gods and created the demons of [[incarnate:the-nursery|the Nursery]], including [[incarnate:eri|Eri]] as her ninth experiment. When Plan A failed, Plan B manufactured grief around [[incarnate:ena|Ena]]'s Sunday-pancake family (**Plan B**). Her notebook on the old highway (**Margin Notes**) holds the editable page of the prophecy, and she waits at the bottom of everything with Plan C (**Main Character, Uncut**)." },
+  ]);
+  add("incarnate:mark", [
+    { h: "Descent & Pelagia", b: "After [[incarnate:raven|Raven]] pulls [[incarnate:calypso|Calypso]]'s song out of him in **Book One**, Mark secretly keeps one shard of it (**Remade**, **Static**), using it \"only for good things\" on a bully, his father [[incarnate:ray|Ray]], and [[incarnate:brad|Brad]]. In **Book Two: The Salt and the Seam**, Mark lives at [[incarnate:glass-shoals|the Glass Shoals Lighthouse]] tending low-tide mussel nets in a salt-stiffened leather jacket, sitting on wet basalt steps with [[incarnate:ena|Ena]] to face the shame of missing the hum." },
+  ]);
+  add("incarnate:raven", [
+    { h: "Knowledge & survival", b: "The goth-punk loner who warns [[incarnate:mark|Mark]] and [[incarnate:brad|Brad]] away from [[incarnate:the-tanner-barn|the Tanner barn]]. In **Chalk**, she wakes to notes in her own handwriting about a boy she cannot remember and visits [[incarnate:devon|Devon Krause]] in the psych ward. On [[incarnate:pelagia|Pelagia]] (**Book Two**), she keeps the Glass Shoals Lighthouse dry above the high-water mark, recognizing Ena's [[incarnate:hemp-ledger|hemp ledger]] as the same survival craft as her own forearm charcoal notes." },
+  ]);
+
+  // Backrooms core cast
+  add("backrooms:duke", [
+    { h: "Stall 44 & the ledger", b: "Operating out of filing cabinets on Level 1 in his red-and-teal Hawaiian shirt, gold canine tooth, and three mismatched Rolexes, Duke runs [[backrooms:bntg|the B.N.T.G.]] economy alongside [[backrooms:vance|Quartermaster Vance]]. His ledger (**Inventory**) records Almond Water, Firesalt, Smiler teeth, red-pen Skin-Stealer introductions, and the frosting pages revealing that [[backrooms:level-keys|Level Keys]] are made from calcified human nostalgia." },
+  ]);
+  add("backrooms:hays", [
+    { h: "Command of Base Beta", b: "Fifty-something M.E.G. officer with an eye patch, two missing fingers on his left hand, and a Deathmoth-silk-patched jacket. In **Base Beta** and **Episode Two: The Three Moons Initiative**, Hays and [[backrooms:okonkwo|Medic Okonkwo]] hold the Level 11 bank vault against both the Level Fun =) Host and [[backrooms:sterling|Director Sterling]]'s Followers of Jerry." },
+  ]);
+  add("backrooms:jonah", [
+    { h: "Survival & Level 6.1", b: "Sold to [[backrooms:duke|Duke]] by [[backrooms:mae|Mae]] for three flasks of Almond Water, Starbucks barista Jonah Reyes survives [[backrooms:level-fun|Level Fun =)]] by repeating his own name aloud every morning before the cake can erase it (**Party Favor**). In **Episode Two**, he leads thirty captives out with a Partypooper acoustic rig and stays to run the front register at [[backrooms:the-snackrooms|Level 6.1 (The Snackrooms)]] so every newcomer gets free Almond Water and keeps their name." },
+  ]);
+
+  // Cinderbell, Bureau, Dreadco, Midnight Switchboard leads
+  add("cinderbell:sera", [
+    { h: "Arc across Books 1–8", b: "From stepping behind Oakhaven Public High's mop sink for an Archive Clerk job (**Book 1**) to raiding the flooded Salt-Glass Vault (**Book 2**), unlocking [[cinderbell:seventh-bell|the Seventh Bell]] (**Book 3**), defending her tether against [[cinderbell:lyra|Lyra Thorne]] (**Book 4**), rewriting an Unwritten Pact (**Book 5**), graduating (**Book 6**), and running the Surface & Cavern Exchange Desk (**Book 7**), Sera transforms Cinderbell Academy from a debt-trap into a shared bridge." },
+  ]);
+  add("cinderbell:vesper", [
+    { h: "Arc across Books 1–8", b: "Bound to [[cinderbell:sera|Sera]] by Line Seven in gold ink, Vesper stands beside her against his own estranged sister [[cinderbell:lyra|Lyra Thorne]] and [[cinderbell:ash-council|the Ash Council]] Auditors, co-founding the Surface & Cavern Exchange Desk beneath Oakhaven High in **Book 7**." },
+  ]);
+  add("bureau:merrit", [
+    { h: "Method & cases", b: "Across fifteen cases in [[bureau:brask|Brask]] and [[kitsune:hollow-pine|Hollow Pine]], Merrit Loop handles temporal anomalies with triplicate forms, a cup of tea per crisis, and his senior partner [[bureau:chesney|Chesney]]. He returns a missing civic minute from a jar, files spare Tuesdays under *When, Rear*, validates a 42-year-old ticket to [[kitsune:moonwake-bay|Moonwake Bay]], and even calls [[midnight-switchboard:nora|Nora]] on the `800-0000` line in **Wake-Up Call**." },
+  ]);
+  add("dreadco:colly", [
+    { h: "Reform of Dreadco", b: "Paired with [[dreadco:draft|Draft]] during onboarding, Colly Vetch quietly transforms Dreadco from a scream-billing empire into a neighborhood utility: his district logs zero screams per annum, he props the bronze lobby doors open for three hundred citizens of [[dreadco:gloam|Gloam]] (**The Open House**), and he nails a wooden suggestion box beside the elevator (**The Suggestion Box**)." },
+  ]);
+  add("midnight-switchboard:nora", [
+    { h: "The B2 watch", b: "Starting on Board 4 in **Dead Line**, Nora answers a call from [[kitsune:platform-zero|Platform Zero]], hears her own future voice on [[midnight-switchboard:trunk-19|Trunk 19]], descends to B2's 1974 hold queue (**Hold Music**), inherits the 1978 directory and forty-eight-year watch from her great-aunt [[midnight-switchboard:n-harper|N. Harper]] (**Extension Zero**), and clears calls across decades — including a 1971 Brask call, an Elm Street party line, a call from [[bureau:merrit|Merrit Loop]], and crossed wires between [[dreadco:arthur-bell|Arthur Bell]] and [[kitsune:gulls-reach|Gull's Reach]]." },
+  ]);
+}
+
+// ---------- v120: Calypso Series + 3 Kitsune Stories + Remaining Deep Character Bio Expansions ----------
+{
+  SERIES_LORE.calypso = {
+    tagline: "Cheer captain, homecoming court, and a cosmic hunger older than the planet's crust — now with her own shelf.",
+    sections: [
+      { h: "Overview", b: "**Calypso** collects standalone stories following [[calypso:calypso|Calypso]] (the Siren Queen of [[incarnate:calypso|Incarnate]]) at [[calypso:westfield-high|Westfield High]] and along her road trip east in *Main Character, Uncut*." },
+    ],
+  };
+  Object.assign(CHARACTERS, {
+    "calypso:calypso": { title: "Calypso", aka: ["The Siren Queen"], role: "Cosmic hunger; Westfield transfer", firstIn: "cal-talent-show", sections: [
+      { h: "Who she is", b: "The same cosmic hunger from [[incarnate:calypso|Incarnate]]: at [[calypso:westfield-high|Westfield High]], she hums for twelve seconds at the fall talent show and sweeps First Place, Best Vocal, and Most Inspirational without an instrument (**Calypso: Talent Show**). During *Uncut*'s road trip east, she checks into a roadside Marriott for free truffle fries and eats a wedding-weekend nervous breakdown straight through the keyhole of Suite 414 (**Calypso: Room Service**)." },
+    ] },
+    "kitsune:bram": { title: "Bram", role: "Mapmaker of Saltwick", home: "Saltwick", firstIn: "orig-mapmaker-lost-streets", sections: [{ h: "Who he is", b: "Lives in the harbour city of [[kitsune:saltwick|Saltwick]], where alleys that go unwalked for ten years fold themselves out of sight, until an old woman returns with a brass key for Plum Stairs." }] },
+  });
+  CONCEPTS.push(
+    { id: "calypso:westfield-high", kind: "place", title: "Westfield High", body: "Calypso's new high school after Ohio, where she wins the fall talent show with twelve seconds of humming (**Calypso: Talent Show**) and teaches [[incarnate:mark|Mark]] the rules (**Main Character, Encore**)." },
+  );
+  TIMELINES.calypso = [
+    ["First week at Westfield", "cal-talent-show", "Calypso hums for twelve seconds at the fall talent show and wins three awards."],
+    ["On the road east", "cal-room-service", "Calypso checks into a roadside Marriott and eats a nervous breakdown through Suite 414's keyhole."],
+  ];
+  Object.assign(WORK_LORE, {
+    "orig-mapmaker-lost-streets": { sections: [{ h: "Story guide", b: "In [[kitsune:saltwick|Saltwick]], alleys unwalked for ten years fold out of sight until an old woman returns with a brass key for Plum Stairs (**Bram**)." }] },
+    "orig-greenhouse-forgotten-seeds": { sections: [{ h: "Story guide", b: "Behind a disused railway embankment, an old porter plants whatever falls out of unclaimed coat pockets until dust from a 1910 steamer trunk sprouts toward the tracks." }] },
+    "orig-violin-repairman": { sections: [{ h: "Story guide", b: "Above the fishmonger's on Moonwake Quay, a repairman teaches his apprentice that every cracked violin keeps the last note its owner was too shy to play." }] },
+    "cal-talent-show": { sections: [{ h: "Story guide", b: "[[calypso:calypso|Calypso]]'s first week at [[calypso:westfield-high|Westfield High]]: twelve seconds of humming wins First Place, Best Vocal, and Most Inspirational." }] },
+    "cal-room-service": { sections: [{ h: "Story guide", b: "During *Uncut*'s road trip east, [[calypso:calypso|Calypso]] checks into a roadside Marriott for truffle fries and eats a wedding-weekend nervous breakdown through Suite 414's keyhole." }] },
+  });
+
+  // Deep multi-section bio expansions for remaining major characters
+  const add = (id, sections) => { if (CHARACTERS[id]) CHARACTERS[id].sections.push(...sections); };
+  add("blackwood:lux", [
+    { h: "Season 2 & Specials", b: "In Season 2 she spars with [[blackwood:luna|Luna Voss]] on [[blackwood:rating-app|the Student Union Rating App]] (**One Star**), endures [[blackwood:retrospect-express|the Retrospect Express]] (**Last Stop Rewrite**), and wakes from [[blackwood:the-lattice|the Lattice]] in **A Chair for You** demanding to know what the Ark has done to her school. In **Mandatory Gratitude**, she locks institutional oversight in the coatroom; in **The Darwin Awards**, she celebrates campus mortality as tuition justification." },
+  ]);
+  add("blackwood:velvette", [
+    { h: "Season 2 & Marriage", b: "Across Season 2 she survives **Last Stop Rewrite**, says *please* just to hold [[blackwood:scythe|the Scythe]] in **Out of Office**, and threatens anyone docking her star rating over a dirty spoon in **One Star**. In **Nine Courses**, she defeats [[blackwood:marguerite-ashdown|Dean Ashdown]]'s poisoned dinner and accepts [[blackwood:lux|Lux]]'s ring set with [[blackwood:gerald|Gerald]], marrying her at [[blackwood:hells-peak-estates|Hell's Peak Estates]] (**Sasha: Fine Print**)." },
+  ]);
+  add("blackwood:kevin", [
+    { h: "Later Specials & Orientation", b: "In **Mandatory Orientation**, Kevin leads Group B up [[blackwood:east-stairwell|the East Stairwell]] armed with a granola bar. In **Extra Credit**, he turns in a napkin drawing of his emotional support raccoon Greg before helping [[blackwood:luna|Luna]] extract a dented trombone's regret. In **Alumni Weekend**, he puts cursed Necromancy dry ice in the punch bowl; in **Finals Week at Mortality Services**, he performs CPR on [[blackwood:gary|Gary]]; in **Snow Day**, he puts an 1882 blizzard spirit inside [[blackwood:snowman|Greg Junior]]." },
+  ]);
+  add("blackwood:sasha", [
+    { h: "Season 1 & 2 Legal Mastery", b: "Sasha weaponizes fine print across every crisis: she finds the loophole in [[blackwood:lost-and-found|Lost and Found]] bylaws (**Finders Keepers**), footnote thirty-one in **Still Accredited**, Article Nineteen in **One Star**, and signs permission slips as [[blackwood:lux|Lux]] and [[blackwood:velvette|Velvette]]'s guardian on **Parents' Night**." },
+  ]);
+  add("blackwood:saffron", [
+    { h: "Culinary Thaumaturgy", b: "Running Saffron's Suppers from [[blackwood:culinary-annex|the Culinary Annex]] alongside [[blackwood:mother-furnace|Mother Furnace]] and [[blackwood:ignatius|Ignatius]], she puts the East Stairwell to sleep with one trolley of food in **Still Accredited**, welcomes her 17th-century husband [[blackwood:lorenzo|Lorenzo]] back from Lost and Found in **Finders Keepers**, and drinks nine piña coladas on holiday in **Out of Office**." },
+  ]);
+  add("blackwood:kevina", [
+    { h: "Partnership with Kevin", b: "Stitched together by [[blackwood:the-parcel|the Parcel]] from every Kevin who stopped to say [[blackwood:please|please]], Kevina carries a mop, eats in [[blackwood:the-reapers-kitchen|the Reaper's kitchen]], stands trial at [[blackwood:hereafter-revenue-service|the Hereafter Revenue Service]], and earns promotion to co-courier before stepping through STAFF ONLY at the end of **Forwarding Address**." },
+  ]);
+  add("blackwood:pike", [
+    { h: "Campus Police & Betting Pools", b: "At thirty-five, Officer Gavin Pike tracks survival odds across finals week, East Stairwell casualties, and whether [[blackwood:yuki|Yuki]] can become Death — keeping a fourth column on [[blackwood:watch-office|the watch office]] whiteboard and tearing up a slip only once." },
+  ]);
+  add("blackwood:drake", [
+    { h: "Surveillance & Odds", b: "At thirty-one, Officer Lena Drake monitors campus camera feeds from [[blackwood:watch-office|the watch office]], keeps [[blackwood:pike|Pike]]'s pools honest, and quietly backs [[blackwood:riggs|Officer Riggs]] at six to one." },
+  ]);
+  add("blackwood:dot", [
+    { h: "The Do Not Collect Legend", b: "Working thirty-one years of night shifts at a desert gas station in Nowhere, Nevada-ish, Dot charges everyone full price — including a man made of bees, a vampire wanting a receipt, and Death herself. In **Out of Office**, [[blackwood:printer|the Printer]] spitefully puts her back on the collection list, only for the order to be overturned." },
+  ]);
+  add("incarnate:brad", [
+    { h: "Aftermath & Pelagia", b: "After eleven days trapped behind his own face following [[incarnate:mark|Mark]]'s death (**Best Friends**), Brad survives to reach [[incarnate:pelagia|Pelagia]] in **Book Two: The Salt and the Seam**, living at [[incarnate:glass-shoals|the Glass Shoals Lighthouse]] with Mark and Ray and still steadying his jaw with two fingers before answering questions." },
+  ]);
+  add("incarnate:juniper", [
+    { h: "Halcyon & Pelagia", b: "After burning [[incarnate:calypso|Calypso]]'s name 912 times and stepping off the bus in **Mermaid** with seven black candles to wake [[incarnate:halcyon|Halcyon]], Juniper survives to reach [[incarnate:pelagia|Pelagia]] (**Book Two**), walking the chalk-warded sea-wall at [[incarnate:glass-shoals|the Glass Shoals Lighthouse]] alongside [[incarnate:kio-soldier|Kio]]." },
+  ]);
+  add("incarnate:ivy", [
+    { h: "Hall of Restoration to Pelagia", b: "As Undersecretary for Public Calm, Ivy Calder quietly holds eleven thousand agreement leashes (**Leash**), caring only about [[incarnate:juno|Juno Pell]]'s. After cutting all eleven thousand leashes in the collapse (**Book Two**), she lives at [[incarnate:leviathan-ribs|the Leviathan Rib-Station]] on Pelagia, speaking only in quiet questions so nobody can agree with her, still clutching Juno's rusted frog lunchbox." },
+  ]);
+  add("incarnate:dolly", [
+    { h: "From Glamour to Blindfold", b: "Once adored by forty thousand people through a single glance (**Adored**) with [[incarnate:vince|Vince]] running her pink schedule, Dolly Adore wears a triple-folded salt-cloth blindfold at [[incarnate:leviathan-ribs|the Leviathan Rib-Station]] on Pelagia (**Book Two**) so no stranger will ever lose forty years of their life loving her by accident." },
+  ]);
+  add("backrooms:mae", [
+    { h: "Origins & Episode Two", b: "After noclipping with [[backrooms:leo|Leo]] through an Ohio mall service elevator in 2018 and trading fresh noclippers to [[backrooms:duke|Duke]], Mae storms [[backrooms:bog-of-corbenic|the Bog of Corbenic]] for [[backrooms:kevin|Kevin]] (**Corbenic**). In **Episode Two: The Three Moons Initiative**, she confronts Leo over the Level 3 ladder, exposes Duke's frosting pages, and forges [[backrooms:kev|Kev]] a B.N.T.G. courier coat at [[backrooms:level-3999|Level 3999]] so both Kevins come home." },
+  ]);
+  add("backrooms:kevin", [
+    { h: "Drive out of Corbenic", b: "After falling out of a Denny's onto [[backrooms:level-0|Level 0]] with half a bag of Doritos, Kevin is stranded in [[backrooms:bog-of-corbenic|the Bog of Corbenic]]. In **Episode Two: The Three Moons Initiative**, he hotwires Mae's Hume coil into his 2008 Honda Civic with [[backrooms:the-knight|the Grail Knight]]'s help and drives through [[backrooms:level-37|Level 37]], [[backrooms:level-974|Level 974]], [[backrooms:level-404|Level 404]], and [[backrooms:the-blue-channel|the Blue Channel]] with [[backrooms:gat|GAT]] on the roof rack to reclaim his body at [[backrooms:level-3999|Level 3999]]." },
+  ]);
+  add("backrooms:leo", [
+    { h: "The Flock & Reconciliation", b: "Lost on Level 3 in 2018 and indoctrinated into [[backrooms:followers-of-jerry|the Followers of Jerry]] (**The Flock**), Leo confronts [[backrooms:mae|Mae]] at Stall 44 in **Episode Two: The Three Moons Initiative** and smashes the freezer jar of blue Jerry-fluid during the siege of Base Beta, choosing his real memories of his sister over painless erasure." },
+  ]);
+}
+
+// ---------- v121: Deep Bio Expansions for Remaining Core Leads & Supporting Cast ----------
+{
+  const add = (id, sections) => { if (CHARACTERS[id]) CHARACTERS[id].sections.push(...sections); };
+
+  add("blackwood:yuki", [
+    { h: "Later Specials & Daily Grind", b: "Across **Finals Week at Mortality Services**, **Alumni Weekend**, **Parents' Night**, **The Lost & Found Auction**, and **The Fire Drill**, Yuki remains the anchor holding Mortality Services together — proctoring practical exams while [[blackwood:kevin|Kevin]] performs CPR on [[blackwood:gary|Gary]], wrangling three centuries of alumni, and enduring Blackwood's baritone fire alarm." },
+  ]);
+  add("blackwood:grim-reaper", [
+    { h: "Later Specials & Office Culture", b: "In **Finals Week at Mortality Services**, **Alumni Weekend**, **Parents' Night**, **The Lost & Found Auction**, and **Snow Day**, the Reaper oversees Mortality Services' daily chaos — from Kevin bidding three dollars on her mother's humming thermos to dealing with an 1882 blizzard spirit inside a snowman." },
+  ]);
+  add("blackwood:madison", [
+    { h: "Specials & Legacy", b: "In **Mandatory Gratitude**, Madison beams over a tray of pumpkin-shaped cupcakes and celebrates mandatory attendance policies; in **The Darwin Awards**, she cheerfully asks if everyone gets a participation ribbon." },
+  ]);
+  add("blackwood:ena", [
+    { h: "Horsemen Chronicles Arc", b: "In **Horsemen Chronicles (Episodes 1–5)**, Ena travels with [[blackwood:lullaby|Lullaby]] and the Horsemen across Tokyo, bound to [[blackwood:conquest|Conquest]] by a bright gold thread. Confronted on [[blackwood:architect-tower|the Seventh Floor]] by [[blackwood:architect|the Architect]] over her Reset, she refuses to forgive it, frees [[blackwood:juno-pell|Juno Pell]]'s moth, and survives **Dead Air** with the four percent who voted to give her a chance." },
+  ]);
+  add("blackwood:famine", [
+    { h: "In the Campus Arc", b: "Between **Seconds**, **Still Accredited**, **Mandatory Gratitude**, and **The Hundred and Forty-Four** references, Famine's loyalty is consistently bought with food: she eats [[blackwood:saffron|Saffron]]'s bell commands out of the air, wakes a sleeping [[blackwood:east-stairwell|East Stairwell]] with one bare hand, and reveres [[blackwood:lunch-lady|the Lunch Lady]]." },
+  ]);
+  add("blackwood:war", [
+    { h: "In the Campus Arc", b: "Whether smashing through barricades of vending machines, fighting [[blackwood:lux|Lux]] for the title of Blackwood's Guardian, or ordering black coffee after [[blackwood:vexa|Vexa]] emails her into a café (**Do Not Reply All**), War treats every campus crisis as a welcome brawl." },
+  ]);
+  add("blackwood:conquest", [
+    { h: "In the Campus Arc", b: "Craving adoration above all else, Conquest plays cruel tricks over the campus PA in Episode 1, thrives in crowds, and brings the same disarming, dangerous empathy from Tokyo's fast-food freezer to Blackwood's Thanksgiving seating chart." },
+  ]);
+  add("blackwood:simone", [
+    { h: "Soul Possession", b: "During the Blackwood vs. Lakewood murder-football championship, Simone wheels a tray of glowing green sports drinks covered in warning labels down Lakewood's sideline, cheerfully insisting *Hydration is important!* while three linemen collapse from arsenic-induced organ failure." },
+  ]);
+  add("blackwood:simone-adeyemi-park", [
+    { h: "The Lattice & the Vote", b: "Having carried Meridian Station's thermal-engineering guilt for six hundred years, Simone faces [[blackwood:yuki|Yuki]] in **A Chair for You** and **What Do You Want**, watching [[blackwood:unicorn-girl|a ten-year-old in a unicorn onesie]] sew on her coat's missing button before the 104,000 sleepers vote to keep the Ark's warmth alive by choice." },
+  ]);
+  add("blackwood:sugar-rush", [
+    { h: "From Tokyo to Lakewood", b: "Across **Horsemen Chronicles**, **Soul Possession**, and **Kevin in Space**, Sugar Rush bridges Blackwood's anime prequel and campus comedy — trading her *FREE GUMMIES WITH EVERY ARREST* recovery van and candy necklaces for Lakewood cheerleading anthems and armoured candy-striped boots." },
+  ]);
+  add("blackwood:imani", [
+    { h: "Season 2", b: "Behind the counter at the Student Union café, Imani resists [[blackwood:luna|Luna Voss]]'s psionic nudges with a protective metal charm and heavy eyeliner, drawing Luna a perfect leaf in her coffee anyway." },
+  ]);
+  add("incarnate:ena", [
+    { h: "The System & Healing", b: "Across **Book One**, **Relapse**, **Sorry**, **Prophecy**, **Last Slice**, and **Book Two: The Salt and the Seam**, Ena's journey moves from carrying a secret mint tin of corruption shards alone to achieving co-consciousness with [[incarnate:harumi|Harumi]], [[incarnate:sunny|Sunny]], and [[incarnate:kio-soldier|Kio]] through [[incarnate:hemp-ledger|the hemp-bound salt ledger]], sealing the abyssal fault on [[incarnate:pelagia|Pelagia]] beside [[incarnate:eri|Eri]]." },
+  ]);
+  add("incarnate:eri", [
+    { h: "From Vasselgrave to Pelagia", b: "After surviving [[incarnate:himo|Himo]]'s ninth experiment, Vasselgrave's cellar ([[incarnate:lute|Lute]]), and [[incarnate:siren|Siren]] stealing her body, Eri wears brine-stiffened leather gloves on [[incarnate:pelagia|Pelagia]] so she never slips into a mind by reflex, grounding each of [[incarnate:ena|Ena]]'s four alters and hauling Ena out of the collapsing basalt trench." },
+  ]);
+  add("incarnate:kaina", [
+    { h: "The First Shot & Aftermath", b: "Anti-god of endings who fired the shot at [[incarnate:the-seam|the Seam]] ten thousand years before Ena; she survives into **Book Two: The Salt and the Seam**, sitting by the driftwood fire at [[incarnate:teodor|Teodor]]'s Hermitage above Pelagia's abyssal trench alongside [[incarnate:cosmi|Cosmi]]." },
+  ]);
+  add("incarnate:harumi", [
+    { h: "Role in Ena's System", b: "Fierce, profane, and fiercely protective, Harumi holds the trauma of Tim's knife, [[incarnate:dov|Dov]] at the laundromat, and [[incarnate:chimera|Chimera]] on the highway, fighting brine-hounds beside [[incarnate:pia|Pia]] at [[incarnate:drift-weir|the Drift-Weir]] before weeping openly at Tim's stone statue." },
+  ]);
+  add("incarnate:sunny", [
+    { h: "Role in Ena's System", b: "Seven years old and anchored to the Sunday before [[incarnate:himo|Himo]] climbed through the kitchen window, Sunny counts in twos and sevens, hums her mother Asa's river song, and reaches [[incarnate:famine|Famine]] in the volcanic sea-cave with a peeled salt-orange." },
+  ]);
+  add("incarnate:kio-soldier", [
+    { h: "Role in Ena's System", b: "The tactical gatekeeper forged in the Nursery corridors and First War trenches, fronting during extreme pain or cold-water immersion, speaking in three-word tactical reports or old Anti-tongue, and walking the chalk-warded sea-wall with [[incarnate:juniper|Juniper Vance]]." },
+  ]);
+  add("backrooms:kev", [
+    { h: "Columbus to Level 3999", b: "Passing as Kevin on Sundays with Mountain Dew, a Switch controller, a B+ in Intro to Python at Columbus State, and deep care for Denise at Kroger, Kev earns his own forged B.N.T.G. courier coat and student ID at [[backrooms:level-3999|Level 3999]] so both he and [[backrooms:kevin|Real Kevin]] have a seat at Denny's." },
+  ]);
+  add("backrooms:gat", [
+    { h: "Role in Episode Two", b: "In **Episode Two: The Three Moons Initiative**, GAT rides on the roof rack of [[backrooms:kevin|Kevin]]'s Hume-wired 2008 Honda Civic across [[backrooms:the-blue-channel|the Blue Channel]] into [[backrooms:level-11|Level 11]], popping Level Fun balloons with needle-thin shadow-whiskers." },
+  ]);
+  add("backrooms:sterling", [
+    { h: "Role in Episode Two", b: "Wheelchair-bound after Site-19, Director Sterling leads an extraction team and [[backrooms:followers-of-jerry|the Followers of Jerry]] to Summit Street and [[backrooms:level-11|Level 11]] to preserve the Foundation's 8.9-million-person pressure valve before his operation is broken at [[backrooms:level-3999|Level 3999]]." },
+  ]);
+}
+
+// ---------- v122: 3 Kitsune Stories & 3 Calypso Stories (201 Works Total) ----------
+{
+  Object.assign(CHARACTERS, {
+    "calypso:morales": { title: "Vice Principal Morales", role: "Westfield High administrator", home: "Westfield High", firstIn: "cal-detention", sections: [{ h: "Who they are", b: "Supervises Saturday detention in Room 104 at [[calypso:westfield-high|Westfield High]], only for [[calypso:calypso|Calypso]] to turn the room into a quiet manicure circle and walk out with Exemplary Citizenship." }] },
+  });
+
+  if (CHARACTERS["calypso:calypso"]) {
+    CHARACTERS["calypso:calypso"].sections.push({ h: "Detention, Book Club & Thrift Store", b: "At [[calypso:westfield-high|Westfield High]], she turns [[calypso:morales|Vice Principal Morales]]'s Saturday detention into a manicure circle (**Detention**) and crashes her host mom's Thursday night book club for baked brie, resetting six suburban marriages before dessert (**Book Club**). On the road through Effingham, she stops at Betty's Attic Resale for a snapped heel and eats forty years of estate-sale nostalgia out of a green velvet jewelry box (**Thrift Store**)." });
+  }
+
+  TIMELINES.calypso?.push(
+    ["Saturday detention", "cal-detention", "Calypso turns Room 104 into a quiet manicure circle and earns Exemplary Citizenship."],
+    ["Thursday night", "cal-book-club", "Calypso attends her host mom's book club for baked brie and resets six suburban marriages."],
+    ["In Effingham", "cal-thrift-store", "Calypso stops at Betty's Attic Resale and eats forty years of estate-sale nostalgia from a green velvet jewelry box."],
+  );
+
+  Object.assign(WORK_LORE, {
+    "orig-paper-boats": { sections: [{ h: "Story guide", b: "At Shingle Point, a retired lighthouse keeper folds unmailed letters into beeswaxed paper boats and launches them at dusk until twelve tack back up the beach with replies." }] },
+    "orig-umbrella-mender": { sections: [{ h: "Story guide", b: "In the rainy upper quarter of [[kitsune:moonwake-bay|Moonwake]], an umbrella mender's daughter learns that every broken rib keeps the last conversation spoken beneath its canopy." }] },
+    "orig-night-ferry": { sections: [{ h: "Story guide", b: "When the foghorn on Cedar Point blows twice after midnight, a white foot-ferry with one green lantern carries passengers who left something unsaid on the mainland." }] },
+    "cal-detention": { sections: [{ h: "Story guide", b: "Sent to Saturday detention in Room 104 by [[calypso:morales|Vice Principal Morales]], [[calypso:calypso|Calypso]] turns it into a manicure circle and earns Exemplary Citizenship." }] },
+    "cal-book-club": { sections: [{ h: "Story guide", b: "[[calypso:calypso|Calypso]] tags along to her host mom's Thursday night book club for baked brie, skips the book, and resets six suburban marriages before dessert." }] },
+    "cal-thrift-store": { sections: [{ h: "Story guide", b: "When her heel snaps in Effingham, [[calypso:calypso|Calypso]] visits Betty's Attic Resale and eats forty years of estate-sale nostalgia from a green velvet jewelry box." }] },
+  });
+}

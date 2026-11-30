@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bellSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b263b"/>
+      <stop offset=".6" stop-color="#2b3a55"/>
+      <stop offset="1" stop-color="#101826"/>
+    </linearGradient>
+    <radialGradient id="brassGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe19c" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffe19c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bellSky)"/>
+  <circle cx="300" cy="340" r="210" fill="url(#brassGlow)"/>
+  <path d="M 150 560 L 150 280 Q 150 150 300 150 Q 450 150 450 280 L 450 560 Z" fill="#141e30" stroke="#7d95b5" stroke-width="5"/>
+  <circle cx="300" cy="340" r="95" fill="none" stroke="#d4a359" stroke-width="10"/>
+  <circle cx="300" cy="340" r="65" fill="none" stroke="#f0ca86" stroke-width="4" stroke-dasharray="14 10"/>
+  <circle cx="300" cy="340" r="22" fill="#d4a359"/>
+  <g fill="#eef5ff" opacity=".8">
+    <circle cx="195" cy="240" r="3"/><circle cx="240" cy="200" r="2.5"/><circle cx="370" cy="220" r="3.5"/>
+    <circle cx="410" cy="285" r="2.5"/><circle cx="185" cy="430" r="3"/><circle cx="405" cy="445" r="3"/>
+    <circle cx="265" cy="490" r="2.5"/><circle cx="345" cy="510" r="3.5"/>
+  </g>
+  <rect x="30" y="640" width="540" height="200" fill="#f5efe2" stroke="#101826" stroke-width="6"/>
+  <text x="50" y="705" font-size="42" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#141e30"><tspan x="50" dy="0">The Clockwork</tspan><tspan x="50" dy="46">Choir</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#9e6d24" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

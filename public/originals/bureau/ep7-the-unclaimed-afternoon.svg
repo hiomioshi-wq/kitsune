@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="buBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221c16"/><stop offset=".6" stop-color="#30251b"/><stop offset="1" stop-color="#14100c"/>
+    </linearGradient>
+    <radialGradient id="octGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd57e" stop-opacity=".75"/><stop offset="1" stop-color="#ffd57e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#buBg)"/>
+  <circle cx="300" cy="480" r="190" fill="url(#octGlow)"/>
+  <rect x="170" y="445" width="260" height="150" rx="12" fill="#8c6239" stroke="#e2c088" stroke-width="5"/>
+  <path d="M 162 445 L 438 445 L 425 415 L 175 415 Z" fill="#a67848" stroke="#e2c088" stroke-width="4"/>
+  <path d="M 275 445 L 325 445 L 320 475 L 280 475 Z" fill="#d4a359"/>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#e2c088" letter-spacing="5">THE BUREAU OF SMALL DELAYS</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ffd57e" letter-spacing="4">EPISODE SEVEN</text>
+  <text x="300" y="275" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2"><tspan x="300" dy="0">The Unclaimed</tspan><tspan x="300" dy="50">Afternoon</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#e2c088" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

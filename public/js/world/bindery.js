@@ -28,6 +28,11 @@ const ORDERS = [
   { title: "Madison's Burn-Book (Redacted)", cover: "rose", paper: "cream", thread: "silk", blurb: "Smells faintly of cupcake frosting and freshman orientation." },
   { title: "Meridian Thermal Logs · Day 400", cover: "ochre", paper: "blue", thread: "linen", blurb: "Nine hundred and sixty thousand entries, stitched for Sector 4." },
   { title: "The Elysian Sea Atlas", cover: "moss", paper: "blue", thread: "silk", blurb: "Twelve uncharted atolls, mapped in waterproof blue ink." },
+  { title: "The Unwritten Pact Ledger", cover: "rose", paper: "cream", thread: "silk", blurb: "Cinderbell Academy's Seventh Spire wants Line Seven bound in gold-proof linen." },
+  { title: "The Register of Extinct Colors", cover: "indigo", paper: "white", thread: "silk", blurb: "1,042 hues—311 extinct, including Glacier Milk and Passenger Rose—kept by Senna's house." },
+  { title: "Board 4 Night Logbook", cover: "ochre", paper: "blue", thread: "linen", blurb: "Nora's graveyard-shift telephone logs for Trunk 19 and Platform Zero." },
+  { title: "Moth Radio: Next Week's Schedule", cover: "moss", paper: "cream", thread: "linen", blurb: "Tilda's ridge relay transcripts, dated seven days ahead of publication." },
+  { title: "The Cradle Bay Almanac", cover: "indigo", paper: "blue", thread: "linen", blurb: "Tarred canvas, pages the size of a door, written in storm-water and soot ink." },
 ];
 const dayNum = (d = today()) => Math.floor(Date.parse(d) / 86400000);
 

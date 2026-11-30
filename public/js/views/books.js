@@ -622,8 +622,9 @@ async function renderTextbooks(view, q0) {
 // ---------- Kitsune Originals and the free classics starter shelf ----------
 async function renderFree(view, target = "") {
   setCrumbs([["Books", "books"], ["Originals & free", ""]]);
-  const { ORIGINALS, CLASSICS, SERIES, addOriginal, addClassic, addSeriesItem, itemOut, daysUntilOut } = await import("../originals.js");
+  const { ORIGINALS, CLASSICS, SERIES, CREATOR_THEMES, buildCreatorCoverSvg, creatorCoverDataUrl, getCreatorOriginals, publishCreatorOriginal, removeCreatorOriginal, addOriginal, addClassic, addSeriesItem, itemOut, daysUntilOut } = await import("../originals.js");
   const kids = (await import("../profiles.js")).isKids();
+  const creatorWorks = (await getCreatorOriginals()).filter((x) => !(kids && x.mature));
   const outDate = (e) => !e.release ? "" : new Date(e.release).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const series = SERIES.filter((x) => !(kids && x.mature));
   const total = CLASSICS.reduce((a, [, l]) => a + l.length, 0);
@@ -653,7 +654,61 @@ async function renderFree(view, target = "") {
     <section class="section orig-hero"><div class="orig-hero-art"><img src="/originals/kitsu-delivers-1/000.svg" alt="Kitsu Delivers cover"></div>
       <div><p class="eyebrow">Kitsune Originals</p><h2 class="h1" style="margin:4px 0 10px">Made for Kitsune</h2>
         <p class="lede" style="margin:0 0 16px">Original short stories and manga written and drawn for this app. They come with Kitsune, work offline, and are free to share under Creative Commons BY 4.0.</p>
-        <div class="linkgrid"><button class="btn btn-accent" type="button" data-orig="orig-kitsu-1">${icon("book")}Read Kitsu Delivers</button><button class="btn btn-on-dark" type="button" id="fr-orig-all">${icon("plus")}Add all originals</button><a class="btn btn-on-dark" href="#lore">${icon("list")}Originals wiki</a></div></div></section>
+        <div class="linkgrid"><button class="btn btn-accent" type="button" data-orig="orig-kitsu-1">${icon("book")}Read Kitsu Delivers</button><button class="btn btn-on-dark" type="button" id="fr-orig-all">${icon("plus")}Add all originals</button><button class="btn btn-on-dark" type="button" id="fr-creator-btn">${icon("edit")}Creator Program</button><a class="btn btn-on-dark" href="#lore">${icon("list")}Originals wiki</a></div></div></section>
+    <section class="section" id="creator-program" style="padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)">
+      <div class="section-head" style="align-items:flex-start;gap:12px">
+        <div>
+          <p class="eyebrow" style="margin:0">Kitsune Creator Program</p>
+          <h2 class="h2" style="margin:4px 0 4px">Write &amp; Publish Your Own Original</h2>
+          <p class="muted" style="margin:0;font-size:13.5px">Publish standalone short stories or new episodes for any Kitsune series straight to your offline library with an auto-generated cover, or export a `.txt` + `.svg` submission kit.</p>
+        </div>
+        <button class="btn btn-accent" type="button" id="cp-toggle">${icon("plus")}New Original</button>
+      </div>
+      ${creatorWorks.length ? `<div class="orig-grid" style="margin-top:14px">${creatorWorks.map((c) => `<div class="orig-card" style="position:relative">
+        <button type="button" data-cp-open="${esc(c.id)}" style="display:flex;gap:12px;align-items:flex-start;background:none;border:0;color:inherit;text-align:left;padding:0;width:100%;cursor:pointer">
+          <img src="${c.cover}" alt="" loading="lazy">
+          <span><span class="eyebrow">${esc(c.seriesTitle || "Creator Original")} · ${c.minutes} min</span><strong>${esc(c.title)}</strong><span class="muted">${esc(c.blurb)}</span>
+          <span class="pill">By ${esc(c.author)}</span></span>
+        </button>
+        <button type="button" class="link-btn" data-cp-edit="${esc(c.id)}" title="Edit creator original" style="position:absolute;top:8px;right:34px;font-size:12px;opacity:.75">Edit</button>
+        <button type="button" class="link-btn" data-cp-del="${esc(c.id)}" title="Remove creator original" style="position:absolute;top:8px;right:10px;font-size:12px;opacity:.7">✕</button>
+      </div>`).join("")}</div>` : `<p class="muted" style="margin:12px 0 0;font-size:13px">No creator originals published yet. Click <strong>New Original</strong> to write your first story.</p>`}
+      <form id="cp-studio" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px;align-items:start">
+        <div style="display:grid;gap:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label style="display:grid;gap:4px;font-size:12.5px">Title *<input class="in" id="cp-title" type="text" placeholder="e.g. Calypso: Detention" required></label>
+            <label style="display:grid;gap:4px;font-size:12.5px">Pen Name<input class="in" id="cp-author" type="text" placeholder="Your name or handle" value="Kitsune Creator"></label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <label style="display:grid;gap:4px;font-size:12.5px">Series (optional)<select class="in" id="cp-series"><option value="">Standalone Original</option>${series.map((x) => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join("")}</select></label>
+            <label style="display:grid;gap:4px;font-size:12.5px">Cover Theme<select class="in" id="cp-theme">${Object.entries(CREATOR_THEMES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("")}</select></label>
+            <label style="display:grid;gap:4px;font-size:12.5px">License<select class="in" id="cp-license"><option value="Creative Commons Attribution 4.0 (CC BY 4.0)">CC BY 4.0 (Shareable)</option><option value="© the author. All rights reserved.">All Rights Reserved</option></select></label>
+          </div>
+          <label style="display:grid;gap:4px;font-size:12.5px">Blurb<input class="in" id="cp-blurb" type="text" placeholder="One-sentence hook for the Originals shelf"></label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px">
+            <span class="muted">Templates:</span>
+            <button class="btn btn-ghost" type="button" data-cp-tpl="calypso" style="padding:4px 9px;font-size:12px">Calypso Voice</button>
+            <button class="btn btn-ghost" type="button" data-cp-tpl="blackwood" style="padding:4px 9px;font-size:12px">Blackwood Script</button>
+            <button class="btn btn-ghost" type="button" data-cp-tpl="bureau" style="padding:4px 9px;font-size:12px">Bureau Memo</button>
+            <label class="btn btn-ghost" style="padding:4px 9px;font-size:12px;cursor:pointer">Import .txt<input id="cp-import" type="file" accept=".txt,.md,text/plain" hidden></label>
+            <span class="muted" id="cp-stats" style="margin-left:auto">0 words · 1 min read</span>
+          </div>
+          <label style="display:grid;gap:4px;font-size:12.5px">Story / Script *<textarea class="in" id="cp-text" rows="8" placeholder="Write or paste your story here…" required style="resize:vertical;font-family:inherit;line-height:1.5"></textarea></label>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <label style="display:inline-flex;gap:6px;align-items:center;font-size:12.5px"><input type="checkbox" id="cp-mature"> Mature content (hide on Kids profiles)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-on-dark" type="button" id="cp-export">${icon("download")}Export .txt + .svg</button>
+              <button class="btn btn-accent" type="submit" id="cp-publish">${icon("plus")}Publish &amp; Read</button>
+            </div>
+          </div>
+          <p class="status" id="cp-status" style="margin:0"></p>
+        </div>
+        <div style="display:grid;gap:8px;justify-items:center">
+          <img id="cp-preview" src="${creatorCoverDataUrl({})}" alt="Cover preview" style="width:180px;height:270px;border-radius:10px;border:1px solid var(--line);object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.35)">
+          <span class="muted" style="font-size:11.5px;text-align:center">Live 600×900 SVG cover</span>
+        </div>
+      </form>
+    </section>
     <section class="section"><div class="orig-grid">${ORIGINALS.map((o) => `<button class="orig-card" type="button" data-orig="${o.id}">
       <img src="${o.cover}" alt="" loading="lazy"><span><span class="eyebrow">${o.type === "manga" ? "Manga" : "Short story"} · ${o.minutes} min</span><strong>${esc(o.title)}</strong><span class="muted">${esc(o.blurb)}</span>
       <span class="pill" data-have="${o.id}">${getItem(o.id) ? "In your library" : "Read free"}</span></span></button>`).join("")}</div></section>
@@ -723,9 +778,91 @@ async function renderFree(view, target = "") {
     }
     const g = e.target.closest("[data-gb]");
     if (g) { g.disabled = true; try { openItem(await addClassic(Number(g.dataset.gb), g.dataset.t)); } catch (err) { toast(err.message); } g.disabled = false; return; }
+    const cpo = e.target.closest("[data-cp-open]");
+    if (cpo) { const it = getItem(cpo.dataset.cpOpen); if (it) openItem(it); else toast("That creator original isn't in your library."); return; }
+    const cpe = e.target.closest("[data-cp-edit]");
+    if (cpe) {
+      const c = creatorWorks.find((x) => x.id === cpe.dataset.cpEdit), it = getItem(cpe.dataset.cpEdit);
+      if (c) {
+        cpStudio.hidden = false; cpStudio.dataset.editId = c.id;
+        cpTitle.value = c.title; cpAuthor.value = c.author; cpSeries.value = c.seriesId || "";
+        cpTheme.value = c.theme || "midnight"; $("#cp-license", view).value = c.license;
+        $("#cp-blurb", view).value = c.blurb || ""; $("#cp-mature", view).checked = !!c.mature;
+        cpText.value = it?.source?.text || ""; $("#cp-publish", view).textContent = "Update & Read";
+        updatePreview(); $("#creator-program", view)?.scrollIntoView({ behavior: "smooth", block: "start" }); cpTitle.focus();
+      }
+      return;
+    }
+    const cpd = e.target.closest("[data-cp-del]");
+    if (cpd) { await removeCreatorOriginal(cpd.dataset.cpDel); toast("Creator original removed."); return renderFree(view, target); }
     const sh = e.target.closest("[data-shelf]");
     if (sh) { sh.disabled = true; await bulk(CLASSICS[Number(sh.dataset.shelf)][1]); return; }
   });
+  const cpStudio = $("#cp-studio", view);
+  const cpTitle = $("#cp-title", view), cpAuthor = $("#cp-author", view), cpSeries = $("#cp-series", view), cpTheme = $("#cp-theme", view), cpPreview = $("#cp-preview", view), cpText = $("#cp-text", view), cpStats = $("#cp-stats", view);
+  const CP_TPLS = {
+    calypso: { series: "calypso", theme: "midnight", title: "Calypso: Untitled", text: "Chapter One: Okay So First Of All\n\nOkay so first of all, I did not ask to be this iconic. It just happened.\n\n" },
+    blackwood: { series: "blackwood", theme: "crimson", title: "Blackwood: Untitled Episode", text: "TEASER\n\nINT. MORTALITY SERVICES — MORNING\n\nYUKI sits behind a desk buried under pink carbon-copy forms. KEVIN walks in holding something he shouldn't.\n\nYUKI\nKevin. No.\n\n" },
+    bureau: { series: "bureau", theme: "amber", title: "The Bureau: Untitled Delay", text: "PART ONE\n\nOn a grey Tuesday morning in Brask, somebody left an unfiled minute on the Bureau's reception bench.\n\n" },
+  };
+  const updatePreview = () => {
+    const sObj = series.find((x) => x.id === cpSeries?.value);
+    if (cpPreview) cpPreview.src = creatorCoverDataUrl({ title: cpTitle?.value || "Untitled Original", author: cpAuthor?.value || "Kitsune Creator", seriesName: sObj?.title || "", theme: cpTheme?.value || "midnight" });
+    const w = (cpText?.value || "").trim().split(/\s+/).filter(Boolean).length;
+    if (cpStats) cpStats.textContent = `${w} ${w === 1 ? "word" : "words"} · ${Math.max(1, Math.round(w / 220))} min read`;
+  };
+  ["input", "change"].forEach((ev) => cpStudio?.addEventListener(ev, updatePreview));
+  cpStudio?.addEventListener("click", (ev) => {
+    const t = ev.target.closest("[data-cp-tpl]")?.dataset.cpTpl;
+    if (!t || !CP_TPLS[t]) return;
+    const p = CP_TPLS[t];
+    if (!cpTitle.value.trim()) cpTitle.value = p.title;
+    cpSeries.value = series.some((x) => x.id === p.series) ? p.series : "";
+    cpTheme.value = p.theme;
+    if (!cpText.value.trim()) cpText.value = p.text;
+    updatePreview();
+    cpText.focus();
+  });
+  $("#cp-import", view)?.addEventListener("change", async (ev) => {
+    const f = ev.target.files?.[0];
+    if (!f) return;
+    cpText.value = await f.text();
+    if (!cpTitle.value.trim()) cpTitle.value = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+    updatePreview();
+    toast(`Imported ${f.name}`);
+  });
+  $("#cp-toggle", view).onclick = () => { cpStudio.hidden = !cpStudio.hidden; if (!cpStudio.hidden) cpTitle?.focus(); };
+  $("#fr-creator-btn", view).onclick = () => { cpStudio.hidden = false; $("#creator-program", view)?.scrollIntoView({ behavior: "smooth", block: "start" }); cpTitle?.focus(); };
+  $("#cp-export", view).onclick = () => {
+    const title = (cpTitle?.value || "").trim() || "untitled-original";
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "original";
+    const sObj = series.find((x) => x.id === cpSeries?.value);
+    const body = `${title.toUpperCase()}\n\nA Kitsune Creator Program Original. Text released under ${$("#cp-license", view).value}.\n\n${($("#cp-text", view).value || "").trim()}\n`;
+    const svg = buildCreatorCoverSvg({ title, author: cpAuthor?.value || "Kitsune Creator", seriesName: sObj?.title || "", theme: cpTheme?.value || "midnight" });
+    const dl = (name, content, mime) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); };
+    dl(`${slug}.txt`, body, "text/plain;charset=utf-8");
+    dl(`${slug}.svg`, svg, "image/svg+xml;charset=utf-8");
+    toast("Exported .txt and .svg cover!");
+  };
+  cpStudio.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const status = $("#cp-status", view);
+    const sObj = series.find((x) => x.id === cpSeries?.value);
+    try {
+      const { item } = await publishCreatorOriginal({
+        id: cpStudio.dataset.editId || "",
+        title: cpTitle.value, author: cpAuthor.value,
+        seriesId: sObj?.id || "", seriesTitle: sObj?.title || "",
+        blurb: $("#cp-blurb", view).value, text: $("#cp-text", view).value,
+        license: $("#cp-license", view).value, theme: cpTheme.value, mature: $("#cp-mature", view).checked,
+      });
+      toast("Published to Kitsune Originals & your Library!");
+      openItem(item);
+    } catch (err) {
+      status.className = "status err";
+      status.textContent = err.message;
+    }
+  };
   $("#fr-all", view).onclick = async (e) => { e.currentTarget.disabled = true; await bulk(CLASSICS.flatMap(([, l]) => l)); };
   $("#fr-orig-all", view).onclick = async () => {
     for (const o of ORIGINALS) { try { await addOriginal(o); const p = view.querySelector(`[data-have="${o.id}"]`); if (p) p.textContent = "In your library"; } catch {} }

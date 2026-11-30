@@ -35,10 +35,32 @@ export function clipPanel(ctx) {
       if (cw < 10 || ch < 10) return toast("That box isn't over the page.");
       const c = document.createElement("canvas"); c.width = Math.round(cw); c.height = Math.round(ch); c.getContext("2d").drawImage(bmp, cx, cy, cw, ch, 0, 0, c.width, c.height);
       const blob = await new Promise((res) => c.toBlob(res, "image/png")), url = URL.createObjectURL(blob), name = `${(ctx.item().title || "panel").replace(/[^\w\s-]/g, "").trim().slice(0, 40)} p${p + 1} panel.png`;
-      const m = modal({ title: `Panel from page ${p + 1}`, body: `<img src="${url}" alt="The clipped panel" style="max-width:100%;max-height:60vh;display:block;margin:0 auto;border-radius:8px">`, actions: `<button class="btn" type="button" id="cp-copy">Copy</button>${navigator.canShare?.({ files: [new File([blob], name, { type: "image/png" })] }) ? `<button class="btn" type="button" id="cp-share">Share</button>` : ""}<button class="btn btn-accent" type="button" id="cp-save">Save</button>`, onClose: () => setTimeout(() => URL.revokeObjectURL(url), 1000) });
+      const m = modal({ title: `Panel from page ${p + 1}`, body: `<img src="${url}" alt="The clipped panel" style="max-width:100%;max-height:60vh;display:block;margin:0 auto;border-radius:8px">`, actions: `<button class="btn" type="button" id="cp-copy">Copy</button>${navigator.canShare?.({ files: [new File([blob], name, { type: "image/png" })] }) ? `<button class="btn" type="button" id="cp-share">Share</button>` : ""}<button class="btn" type="button" id="cp-scrap">Save to scrapbook</button><button class="btn btn-accent" type="button" id="cp-save">Download</button>`, onClose: () => setTimeout(() => URL.revokeObjectURL(url), 1000) });
       $("#cp-save", m.root).onclick = () => { const a = document.createElement("a"); a.href = url; a.download = name; a.click(); toast("Panel saved."); };
       $("#cp-copy", m.root).onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); toast("Panel copied."); } catch { toast("Couldn't copy here. Save it instead."); } };
       $("#cp-share", m.root)?.addEventListener("click", () => navigator.share({ files: [new File([blob], name, { type: "image/png" })], title: ctx.item().title }).catch(() => {}));
+      $("#cp-scrap", m.root).onclick = async () => {
+        const { kvGet, kvSet } = await import("../store.js");
+        const max = 900, scale = Math.min(1, max / Math.max(c.width, c.height));
+        const sc = document.createElement("canvas"); sc.width = Math.round(c.width * scale); sc.height = Math.round(c.height * scale);
+        sc.getContext("2d").drawImage(c, 0, 0, sc.width, sc.height);
+        const dataUrl = sc.toDataURL("image/webp", 0.85);
+        const list = await kvGet("panelScrapbook", []);
+        const it = ctx.item(), pc = it.pageCredits?.[p], cr = it.credit || {};
+        list.unshift({
+          id: "p-" + Date.now(),
+          title: pc?.title || it.title || "Manga",
+          itemId: it.id,
+          page: p + 1,
+          creator: pc?.creator || cr.creator || it.author || "",
+          license: pc?.license || cr.license || "",
+          sourceUrl: pc?.url || cr.url || "",
+          img: dataUrl,
+          at: Date.now(),
+        });
+        await kvSet("panelScrapbook", list.slice(0, 60));
+        toast("Saved to your Manga Panel Scrapbook!", { action: "View", onAction: () => (location.hash = "manga/tracker") });
+      };
     } catch (err) { toast(err.message || "Couldn't clip that page."); }
   });
 }

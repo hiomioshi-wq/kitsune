@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="swBg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1116"/><stop offset=".6" stop-color="#171f24"/><stop offset="1" stop-color="#080b0e"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb84d" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#swBg4)"/>
+  <circle cx="300" cy="495" r="140" fill="url(#amberGlow)"/>
+  <g stroke="#ffb84d" stroke-width="4" fill="none" opacity=".75">
+    <path d="M 110 495 L 180 495 L 200 440 L 225 550 L 250 420 L 275 565 L 300 455 L 325 535 L 350 465 L 375 520 L 400 495 L 490 495"/>
+  </g>
+  <rect x="265" y="590" width="70" height="32" rx="6" fill="#2c1d14" stroke="#9e7444" stroke-width="3"/>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#9e7444" letter-spacing="6">THE MIDNIGHT SWITCHBOARD</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ffb84d" letter-spacing="4">EPISODE 4</text>
+  <text x="300" y="275" text-anchor="middle" font-size="56" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f2ece1">Busy Signal</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#9e7444" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

@@ -69,10 +69,10 @@ export function openImport(files = null, opts = {}) {
       <div data-pane="links"><label class="lbl" for="im-links">Page image links, in reading order</label>
         <textarea class="field" id="im-links" rows="6" placeholder="https://my-nas.local/manga/v01/{001..196}.jpg&#10;or one link per line"></textarea>
         <p class="hint" id="im-links-n">Use <code>{001..196}</code> to expand a numbered range. Links must point to images you're allowed to read.</p></div>
-      <div data-pane="iiif"><label class="lbl" for="im-iiif">IIIF manifest link</label><input class="field" id="im-iiif" type="url" placeholder="https://…/manifest.json">
-        <p class="hint">Find it on the item's page in a library or museum's online collection, usually behind a IIIF logo.</p></div>
-      <div data-pane="archive"><label class="lbl" for="im-ia">Link from a library</label><input class="field" id="im-ia" placeholder="https://dl.ndl.go.jp/pid/1301430 · https://archive.org/details/… · https://www.loc.gov/item/…">
-        <p class="hint">Works with Internet Archive, NDL Digital Collections (Japan), the Library of Congress, Gallica (France), Project Gutenberg, Wikisource and any IIIF manifest. Only items that are free to read can be opened.</p></div>
+      <div data-pane="iiif"><label class="lbl" for="im-iiif">IIIF or WebPub manifest link</label><input class="field" id="im-iiif" type="url" placeholder="https://…/manifest.json">
+        <p class="hint">Supports IIIF Presentation v2/v3 and Readium Web Publication (<code>readingOrder</code>) image manifests.</p></div>
+      <div data-pane="archive"><label class="lbl" for="im-ia">Link from a library or comic feed</label><input class="field" id="im-ia" placeholder="https://dl.ndl.go.jp/pid/1301430 · https://archive.org/details/… · https://…/feed.xml">
+        <p class="hint">Works with Internet Archive, NDL Digital Collections (Japan), Library of Congress, Gallica (France), Project Gutenberg, Wikisource, IIIF/WebPub manifests, and RSS/Atom webcomic feeds.</p></div>
       <div class="filelist" id="im-list" style="margin-top:12px"></div>
       <div class="form" style="margin-top:18px">
         <div class="row2"><div><label class="lbl" for="im-series">Series</label><input class="field" id="im-series" value="${esc(opts.series || "")}" placeholder="From file names if blank"></div>

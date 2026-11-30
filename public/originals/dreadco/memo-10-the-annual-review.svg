@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="dc10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141418"/><stop offset=".6" stop-color="#22242c"/><stop offset="1" stop-color="#0b0b0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#dc10)"/>
+  <rect x="145" y="420" width="310" height="220" rx="8" fill="#181920" stroke="#a0a0b4" stroke-width="5"/>
+  <path d="M 180 580 L 420 580" stroke="#5cf29c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 180 580 L 180 455" stroke="#a0a0b4" stroke-width="3"/>
+  <text x="300" y="545" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#5cf29c" letter-spacing="3">99.8% RENEWAL</text>
+  <text x="300" y="120" text-anchor="middle" font-size="28" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#e8e8ee" letter-spacing="8">DREADCO</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#a0a0b4" letter-spacing="4">MEMO TEN</text>
+  <text x="300" y="265" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#ffffff"><tspan x="300" dy="0">The Annual</tspan><tspan x="300" dy="48">Review</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#a0a0b4" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

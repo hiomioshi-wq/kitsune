@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="swBg6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090e14"/><stop offset=".6" stop-color="#17222b"/><stop offset="1" stop-color="#06080b"/>
+    </linearGradient>
+    <radialGradient id="zeroGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#76c7ff" stop-opacity=".45"/><stop offset="1" stop-color="#76c7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#swBg6)"/>
+  <circle cx="300" cy="510" r="180" fill="url(#zeroGlow)"/>
+  <circle cx="300" cy="510" r="120" fill="#121820" stroke="#9e7444" stroke-width="8"/>
+  <circle cx="300" cy="510" r="88" fill="none" stroke="#c49456" stroke-width="3" stroke-dasharray="18 14"/>
+  <circle cx="300" cy="510" r="42" fill="#090e14" stroke="#76c7ff" stroke-width="3"/>
+  <text x="300" y="523" text-anchor="middle" font-size="36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#76c7ff">0</text>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#9e7444" letter-spacing="6">THE MIDNIGHT SWITCHBOARD</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#76c7ff" letter-spacing="4">EPISODE 6</text>
+  <text x="300" y="275" text-anchor="middle" font-size="52" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f2ece1">Extension Zero</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#9e7444" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="ghBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11241a"/><stop offset=".6" stop-color="#1b3828"/><stop offset="1" stop-color="#09140e"/>
+    </linearGradient>
+    <radialGradient id="ghGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d8ffea" stop-opacity=".55"/><stop offset="1" stop-color="#d8ffea" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#ghBg)"/>
+  <circle cx="300" cy="370" r="195" fill="url(#ghGlow)"/>
+  <path d="M 240 530 L 360 530 L 345 600 L 255 600 Z" fill="#b86b42" stroke="#6b381e" stroke-width="4"/>
+  <path d="M 300 530 L 300 330" stroke="#9ee8c0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 300 440 Q 245 415 240 365 Q 290 385 300 440 Z" fill="#7fd4a8"/>
+  <path d="M 300 410 Q 355 385 360 335 Q 310 355 300 410 Z" fill="#7fd4a8"/>
+  <circle cx="300" cy="315" r="28" fill="#f7fffb" stroke="#9ee8c0" stroke-width="4"/>
+  <rect x="30" y="640" width="540" height="200" fill="#f4efe0" stroke="#09140e" stroke-width="6"/>
+  <text x="50" y="700" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#11241a"><tspan x="50" dy="0">The Greenhouse of</tspan><tspan x="50" dy="46">Forgotten Seeds</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#2b7a52" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="calBs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a14"/><stop offset=".6" stop-color="#1d142b"/><stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+    <radialGradient id="bsGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5ad8ff" stop-opacity=".45"/><stop offset="1" stop-color="#5ad8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#calBs)"/>
+  <circle cx="300" cy="540" r="190" fill="url(#bsGlow)"/>
+  <circle cx="300" cy="535" r="88" fill="#f3d9b1" stroke="#c89e64" stroke-width="5"/>
+  <circle cx="300" cy="535" r="68" fill="#ff9ed2"/>
+  <rect x="270" y="510" width="16" height="6" rx="3" fill="#ffffff" transform="rotate(25 278 513)"/>
+  <rect x="318" y="548" width="16" height="6" rx="3" fill="#5ad8ff" transform="rotate(-20 326 551)"/>
+  <rect x="285" y="558" width="16" height="6" rx="3" fill="#f0d060" transform="rotate(10 293 561)"/>
+  <text x="300" y="120" text-anchor="middle" font-size="26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="10">CALYPSO</text>
+  <text x="300" y="150" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#5ad8ff" letter-spacing="8">THE SIREN ARCHIVE</text>
+  <text x="300" y="290" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#5ad8ff" letter-spacing="5">A SPINOFF</text>
+  <text x="300" y="350" text-anchor="middle" font-size="52" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f5ece0">Bake Sale</text>
+</svg>

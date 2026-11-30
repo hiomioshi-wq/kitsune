@@ -18,6 +18,7 @@ export const DBW_EXTRA_SCENES = {
     npcs: [
       npc("velvette_train", "Velvette", "Velvette (Checking Weapons)", 7, 4, "bw-ep14", ["They tried to confiscate my chains, two knives, and Gerald the ruler. I kept Gerald in my boot."]),
       npc("disarm_clerk", null, "Disarmament Clerk", 12, 5, "bw-ep14", ["No crossbows, no sharpened stationery, no emotional baggage over twelve pounds."], { look: { c: "#3a3844", a: "#e8dcc0", st: 5, sk: 2, h: "#8a867c", e: "#222", f: "smart" } }),
+      npc("mrs_claim_train", null, "Mrs. Claim", 4, 6, "bw-ep14", ["Customs clerk, Retrospect Express. Declare every memory you intend to bring off the train."], { look: { c: "#4a3848", a: "#d8cfb8", st: 4, sk: 1, h: "#b9b6b0", e: "#222", f: "smart" } }),
     ],
     doors: [
       { x: 16, y: 4, to: "express_reception", tx: 1, ty: 4, label: "Back to Reception Car" },
@@ -69,7 +70,10 @@ export const DBW_EXTRA_SCENES = {
   express_observation: {
     name: "Retrospect Express · Observation Car", room: 1, w: 18, h: 10, base: "glass", bg: "#05070e", tint: "rgba(120,170,255,.1)",
     props: [["bench", 4, 3], ["bench", 13, 3], ["lampost", 4, 7], ["lampost", 13, 7]],
-    npcs: [npc("obs_watcher", "Yuki", "Yuki (Tail Balcony)", 9, 5, "bw-ep14", ["Watch the mileposts peel away behind us. Every rewrite leaves a platform behind."])],
+    npcs: [
+      npc("obs_watcher", "Yuki", "Yuki (Tail Balcony)", 9, 5, "bw-ep14", ["Watch the mileposts peel away behind us. Every rewrite leaves a platform behind."]),
+      npc("brink_train", null, "Brink", 13, 5, "bw-ep15", ["Reflection passenger. Don't look too long in the observation glass—sometimes it waves back a beat late."], { look: { c: "#1c2434", a: "#9fe8ff", st: 4, sk: 1, h: "#2a2e38", e: "#9fe8ff", f: "coat" } }),
+    ],
     doors: [{ x: 17, y: 5, to: "express_sleeper", tx: 1, ty: 4, label: "Back to Luxury Sleeper Suite" }],
   },
 
@@ -209,6 +213,8 @@ export const DBW_EXTRA_SCENES = {
     npcs: [
       npc("conquest_tokyo", null, "Conquest (In Human Skin)", 8, 5, "bw-horsemen-1", ["Rain tastes like rust in Tokyo. Have it your way."], { look: { c: "#f4f1e6", a: "#b5303a", st: 6, sk: 1, h: "#e8e6df", e: "#d9302e", f: "coat" } }),
       npc("ena_tokyo", "Ena", "Ena (Shinjuku Rain)", 12, 5, "bw-horsemen-2", ["Four monks volunteered to carry the end of the world. We're still paying for the cab fare."]),
+      npc("harada_tokyo", null, "Inspector Osamu Harada", 5, 6, "bw-horsemen-2", ["Tokyo Metropolitan Police. Thirty years on the force and nobody warned me about white-glass towers across the bay."], { look: { c: "#2b303a", a: "#d8cfb8", st: 5, sk: 2, h: "#4a4a52", e: "#222", f: "coat" } }),
+      npc("lullaby_tokyo", null, "Lullaby", 15, 6, "bw-horsemen-3", ["*Soft chime.* Small round robot companion, battery at 42%. Please do not step on my antenna."], { look: { c: "#9fe0ff", a: "#ffd84d", st: 2, sk: 0, h: "#49d0ff", e: "#111", f: "casual" } }),
     ],
     doors: [
       { x: 0, y: 5, to: "horsemen_vault", tx: 16, ty: 4, label: "Back to Fifth Horseman's Room" },
@@ -219,7 +225,10 @@ export const DBW_EXTRA_SCENES = {
   architect_lobby: {
     name: "Architect's Tower · Server Hall", room: 1, w: 19, h: 10, base: "glass", bg: "#060810", tint: "rgba(100,180,255,.08)",
     props: [["screen", 3, 2], ["screen", 7, 2], ["screen", 11, 2], ["screen", 15, 2], ["cabinet", 4, 7], ["cabinet", 14, 7]],
-    npcs: [npc("server_juno", null, "Server Rack · Juno Pell", 9, 4, "bw-horsemen-3", ["A schedule with Death's name on it since 1347. One server blade hums like a moth."], { art: "screen", verb: "Inspect" })],
+    npcs: [
+      npc("server_juno", null, "Server Rack · Juno Pell", 9, 4, "bw-horsemen-3", ["A schedule with Death's name on it since 1347. One server blade hums like a moth."], { art: "screen", verb: "Inspect" }),
+      npc("nineteen_arch", null, "Nineteen", 14, 6, "bw-horsemen-4", ["Defected Compliance agent. I left my badge on Floor 6 and took the stairs down."], { look: { c: "#181a24", a: "#ff4858", st: 4, sk: 1, h: "#2a2830", e: "#222", f: "coat" } }),
+    ],
     doors: [
       { x: 0, y: 5, to: "tokyo_kabukicho", tx: 18, ty: 5, label: "Back out to Kabukicho" },
       { x: 18, y: 5, to: "seventh_floor", tx: 1, ty: 5, label: "Take Lift to the Seventh Floor (Not a Floor)" },
@@ -231,6 +240,7 @@ export const DBW_EXTRA_SCENES = {
     npcs: [
       npc("compliance_boss", null, "The Compliance Agent", 9, 5, "bw-horsemen-3", [], { art: "assignor", verb: "Face", boss: "compliance_agent" }),
       npc("death_nine", "Death", "Death (1347 Schedule)", 5, 6, "bw-horsemen-3", ["I was nine. I mean—I don't have a voice. I have a stamp."], { look: { c: "#181820", a: "#e4e4e8", st: 3, sk: 0, h: "#111", e: "#7fd0ff", f: "robe" } }),
+      npc("the_architect", null, "The Architect", 13, 5, "bw-horsemen-2", ["Master of the Seventh Floor. Every reality is just a brown-carpeted corridor waiting for a schedule."], { look: { c: "#e8ecf4", a: "#49d0ff", st: 6, sk: 1, h: "#d8dce6", e: "#49d0ff", f: "coat" } }),
     ],
     doors: [{ x: 0, y: 5, to: "architect_lobby", tx: 17, ty: 5, label: "Back down to Server Hall" }],
   },

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="dc9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141418"/><stop offset=".6" stop-color="#26262f"/><stop offset="1" stop-color="#0b0b0e"/>
+    </linearGradient>
+    <radialGradient id="openGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff4d2" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#dc9)"/>
+  <circle cx="300" cy="510" r="190" fill="url(#openGlow)"/>
+  <rect x="200" y="385" width="200" height="290" fill="#fff4d2" stroke="#8a8a9c" stroke-width="6"/>
+  <path d="M 200 385 L 280 410 L 280 650 L 200 675 Z" fill="#1d1d24" stroke="#8a8a9c" stroke-width="4"/>
+  <circle cx="265" cy="530" r="7" fill="#ffd57e"/>
+  <text x="300" y="120" text-anchor="middle" font-size="28" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#e8e8ee" letter-spacing="8">DREADCO</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#a0a0b4" letter-spacing="4">MEMO NINE</text>
+  <text x="300" y="265" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#ffffff">The Open House</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#a0a0b4" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

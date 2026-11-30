@@ -27,6 +27,11 @@ const EXHIBITS = [
   { id: "ex_iron", wing: "Blackwood & Meridian", name: "Cathedral Crowbar Iron", item: "iron", qty: 2, mon: 65, ren: 30, desc: "Pried open the east wall beyond the Lattice." },
   { id: "ex_copper", wing: "Blackwood & Meridian", name: "Meridian Radiator Core", item: "obsidian", qty: 1, mon: 60, ren: 25, desc: "From Sector 4's Sixth-Century thermal core." },
   { id: "ex_silk", wing: "Blackwood & Meridian", name: "Madison's Pink Ribbon", item: "silk", qty: 2, mon: 70, ren: 30, desc: "Left on a diner counter in Nowhere, Nevada-ish." },
+
+  { id: "ex_pact_ink", wing: "New Realms & Tidewriters", name: "Moonlight Pact Ink", item: "ink", qty: 2, mon: 65, ren: 30, desc: "300-year-old Ash Council ink from Cinderbell's Salt-Glass Conservatory." },
+  { id: "ex_spare_tuesday", wing: "New Realms & Tidewriters", name: "Brask Spare-Tuesday Gear", item: "gear", qty: 2, mon: 60, ren: 25, desc: "Catalogued under 'When, Rear' at the Bureau of Small Delays." },
+  { id: "ex_sound_float", wing: "New Realms & Tidewriters", name: "Sound Salvage Float", item: "seaglass", qty: 2, mon: 70, ren: 30, desc: "Recovered by Gault from the cold layer of Moonwake Bay." },
+  { id: "ex_almanac_coal", wing: "New Realms & Tidewriters", name: "Storm-Water & Soot Ink", item: "coal", qty: 2, mon: 65, ren: 30, desc: "Used by Iona Fenn to write the Cradle Bay Almanac." },
 ];
 
 export function createMuseum(o) {
@@ -37,7 +42,7 @@ export function createMuseum(o) {
   const bag = () => extras.state.bag;
 
   function open(wingFilter = "All") {
-    const wings = ["All", "Lantern Era", "Clockwork & Rails", "Sunken & Sea", "Oz & Astral", "Blackwood & Meridian"];
+    const wings = ["All", "Lantern Era", "Clockwork & Rails", "Sunken & Sea", "Oz & Astral", "Blackwood & Meridian", "New Realms & Tidewriters"];
     const totalDone = EXHIBITS.filter((e) => st.donated[e.id]).length;
 
     const tabs = wings.map((w) =>

@@ -740,6 +740,7 @@ function menuItems() {
     { label: "All links on this page…", icon: "link", run: linksDialog },
     { label: "Download all pictures (ZIP)", icon: "download", run: downloadPictures },
     { label: "Watch this page for changes", icon: "clock", run: watchPage },
+    { label: "Quiet alert on this page (keyword / price)…", icon: "spark", run: async () => (await import("../alerts.js")).openAlertDialog({ prefill: { kind: "page-watch", url: T().url || "", name: t.title || "" } }) },
     { label: "All highlights…", icon: "highlight", run: allHighlights },
     { label: "Developer tools (requests, errors)", icon: "list", run: devPanel },
     { label: "View page source", icon: "type", run: viewSource },

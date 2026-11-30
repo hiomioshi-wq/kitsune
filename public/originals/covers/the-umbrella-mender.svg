@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="umBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#192028"/><stop offset=".6" stop-color="#283440"/><stop offset="1" stop-color="#0f1419"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#umBg)"/>
+  <path d="M 145 430 Q 300 240 455 430 Q 400 405 350 430 Q 300 405 250 430 Q 200 405 145 430 Z" fill="#18222b" stroke="#e2c088" stroke-width="5"/>
+  <path d="M 300 325 L 300 565 Q 300 595 330 595 Q 355 595 355 570" fill="none" stroke="#d4a359" stroke-width="8" stroke-linecap="round"/>
+  <rect x="30" y="640" width="540" height="200" fill="#f7efe2" stroke="#0f1419" stroke-width="6"/>
+  <text x="50" y="700" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#192028"><tspan x="50" dy="0">The Umbrella</tspan><tspan x="50" dy="46">Mender's Daughter</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#2b5582" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

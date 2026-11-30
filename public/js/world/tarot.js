@@ -24,6 +24,11 @@ const DECK = [
   ["bottle", "The Tide-Bottle", "🍾", "Whatever you cast into Moonwake Bay washes back.", "luck", 4, "+4 Lucky Ripples"],
   ["quorum", "The Duck Quorum", "🦆", "Three loaves of rye and an iron gavel.", "mon", 50, "+50 mon"],
   ["seventh", "The Seventh Floor", "🚪", "The floor that is not a floor remembers your name.", "renown", 50, "+50 Renown"],
+  ["seventhbell", "The Seventh Bell", "🔔", "Ring clear across the caldera when Line Seven is rewritten.", "mon", 55, "+55 mon"],
+  ["sparetuesday", "The Spare Tuesday", "📅", "Filed under When, Rear—a second draft of an afternoon.", "luck", 4, "+4 Lucky Ripples"],
+  ["opendoor", "The Open Door", "🚪", "Stand in the doorway without shutting it.", "renown", 45, "+45 Renown"],
+  ["trunk19", "Trunk 19", "☎️", "Ticks backward from nine to zero; answer politely.", "mon", 50, "+50 mon"],
+  ["sugar_cookie", "The Frosted Cookie", "🍪", "Store-bought, sticker peeled, sold for four hundred dollars, bestie.", "luck", 5, "+5 Lucky Ripples"],
 ];
 
 export function createTarot(o) {

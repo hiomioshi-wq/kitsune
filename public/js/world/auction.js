@@ -10,6 +10,10 @@ const LOTS_POOL = [
   { id: "motes_40", kind: "motes", ref: 40, name: "40 Astral Motes", desc: "For forging relics at the Astral Nexus.", start: 35, buyout: 95 },
   { id: "renown_80", kind: "renown", ref: 80, name: "Sealed Guild Chronicle", desc: "Grants +80 Renown immediately.", start: 40, buyout: 100 },
   { id: "hat_top", kind: "hat", ref: "top", name: "Clockmaker's Top Hat", desc: "Runs three seconds fast.", start: 35, buyout: 90 },
+  { id: "hat_siren", kind: "hat", ref: "sirencrown", name: "Calypso's Rimowa Crown", desc: "From the 24-hour Afterparty Diner.", start: 70, buyout: 175 },
+  { id: "furn_espresso", kind: "furn", ref: "espressomachine", name: "4:45 A.M. Espresso Machine", desc: "Hums in C-sharp from Black Friday.", start: 50, buyout: 125 },
+  { id: "hat_ash", kind: "hat", ref: "ashcrown", name: "Ash Council Circlet", desc: "Forged in Cinderbell's Seventh Spire.", start: 60, buyout: 150 },
+  { id: "hat_kettle", kind: "hat", ref: "kettlehat", name: "Chesney's Kettle Cap", desc: "Steams with yesterday's Brask water.", start: 55, buyout: 140 },
 ];
 
 export function createAuction(o) {

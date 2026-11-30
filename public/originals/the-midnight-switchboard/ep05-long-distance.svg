@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="swBg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090e14"/><stop offset=".6" stop-color="#141e26"/><stop offset="1" stop-color="#06080b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#swBg5)"/>
+  <rect x="175" y="360" width="250" height="330" fill="#0d1318" stroke="#6f8799" stroke-width="5"/>
+  <rect x="190" y="375" width="95" height="300" fill="#18222b" stroke="#455866" stroke-width="2"/>
+  <rect x="315" y="375" width="95" height="300" fill="#18222b" stroke="#455866" stroke-width="2"/>
+  <rect x="285" y="375" width="30" height="300" fill="#05080b"/>
+  <circle cx="300" cy="332" r="14" fill="#ff5a5a"/>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#9e7444" letter-spacing="6">THE MIDNIGHT SWITCHBOARD</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ff6b6b" letter-spacing="4">EPISODE 5</text>
+  <text x="300" y="275" text-anchor="middle" font-size="52" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f2ece1">Long Distance</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#9e7444" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

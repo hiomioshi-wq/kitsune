@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="calTs2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a14"/><stop offset=".6" stop-color="#19162e"/><stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+    <radialGradient id="ts2Glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5ad8ff" stop-opacity=".45"/><stop offset="1" stop-color="#5ad8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#calTs2)"/>
+  <circle cx="300" cy="540" r="190" fill="url(#ts2Glow)"/>
+  <rect x="200" y="470" width="200" height="145" rx="10" fill="#1b4d38" stroke="#f0d060" stroke-width="5"/>
+  <path d="M 200 520 L 400 520" stroke="#f0d060" stroke-width="4"/>
+  <circle cx="300" cy="520" r="14" fill="#f0d060"/>
+  <text x="300" y="120" text-anchor="middle" font-size="26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="10">CALYPSO</text>
+  <text x="300" y="150" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#5ad8ff" letter-spacing="8">THE SIREN ARCHIVE</text>
+  <text x="300" y="290" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#5ad8ff" letter-spacing="5">A SPINOFF</text>
+  <text x="300" y="350" text-anchor="middle" font-size="50" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f5ece0">Thrift Store</text>
+</svg>

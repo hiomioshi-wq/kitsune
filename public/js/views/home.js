@@ -87,6 +87,7 @@ export async function render(view) {
 
       <div id="home-plans"></div>
       <section class="section recall-sec" id="recall" hidden></section>
+      <section class="section" id="home-alerts" hidden></section>
 
       <section class="section"><div class="section-head"><div><h2 class="h2">Kitsune Originals</h2><p class="lede" style="margin-top:4px">Series, stories and manga you can only read here.</p></div><a href="#books/free">All originals ${icon("next")}</a></div>
         <div class="orig-rail" id="r-orig">${loadingRail()}</div></section>
@@ -108,10 +109,10 @@ export async function render(view) {
 
       <div id="because"></div>
 
-      <section class="section"><div class="section-head"><div><h2 class="h2">Classic manga</h2><p class="lede" style="margin-top:4px">Hokusai's sketchbooks and Edo-period picture books, scanned by libraries. Public domain.</p></div><a href="#discover/classic">More ${icon("next")}</a></div>
+      <section class="section"><div class="section-head"><div><h2 class="h2">Classic manga</h2><p class="lede" style="margin-top:4px">Hokusai's sketchbooks and Edo-period picture books, scanned by libraries. Public domain.</p></div><a href="#manga/classic">More ${icon("next")}</a></div>
         <div class="rail" id="r-classic">${loadingRail()}</div></section>
 
-      ${kids ? "" : `<section class="section"><div class="section-head"><h2 class="h2">Trending on AniList</h2><a href="#discover">Discover ${icon("next")}</a></div>
+      ${kids ? "" : `<section class="section"><div class="section-head"><h2 class="h2">Trending on AniList</h2><a href="#manga">Manga Hub ${icon("next")}</a></div>
         <div class="rail" id="r-trending">${loadingRail()}</div></section>`}
 
       <section class="section"><div class="section-head"><h2 class="h2">Free to read tonight</h2><a href="#books">Books ${icon("next")}</a></div>
@@ -128,6 +129,24 @@ export async function render(view) {
     $("#home-wrapped", view)?.addEventListener("click", async (e) => (await import("../wrapped.js")).openWrapped(Number(e.currentTarget.dataset.year)));
     import("../den.js").then(async (D) => { const st = await D.denState(); const art = $("#home-fox", view); if (!art) return; art.innerHTML = D.foxSvg(st.level, st.fur, { size: 92, wisps: false }); $("#home-fox-rank", view).textContent = st.rank[0]; $("#home-fox-sub", view).textContent = `Level ${st.level} · ${st.quests.filter((q) => q.done).length} of ${st.quests.length} quests today`; }).catch(() => {});
     import("../recall.js").then((R) => { const h = $("#recall", view); if (h) R.homeCard(h); }).catch(() => {});
+    if (!kids) {
+      Promise.all([import("../alerts.js"), import("../feedlib.js")]).then(async ([A, F]) => {
+        const box = $("#home-alerts", view); if (!box || !view.isConnected) return;
+        const [inbox, spaces, subs, items, read] = await Promise.all([A.getInbox(), A.getSpaces(), F.getSubs(), F.getItems(), F.getRead()]);
+        const unread = inbox.filter((a) => !a.read);
+        if (!unread.length && !spaces.length) return;
+        box.hidden = false;
+        box.innerHTML = `<div class="section-head"><div><h2 class="h2">Quiet Alerts &amp; Spaces</h2><p class="lede" style="margin-top:4px">100% on-device · stays silent unless something matches or changes.</p></div><a href="#feeds/alerts">Open Feeds ${icon("next")}</a></div>
+          <div style="display:grid;gap:8px">
+            ${unread.slice(0, 3).map((a) => `<a class="fd-alert-card" href="#feeds/alerts" style="text-decoration:none;color:inherit;border:1px solid var(--line,rgba(127,127,160,.25));border-radius:12px">
+              <div class="fd-alert-top"><strong>${esc(a.title)}</strong><small>${esc(a.ruleName)}</small></div>
+              <span class="fd-evidence">${esc(a.evidence)}</span>
+            </a>`).join("")}
+            ${spaces.length ? `<div class="chips">${spaces.map((sp) => `<a class="chip" href="#feeds">${esc(sp.icon || "✦")} ${esc(sp.name)}</a>`).join("")}<button type="button" class="chip" id="home-bf-btn">✦ Private Briefing</button></div>` : ""}
+          </div>`;
+        $("#home-bf-btn", box)?.addEventListener("click", () => A.openBriefingModal(subs, items, read, null, () => { location.hash = "feeds"; }));
+      }).catch(() => {});
+    }
     wireCoverflow($("#r-flow", view), (id) => { const it = getItem(id); if (it) openItem(it); });
     fill(view);
     originalsRail(view, kids);

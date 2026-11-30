@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="tide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#193447"/>
+      <stop offset=".6" stop-color="#0d1e2b"/>
+      <stop offset="1" stop-color="#071018"/>
+    </linearGradient>
+    <radialGradient id="cobaltGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#76c7ff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#76c7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#tide)"/>
+  <circle cx="300" cy="340" r="190" fill="url(#cobaltGlow)"/>
+  <path d="M 0 510 Q 90 490 180 510 T 360 510 T 540 510 T 720 510 L 720 660 L 0 660 Z" fill="#0b1b26"/>
+  <path d="M 0 545 Q 110 528 220 545 T 440 545 T 660 545" fill="none" stroke="#6aaed6" stroke-width="2.5" opacity=".5"/>
+  <g transform="translate(300 340) rotate(-14)">
+    <rect x="-46" y="-70" width="92" height="175" rx="20" fill="#1b4d89" stroke="#8dc8ff" stroke-width="4"/>
+    <rect x="-22" y="-120" width="44" height="55" rx="6" fill="#1b4d89" stroke="#8dc8ff" stroke-width="4"/>
+    <rect x="-26" y="-132" width="52" height="16" rx="4" fill="#3a6ea8" stroke="#8dc8ff" stroke-width="3"/>
+    <rect x="-18" y="-50" width="36" height="120" rx="4" fill="#f3ebd6" opacity=".9"/>
+    <path d="M -8 -25 L 8 -25 M -8 -5 L 8 -5 M -8 15 L 8 15" stroke="#8b7d63" stroke-width="2"/>
+  </g>
+  <rect x="30" y="640" width="540" height="200" fill="#f3ebd6" stroke="#071018" stroke-width="6"/>
+  <text x="50" y="700" font-size="40" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#0d1e2b"><tspan x="50" dy="0">The Saltwater</tspan><tspan x="50" dy="46">Post Office</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#1b4d89" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

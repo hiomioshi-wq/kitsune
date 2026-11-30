@@ -24,16 +24,25 @@ const seriesInfo = [{ id: "kitsune", title: "Kitsune Originals", blurb: "Short i
 const read = (f) => { try { return fs.readFileSync(path.join(PUB, f.replace(/^\//, "")), "utf8"); } catch { return ""; } };
 const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 60);
 const titleCase = (s) => s.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bOf\b/g, "of").replace(/\bThe\b(?!^)/g, (m, i) => (i ? "the" : m));
-const NOT_NAMES = new Set(["INT", "EXT", "ACT", "TEASER", "TAG", "CUT TO", "CUT TO BLACK", "END", "THE END", "FADE IN", "FADE OUT", "TITLE", "CUT TO TITLE", "SMASH CUT", "MONTAGE", "LATER", "CONTINUOUS", "SUPER", "BEAT", "SILENCE", "INTERCUT", "BACK TO SCENE", "DISSOLVE TO", "MATCH CUT", "BLACKWOOD UNIVERSITY", "SEASON TWO", "SEASON ONE", "END OF EPISODE", "ON SCREEN", "OVER BLACK", "TITLE CARD", "FLASHBACK", "END FLASHBACK", "PRESENT DAY", "THE NEXT MORNING", "MOMENTS LATER", "SAME TIME", "NIGHT", "DAY", "MORNING", "EVENING", "APPROVED", "PENDING", "COLD OPEN", "INSERT", "VISUAL", "LEVEL", "SPLASH", "CRASH", "FLASH", "BACKROOMS", "FRONTROOMS", "SOUND", "THUD", "BANG", "BOOM", "CLICK", "DING", "SILENCE", "PAUSE", "LATER THAT NIGHT", "SCREEN", "TEXT", "CAPTION", "NOTE", "LYRICS"]);
+const NOT_NAMES = new Set(["INT", "EXT", "ACT", "TEASER", "TAG", "CUT TO", "CUT TO BLACK", "END", "THE END", "FADE IN", "FADE OUT", "TITLE", "CUT TO TITLE", "SMASH CUT", "MONTAGE", "LATER", "CONTINUOUS", "SUPER", "BEAT", "SILENCE", "INTERCUT", "BACK TO SCENE", "DISSOLVE TO", "MATCH CUT", "BLACKWOOD UNIVERSITY", "SEASON TWO", "SEASON ONE", "END OF EPISODE", "ON SCREEN", "OVER BLACK", "TITLE CARD", "FLASHBACK", "END FLASHBACK", "PRESENT DAY", "THE NEXT MORNING", "MOMENTS LATER", "SAME TIME", "NIGHT", "DAY", "MORNING", "EVENING", "APPROVED", "PENDING", "COLD OPEN", "INSERT", "VISUAL", "LEVEL", "SPLASH", "CRASH", "FLASH", "BACKROOMS", "FRONTROOMS", "SOUND", "THUD", "BANG", "BOOM", "CLICK", "DING", "SILENCE", "PAUSE", "LATER THAT NIGHT", "SCREEN", "TEXT", "CAPTION", "NOTE", "LYRICS", "HORSEMEN CHRONICLES", "A BLACKWOOD UNIVERSITY SPINOFF", "KEVIN SLIDES", "ARREST NOW", "ARREST AFTER FINALS", "SLOW FADE", "LUX AND VELVETTE", "FREEZE FRAME", "END OF ACT"]);
+const BW_ALIASES = { "REAPER": "GRIM REAPER", "DEATH": "GRIM REAPER", "THE ARCHITECT": "ARCHITECT", "THE ASSIGNOR": "ASSIGNOR", "DEAN ASHDOWN": "MARGUERITE ASHDOWN", "STEVE": "STEVE ACTING DIRECTOR", "BOX": "THE PARCEL", "SOFIA": "SOFIA HALVORSEN", "COMMISSIONER": "REAPERS MOTHER" };
+const SERIES_ALIASES = {
+  blackwood: BW_ALIASES,
+  kitsune: { "PATCHWORK GIRL": "SCRAPS", "TAM POTTLEBURY": "TAM" },
+  incarnate: { "KIO": "KIO SOLDIER", "UNDERSECRETARY": "IVY" },
+  backrooms: { "DIRECTOR STERLING": "STERLING", "THE GRAIL KNIGHT": "THE KNIGHT", "REAL KEVIN": "KEVIN" },
+  dreadco: { "UNDERMANAGER": "QUILL" },
+};
 const GROUP = /^(ALL|ENSEMBLE|STUDENTS?|CROWD|EVERYONE|BOTH|CHORUS|ALL THREE|ALL FOUR|GHOST CHORUS|GHOST ENSEMBLE|PAPERS|MINI-MADISONS|OBJECTS|ALL OBJECTS|PROTESTERS|FACULTY|BAND|CHOIR|VOICES?|KIDS|GIRLS|BOYS|SOLDIERS|GUARDS|FANS|AUDIENCE|ENSEMBLE OF .*)$/;
 const cleanCue = (raw) => raw.replace(/\s*\((?:V\.O\.|O\.S\.|CONT'?D|CONT’D|O\.C\.|ON PHONE|ON SCREEN|SINGING|FILTERED|PRE-LAP|OVER RADIO|INTO RADIO|ON RADIO|THROUGH THE GARGOYLE)\)/gi, "").replace(/\s*\(.*$/, "").replace(/,\s*(SINGING|O\.S\.|V\.O\.|FROM .*|ON .*|INTO .*|THROUGH .*|OVER .*|WHISPERING|QUIETLY|MUFFLED|FADING|IN .*|AT .*|DISTANTLY|VERY .*|SOFTLY|SUNG|CONT.*|LOUDLY|ALOUD|STILL .*|NOW .*|HALF .*|WITH .*|UNDER .*|BEHIND .*|AS .*|TO .*|PRE CHORUS.*|CHORUS.*|VERSE.*|BRIDGE.*|OUTRO.*|INTRO.*|[A-Z ]{2,}VOICE.*)$/i, "").replace(/\s+(V\.O\.|O\.S\.)$/, "").replace(/[.:!?,;]+$/, "").trim();
 
-function parseScript(text) {
+function parseScript(text, aliases = null) {
   const lines = text.replace(/\r/g, "").split("\n");
   const speakers = new Map(), songs = [], places = new Map(), quotes = new Map(), order = [];
   let currentSong = null, curSpeaker = null, scenes = 0, acts = [];
   const sceneList = [], said = new Map(), pendingInline = []; let sc = null, act = "", ownCues = 0;
-  const add = (name, line) => {
+  const add = (rawName, line) => {
+    const name = (aliases && aliases[rawName]) || rawName;
     if (!speakers.has(name)) { speakers.set(name, 0); order.push(name); }
     speakers.set(name, speakers.get(name) + 1);
     if (line) (said.get(name) || said.set(name, []).get(name)).push(line);
@@ -55,14 +64,14 @@ function parseScript(text) {
     if (/^ACT [A-Z]+$|^TEASER$|^TAG$/.test(L)) { acts.push(L); act = L; currentSong = null; continue; }
     // a song title on its own line: “JUST FOLLOWING UP”
     const song = L.match(/^[“"]([A-Z0-9][A-Z0-9 ,.!?'’&\-:]{2,60})[”"]$/);
-    if (song) { currentSong = { title: titleCase(song[1]), singers: new Set(), lines: 0 }; songs.push(currentSong); sc?.songs.push(currentSong.title); continue; }
+    if (song) { currentSong = { title: titleCase(song[1]), singers: new Set(), lines: 0, act: act || "", scene: sc?.h || "", excerpt: [] }; songs.push(currentSong); sc?.songs.push(currentSong.title); continue; }
     if (sc && !sc.first && L.length > 25 && L !== L.toUpperCase()) sc.first = L.slice(0, 200);
     // a character cue on its own line
     if (/^[A-Z][A-Z0-9 .'’&\-]{1,40}(\s*\(.*\))?(,\s*[A-Z ,.'’\-]+)?$/.test(L) && L === L.toUpperCase() && !/^(INT|EXT)\b/.test(L)) {
       const name = cleanCue(L);
       if (name && !NOT_NAMES.has(name) && !/^END OF|^EPISODE|^SPECIAL|^PART|^CHAPTER|^SCENE|^ACT\b|^\d/.test(name) && name.length <= 32 && name.split(" ").length <= 4) {
         curSpeaker = name;
-        if (currentSong && !GROUP.test(name)) currentSong.singers.add(name);
+        if (currentSong && !GROUP.test(name)) currentSong.singers.add((aliases && aliases[name]) || name);
         // the line itself is the next non-empty line
         let j = i + 1; while (j < lines.length && !lines[j].trim()) j++;
         const nxt = (lines[j] || "").trim();
@@ -70,7 +79,7 @@ function parseScript(text) {
         if (!nxt || /^(ACT [A-Z]+$|TEASER$|TAG$|INT\.|EXT\.|[“"][A-Z])/.test(nxt) || (nxt === nxt.toUpperCase() && /[A-Z]/.test(nxt) && !/[.!?…”"]$/.test(nxt) && nxt.split(/\s+/).length <= 4)) { continue; }
         ownCues++;
         add(name, nxt);
-        if (currentSong) currentSong.lines++;
+        if (currentSong) { currentSong.lines++; if (currentSong.excerpt.length < 6 && !/^\(.*\)$/.test(nxt)) currentSong.excerpt.push(nxt.slice(0, 140)); }
         i = j; continue;
       }
     }
@@ -85,7 +94,7 @@ function parseScript(text) {
 
 // prose: names are capitalized words that turn up mid-sentence often
 const PROSE_STOP = new Set("I The A An And But Or Then When What Where Who Why How It Its He She They We You Your His Her Their Our My Mr Mrs Ms Miss Dr Sir Lady Lord King Queen Emerald City Oz Land Wizard Good Bad Old New Little Great North South East West Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December Christmas God Yes No Oh Not Nobody Everybody Somebody Anybody Everyone Someone One Two Three Four Five Six Seven Eight Nine Ten First Last Chapter Part Book Act End This That These Those There Here If So For In On At By With From Into Of To As All Some Any Every Each Most More Less Very Just Only Even Still Also Too Well Now Soon Never Always Once Twice Again Before After While Because Although Though Since Until Unless Whether Kitsune Original Creative Commons Attribution Text".split(" "));
-const NOT_PROSE = new Set(["Desert", "Level", "Life", "Powder", "Twenty", "Sound", "Visual", "Princess", "Mayor", "Doctor", "Mom", "Dad", "Sister", "Brother", "Death", "Horseman", "Nursery", "Corruption", "Chapter", "Part", "Book"]);
+const NOT_PROSE = new Set(["Desert", "Level", "Life", "Powder", "Twenty", "Sound", "Visual", "Princess", "Mayor", "Doctor", "Mom", "Dad", "Sister", "Brother", "Death", "Horseman", "Nursery", "Corruption", "Chapter", "Part", "Book", "Register", "Office", "Schedule", "Registry", "Dictionary", "Moth Radio", "Walmart", "Sharpies", "Glamour", "Apocalypse", "Weir", "Gray Abyss", "Denny", "Bird"]);
 export const PLACE_RE = /(Country|Desert|Pine|Hollow|Road|Lane|Street|Mountains?|River|Lake|City|Town|Village|Forest|Woods|Kansas|Station|Bridge|Harbou?r|Market|Fold|Saltwick|Fennel|Illinois|Ohio|Phoenix|Columbus|Tokyo|Purgatory|Terra|Halcyon|Florence|Venice)$/;
 function parseProse(text) {
   const names = new Map();
@@ -110,7 +119,7 @@ for (const w of works) {
   if (!text) continue;
   const isScript = w.kind === "script" || /^(INT\.|EXT\.)/m.test(text) && (text.match(/^(INT\.|EXT\.)/gm) || []).length > 3;
   if (isScript) {
-    const r = parseScript(text);
+    const r = parseScript(text, SERIES_ALIASES[w.series] || null);
     w.scenes = r.scenes; w.acts = r.acts;
     w.sceneList = r.sceneList.slice(0, 220).map((x) => ({ h: x.h, a: x.act, who: [...x.who].slice(0, 12), n: x.lines, f: x.first, s: x.songs }));
     for (const x of r.sceneList) { const who = [...x.who]; for (let i = 0; i < who.length; i++) for (let j = 0; j < who.length; j++) if (i !== j) { const k = w.series + "::" + who[i]; const m = coScene.get(k) || coScene.set(k, new Map()).get(k); m.set(who[j], (m.get(who[j]) || 0) + 1); } }
@@ -118,7 +127,7 @@ for (const w of works) {
     const longest = [...r.said].filter(([n]) => !GROUP.test(n)).flatMap(([n, ls]) => ls.map((t) => [n, t])).sort((a, b) => b[1].length - a[1].length)[0];
     w.trivia = { swears: (text.match(/\bfuck\w*/gi) || []).length, longest: longest ? { n: longest[0], t: longest[1].slice(0, 420) } : null, opening: (r.said.values().next().value || [])[0]?.slice(0, 200) || "" };
     w.cast = [...r.speakers].filter(([n, c]) => c >= 2 || !GROUP.test(n)).sort((a, b) => b[1] - a[1]).map(([n, c]) => ({ name: n, lines: c, group: GROUP.test(n) }));
-    w.songs = r.songs.map((s) => ({ title: s.title, singers: [...s.singers].slice(0, 12) }));
+    w.songs = r.songs.map((s) => ({ title: s.title, singers: [...s.singers].slice(0, 12), act: s.act, scene: s.scene, excerpt: s.excerpt }));
     w.places = [...r.places].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([p, c]) => ({ name: p, scenes: c }));
     for (const [n, c] of r.speakers) {
       if (GROUP.test(n) || c < 1) continue;
@@ -140,9 +149,11 @@ for (const w of works) {
     w.cast = r.names.map(([n, c]) => ({ name: n, lines: c, mentions: true }));
     w.cast = w.cast.filter((x) => !PLACE_RE.test(x.name));
     for (const [n, c] of r.names.filter(([n]) => PLACE_RE.test(n))) { const k = w.series + "::" + n; const e = allPlaces.get(k) || { series: w.series, name: n, scenes: 0, mentions: 0, works: [] }; e.mentions = (e.mentions || 0) + c; e.works.push(w.id); allPlaces.set(k, e); }
+    const sa = SERIES_ALIASES[w.series];
     for (const [n, c] of r.names.filter(([n]) => !PLACE_RE.test(n))) {
-      const k = w.series + "::" + n.toUpperCase();
-      const ch = chars.get(k) || { series: w.series, name: n.toUpperCase(), slug: slug(n), lines: 0, mentions: 0, works: [], quotes: [], songs: [] };
+      const up = (sa && sa[n.toUpperCase()]) || n.toUpperCase();
+      const k = w.series + "::" + up;
+      const ch = chars.get(k) || { series: w.series, name: up, slug: slug(up), lines: 0, mentions: 0, works: [], quotes: [], songs: [] };
       ch.mentions = (ch.mentions || 0) + c; ch.works.push({ id: w.id, mentions: c });
       chars.set(k, ch);
     }

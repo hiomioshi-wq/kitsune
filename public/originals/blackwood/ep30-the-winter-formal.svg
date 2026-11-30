@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bw30" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121024"/><stop offset=".6" stop-color="#1e1a3d"/><stop offset="1" stop-color="#090814"/>
+    </linearGradient>
+    <radialGradient id="wfGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9ce8ff" stop-opacity=".55"/><stop offset="1" stop-color="#9ce8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bw30)"/>
+  <circle cx="300" cy="510" r="190" fill="url(#wfGlow)"/>
+  <polygon points="300,390 365,500 300,610 235,500" fill="#b8f0ff" fill-opacity=".35" stroke="#9ce8ff" stroke-width="5"/>
+  <circle cx="300" cy="500" r="22" fill="#ffffff" opacity=".8"/>
+  <text x="300" y="115" text-anchor="middle" font-size="24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="6">BLACKWOOD UNIVERSITY</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#9ce8ff" letter-spacing="4">EPISODE 30</text>
+  <text x="300" y="265" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2"><tspan x="300" dy="0">The Winter</tspan><tspan x="300" dy="48">Formal</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#d9b36c" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

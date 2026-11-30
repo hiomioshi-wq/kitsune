@@ -15,6 +15,10 @@ export function gazetteHeadline(s) {
   const seaIslands = Object.keys(s.sea?.islands || {}).length;
   if (bwRooms >= 10) bits.push(`charts ${bwRooms} Blackwood halls`);
   if (seaIslands) bits.push(`maps ${seaIslands} Ocean Island${seaIslands > 1 ? "s" : ""}`);
+  if (s.realm?.cinderbell?.beat?.ash_auditor) bits.push("rings Cinderbell's Seventh Bell");
+  if (s.realm?.bureau?.beat?.unfiled_thursday) bits.push("files Brask's 1840 Thursday");
+  if (s.realm?.dreadco?.beat?.fear_of_fear) bits.push("records zero screams at DreadCo");
+  if (s.realm?.["midnight-switchboard"]?.beat?.trunk19_echo) bits.push("unplugs Trunk 19");
   if (s.gazetteExtra) bits.push(s.gazetteExtra);
   return bits.length ? `Kitsune Gazette: “${bits.slice(0, 3).join(", ")}!”` : "Kitsune Gazette: “Quiet morning in Foxhold — lanterns burn steady.”";
 }
@@ -28,6 +32,11 @@ const EDITIONS = [
   { title: "Meridian Thermal Bulletin", blocks: ["Four", "Hundred", "Days"] },
   { title: "Moonwake Regatta Extra", blocks: ["Gull", "Edged", "Out"] },
   { title: "High Seas Lloyd's Sheet", blocks: ["Twelve", "Islands", "Charted"] },
+  { title: "Cinderbell Caldera Extra", blocks: ["Seventh", "Bell", "Rings"] },
+  { title: "Bureau of Small Delays Gazette", blocks: ["Missing", "Minute", "Returned"] },
+  { title: "Gloam Corporate Memo", blocks: ["Zero", "Screams", "Logged"] },
+  { title: "Midnight Exchange Sheet", blocks: ["Trunk", "Nineteen", "Unplugged"] },
+  { title: "Cradle Bay Tide Sheet", blocks: ["Almanac", "Written", "True"] },
 ];
 
 export function createLanternPress(o) {

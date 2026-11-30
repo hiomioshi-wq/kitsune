@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bw24" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#170b1e"/><stop offset=".6" stop-color="#2c1538"/><stop offset="1" stop-color="#0b050f"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bw24)"/>
+  <rect x="155" y="435" width="290" height="190" rx="14" fill="#f2eadc" stroke="#d9b36c" stroke-width="6"/>
+  <rect x="155" y="435" width="290" height="58" rx="10" fill="#7a2652"/>
+  <text x="300" y="473" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#ffffff" letter-spacing="3">HELLO MY NAME IS</text>
+  <text x="300" y="565" text-anchor="middle" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#170b1e">CLASS OF 1794</text>
+  <text x="300" y="115" text-anchor="middle" font-size="24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="6">BLACKWOOD UNIVERSITY</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#e084c4" letter-spacing="4">EPISODE 24</text>
+  <text x="300" y="265" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2"><tspan x="300" dy="0">Alumni</tspan><tspan x="300" dy="50">Weekend</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#d9b36c" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

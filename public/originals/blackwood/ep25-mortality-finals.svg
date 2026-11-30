@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bw25" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#170b1e"/><stop offset=".6" stop-color="#2c163a"/><stop offset="1" stop-color="#0b050f"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bw25)"/>
+  <path d="M 225 415 L 375 415 L 320 530 L 375 645 L 225 645 L 280 530 Z" fill="none" stroke="#d9b36c" stroke-width="6"/>
+  <path d="M 245 635 L 355 635 L 300 570 Z" fill="#e084c4" opacity=".8"/>
+  <text x="300" y="115" text-anchor="middle" font-size="24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8d9c4" letter-spacing="6">BLACKWOOD UNIVERSITY</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#e084c4" letter-spacing="4">EPISODE 25</text>
+  <text x="300" y="265" text-anchor="middle" font-size="40" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2"><tspan x="300" dy="0">Finals Week at</tspan><tspan x="300" dy="46">Mortality Services</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#d9b36c" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

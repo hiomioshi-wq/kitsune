@@ -10,6 +10,10 @@ export const COMMONS = [
   C("bell", "Sleigh Bell", 1, 1, ["charge", 1], "Reveal: +1 energy next round.", "thing"), C("gargoyle_c", "Stone Gargoyle", 2, 4, ["fragile", 2], "-2 if there's an enemy card here.", "thing"), C("cupcake_c", "Pink Cupcake", 2, 2, ["steal", 1], "Reveal: takes 1 power from the strongest enemy card here.", "thing"),
   C("crowbar_c", "Iron Crowbar", 3, 4, ["curse", 2], "Reveal: enemy cards here get -2.", "thing"), C("geyser", "Thermal Vent", 4, 5, ["grow", 2], "Gains +2 at the end of each round.", "thing"), C("leviathan_c", "Deep Leviathan", 6, 13, ["alone", 3], "+3 while alone here.", "beast"),
   C("seventhbell_c", "The Seventh Bell", 4, 4, ["aura", 2], "Your other cards here have +2. Forged in silver.", "thing"), C("malakor_c", "Dean Malakor", 5, 7, ["curse", 2], "Reveal: enemy cards here get -2. Velvet and antlers."),
+  C("draft_c", "Draft (Open Doors)", 2, 3, ["alone", 2], "+2 while alone here. Six years in an intake jar.", "thing"), C("trunk19_c", "Trunk 19", 3, 4, ["charge", 1], "Reveal: +1 energy next round. Ticks backward 9 to 0.", "thing"),
+  C("chesney_c", "Chesney the Kettle", 2, 2, ["handbuff", 2], "Reveal: a card in hand gets +2. Yesterday's water.", "thing"), C("almanac_c", "Cradle Bay Almanac", 4, 5, ["aura", 1], "Your other cards here have +1. Tarred canvas.", "thing"),
+  C("holdqueue_c", "1974 Hold Queue", 3, 3, ["late", 3], "+3 if played in round 5 or 6. Four hundred cords.", "thing"), C("frostlily_c", "Silver Frost-Lily", 1, 2, ["grow", 1], "Gains +1 at the end of each round. Moonlight ink.", "thing"),
+  C("calypso_espresso_c", "C-Sharp Espresso", 2, 3, ["steal", 2], "Reveal: takes 2 power from the strongest enemy card here. Black Friday.", "thing"), C("calypso_rimowa_c", "Stolen Rimowa", 3, 4, ["draw", 1], "Reveal: draw a card. Zero guilt, bestie.", "thing"),
 ];
 // One signature card per resident, won by beating them.
 export const SIGNATURES = [
@@ -164,6 +168,10 @@ export const SIGNATURES = [
   C("c-fortuna", "Madam Fortuna", 4, 5, ["draw", 2], "Reveal: draw two cards. She never lies, but she does ramble."), C("c-wardbeacon", "The Ward Beacon", 4, 5, ["aura", 2], "Your other cards here have +2. The night checks its watch and moves on."),
   C("c-ptarmigan", "Blizzard Ptarmigan", 2, 3, ["alone", 3], "+3 while alone here. It naps through the whole blizzard."), C("c-wassail", "Wassail Server", 3, 3, ["buff", 2], "Reveal: your other cards here get +2. Served before their patience melts."),
   C("c-sera", "Sera Vale", 3, 4, ["buff", 2], "Reveal: your other cards here get +2. Line Seven."), C("c-vesperthorne", "Vesper Thorne", 4, 6, ["hop"], "Reveal: flies to your weakest other lantern. Gold-seamed wings."), C("c-minapark", "Mina Park", 2, 3, ["draw", 1], "Reveal: draw a card. Bottled lightning."),
+  C("c-mott", "Mott", 3, 4, ["charge", 1], "Reveal: +1 energy next round. Ferryman of Moonwake Bay."), C("c-gault", "Gault", 3, 5, ["draw", 1], "Reveal: draw a card. Sound Salvage Company."), C("c-tilda", "Tilda", 2, 3, ["late", 3], "+3 if played in round 5 or 6. Next week's broadcast."),
+  C("c-master_indigo", "Master Indigo", 4, 5, ["aura", 2], "Your other cards here have +2. The Fourteenth Color."), C("c-hengist", "Hengist", 3, 4, ["handbuff", 2], "Reveal: a card in hand gets +2. Harmony interest."), C("c-judge_bahomet", "Judge Bahomet", 4, 6, ["curse", 2], "Reveal: enemy cards here get -2. Case dismissed."),
+  C("c-plum_badger", "Plum Badger", 2, 3, ["buff", 2], "Reveal: your other cards here get +2. Apology sourdough."), C("c-iona_fenn", "Iona Fenn", 3, 4, ["grow", 2], "Gains +2 at the end of each round. Cradle Bay Tidewriter."), C("c-ambrose_vell", "Ambrose Vell", 3, 4, ["steal", 1], "Reveal: takes 1 power from the strongest enemy card here. Office of Coasts."),
+  C("c-calypso_cruise", "Calypso (All-Inclusive)", 5, 7, ["eat", 3], "Reveal: eats your weakest other card here and gains its power +3. Four thousand passengers."), C("c-calypso_afterparty", "Calypso (Afterparty)", 4, 6, ["aura", 2], "Your other cards here have +2. Zero character growth at the 24-hour diner."),
 ];
 export const TOKEN = C("token", "Paper Fox", 0, 1, null, "A folded fox.", "thing");
 export const ALL_CARDS = [...COMMONS, ...SIGNATURES, TOKEN];
@@ -174,17 +182,191 @@ export const NPC_CARD = Object.fromEntries(SIGNATURES.map((c) => [{ "c-puffin": 
 export const STARTER = ["cub", "cub", "moth", "wick", "heron", "courier", "lamplighter", "thief", "badger", "choir", "stag", "bonfire"];
 export const DECK = 12;
 // Each lantern has its own rule, revealed one per round.
-export const LANTERNS = [["plain", "Plain Lantern", "No special rule."], ["frost", "Frost Lantern", "Cards here have -1."], ["fox", "Foxfire Lantern", "Cards here have +1."], ["tiny", "Little Shrine", "Cards costing 2 or less have +2."], ["high", "High Post", "Cards costing 4 or more have +3."], ["narrow", "Narrow Bridge", "Only 2 cards each."], ["well", "Wishing Well", "Playing here draws a card."], ["market", "Night Market", "+1 energy next round for playing here."], ["hush", "Hush Wood", "Reveal effects don't work here."], ["beast", "Wild Lantern", "Beasts have +2."], ["vault", "Gilded Vault", "Cards costing 3 have +2."], ["echo", "Echo Cavern", "Cards with effects have +1."], ["void", "Abyssal Trench", "Cards here have -2."], ["meridian", "Meridian Core", "All cards here gain +1 each round."], ["tavern", "Tavern Lantern", "Cards costing 3 or less have +2."]];
+export const LANTERNS = [
+  ["plain", "Plain Lantern", "No special rule."],
+  ["frost", "Frost Lantern", "Cards here have -1."],
+  ["fox", "Foxfire Lantern", "Cards here have +1."],
+  ["tiny", "Little Shrine", "Cards costing 2 or less have +2."],
+  ["high", "High Post", "Cards costing 4 or more have +3."],
+  ["narrow", "Narrow Bridge", "Only 2 cards each."],
+  ["well", "Wishing Well", "Playing here draws a card."],
+  ["market", "Night Market", "+1 energy next round for playing here."],
+  ["hush", "Hush Wood", "Reveal effects don't work here."],
+  ["beast", "Wild Lantern", "Beasts have +2."],
+  ["vault", "Gilded Vault", "Cards costing 3 have +2."],
+  ["echo", "Echo Cavern", "Cards with effects have +1."],
+  ["void", "Abyssal Trench", "Cards here have -2."],
+  ["meridian", "Meridian Core", "All cards here gain +1 each round."],
+  ["tavern", "Tavern Lantern", "Cards costing 3 or less have +2."],
+  ["mirror", "Mirror Pond", "Cards here have +2 if you have 2+ cards here."],
+  ["forge", "Ember Forge", "Cards played here gain +2 power."],
+  ["shrine", "Kitsune Shrine", "Summons a Paper Fox for both sides when lit."],
+  ["tide", "Moonwake Tide", "Odd-cost cards have +2."],
+  ["velvet", "Velvet Stage", "Reveal effects trigger twice here."],
+];
+export const FX_META = {
+  draw: { tag: "Draw", tone: "sky" },
+  loot: { tag: "Draw", tone: "sky" },
+  buff: { tag: "Rally", tone: "gold" },
+  boost: { tag: "Rally", tone: "gold" },
+  aura: { tag: "Aura", tone: "cyan" },
+  curse: { tag: "Curse", tone: "rose" },
+  sweep: { tag: "Sweep", tone: "rose" },
+  steal: { tag: "Steal", tone: "rose" },
+  burn: { tag: "Burn", tone: "rose" },
+  handbuff: { tag: "Forge", tone: "gold" },
+  charge: { tag: "Energy", tone: "sky" },
+  slow: { tag: "Heavy", tone: "slate" },
+  summon: { tag: "Swarm", tone: "jade" },
+  hop: { tag: "Scout", tone: "violet" },
+  shift: { tag: "Shift", tone: "violet" },
+  copy: { tag: "Mirror", tone: "violet" },
+  eat: { tag: "Devour", tone: "amber" },
+  grow: { tag: "Grow", tone: "jade" },
+  burnself: { tag: "Fading", tone: "slate" },
+  alone: { tag: "Solo", tone: "amber" },
+  late: { tag: "Finale", tone: "gold" },
+  fragile: { tag: "Fragile", tone: "slate" },
+  perfriend: { tag: "Pack", tone: "jade" },
+  anchor: { tag: "Anchor", tone: "cyan" },
+};
+export const fxMeta = (d) => (d?.fx ? FX_META[d.fx[0]] || { tag: "Effect", tone: "gold" } : { tag: "Vanilla", tone: "slate" });
+export const cardRarity = (d) => (!d ? "common" : d.id === "token" ? "token" : d.id.startsWith("u-") ? "custom" : d.id.startsWith("c-") ? "signature" : "common");
 const rng = (m) => { m.seed = (m.seed + 0x6D2B79F5) | 0; let x = Math.imul(m.seed ^ (m.seed >>> 15), 1 | m.seed); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 const shuffle = (m, l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng(m) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const handicap = (m) => (m.skill < .3 ? 1 : m.skill < .5 ? m.round % 2 : m.skill < .6 && m.round <= 3 ? 1 : 0);
 const other = (s) => (s === "me" ? "foe" : "me");
 let uid = 1;
 const inst = (id) => ({ u: uid++, id, bonus: 0, pow: 0, round: 0 });
-export function newMatch(myDeck, foeDeck, seed = Date.now() & 0x7fffffff, skill = .6) { const m = { seed, skill, round: 1, phase: "plan", lanes: [], me: {}, foe: {}, queue: [], pending: [], log: [], winner: null }; const pool = shuffle(m, LANTERNS.slice(1)).slice(0, 3); m.lanes = pool.map((l, i) => ({ type: l[0], shown: i === 0, me: [], foe: [] })); for (const [s, d] of [["me", myDeck], ["foe", foeDeck]]) { const deck = shuffle(m, d).map(inst); m[s] = { deck, hand: deck.splice(0, 3), energy: 1, extra: 0, used: 0 }; } draw(m, "me"); draw(m, "foe"); return m; }
+export const BOONS = [
+  { id: "energy", name: "Kindled Wick", desc: "+1 Energy in Round 1." },
+  { id: "draw", name: "Full Satchel", desc: "Start with +1 extra card in hand." },
+  { id: "beast", name: "Wild Spirit", desc: "Your Beasts have +1 Power." },
+  { id: "folk", name: "Village Pact", desc: "Your Folk have +1 Power." },
+  { id: "thing", name: "Craftsman's Oil", desc: "Your Things have +1 Power." },
+  { id: "forge", name: "Ember Spark", desc: "Every card you play gains +1 Power." },
+];
+export function newMatch(myDeck, foeDeck, seed = Date.now() & 0x7fffffff, skill = .6, opts = {}) {
+  const m = { seed, skill, round: 1, phase: "plan", lanes: [], me: {}, foe: {}, queue: [], pending: [], log: [], winner: null, mulliganed: false, stakes: 1, boon: opts.boon || "", first: rng({ seed }) < .5 ? "me" : "foe" };
+  const pool = shuffle(m, LANTERNS.slice(1)).slice(0, 3);
+  m.lanes = pool.map((l, i) => ({ type: l[0], shown: i === 0, me: [], foe: [] }));
+  for (const [s, d] of [["me", myDeck], ["foe", foeDeck]]) {
+    const deck = shuffle(m, d).map(inst);
+    m[s] = { deck, hand: deck.splice(0, 3), energy: 1 + (s === "me" && m.boon === "energy" ? 1 : 0), extra: 0, used: 0 };
+  }
+  draw(m, "me", m.boon === "draw" ? 2 : 1);
+  draw(m, "foe");
+  if (m.lanes[0].type === "shrine") summonShrine(m, 0);
+  return m;
+}
+function summonShrine(m, i) {
+  for (const s of ["me", "foe"]) {
+    if (m.lanes[i][s].length < limit(m, i)) {
+      const t = inst("token");
+      t.round = m.round;
+      m.lanes[i][s].push(t);
+    }
+  }
+}
+export function mulligan(m, indices = null) {
+  if (m.phase !== "plan" || m.round !== 1 || m.mulliganed || queued(m, "me").length) return false;
+  const p = m.me;
+  const pick = Array.isArray(indices) && indices.length ? [...new Set(indices)].filter((i) => i >= 0 && i < p.hand.length) : p.hand.map((_, i) => i);
+  if (!pick.length || p.deck.length < 1) return false;
+  const kept = [];
+  const returned = [];
+  p.hand.forEach((c, i) => (pick.includes(i) ? returned : kept).push(c));
+  p.hand = kept;
+  const need = Math.min(returned.length, p.deck.length);
+  for (let i = 0; i < need; i++) p.hand.push(p.deck.shift());
+  p.deck.push(...returned);
+  p.deck = shuffle(m, p.deck);
+  while (p.hand.length < 4 && p.deck.length) p.hand.push(p.deck.shift());
+  m.mulliganed = true;
+  return true;
+}
 function draw(m, s, n = 1) { for (let i = 0; i < n; i++) { const p = m[s]; if (p.deck.length && p.hand.length < 7) p.hand.push(p.deck.shift()); } }
 const lt = (m, i) => (m.lanes[i].shown ? m.lanes[i].type : "plain");
-export function basePower(m, c, i, s) { const d = card(c.id), L = m.lanes[i], mine = L[s], foes = L[other(s)]; let n = d.power + c.bonus; const t = lt(m, i); if (!c.anchored && t === "frost") n -= 1; if (!c.anchored && t === "void") n -= 2; if (t === "fox") n += 1; if (t === "tiny" && d.cost <= 2) n += 2; if (t === "vault" && d.cost === 3) n += 2; if (t === "tavern" && d.cost <= 3) n += 2; if (t === "high" && d.cost >= 4) n += 3; if (t === "beast" && d.kind === "beast") n += 2; if (t === "echo" && d.fx) n += 1; const fx = d.fx; if (fx) { if (fx[0] === "alone" && mine.length === 1) n += fx[1]; if (fx[0] === "late" && c.round >= 5) n += fx[1]; if (!c.anchored && fx[0] === "fragile" && foes.length) n -= fx[1]; if (fx[0] === "perfriend") n += (mine.length - 1) * fx[1]; } for (const o of mine) if (o !== c && card(o.id).fx?.[0] === "aura") n += card(o.id).fx[1]; return n; }
+export function powerBreakdown(m, c, i, s, opts = {}) {
+  const d = card(c.id), L = m.lanes[i], mine = opts.mine || L[s], foes = opts.foes || L[other(s)], rd = c.round || opts.round || m.round;
+  const out = [{ label: "Base", delta: d.power }];
+  if (c.bonus) out.push({ label: "Effects", delta: c.bonus });
+  const t = lt(m, i);
+  if (!c.anchored && t === "frost") out.push({ label: "Frost Lantern", delta: -1 });
+  if (!c.anchored && t === "void") out.push({ label: "Abyssal Trench", delta: -2 });
+  if (t === "fox") out.push({ label: "Foxfire Lantern", delta: 1 });
+  if (t === "tiny" && d.cost <= 2) out.push({ label: "Little Shrine", delta: 2 });
+  if (t === "vault" && d.cost === 3) out.push({ label: "Gilded Vault", delta: 2 });
+  if (t === "tavern" && d.cost <= 3) out.push({ label: "Tavern Lantern", delta: 2 });
+  if (t === "high" && d.cost >= 4) out.push({ label: "High Post", delta: 3 });
+  if (t === "beast" && d.kind === "beast") out.push({ label: "Wild Lantern", delta: 2 });
+  if (t === "echo" && d.fx) out.push({ label: "Echo Cavern", delta: 1 });
+  if (t === "mirror" && mine.length >= 2) out.push({ label: "Mirror Pond", delta: 2 });
+  if (t === "tide" && d.cost % 2 === 1) out.push({ label: "Moonwake Tide", delta: 2 });
+  if (s === "me" && m.boon && m.boon === d.kind) out.push({ label: "Gauntlet Boon", delta: 1 });
+  const fx = d.fx;
+  if (fx) {
+    if (fx[0] === "alone" && mine.length === 1) out.push({ label: "Solo bonus", delta: fx[1] });
+    if (fx[0] === "late" && rd >= 5) out.push({ label: "Finale bonus", delta: fx[1] });
+    if (!c.anchored && fx[0] === "fragile" && foes.length) out.push({ label: "Fragile", delta: -fx[1] });
+    if (fx[0] === "perfriend" && mine.length > 1) out.push({ label: "Pack bonus", delta: (mine.length - 1) * fx[1] });
+  }
+  for (const o of mine) if (o !== c && card(o.id).fx?.[0] === "aura") out.push({ label: card(o.id).name, delta: card(o.id).fx[1] });
+  return out;
+}
+export function basePower(m, c, i, s) {
+  const d = card(c.id), L = m.lanes[i], mine = L[s], foes = L[other(s)];
+  let n = d.power + c.bonus;
+  const t = lt(m, i);
+  if (!c.anchored && t === "frost") n -= 1;
+  if (!c.anchored && t === "void") n -= 2;
+  if (t === "fox") n += 1;
+  if (t === "tiny" && d.cost <= 2) n += 2;
+  if (t === "vault" && d.cost === 3) n += 2;
+  if (t === "tavern" && d.cost <= 3) n += 2;
+  if (t === "high" && d.cost >= 4) n += 3;
+  if (t === "beast" && d.kind === "beast") n += 2;
+  if (t === "echo" && d.fx) n += 1;
+  if (t === "mirror" && mine.length >= 2) n += 2;
+  if (t === "tide" && d.cost % 2 === 1) n += 2;
+  if (s === "me" && m.boon && m.boon === d.kind) n += 1;
+  const fx = d.fx;
+  if (fx) {
+    if (fx[0] === "alone" && mine.length === 1) n += fx[1];
+    if (fx[0] === "late" && c.round >= 5) n += fx[1];
+    if (!c.anchored && fx[0] === "fragile" && foes.length) n -= fx[1];
+    if (fx[0] === "perfriend") n += (mine.length - 1) * fx[1];
+  }
+  for (const o of mine) if (o !== c && card(o.id).fx?.[0] === "aura") n += card(o.id).fx[1];
+  return n;
+}
+export function projectedCardPower(m, c, i, s = "me", extraList = null) {
+  const L = m.lanes[i];
+  const qCards = extraList || queued(m, s).filter((q) => q.lane === i).map((q) => q.c);
+  const mine = [...L[s], ...qCards.filter((x) => !L[s].includes(x))];
+  if (!mine.includes(c)) mine.push(c);
+  const bd = powerBreakdown(m, c, i, s, { mine, foes: L[other(s)], round: m.round });
+  let total = bd.reduce((a, b) => a + b.delta, 0);
+  if (lt(m, i) === "forge" && !L[s].includes(c)) total += 2;
+  return total;
+}
+export function projectedLaneTotal(m, i, s = "me") {
+  const L = m.lanes[i];
+  const qCards = queued(m, s).filter((q) => q.lane === i).map((q) => q.c);
+  const mine = [...L[s], ...qCards];
+  return mine.reduce((a, c) => a + projectedCardPower(m, c, i, s, qCards), 0);
+}
+export function initiative(m) {
+  let a = 0, b = 0, ta = 0, tb = 0;
+  for (let i = 0; i < 3; i++) {
+    const x = laneTotal(m, i, "me"), y = laneTotal(m, i, "foe");
+    ta += x; tb += y;
+    if (x > y) a++; else if (y > x) b++;
+  }
+  if (a !== b) return a > b ? "me" : "foe";
+  if (ta !== tb) return ta > tb ? "me" : "foe";
+  return m.first || "me";
+}
 export const laneTotal = (m, i, s) => m.lanes[i][s].reduce((a, c) => a + basePower(m, c, i, s), 0);
 export const limit = (m, i) => (lt(m, i) === "narrow" ? 2 : 4);
 const queued = (m, s) => m.queue.filter((q) => q.s === s);
@@ -192,12 +374,203 @@ export const energyLeft = (m, s = "me") => m[s].energy - queued(m, s).reduce((a,
 export const canPlay = (m, s, c, i) => m.phase === "plan" && card(c.id).cost <= energyLeft(m, s) && m.lanes[i][s].length + queued(m, s).filter((q) => q.lane === i).length < limit(m, i);
 export function queuePlay(m, c, i, s = "me") { if (!canPlay(m, s, c, i)) return false; const p = m[s]; p.hand = p.hand.filter((x) => x !== c); m.queue.push({ s, c, lane: i }); return true; }
 export function unqueue(m, c) { const q = m.queue.find((x) => x.c === c && x.s === "me"); if (!q || m.phase !== "plan") return false; m.queue = m.queue.filter((x) => x !== q); m.me.hand.push(c); return true; }
-function ai(m) { const p = m.foe, skill = m.skill; for (let g = 0; g < 8; g++) { const opts = p.hand.filter((c) => card(c.id).cost <= energyLeft(m, "foe")).sort((a, b) => card(b.id).cost - card(a.id).cost); let best = null, bs = -1e9; for (const c of opts) { const d = card(c.id); for (let i = 0; i < 3; i++) { if (!canPlay(m, "foe", c, i)) continue; const mine = laneTotal(m, i, "foe") + queued(m, "foe").filter((q) => q.lane === i).reduce((a, q) => a + card(q.c.id).power, 0), yours = laneTotal(m, i, "me"), gap = yours - mine; let v = d.power + d.cost * 1.3 + (Math.abs(gap) < 7 ? 3 : gap > 12 ? -4 : gap < -9 ? -3 : 0); const t = lt(m, i); if (t === "fox") v += 1; if (t === "frost") v -= 1; if (t === "void") v -= 2; if (t === "tiny" && d.cost <= 2) v += 2; if (t === "vault" && d.cost === 3) v += 2; if (t === "tavern" && d.cost <= 3) v += 2; if (t === "high" && d.cost >= 4) v += 3; if (t === "beast" && d.kind === "beast") v += 2; if (t === "echo" && d.fx) v += 1; if (d.fx?.[0] === "alone" && !m.lanes[i].foe.length) v += d.fx[1]; if (d.fx?.[0] === "curse" && m.lanes[i].me.length) v += d.fx[1] * Math.min(3, m.lanes[i].me.length); if (d.fx?.[0] === "buff" && m.lanes[i].foe.length) v += d.fx[1] * m.lanes[i].foe.length; if (d.fx?.[0] === "late" && m.round >= 5) v += d.fx[1]; v += (rng(m) - .5) * (1 - skill) * 14; if (v > bs) { bs = v; best = [c, i]; } } } if (!best) break; if (rng(m) > .55 + skill * .5 && p.hand.length > 1 && g > 0) break; queuePlay(m, best[0], best[1], "foe"); } }
-export function endTurn(m) { if (m.phase !== "plan") return false; if (!m.pvp) ai(m); const me = queued(m, "me"), foe = queued(m, "foe"), first = rng(m) < .5 ? [me, foe] : [foe, me], order = []; for (let i = 0; i < Math.max(me.length, foe.length); i++) { if (first[0][i]) order.push(first[0][i]); if (first[1][i]) order.push(first[1][i]); } m.pending = order; m.queue = []; m.phase = "reveal"; return true; }
-function applyFx(m, c, i, s) { const d = card(c.id), L = m.lanes[i], foes = L[other(s)], mine = L[s], fx = d.fx; if (!fx) return ""; if (lt(m, i) === "hush") return "Hush Wood silenced it"; const [k, n] = fx; if (k === "draw") draw(m, s, n); else if (k === "buff" || k === "boost") mine.forEach((o) => { if (o !== c) o.bonus += n; }); else if (k === "curse") foes.forEach((o) => { if (!o.anchored) o.bonus -= n; }); else if (k === "sweep") m.lanes.forEach((l) => l[other(s)].forEach((o) => { if (!o.anchored) o.bonus -= n; })); else if (k === "handbuff") { const h = m[s].hand; if (h.length) h[Math.floor(rng(m) * h.length)].bonus += n; } else if (k === "charge") m[s].extra += n; else if (k === "slow") m[s].extra -= n; else if (k === "summon") m.lanes.forEach((l, q) => { if (q !== i && l[s].length < limit(m, q)) { const t = inst("token"); t.round = m.round; l[s].push(t); } }); else if (k === "hop") { let to = -1, low = 1e9; for (let q = 0; q < 3; q++) { if (q === i || m.lanes[q][s].length >= limit(m, q)) continue; const v = laneTotal(m, q, s); if (v < low) { low = v; to = q; } } if (to >= 0) { L[s] = mine.filter((o) => o !== c); m.lanes[to][s].push(c); } } else if (k === "copy") { const others = mine.filter((o) => o !== c); if (others.length) c.bonus += Math.max(0, Math.max(...others.map((o) => basePower(m, o, i, s))) - basePower(m, c, i, s)); } else if (k === "eat") { const others = mine.filter((o) => o !== c).sort((a, b) => basePower(m, a, i, s) - basePower(m, b, i, s)); if (others[0]) { c.bonus += Math.max(0, basePower(m, others[0], i, s)) + n; L[s] = mine.filter((o) => o !== others[0]); } } else if (k === "steal") { const t = [...foes].sort((a, b) => basePower(m, b, i, other(s)) - basePower(m, a, i, other(s)))[0]; if (t) { if (!t.anchored) t.bonus -= n; c.bonus += n; } } else if (k === "loot") { draw(m, s, n); } else if (k === "burn") { const t = [...foes].sort((a, b) => basePower(m, b, i, other(s)) - basePower(m, a, i, other(s)))[0]; if (t && !t.anchored) t.bonus -= n; } else if (k === "shift") { const from = m.lanes.map((l, q) => (q !== i ? l[s].filter((o) => !o.anchored) : [])).flat(); if (from.length && L[s].length < limit(m, i)) { const pick = from[Math.floor(rng(m) * from.length)]; m.lanes.forEach((l, q) => { if (q !== i) l[s] = l[s].filter((o) => o !== pick); }); pick.bonus += n; L[s].push(pick); } } else if (k === "anchor") { c.anchored = 1; c.bonus += n; } return ""; }
-export function revealNext(m) { if (m.phase !== "reveal") return null; const q = m.pending.shift(); if (!q) { endRound(m); return { done: true }; } const L = m.lanes[q.lane]; q.c.round = m.round; if (L[q.s].length >= limit(m, q.lane)) { return { s: q.s, c: q.c, lane: q.lane, fizzled: true }; } L[q.s].push(q.c); const t = lt(m, q.lane); if (t === "well") draw(m, q.s); if (t === "market") m[q.s].extra += 1; const note = applyFx(m, q.c, q.lane, q.s); return { s: q.s, c: q.c, lane: q.lane, note }; }
-function endRound(m) { for (let i = 0; i < 3; i++) for (const s of ["me", "foe"]) for (const c of m.lanes[i][s]) { const f = card(c.id).fx; if (f?.[0] === "grow") c.bonus += f[1]; if (f?.[0] === "burnself") c.bonus -= f[1]; if (lt(m, i) === "meridian") c.bonus += 1; } if (m.round >= 6) { m.phase = "over"; const res = score(m); m.winner = res.winner; m.result = res; return; } m.round++; if (m.round <= 3) m.lanes[m.round - 1].shown = true; for (const s of ["me", "foe"]) { const p = m[s]; p.energy = Math.max(s === "foe" ? 1 : 0, m.round + p.extra - (s === "foe" ? handicap(m) : 0)); p.extra = 0; draw(m, s); } m.phase = "plan"; }
+function ai(m) {
+  const p = m.foe, skill = m.skill;
+  for (let g = 0; g < 8; g++) {
+    const opts = p.hand.filter((c) => card(c.id).cost <= energyLeft(m, "foe")).sort((a, b) => card(b.id).cost - card(a.id).cost);
+    let best = null, bs = -1e9;
+    for (const c of opts) {
+      const d = card(c.id);
+      for (let i = 0; i < 3; i++) {
+        if (!canPlay(m, "foe", c, i)) continue;
+        const foeQ = queued(m, "foe").filter((q) => q.lane === i).map((q) => q.c);
+        const mineCount = m.lanes[i].foe.length + foeQ.length;
+        const yoursCount = m.lanes[i].me.length;
+        const mine = laneTotal(m, i, "foe") + foeQ.reduce((a, q) => a + card(q.id).power + q.bonus, 0);
+        const yours = laneTotal(m, i, "me");
+        const gap = yours - mine;
+        let v = d.power + c.bonus + d.cost * 1.1;
+        // Lane contest scoring: focus on contested or close lanes, avoid overkilling
+        if (gap >= -2 && gap <= 8) v += 4.5;
+        else if (gap > 14) v -= 4;
+        else if (gap < -10) v -= 4.5;
+        const t = lt(m, i);
+        if (t === "fox") v += 1;
+        if (t === "frost") v -= 1.2;
+        if (t === "void") v -= 2.2;
+        if (t === "forge") v += 2;
+        if (t === "tiny" && d.cost <= 2) v += 2;
+        if (t === "vault" && d.cost === 3) v += 2;
+        if (t === "tavern" && d.cost <= 3) v += 2;
+        if (t === "high" && d.cost >= 4) v += 3;
+        if (t === "beast" && d.kind === "beast") v += 2;
+        if (t === "echo" && d.fx) v += 1;
+        if (t === "mirror" && mineCount >= 1) v += 2;
+        if (t === "tide" && d.cost % 2 === 1) v += 2;
+        const f = d.fx;
+        if (f && t !== "hush") {
+          const mult = t === "velvet" ? 2 : 1;
+          if (f[0] === "alone") v += mineCount === 0 ? f[1] : -f[1];
+          if (f[0] === "fragile" && yoursCount > 0) v -= f[1];
+          if (f[0] === "curse" && yoursCount > 0) v += f[1] * Math.min(3, yoursCount) * mult;
+          if ((f[0] === "buff" || f[0] === "boost") && mineCount > 0) v += f[1] * mineCount * mult;
+          if (f[0] === "aura" && mineCount > 0) v += f[1] * mineCount;
+          if (f[0] === "sweep") v += f[1] * m.lanes.reduce((a, l) => a + l.me.length, 0) * 0.7 * mult;
+          if (f[0] === "steal" && yoursCount > 0) v += f[1] * 2 * mult;
+          if (f[0] === "burn" && yoursCount > 0) v += f[1] * mult;
+          if (f[0] === "draw" || f[0] === "loot") v += (m.round <= 4 ? 2.2 : 0.8) * mult;
+          if (f[0] === "charge") v += (m.round <= 4 ? 2.5 : 0) * mult;
+          if (f[0] === "grow") v += (6 - m.round) * f[1] * 0.7;
+          if (f[0] === "late") v += m.round >= 5 ? f[1] : -2;
+          if (f[0] === "perfriend") v += mineCount * f[1];
+          if (f[0] === "eat" && mineCount === 0) v -= 2;
+        }
+        v += (rng(m) - .5) * (1 - skill) * 12;
+        if (v > bs) { bs = v; best = [c, i]; }
+      }
+    }
+    if (!best) break;
+    if (rng(m) > .62 + skill * .45 && p.hand.length > 1 && g > 0) break;
+    queuePlay(m, best[0], best[1], "foe");
+  }
+}
+export function endTurn(m) {
+  if (m.phase !== "plan") return false;
+  if (!m.pvp) ai(m);
+  const me = queued(m, "me"), foe = queued(m, "foe");
+  const lead = initiative(m);
+  const first = lead === "me" ? [me, foe] : [foe, me];
+  const order = [];
+  for (let i = 0; i < Math.max(me.length, foe.length); i++) {
+    if (first[0][i]) order.push(first[0][i]);
+    if (first[1][i]) order.push(first[1][i]);
+  }
+  m.pending = order;
+  m.queue = [];
+  m.phase = "reveal";
+  return true;
+}
+function applyFx(m, c, i, s) {
+  const d = card(c.id), L = m.lanes[i], foes = L[other(s)], mine = L[s], fx = d.fx;
+  if (!fx) return "";
+  if (lt(m, i) === "hush") return "Hush Wood silenced it";
+  const [k, n] = fx;
+  const times = lt(m, i) === "velvet" ? 2 : 1;
+  for (let rep = 0; rep < times; rep++) {
+    if (k === "draw") draw(m, s, n);
+    else if (k === "buff" || k === "boost") mine.forEach((o) => { if (o !== c) o.bonus += n; });
+    else if (k === "curse") foes.forEach((o) => { if (!o.anchored) o.bonus -= n; });
+    else if (k === "sweep") m.lanes.forEach((l) => l[other(s)].forEach((o) => { if (!o.anchored) o.bonus -= n; }));
+    else if (k === "handbuff") { const h = m[s].hand; if (h.length) h[Math.floor(rng(m) * h.length)].bonus += n; }
+    else if (k === "charge") m[s].extra += n;
+    else if (k === "slow") m[s].extra -= n;
+    else if (k === "summon") m.lanes.forEach((l, q) => { if (q !== i && l[s].length < limit(m, q)) { const t = inst("token"); t.round = m.round; l[s].push(t); } });
+    else if (k === "hop") {
+      let to = -1, low = 1e9;
+      for (let q = 0; q < 3; q++) {
+        if (q === i || m.lanes[q][s].length >= limit(m, q)) continue;
+        const v = laneTotal(m, q, s);
+        if (v < low) { low = v; to = q; }
+      }
+      if (to >= 0) { L[s] = L[s].filter((o) => o !== c); m.lanes[to][s].push(c); break; }
+    } else if (k === "copy") {
+      const others = mine.filter((o) => o !== c);
+      if (others.length) c.bonus += Math.max(0, Math.max(...others.map((o) => basePower(m, o, i, s))) - basePower(m, c, i, s));
+    } else if (k === "eat") {
+      const others = L[s].filter((o) => o !== c).sort((a, b) => basePower(m, a, i, s) - basePower(m, b, i, s));
+      if (others[0]) { c.bonus += Math.max(0, basePower(m, others[0], i, s)) + n; L[s] = L[s].filter((o) => o !== others[0]); }
+    } else if (k === "steal") {
+      const t = [...foes].sort((a, b) => basePower(m, b, i, other(s)) - basePower(m, a, i, other(s)))[0];
+      if (t) { if (!t.anchored) t.bonus -= n; c.bonus += n; }
+    } else if (k === "loot") draw(m, s, n);
+    else if (k === "burn") {
+      const t = [...foes].sort((a, b) => basePower(m, b, i, other(s)) - basePower(m, a, i, other(s)))[0];
+      if (t && !t.anchored) t.bonus -= n;
+    } else if (k === "shift") {
+      const from = m.lanes.map((l, q) => (q !== i ? l[s].filter((o) => !o.anchored) : [])).flat();
+      if (from.length && L[s].length < limit(m, i)) {
+        const pick = from[Math.floor(rng(m) * from.length)];
+        m.lanes.forEach((l, q) => { if (q !== i) l[s] = l[s].filter((o) => o !== pick); });
+        pick.bonus += n;
+        L[s].push(pick);
+      }
+    } else if (k === "anchor") { c.anchored = 1; c.bonus += n; }
+  }
+  return times > 1 && ["draw", "loot", "buff", "boost", "curse", "sweep", "handbuff", "charge", "slow", "summon", "copy", "eat", "steal", "burn", "shift", "anchor"].includes(k) ? "Velvet Stage doubled it" : "";
+}
+export function revealNext(m) {
+  if (m.phase !== "reveal") return null;
+  const q = m.pending.shift();
+  if (!q) { endRound(m); return { done: true }; }
+  const L = m.lanes[q.lane];
+  q.c.round = m.round;
+  if (L[q.s].length >= limit(m, q.lane)) { return { s: q.s, c: q.c, lane: q.lane, fizzled: true, popups: ["Fizzled!"] }; }
+  L[q.s].push(q.c);
+  const popups = [];
+  const t = lt(m, q.lane);
+  if (t === "well") { draw(m, q.s); popups.push("+1 🃏"); }
+  if (t === "market") { m[q.s].extra += 1; popups.push("+1 ⚡"); }
+  if (t === "forge") { q.c.bonus += 2; popups.push("🔥 +2"); }
+  if (q.s === "me" && m.boon === "forge") { q.c.bonus += 1; popups.push("✨ +1"); }
+  const note = applyFx(m, q.c, q.lane, q.s);
+  const fx = card(q.c.id).fx;
+  if (fx && t !== "hush") {
+    const [k, n] = fx;
+    if (k === "draw" || k === "loot") popups.push(`+${n} 🃏`);
+    else if (k === "buff" || k === "boost") popups.push(`+${n} Rally`);
+    else if (k === "curse" || k === "sweep" || k === "burn") popups.push(`-${n} 💀`);
+    else if (k === "steal") popups.push(`Steal ${n}`);
+    else if (k === "charge") popups.push(`+${n} ⚡`);
+    else if (k === "summon") popups.push(`+🦊`);
+    else if (k === "handbuff") popups.push(`Hand +${n}`);
+  }
+  return { s: q.s, c: q.c, lane: q.lane, note, popups };
+}
+function endRound(m) {
+  for (let i = 0; i < 3; i++) {
+    for (const s of ["me", "foe"]) {
+      for (const c of m.lanes[i][s]) {
+        const f = card(c.id).fx;
+        if (f?.[0] === "grow") c.bonus += f[1];
+        if (f?.[0] === "burnself") c.bonus -= f[1];
+        if (lt(m, i) === "meridian") c.bonus += 1;
+      }
+    }
+  }
+  if (m.round >= 6) { m.phase = "over"; const res = score(m); m.winner = res.winner; m.result = res; return; }
+  m.round++;
+  if (m.round <= 3) {
+    const idx = m.round - 1;
+    m.lanes[idx].shown = true;
+    if (m.lanes[idx].type === "shrine") summonShrine(m, idx);
+  }
+  m.first = rng(m) < .5 ? "me" : "foe";
+  for (const s of ["me", "foe"]) {
+    const p = m[s];
+    p.energy = Math.max(s === "foe" ? 1 : 0, m.round + p.extra - (s === "foe" ? handicap(m) : 0));
+    p.extra = 0;
+    draw(m, s);
+  }
+  m.phase = "plan";
+}
 export function score(m) { let a = 0, b = 0, ta = 0, tb = 0; const lanes = [0, 1, 2].map((i) => { const x = laneTotal(m, i, "me"), y = laneTotal(m, i, "foe"); ta += x; tb += y; if (x > y) a++; else if (y > x) b++; return x > y ? "me" : y > x ? "foe" : "tie"; }); return { lanes, me: a, foe: b, ta, tb, winner: a > b ? "me" : b > a ? "foe" : ta > tb ? "me" : tb > ta ? "foe" : "draw" }; }
 export function buildDeck(id, tier, seedN) { let h = seedN >>> 0; const r = () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }, sig = NPC_CARD[id], pick = (l) => l[Math.floor(r() * l.length)], out = sig ? [sig, sig] : [], curve = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 6], pool = tier >= 3 ? [...COMMONS, ...SIGNATURES] : COMMONS; let g = 0; while (out.length < DECK && g++ < 200) { const cost = curve[Math.floor(r() * curve.length)], l = pool.filter((c) => c.cost === cost && (tier > 1 || c.cost <= 5)); const c = pick(l.length ? l : COMMONS); if (out.filter((x) => x === c.id).length < 2) out.push(c.id); } return out; }
+export const DECK_PRESETS = {
+  balanced: { label: "Balanced", curve: [1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 6], score: (d) => d.power + (d.fx ? 1.6 : 0) },
+  rush: { label: "Swarm & Rally", curve: [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4], score: (d) => d.power + (["buff", "aura", "summon", "perfriend", "draw", "hop"].includes(d.fx?.[0]) ? 3 : d.fx ? 1 : 0) },
+  heavy: { label: "Big Beasts", curve: [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6], score: (d) => d.power + (["charge", "grow", "late", "alone", "handbuff"].includes(d.fx?.[0]) ? 2.5 : 0) + (d.kind === "beast" ? 0.6 : 0) },
+  control: { label: "Curse & Steal", curve: [1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6], score: (d) => d.power + (["curse", "sweep", "steal", "burn", "draw", "copy"].includes(d.fx?.[0]) ? 3 : 0) },
+};
+export function autoDeck(ownedPool, preset = "balanced") {
+  const cfg = DECK_PRESETS[preset] || DECK_PRESETS.balanced;
+  const out = [];
+  for (const cost of cfg.curve) {
+    const left = ownedPool
+      .filter((d) => !out.includes(d) || ownedPool.filter((x) => x === d).length > out.filter((x) => x === d).length)
+      .sort((a, b) => Math.abs(a.cost - cost) - Math.abs(b.cost - cost) || cfg.score(b) - cfg.score(a));
+    if (left[0]) out.push(left[0]);
+  }
+  return out.map((d) => d.id);
+}
 export const skillFor = (tier) => [.2, .35, .55, .72, .9][Math.min(4, tier)];
-export const PACK_COST = 70, randomCommon = (r = Math.random) => COMMONS[Math.floor(r() * COMMONS.length)].id;
+export const PACK_COST = 70, GRAND_PACK_COST = 180, randomCommon = (r = Math.random) => COMMONS[Math.floor(r() * COMMONS.length)].id;

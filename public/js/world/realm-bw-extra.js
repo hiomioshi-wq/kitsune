@@ -39,7 +39,11 @@ export const BW_EXTRA_SCENES = {
   stadium_tunnel: {
     name: "Blackwood Stadium Tunnel", room: 1, w: 18, h: 9, base: "stone", bg: "#0c0c10",
     props: [["lampost", 3, 2], ["lampost", 14, 2], ["bench", 8, 6]],
-    npcs: [npc("tunnel_guard", null, "Tunnel Security", 9, 4, "bw-ep02", ["Press room's to the east. The Abyss Bar's through the service door south—tip all four hands."], { look: { c: "#2f3a4c", a: "#e8e8e8", st: 6, sk: 2, h: "#1c1818", e: "#222", f: "uniform" } })],
+    npcs: [
+      npc("tunnel_guard", null, "Tunnel Security", 9, 4, "bw-ep02", ["Press room's to the east. The Abyss Bar's through the service door south—tip all four hands."], { look: { c: "#2f3a4c", a: "#e8e8e8", st: 6, sk: 2, h: "#1c1818", e: "#222", f: "uniform" } }),
+      npc("coach_brutus", null, "Coach Brutus", 5, 5, "bw-ep02", ["Lakewood murder-football! Hydrate or perish, and don't touch the trophy!"], { look: { c: "#7a1422", a: "#ffd84d", st: 6, sk: 3, h: "#2a2020", e: "#222", f: "uniform" } }),
+      npc("simone_lakewood", "Simone", "Simone (Lakewood)", 13, 5, "bw-ep02", ["Water girl for Lakewood. I carry three coolers and a spare defibrillator."]),
+    ],
     doors: [
       { x: 0, y: 4, to: "stadium", tx: 22, ty: 7, label: "Back to the Fifty-Yard Line" },
       { x: 17, y: 4, to: "press_room", tx: 1, ty: 4, label: "Into the Postgame Press Room" },
@@ -59,6 +63,7 @@ export const BW_EXTRA_SCENES = {
       npc("fourarm_bartender", null, "The Four-Armed Bartender", 5, 3, "bw-ep02", ["NO SUMMONING. NO EXORCISMS. NO SOUL CONTRACTS WITHOUT CONSENT. TIP ALL FOUR HANDS.", "The jukebox only plays songs that have started at least two wars."], { look: { c: "#3a1420", a: "#ff9a3a", st: 7, sk: 5, h: "#111", e: "#ff4858", f: "apron" } }),
       npc("velvette_bar", "Velvette", "Velvette (At the Bar)", 13, 7, "bw-ep02", ["I take cash, crypto, or favors that would embarrass a bishop. Mostly bourbon tonight."]),
       npc("offduty_god", null, "Off-Duty Minor God", 9, 7, "bw-ep02", ["I've been arguing over this six-century bar tab since the Ming dynasty. Don't touch my olives."], { look: { c: "#3a2f18", a: "#ffd84d", st: 6, sk: 1, h: "#c8c8d0", e: "#7fd0ff", f: "robe" } }),
+      npc("bartholomew_1724", null, "Bartholomew (Class of 1724)", 15, 4, "bw-ep24", ["Alumni Weekend! Kevin put cursed Necromancy dry ice in the punch bowl again—don't drink anything that's humming."], { look: { c: "#2b2834", a: "#e8dcc0", st: 6, sk: 1, h: "#e8e8e8", e: "#222", f: "coat" } }),
     ],
     doors: [{ x: 9, y: 0, to: "stadium_tunnel", tx: 9, ty: 7, label: "Back up to the Stadium Tunnel" }],
   },
@@ -140,7 +145,12 @@ export const BW_EXTRA_SCENES = {
   seminar_9: {
     name: "Seminar Room 9 · Oral Examination", room: 1, w: 16, h: 9, base: "wood", bg: "#141018",
     props: [["board", 7, 1], ["board", 8, 1], ["table", 8, 4], ["seat", 4, 6], ["seat", 8, 6], ["seat", 12, 6]],
-    npcs: [npc("oral_examiner", null, "Examiner Vance", 8, 3, "bw-ep17", ["Answer in pen, speak clearly, and do not contradict the chalkboard—it has tenure."], { look: { c: "#3a3444", a: "#d8d0c0", st: 6, sk: 1, h: "#8a867c", e: "#222", f: "smart" } })],
+    npcs: [
+      npc("oral_examiner", null, "Examiner Vance", 8, 3, "bw-ep17", ["Answer in pen, speak clearly, and do not contradict the chalkboard—it has tenure."], { look: { c: "#3a3444", a: "#d8d0c0", st: 6, sk: 1, h: "#8a867c", e: "#222", f: "smart" } }),
+      npc("prof_aldous_wren", null, "Professor Aldous Wren", 4, 4, "bw-ep19", ["Ninety-four years old and translucent enough to read a syllabus through. My scythe still does the grading."], { look: { c: "#9fe0ff", a: "#e8dcc0", st: 6, sk: 0, h: "#e8e8e8", e: "#7fd0ff", f: "coat" } }),
+      npc("prof_vane", null, "Professor Vane", 10, 6, "bw-ep11", ["Extra credit: bring me a genuine, voluntary confession of regret from any campus entity by five o'clock."], { look: { c: "#2b2434", a: "#d9a84e", st: 5, sk: 1, h: "#3a3844", e: "#222", f: "smart" } }),
+      npc("the_scythe_npc", null, "The Scythe", 12, 4, "bw-ep19", ["*Metal rasp:* Don't blame me—Death's on break and Professor Wren refuses to retire."], { art: "armor", verb: "Listen" }),
+    ],
     doors: [{ x: 0, y: 4, to: "examhall", tx: 16, ty: 3, label: "Back to Exam Hall 2B" }],
   },
   fire_practical: {
@@ -149,6 +159,8 @@ export const BW_EXTRA_SCENES = {
     npcs: [
       npc("violet_practical", "Violet", "Violet Cinder (Demonstrating)", 6, 5, "bw-ep12", ["Nine o'clock: fire safety briefing. Nine oh-one: the extinguisher caught fire. Consequences are audience participation."]),
       npc("panicked_ta", null, "Panicked TA", 11, 5, "bw-ep12", ["The syllabus said 'controlled burn'—it did not specify the ceiling!"], { look: { c: "#4a3828", a: "#ffd27a", st: 3, sk: 2, h: "#2a2020", e: "#222", f: "casual" } }),
+      npc("ignatius_chef", null, "Ignatius", 4, 4, "bw-ep12", ["Flame salamander chef! Mother Furnace says the soufflé needs another four hundred degrees."], { look: { c: "#d9302e", a: "#ff9a3a", st: 3, sk: 2, h: "#ffd84d", e: "#ffd84d", f: "apron" } }),
+      npc("mother_furnace", null, "Mother Furnace", 13, 4, "bw-ep12", ["*Warm cast-iron hum.* Good students thank the oven before they reach for the rye."], { art: "kilnring", verb: "Warm up" }),
     ],
     doors: [{ x: 0, y: 4, to: "kiln", tx: 16, ty: 3, label: "Back to South Kiln Hall" }],
   },
@@ -158,6 +170,7 @@ export const BW_EXTRA_SCENES = {
     npcs: [
       npc("hero_set", "Hero", "Captain Hero (Live Set)", 9, 4, "bw-ep16", ["Welcome to Diamond Bunny Studios! Don't look at the comment section, it's all one-star reviews!"]),
       npc("rating_algo", null, "The Rating Feed", 14, 5, "bw-ep16", ["ONE STAR. TOO MANY GARGOYLES. WOULD NOT BE DEVOURED AGAIN."], { art: "screen", verb: "Check" }),
+      npc("mika_sunbeam", null, "Mika Sunbeam", 5, 5, "bw-horsemen-5", ["Idol host at Diamond Bunny Studios! Smile for the camera—even if a Horseman is in the green room."], { look: { c: "#ff8fb8", a: "#ffe8b0", st: 2, sk: 1, h: "#ffd84d", e: "#ff5a9a", f: "casual" } }),
     ],
     doors: [
       { x: 0, y: 5, to: "livestream", tx: 15, ty: 4, label: "Back to the Filming Deck" },
@@ -167,7 +180,11 @@ export const BW_EXTRA_SCENES = {
   diamond_greenroom: {
     name: "Diamond Bunny Studios · Green Room", room: 1, w: 15, h: 9, base: "carpet", bg: "#1e0c18",
     props: [["sofa", 3, 2], ["sofa", 11, 2], ["fridge", 13, 6], ["table", 7, 5]],
-    npcs: [npc("stagehand_4", null, "Stagehand #4", 7, 3, "bw-horsemen-5", ["We keep extra ring lights and a fire axe behind the couch, just in case the Horsemen show up for sweeps week."], { look: { c: "#2a2430", a: "#ff9aa2", st: 4, sk: 2, h: "#1c1818", e: "#222", f: "casual" } })],
+    npcs: [
+      npc("stagehand_4", null, "Stagehand #4", 7, 3, "bw-horsemen-5", ["We keep extra ring lights and a fire axe behind the couch, just in case the Horsemen show up for sweeps week."], { look: { c: "#2a2430", a: "#ff9aa2", st: 4, sk: 2, h: "#1c1818", e: "#222", f: "casual" } }),
+      npc("lost_auctioneer", null, "Lost & Found Auctioneer", 11, 5, "bw-ep27", ["Going once, going twice: one unclaimed soul-lanyard, three umbrellas, and a 1994 midterm bluebook."], { look: { c: "#3a2e44", a: "#ffd84d", st: 5, sk: 2, h: "#2a2020", e: "#222", f: "smart" } }),
+      npc("finals_clerk", null, "Finals Week Clerk", 4, 5, "bw-ep25", ["Finals week at Mortality Services! Please take a number; we are currently serving everyone who forgot to study."], { look: { c: "#181a24", a: "#9fe0ff", st: 4, sk: 1, h: "#4a4a52", e: "#222", f: "smart" } }),
+    ],
     doors: [{ x: 0, y: 4, to: "diamond_bunny", tx: 17, ty: 5, label: "Back to Main Set" }],
   },
   lux_conservatory: {
@@ -177,13 +194,19 @@ export const BW_EXTRA_SCENES = {
     npcs: [
       npc("lux_orchids", "Lux", "Lux (Conservatory)", 7, 5, "bw-lux-velvette", ["Every orchid in here cost a semester of someone else's tuition. Tell Velvette dinner is at eight."]),
       npc("gerald_ruler", null, "Gerald (Sharpened Ruler)", 11, 5, "bw-lux-velvette", ["Twelve inches of clear acrylic, filed to a scalpel edge. Velvette's favorite."], { art: "book", verb: "Inspect" }),
+      npc("barnaby_gargoyle", null, "Barnaby (400-lb Gargoyle)", 4, 5, "bw-ep31", ["All forty slides of our Mass Resurrection Ethics group project are in yellow Comic Sans."], { art: "armor", verb: "Discuss" }),
+      npc("freshman_1924", null, "1924 Ice-Sculpture Freshman", 14, 5, "bw-ep30", ["Violet sneezed at the Winter Formal and thawed me out while Kevin DJ'd with the Reaper's 1978 Bee Gees vinyl."], { look: { c: "#9fe0ff", a: "#e8dcc0", st: 3, sk: 1, h: "#4a3220", e: "#222", f: "casual" } }),
     ],
     doors: [{ x: 0, y: 5, to: "penthouse", tx: 15, ty: 5, label: "Back to the Penthouse" }],
   },
   seraphim: {
     name: "Seraphim Boutique · Luxury District", room: 1, w: 16, h: 9, base: "white", bg: "#1e1820", tint: "rgba(255,190,220,.08)",
     props: [["rack", 3, 2], ["rack", 6, 2], ["rack", 12, 2], ["sofa", 4, 6], ["sofa", 11, 6]],
-    npcs: [npc("boutique_clerk", null, "Seraphim Clerk", 9, 4, "bw-ep01", ["We carry silk, Kevlar-lined velvet, and emergency formalwear for unexpected coronations."], { look: { c: "#f2a8c0", a: "#fff", st: 4, sk: 1, h: "#2a2020", e: "#222", f: "smart" } })],
+    npcs: [
+      npc("boutique_clerk", null, "Seraphim Clerk", 9, 4, "bw-ep01", ["We carry silk, Kevlar-lined velvet, and emergency formalwear for unexpected coronations."], { look: { c: "#f2a8c0", a: "#fff", st: 4, sk: 1, h: "#2a2020", e: "#222", f: "smart" } }),
+      npc("step_13_5", null, "Step 13½ (Clip-On Tie)", 5, 5, "bw-ep34", ["ID Picture Day! Kevin blinked in every shot, Professor Vane didn't show up on digital sensors, and I wore my nicest clip-on tie."], { art: "armor", verb: "Pose" }),
+      npc("vending_4", null, "Vending Machine #4", 13, 5, "bw-ep35", ["No quarters accepted. Tell me an honest secret—like who threw away Yuki's red Swingline stapler."], { art: "vend", verb: "Confess" }),
+    ],
     doors: [
       { x: 0, y: 4, to: "penthouse", tx: 15, ty: 2, label: "Back to the Penthouse" },
       { x: 15, y: 4, to: "le_corbeau", tx: 1, ty: 4, label: "Walk to Le Corbeau" },
@@ -192,14 +215,22 @@ export const BW_EXTRA_SCENES = {
   le_corbeau: {
     name: "Le Corbeau · South Quad", room: 1, w: 17, h: 9, base: "wood", bg: "#141016",
     props: [["table", 4, 3], ["table", 12, 3], ["table", 4, 6], ["stove", 14, 6], ["lampost", 8, 2]],
-    npcs: [npc("sommelier_9", null, "Nine-Course Sommelier", 9, 4, "bw-lux-velvette", ["Course four is a vintage 1642 red. Course seven is mild poison, per Lux and Velvette's anniversary tradition."], { look: { c: "#1c1820", a: "#ffd27a", st: 5, sk: 1, h: "#111", e: "#222", f: "smart" } })],
+    npcs: [
+      npc("sommelier_9", null, "Nine-Course Sommelier", 9, 4, "bw-lux-velvette", ["Course four is a vintage 1642 red. Course seven is mild poison, per Lux and Velvette's anniversary tradition."], { look: { c: "#1c1820", a: "#ffd27a", st: 5, sk: 1, h: "#111", e: "#222", f: "smart" } }),
+      npc("greg_raccoon", null, "Greg the Raccoon", 5, 5, "bw-ep33", ["Roommate Swap! Sasha got stuck in Kevin's dorm with me while Kevin took Lux and Velvette's marble penthouse."], { art: "crate", verb: "Pet" }),
+      npc("striking_radiator", null, "Striking Radiator", 13, 5, "bw-ep32", ["*Hisses in Morse code:* NO MORE FREE STEAM. Sign the Sub-Basement 3 union heating contract."], { art: "kilnring", verb: "Negotiate" }),
+    ],
     doors: [{ x: 0, y: 4, to: "seraphim", tx: 14, ty: 4, label: "Back to Seraphim Boutique" }],
   },
   platform_null: {
     name: "Blackwood Platform Null", room: 1, w: 20, h: 10, base: "glass", bg: "#080a10", tint: "rgba(150,180,220,.09)",
     r: [[1, 4, 18, 2, "line"]],
     props: [["lampost", 3, 2], ["lampost", 16, 2], ["bench", 6, 7], ["bench", 13, 7]],
-    npcs: [npc("platform_porter", null, "Platform Null Porter", 10, 3, "bw-ep14", ["This platform isn't on the campus map. The Retrospect Express only stops for people who forgot to finish their third act."], { look: { c: "#28344a", a: "#ffd27a", st: 6, sk: 2, h: "#8a867c", e: "#222", f: "uniform" } })],
+    npcs: [
+      npc("platform_porter", null, "Platform Null Porter", 10, 3, "bw-ep14", ["This platform isn't on the campus map. The Retrospect Express only stops for people who forgot to finish their third act."], { look: { c: "#28344a", a: "#ffd27a", st: 6, sk: 2, h: "#8a867c", e: "#222", f: "uniform" } }),
+      npc("career_fair_booth", null, "Spring Career Fair Booth", 5, 6, "bw-ep36", ["Mortality Services, DreadCo, and the Bureau of Small Delays all set up booths here—and Kevin got hired by all three."], { art: "table", verb: "Apply" }),
+      npc("parking_ledger", null, "Lonely Parking Ledger", 15, 6, "bw-ep37", ["After midnight, Restricted Annex books reshelve themselves by emotional weight instead of Dewey Decimal."], { art: "book", verb: "Read" }),
+    ],
     doors: [{ x: 0, y: 5, to: "outside", tx: 4, ty: 14, label: "Back out to The Outside" }],
   },
 };

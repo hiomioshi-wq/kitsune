@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="dc8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141418"/><stop offset=".6" stop-color="#1f2028"/><stop offset="1" stop-color="#0b0b0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#dc8)"/>
+  <rect x="205" y="420" width="190" height="250" rx="18" fill="none" stroke="#c8c8d8" stroke-width="6"/>
+  <rect x="225" y="388" width="150" height="32" rx="6" fill="#525260" stroke="#c8c8d8" stroke-width="3"/>
+  <path d="M 275 385 Q 300 330 330 355 Q 355 375 340 310" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+  <text x="300" y="120" text-anchor="middle" font-size="28" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#e8e8ee" letter-spacing="8">DREADCO</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#a0a0b4" letter-spacing="4">MEMO EIGHT</text>
+  <text x="300" y="265" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#ffffff"><tspan x="300" dy="0">The Exit</tspan><tspan x="300" dy="48">Interview</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#a0a0b4" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

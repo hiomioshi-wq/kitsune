@@ -60,6 +60,105 @@ export async function random(w) {
   return d.query?.random?.[0]?.title;
 }
 
+export async function randomMany(w, limit = 6) {
+  const d = await getJSON(q(w, { action: "query", list: "random", rnnamespace: "0", rnlimit: String(limit) }));
+  return (d.query?.random || []).map((r) => r.title);
+}
+
+export async function suggest(w, text, limit = 8) {
+  if (!text?.trim()) return [];
+  const d = await getJSON(q(w, { action: "opensearch", search: text.trim(), limit: String(limit), namespace: "0", redirects: "resolve" }));
+  const titles = Array.isArray(d?.[1]) ? d[1] : [];
+  const descs = Array.isArray(d?.[2]) ? d[2] : [];
+  return titles.map((title, i) => ({ title, desc: descs[i] || "" }));
+}
+
+export async function wikiStats(w) {
+  const d = await getJSON(q(w, { action: "query", meta: "siteinfo", siprop: "statistics" }));
+  return d.query?.statistics || null;
+}
+
+export async function recentChanges(w, limit = 12) {
+  const d = await getJSON(q(w, {
+    action: "query", list: "recentchanges", rcnamespace: "0", rctype: "edit|new",
+    rcprop: "title|timestamp|user|comment|sizes", rclimit: String(limit),
+  }));
+  return (d.query?.recentchanges || []).map((c) => ({
+    title: c.title,
+    type: c.type,
+    user: c.user || "",
+    comment: c.comment || "",
+    delta: (c.newlen ?? 0) - (c.oldlen ?? 0),
+    at: c.timestamp ? Math.floor(Date.parse(c.timestamp) / 1000) : 0,
+  }));
+}
+
+export async function backlinks(w, title, limit = 30) {
+  const d = await getJSON(q(w, { action: "query", list: "backlinks", bltitle: title, blnamespace: "0", bllimit: String(limit) }));
+  return (d.query?.backlinks || []).map((b) => b.title);
+}
+
+export async function allPages(w, prefix = "", cont = null, limit = 40) {
+  const d = await getJSON(q(w, {
+    action: "query", list: "allpages", apnamespace: "0", aplimit: String(limit),
+    apfilterredir: "nonredirects",
+    ...(prefix ? { apprefix: prefix } : {}),
+    ...(cont ? { apcontinue: cont } : {}),
+  }));
+  return {
+    pages: (d.query?.allpages || []).map((p) => p.title),
+    next: d.continue?.apcontinue || null,
+  };
+}
+
+export async function allCategories(w, prefix = "", cont = null, limit = 45) {
+  const d = await getJSON(q(w, {
+    action: "query", list: "allcategories", acprop: "size", acmin: "2", aclimit: String(limit),
+    ...(prefix ? { acprefix: prefix } : {}),
+    ...(cont ? { accontinue: cont } : {}),
+  }));
+  return {
+    cats: (d.query?.allcategories || []).map((c) => ({ name: c.category, pages: c.pages ?? 0 })),
+    next: d.continue?.accontinue || null,
+  };
+}
+
+const previewCache = new Map();
+export async function preview(w, title) {
+  const key = `${w.id}::${title}`;
+  if (previewCache.has(key)) return previewCache.get(key);
+  const d = await getJSON(q(w, {
+    action: "query", titles: title, prop: "extracts|pageimages",
+    exintro: "1", explaintext: "1", exsentences: "3",
+    piprop: "thumbnail", pithumbsize: "240", redirects: "1",
+  }));
+  const p = (d.query?.pages || [])[0];
+  if (!p || p.missing) return null;
+  const res = {
+    title: p.title,
+    extract: (p.extract || "").trim(),
+    thumb: p.thumbnail?.source || null,
+  };
+  if (previewCache.size > 200) previewCache.clear();
+  previewCache.set(key, res);
+  return res;
+}
+
+export async function revisions(w, title, limit = 15) {
+  const d = await getJSON(q(w, {
+    action: "query", titles: title, prop: "revisions",
+    rvprop: "ids|timestamp|user|comment|size", rvlimit: String(limit), redirects: "1",
+  }));
+  const p = (d.query?.pages || [])[0];
+  return (p?.revisions || []).map((r) => ({
+    revid: r.revid,
+    user: r.user || "contributor",
+    comment: r.comment || "",
+    size: r.size ?? 0,
+    at: r.timestamp ? Math.floor(Date.parse(r.timestamp) / 1000) : 0,
+  }));
+}
+
 const DROP = "script, style, link, meta, .mw-editsection, .noprint, .navbox, .vertical-navbox, .sistersitebox, .mbox-small, .ambox, .metadata, .reference-cadre, .mw-empty-elt, .portal-bar, .toc, #toc, .hatnote ~ .hatnote, .article-tabs, .wds-tabs, .reviews, .mw-references-wrap .mw-cite-backlink, .catlinks, .printfooter, .shortdescription, .mw-jump-link, .gallerytext .gallerybox ~ br, figure[typeof~='mw:File/Thumb'] figcaption:empty";
 
 // One article, cleaned up for reading. Links to other articles stay inside Kitsune.
@@ -144,6 +243,10 @@ export const PRESET_WIKIS = [
   P(G.wm, "en.wikipedia.org", "The free encyclopedia"),
   P(G.wm, "simple.wikipedia.org", "Wikipedia in simpler English"),
   P(G.wm, "ja.wikipedia.org", "日本語版ウィキペディア"),
+  P(G.wm, "fr.wikipedia.org", "Wikipédia en français"),
+  P(G.wm, "es.wikipedia.org", "Wikipedia en español"),
+  P(G.wm, "de.wikipedia.org", "Deutschsprachige Wikipedia"),
+  P(G.wm, "zh.wikipedia.org", "中文維基百科"),
   P(G.wm, "en.wiktionary.org", "Dictionary for every language"),
   P(G.wm, "en.wikibooks.org", "Free textbooks and manuals"),
   P(G.wm, "en.wikisource.org", "Free source texts"),
@@ -152,6 +255,7 @@ export const PRESET_WIKIS = [
   P(G.wm, "en.wikiversity.org", "Free learning resources"),
   P(G.wm, "en.wikinews.org", "Free news"),
   P(G.wm, "species.wikimedia.org", "Directory of species"),
+  P(G.wm, "commons.wikimedia.org", "Free media repository"),
   P(G.ma, "onepiece.fandom.com", "One Piece", ["One Piece"]),
   P(G.ma, "naruto.fandom.com", "Narutopedia", ["Naruto", "Boruto"]),
   P(G.ma, "dragonball.fandom.com", "Dragon Ball", ["Dragon Ball", "Dragon Ball Z", "Dragon Ball Super"]),
@@ -183,16 +287,37 @@ export const PRESET_WIKIS = [
   P(G.ma, "gintama.fandom.com", "Gintama", ["Gintama"]),
   P(G.ma, "doraemon.fandom.com", "Doraemon", ["Doraemon"]),
   P(G.ma, "yugioh.fandom.com", "Yu-Gi-Oh!", ["Yu-Gi-Oh!"]),
+  P(G.ma, "mob-psycho-100.fandom.com", "Mob Psycho 100", ["Mob Psycho 100"]),
+  P(G.ma, "dr-stone.fandom.com", "Dr. Stone", ["Dr. Stone"]),
+  P(G.ma, "kaguya-sama.fandom.com", "Kaguya-sama: Love Is War", ["Kaguya-sama", "Kaguya-sama: Love Is War"]),
+  P(G.ma, "evangelion.fandom.com", "Neon Genesis Evangelion", ["Neon Genesis Evangelion", "Evangelion"]),
+  P(G.ma, "cowboybebop.fandom.com", "Cowboy Bebop", ["Cowboy Bebop"]),
+  P(G.ma, "steins-gate.fandom.com", "Steins;Gate", ["Steins;Gate"]),
+  P(G.ma, "madeinabyss.fandom.com", "Made in Abyss", ["Made in Abyss"]),
   P(G.ga, "pokemon.fandom.com", "Pokémon", ["Pokémon", "Pokemon", "Pokémon Adventures"]),
   P(G.ga, "bulbapedia.bulbagarden.net", "Bulbapedia, the community Pokémon encyclopedia"),
   P(G.ga, "zelda.fandom.com", "The Legend of Zelda", ["The Legend of Zelda"]),
   P(G.ga, "minecraft.wiki", "The official Minecraft Wiki"),
+  P(G.ga, "terraria.wiki.gg", "The official Terraria Wiki"),
+  P(G.ga, "stardewvalleywiki.com", "Stardew Valley Wiki"),
+  P(G.ga, "hollowknight.wiki", "Hollow Knight Wiki"),
   P(G.ga, "genshin-impact.fandom.com", "Genshin Impact"),
+  P(G.ga, "eldenring.fandom.com", "Elden Ring"),
+  P(G.ga, "darksouls.fandom.com", "Dark Souls"),
+  P(G.ga, "finalfantasy.fandom.com", "Final Fantasy"),
+  P(G.ga, "persona.fandom.com", "Megami Tensei / Persona", ["Persona"]),
+  P(G.ga, "fireemblem.fandom.com", "Fire Emblem"),
+  P(G.ga, "undertale.fandom.com", "Undertale"),
   P(G.ga, "elderscrolls.fandom.com", "The Elder Scrolls"),
   P(G.ga, "witcher.fandom.com", "The Witcher", ["The Witcher"]),
   P(G.tv, "harrypotter.fandom.com", "Harry Potter", ["Harry Potter"]),
   P(G.tv, "lotr.fandom.com", "The Lord of the Rings", ["The Lord of the Rings", "The Hobbit"]),
   P(G.tv, "starwars.fandom.com", "Wookieepedia: Star Wars", ["Star Wars"]),
+  P(G.tv, "memory-alpha.fandom.com", "Memory Alpha: Star Trek"),
+  P(G.tv, "tardis.wiki", "Tardis Wiki: Doctor Who"),
+  P(G.tv, "avatar.fandom.com", "Avatar: The Last Airbender"),
+  P(G.tv, "dune.fandom.com", "Dune"),
+  P(G.tv, "iceandfire.fandom.com", "A Wiki of Ice and Fire"),
   P(G.tv, "marvel.fandom.com", "Marvel Database: comics and films"),
   P(G.tv, "dc.fandom.com", "DC Database: comics and films"),
   P(G.mh, "mentalblock.miraheze.org", "Mental Block"),
@@ -201,6 +326,20 @@ export const PRESET_WIKIS = [
   P(G.mh, "bluearchive.miraheze.org", "Blue Archive"),
   P(G.mh, "lgbta.miraheze.org", "LGBTQIA+ Wiki"),
   P(G.ind, "community.fandom.com", "Fandom's hub: find any Fandom wiki"),
+  P(G.ind, "en.touhouwiki.net", "Touhou Wiki"),
+  P(G.ind, "uesp.net", "Unofficial Elder Scrolls Pages"),
   P(G.ind, "wiki.archlinux.org", "ArchWiki: Linux how-tos"),
+  P(G.ind, "wiki.gentoo.org", "Gentoo Wiki"),
   P(G.ind, "www.mediawiki.org", "MediaWiki, the software behind wikis"),
+];
+
+export const WIKI_PACKS = [
+  { id: "shonen", name: "Shonen Jump", note: "One Piece, Naruto, Dragon Ball, Bleach, Jujutsu Kaisen",
+    wikis: ["onepiece.fandom.com", "naruto.fandom.com", "dragonball.fandom.com", "bleach.fandom.com", "jujutsu-kaisen.fandom.com"] },
+  { id: "cozy", name: "Indie & Cozy Games", note: "Minecraft, Terraria, Stardew Valley, Hollow Knight",
+    wikis: ["minecraft.wiki", "terraria.wiki.gg", "stardewvalleywiki.com", "hollowknight.wiki"] },
+  { id: "wikimedia", name: "Wikimedia Essentials", note: "Simple Wikipedia, Wiktionary, Wikiquote, Wikivoyage",
+    wikis: ["simple.wikipedia.org", "en.wiktionary.org", "en.wikiquote.org", "en.wikivoyage.org"] },
+  { id: "scifi", name: "Sci-Fi & Fantasy", note: "Star Wars, Star Trek, Lord of the Rings, Harry Potter, Dune",
+    wikis: ["starwars.fandom.com", "memory-alpha.fandom.com", "lotr.fandom.com", "harrypotter.fandom.com", "dune.fandom.com"] },
 ];

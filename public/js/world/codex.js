@@ -17,7 +17,7 @@ export function createCodex(o) {
 
   function open(tab = "realms") {
     const tabs = [
-      ["realms", "Realms (9)"],
+      ["realms", "Realms (13)"],
       ["bosses", "Bosses & Arena"],
       ["gear", "Weapons & Gear"],
       ["bay", "Moonwake Bay"],
@@ -27,7 +27,7 @@ export function createCodex(o) {
 
     let body = "";
     if (tab === "realms") {
-      const ids = ["blackwood", "blackwood2", "incarnate", "backrooms", "express", "citadel", "undermarket", "clockworks", "emeraldvault"];
+      const ids = ["blackwood", "blackwood2", "incarnate", "backrooms", "express", "citadel", "undermarket", "clockworks", "emeraldvault", "cinderbell", "bureau", "dreadco", "midnight-switchboard"];
       body = `<div class="se-mkt">${ids.map((id) => {
         const R = REALMS[id], rs = s.realm?.[id] || {};
         const scenes = Object.keys(R.scenes).length;

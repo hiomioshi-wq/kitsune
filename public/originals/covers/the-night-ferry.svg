@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="nfBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b141c"/><stop offset=".6" stop-color="#152636"/><stop offset="1" stop-color="#070d12"/>
+    </linearGradient>
+    <radialGradient id="nfGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5cf29c" stop-opacity=".55"/><stop offset="1" stop-color="#5cf29c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#nfBg)"/>
+  <circle cx="300" cy="400" r="180" fill="url(#nfGlow)"/>
+  <path d="M 155 480 L 445 480 L 410 535 L 190 535 Z" fill="#f2ece1" stroke="#5cf29c" stroke-width="4"/>
+  <rect x="240" y="425" width="120" height="55" fill="#18222b" stroke="#f2ece1" stroke-width="3"/>
+  <circle cx="215" cy="445" r="12" fill="#5cf29c"/>
+  <rect x="30" y="640" width="540" height="200" fill="#f7efe2" stroke="#070d12" stroke-width="6"/>
+  <text x="50" y="700" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#0b141c"><tspan x="50" dy="0">The Night Ferry</tspan><tspan x="50" dy="46">to Cedar Island</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#227a4d" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

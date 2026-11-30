@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="dc12" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141418"/><stop offset=".6" stop-color="#22232b"/><stop offset="1" stop-color="#0b0b0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#dc12)"/>
+  <rect x="195" y="425" width="210" height="225" rx="10" fill="#6b4c35" stroke="#d4a359" stroke-width="5"/>
+  <rect x="245" y="455" width="110" height="14" rx="4" fill="#141418"/>
+  <rect x="260" y="390" width="80" height="72" fill="#f5efe2" stroke="#a0a0b4" stroke-width="2" transform="rotate(-6 300 426)"/>
+  <text x="300" y="120" text-anchor="middle" font-size="28" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#e8e8ee" letter-spacing="8">DREADCO</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#a0a0b4" letter-spacing="4">MEMO TWELVE</text>
+  <text x="300" y="265" text-anchor="middle" font-size="44" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#ffffff"><tspan x="300" dy="0">The Suggestion</tspan><tspan x="300" dy="48">Box</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#a0a0b4" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

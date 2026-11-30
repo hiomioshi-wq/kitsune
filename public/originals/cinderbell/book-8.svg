@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="cb8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1826"/><stop offset=".6" stop-color="#182c42"/><stop offset="1" stop-color="#08101a"/>
+    </linearGradient>
+    <radialGradient id="lilyGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c9e8ff" stop-opacity=".6"/><stop offset="1" stop-color="#c9e8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#cb8)"/>
+  <circle cx="300" cy="510" r="190" fill="url(#lilyGlow)"/>
+  <path d="M 300 410 Q 345 475 300 570 Q 255 475 300 410 Z" fill="#e8f6ff" stroke="#8ec8f2" stroke-width="4"/>
+  <path d="M 235 455 Q 290 495 300 570 Q 240 535 235 455 Z" fill="#cbe8ff" stroke="#8ec8f2" stroke-width="3"/>
+  <path d="M 365 455 Q 310 495 300 570 Q 360 535 365 455 Z" fill="#cbe8ff" stroke="#8ec8f2" stroke-width="3"/>
+  <text x="300" y="115" text-anchor="middle" font-size="24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#f0d5b8" letter-spacing="6">CINDERBELL ACADEMY</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#9cd6ff" letter-spacing="4">BOOK EIGHT</text>
+  <text x="300" y="265" text-anchor="middle" font-size="42" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#fff3e0"><tspan x="300" dy="0">The Winter</tspan><tspan x="300" dy="48">Conservatory</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#f0b85b" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

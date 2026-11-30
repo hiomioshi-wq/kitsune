@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="swBg10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#091118"/><stop offset=".6" stop-color="#142836"/><stop offset="1" stop-color="#06090d"/>
+    </linearGradient>
+    <radialGradient id="greenGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5cf29c" stop-opacity=".6"/><stop offset="1" stop-color="#5cf29c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#swBg10)"/>
+  <circle cx="300" cy="495" r="180" fill="url(#greenGlow)"/>
+  <circle cx="300" cy="495" r="38" fill="#5cf29c" stroke="#d9ffe8" stroke-width="5"/>
+  <path d="M 110 495 L 245 495 M 355 495 L 490 495" stroke="#5cf29c" stroke-width="4" opacity=".75"/>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#9e7444" letter-spacing="6">THE MIDNIGHT SWITCHBOARD</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#5cf29c" letter-spacing="4">EPISODE 10</text>
+  <text x="300" y="275" text-anchor="middle" font-size="54" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f2ece1">Dial Tone</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#9e7444" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

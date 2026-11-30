@@ -1,13 +1,25 @@
 // Wikis: Wikipedia, Wikibooks, Fandom, Miraheze (like Mental Block) and any other MediaWiki wiki.
-import { $, $$, esc, icon, toast, confirmBox, plural, menu } from "../util.js";
-import { kvGet, kvSet, saveItem, getItem } from "../store.js";
+import { $, $$, esc, icon, toast, confirmBox, plural, menu, modal, debounce, timeAgo } from "../util.js";
+import { kvGet, kvSet, saveItem, getItem, lib } from "../store.js";
 import { openItem, emptyState } from "./common.js";
 import { setCrumbs } from "../main.js";
-import { discover, search, random, page, category, featuredFeed, PRESET_WIKIS, WIKI_GROUPS } from "../mediawiki.js";
+import {
+  discover, search, random, randomMany, suggest, wikiStats, recentChanges,
+  backlinks, allPages, allCategories, preview, revisions, page, category, featuredFeed,
+  PRESET_WIKIS, WIKI_GROUPS, WIKI_PACKS,
+} from "../mediawiki.js";
 import { isKids } from "../profiles.js";
 
-const WIKIPEDIA = { id: "en-wikipedia-org", name: "Wikipedia", api: "https://en.wikipedia.org/w/api.php", base: "https://en.wikipedia.org/wiki/", main: "Main Page", logo: null, lang: "en",
-  license: "Creative Commons Attribution-Share Alike 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" };
+const WIKIPEDIA = {
+  id: "en-wikipedia-org", name: "Wikipedia", api: "https://en.wikipedia.org/w/api.php",
+  base: "https://en.wikipedia.org/wiki/", main: "Main Page", logo: null, lang: "en",
+  license: "Creative Commons Attribution-Share Alike 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+};
+const FEED_LANGS = [
+  ["en", "English"], ["simple", "Simple"], ["de", "Deutsch"],
+  ["fr", "Français"], ["es", "Español"], ["ja", "日本語"],
+];
+
 async function getWikis() {
   const l = await kvGet("wikis", null);
   if (!l?.length) return [WIKIPEDIA];
@@ -23,7 +35,7 @@ const setWikis = (l) => kvSet("wikis", l);
 const kindOf = (w) => (/fandom\.com/.test(w.api) ? "Fandom" : /miraheze\.org/.test(w.api) ? "Miraheze" : /wiki(pedia|books|voyage|quote|news|versity|source|media)\.org|wiktionary/.test(w.api) ? "Wikimedia" : "MediaWiki");
 const enc = (s) => encodeURIComponent(s).replace(/%20/g, "_");
 const dec = (s) => { try { return decodeURIComponent(s || "").replace(/_/g, " "); } catch { return String(s || "").replace(/_/g, " "); } };
-const wpLink = (t) => `#wiki/${WIKIPEDIA.id}/${enc(t)}`;
+const wpLink = (lang, t) => `#wiki/${lang}-wikipedia-org/${enc(t)}`;
 
 // Add a wiki by address (or reuse it if it's already in the list) and return it.
 export async function ensureWiki(input) {
@@ -40,6 +52,31 @@ export async function ensureWiki(input) {
 async function remember(w, title) {
   const h = (await kvGet("wikiHistory", [])).filter((x) => !(x.wid === w.id && x.title === title));
   kvSet("wikiHistory", [{ wid: w.id, wiki: w.name, title, at: Date.now() }, ...h].slice(0, 40));
+}
+
+// Bookmarked wiki articles.
+async function getBookmarks() { return kvGet("wikiBookmarks", []); }
+async function toggleBookmark(w, title) {
+  const list = await getBookmarks();
+  const idx = list.findIndex((x) => x.wid === w.id && x.title === title);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    await kvSet("wikiBookmarks", list);
+    return false;
+  }
+  await kvSet("wikiBookmarks", [{ wid: w.id, wiki: w.name, title, at: Date.now() }, ...list].slice(0, 80));
+  return true;
+}
+
+// In-session reading trail (rabbit-hole breadcrumbs).
+const trail = [];
+function pushTrail(w, title) {
+  const idx = trail.findIndex((x) => x.wid === w.id && x.title === title);
+  if (idx >= 0) trail.splice(idx + 1);
+  else {
+    trail.push({ wid: w.id, wiki: w.name, title });
+    if (trail.length > 10) trail.shift();
+  }
 }
 
 export async function render(view, _name, params) {
@@ -63,25 +100,55 @@ export async function render(view, _name, params) {
 async function hub(view, wikis) {
   setCrumbs([["Wikis", "wiki"]]);
   const kids = isKids();
-  const history = (await kvGet("wikiHistory", [])).filter((x) => wikis.some((w) => w.id === x.wid)).slice(0, 8);
+  const [history, bookmarks, savedFeedLang, notesMap] = await Promise.all([
+    kvGet("wikiHistory", []),
+    getBookmarks(),
+    kvGet("wikiFeedLang", "en"),
+    kvGet("wikiNotes", {}),
+  ]);
+  const notes = Object.values(notesMap || {}).filter((n) => n?.text?.trim()).sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 8);
+  const recent = history.filter((x) => wikis.some((w) => w.id === x.wid)).slice(0, 10);
+  const offline = lib.items.filter((i) => i.source?.kind === "wiki").slice(0, 12);
   const groups = Object.values(WIKI_GROUPS);
   view.innerHTML = `
     <div class="page-head"><div><p class="eyebrow">Read the wikis</p><h1 class="h1">Wikis</h1>
-      <p class="lede">Wikipedia, Fandom, Miraheze and any other wiki built on MediaWiki, in a clean reader. Follow links without leaving Kitsune, switch languages, and save articles to your library.</p></div>
+      <p class="lede">Wikipedia, Fandom, Miraheze and any other wiki built on MediaWiki, in a clean reader. Follow links without leaving Kitsune, switch languages, bookmark pages, and save articles to your library.</p></div>
       <form class="search" id="wk-all" role="search">${icon("search")}<input class="field" type="search" placeholder="Search all your wikis at once"><button class="btn btn-accent">Search</button></form></div>
     <div id="wk-allres"></div>
-    ${history.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Recently read</h2><button class="link-btn" type="button" id="wk-clearh">Clear</button></div>
-      <div class="chips">${history.map((h) => `<a class="chip" href="#wiki/${esc(h.wid)}/${esc(enc(h.title))}">${esc(h.title)} <span class="n">${esc(h.wiki)}</span></a>`).join("")}</div></section>` : ""}
-    <section class="section" id="wk-today" hidden><div class="section-head"><h2 class="h2">On Wikipedia today</h2></div><div class="wk-today" id="wk-today-in"></div></section>
-    <section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Your wikis</h2><span class="muted" style="font-size:13px">${plural(wikis.length, "wiki")}</span></div>
-      <div class="sources">${wikis.map((w) => `<div class="source" style="cursor:default">
+    ${bookmarks.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Bookmarked articles</h2><span class="muted" style="font-size:13px">${plural(bookmarks.length, "article")}</span></div>
+      <div class="chips" id="wk-marks">${bookmarks.map((b) => `<span class="chip wk-mark"><a href="#wiki/${esc(b.wid)}/${esc(enc(b.title))}">${icon("star")}${esc(b.title)} <span class="n">${esc(b.wiki)}</span></a><button class="wk-unmark" type="button" data-unmark="${esc(b.wid)}|${esc(b.title)}" aria-label="Remove bookmark">${icon("x")}</button></span>`).join("")}</div></section>` : ""}
+    ${notes.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Your wiki notes</h2><span class="muted" style="font-size:13px">${plural(notes.length, "note")}</span></div>
+      <div class="wk-picks">${notes.map((n) => `<a class="panel wk-pick" href="#wiki/${esc(n.wid)}/${esc(enc(n.title))}"><strong>${esc(n.title)} <span class="muted" style="font-weight:400">· ${esc(n.wiki)}</span></strong><span class="muted" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(n.text)}</span></a>`).join("")}</div></section>` : ""}
+    ${offline.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Saved for offline</h2><span class="muted" style="font-size:13px">${plural(offline.length, "article")}</span></div>
+      <div class="chips" id="wk-offline">${offline.map((it) => `<button class="chip" type="button" data-open-item="${esc(it.id)}">${icon("book")}${esc(it.title)} <span class="n">${esc(it.author || "Wiki")}</span></button>`).join("")}</div></section>` : ""}
+    ${recent.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Recently read</h2><button class="link-btn" type="button" id="wk-clearh">Clear</button></div>
+      <div class="chips">${recent.map((h) => `<a class="chip" href="#wiki/${esc(h.wid)}/${esc(enc(h.title))}">${esc(h.title)} <span class="n">${esc(h.wiki)}</span></a>`).join("")}</div></section>` : ""}
+    <section class="section" id="wk-today" hidden>
+      <div class="section-head"><h2 class="h2">On Wikipedia today</h2>
+        <div class="chips" id="wk-feed-langs">${FEED_LANGS.map(([code, label]) => `<button class="chip" type="button" data-flang="${code}" aria-pressed="${code === savedFeedLang}">${esc(label)}</button>`).join("")}</div></div>
+      <div id="wk-today-hero"></div>
+      <div class="wk-today" id="wk-today-in"></div>
+    </section>
+    <section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Your wikis</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="muted" style="font-size:13px">${plural(wikis.length, "wiki")}</span>
+        ${kids ? "" : `<button class="btn btn-sm btn-ghost" type="button" id="wk-io">${icon("download")}Export / Import</button>`}
+      </div></div>
+      <div class="sources">${wikis.map((w, idx) => `<div class="source" style="cursor:default">
         <span class="ico">${w.logo ? `<img src="${esc(w.logo)}" alt="" style="width:26px;height:26px;object-fit:contain" onerror="this.replaceWith(document.createTextNode('W'))">` : icon("globe")}</span>
         <strong>${esc(w.name)}</strong><p>${esc(new URL(w.base).hostname)} · ${kindOf(w)}</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><a class="btn btn-sm btn-accent" href="#wiki/${esc(w.id)}">Open</a>${w.id !== WIKIPEDIA.id && !kids ? `<button class="icon-btn" type="button" data-rm="${esc(w.id)}" aria-label="Remove ${esc(w.name)}">${icon("trash")}</button>` : ""}</div></div>`).join("")}</div></section>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-sm btn-accent" href="#wiki/${esc(w.id)}">Open</a>
+          <button class="btn btn-sm" type="button" data-wrand="${esc(w.id)}" title="Random article">${icon("star")}Random</button>
+          ${idx > 0 && !kids ? `<button class="icon-btn" type="button" data-wpin="${esc(w.id)}" title="Move to top" aria-label="Move ${esc(w.name)} to top">↑</button>` : ""}
+          ${w.id !== WIKIPEDIA.id && !kids ? `<button class="icon-btn" type="button" data-rm="${esc(w.id)}" aria-label="Remove ${esc(w.name)}">${icon("trash")}</button>` : ""}
+        </div></div>`).join("")}</div></section>
     ${kids ? "" : `<section class="section"><div class="panel"><h3 class="h3">Add any wiki</h3>
       <p class="muted" style="margin:0 0 12px;font-size:13px">Type its address or paste any link to it: <code>onepiece.fandom.com</code>, <code>mentalblock.miraheze.org</code>, <code>de.wikipedia.org</code>, or a language code like <code>ja</code> for that Wikipedia.</p>
       <form style="display:flex;gap:8px;flex-wrap:wrap" id="wk-add"><input class="field" id="wk-addr" placeholder="something.fandom.com" style="flex:1 1 280px"><button class="btn btn-accent">${icon("plus")}Add wiki</button></form><p class="status" id="wk-s"></p></div></section>
-    <section class="section"><div class="section-head"><h2 class="h2">Wiki directory</h2><span class="muted" style="font-size:13px">${PRESET_WIKIS.length} to pick from</span></div>
+    <section class="section"><div class="section-head"><h2 class="h2">Starter packs</h2><span class="muted" style="font-size:13px">Add a bundle in one click</span></div>
+      <div class="wk-packs">${WIKI_PACKS.map((pk) => `<button class="panel wk-pack" type="button" data-pack="${esc(pk.id)}"><strong>${esc(pk.name)}</strong><span class="muted">${esc(pk.note)}</span><span class="fmts">+ Add ${pk.wikis.length} wikis</span></button>`).join("")}</div></section>
+    <section class="section"><div class="section-head"><h2 class="h2">Wiki directory</h2><span class="muted" id="wk-dir-count" style="font-size:13px">${PRESET_WIKIS.length} to pick from</span></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
         <div class="chips" id="wk-groups"><button class="chip" type="button" data-g="" aria-pressed="true">All</button>${groups.map((g) => `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("")}</div>
         <input class="field" id="wk-filter" type="search" placeholder="Filter, e.g. naruto" style="flex:0 1 220px;margin-left:auto"></div>
@@ -94,7 +161,9 @@ async function hub(view, wikis) {
     const el = $("#wk-dir", view); if (!el) return;
     const have = new Set(wikis.map((w) => new URL(w.api).hostname));
     const q = dir.q.toLowerCase();
-    const list = PRESET_WIKIS.filter((p) => (!dir.g || p.group === dir.g) && (!q || (p.input + " " + p.note + " " + (p.series || []).join(" ")).toLowerCase().includes(q)));
+    const list = PRESET_WIKIS.filter((p) => (!dir.g || p.group === dir.g) && (!q || (p.input + " " + p.note + " " + p.group + " " + (p.series || []).join(" ")).toLowerCase().includes(q)));
+    const cnt = $("#wk-dir-count", view);
+    if (cnt) cnt.textContent = `${list.length} of ${PRESET_WIKIS.length}`;
     el.innerHTML = list.map((p) => have.has(p.input)
       ? `<a class="source" href="#wiki/${esc(p.input.replace(/\./g, "-"))}"><span class="ico">${icon("globe")}</span><strong>${esc(p.note)}</strong><p>${esc(p.input)}</p><span class="fmts">In your list · Open</span></a>`
       : `<button class="source" type="button" data-preset="${esc(p.input)}"><span class="ico">${icon("globe")}</span><strong>${esc(p.note)}</strong><p>${esc(p.input)} · ${esc(p.group)}</p><span class="fmts">Add</span></button>`).join("")
@@ -114,8 +183,84 @@ async function hub(view, wikis) {
     catch (e) { if (st) { st.className = "status err"; st.textContent = e.message; } else toast(e.message); }
   };
   $("#wk-add", view)?.addEventListener("submit", (e) => { e.preventDefault(); add($("#wk-addr", view).value); });
+  $("#wk-io", view)?.addEventListener("click", async () => {
+    const data = JSON.stringify({ wikis, bookmarks }, null, 2);
+    const m = modal({
+      title: "Export / Import wikis",
+      body: `<p class="muted" style="margin:0 0 10px;font-size:13px">Back up your wiki list and bookmarked articles, or paste an exported JSON backup (or a list of wiki addresses, one per line).</p>
+        <textarea class="field" id="wk-io-txt" rows="8" style="width:100%;font:12.5px/1.45 var(--f-mono)">${esc(data)}</textarea>`,
+      actions: `<button class="btn" type="button" id="wk-io-copy">Copy JSON</button><button class="btn" type="button" id="wk-io-dl">Download .json</button><button class="btn btn-accent" type="button" id="wk-io-imp">Import</button>`,
+    });
+    $("#wk-io-copy", m.root).onclick = async () => { try { await navigator.clipboard.writeText($("#wk-io-txt", m.root).value); toast("Copied to clipboard."); } catch { toast("Copy failed."); } };
+    $("#wk-io-dl", m.root).onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([$("#wk-io-txt", m.root).value], { type: "application/json" }));
+      a.download = "kitsune-wikis.json"; a.click(); URL.revokeObjectURL(a.href);
+    };
+    $("#wk-io-imp", m.root).onclick = async () => {
+      const raw = $("#wk-io-txt", m.root).value.trim();
+      if (!raw) return;
+      let added = 0;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.wikis)) {
+          const cur = await getWikis();
+          const ids = new Set(cur.map((x) => x.id));
+          const merged = [...cur];
+          for (const w of parsed.wikis) if (w?.id && w?.api && !ids.has(w.id)) { ids.add(w.id); merged.push(w); added++; }
+          await setWikis(merged);
+        }
+        if (Array.isArray(parsed.bookmarks)) {
+          const curB = await getBookmarks();
+          const keys = new Set(curB.map((x) => `${x.wid}|${x.title}`));
+          const mergedB = [...curB];
+          for (const b of parsed.bookmarks) if (b?.wid && b?.title && !keys.has(`${b.wid}|${b.title}`)) { keys.add(`${b.wid}|${b.title}`); mergedB.push(b); }
+          await kvSet("wikiBookmarks", mergedB.slice(0, 80));
+        }
+      } catch {
+        const lines = raw.split(/[\r\n,]+/).map((s) => s.trim()).filter(Boolean);
+        for (const line of lines) { try { await ensureWiki(line); added++; } catch {} }
+      }
+      m.close();
+      toast(added ? `Imported ${plural(added, "wiki")}.` : "Updated bookmarks / nothing new to add.");
+      render(view, "wiki", []);
+    };
+  });
   view.addEventListener("click", async (e) => {
+    const pk = e.target.closest("[data-pack]");
+    if (pk) {
+      const pack = WIKI_PACKS.find((x) => x.id === pk.dataset.pack); if (!pack) return;
+      pk.disabled = true; pk.querySelector(".fmts").textContent = "Adding pack…";
+      let n = 0;
+      await Promise.allSettled(pack.wikis.map(async (addr) => { try { await ensureWiki(addr); n++; } catch {} }));
+      toast(`Added ${pack.name} (${plural(n, "wiki")} ready).`);
+      render(view, "wiki", []);
+      return;
+    }
     const p = e.target.closest("[data-preset]"); if (p) { p.disabled = true; p.querySelector(".fmts").textContent = "Adding…"; return add(p.dataset.preset); }
+    const wr = e.target.closest("[data-wrand]");
+    if (wr) {
+      const w = wikis.find((x) => x.id === wr.dataset.wrand);
+      if (w) { wr.disabled = true; try { const t = await random(w); if (t) location.hash = `wiki/${w.id}/${enc(t)}`; } catch (err) { toast(err.message); wr.disabled = false; } }
+      return;
+    }
+    const um = e.target.closest("[data-unmark]");
+    if (um) {
+      const [wid, ...rest] = um.dataset.unmark.split("|");
+      const title = rest.join("|");
+      const cur = await getBookmarks();
+      await kvSet("wikiBookmarks", cur.filter((x) => !(x.wid === wid && x.title === title)));
+      render(view, "wiki", []);
+      return;
+    }
+    const oi = e.target.closest("[data-open-item]");
+    if (oi) { const it = getItem(oi.dataset.openItem); if (it) openItem(it); return; }
+    const wp = e.target.closest("[data-wpin]");
+    if (wp) {
+      const idx = wikis.findIndex((x) => x.id === wp.dataset.wpin);
+      if (idx > 0) { const reordered = [wikis[idx], ...wikis.slice(0, idx), ...wikis.slice(idx + 1)]; await setWikis(reordered); render(view, "wiki", []); }
+      return;
+    }
     const r = e.target.closest("[data-rm]");
     if (r) { const w = wikis.find((x) => x.id === r.dataset.rm); if (await confirmBox(`Remove ${w.name}?`, "Saved articles stay in your library.", "Remove")) { await setWikis(wikis.filter((x) => x !== w)); render(view, "wiki", []); } }
   });
@@ -125,7 +270,9 @@ async function hub(view, wikis) {
     e.preventDefault();
     const text = $("#wk-all input", view).value.trim(); if (!text) return;
     const out = $("#wk-allres", view);
-    out.innerHTML = wikis.map((w) => `<section class="section" style="margin-top:20px" data-w="${esc(w.id)}"><div class="section-head"><h3 class="h3">${esc(w.name)}</h3><span class="muted" style="font-size:13px">Searching…</span></div><div class="list"></div></section>`).join("");
+    out.innerHTML = `<div class="section-head" style="margin-top:16px"><h2 class="h2">Results for “${esc(text)}”</h2><button class="link-btn" type="button" id="wk-all-clear">Clear</button></div>`
+      + wikis.map((w) => `<section class="section" style="margin-top:16px" data-w="${esc(w.id)}"><div class="section-head"><h3 class="h3"><a href="#wiki/${esc(w.id)}" style="color:inherit;text-decoration:none">${esc(w.name)}</a></h3><span class="muted" style="font-size:13px">Searching…</span></div><div class="list"></div></section>`).join("");
+    $("#wk-all-clear", out).onclick = () => { out.innerHTML = ""; $("#wk-all input", view).value = ""; };
     await Promise.allSettled(wikis.map(async (w) => {
       const sec = out.querySelector(`[data-w="${CSS.escape(w.id)}"]`);
       try {
@@ -136,18 +283,43 @@ async function hub(view, wikis) {
     }));
   };
 
-  // Wikipedia's daily feed: in the news, on this day, most read.
-  try {
-    const f = await featuredFeed("en");
-    const el = $("#wk-today-in", view); if (!el) return;
-    const thumb = (t) => t?.thumbnail?.source ? `<img src="${esc(t.thumbnail.source)}" alt="" loading="lazy" onerror="this.remove()">` : "";
-    const strip = (h) => String(h || "").replace(/<[^>]+>/g, "");
-    const cols = [];
-    if (f.news?.length) cols.push(`<div class="panel"><h3 class="h3">In the news</h3><ul class="wk-feed">${f.news.slice(0, 4).map((n) => { const l = n.links?.[0]; return `<li>${l ? `<a href="${wpLink(l.titles.canonical)}">${esc(strip(n.story))}</a>` : esc(strip(n.story))}</li>`; }).join("")}</ul></div>`);
-    if (f.onthisday?.length) cols.push(`<div class="panel"><h3 class="h3">On this day</h3><ul class="wk-feed">${f.onthisday.slice(0, 5).map((o) => { const l = o.pages?.[0]; return `<li><span class="yr">${esc(o.year)}</span> ${l ? `<a href="${wpLink(l.titles.canonical)}">${esc(o.text)}</a>` : esc(o.text)}</li>`; }).join("")}</ul></div>`);
-    if (f.mostread?.articles?.length) cols.push(`<div class="panel"><h3 class="h3">Most read yesterday</h3><ol class="wk-feed wk-top">${f.mostread.articles.filter((a) => !/^(Main_Page|Special:)/.test(a.titles.canonical)).slice(0, 6).map((a) => `<li><a href="${wpLink(a.titles.canonical)}">${thumb(a)}<span><strong>${esc(a.titles.normalized)}</strong><span class="muted">${esc(a.description || "")}</span></span></a></li>`).join("")}</ol></div>`);
-    if (cols.length) { el.innerHTML = cols.join(""); $("#wk-today", view).hidden = false; }
-  } catch {}
+  // Wikipedia's daily feed: featured article, picture of the day, in the news, on this day, most read.
+  const loadFeed = async (lang) => {
+    try {
+      const f = await featuredFeed(lang);
+      const hero = $("#wk-today-hero", view);
+      const el = $("#wk-today-in", view);
+      if (!el || !hero) return;
+      const thumb = (t) => t?.thumbnail?.source ? `<img src="${esc(t.thumbnail.source)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+      const strip = (h) => String(h || "").replace(/<[^>]+>/g, "");
+      const heroes = [];
+      if (f.tfa) {
+        heroes.push(`<a class="panel wk-tfa" href="${wpLink(lang, f.tfa.titles.canonical)}">
+          ${f.tfa.thumbnail?.source ? `<img src="${esc(f.tfa.thumbnail.source)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+          <div><p class="eyebrow">Today's featured article</p><h3 class="h3">${esc(f.tfa.titles.normalized)}</h3>
+          <p class="muted">${esc(f.tfa.extract || f.tfa.description || "")}</p></div></a>`);
+      }
+      if (f.image?.thumbnail?.source) {
+        heroes.push(`<div class="panel wk-potd">
+          <img src="${esc(f.image.thumbnail.source)}" alt="" loading="lazy" onerror="this.remove()">
+          <div><p class="eyebrow">Picture of the day</p><p class="muted" style="margin:6px 0 0;font-size:13px">${esc(strip(f.image.description?.text || f.image.title || ""))}</p></div></div>`);
+      }
+      hero.innerHTML = heroes.length ? `<div class="wk-heroes">${heroes.join("")}</div>` : "";
+      const cols = [];
+      if (f.news?.length) cols.push(`<div class="panel"><h3 class="h3">In the news</h3><ul class="wk-feed">${f.news.slice(0, 4).map((n) => { const l = n.links?.[0]; return `<li>${l ? `<a href="${wpLink(lang, l.titles.canonical)}">${esc(strip(n.story))}</a>` : esc(strip(n.story))}</li>`; }).join("")}</ul></div>`);
+      if (f.onthisday?.length) cols.push(`<div class="panel"><h3 class="h3">On this day</h3><ul class="wk-feed">${f.onthisday.slice(0, 5).map((o) => { const l = o.pages?.[0]; return `<li><span class="yr">${esc(o.year)}</span> ${l ? `<a href="${wpLink(lang, l.titles.canonical)}">${esc(o.text)}</a>` : esc(o.text)}</li>`; }).join("")}</ul></div>`);
+      if (f.mostread?.articles?.length) cols.push(`<div class="panel"><h3 class="h3">Most read yesterday</h3><ol class="wk-feed wk-top">${f.mostread.articles.filter((a) => !/^(Main_Page|Special:)/.test(a.titles.canonical)).slice(0, 6).map((a) => `<li><a href="${wpLink(lang, a.titles.canonical)}">${thumb(a)}<span><strong>${esc(a.titles.normalized)}</strong><span class="muted">${esc(a.description || "")}</span></span></a></li>`).join("")}</ol></div>`);
+      if (cols.length || heroes.length) { el.innerHTML = cols.join(""); $("#wk-today", view).hidden = false; }
+    } catch {}
+  };
+  loadFeed(savedFeedLang);
+  $("#wk-feed-langs", view)?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-flang]"); if (!b) return;
+    const lang = b.dataset.flang;
+    $$("#wk-feed-langs [data-flang]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    kvSet("wikiFeedLang", lang);
+    loadFeed(lang);
+  });
 }
 
 const resultRow = (w, r) => `<a class="row" href="#wiki/${esc(w.id)}/${esc(enc(r.title))}" style="grid-template-columns:minmax(0,1fr) auto">
@@ -155,14 +327,46 @@ const resultRow = (w, r) => `<a class="row" href="#wiki/${esc(w.id)}/${esc(enc(r
 
 async function wikiHome(view, w) {
   setCrumbs([["Wikis", "wiki"], [w.name, ""]]);
-  const st = { q: "", offset: 0 };
+  const st = { q: "", offset: 0, tab: "explore", azPrefix: "", azNext: null };
+  const recentHere = (await kvGet("wikiHistory", [])).filter((x) => x.wid === w.id).slice(0, 12);
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">${kindOf(w)} · ${esc(new URL(w.base).hostname)}</p><h1 class="h1">${esc(w.name)}</h1>
-      <div class="linkgrid" style="margin-top:10px"><a class="btn btn-sm" href="#wiki/${esc(w.id)}/${esc(enc(w.main || "Main Page"))}">Main page</a><button class="btn btn-sm" type="button" id="wh-rand">${icon("star")}Random article</button><a class="btn btn-sm btn-ghost" href="${esc(w.base)}" target="_blank" rel="noopener">Open the site ↗</a></div></div>
-      <form class="search" id="wh-form" role="search">${icon("search")}<input class="field" type="search" placeholder="Search ${esc(w.name)}" autofocus><button class="btn btn-accent">Search</button></form></div>
-    <p class="status" id="wh-s"></p><div class="list" id="wh-out"></div><div class="more"><button class="btn" type="button" id="wh-more" hidden>Load more</button></div>`;
+    <div class="page-head"><div><p class="eyebrow">${kindOf(w)} · ${esc(new URL(w.base).hostname)}</p>
+      <div style="display:flex;align-items:center;gap:12px">
+        ${w.logo ? `<img src="${esc(w.logo)}" alt="" style="width:36px;height:36px;object-fit:contain;border-radius:6px" onerror="this.remove()">` : ""}
+        <h1 class="h1" style="margin:0">${esc(w.name)}</h1></div>
+      <div class="wk-stats muted" id="wh-stats"></div>
+      <div class="linkgrid" style="margin-top:12px"><a class="btn btn-sm" href="#wiki/${esc(w.id)}/${esc(enc(w.main || "Main Page"))}">Main page</a><button class="btn btn-sm" type="button" id="wh-rand">${icon("star")}Random article</button><a class="btn btn-sm btn-ghost" href="${esc(w.base)}" target="_blank" rel="noopener">Open the site ↗</a></div></div>
+      <div class="wk-searchbox">
+        <form class="search" id="wh-form" role="search">${icon("search")}<input class="field" type="search" placeholder="Search ${esc(w.name)}" autocomplete="off" autofocus><button class="btn btn-accent">Search</button></form>
+        <div class="wk-suggest" id="wh-suggest" hidden></div>
+      </div></div>
+    <p class="status" id="wh-s"></p><div class="list" id="wh-out"></div><div class="more"><button class="btn" type="button" id="wh-more" hidden>Load more</button></div>
+    <section class="section" id="wh-tabs-sec">
+      <div class="chips" id="wh-tabs" style="margin-bottom:16px">
+        <button class="chip" type="button" data-tab="explore" aria-pressed="true">${icon("compass")}Explore</button>
+        <button class="chip" type="button" data-tab="changes" aria-pressed="false">${icon("clock")}Recent changes</button>
+        <button class="chip" type="button" data-tab="cats" aria-pressed="false">${icon("folder")}Categories</button>
+        <button class="chip" type="button" data-tab="az" aria-pressed="false">${icon("list")}Browse A–Z</button>
+      </div>
+      <div id="wh-panel"></div>
+    </section>`;
+
+  // Live wiki statistics.
+  wikiStats(w).then((s) => {
+    const el = $("#wh-stats", view); if (!el || !s) return;
+    const parts = [];
+    if (s.articles != null) parts.push(plural(s.articles, "article"));
+    if (s.edits != null) parts.push(plural(s.edits, "edit"));
+    if (s.activeusers != null) parts.push(plural(s.activeusers, "active editor"));
+    el.textContent = parts.join(" · ");
+  }).catch(() => {});
+
+  // Search + live type-ahead suggestions.
+  const sugEl = $("#wh-suggest", view);
+  const inputEl = $("#wh-form input", view);
   const run = async (more = false) => {
     if (!more) { st.offset = 0; $("#wh-out", view).innerHTML = ""; }
+    if (sugEl) sugEl.hidden = true;
     const s = $("#wh-s", view); s.className = "status"; s.textContent = "Searching…";
     try {
       const d = await search(w, st.q, st.offset);
@@ -171,18 +375,136 @@ async function wikiHome(view, w) {
       st.offset = d.next; $("#wh-more", view).hidden = d.next == null;
     } catch (e) { s.className = "status err"; s.textContent = e.message; }
   };
-  $("#wh-form", view).onsubmit = (e) => { e.preventDefault(); st.q = $("#wh-form input", view).value.trim(); if (st.q) run(); };
+  const fetchSug = debounce(async () => {
+    const val = inputEl.value.trim();
+    if (val.length < 2) { sugEl.hidden = true; return; }
+    try {
+      const items = await suggest(w, val, 7);
+      if (!items.length || inputEl.value.trim() !== val) { sugEl.hidden = true; return; }
+      sugEl.innerHTML = items.map((it) => `<a href="#wiki/${esc(w.id)}/${esc(enc(it.title))}"><strong>${esc(it.title)}</strong>${it.desc ? `<span class="muted">${esc(it.desc)}</span>` : ""}</a>`).join("");
+      sugEl.hidden = false;
+    } catch { sugEl.hidden = true; }
+  }, 220);
+  inputEl.addEventListener("input", fetchSug);
+  inputEl.addEventListener("keydown", (e) => { if (e.key === "Escape") sugEl.hidden = true; });
+  view.addEventListener("click", (e) => { if (!e.target.closest(".wk-searchbox")) sugEl.hidden = true; });
+
+  $("#wh-form", view).onsubmit = (e) => { e.preventDefault(); st.q = inputEl.value.trim(); if (st.q) run(); };
   $("#wh-more", view).onclick = () => run(true);
   $("#wh-rand", view).onclick = async () => { try { const t = await random(w); if (t) location.hash = `wiki/${w.id}/${enc(t)}`; } catch (e) { toast(e.message); } };
+
+  // Explore / Recent changes / Browse A-Z tabs.
+  const panel = $("#wh-panel", view);
+  const drawExplore = async () => {
+    panel.innerHTML = `
+      <div class="section-head"><h3 class="h3">Random picks</h3><button class="btn btn-sm" type="button" id="wh-shuffle">${icon("spark")}Shuffle</button></div>
+      <div class="wk-picks" id="wh-picks"><p class="muted">Loading picks…</p></div>
+      ${recentHere.length ? `<div class="section-head" style="margin-top:24px"><h3 class="h3">Recently read on ${esc(w.name)}</h3></div>
+        <div class="chips">${recentHere.map((h) => `<a class="chip" href="#wiki/${esc(w.id)}/${esc(enc(h.title))}">${esc(h.title)}</a>`).join("")}</div>` : ""}`;
+    const loadPicks = async () => {
+      const el = $("#wh-picks", panel); if (!el) return;
+      try {
+        const titles = await randomMany(w, 6);
+        el.innerHTML = titles.map((t) => `<a class="panel wk-pick" href="#wiki/${esc(w.id)}/${esc(enc(t))}"><strong>${esc(t)}</strong><span class="muted">Read article →</span></a>`).join("") || `<p class="muted">No random articles returned.</p>`;
+      } catch (e) { el.innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+    };
+    $("#wh-shuffle", panel).onclick = loadPicks;
+    loadPicks();
+  };
+
+  const drawChanges = async () => {
+    panel.innerHTML = `<div class="section-head"><h3 class="h3">Recent edits</h3><button class="btn btn-sm" type="button" id="wh-rc-refresh">Refresh</button></div><div class="list" id="wh-rc-list"><p class="muted">Loading recent changes…</p></div>`;
+    const loadRc = async () => {
+      const el = $("#wh-rc-list", panel); if (!el) return;
+      try {
+        const items = await recentChanges(w, 15);
+        el.innerHTML = items.map((c) => {
+          const sign = c.delta > 0 ? `+${c.delta}` : String(c.delta);
+          return `<a class="row" href="#wiki/${esc(w.id)}/${esc(enc(c.title))}" style="grid-template-columns:minmax(0,1fr) auto">
+            <div class="row-main"><strong>${esc(c.title)}</strong>
+              <span class="sub" style="white-space:normal">${c.type === "new" ? "New page" : "Edited"} by ${esc(c.user || "contributor")}${c.comment ? ` · ${esc(c.comment)}` : ""}</span></div>
+            <span class="muted" style="font-size:12px;text-align:right">${timeAgo(c.at)}<br>${esc(sign)} B</span></a>`;
+        }).join("") || `<p class="muted">No recent changes available.</p>`;
+      } catch (e) { el.innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+    };
+    $("#wh-rc-refresh", panel).onclick = loadRc;
+    loadRc();
+  };
+
+  const drawAZ = () => {
+    panel.innerHTML = `
+      <form style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="wh-az-form">
+        <input class="field" id="wh-az-in" value="${esc(st.azPrefix)}" placeholder="Starts with… (e.g. A, Dragon, Chapter)" style="flex:1 1 240px">
+        <button class="btn btn-accent">Browse</button>
+      </form>
+      <div class="wk-cat" id="wh-az-out"></div>
+      <div class="more"><button class="btn" type="button" id="wh-az-more" hidden>Load more</button></div>`;
+    const loadAz = async (more = false) => {
+      if (!more) { st.azNext = null; $("#wh-az-out", panel).innerHTML = `<p class="muted">Loading…</p>`; }
+      try {
+        const d = await allPages(w, st.azPrefix, more ? st.azNext : null, 45);
+        if (!more) $("#wh-az-out", panel).innerHTML = "";
+        $("#wh-az-out", panel).insertAdjacentHTML("beforeend", d.pages.map((t) => `<a href="#wiki/${esc(w.id)}/${esc(enc(t))}">${esc(t)}</a>`).join("") || `<p class="muted">No matching pages.</p>`);
+        st.azNext = d.next;
+        $("#wh-az-more", panel).hidden = !d.next;
+      } catch (e) { $("#wh-az-out", panel).innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+    };
+    $("#wh-az-form", panel).onsubmit = (e) => { e.preventDefault(); st.azPrefix = $("#wh-az-in", panel).value.trim(); loadAz(false); };
+    $("#wh-az-more", panel).onclick = () => loadAz(true);
+    loadAz(false);
+  };
+
+  const drawCats = () => {
+    let catPrefix = "", catNext = null;
+    panel.innerHTML = `
+      <form style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="wh-cat-form">
+        <input class="field" id="wh-cat-in" placeholder="Category starts with… (e.g. Characters, Science)" style="flex:1 1 240px">
+        <button class="btn btn-accent">Filter</button>
+      </form>
+      <div class="wk-cat" id="wh-cat-out"></div>
+      <div class="more"><button class="btn" type="button" id="wh-cat-more" hidden>Load more</button></div>`;
+    const loadCats = async (more = false) => {
+      if (!more) { catNext = null; $("#wh-cat-out", panel).innerHTML = `<p class="muted">Loading…</p>`; }
+      try {
+        const d = await allCategories(w, catPrefix, more ? catNext : null, 45);
+        if (!more) $("#wh-cat-out", panel).innerHTML = "";
+        $("#wh-cat-out", panel).insertAdjacentHTML("beforeend", d.cats.map((c) => `<a href="#wiki/${esc(w.id)}/${esc(enc("Category:" + c.name))}">${esc(c.name)} <span class="wk-cat-count">(${c.pages})</span></a>`).join("") || `<p class="muted">No matching categories.</p>`);
+        catNext = d.next;
+        $("#wh-cat-more", panel).hidden = !d.next;
+      } catch (e) { $("#wh-cat-out", panel).innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+    };
+    $("#wh-cat-form", panel).onsubmit = (e) => { e.preventDefault(); catPrefix = $("#wh-cat-in", panel).value.trim(); loadCats(false); };
+    $("#wh-cat-more", panel).onclick = () => loadCats(true);
+    loadCats(false);
+  };
+
+  const showTab = (tab) => {
+    st.tab = tab;
+    $$("#wh-tabs [data-tab]", view).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === tab)));
+    if (tab === "explore") drawExplore();
+    else if (tab === "changes") drawChanges();
+    else if (tab === "cats") drawCats();
+    else drawAZ();
+  };
+  $("#wh-tabs", view).addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab);
+  });
+  showTab("explore");
 }
 
 // A category: its pages and subcategories.
 async function categoryView(view, w, title) {
   const name = title.replace(/^[^:]+:/, "");
   setCrumbs([["Wikis", "wiki"], [w.name, "wiki/" + w.id], [name, ""]]);
-  view.innerHTML = `<div class="page-head"><div><p class="eyebrow">${esc(w.name)} · Category</p><h1 class="h1">${esc(name)}</h1></div></div>
+  view.innerHTML = `<div class="page-head"><div><p class="eyebrow">${esc(w.name)} · Category</p><h1 class="h1">${esc(name)}</h1></div>
+    <input class="field" id="wc-filter" type="search" placeholder="Filter in this category…" style="flex:0 1 240px"></div>
     <p class="status" id="wc-s">Loading…</p><div class="chips" id="wc-subs" style="margin-bottom:16px"></div><div class="wk-cat" id="wc-out"></div><div class="more"><button class="btn" type="button" id="wc-more" hidden>Load more</button></div>`;
   let next = null;
+  const applyFilter = () => {
+    const q = ($("#wc-filter", view)?.value || "").trim().toLowerCase();
+    for (const el of $$("#wc-subs a, #wc-out a", view)) el.hidden = !!q && !el.textContent.toLowerCase().includes(q);
+  };
+  $("#wc-filter", view).addEventListener("input", applyFilter);
   const load = async () => {
     try {
       const d = await category(w, title, next);
@@ -191,6 +513,7 @@ async function categoryView(view, w, title) {
       const n = $$("#wc-out a", view).length;
       $("#wc-s", view).textContent = n || d.subcats.length ? `${plural(n, "article")}${d.next ? " so far" : ""}` : "This category is empty.";
       next = d.next; $("#wc-more", view).hidden = !next;
+      applyFilter();
     } catch (e) { $("#wc-s", view).className = "status err"; $("#wc-s", view).textContent = e.message; }
   };
   $("#wc-more", view).onclick = load;
@@ -208,33 +531,342 @@ async function article(view, w, title) {
   try { a = await page(w, title); } catch (e) {
     // Not an exact title: open the best search match instead.
     try { const d = await search(w, title); if (d.results[0] && d.results[0].title !== title) { location.replace("#wiki/" + w.id + "/" + enc(d.results[0].title)); return; } } catch {}
-    view.innerHTML = emptyState("This article didn't load.", e.message, `<a class="btn" href="#wiki/${esc(w.id)}">Back to ${esc(w.name)}</a>`); return; }
+    view.innerHTML = emptyState("This article didn't load.", e.message, `<a class="btn" href="#wiki/${esc(w.id)}">Back to ${esc(w.name)}</a>`); return;
+  }
   setCrumbs([["Wikis", "wiki"], [w.name, "wiki/" + w.id], [a.title, ""]]);
   remember(w, a.resolved);
+  pushTrail(w, a.resolved);
+  const [bookmarks, prefs, notesMap] = await Promise.all([
+    getBookmarks(),
+    kvGet("wikiPrefs", { size: 17, sans: false }),
+    kvGet("wikiNotes", {}),
+  ]);
+  const noteKey = `${w.id}|${a.resolved}`;
+  const existingNote = notesMap?.[noteKey]?.text || "";
+  let starred = bookmarks.some((x) => x.wid === w.id && x.title === a.resolved);
   const saveId = `wk-${w.id}-${a.resolved}`.slice(0, 140);
   const words = a.text.split(/\s+/).length;
+  const tocLinks = a.sections.map((s) => `<a href="#" data-anchor="${esc(s.anchor)}">${esc(s.title)}</a>`).join("");
+
   view.innerHTML = `
     <div class="wiki-layout">
       <article class="wiki-article">
+        ${trail.length > 1 ? `<nav class="wk-trail" aria-label="Reading trail">${trail.map((t, i) => i === trail.length - 1 ? `<span class="wk-trail-cur">${esc(t.title)}</span>` : `<a href="#wiki/${esc(t.wid)}/${esc(enc(t.title))}">${esc(t.title)}</a>`).join(`<span class="muted">›</span>`)}</nav>` : ""}
         <p class="eyebrow">${esc(w.name)} · ${Math.max(1, Math.round(words / 230))} min read</p><h1 class="h1" style="margin-bottom:14px">${esc(a.title)}</h1>
-        <div class="linkgrid" style="margin-bottom:20px"><button class="btn btn-sm btn-accent" type="button" id="wa-save">${icon("plus")}${getItem(saveId) ? "Open in reader" : "Save to library"}</button>
+        <div class="linkgrid" style="margin-bottom:16px">
+          <button class="btn btn-sm btn-accent" type="button" id="wa-save">${icon("plus")}${getItem(saveId) ? "Open in reader" : "Save to library"}</button>
+          <button class="btn btn-sm" type="button" id="wa-star" aria-pressed="${starred}">${icon("star")}${starred ? "Bookmarked" : "Bookmark"}</button>
+          <button class="btn btn-sm" type="button" id="wa-notes-btn" aria-pressed="${!!existingNote}">${icon("edit")}${existingNote ? "Notes ●" : "Notes"}</button>
           ${"speechSynthesis" in window ? `<button class="btn btn-sm" type="button" id="wa-speak">${icon("play")}Read aloud</button>` : ""}
           ${a.langs.length ? `<button class="btn btn-sm" type="button" id="wa-lang">${icon("globe")}${plural(a.langs.length, "language")}</button>` : ""}
-          <button class="btn btn-sm" type="button" id="wa-rand">${icon("star")}Random</button><button class="btn btn-sm btn-ghost" type="button" id="wa-share">${icon("link")}Copy link</button><a class="btn btn-sm btn-ghost" href="${esc(a.url)}" target="_blank" rel="noopener">Original ↗</a></div>
-        <div class="wiki-body" id="wa-body">${a.html}</div>
+          <button class="btn btn-sm" type="button" id="wa-find-btn">${icon("search")}Find</button>
+          <button class="btn btn-sm" type="button" id="wa-rand">${icon("spark")}Random</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="wa-share">${icon("link")}Copy link</button>
+          <a class="btn btn-sm btn-ghost" href="${esc(a.url)}" target="_blank" rel="noopener">Original ↗</a>
+          <button class="icon-btn" type="button" id="wa-more" aria-label="More options">${icon("more")}</button>
+        </div>
+        <div class="wk-notes panel" id="wa-notes" hidden>
+          <div class="section-head" style="margin-bottom:8px"><h3 class="h3" style="margin:0">Your notes</h3><span class="muted" id="wa-notes-st" style="font-size:12px">Saved locally</span></div>
+          <textarea class="field" id="wa-notes-in" rows="4" placeholder="Jot down notes, theories, or quotes from ${esc(a.title)}…" style="width:100%">${esc(existingNote)}</textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+            <button class="btn btn-sm btn-ghost" type="button" id="wa-notes-clear">Clear</button>
+            <button class="btn btn-sm btn-accent" type="button" id="wa-notes-save">Save note</button>
+          </div>
+        </div>
+        <div class="wk-find" id="wa-findbar" hidden>
+          <input class="field" id="wa-find-in" type="search" placeholder="Find in article…">
+          <span class="muted" id="wa-find-cnt"></span>
+          <button class="btn btn-sm" type="button" id="wa-find-prev">Prev</button>
+          <button class="btn btn-sm" type="button" id="wa-find-next">Next</button>
+          <button class="icon-btn" type="button" id="wa-find-close" aria-label="Close find">${icon("x")}</button>
+        </div>
+        ${a.sections.length > 2 ? `<details class="wk-toc-inline"><summary>Contents (${a.sections.length})</summary><nav>${tocLinks}</nav></details>` : ""}
+        <div class="wiki-body${prefs.sans ? " wk-sans" : ""}" id="wa-body" style="--wk-size:${prefs.size || 17}px">${a.html}</div>
         ${a.categories.length ? `<div class="wk-cats"><span class="muted">Categories</span>${a.categories.slice(0, 24).map((c) => `<a class="chip" href="#wiki/${esc(w.id)}/${esc(enc("Category:" + c))}">${esc(c)}</a>`).join("")}</div>` : ""}
+        <details class="wk-backlinks" id="wa-backlinks"><summary>What links here</summary><div class="chips" id="wa-bl-list"><span class="muted">Open to load…</span></div></details>
         <footer class="wiki-credit">From <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(w.name)}</a>, written by its contributors (<a href="${esc(a.url)}?action=history" target="_blank" rel="noopener">history</a>).
           ${w.license ? `Text available under ${w.licenseUrl ? `<a href="${esc(w.licenseUrl)}" target="_blank" rel="noopener">${esc(w.license)}</a>` : esc(w.license)}.` : ""}</footer>
       </article>
-      ${a.sections.length > 2 ? `<nav class="wiki-toc" aria-label="Contents"><h4>Contents</h4>${a.sections.map((s) => `<a href="#" data-anchor="${esc(s.anchor)}">${esc(s.title)}</a>`).join("")}</nav>` : ""}
+      ${a.sections.length > 2 ? `<nav class="wiki-toc" aria-label="Contents"><h4>Contents</h4>${tocLinks}<a href="#" data-top="1" class="wk-top-btn">↑ Back to top</a></nav>` : ""}
     </div>`;
+
+  const bodyEl = $("#wa-body", view);
+
+  // Personal notes on this article.
+  const notesBox = $("#wa-notes", view);
+  const notesBtn = $("#wa-notes-btn", view);
+  const notesIn = $("#wa-notes-in", view);
+  notesBtn.onclick = () => {
+    notesBox.hidden = !notesBox.hidden;
+    if (!notesBox.hidden) notesIn.focus();
+  };
+  const saveNote = async (text) => {
+    const map = { ...(await kvGet("wikiNotes", {})) };
+    const clean = text.trim();
+    if (clean) map[noteKey] = { wid: w.id, wiki: w.name, title: a.resolved, text: clean, updated: Date.now() };
+    else delete map[noteKey];
+    await kvSet("wikiNotes", map);
+    notesBtn.setAttribute("aria-pressed", String(!!clean));
+    notesBtn.innerHTML = `${icon("edit")}${clean ? "Notes ●" : "Notes"}`;
+    $("#wa-notes-st", view).textContent = clean ? "Saved" : "Cleared";
+  };
+  $("#wa-notes-save", view).onclick = () => saveNote(notesIn.value);
+  $("#wa-notes-clear", view).onclick = () => { notesIn.value = ""; saveNote(""); };
+
+  // Selection quick-search pill inside the article body.
+  let selPill = null;
+  const hideSel = () => { selPill?.remove(); selPill = null; };
+  bodyEl.addEventListener("mouseup", () => {
+    setTimeout(() => {
+      hideSel();
+      const sel = window.getSelection();
+      const q = sel?.toString().trim();
+      if (!q || q.length < 2 || q.length > 64 || !sel.rangeCount) return;
+      const range = sel.getRangeAt(0);
+      if (!bodyEl.contains(range.commonAncestorContainer)) return;
+      const rect = range.getBoundingClientRect();
+      selPill = document.createElement("button");
+      selPill.type = "button";
+      selPill.className = "btn btn-sm btn-accent wk-selpill";
+      selPill.innerHTML = `${icon("search")}Search “${esc(q.slice(0, 22))}${q.length > 22 ? "…" : ""}”`;
+      document.body.append(selPill);
+      selPill.style.top = `${Math.max(12, rect.top - selPill.offsetHeight - 8)}px`;
+      selPill.style.left = `${Math.max(12, Math.min(window.innerWidth - selPill.offsetWidth - 12, rect.left))}px`;
+      selPill.onmousedown = (ev) => ev.preventDefault();
+      selPill.onclick = async () => {
+        hideSel();
+        const sm = modal({ title: `Search ${w.name} for “${q}”`, wide: true, body: `<p class="muted">Searching…</p>` });
+        try {
+          const d = await search(w, q);
+          $(".modal-body", sm.root).innerHTML = d.results.length
+            ? `<div class="list">${d.results.slice(0, 8).map((r) => resultRow(w, r)).join("")}</div>`
+            : `<p class="muted">Nothing on ${esc(w.name)} for “${esc(q)}”.</p>`;
+          $(".modal-body", sm.root).addEventListener("click", (ev) => { if (ev.target.closest("a")) sm.close(); });
+        } catch (err) { $(".modal-body", sm.root).innerHTML = `<p class="status err">${esc(err.message)}</p>`; }
+      };
+    }, 10);
+  });
+  document.addEventListener("mousedown", (e) => { if (selPill && e.target !== selPill && !selPill.contains(e.target)) hideSel(); });
+  window.addEventListener("hashchange", hideSel, { once: true });
+  const applyPrefs = () => {
+    bodyEl.style.setProperty("--wk-size", `${prefs.size}px`);
+    bodyEl.classList.toggle("wk-sans", !!prefs.sans);
+    kvSet("wikiPrefs", prefs);
+  };
+
+  // Reading progress bar + scroll position memory.
+  const progBar = document.createElement("div");
+  progBar.className = "wk-progress";
+  document.body.append(progBar);
+  const scrollKey = `kitsune.wk.scroll.${w.id}::${a.resolved}`;
+  const savedY = Number(sessionStorage.getItem(scrollKey) || 0);
+  if (savedY > 120) requestAnimationFrame(() => window.scrollTo(0, savedY));
+  const onProg = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progBar.style.width = max > 0 ? `${Math.min(100, Math.max(0, (window.scrollY / max) * 100))}%` : "0%";
+    try { sessionStorage.setItem(scrollKey, String(Math.round(window.scrollY))); } catch {}
+  };
+  window.addEventListener("scroll", onProg, { passive: true });
+  onProg();
+  window.addEventListener("hashchange", () => {
+    window.removeEventListener("scroll", onProg);
+    progBar.remove();
+  }, { once: true });
+
+  // More menu: typography, gallery, revision history, Markdown export, citation, print.
+  const imgs = $$("img", bodyEl).filter((im) => !/\.svg$/i.test(im.src) && (im.naturalWidth === 0 || im.naturalWidth > 32));
+  $("#wa-more", view).addEventListener("click", (e) => {
+    menu(e.currentTarget, [
+      { label: `Text size: ${prefs.size}px (Larger +)`, run: () => { prefs.size = Math.min(24, (prefs.size || 17) + 1); applyPrefs(); } },
+      { label: `Text size: ${prefs.size}px (Smaller −)`, run: () => { prefs.size = Math.max(13, (prefs.size || 17) - 1); applyPrefs(); } },
+      { label: prefs.sans ? "Use serif font" : "Use sans-serif font", run: () => { prefs.sans = !prefs.sans; applyPrefs(); } },
+      ...(imgs.length ? [{ label: `Images in article (${imgs.length})`, run: () => {
+        const gm = modal({
+          title: `Images · ${a.title}`,
+          wide: true,
+          body: `<div class="wk-gallery">${imgs.map((im, i) => `<button type="button" class="wk-gal-item" data-gi="${i}"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy"></button>`).join("")}</div>`,
+        });
+        $(".wk-gallery", gm.root).addEventListener("click", (ev) => {
+          const b = ev.target.closest("[data-gi]"); if (!b) return;
+          const im = imgs[Number(b.dataset.gi)];
+          const cap = im.closest("figure, .thumb")?.querySelector("figcaption, .thumbcaption")?.textContent?.trim() || im.alt || "";
+          modal({ title: a.title, wide: true, body: `<div class="wk-lightbox"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}">${cap ? `<p class="muted">${esc(cap)}</p>` : ""}</div>` });
+        });
+      } }] : []),
+      { label: "Revision history", run: async () => {
+        const rm = modal({ title: `History · ${a.title}`, wide: true, body: `<p class="muted">Loading recent revisions…</p>` });
+        try {
+          const revs = await revisions(w, a.resolved, 15);
+          $(".modal-body", rm.root).innerHTML = revs.length
+            ? `<div class="list">${revs.map((rv) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div class="row-main"><strong>${esc(rv.user)}</strong><span class="sub" style="white-space:normal">${esc(rv.comment || "No edit summary")}</span></div><span class="muted" style="font-size:12px;text-align:right">${timeAgo(rv.at)}<br>${Number(rv.size).toLocaleString()} B</span></div>`).join("")}</div>`
+            : `<p class="muted">No revision history available.</p>`;
+        } catch (err) { $(".modal-body", rm.root).innerHTML = `<p class="status err">${esc(err.message)}</p>`; }
+      } },
+      { label: "Download Markdown (.md)", run: () => {
+        const md = htmlToMarkdown(bodyEl, a.title, a.url);
+        const dl = document.createElement("a");
+        dl.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+        dl.download = `${a.resolved.replace(/[^\w\-]+/g, "_")}.md`;
+        dl.click(); URL.revokeObjectURL(dl.href);
+      } },
+      { label: "Copy citation", run: async () => {
+        const cit = `“${a.title}.” ${w.name}. Accessed ${new Date().toISOString().slice(0, 10)}. ${a.url}`;
+        try { await navigator.clipboard.writeText(cit); toast("Citation copied."); } catch { toast(cit); }
+      } },
+      { label: "Print / Save PDF", run: () => window.print() },
+    ]);
+  });
+
+  // Image lightbox for article images not wrapped in a wiki link.
   view.addEventListener("click", (e) => {
     const l = e.target.closest("[data-wiki]"); if (l) { e.preventDefault(); location.hash = `wiki/${w.id}/${enc(l.dataset.wiki)}`; return; }
+    const img = e.target.closest("#wa-body img");
+    if (img && !e.target.closest("a[data-wiki]")) {
+      e.preventDefault();
+      const cap = img.closest("figure, .thumb")?.querySelector("figcaption, .thumbcaption")?.textContent?.trim() || img.alt || "";
+      modal({
+        title: a.title,
+        wide: true,
+        body: `<div class="wk-lightbox"><img src="${esc(img.src)}" alt="${esc(img.alt || "")}">${cap ? `<p class="muted">${esc(cap)}</p>` : ""}</div>`,
+      });
+      return;
+    }
+    const topBtn = e.target.closest("[data-top]"); if (topBtn) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const t = e.target.closest("[data-anchor]");
     if (t) { e.preventDefault(); document.getElementById(t.dataset.anchor)?.scrollIntoView({ block: "start", behavior: "smooth" }); }
     const h = e.target.closest("#wa-body a[href^='#']:not([data-wiki])");
     if (h) { e.preventDefault(); document.getElementById(decodeURIComponent(h.getAttribute("href").slice(1)))?.scrollIntoView({ block: "start" }); }
   });
+
+  // Hover link previews for internal [data-wiki] links.
+  let hoverCard = null, hoverTimer = null;
+  const hideHover = () => { clearTimeout(hoverTimer); hoverCard?.remove(); hoverCard = null; };
+  bodyEl.addEventListener("mouseover", (e) => {
+    const aEl = e.target.closest("a[data-wiki]");
+    if (!aEl || /^Category:/i.test(aEl.dataset.wiki)) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(async () => {
+      try {
+        const p = await preview(w, aEl.dataset.wiki);
+        if (!p || !p.extract) return;
+        hideHover();
+        hoverCard = document.createElement("div");
+        hoverCard.className = "wk-hover";
+        hoverCard.innerHTML = `${p.thumb ? `<img src="${esc(p.thumb)}" alt="" onerror="this.remove()">` : ""}
+          <div><strong>${esc(p.title)}</strong><p>${esc(p.extract)}</p></div>`;
+        document.body.append(hoverCard);
+        const r = aEl.getBoundingClientRect();
+        const top = Math.min(window.innerHeight - hoverCard.offsetHeight - 12, r.bottom + 8);
+        const left = Math.max(12, Math.min(window.innerWidth - hoverCard.offsetWidth - 12, r.left));
+        hoverCard.style.top = `${Math.max(12, top)}px`;
+        hoverCard.style.left = `${left}px`;
+      } catch {}
+    }, 300);
+  });
+  bodyEl.addEventListener("mouseout", (e) => {
+    if (e.target.closest("a[data-wiki]")) hideHover();
+  });
+  window.addEventListener("hashchange", hideHover, { once: true });
+
+  // Keyboard shortcuts on article view: / = find, r = random, b = bookmark.
+  const onKey = (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
+    if (e.key === "/") { e.preventDefault(); $("#wa-find-btn", view)?.click(); }
+    else if (e.key === "r") { $("#wa-rand", view)?.click(); }
+    else if (e.key === "b") { $("#wa-star", view)?.click(); }
+  };
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("hashchange", () => document.removeEventListener("keydown", onKey), { once: true });
+
+  // Bookmark toggle.
+  $("#wa-star", view).onclick = async (e) => {
+    const btn = e.currentTarget;
+    starred = await toggleBookmark(w, a.resolved);
+    btn.setAttribute("aria-pressed", String(starred));
+    btn.innerHTML = `${icon("star")}${starred ? "Bookmarked" : "Bookmark"}`;
+    toast(starred ? "Bookmarked article." : "Removed bookmark.");
+  };
+
+  // Lazy-load "What links here" (backlinks).
+  let blLoaded = false;
+  $("#wa-backlinks", view)?.addEventListener("toggle", async (e) => {
+    if (!e.currentTarget.open || blLoaded) return;
+    blLoaded = true;
+    const list = $("#wa-bl-list", view);
+    list.innerHTML = `<span class="muted">Loading…</span>`;
+    try {
+      const titles = await backlinks(w, a.resolved, 30);
+      list.innerHTML = titles.length
+        ? titles.map((t) => `<a class="chip" href="#wiki/${esc(w.id)}/${esc(enc(t))}">${esc(t)}</a>`).join("")
+        : `<span class="muted">No articles in the main namespace link here.</span>`;
+    } catch (err) { list.innerHTML = `<span class="muted">${esc(err.message)}</span>`; }
+  });
+
+  // In-article Find bar.
+  const findBar = $("#wa-findbar", view);
+  const findIn = $("#wa-find-in", view);
+  const findCnt = $("#wa-find-cnt", view);
+  let hits = [], hitIdx = -1;
+  const clearHits = () => {
+    for (const m of $$("mark.wk-hit", $("#wa-body", view))) m.replaceWith(document.createTextNode(m.textContent));
+    $("#wa-body", view).normalize();
+    hits = []; hitIdx = -1; findCnt.textContent = "";
+  };
+  const jumpHit = (dir) => {
+    if (!hits.length) return;
+    hits[hitIdx]?.classList.remove("on");
+    hitIdx = (hitIdx + dir + hits.length) % hits.length;
+    hits[hitIdx].classList.add("on");
+    hits[hitIdx].scrollIntoView({ block: "center", behavior: "smooth" });
+    findCnt.textContent = `${hitIdx + 1} / ${hits.length}`;
+  };
+  const runFind = () => {
+    clearHits();
+    const term = findIn.value.trim();
+    if (term.length < 2) return;
+    const body = $("#wa-body", view);
+    const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let n; (n = walk.nextNode());) { if (n.nodeValue.trim() && re.test(n.nodeValue)) { re.lastIndex = 0; nodes.push(n); } }
+    for (const n of nodes) {
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      n.nodeValue.replace(re, (m, off) => {
+        if (off > last) frag.append(n.nodeValue.slice(last, off));
+        const mk = document.createElement("mark"); mk.className = "wk-hit"; mk.textContent = m;
+        frag.append(mk); hits.push(mk); last = off + m.length;
+      });
+      if (last < n.nodeValue.length) frag.append(n.nodeValue.slice(last));
+      n.replaceWith(frag);
+    }
+    if (hits.length) jumpHit(1);
+    else findCnt.textContent = "0 matches";
+  };
+  $("#wa-find-btn", view).onclick = () => { findBar.hidden = !findBar.hidden; if (!findBar.hidden) findIn.focus(); else clearHits(); };
+  $("#wa-find-close", view).onclick = () => { findBar.hidden = true; clearHits(); };
+  $("#wa-find-next", view).onclick = () => jumpHit(1);
+  $("#wa-find-prev", view).onclick = () => jumpHit(-1);
+  findIn.addEventListener("input", debounce(runFind, 180));
+  findIn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); jumpHit(e.shiftKey ? -1 : 1); }
+    if (e.key === "Escape") { findBar.hidden = true; clearHits(); }
+  });
+
+  // Sticky ToC active section highlight.
+  if (a.sections.length > 2) {
+    const tocAs = $$(".wiki-toc a[data-anchor]", view);
+    const headings = a.sections.map((s) => document.getElementById(s.anchor)).filter(Boolean);
+    const onScroll = () => {
+      let cur = headings[0]?.id;
+      for (const h of headings) if (h.getBoundingClientRect().top <= 130) cur = h.id;
+      for (const link of tocAs) link.classList.toggle("on", link.dataset.anchor === cur);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", () => window.removeEventListener("scroll", onScroll), { once: true });
+    onScroll();
+  }
+
   $("#wa-rand", view).onclick = async () => { try { const t = await random(w); if (t) location.hash = `wiki/${w.id}/${enc(t)}`; } catch (e) { toast(e.message); } };
   $("#wa-share", view).onclick = async () => {
     const link = `${location.origin}${location.pathname}#wiki/${w.id}/${enc(a.resolved)}`;
@@ -268,9 +900,26 @@ async function article(view, w, title) {
   });
   window.addEventListener("hashchange", stopSpeaking, { once: true });
   $("#wa-save", view).onclick = async () => {
-    const item = getItem(saveId) || await saveItem({ id: saveId, type: "book", title: a.title, author: w.name, lang: w.lang,
+    const item = getItem(saveId) || await saveItem({
+      id: saveId, type: "book", title: a.title, author: w.name, lang: w.lang,
       source: { kind: "wiki", api: w.api, wiki: w.name, page: a.resolved, url: a.url, license: w.license, cachedHtml: a.html },
-      description: `Article from ${w.name}. ${w.license || ""}`.trim(), origin: `${w.name} (${kindOf(w)})`, tags: ["wikis"], status: "reading", rating: 0, added: Math.floor(Date.now() / 1000) });
+      description: `Article from ${w.name}. ${w.license || ""}`.trim(), origin: `${w.name} (${kindOf(w)})`, tags: ["wikis"], status: "reading", rating: 0, added: Math.floor(Date.now() / 1000),
+    });
     openItem(item);
   };
+}
+
+function htmlToMarkdown(root, title, url) {
+  const out = [`# ${title}`, "", `> Source: ${url}`, ""];
+  for (const el of root.children) {
+    const tag = el.tagName;
+    if (/^H[2-4]$/.test(tag)) out.push(`${"#".repeat(Number(tag[1]))} ${el.textContent.trim()}`, "");
+    else if (tag === "P") { const t = el.textContent.trim(); if (t) out.push(t, ""); }
+    else if (tag === "BLOCKQUOTE") out.push(`> ${el.textContent.trim().replace(/\n+/g, "\n> ")}`, "");
+    else if (tag === "UL" || tag === "OL") {
+      [...el.children].forEach((li, i) => out.push(`${tag === "OL" ? `${i + 1}.` : "-"} ${li.textContent.trim()}`));
+      out.push("");
+    }
+  }
+  return out.join("\n");
 }

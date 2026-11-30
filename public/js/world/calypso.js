@@ -11,17 +11,22 @@ const WANTS = [
   "Calypso didn't make you do anything. You wanted to.",
   "It's easier when somebody else decides what comes next.",
   "Your paws feel lighter when you stop fighting the song.",
+  "Four hundred doorbuster shoppers humming in C-sharp—so polite, bestie.",
+  "Why argue when there's a 24-hour diner at the edge of the blank page?",
 ];
 const ECHOES = [[14, 24], [30, 20], [48, 28], [52, 38], [22, 12], [40, 14], [16, 40], [44, 42]];
 const TARGETS = {
   mark: "the Tanner Barn", brad: "the Tanner Barn", dolly: "the Broken World", ivy: "the Broken World",
   noor: "the Broken World", pia: "the Quarry", lastcook: "Last Slice Pizzeria", encorelead: "Encore Stage",
-  cafe_kid: "Halcyon High Cafeteria", marks_dad: "Hospital Cafeteria",
+  cafe_kid: "Halcyon High Cafeteria", marks_dad: "Hospital Cafeteria", vince_adored: "Encore Stage",
+  devon_krause: "Halcyon High", tyler_brandt: "Halcyon High",
 };
 const HUMMING = [
   "Hmm-hmm-hmm. Isn't it easier not to argue, bestie?",
   "Calypso says hi. She already knows what I want.",
   "Everything's fine! Everyone's humming!",
+  "Four hundred doorbusters humming in C-sharp—and nobody even fought over the espresso machine!",
+  "Even the 1973 lake ghost wanted a s'more at Cabin Four, bestie.",
 ];
 const HIJACK = [
   "They're talking, but all you hear is three bright notes under the floorboards.",
@@ -35,7 +40,7 @@ export function createSong(st, api) {
   if (s.day !== today) { s.day = today; s.picked = {}; }
 
   let pulseT = 10, pullT = 0;
-  const calypso = () => api.scene().npcs?.find((n) => n.id === "calypso" || n.id === "lab_calypso");
+  const calypso = () => api.scene().npcs?.find((n) => n.id === "calypso" || n.id === "lab_calypso" || n.id === "calypso_afterparty");
   const remember = () => { const left = WANTS.filter((w) => !s.wants.includes(w)); if (left.length) s.wants.push(left[Math.floor(Math.random() * left.length)]); };
   const total = Object.keys(TARGETS).length, count = () => Object.keys(s.enthralled).length;
   const free = () => { s.on = false; s.v = 0; s.errand = ""; pullT = 0; api.hud(); };

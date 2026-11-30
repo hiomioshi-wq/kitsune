@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="mapBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#19242e"/><stop offset=".6" stop-color="#263645"/><stop offset="1" stop-color="#0e151c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#mapBg)"/>
+  <rect x="85" y="120" width="430" height="440" rx="8" fill="#f2ead6" stroke="#8a6c44" stroke-width="6"/>
+  <path d="M 125 220 L 260 220 L 260 360 L 440 360 M 200 155 L 200 490 M 350 155 L 350 490" fill="none" stroke="#9eb0bf" stroke-width="5"/>
+  <path d="M 260 220 Q 320 220 350 285 T 455 460" fill="none" stroke="#c93b3b" stroke-width="6" stroke-dasharray="10 8"/>
+  <circle cx="455" cy="460" r="14" fill="#c93b3b"/>
+  <rect x="30" y="640" width="540" height="200" fill="#f7efe2" stroke="#0e151c" stroke-width="6"/>
+  <text x="50" y="700" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#19242e"><tspan x="50" dy="0">The Mapmaker of</tspan><tspan x="50" dy="46">Lost Streets</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#9e2a2a" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

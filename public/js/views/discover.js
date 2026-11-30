@@ -33,6 +33,10 @@ async function renderBrowse(view, q0) {
       <p class="lede">Find your next series, then read the copies you own or follow the official links to buy them.</p></div>
       <form class="search" id="d-form" role="search">${icon("search")}<input class="field" id="d-q" type="search" placeholder="Search manga, manhwa, manhua" value="${esc(q0)}" aria-label="Search manga"><button class="btn btn-accent">Search</button></form></div>
     ${tabsHtml("browse")}
+    <div class="panel panel-accent" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:12px 16px">
+      <span style="font-size:14px"><strong>New Manga Hub:</strong> Explore Charts, Creators, Read Now (MangaDex &amp; Public Archives), Lists, and Tracker &amp; Bingo.</span>
+      <div style="display:flex;gap:8px"><a class="btn btn-sm btn-accent" href="#manga">Open Manga Hub</a><a class="btn btn-sm" href="#manga/sources">Read Now</a></div>
+    </div>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Sort">${[["trending", "Trending"], ["popular", "Popular"], ["score", "Top rated"], ["new", "Newest"]].map(([k, l]) => `<button type="button" data-sort="${k}" aria-pressed="${f.sort === k}">${l}</button>`).join("")}</div>
       <select class="field" id="d-country" style="width:auto" aria-label="Origin"><option value="">All origins</option><option value="JP">Manga (Japan)</option><option value="KR">Manhwa (Korea)</option><option value="CN">Manhua (China)</option></select>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bu8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1b18"/><stop offset=".6" stop-color="#2c2620"/><stop offset="1" stop-color="#12100e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bu8)"/>
+  <g transform="translate(300 500) rotate(-10)">
+    <rect x="-135" y="-65" width="270" height="130" rx="8" fill="#f3ebd6" stroke="#8a6c44" stroke-width="5"/>
+    <circle cx="-135" cy="0" r="18" fill="#2c2620"/>
+    <circle cx="135" cy="0" r="18" fill="#2c2620"/>
+    <text x="0" y="-12" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#2c2620" letter-spacing="4">MOONWAKE BAY</text>
+    <text x="0" y="26" text-anchor="middle" font-size="18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#7a3e65" letter-spacing="3">DEFERRED · 1984</text>
+  </g>
+  <text x="300" y="130" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#e2c088" letter-spacing="5">THE BUREAU OF SMALL DELAYS</text>
+  <text x="300" y="210" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ffd57e" letter-spacing="4">EPISODE EIGHT</text>
+  <text x="300" y="275" text-anchor="middle" font-size="42" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7efe2"><tspan x="300" dy="0">The Department</tspan><tspan x="300" dy="50">of Almost</tspan></text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#e2c088" letter-spacing="4">A KITSUNE ORIGINAL SERIES</text>
+</svg>

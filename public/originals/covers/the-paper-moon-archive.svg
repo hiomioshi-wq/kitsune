@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="pmBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111829"/><stop offset=".6" stop-color="#1d2b45"/><stop offset="1" stop-color="#090d17"/>
+    </linearGradient>
+    <radialGradient id="pmGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe79e" stop-opacity=".55"/><stop offset="1" stop-color="#ffe79e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#pmBg)"/>
+  <circle cx="300" cy="360" r="195" fill="url(#pmGlow)"/>
+  <path d="M 335 230 A 130 130 0 1 0 335 490 A 98 98 0 1 1 335 230 Z" fill="#ffe79e" stroke="#f7efe2" stroke-width="4"/>
+  <rect x="30" y="640" width="540" height="200" fill="#f7efe2" stroke="#090d17" stroke-width="6"/>
+  <text x="50" y="700" font-size="38" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#111829"><tspan x="50" dy="0">The Paper Moon</tspan><tspan x="50" dy="46">Archive</tspan></text>
+  <text x="50" y="815" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#2b5582" font-weight="700">A KITSUNE ORIGINAL · STORY</text>
+</svg>

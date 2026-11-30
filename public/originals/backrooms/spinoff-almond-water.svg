@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="brAw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a180d"/><stop offset=".6" stop-color="#292412"/><stop offset="1" stop-color="#0d0c07"/>
+    </linearGradient>
+    <radialGradient id="awGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe78a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe78a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#brAw)"/>
+  <circle cx="300" cy="495" r="185" fill="url(#awGlow)"/>
+  <rect x="240" y="420" width="120" height="230" rx="18" fill="#d9e8f2" stroke="#7aa3bd" stroke-width="5" opacity=".9"/>
+  <rect x="268" y="385" width="64" height="38" rx="6" fill="#a8b8c4" stroke="#5c6c78" stroke-width="4"/>
+  <rect x="255" y="495" width="90" height="75" fill="#f5efe2" stroke="#8a7a5c" stroke-width="2"/>
+  <text x="300" y="540" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#2b2416" letter-spacing="1">ALMOND</text>
+  <text x="300" y="115" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#e8dc9e" letter-spacing="5">BACKROOMS</text>
+  <text x="300" y="200" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#ffe78a" letter-spacing="4">SPINOFF</text>
+  <text x="300" y="265" text-anchor="middle" font-size="50" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#f7f2dc">Almond Water</text>
+  <text x="300" y="830" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#e8dc9e" letter-spacing="4">NO WIND RESISTANCE</text>
+</svg>
