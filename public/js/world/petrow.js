@@ -62,6 +62,7 @@ export function enterPetRow(o) {
           <button type="button" class="btn btn-sm" data-kiosk="bakery">🥐 Treats</button>
           <button type="button" class="btn btn-sm" data-kiosk="raffle">🎟️ Raffle</button>
           <button type="button" class="btn btn-sm" data-kiosk="rescue">🏡 Rescue</button>
+          <button type="button" class="btn btn-sm" data-kiosk="badges">🎖️ Badges</button>
           <button type="button" class="btn btn-sm" data-kiosk="photo">📸 Photo</button>
           <button type="button" class="btn btn-sm" data-sky>🌙 Dusk</button>
           <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
@@ -654,7 +655,45 @@ export function enterPetRow(o) {
     });
   }
 
-  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, photo: openPhoto };
+  function openBadges() {
+    const x = xs();
+    if (!x) return toast?.("Loading Pet Row data...");
+    const pr = ensurePr(x);
+    pr.badges ||= {};
+    const totalPets = Object.keys(x.pets || {}).length;
+    const totalStars = Object.values(x.pets || {}).reduce((sum, p) => sum + (p?.stars || 1), 0);
+    const masteredShops = plots.filter((h) => h.ids.every((id) => !!x.pets?.[id])).length;
+    const maxStarPets = Object.values(x.pets || {}).filter((p) => (p?.stars || 1) >= 5).length;
+    const BADGES = [
+      { id: "m1", ok: masteredShops >= 1, label: "👑 First Mastered Shop", desc: "Collect every pet in any 1 Pet Row shop", mon: 150, bells: 50 },
+      { id: "m5", ok: masteredShops >= 5, label: "🏆 Five-Shop Sovereign", desc: "Master 5 Pet Row shops", mon: 500, bells: 175 },
+      { id: "s50", ok: totalStars >= 50, label: "⭐ 50 Total Pet Stars", desc: "Reach 50 combined ★ across your flock", mon: 200, bells: 70 },
+      { id: "s200", ok: totalStars >= 200, label: "🌟 200 Total Pet Stars", desc: "Reach 200 combined ★ across your flock", mon: 600, bells: 220 },
+      { id: "max1", ok: maxStarPets >= 1, label: "💎 First ★5 Companion", desc: "Train any pet to ★5 Bond Rank", mon: 120, bells: 45 },
+      { id: "p500", ok: totalPets >= 500, label: "🦊 500-Species Collector", desc: "Welcome 500 unique species", mon: 1000, bells: 350 },
+    ];
+    openModal("🎖️ Pet Row Achievement Badges", `Mastered Shops: ${masteredShops}/${plots.length} · Total Flock Stars: ${totalStars}★ · Max ★5 Pets: ${maxStarPets}`, `
+      <div style="display:grid;gap:8px">
+        ${BADGES.map((b) => {
+          const got = !!pr.badges[b.id], can = b.ok && !got;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid ${got ? "#ffd27a" : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06)">
+            <div><strong>${b.label}</strong><div class="muted" style="font-size:12px">${b.desc} · +${b.mon}m / +${b.bells}B</div></div>
+            <button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-bg="${b.id}" ${can ? "" : "disabled"}>${got ? "Earned ✓" : b.ok ? "Claim!" : "Locked"}</button>
+          </div>`;
+        }).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-bg]").forEach((btn) => (btn.onclick = () => {
+        const b = BADGES.find((q) => q.id === btn.dataset.bg);
+        if (!b || !b.ok || pr.badges[b.id]) return;
+        pr.badges[b.id] = 1; s.mon += b.mon; x.bells = (x.bells || 0) + b.bells;
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast(`${b.label} claimed! +${b.mon} mon & +${b.bells} Snowbells!`);
+        openBadges();
+      }));
+    });
+  }
+
+  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, badges: openBadges, photo: openPhoto };
 
   const leave = () => {
     if (!alive) return;

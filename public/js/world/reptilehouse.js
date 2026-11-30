@@ -48,6 +48,7 @@ export function enterReptileHouse(o) {
           <button type="button" class="btn btn-sm" id="rh-bonds-btn">⭐ Bonds</button>
           <button type="button" class="btn btn-sm" id="rh-quiz-btn">📖 Quiz</button>
           <button type="button" class="btn btn-sm" id="rh-supply-btn">🪄 Supply</button>
+          <button type="button" class="btn btn-sm" id="rh-talent-btn">🎪 Show</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
@@ -1008,11 +1009,44 @@ export function enterReptileHouse(o) {
     });
   }
 
+  function showTalent() {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    if (sc.talentDay === today()) {
+      return openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎪 Sunscale Showcase</h3><button type="button" class="btn btn-sm" id="rh-tclose">Close</button></div><p style="margin:8px 0">Your reptiles already performed today! Come back tomorrow.</p>`, (el) => { el.querySelector("#rh-tclose").onclick = closeModal; });
+    }
+    const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎪 Sunscale Showcase</h3><button type="button" class="btn btn-sm" id="rh-tclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Pick a reptile to perform for mon &amp; Snowbells!</p>
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${list.map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <div>${petSvg(r.id, Math.min(3, r.p.stars || 1), "love", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+          <small class="muted" style="display:block;margin-bottom:6px">★${r.p.stars || 1} · XP ${r.p.xp || 0}</small>
+          <button type="button" class="btn btn-sm btn-accent" data-rperf="${r.id}">Perform!</button>
+        </div>`).join("")}
+      </div>` : `<p class="muted">Hatch a reptile first to enter the Showcase!</p>`}`, (el) => {
+      el.querySelector("#rh-tclose").onclick = closeModal;
+      el.querySelectorAll("[data-rperf]").forEach((b) => (b.onclick = () => {
+        const id = b.dataset.rperf, p = x.pets?.[id], sp = species(id);
+        if (!p || !sp || sc.talentDay === today()) return;
+        sc.talentDay = today();
+        const score = Math.min(100, 45 + (p.stars || 1) * 8 + Math.min(20, Math.floor((p.xp || 0) / 25)) + Math.floor(Math.random() * 20));
+        const tier = score >= 82 ? ["🥇 Gold Scale", 60, 25] : score >= 65 ? ["🥈 Silver Scale", 35, 14] : ["🥉 Bronze Scale", 20, 8];
+        s.mon += tier[1]; x.bells = (x.bells || 0) + tier[2]; p.xp = (p.xp || 0) + 30; p.joy = 100;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#9be36d", 60);
+        openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎪 ${tier[0]}!</h3><button type="button" class="btn btn-sm" id="rh-tclose">Close</button></div><p style="text-align:center;font-weight:700;color:#8cff98">${esc(p.name || sp[1])} scored ${score}/100! +${tier[1]} mon, +${tier[2]} Snowbells &amp; +30 XP!</p>`, (el2) => { el2.querySelector("#rh-tclose").onclick = closeModal; });
+      }));
+    });
+  }
+
   box.querySelector("#rh-toy-btn").onclick = playToyBox;
   box.querySelector("#rh-quest-btn").onclick = showDailyQuest;
   box.querySelector("#rh-bonds-btn").onclick = showBonds;
   box.querySelector("#rh-quiz-btn").onclick = () => showQuiz(0, 0);
   box.querySelector("#rh-supply-btn").onclick = showSupply;
+  box.querySelector("#rh-talent-btn").onclick = showTalent;
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 

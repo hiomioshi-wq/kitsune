@@ -53,6 +53,7 @@ export function enterBirdHouse(o) {
           <button type="button" class="btn btn-sm" id="bd-bonds-btn">⭐ Bonds</button>
           <button type="button" class="btn btn-sm" id="bd-quiz-btn">📖 Quiz</button>
           <button type="button" class="btn btn-sm" id="bd-supply-btn">🪄 Supply</button>
+          <button type="button" class="btn btn-sm" id="bd-talent-btn">🎪 Show</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
@@ -588,12 +589,43 @@ export function enterBirdHouse(o) {
     });
   }
 
+  function showTalent() {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    if (av.talentDay === today()) {
+      return openModal(`${head("🎪 Dawn Aviary Flight Show", "Daily show complete!")}<p style="margin:8px 0">Your birds already performed today! Come back tomorrow.</p>`, () => {});
+    }
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    openModal(`${head("🎪 Dawn Aviary Flight Show", "Pick a bird to perform for mon & Snowbells!")}
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${list.map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <div>${petSvg(r.id, Math.min(3, r.p.stars || 1), "love", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+          <small class="muted" style="display:block;margin-bottom:6px">★${r.p.stars || 1} · XP ${r.p.xp || 0}</small>
+          <button type="button" class="btn btn-sm btn-accent" data-bperf="${r.id}">Perform!</button>
+        </div>`).join("")}
+      </div>` : `<p class="muted">Hatch a bird first to enter the Flight Show!</p>`}`, (el) => {
+      el.querySelectorAll("[data-bperf]").forEach((b) => (b.onclick = () => {
+        const id = b.dataset.bperf, p = x.pets?.[id], sp = species(id);
+        if (!p || !sp || av.talentDay === today()) return;
+        av.talentDay = today();
+        const score = Math.min(100, 45 + (p.stars || 1) * 8 + Math.min(20, Math.floor((p.xp || 0) / 25)) + Math.floor(Math.random() * 20));
+        const tier = score >= 82 ? ["🥇 Gold Feather", 60, 25] : score >= 65 ? ["🥈 Silver Feather", 35, 14] : ["🥉 Bronze Feather", 20, 8];
+        s.mon += tier[1]; x.bells = (x.bells || 0) + tier[2]; p.xp = (p.xp || 0) + 30; p.joy = 100;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ffd27a", 60);
+        openModal(`${head(`🎪 ${tier[0]}!`, `${esc(p.name || sp[1])} scored ${score}/100!`)}<p style="text-align:center;font-weight:700;color:#8cff98">+${tier[1]} mon, +${tier[2]} Snowbells &amp; +30 XP!</p>`, () => {});
+      }));
+    });
+  }
+
   $("#bd-out").onclick = leave;
   $("#bd-toy-btn").onclick = playToyBox;
   $("#bd-quest-btn").onclick = showQuest;
   $("#bd-bonds-btn").onclick = showBonds;
   $("#bd-quiz-btn").onclick = () => showQuiz(0, 0);
   $("#bd-supply-btn").onclick = showSupply;
+  $("#bd-talent-btn").onclick = showTalent;
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;
