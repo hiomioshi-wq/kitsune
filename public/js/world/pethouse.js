@@ -8,7 +8,7 @@ import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
 import { DAILY_POD_CAP, POD_PRICE, ensureHouse, owned, buyPod, welcome, tierSummary, oddsTiles, petCard, cardGrid, bindSignatures, filterChips, filterPets, mountGame } from "../xmas/petshop.js";
 
 const TREAT_MON = 15;
-const BAY_AT = [[54, 72], [536, 72], [54, 286], [536, 286]];
+const BAY_AT = [[54, 72], [1136, 72], [54, 590], [1136, 590]];
 
 export function enterPetHouse(house, o) {
   const { root, s, drawFox, fur, tailsN, toast, ping, save, hud, onLeave } = o;
@@ -49,8 +49,8 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
         </div>
       </div>
-      <div style="position:relative;width:100%;max-width:820px;aspect-ratio:760/460">
-        <canvas width="760" height="460" aria-label="Inside ${esc(house.name)}" style="width:100%;height:100%;border-radius:14px;border:2px solid ${th.accent};box-shadow:0 18px 46px rgba(0,0,0,.55);background:${th.floor};cursor:pointer;display:block;touch-action:none"></canvas>
+      <div style="position:relative;width:100%;max-width:960px;aspect-ratio:960/560">
+        <canvas width="960" height="560" aria-label="Inside ${esc(house.name)}" style="width:100%;height:100%;border-radius:14px;border:2px solid ${th.accent};box-shadow:0 18px 46px rgba(0,0,0,.55);background:${th.floor};cursor:pointer;display:block;touch-action:none"></canvas>
         <div data-modal role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(20,18,32,.97);border:2px solid ${th.accent};padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
       <div data-prompt style="margin-top:8px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#fff"></div>
@@ -59,7 +59,9 @@ export function enterPetHouse(house, o) {
 
   const $ = (sel) => box.querySelector(sel);
   const cv = $("canvas"), g = cv.getContext("2d"), promptEl = $("[data-prompt]"), modalEl = $("[data-modal]");
-  let px = 380, py = 386, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
+  const WORLD_W = 1360, WORLD_H = 800;
+  let px = 680, py = 690, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
+  let camX = 200, camY = 240;
   let walkTarget = null, gameCleanup = null, treat = null, roamers = [];
   const keys = new Set(), sparks = [], hearts = [], imgCache = new Map();
 
@@ -82,22 +84,27 @@ export function enterPetHouse(house, o) {
   }
 
   // Solid furniture [x0, y0, x1, y1]
-  const OBSTACLES = [[54, 72, 224, 152], [536, 72, 706, 152], [54, 286, 224, 366], [536, 286, 706, 366], [338, 200, 422, 258], [322, 68, 438, 108]];
-  const isSolidPt = (x, y) => x < 40 || x > 720 || y < 104 || y > 432 || OBSTACLES.some(([x0, y0, x1, y1]) => x > x0 - 10 && x < x1 + 10 && y > y0 - 8 && y < y1 + 8);
-  const clampX = (x) => Math.max(238, Math.min(522, x));
-  const clampY = (y) => Math.max(140, Math.min(384, y));
+  const OBSTACLES = [
+    [54, 72, 224, 152], [1136, 72, 1306, 152],
+    [54, 590, 224, 670], [1136, 590, 1306, 670],
+    [638, 374, 722, 434], [622, 68, 738, 108],
+    [310, 240, 400, 304], [960, 240, 1050, 304],
+  ];
+  const isSolidPt = (x, y) => x < 40 || x > WORLD_W - 40 || y < 104 || y > WORLD_H - 28 || OBSTACLES.some(([x0, y0, x1, y1]) => x > x0 - 10 && x < x1 + 10 && y > y0 - 8 && y < y1 + 8);
+  const clampX = (x) => Math.max(270, Math.min(1090, x));
+  const clampY = (y) => Math.max(165, Math.min(675, y));
   const randomSpot = () => {
     for (let i = 0; i < 20; i++) {
-      const x = 238 + Math.random() * 284, y = 140 + Math.random() * 244;
+      const x = 270 + Math.random() * 820, y = 165 + Math.random() * 510;
       if (!isSolidPt(x, y)) return { x, y };
     }
-    return { x: 270, y: 360 };
+    return { x: 520, y: 600 };
   };
 
   function rebuildRoamers() {
     const have = mine(), active = xs()?.active;
     const pool = [...(have.includes(active) ? [active] : []), ...have.filter((id) => house.behaviours[id]), ...have, ...house.ambassadors];
-    roamers = [...new Set(pool)].slice(0, 12).map((id, i) => {
+    roamers = [...new Set(pool)].slice(0, 14).map((id, i) => {
       const at = randomSpot();
       sprite(id);
       if (house.behaviours[id]) sprite(id, "signature");
@@ -143,7 +150,7 @@ export function enterPetHouse(house, o) {
     if (!alive) return;
     const res = buyPod(house, currency, wallet);
     if (res.error) return toast(res.error);
-    addBurst(380, 224, house.tiers[res.tier].color, res.tier === "chase" ? 90 : 42);
+    addBurst(680, 396, house.tiers[res.tier].color, res.tier === "chase" ? 90 : 42);
     ping?.("done");
     if (res.note) toast(res.note.trim());
     refreshHeader();
@@ -169,7 +176,7 @@ export function enterPetHouse(house, o) {
       const sp = species(pick.id);
       x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
       save(); saveXmas();
-      addBurst(380, 224, house.tiers[pick.tier].color, 55);
+      addBurst(680, 396, house.tiers[pick.tier].color, 55);
       ping?.("done");
       refreshHeader(); rebuildRoamers(); hud?.();
       showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe: false });
@@ -192,7 +199,7 @@ export function enterPetHouse(house, o) {
       if (dupe) { x.pets[pick.id].xp = (x.pets[pick.id].xp || 0) + 60; x.pets[pick.id].joy = 100; }
       else x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
       save(); saveXmas();
-      addBurst(380, 224, house.tiers[pick.tier].color, 60);
+      addBurst(680, 396, house.tiers[pick.tier].color, 60);
       ping?.("done");
       refreshHeader(); rebuildRoamers(); hud?.();
       showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe });
@@ -207,7 +214,7 @@ export function enterPetHouse(house, o) {
       a.adopts = (a.adopts || 0) + 3;
       const results = [welcome(house), welcome(house), welcome(house)];
       save(); saveXmas();
-      addBurst(380, 224, th.accent, 70);
+      addBurst(680, 396, th.accent, 70);
       ping?.("done");
       refreshHeader(); rebuildRoamers(); hud?.();
       showMultiHatch(results);
@@ -222,7 +229,7 @@ export function enterPetHouse(house, o) {
       a.adopts = (a.adopts || 0) + 5;
       const results = [welcome(house), welcome(house), welcome(house), welcome(house), welcome(house)];
       save(); saveXmas();
-      addBurst(380, 224, th.accent, 90);
+      addBurst(680, 396, th.accent, 90);
       ping?.("done");
       refreshHeader(); rebuildRoamers(); hud?.();
       showMultiHatch(results);
@@ -312,7 +319,7 @@ export function enterPetHouse(house, o) {
           s.mon += 35; x.bells = (x.bells || 0) + 20;
           if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25;
           msg = `✨ ${hab.name} Harmony 3/3! +47 mon, +28 Bells & +25 Active XP!`;
-          addBurst(380, 224, hab.color, 50);
+          addBurst(680, 396, hab.color, 50);
         }
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
         toast(msg);
@@ -748,7 +755,7 @@ export function enterPetHouse(house, o) {
         const tier = score >= 82 ? ["🥇 Gold Ribbon", 60, 25] : score >= 65 ? ["🥈 Silver Ribbon", 35, 14] : ["🥉 Bronze Ribbon", 20, 8];
         s.mon += tier[1]; x.bells = (x.bells || 0) + tier[2]; p.xp = (p.xp || 0) + 30; p.joy = 100;
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
-        addBurst(380, 224, th.accent, 60);
+        addBurst(680, 396, th.accent, 60);
         openModal(`${head(`🎪 ${tier[0]}!`, `${esc(p.name || sp[1])} scored ${score}/100!`)}
           <div style="text-align:center;margin:12px 0">
             <div style="margin:0 auto 8px;width:120px;height:120px;display:grid;place-items:center">${petSvg(id, Math.min(3, p.stars || 1), "love", { size: 112, act: house.behaviours[id] ? "signature" : "" })}</div>
@@ -832,7 +839,7 @@ export function enterPetHouse(house, o) {
         if (apId && x.pets?.[apId]) { x.pets[apId].xp = (x.pets[apId].xp || 0) + 25; x.pets[apId].joy = 100; }
         if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 25; x.pets[pid].joy = 100; }
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
-        addBurst(380, 224, "#ff8fc0", 55);
+        addBurst(680, 396, "#ff8fc0", 55);
         openModal(`${head("🎀 Best Playdate Ever!", `${esc(apName)} & ${esc(sp[1])} are best friends!`)}
           <div style="display:flex;gap:16px;justify-content:center;align-items:center;margin:14px 0">
             ${apId ? petSvg(apId, 2, "love", { size: 96 }) : ""}
@@ -876,7 +883,7 @@ export function enterPetHouse(house, o) {
         } else {
           const res = welcome(house);
           msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New friend!"})`;
-          addBurst(380, 224, house.tiers[res.tier].color, 65);
+          addBurst(680, 396, house.tiers[res.tier].color, 65);
         }
         save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
         showWheel(msg);
@@ -922,7 +929,7 @@ export function enterPetHouse(house, o) {
           if (x.pets?.[a.exp.pid]) { x.pets[a.exp.pid].xp = (x.pets[a.exp.pid].xp || 0) + t.xp; x.pets[a.exp.pid].joy = 100; }
           else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
           a.exp = null;
-          save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#6fd38a", 60);
+          save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#6fd38a", 60);
           showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.ks ? ", +1 Field Keepsake!" : "!"}`);
         };
         if (claimBtn) claimBtn.onclick = claim;
@@ -1003,7 +1010,7 @@ export function enterPetHouse(house, o) {
           x.bells = (x.bells || 0) + 22;
           if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 45; x.pets[x.active].joy = 100; }
         }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ffd84d", 55);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#ffd84d", 55);
         showNursery(mode === "sun" ? "☀️ Sunlit Cradle tended! +28 mon & +25 Active XP!" : "🌙 Moonlit Cradle tended! +22 Snowbells & +45 Active XP!");
       }));
     });
@@ -1035,7 +1042,7 @@ export function enterPetHouse(house, o) {
         s.mon += 20; x.bells = (x.bells || 0) + 12;
         if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 35; x.pets[pid].joy = 100; }
         else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 35; }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#7fe8ff", 48);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#7fe8ff", 48);
         showSpa(`🛁 ${esc(sp[1])} is brushed & sparkling! +20 mon, +12 Snowbells & +35 XP!`);
       }));
     });
@@ -1065,7 +1072,7 @@ export function enterPetHouse(house, o) {
       el.querySelector("#ph-jclaim").onclick = () => {
         if (a.journalDay === today()) return;
         a.journalDay = today(); s.mon += 25; x.bells = (x.bells || 0) + 15;
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ffd84d", 55);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#ffd84d", 55);
         showTrophyJournal("🏅 Shop Journal signed! +25 mon & +15 Snowbells!");
       };
     });
@@ -1095,21 +1102,27 @@ export function enterPetHouse(house, o) {
   cv.addEventListener("pointerdown", (e) => {
     if (!modalEl.hidden) return;
     const r = cv.getBoundingClientRect();
-    walkTarget = { x: Math.max(46, Math.min(714, ((e.clientX - r.left) / r.width) * 760)), y: Math.max(112, Math.min(426, ((e.clientY - r.top) / r.height) * 460)) };
+    walkTarget = { x: Math.max(46, Math.min(WORLD_W - 46, ((e.clientX - r.left) / r.width) * 960 + camX)), y: Math.max(112, Math.min(WORLD_H - 34, ((e.clientY - r.top) / r.height) * 560 + camY)) };
   });
 
   const [h0, h1, h2, h3] = house.habitats;
   const STATIONS = [
-    { x: 380, y: 230, r: 80, label: `Open ${/^[aeiou]/i.test(house.pod) ? "an" : "a"} ${house.pod} (${house.ids.length} ${house.noun})`, go: showPods },
-    { x: 140, y: 158, r: 62, label: `Visit ${h0.name}`, go: () => showHabitat(h0) },
-    { x: 620, y: 158, r: 62, label: `Visit ${h1.name}`, go: () => showHabitat(h1) },
-    { x: 140, y: 280, r: 62, label: `Visit ${h2.name}`, go: () => showHabitat(h2) },
-    { x: 620, y: 280, r: 62, label: `Visit ${h3.name}`, go: () => showHabitat(h3) },
-    { x: 380, y: 120, r: 52, label: "Rarity Board & Codex", go: () => showCodex() },
-    { x: 497, y: 124, r: 46, label: "Watch the Behaviour Theatre", go: showTheatre },
-    { x: 266, y: 124, r: 46, label: `Play ${house.game.name}`, go: showGame },
-    { x: 254, y: 408, r: 44, label: house.treat.name, go: giveTreat },
-    { x: 380, y: 428, r: 34, label: `Exit ${house.name} to Kitsune World`, go: leave },
+    { x: 680, y: 404, r: 88, label: `Open ${/^[aeiou]/i.test(house.pod) ? "an" : "a"} ${house.pod} (${house.ids.length} ${house.noun})`, go: showPods },
+    { x: 144, y: 166, r: 64, label: `Visit ${h0.name}`, go: () => showHabitat(h0) },
+    { x: 1220, y: 166, r: 64, label: `Visit ${h1.name}`, go: () => showHabitat(h1) },
+    { x: 144, y: 576, r: 64, label: `Visit ${h2.name}`, go: () => showHabitat(h2) },
+    { x: 1220, y: 576, r: 64, label: `Visit ${h3.name}`, go: () => showHabitat(h3) },
+    { x: 355, y: 272, r: 62, label: `🛁 ${house.name} Grooming Spa`, go: () => showSpa("") },
+    { x: 1005, y: 272, r: 62, label: `🧭 ${house.name} Expeditions`, go: () => showExpedition("") },
+    { x: 420, y: 620, r: 54, label: "📸 Shop Photo Studio", go: () => showStudio("") },
+    { x: 530, y: 620, r: 54, label: `🥚 ${house.name} Nursery`, go: () => showNursery("") },
+    { x: 830, y: 620, r: 54, label: "🎡 Lucky Wheel", go: () => showWheel("") },
+    { x: 680, y: 235, r: 52, label: "🏅 Shop Trophy Hall & Journal", go: () => showTrophyJournal("") },
+    { x: 680, y: 120, r: 56, label: "Rarity Board & Codex", go: () => showCodex() },
+    { x: 850, y: 124, r: 48, label: "Watch the Behaviour Theatre", go: showTheatre },
+    { x: 510, y: 124, r: 48, label: `Play ${house.game.name}`, go: showGame },
+    { x: 320, y: 710, r: 44, label: house.treat.name, go: giveTreat },
+    { x: 680, y: 758, r: 38, label: `Exit ${house.name} to Kitsune World`, go: leave },
   ];
   function nearby() {
     let best = null, bd = 1e9;
@@ -1252,8 +1265,8 @@ export function enterPetHouse(house, o) {
 
   function drawRoom(now) {
     g.fillStyle = th.wall;
-    g.fillRect(0, 0, 760, 88);
-    for (let wx = 44; wx < 720; wx += 112) {
+    g.fillRect(0, 0, WORLD_W, 88);
+    for (let wx = 44; wx < WORLD_W - 40; wx += 112) {
       const sky = g.createLinearGradient(0, 8, 0, 66);
       sky.addColorStop(0, th.window?.[0] || "#8ab4f0");
       sky.addColorStop(1, th.window?.[1] || "#ffd8b0");
@@ -1264,21 +1277,21 @@ export function enterPetHouse(house, o) {
       g.fill();
     }
     g.fillStyle = th.floor;
-    g.fillRect(0, 88, 760, 372);
+    g.fillRect(0, 88, WORLD_W, WORLD_H - 88);
     g.fillStyle = th.plank || "rgba(0,0,0,.05)";
-    for (let ty = 88; ty < 460; ty += 34) for (let tx = ((ty - 88) / 34) % 2 ? 34 : 0; tx < 760; tx += 68) g.fillRect(tx, ty, 34, 34);
+    for (let ty = 88; ty < WORLD_H; ty += 34) for (let tx = ((ty - 88) / 34) % 2 ? 34 : 0; tx < WORLD_W; tx += 68) g.fillRect(tx, ty, 34, 34);
     g.fillStyle = "rgba(255,246,214,.2)";
-    for (const sx of [160, 380, 590]) { g.beginPath(); g.moveTo(sx - 42, 88); g.lineTo(sx + 42, 88); g.lineTo(sx + 106, 444); g.lineTo(sx, 444); g.closePath(); g.fill(); }
+    for (const sx of [220, 680, 1140]) { g.beginPath(); g.moveTo(sx - 56, 88); g.lineTo(sx + 56, 88); g.lineTo(sx + 145, WORLD_H - 16); g.lineTo(sx - 12, WORLD_H - 16); g.closePath(); g.fill(); }
     // Rug and the three pods on their stand
     g.fillStyle = th.rug;
-    g.beginPath(); g.ellipse(380, 234, 116, 78, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(680, 404, 165, 110, 0, 0, 7); g.fill();
     g.strokeStyle = th.accent;
     g.lineWidth = 3;
     g.stroke();
     g.fillStyle = "#5c3e26";
-    g.beginPath(); g.ellipse(380, 242, 44, 24, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(680, 412, 46, 26, 0, 0, 7); g.fill();
     g.stroke();
-    [["#7fe8ff", 356, 232], ["#ffd84d", 380, 220], ["#ff84c8", 404, 232]].forEach(([col, ex, ey], i) => {
+    [["#7fe8ff", 656, 402], ["#ffd84d", 680, 390], ["#ff84c8", 704, 402]].forEach(([col, ex, ey], i) => {
       const bob = Math.sin(now / 420 + i * 2) * 2.5;
       g.globalAlpha = 0.28;
       g.fillStyle = col;
@@ -1293,17 +1306,31 @@ export function enterPetHouse(house, o) {
       g.textAlign = "center";
       g.fillText(house.icon, ex, ey + bob + 4);
     });
-    pill(322, 72, 116, 32, "#6c482c", th.accent);
-    label("📋 ODDS & CODEX", 380, 92);
-    pill(226, 76, 82, 28, "#40366a", th.accent);
-    label(`${house.game.icon} PLAY`, 267, 94);
-    pill(458, 76, 78, 28, "#6a2a40", th.accent);
-    label("🎭 THEATRE", 497, 94);
-    pill(228, 412, 52, 24, "#8a5a32", th.accent);
-    label(`${house.treat.icon} TREATS`, 254, 428, "#fff", "700 9px system-ui");
+    pill(622, 72, 116, 32, "#6c482c", th.accent);
+    label("📋 ODDS & CODEX", 680, 92);
+    pill(472, 76, 82, 28, "#40366a", th.accent);
+    label(`${house.game.icon} PLAY`, 510, 94);
+    pill(811, 76, 78, 28, "#6a2a40", th.accent);
+    label("🎭 THEATRE", 850, 94);
+    // West Wing Spa & East Wing Expeditions
+    pill(310, 240, 90, 64, "#275a6b", "#7fe8ff", 10);
+    label("🛁 SPA", 355, 276, "#d9f7ff");
+    pill(960, 240, 90, 64, "#3e3a6d", "#ffd84d", 10);
+    label("🧭 EXPEDITIONS", 1005, 276, "#ffe896");
+    // Trophy Journal & South Stations
+    pill(632, 218, 96, 34, "#5c431f", "#ffd84d", 8);
+    label("🏅 JOURNAL", 680, 239, "#fff2ba");
+    pill(372, 604, 96, 34, "#483354", "#ffd27a", 8);
+    label("📸 STUDIO", 420, 625);
+    pill(482, 604, 96, 34, "#5e3e24", "#ffd84d", 8);
+    label("🥚 NURSERY", 530, 625, "#fff3cc");
+    pill(782, 604, 96, 34, "#2d4c3b", "#9be36d", 8);
+    label("🎡 WHEEL", 830, 625, "#e6ffd9");
+    pill(294, 698, 52, 24, "#8a5a32", th.accent);
+    label(`${house.treat.icon} TREATS`, 320, 714, "#fff", "700 9px system-ui");
     house.habitats.forEach((hab, i) => drawBay(hab, BAY_AT[i][0], BAY_AT[i][1], now));
-    pill(344, 424, 72, 24, "#8a3632", th.accent, 0);
-    label("EXIT", 380, 440);
+    pill(644, 754, 72, 24, "#8a3632", th.accent, 0);
+    label("EXIT", 680, 770);
   }
 
   function moveRoamers(dt) {
@@ -1389,6 +1416,13 @@ export function enterPetHouse(house, o) {
       moveRoamers(dt);
       if (treat && (treat.life -= dt) <= 0) treat = null;
     }
+    const targetCamX = Math.max(0, Math.min(WORLD_W - 960, px - 480));
+    const targetCamY = Math.max(0, Math.min(WORLD_H - 560, py - 280));
+    camX += (targetCamX - camX) * Math.min(1, dt * 10);
+    camY += (targetCamY - camY) * Math.min(1, dt * 10);
+    g.save();
+    g.translate(-camX, -camY);
+
     drawRoom(now);
     if (treat) {
       g.globalAlpha = Math.min(1, treat.life);
@@ -1414,6 +1448,22 @@ export function enterPetHouse(house, o) {
       }
     }
     g.globalAlpha = 1;
+    g.restore();
+
+    // Mini-Map HUD
+    const mx = 830, my = 12, mw = 118, mh = 68;
+    g.fillStyle = "rgba(20,18,32,.82)";
+    g.beginPath(); g.roundRect(mx, my, mw, mh, 8); g.fill();
+    g.strokeStyle = th.accent; g.lineWidth = 1.5; g.stroke();
+    for (const [x0, y0, x1, y1] of OBSTACLES) {
+      g.fillStyle = "rgba(255,255,255,.28)";
+      g.fillRect(mx + (x0 / WORLD_W) * mw, my + (y0 / WORLD_H) * mh, Math.max(3, ((x1 - x0) / WORLD_W) * mw), Math.max(3, ((y1 - y0) / WORLD_H) * mh));
+    }
+    g.fillStyle = "#ffd84d";
+    g.beginPath();
+    g.arc(mx + (px / WORLD_W) * mw, my + (py / WORLD_H) * mh, 3.2, 0, Math.PI * 2);
+    g.fill();
+
     const hit = modalEl.hidden ? nearby() : null;
     const lbl = hit ? hit.label : "";
     if (promptEl.dataset.lbl !== lbl) {
