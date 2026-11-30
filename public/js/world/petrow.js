@@ -75,8 +75,11 @@ export function enterPetRow(o) {
           <button type="button" class="btn btn-sm" data-kiosk="bakery">🥐 Treats</button>
           <button type="button" class="btn btn-sm" data-kiosk="raffle">🎟️ Raffle</button>
           <button type="button" class="btn btn-sm" data-kiosk="rescue">🏡 Rescue</button>
+          <button type="button" class="btn btn-sm" data-kiosk="parade">🎊 Parade</button>
           <button type="button" class="btn btn-sm" data-kiosk="badges">🎖️ Badges</button>
           <button type="button" class="btn btn-sm" data-kiosk="photo">📸 Photo</button>
+          <button type="button" class="btn btn-sm" data-kiosk="gift">🎁 Gift</button>
+          <button type="button" class="btn btn-sm" data-kiosk="overview">📊 Overview</button>
           <button type="button" class="btn btn-sm" data-sky>🌙 Dusk</button>
           <button type="button" class="btn btn-sm" data-out>Exit (Esc)</button>
         </div>
@@ -121,6 +124,7 @@ export function enterPetRow(o) {
     { id: "raffle",   x: 1740, y: 247, icon: "🎟️", label: "Mystery Wheel Raffle", col: "#ffd84c" },
     { id: "photo",    x: 2020, y: 247, icon: "📸", label: "Postcard Photo Booth", col: "#c8a8ff" },
     { id: "rescue",   x: 2300, y: 247, icon: "🏡", label: "Stray Rescue Board", col: "#9ef0a8" },
+    { id: "parade",   x: 2600, y: 247, icon: "🎊", label: "Companion Parade", col: "#ff9eb8" },
   ];
 
   // 6 glowing Golden Pawprints along the promenade (daily scavenger hunt)
@@ -205,6 +209,8 @@ export function enterPetRow(o) {
       ["avian", "🐦 Birds"],
       ["mythic", "🐉 Mythic & Dino"],
       ["todo", "✨ Incomplete"],
+      ["started", "📖 Started"],
+      ["mastered", "👑 Mastered"],
     ];
     filtersEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip${filterCat === k ? " on" : ""}" data-cat="${k}" style="font-size:11.5px;padding:3px 9px">${lbl}</button>`).join("")
       + `<button type="button" class="chip" data-hop style="font-size:11.5px;padding:3px 9px;border-color:rgba(255,210,122,.55);color:#ffd27a">🎲 Surprise Shop</button>`
@@ -235,6 +241,12 @@ export function enterPetRow(o) {
       if (filterCat === "todo") {
         const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
         return have < h.ids.length;
+      }
+      if (filterCat === "started") {
+        return !!x?.pets && h.ids.some((id) => !!x.pets[id]) && h.ids.some((id) => !x.pets[id]);
+      }
+      if (filterCat === "mastered") {
+        return !!x?.pets && h.ids.length > 0 && h.ids.every((id) => !!x.pets[id]);
       }
       return h.cat === filterCat;
     });
@@ -531,6 +543,36 @@ export function enterPetRow(o) {
     });
   }
 
+  function openParade() {
+    const d = ensurePR();
+    if (!d) return toast?.("Loading Pet Row data...");
+    const { x, pr } = d;
+    const pet = x.active && x.pets?.[x.active];
+    const visits = Object.keys(pr.visited || {}).length;
+    const done = pr.paradeDay === today();
+    const ready = !!pet && visits >= 3 && !done;
+    openModal("🎊 Pet Row Companion Parade", `${Math.min(3, visits)}/3 shops visited today`, `
+      <div style="text-align:center;padding:12px">
+        <div style="font-size:56px;margin-bottom:8px">🏮🐾🎊</div>
+        <p class="muted" style="max-width:380px;margin:0 auto 14px">Visit three different shops, then bring your active companion to the promenade parade. The daily procession rewards +80 mon, +25 Snowbells, and +45 Pet XP.</p>
+        ${pet ? `<div style="margin-bottom:12px">${petSvg(x.active, petStage(petLevel(pet).level), "happy", { size: 72, variant: pet.variant })}<br><strong>${esc(pet.name || species(x.active)?.[1] || x.active)}</strong></div>` : `<p>Choose an active companion to join the parade.</p>`}
+        <button type="button" class="btn btn-accent" id="pr-parade" ${ready ? "" : "disabled"}>${done ? "Paraded today ✓" : visits < 3 ? `Visit ${3 - visits} more shop${3 - visits === 1 ? "" : "s"}` : pet ? "Join today's parade" : "Choose an active pet"}</button>
+      </div>`, (el) => {
+      el.querySelector("#pr-parade").onclick = () => {
+        if (pr.paradeDay === today() || Object.keys(pr.visited || {}).length < 3 || !x.active || !x.pets?.[x.active]) return openParade();
+        const companion = x.pets[x.active];
+        pr.paradeDay = today();
+        s.mon = (Number(s.mon) || 0) + 80;
+        x.bells = (Number(x.bells) || 0) + 25;
+        companion.xp = (Number(companion.xp) || 0) + 45;
+        companion.at = Date.now();
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(`${companion.name || species(x.active)?.[1] || "Your companion"} led the parade! +80 mon, +25 Snowbells & +45 XP!`);
+        openParade();
+      };
+    });
+  }
+
   function openPhoto() {
     const x = xs();
     const { have, total } = totalProgress();
@@ -741,7 +783,54 @@ export function enterPetRow(o) {
     });
   }
 
-  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, badges: openBadges, photo: openPhoto };
+  function openGiftBox() {
+    const x = xs(), pr = ensurePR();
+    if (!x) return toast("Pets are still loading!");
+    const visitedN = Object.keys(pr.visited || {}).length;
+    const bonusMon = 20 + Math.min(130, visitedN * 5);
+    const done = pr.giftDay === today();
+    openModal("🎁 Daily Promenade Gift Box", "Scales with how many Pet Row shops you've visited today!", `
+      <div style="text-align:center;padding:12px">
+        <div style="font-size:42px;margin-bottom:8px">🎁</div>
+        <p style="margin:0 0 12px">Shops visited today: <strong>${visitedN}</strong> · Reward: <strong>+${bonusMon} mon</strong>, <strong>+15 Snowbells</strong> &amp; <strong>+30 Active XP</strong></p>
+        <button type="button" class="btn btn-accent" id="pr-gift-claim" ${done ? "disabled" : ""}>${done ? "Gift Box Claimed Today ✓" : `Open Gift Box (+${bonusMon} mon)`}</button>
+      </div>`, (el) => {
+      el.querySelector("#pr-gift-claim").onclick = () => {
+        if (pr.giftDay === today()) return;
+        pr.giftDay = today(); s.mon += bonusMon; x.bells = (x.bells || 0) + 15;
+        if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 30; x.pets[x.active].joy = 100; }
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(`🎁 Opened! +${bonusMon} mon, +15 Snowbells & +30 Active XP!`);
+        openGiftBox();
+      };
+    });
+  }
+
+  function openOverview() {
+    const x = xs(), pr = ensurePR();
+    const { got, total } = totalProgress();
+    openModal(`📊 Pet Row Grand Overview (${got}/${total})`, "All 26 Pet Row houses & sanctuaries — jump straight into any shop!", `
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px">
+        ${plots.map((h) => {
+          const own = h.ids.filter((id) => !!x?.pets?.[id]).length;
+          const vis = !!pr.visited?.[h.slug];
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid ${vis ? "#ffd27a" : "rgba(255,255,255,.15)"};background:rgba(255,255,255,.06)">
+            <div style="min-width:0">
+              <strong style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h.icon} ${esc(h.name)}</strong>
+              <div class="muted" style="font-size:11.5px">${own}/${h.ids.length} collected ${vis ? "· Visited ✓" : ""}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" data-ov-go="${h.slug}">Enter</button>
+          </div>`;
+        }).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-ov-go]").forEach((btn) => (btn.onclick = () => {
+        const target = plots.find((h) => h.slug === btn.dataset.ovGo);
+        if (target) { closeModal(); visit(target); }
+      }));
+    });
+  }
+
+  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, parade: openParade, badges: openBadges, photo: openPhoto, gift: openGiftBox, overview: openOverview };
 
   const habitatGroups = new Map([
     ...["kit", "bunny", "ermine", "fawn", "cub", "cat", "arcticfox", "snowleopard", "snowhare", "caribou"].map((id) => [id, "furry"]),
