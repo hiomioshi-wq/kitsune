@@ -52,6 +52,7 @@ export function enterBirdHouse(o) {
           <button type="button" class="btn btn-sm" id="bd-quest-btn">📋 Quest</button>
           <button type="button" class="btn btn-sm" id="bd-bonds-btn">⭐ Bonds</button>
           <button type="button" class="btn btn-sm" id="bd-quiz-btn">📖 Quiz</button>
+          <button type="button" class="btn btn-sm" id="bd-supply-btn">🪄 Supply</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
@@ -547,11 +548,52 @@ export function enterBirdHouse(o) {
     });
   }
 
+  function showSupply() {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    const ap = x.active && x.pets?.[x.active] ? x.pets[x.active] : null;
+    const apName = ap ? (ap.name || species(x.active)?.[1] || "Active Pet") : "No Active Pet";
+    const sampleGot = av.sampleDay === today();
+    openModal(`${head("🪄 Dawn Aviary Supply & Exchange", `Active Companion: ${esc(apName)}`)}
+      <div style="display:grid;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🎁 Daily Aviary Sample</strong><div class="muted" style="font-size:12px">Free 1×/day: +10 mon, +8 Snowbells &amp; +15 Active Pet XP</div></div>
+          <button type="button" class="btn btn-sm${sampleGot ? "" : " btn-accent"}" data-bex="sample" ${sampleGot ? "disabled" : ""}>${sampleGot ? "Claimed ✓" : "Claim Free"}</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🍎 Golden Treat Apple</strong><div class="muted" style="font-size:12px">+35 XP &amp; 100% Joy for ${esc(apName)}</div></div>
+          <button type="button" class="btn btn-sm" data-bex="apple" ${!ap || (s.mon || 0) < 15 ? "disabled" : ""}>15 mon</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>✨ Starlight XP Elixir</strong><div class="muted" style="font-size:12px">+120 XP &amp; 100% Joy for ${esc(apName)}</div></div>
+          <button type="button" class="btn btn-sm" data-bex="elixir" ${!ap || (s.mon || 0) < 45 ? "disabled" : ""}>45 mon</button>
+        </div>
+      </div>`, (el) => {
+      el.querySelectorAll("[data-bex]").forEach((b) => (b.onclick = () => {
+        const k = b.dataset.bex;
+        if (k === "sample" && av.sampleDay !== today()) {
+          av.sampleDay = today(); s.mon += 10; x.bells = (x.bells || 0) + 8;
+          if (ap) ap.xp = (ap.xp || 0) + 15;
+          toast("🎁 Daily Sample claimed! +10 mon, +8 Bells & +15 XP!");
+        } else if (k === "apple" && ap && (s.mon || 0) >= 15) {
+          s.mon -= 15; ap.xp = (ap.xp || 0) + 35; ap.joy = 100;
+          toast(`🍎 ${apName} loved the Golden Apple! +35 XP!`);
+        } else if (k === "elixir" && ap && (s.mon || 0) >= 45) {
+          s.mon -= 45; ap.xp = (ap.xp || 0) + 120; ap.joy = 100;
+          toast(`✨ ${apName} drank Starlight Elixir! +120 XP!`);
+        } else return;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("choice"); showSupply();
+      }));
+    });
+  }
+
   $("#bd-out").onclick = leave;
   $("#bd-toy-btn").onclick = playToyBox;
   $("#bd-quest-btn").onclick = showQuest;
   $("#bd-bonds-btn").onclick = showBonds;
   $("#bd-quiz-btn").onclick = () => showQuiz(0, 0);
+  $("#bd-supply-btn").onclick = showSupply;
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;

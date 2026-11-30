@@ -33,6 +33,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-quiz>📖 Quiz</button>
           <button type="button" class="btn btn-sm" data-exchange>🪄 Supply</button>
           <button type="button" class="btn btn-sm" data-talent>🎪 Show</button>
+          <button type="button" class="btn btn-sm" data-studio>📸 Studio</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -747,6 +748,52 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showStudio() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const list = mine();
+    const cast = (list.length ? list : house.ambassadors).slice(0, 4);
+    const bonusReady = a.photoDay !== today();
+    openModal(`${head(`📸 ${esc(house.name)} Photo Studio`, "Group portrait with your favourite residents!")}
+      <canvas id="ph-snap" width="520" height="270" style="width:100%;max-width:520px;border-radius:12px;border:2px solid ${th.accent};display:block;margin:8px auto"></canvas>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="btn btn-accent" id="ph-snap-dl">⬇️ Save Postcard PNG</button>
+        <button type="button" class="btn" id="ph-snap-bonus" ${bonusReady ? "" : "disabled"}>${bonusReady ? "📸 Claim Daily Photo Bonus (+20m/+10B)" : "Photo Bonus Claimed ✓"}</button>
+      </div>`, (el) => {
+      const pc = el.querySelector("#ph-snap"), pg = pc.getContext("2d");
+      const gr = pg.createLinearGradient(0, 0, 0, 270);
+      gr.addColorStop(0, th.wall); gr.addColorStop(1, th.floor);
+      pg.fillStyle = gr; pg.fillRect(0, 0, 520, 270);
+      pg.fillStyle = "rgba(0,0,0,.28)"; pg.fillRect(0, 206, 520, 64);
+      pg.fillStyle = th.accent; pg.font = "800 20px system-ui"; pg.fillText(`${house.icon} ${house.name}`, 20, 36);
+      pg.fillStyle = "#fff"; pg.font = "600 13px system-ui"; pg.fillText(`${list.length}/${house.ids.length} ${house.noun} · ${today()}`, 20, 58);
+      const drawCast = () => {
+        cast.forEach((id, i) => {
+          const im = sprite(id);
+          if (im?.complete && im.naturalWidth) pg.drawImage(im, 42 + i * 114, 92, 96, 96);
+        });
+      };
+      drawCast();
+      setTimeout(drawCast, 220);
+      el.querySelector("#ph-snap-dl").onclick = () => {
+        drawCast();
+        const dl = document.createElement("a");
+        dl.download = `kitsune-${house.slug}-postcard.png`;
+        dl.href = pc.toDataURL("image/png");
+        dl.click();
+      };
+      el.querySelector("#ph-snap-bonus").onclick = () => {
+        if (a.photoDay === today()) return;
+        a.photoDay = today(); s.mon += 20; x.bells = (x.bells || 0) + 10;
+        if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 15;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast("📸 Photo Bonus! +20 mon, +10 Snowbells & +15 Active XP!");
+        showStudio();
+      };
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
@@ -756,6 +803,7 @@ export function enterPetHouse(house, o) {
   $("[data-quiz]").onclick = () => showQuiz(0, 0);
   $("[data-exchange]").onclick = showExchange;
   $("[data-talent]").onclick = showTalent;
+  $("[data-studio]").onclick = showStudio;
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;

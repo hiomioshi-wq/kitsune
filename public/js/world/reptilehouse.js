@@ -47,6 +47,7 @@ export function enterReptileHouse(o) {
           <button type="button" class="btn btn-sm" id="rh-quest-btn">📋 Quest</button>
           <button type="button" class="btn btn-sm" id="rh-bonds-btn">⭐ Bonds</button>
           <button type="button" class="btn btn-sm" id="rh-quiz-btn">📖 Quiz</button>
+          <button type="button" class="btn btn-sm" id="rh-supply-btn">🪄 Supply</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
@@ -965,10 +966,53 @@ export function enterReptileHouse(o) {
     });
   }
 
+  function showSupply() {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    const ap = x.active && x.pets?.[x.active] ? x.pets[x.active] : null;
+    const apName = ap ? (ap.name || species(x.active)?.[1] || "Active Pet") : "No Active Pet";
+    const sampleGot = sc.sampleDay === today();
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🪄 Sunscale Supply &amp; Exchange</h3><button type="button" class="btn btn-sm" id="rh-sclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Active Companion: ${esc(apName)}</p>
+      <div style="display:grid;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🎁 Daily Sunscale Sample</strong><div class="muted" style="font-size:12px">Free 1×/day: +10 mon, +8 Snowbells &amp; +15 Active Pet XP</div></div>
+          <button type="button" class="btn btn-sm${sampleGot ? "" : " btn-accent"}" data-rex="sample" ${sampleGot ? "disabled" : ""}>${sampleGot ? "Claimed ✓" : "Claim Free"}</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🍎 Golden Treat Apple</strong><div class="muted" style="font-size:12px">+35 XP &amp; 100% Joy for ${esc(apName)}</div></div>
+          <button type="button" class="btn btn-sm" data-rex="apple" ${!ap || (s.mon || 0) < 15 ? "disabled" : ""}>15 mon</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>✨ Starlight XP Elixir</strong><div class="muted" style="font-size:12px">+120 XP &amp; 100% Joy for ${esc(apName)}</div></div>
+          <button type="button" class="btn btn-sm" data-rex="elixir" ${!ap || (s.mon || 0) < 45 ? "disabled" : ""}>45 mon</button>
+        </div>
+      </div>`, (el) => {
+      el.querySelector("#rh-sclose").onclick = closeModal;
+      el.querySelectorAll("[data-rex]").forEach((b) => (b.onclick = () => {
+        const k = b.dataset.rex;
+        if (k === "sample" && sc.sampleDay !== today()) {
+          sc.sampleDay = today(); s.mon += 10; x.bells = (x.bells || 0) + 8;
+          if (ap) ap.xp = (ap.xp || 0) + 15;
+          toast("🎁 Daily Sample claimed! +10 mon, +8 Bells & +15 XP!");
+        } else if (k === "apple" && ap && (s.mon || 0) >= 15) {
+          s.mon -= 15; ap.xp = (ap.xp || 0) + 35; ap.joy = 100;
+          toast(`🍎 ${apName} loved the Golden Apple! +35 XP!`);
+        } else if (k === "elixir" && ap && (s.mon || 0) >= 45) {
+          s.mon -= 45; ap.xp = (ap.xp || 0) + 120; ap.joy = 100;
+          toast(`✨ ${apName} drank Starlight Elixir! +120 XP!`);
+        } else return;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("choice"); showSupply();
+      }));
+    });
+  }
+
   box.querySelector("#rh-toy-btn").onclick = playToyBox;
   box.querySelector("#rh-quest-btn").onclick = showDailyQuest;
   box.querySelector("#rh-bonds-btn").onclick = showBonds;
   box.querySelector("#rh-quiz-btn").onclick = () => showQuiz(0, 0);
+  box.querySelector("#rh-supply-btn").onclick = showSupply;
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 
