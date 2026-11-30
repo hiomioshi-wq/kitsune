@@ -30,6 +30,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-game>${house.game.icon} Play</button>
           <button type="button" class="btn btn-sm" data-house-flock>💖 Flock</button>
           <button type="button" class="btn btn-sm" data-bonds>⭐ Bonds</button>
+          <button type="button" class="btn btn-sm" data-quiz>📖 Quiz</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -607,12 +608,59 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showQuiz(qi = 0, score = 0) {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    if (a.quizDay === today()) {
+      return openModal(`${head(`📖 ${esc(house.name)} Trivia Quiz`, "Daily quiz complete!")}
+        <p style="margin:8px 0">You already completed today's ${esc(house.name)} quiz! Come back tomorrow for 3 fresh questions.</p>`, () => {});
+    }
+    if (qi >= 3) {
+      a.quizDay = today();
+      const win = score >= 2;
+      const monR = win ? 35 : 12, bellR = win ? 18 : 6;
+      s.mon += monR; x.bells = (x.bells || 0) + bellR;
+      if (win && x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25;
+      save(); saveXmas(); refreshHeader(); hud?.(); ping?.(win ? "done" : "choice");
+      return openModal(`${head(`📖 Quiz Complete: ${score}/3`, win ? "Keeper's Honour!" : "Good try!")}
+        <p style="margin:8px 0">Earned <strong>+${monR} mon</strong> &amp; <strong>+${bellR} Snowbells</strong>${win ? " +25 Active Pet XP!" : ""}!</p>`, () => {});
+    }
+    const seed = [...`${today()}:${house.slug}:${qi}`].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 11);
+    const target = house.rows[seed % house.rows.length];
+    const sp = species(target.id);
+    const hab = house.habitats.find((h) => h.id === target.zone) || house.habitats[0];
+    const others = house.rows.filter((r) => r.id !== target.id);
+    const decoys = [others[(seed + 3) % others.length], others[(seed + 7) % others.length], others[(seed + 13) % others.length]];
+    const mode = qi % 2;
+    const prompt = mode === 0
+      ? `Which ${esc(house.noun.replace(/s$/, ""))} has the scientific name <i>${esc(target.sci)}</i>?`
+      : `Which resident lives in the <strong>${esc(hab.name)}</strong> (${esc(target.habit)})?`;
+    const opts = [target, ...decoys].map((r, i) => ({ r, ok: i === 0, k: (seed + i * 17) % 97 })).sort((a1, b1) => a1.k - b1.k);
+    openModal(`${head(`📖 ${esc(house.name)} Quiz (${qi + 1}/3)`, `Score: ${score}/${qi}`)}
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0">
+        <div style="width:96px;height:96px;border-radius:14px;background:rgba(255,255,255,.06);display:grid;place-items:center">${petSvg(target.id, 1, "happy", { size: 84 })}</div>
+        <p style="flex:1;min-width:200px;font-size:15px;margin:0">${prompt}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px">
+        ${opts.map((o, idx) => `<button type="button" class="btn" data-qopt="${idx}">${esc(species(o.r.id)?.[1] || o.r.id)}</button>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-qopt]").forEach((b) => (b.onclick = () => {
+        const ok = opts[+b.dataset.qopt]?.ok;
+        ping?.(ok ? "done" : "blip");
+        toast(ok ? `✓ Correct! ${sp[1]}!` : `✗ It was ${sp[1]}!`);
+        showQuiz(qi + 1, score + (ok ? 1 : 0));
+      }));
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
   $("[data-game]").onclick = showGame;
   $("[data-house-flock]").onclick = showHouseFlock;
   $("[data-bonds]").onclick = showBonds;
+  $("[data-quiz]").onclick = () => showQuiz(0, 0);
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
