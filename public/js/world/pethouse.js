@@ -34,6 +34,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-exchange>🪄 Supply</button>
           <button type="button" class="btn btn-sm" data-talent>🎪 Show</button>
           <button type="button" class="btn btn-sm" data-studio>📸 Studio</button>
+          <button type="button" class="btn btn-sm" data-playdate>🎀 Playdate</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -794,6 +795,46 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showPlaydate() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const list = mine().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const apId = x.active && x.pets?.[x.active] ? x.active : null;
+    const apName = apId ? (x.pets[apId].name || species(apId)?.[1] || "Active Pet") : "No Active Pet";
+    if (a.playdateDay === today()) {
+      return openModal(`${head(`🎀 ${esc(house.name)} Playdate`, "Daily playdate complete!")}
+        <p style="margin:8px 0">Your pets already had their ${esc(house.name)} playdate today! Come back tomorrow.</p>`, () => {});
+    }
+    const pool = list.length ? list : house.ambassadors.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    openModal(`${head(`🎀 ${esc(house.name)} Playdate`, `Pair ${esc(apName)} with a friend! (+20 mon, +12 Bells & +25 XP each)`)}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${pool.slice(0, 24).map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <div>${petSvg(r.id, 1, "love", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p?.name || r.sp[1])}</strong>
+          <button type="button" class="btn btn-sm btn-accent" data-pd="${r.id}" style="margin-top:6px">Playdate!</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-pd]").forEach((b) => (b.onclick = () => {
+        const pid = b.dataset.pd, sp = species(pid);
+        if (!sp || a.playdateDay === today()) return;
+        a.playdateDay = today();
+        s.mon += 20; x.bells = (x.bells || 0) + 12;
+        if (apId && x.pets?.[apId]) { x.pets[apId].xp = (x.pets[apId].xp || 0) + 25; x.pets[apId].joy = 100; }
+        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 25; x.pets[pid].joy = 100; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        addBurst(380, 224, "#ff8fc0", 55);
+        openModal(`${head("🎀 Best Playdate Ever!", `${esc(apName)} & ${esc(sp[1])} are best friends!`)}
+          <div style="display:flex;gap:16px;justify-content:center;align-items:center;margin:14px 0">
+            ${apId ? petSvg(apId, 2, "love", { size: 96 }) : ""}
+            <span style="font-size:28px">💖</span>
+            ${petSvg(pid, 2, "love", { size: 96 })}
+          </div>
+          <p style="text-align:center;font-weight:700;color:#8cff98">+20 mon, +12 Snowbells &amp; +25 XP!</p>`, () => {});
+      }));
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
@@ -804,6 +845,7 @@ export function enterPetHouse(house, o) {
   $("[data-exchange]").onclick = showExchange;
   $("[data-talent]").onclick = showTalent;
   $("[data-studio]").onclick = showStudio;
+  $("[data-playdate]").onclick = showPlaydate;
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
