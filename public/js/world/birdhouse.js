@@ -54,6 +54,7 @@ export function enterBirdHouse(o) {
           <button type="button" class="btn btn-sm" id="bd-quiz-btn">📖 Quiz</button>
           <button type="button" class="btn btn-sm" id="bd-supply-btn">🪄 Supply</button>
           <button type="button" class="btn btn-sm" id="bd-talent-btn">🎪 Show</button>
+          <button type="button" class="btn btn-sm" id="bd-playdate-btn">🎀 Playdate</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
@@ -619,6 +620,37 @@ export function enterBirdHouse(o) {
     });
   }
 
+  function showPlaydate() {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    if (av.playdateDay === today()) {
+      return openModal(`${head("🎀 Dawn Aviary Playdate", "Daily playdate complete!")}<p style="margin:8px 0">Your birds already had their playdate today! Come back tomorrow.</p>`, () => {});
+    }
+    const apId = x.active && x.pets?.[x.active] ? x.active : null;
+    const apName = apId ? (x.pets[apId].name || species(apId)?.[1] || "Active Pet") : "No Active Pet";
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    openModal(`${head("🎀 Dawn Aviary Playdate", `Pair ${esc(apName)} with a bird! (+20 mon, +12 Bells & +25 XP)`)}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${pool.slice(0, 24).map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <div>${petSvg(r.id, 1, "love", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p?.name || r.sp[1])}</strong>
+          <button type="button" class="btn btn-sm btn-accent" data-bpd="${r.id}" style="margin-top:6px">Playdate!</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-bpd]").forEach((b) => (b.onclick = () => {
+        const pid = b.dataset.bpd, sp = species(pid);
+        if (!sp || av.playdateDay === today()) return;
+        av.playdateDay = today(); s.mon += 20; x.bells = (x.bells || 0) + 12;
+        if (apId && x.pets?.[apId]) { x.pets[apId].xp = (x.pets[apId].xp || 0) + 25; x.pets[apId].joy = 100; }
+        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 25; x.pets[pid].joy = 100; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ff8fc0", 55);
+        openModal(`${head("🎀 Best Playdate Ever!", `${esc(apName)} & ${esc(sp[1])} are best friends!`)}<p style="text-align:center;font-weight:700;color:#8cff98">+20 mon, +12 Snowbells &amp; +25 XP!</p>`, () => {});
+      }));
+    });
+  }
+
   $("#bd-out").onclick = leave;
   $("#bd-toy-btn").onclick = playToyBox;
   $("#bd-quest-btn").onclick = showQuest;
@@ -626,6 +658,7 @@ export function enterBirdHouse(o) {
   $("#bd-quiz-btn").onclick = () => showQuiz(0, 0);
   $("#bd-supply-btn").onclick = showSupply;
   $("#bd-talent-btn").onclick = showTalent;
+  $("#bd-playdate-btn").onclick = showPlaydate;
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;

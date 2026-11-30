@@ -49,6 +49,7 @@ export function enterReptileHouse(o) {
           <button type="button" class="btn btn-sm" id="rh-quiz-btn">📖 Quiz</button>
           <button type="button" class="btn btn-sm" id="rh-supply-btn">🪄 Supply</button>
           <button type="button" class="btn btn-sm" id="rh-talent-btn">🎪 Show</button>
+          <button type="button" class="btn btn-sm" id="rh-playdate-btn">🎀 Playdate</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
@@ -1041,12 +1042,46 @@ export function enterReptileHouse(o) {
     });
   }
 
+  function showPlaydate() {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    if (sc.playdateDay === today()) {
+      return openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎀 Sunscale Playdate</h3><button type="button" class="btn btn-sm" id="rh-pclose">Close</button></div><p style="margin:8px 0">Your reptiles already had their playdate today! Come back tomorrow.</p>`, (el) => { el.querySelector("#rh-pclose").onclick = closeModal; });
+    }
+    const apId = x.active && x.pets?.[x.active] ? x.active : null;
+    const apName = apId ? (x.pets[apId].name || species(apId)?.[1] || "Active Pet") : "No Active Pet";
+    const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎀 Sunscale Playdate</h3><button type="button" class="btn btn-sm" id="rh-pclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Pair ${esc(apName)} with a reptile! (+20 mon, +12 Bells &amp; +25 XP)</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${pool.slice(0, 24).map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <div>${petSvg(r.id, 1, "love", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p?.name || r.sp[1])}</strong>
+          <button type="button" class="btn btn-sm btn-accent" data-rpd="${r.id}" style="margin-top:6px">Playdate!</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelector("#rh-pclose").onclick = closeModal;
+      el.querySelectorAll("[data-rpd]").forEach((b) => (b.onclick = () => {
+        const pid = b.dataset.rpd, sp = species(pid);
+        if (!sp || sc.playdateDay === today()) return;
+        sc.playdateDay = today(); s.mon += 20; x.bells = (x.bells || 0) + 12;
+        if (apId && x.pets?.[apId]) { x.pets[apId].xp = (x.pets[apId].xp || 0) + 25; x.pets[apId].joy = 100; }
+        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 25; x.pets[pid].joy = 100; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ff8fc0", 55);
+        openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🎀 Best Playdate Ever!</h3><button type="button" class="btn btn-sm" id="rh-pclose">Close</button></div><p style="text-align:center;font-weight:700;color:#8cff98">${esc(apName)} &amp; ${esc(sp[1])} are best friends! +20 mon, +12 Snowbells &amp; +25 XP!</p>`, (el2) => { el2.querySelector("#rh-pclose").onclick = closeModal; });
+      }));
+    });
+  }
+
   box.querySelector("#rh-toy-btn").onclick = playToyBox;
   box.querySelector("#rh-quest-btn").onclick = showDailyQuest;
   box.querySelector("#rh-bonds-btn").onclick = showBonds;
   box.querySelector("#rh-quiz-btn").onclick = () => showQuiz(0, 0);
   box.querySelector("#rh-supply-btn").onclick = showSupply;
   box.querySelector("#rh-talent-btn").onclick = showTalent;
+  box.querySelector("#rh-playdate-btn").onclick = showPlaydate;
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 

@@ -35,6 +35,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-talent>🎪 Show</button>
           <button type="button" class="btn btn-sm" data-studio>📸 Studio</button>
           <button type="button" class="btn btn-sm" data-playdate>🎀 Playdate</button>
+          <button type="button" class="btn btn-sm" data-wheel>🎡 Wheel</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -835,6 +836,46 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showWheel(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const free = a.wheelDay !== today();
+    const canPaid = (s.mon || 0) >= 25;
+    openModal(`${head(`🎡 ${esc(house.name)} Lucky Wheel`, "1 Free Spin daily per shop, or spin again for 25 mon!")}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🪙 +25 mon</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🔔 +18 Snowbells</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">✨ +45 Active XP</div>
+        <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.06);text-align:center">🥚 Free ${esc(house.pod)}!</div>
+      </div>
+      <div style="text-align:center">
+        <button type="button" class="btn btn-accent" id="ph-spin" ${free || canPaid ? "" : "disabled"}>${free ? "🎡 Free Daily Spin!" : "🎡 Spin Again · 25 mon"}</button>
+      </div>`, (el) => {
+      el.querySelector("#ph-spin").onclick = () => {
+        if (!free && (s.mon || 0) < 25) return;
+        if (free) a.wheelDay = today();
+        else s.mon -= 25;
+        const r = Math.random();
+        let msg = "";
+        if (r < 0.30) { s.mon += 25; msg = "🪙 Won +25 mon!"; }
+        else if (r < 0.58) { x.bells = (x.bells || 0) + 18; msg = "🔔 Won +18 Snowbells!"; }
+        else if (r < 0.84) {
+          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 45; x.pets[x.active].joy = 100; }
+          else s.mon += 20;
+          msg = x.active ? `✨ +45 XP for ${species(x.active)?.[1] || "your pet"}!` : "🪙 Won +20 mon!";
+        } else {
+          const res = welcome(house);
+          msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New friend!"})`;
+          addBurst(380, 224, house.tiers[res.tier].color, 65);
+        }
+        save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
+        showWheel(msg);
+      };
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
@@ -846,6 +887,7 @@ export function enterPetHouse(house, o) {
   $("[data-talent]").onclick = showTalent;
   $("[data-studio]").onclick = showStudio;
   $("[data-playdate]").onclick = showPlaydate;
+  $("[data-wheel]").onclick = () => showWheel("");
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
