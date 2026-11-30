@@ -1,6 +1,6 @@
 // Kitsune offline support. The app shell is cached on install; pages and
 // API answers you've already opened keep working without a connection.
-const VERSION = "kitsune-v425";
+const VERSION = "kitsune-v426";
 const SHELL = [
   "/js/world/blackwood-stars.js", "/js/world/blackwood-grafting.js",
   "/js/world/blackwood-clubs.js", "/js/world/blackwood-radio.js", "/js/world/blackwood-archive.js",

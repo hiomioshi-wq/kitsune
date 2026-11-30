@@ -38,6 +38,9 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-playdate>🎀 Playdate</button>
           <button type="button" class="btn btn-sm" data-wheel>🎡 Wheel</button>
           <button type="button" class="btn btn-sm" data-expedition>🧭 Expedition</button>
+          <button type="button" class="btn btn-sm" data-nursery>🥚 Nursery</button>
+          <button type="button" class="btn btn-sm" data-spa>🛁 Spa</button>
+          <button type="button" class="btn btn-sm" data-trophy>🏅 Journal</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -967,6 +970,107 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showNursery(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const doneToday = a.nurseryDay === today();
+    openModal(`${head(`🥚 ${esc(house.name)} Nursery`, `${doneToday ? "Cradle tended today ✓" : "1 Free Daily Nursery Care available"} · Total Tended: ${a.clutches || 0}`)}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+        <div style="padding:12px;border-radius:12px;border:1px solid rgba(255,190,80,.4);background:rgba(255,190,80,.1);text-align:center">
+          <div style="font-size:28px">☀️</div>
+          <strong style="display:block;font-size:14px;margin:4px 0">Sunlit Cradle</strong>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">+28 mon &amp; +25 XP to Active Pet</div>
+          <button type="button" class="btn btn-sm btn-accent" data-ph-nur="sun" ${doneToday ? "disabled" : ""}>Warm Sunlit Cradle</button>
+        </div>
+        <div style="padding:12px;border-radius:12px;border:1px solid rgba(155,170,255,.4);background:rgba(155,170,255,.1);text-align:center">
+          <div style="font-size:28px">🌙</div>
+          <strong style="display:block;font-size:14px;margin:4px 0">Moonlit Cradle</strong>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">+22 Snowbells &amp; +45 XP to Active Pet</div>
+          <button type="button" class="btn btn-sm btn-accent" data-ph-nur="moon" ${doneToday ? "disabled" : ""}>Tend Moonlit Cradle</button>
+        </div>
+      </div>`, (el) => {
+      el.querySelectorAll("[data-ph-nur]").forEach((b) => (b.onclick = () => {
+        if (a.nurseryDay === today()) return;
+        const mode = b.dataset.phNur;
+        a.nurseryDay = today();
+        a.clutches = (a.clutches || 0) + 1;
+        if (mode === "sun") {
+          s.mon += 28;
+          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25; x.pets[x.active].joy = 100; }
+        } else {
+          x.bells = (x.bells || 0) + 22;
+          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 45; x.pets[x.active].joy = 100; }
+        }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ffd84d", 55);
+        showNursery(mode === "sun" ? "☀️ Sunlit Cradle tended! +28 mon & +25 Active XP!" : "🌙 Moonlit Cradle tended! +22 Snowbells & +45 Active XP!");
+      }));
+    });
+  }
+
+  function showSpa(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    if (a.spaDay !== today()) { a.spaDay = today(); a.spasToday = 0; }
+    const left = Math.max(0, 3 - (a.spasToday || 0));
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : house.ambassadors.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    openModal(`${head(`🛁 ${esc(house.name)} Grooming Spa`, `Brush & pamper a ${esc(house.noun)}! (${left}/3 left today · +20 mon, +12 Bells & +35 XP · Total: ${a.spasTotal || 0})`)}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(127,232,255,.14);border:1px solid #7fe8ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px">
+        ${pool.slice(0, 24).map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(127,232,255,.25);background:rgba(127,232,255,.07);text-align:center">
+          <div>${petSvg(r.id, 1, "love", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p?.name || r.sp[1])}</strong>
+          <button type="button" class="btn btn-sm btn-accent" data-ph-spa="${r.id}" style="margin-top:6px" ${left ? "" : "disabled"}>🛁 Pamper</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-ph-spa]").forEach((b) => (b.onclick = () => {
+        if ((a.spasToday || 0) >= 3) return;
+        const pid = b.dataset.phSpa, sp = species(pid);
+        if (!sp) return;
+        a.spasToday = (a.spasToday || 0) + 1;
+        a.spasTotal = (a.spasTotal || 0) + 1;
+        s.mon += 20; x.bells = (x.bells || 0) + 12;
+        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 35; x.pets[pid].joy = 100; }
+        else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 35; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#7fe8ff", 48);
+        showSpa(`🛁 ${esc(sp[1])} is brushed & sparkling! +20 mon, +12 Snowbells & +35 XP!`);
+      }));
+    });
+  }
+
+  function showTrophyJournal(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const stats = [
+      [`${house.icon} Species Collected`, `${owned().length} / ${house.ids.length}`],
+      ["🧭 Field Keepsakes", `${a.keepsakes || 0}`],
+      ["🛁 Grooming Spas", `${a.spasTotal || 0}`],
+      ["📸 Postcards Snapped", `${a.postcards || 0}`],
+      ["🥚 Nursery Sessions", `${a.clutches || 0}`],
+    ];
+    const stampClaimed = a.journalDay === today();
+    openModal(`${head(`🏅 ${esc(house.name)} Trophy Hall & Journal`, "Your shop records & daily keeper stipend!")}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:14px">
+        ${stats.map(([k, v]) => `<div style="padding:10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-align:center">
+          <div class="muted" style="font-size:12px">${k}</div>
+          <strong style="font-size:16px;color:#ffd84d">${v}</strong>
+        </div>`).join("")}
+      </div>
+      <div style="text-align:center"><button type="button" class="btn btn-accent" id="ph-jclaim" ${stampClaimed ? "disabled" : ""}>${stampClaimed ? "Daily Journal Stipend Claimed ✓" : "🏅 Sign Shop Journal (+25 mon & +15 Snowbells)"}</button></div>`, (el) => {
+      el.querySelector("#ph-jclaim").onclick = () => {
+        if (a.journalDay === today()) return;
+        a.journalDay = today(); s.mon += 25; x.bells = (x.bells || 0) + 15;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ffd84d", 55);
+        showTrophyJournal("🏅 Shop Journal signed! +25 mon & +15 Snowbells!");
+      };
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
@@ -980,6 +1084,9 @@ export function enterPetHouse(house, o) {
   $("[data-playdate]").onclick = showPlaydate;
   $("[data-wheel]").onclick = () => showWheel("");
   $("[data-expedition]").onclick = () => showExpedition("");
+  $("[data-nursery]").onclick = () => showNursery("");
+  $("[data-spa]").onclick = () => showSpa("");
+  $("[data-trophy]").onclick = () => showTrophyJournal("");
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;
