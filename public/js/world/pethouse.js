@@ -109,7 +109,9 @@ export function enterPetHouse(house, o) {
     }
   }
 
+  let expTimer = null;
   function closeModal() {
+    if (expTimer) { clearInterval(expTimer); expTimer = null; }
     gameCleanup?.();
     gameCleanup = null;
     modalEl.hidden = true;
@@ -118,6 +120,7 @@ export function enterPetHouse(house, o) {
   }
   const head = (title, sub = "") => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><div><h2 style="margin:0">${title}</h2>${sub ? `<small class="muted">${sub}</small>` : ""}</div><button type="button" class="btn btn-sm" data-close>Close</button></div>`;
   function openModal(html, bind) {
+    if (expTimer) { clearInterval(expTimer); expTimer = null; }
     gameCleanup?.();
     gameCleanup = null;
     keys.clear();
@@ -878,7 +881,6 @@ export function enterPetHouse(house, o) {
     });
   }
 
-  let expTimer = null;
   function showExpedition(lastMsg = "") {
     if (expTimer) { clearInterval(expTimer); expTimer = null; }
     const x = xs();

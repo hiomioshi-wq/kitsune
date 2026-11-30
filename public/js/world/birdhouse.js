@@ -164,7 +164,9 @@ export function enterBirdHouse(o) {
     }
   }
 
+  let expTimer = null;
   function closeModal() {
+    if (expTimer) { clearInterval(expTimer); expTimer = null; }
     gameCleanup?.();
     gameCleanup = null;
     modalEl.hidden = true;
@@ -173,6 +175,7 @@ export function enterBirdHouse(o) {
   }
   const head = (title, sub = "") => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><div><h2 style="margin:0">${title}</h2>${sub ? `<small class="muted">${sub}</small>` : ""}</div><button type="button" class="btn btn-sm" data-close>Close</button></div>`;
   function openModal(html, bind) {
+    if (expTimer) { clearInterval(expTimer); expTimer = null; }
     gameCleanup?.();
     gameCleanup = null;
     keys.clear();
@@ -195,7 +198,7 @@ export function enterBirdHouse(o) {
     const res = buyNest(currency, wallet);
     if (res.error) return toast(res.error);
     saveXmas();
-    addBurst(380, 224, BIRD_TIERS[res.tier].color, res.tier === "chase" ? 90 : 42);
+    addBurst(680, 396, BIRD_TIERS[res.tier].color, res.tier === "chase" ? 90 : 42);
     ping?.("done");
     if (res.note) toast(res.note.trim());
     refreshHeader();
@@ -223,7 +226,7 @@ export function enterBirdHouse(o) {
       const sp = species(pick.id);
       x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
       if (!x.active) x.active = pick.id;
-      save(); saveXmas(); addBurst(380, 224, BIRD_TIERS[pick.tier].color, 55); ping?.("done");
+      save(); saveXmas(); addBurst(680, 396, BIRD_TIERS[pick.tier].color, 55); ping?.("done");
       refreshHeader(); rebuildRoamers(); hud?.();
       showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe: false });
     };
@@ -241,7 +244,7 @@ export function enterBirdHouse(o) {
       const sp = species(pick.id), dupe = !!x.pets?.[pick.id];
       if (dupe) { x.pets[pick.id].xp = (x.pets[pick.id].xp || 0) + 60; x.pets[pick.id].joy = 100; }
       else { x.pets[pick.id] = { sp: pick.id, id: pick.id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() }; if (!x.active) x.active = pick.id; }
-      save(); saveXmas(); addBurst(380, 224, BIRD_TIERS[pick.tier].color, 60); ping?.("done");
+      save(); saveXmas(); addBurst(680, 396, BIRD_TIERS[pick.tier].color, 60); ping?.("done");
       refreshHeader(); rebuildRoamers(); hud?.();
       showHatch({ id: pick.id, tier: pick.tier, meta: pick, sp, dupe });
     };
@@ -314,7 +317,7 @@ export function enterBirdHouse(o) {
           care.bonus = 1; s.mon += 35; x.bells = (x.bells || 0) + 20;
           if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25;
           msg = `✨ ${hab.name} Harmony 3/3! +47 mon, +28 Bells & +25 Active XP!`;
-          addBurst(380, 224, hab.color, 50);
+          addBurst(680, 396, hab.color, 50);
         }
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); toast(msg);
         showHabitat(zone);
@@ -642,7 +645,7 @@ export function enterBirdHouse(o) {
         const score = Math.min(100, 45 + (p.stars || 1) * 8 + Math.min(20, Math.floor((p.xp || 0) / 25)) + Math.floor(Math.random() * 20));
         const tier = score >= 82 ? ["🥇 Gold Feather", 60, 25] : score >= 65 ? ["🥈 Silver Feather", 35, 14] : ["🥉 Bronze Feather", 20, 8];
         s.mon += tier[1]; x.bells = (x.bells || 0) + tier[2]; p.xp = (p.xp || 0) + 30; p.joy = 100;
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ffd27a", 60);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#ffd27a", 60);
         openModal(`${head(`🎪 ${tier[0]}!`, `${esc(p.name || sp[1])} scored ${score}/100!`)}<p style="text-align:center;font-weight:700;color:#8cff98">+${tier[1]} mon, +${tier[2]} Snowbells &amp; +30 XP!</p>`, () => {});
       }));
     });
@@ -673,7 +676,7 @@ export function enterBirdHouse(o) {
         av.playdateDay = today(); s.mon += 20; x.bells = (x.bells || 0) + 12;
         if (apId && x.pets?.[apId]) { x.pets[apId].xp = (x.pets[apId].xp || 0) + 25; x.pets[apId].joy = 100; }
         if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 25; x.pets[pid].joy = 100; }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(380, 224, "#ff8fc0", 55);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#ff8fc0", 55);
         openModal(`${head("🎀 Best Playdate Ever!", `${esc(apName)} & ${esc(sp[1])} are best friends!`)}<p style="text-align:center;font-weight:700;color:#8cff98">+20 mon, +12 Snowbells &amp; +25 XP!</p>`, () => {});
       }));
     });
@@ -711,7 +714,7 @@ export function enterBirdHouse(o) {
         } else {
           const res = rollBirdPod({ xs, save: saveXmas });
           msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New bird!"})`;
-          addBurst(480, 286, BIRD_TIERS[res.tier].color, 65);
+          addBurst(680, 396, BIRD_TIERS[res.tier].color, 65);
         }
         save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
         showWheel(msg);
@@ -745,13 +748,12 @@ export function enterBirdHouse(o) {
         s.mon += 15; x.bells = (x.bells || 0) + 10;
         if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 30; x.pets[pid].joy = 100; }
         else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 30; }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(90, 272, "#7fe8ff", 48);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(355, 272, "#7fe8ff", 48);
         showSpa(`🛁 ${esc(sp[1])} is gleaming & refreshed! +15 mon, +10 Snowbells & +30 XP!`);
       }));
     });
   }
 
-  let expTimer = null;
   function showExpedition(lastMsg = "") {
     if (expTimer) { clearInterval(expTimer); expTimer = null; }
     const x = xs();
@@ -787,7 +789,7 @@ export function enterBirdHouse(o) {
           if (t.feather) av.feathers = (av.feathers || 0) + t.feather;
           if (x.pets?.[av.exp.pid]) { x.pets[av.exp.pid].xp = (x.pets[av.exp.pid].xp || 0) + t.xp; x.pets[av.exp.pid].joy = 100; }
           else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
-          av.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(870, 272, "#ffd84d", 55);
+          av.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(1005, 272, "#ffd84d", 55);
           showExpedition(`🎁 Flight complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.feather ? ", +1 Golden Feather!" : "!"}`);
         };
         if (rushBtn) rushBtn.onclick = () => {
@@ -870,7 +872,7 @@ export function enterBirdHouse(o) {
           av.photoDay = today(); s.mon += 15; x.bells = (x.bells || 0) + 10;
           msg += " (+15 mon & +10 Snowbells!)";
         }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(308, 480, "#ffd27a", 45);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(420, 620, "#ffd27a", 45);
         showStudio(pid, bgKey, pose, msg);
       };
     });
@@ -886,7 +888,7 @@ export function enterBirdHouse(o) {
       ["hyacinthmacaw", "Hyacinth Macaw", "Deep cobalt plumage with bright golden eye-ring."],
       ["spixmacaw", "Spix's Macaw", "Powder-blue crest and misty slate-grey face."],
       ["quetzal", "Resplendent Quetzal", "Emerald breast & crimson belly with twin tail plumes."],
-      ["raggiana", "Raggiana Bird-of-Paradise", "Fiery sunset-orange flank plumes."],
+      ["birdofparadise", "Raggiana Bird-of-Paradise", "Fiery sunset-orange flank plumes."],
       ["whitepeacock", "White Peafowl", "Pure leucistic snow-white fan feathers."],
       ["lyrebird", "Superb Lyrebird", "Lyre-shaped silver & chestnut display tail."],
     ];
