@@ -276,7 +276,7 @@ async function go(input, { push = true, newTab: inNew = false, fresh = false } =
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const ctype = res.headers.get("content-type") || "", text = await res.text();
     if (/html/i.test(ctype)) return { url, ctype, html: text };
-    if (/^image\//i.test(ctype)) return { url, ctype, html: `<!doctype html><title>${esc(safeDec(url.split("/").pop()))}</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="${esc(url)}" style="max-width:96vw;max-height:96vh"></body>` };
+    if (/^image\//i.test(ctype)) return { url, ctype, html: `<!doctype html><title>${esc(safeDec(url.split("/").pop()))}</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="${esc(url)}" alt="${esc(safeDec(url.split("/").pop()))}" style="max-width:96vw;max-height:96vh"></body>` };
     const kind = /json/i.test(ctype) && !/geo\+json/i.test(ctype) ? "json" : /xml/i.test(ctype) && !/svg/i.test(ctype) ? "xml" : "text";
     return { url, ctype, kind, text: text.slice(0, 4_000_000) };
   };
