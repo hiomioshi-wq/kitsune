@@ -338,6 +338,23 @@ export function enterReptileHouse(o) {
     const list = REPTILE_LIST.filter((r) => r.zone === zoneId);
     const xsState = xs();
     const gotN = list.filter((r) => !!xsState?.pets?.[r.id]).length;
+    const sc = xsState ? ensureSanctuary(xsState) : null;
+    const care = sc ? ((sc.habCare ||= {})[zoneId] ||= { day: "", mask: 0, bonus: 0 }) : { day: "", mask: 0, bonus: 0 };
+    if (care.day !== today()) { care.day = today(); care.mask = 0; care.bonus = 0; }
+    const CARE_ACTS = [[1, "☀️ Warm Basking Lamps"], [2, "🫧 Mist Terrarium"], [4, "🌿 Enrich Moss & Logs"]];
+    const doneCnt = CARE_ACTS.filter(([bit]) => (care.mask & bit) !== 0).length;
+    const careBar = xsState ? `<div style="padding:10px 12px;border-radius:10px;border:1px solid ${hab.color}88;background:rgba(255,255,255,.06);margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <strong style="font-size:13px">🌿 Terrarium Care &amp; Enrichment (${doneCnt}/3 today)</strong>
+        <small class="muted">Each: +12 mon, +8 Bells &amp; +15 XP to habitat reptiles · 3/3 Harmony: +35 mon &amp; +20 Bells!</small>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${CARE_ACTS.map(([bit, lbl]) => {
+          const fl = (care.mask & bit) !== 0;
+          return `<button type="button" class="btn btn-sm${fl ? "" : " btn-accent"}" data-rcare="${bit}" ${fl ? "disabled" : ""}>${fl ? "✓ " : ""}${lbl}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
         <div>
@@ -346,6 +363,7 @@ export function enterReptileHouse(o) {
         </div>
         <button type="button" class="btn btn-sm" id="rh-mclose">Close</button>
       </div>
+      ${careBar}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px">
         ${list.map((r) => {
           const sp = species(r.id);
@@ -365,6 +383,22 @@ export function enterReptileHouse(o) {
       </div>
     `, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelectorAll("[data-rcare]").forEach((b) => (b.onclick = () => {
+        const bit = +b.dataset.rcare;
+        if (!xsState || (care.mask & bit)) return;
+        care.mask |= bit; s.mon += 12; xsState.bells = (xsState.bells || 0) + 8;
+        let boosted = 0;
+        for (const r of list) if (xsState.pets?.[r.id]) { xsState.pets[r.id].xp = (xsState.pets[r.id].xp || 0) + 15; xsState.pets[r.id].joy = Math.min(100, (xsState.pets[r.id].joy || 0) + 10); boosted++; }
+        let msg = `Terrarium cared for! +12 mon & +8 Bells${boosted ? ` (+15 XP to ${boosted} reptiles)` : ""}`;
+        if (care.mask === 7 && !care.bonus) {
+          care.bonus = 1; s.mon += 35; xsState.bells = (xsState.bells || 0) + 20;
+          if (xsState.active && xsState.pets?.[xsState.active]) xsState.pets[xsState.active].xp = (xsState.pets[xsState.active].xp || 0) + 25;
+          msg = `✨ ${hab.name} Harmony 3/3! +47 mon, +28 Bells & +25 Active XP!`;
+          addBurst(380, 224, hab.color, 50);
+        }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); toast(msg);
+        showHabitatModal(zoneId);
+      }));
     });
   }
 

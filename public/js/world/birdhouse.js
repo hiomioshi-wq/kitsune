@@ -252,7 +252,42 @@ export function enterBirdHouse(o) {
   function showHabitat(zone) {
     const hab = BIRD_HABITATS[zone], list = BIRD_LIST.filter((r) => r.zone === zone), x = xs();
     const got = list.filter((r) => !!x?.pets?.[r.id]).length;
-    openModal(`${head(`${hab.badge} ${esc(hab.name)} (${got}/${list.length})`, esc(hab.desc))}${cardGrid(list, x)}`, (el) => bindSignatures(el, x, ping));
+    const av = x ? ensureDawnAviary(x) : null;
+    const care = av ? ((av.habCare ||= {})[zone] ||= { day: "", mask: 0, bonus: 0 }) : { day: "", mask: 0, bonus: 0 };
+    if (care.day !== today()) { care.day = today(); care.mask = 0; care.bonus = 0; }
+    const CARE_ACTS = [[1, "🌾 Fill Feeders"], [2, "🫧 Mist Flight"], [4, "🧸 Enrich Perches"]];
+    const doneCnt = CARE_ACTS.filter(([bit]) => (care.mask & bit) !== 0).length;
+    const careBar = x ? `<div style="padding:10px 12px;border-radius:10px;border:1px solid ${hab.color}88;background:rgba(255,255,255,.06);margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <strong style="font-size:13px">🌿 Aviary Care &amp; Enrichment (${doneCnt}/3 today)</strong>
+        <small class="muted">Each: +12 mon, +8 Bells &amp; +15 XP to flight birds · 3/3 Harmony: +35 mon &amp; +20 Bells!</small>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${CARE_ACTS.map(([bit, lbl]) => {
+          const fl = (care.mask & bit) !== 0;
+          return `<button type="button" class="btn btn-sm${fl ? "" : " btn-accent"}" data-bcare="${bit}" ${fl ? "disabled" : ""}>${fl ? "✓ " : ""}${lbl}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+    openModal(`${head(`${hab.badge} ${esc(hab.name)} (${got}/${list.length})`, esc(hab.desc))}${careBar}${cardGrid(list, x)}`, (el) => {
+      bindSignatures(el, x, ping);
+      el.querySelectorAll("[data-bcare]").forEach((b) => (b.onclick = () => {
+        const bit = +b.dataset.bcare;
+        if (!x || (care.mask & bit)) return;
+        care.mask |= bit; s.mon += 12; x.bells = (x.bells || 0) + 8;
+        let boosted = 0;
+        for (const r of list) if (x.pets?.[r.id]) { x.pets[r.id].xp = (x.pets[r.id].xp || 0) + 15; x.pets[r.id].joy = Math.min(100, (x.pets[r.id].joy || 0) + 10); boosted++; }
+        let msg = `Flight cared for! +12 mon & +8 Bells${boosted ? ` (+15 XP to ${boosted} birds)` : ""}`;
+        if (care.mask === 7 && !care.bonus) {
+          care.bonus = 1; s.mon += 35; x.bells = (x.bells || 0) + 20;
+          if (x.active && x.pets?.[x.active]) x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25;
+          msg = `✨ ${hab.name} Harmony 3/3! +47 mon, +28 Bells & +25 Active XP!`;
+          addBurst(380, 224, hab.color, 50);
+        }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); toast(msg);
+        showHabitat(zone);
+      }));
+    });
   }
 
   function showCodex(filter = "all") {
