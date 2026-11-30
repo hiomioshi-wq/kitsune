@@ -45,6 +45,7 @@ export function enterReptileHouse(o) {
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" id="rh-toy-btn">🧸 Toy Box</button>
           <button type="button" class="btn btn-sm" id="rh-quest-btn">📋 Quest</button>
+          <button type="button" class="btn btn-sm" id="rh-bonds-btn">⭐ Bonds</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
@@ -833,8 +834,65 @@ export function enterReptileHouse(o) {
     });
   }
 
+  function showBonds() {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    sc.bondClaim ||= {};
+    const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const totalStars = list.reduce((sum, r) => sum + (r.p.stars || 1), 0);
+    const MILESTONES = [
+      { id: "b10", need: 10, label: "⭐ 10 Sunscale Stars", mon: 100, bells: 35 },
+      { id: "b25", need: 25, label: "🌟 25 Sunscale Stars", mon: 250, bells: 90 },
+      { id: "b50", need: 50, label: "👑 50 Sunscale Stars", mon: 500, bells: 180 },
+    ];
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0;font-size:18px;color:#9be36d">⭐ Sunscale Star Bonds (${totalStars} ★)</h3>
+        <button type="button" class="btn btn-sm" id="rh-bclose">Close</button>
+      </div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Train reptiles up to ★5 to evolve their look &amp; unlock Star Milestones!</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        ${MILESTONES.map((m) => {
+          const got = !!sc.bondClaim[m.id], can = totalStars >= m.need && !got;
+          return `<button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-rbclaim="${m.id}" ${can ? "" : "disabled"}>${m.label}: ${got ? "Claimed ✓" : totalStars >= m.need ? `Claim +${m.mon}m/+${m.bells}B!` : `${totalStars}/${m.need}`}</button>`;
+        }).join("")}
+      </div>
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px">
+        ${list.map((r) => {
+          const st = Math.min(5, r.p.stars || 1), max = st >= 5;
+          return `<div style="padding:8px;border-radius:10px;border:1px solid ${max ? "#ffd27a" : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06);text-align:center">
+            <div>${petSvg(r.id, Math.min(3, st), "happy", { size: 58 })}</div>
+            <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+            <div style="color:#ffd84d;font-size:12px;margin:2px 0">${"★".repeat(st)}${"☆".repeat(5 - st)}</div>
+            <small class="muted" style="display:block;margin-bottom:6px">XP ${r.p.xp || 0}</small>
+            <button type="button" class="btn btn-sm${!max && (s.mon || 0) >= 40 ? " btn-accent" : ""}" data-rtrain="${r.id}" ${max || (s.mon || 0) < 40 ? "disabled" : ""}>${max ? "Max ★5 ✓" : "Train ★+1 · 40 mon"}</button>
+          </div>`;
+        }).join("")}
+      </div>` : `<p class="muted">Hatch some reptiles first to build Star Bonds!</p>`}`, (el) => {
+      el.querySelector("#rh-bclose").onclick = closeModal;
+      el.querySelectorAll("[data-rbclaim]").forEach((b) => (b.onclick = () => {
+        const m = MILESTONES.find((q) => q.id === b.dataset.rbclaim);
+        if (!m || sc.bondClaim[m.id] || totalStars < m.need) return;
+        sc.bondClaim[m.id] = 1; s.mon += m.mon; x.bells = (x.bells || 0) + m.bells;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`${m.label} claimed! +${m.mon} mon & +${m.bells} Snowbells!`);
+        showBonds();
+      }));
+      el.querySelectorAll("[data-rtrain]").forEach((b) => (b.onclick = () => {
+        const p = x.pets?.[b.dataset.rtrain], sp = species(b.dataset.rtrain);
+        if (!p || !sp || (p.stars || 1) >= 5 || (s.mon || 0) < 40) return;
+        s.mon -= 40; p.stars = (p.stars || 1) + 1; p.xp = (p.xp || 0) + 50; p.joy = 100;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`⭐ ${p.name || sp[1]} reached ★${p.stars}! (+50 XP)`);
+        showBonds();
+      }));
+    });
+  }
+
   box.querySelector("#rh-toy-btn").onclick = playToyBox;
   box.querySelector("#rh-quest-btn").onclick = showDailyQuest;
+  box.querySelector("#rh-bonds-btn").onclick = showBonds;
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 

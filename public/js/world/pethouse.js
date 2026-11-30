@@ -31,6 +31,7 @@ export function enterPetHouse(house, o) {
           <button type="button" class="btn btn-sm" data-house-flock>💖 Flock</button>
           <button type="button" class="btn btn-sm" data-bonds>⭐ Bonds</button>
           <button type="button" class="btn btn-sm" data-quiz>📖 Quiz</button>
+          <button type="button" class="btn btn-sm" data-exchange>🪄 Supply</button>
           <button type="button" class="btn btn-sm" data-toy>🧸 Toy</button>
           <button type="button" class="btn btn-sm" data-quest>📋 Quest</button>
           <button type="button" class="btn btn-sm" data-mastery>🏆 Mastery</button>
@@ -654,6 +655,61 @@ export function enterPetHouse(house, o) {
     });
   }
 
+  function showExchange() {
+    const x = xs();
+    if (!x) return toast("Give the house a moment to open up.");
+    const a = ensureHouse(x, house.slug);
+    const ap = x.active && x.pets?.[x.active] ? x.pets[x.active] : null;
+    const apName = ap ? (ap.name || species(x.active)?.[1] || "Active Pet") : "No Active Pet";
+    const sampleGot = a.sampleDay === today();
+    openModal(`${head(`🪄 ${esc(house.name)} Supply & Exchange`, `Active Companion: ${esc(apName)}`)}
+      <div style="display:grid;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🎁 Daily Keeper Sample</strong><div class="muted" style="font-size:12px">Free 1×/day: +10 mon, +8 Snowbells &amp; +15 Active Pet XP</div></div>
+          <button type="button" class="btn btn-sm${sampleGot ? "" : " btn-accent"}" data-ex="sample" ${sampleGot ? "disabled" : ""}>${sampleGot ? "Claimed ✓" : "Claim Free"}</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🍎 Golden Treat Apple</strong><div class="muted" style="font-size:12px">+35 XP &amp; 100% Joy for ${esc(apName)}</div></div>
+          <button type="button" class="btn btn-sm" data-ex="apple" ${!ap || (s.mon || 0) < 15 ? "disabled" : ""}>15 mon</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>✨ Starlight XP Elixir</strong><div class="muted" style="font-size:12px">+120 XP &amp; 100% Joy for ${esc(apName)}</div></div>
+          <button type="button" class="btn btn-sm" data-ex="elixir" ${!ap || (s.mon || 0) < 45 ? "disabled" : ""}>45 mon</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🪙 Bell-to-Mon Exchange</strong><div class="muted" style="font-size:12px">Trade 20 Snowbells for +35 mon</div></div>
+          <button type="button" class="btn btn-sm" data-ex="b2m" ${(x.bells || 0) < 20 ? "disabled" : ""}>20 Bells → 35m</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <div><strong>🔔 Mon-to-Bell Exchange</strong><div class="muted" style="font-size:12px">Trade 40 mon for +25 Snowbells</div></div>
+          <button type="button" class="btn btn-sm" data-ex="m2b" ${(s.mon || 0) < 40 ? "disabled" : ""}>40m → 25 Bells</button>
+        </div>
+      </div>`, (el) => {
+      el.querySelectorAll("[data-ex]").forEach((b) => (b.onclick = () => {
+        const k = b.dataset.ex;
+        if (k === "sample" && a.sampleDay !== today()) {
+          a.sampleDay = today(); s.mon += 10; x.bells = (x.bells || 0) + 8;
+          if (ap) ap.xp = (ap.xp || 0) + 15;
+          toast("🎁 Daily Sample claimed! +10 mon, +8 Bells & +15 XP!");
+        } else if (k === "apple" && ap && (s.mon || 0) >= 15) {
+          s.mon -= 15; ap.xp = (ap.xp || 0) + 35; ap.joy = 100;
+          toast(`🍎 ${apName} loved the Golden Apple! +35 XP!`);
+        } else if (k === "elixir" && ap && (s.mon || 0) >= 45) {
+          s.mon -= 45; ap.xp = (ap.xp || 0) + 120; ap.joy = 100;
+          toast(`✨ ${apName} drank Starlight Elixir! +120 XP!`);
+        } else if (k === "b2m" && (x.bells || 0) >= 20) {
+          x.bells -= 20; s.mon += 35;
+          toast("🪙 Exchanged 20 Snowbells for +35 mon!");
+        } else if (k === "m2b" && (s.mon || 0) >= 40) {
+          s.mon -= 40; x.bells = (x.bells || 0) + 25;
+          toast("🔔 Exchanged 40 mon for +25 Snowbells!");
+        } else return;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("choice");
+        showExchange();
+      }));
+    });
+  }
+
   $("[data-out]").onclick = leave;
   $("[data-pods]").onclick = showPods;
   $("[data-spotlight]").onclick = showSpotlight;
@@ -661,6 +717,7 @@ export function enterPetHouse(house, o) {
   $("[data-house-flock]").onclick = showHouseFlock;
   $("[data-bonds]").onclick = showBonds;
   $("[data-quiz]").onclick = () => showQuiz(0, 0);
+  $("[data-exchange]").onclick = showExchange;
   $("[data-toy]").onclick = playToyBox;
   $("[data-quest]").onclick = showQuest;
   $("[data-mastery]").onclick = showMastery;

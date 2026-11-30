@@ -50,6 +50,7 @@ export function enterBirdHouse(o) {
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" id="bd-toy-btn">🧸 Toy Box</button>
           <button type="button" class="btn btn-sm" id="bd-quest-btn">📋 Quest</button>
+          <button type="button" class="btn btn-sm" id="bd-bonds-btn">⭐ Bonds</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
@@ -421,9 +422,60 @@ export function enterBirdHouse(o) {
     });
   }
 
+  function showBonds() {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    av.bondClaim ||= {};
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const totalStars = list.reduce((sum, r) => sum + (r.p.stars || 1), 0);
+    const MILESTONES = [
+      { id: "b10", need: 10, label: "⭐ 10 Aviary Stars", mon: 100, bells: 35 },
+      { id: "b25", need: 25, label: "🌟 25 Aviary Stars", mon: 250, bells: 90 },
+      { id: "b50", need: 50, label: "👑 50 Aviary Stars", mon: 500, bells: 180 },
+    ];
+    openModal(`${head(`⭐ Dawn Aviary Star Bonds (${totalStars} ★)`, "Train birds up to ★5 to evolve their stage & unlock Star Milestones!")}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        ${MILESTONES.map((m) => {
+          const got = !!av.bondClaim[m.id], can = totalStars >= m.need && !got;
+          return `<button type="button" class="btn btn-sm${can ? " btn-accent" : ""}" data-bbclaim="${m.id}" ${can ? "" : "disabled"}>${m.label}: ${got ? "Claimed ✓" : totalStars >= m.need ? `Claim +${m.mon}m/+${m.bells}B!` : `${totalStars}/${m.need}`}</button>`;
+        }).join("")}
+      </div>
+      ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px">
+        ${list.map((r) => {
+          const st = Math.min(5, r.p.stars || 1), max = st >= 5;
+          return `<div style="padding:8px;border-radius:10px;border:1px solid ${max ? "#ffd27a" : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06);text-align:center">
+            <div>${petSvg(r.id, Math.min(3, st), "happy", { size: 58 })}</div>
+            <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
+            <div style="color:#ffd84d;font-size:12px;margin:2px 0">${"★".repeat(st)}${"☆".repeat(5 - st)}</div>
+            <small class="muted" style="display:block;margin-bottom:6px">XP ${r.p.xp || 0}</small>
+            <button type="button" class="btn btn-sm${!max && (s.mon || 0) >= 40 ? " btn-accent" : ""}" data-btrain="${r.id}" ${max || (s.mon || 0) < 40 ? "disabled" : ""}>${max ? "Max ★5 ✓" : "Train ★+1 · 40 mon"}</button>
+          </div>`;
+        }).join("")}
+      </div>` : `<p class="muted">Hatch some birds first to build Star Bonds!</p>`}`, (el) => {
+      el.querySelectorAll("[data-bbclaim]").forEach((b) => (b.onclick = () => {
+        const m = MILESTONES.find((q) => q.id === b.dataset.bbclaim);
+        if (!m || av.bondClaim[m.id] || totalStars < m.need) return;
+        av.bondClaim[m.id] = 1; s.mon += m.mon; x.bells = (x.bells || 0) + m.bells;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`${m.label} claimed! +${m.mon} mon & +${m.bells} Snowbells!`);
+        showBonds();
+      }));
+      el.querySelectorAll("[data-btrain]").forEach((b) => (b.onclick = () => {
+        const p = x.pets?.[b.dataset.btrain], sp = species(b.dataset.btrain);
+        if (!p || !sp || (p.stars || 1) >= 5 || (s.mon || 0) < 40) return;
+        s.mon -= 40; p.stars = (p.stars || 1) + 1; p.xp = (p.xp || 0) + 50; p.joy = 100;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        toast(`⭐ ${p.name || sp[1]} reached ★${p.stars}! (+50 XP)`);
+        showBonds();
+      }));
+    });
+  }
+
   $("#bd-out").onclick = leave;
   $("#bd-toy-btn").onclick = playToyBox;
   $("#bd-quest-btn").onclick = showQuest;
+  $("#bd-bonds-btn").onclick = showBonds;
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;
