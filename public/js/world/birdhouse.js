@@ -28,9 +28,9 @@ const AMBASSADORS = ["cockatoo", "africangrey", "mallard", "bluetit", "peacock",
 const SEED_MON = 15;
 const BAYS = [
   ["song", 54, 72],
-  ["raptor", 536, 72],
-  ["water", 54, 286],
-  ["tropic", 536, 286],
+  ["raptor", 736, 72],
+  ["water", 54, 376],
+  ["tropic", 736, 376],
 ];
 
 export function enterBirdHouse(o) {
@@ -57,14 +57,18 @@ export function enterBirdHouse(o) {
           <button type="button" class="btn btn-sm" id="bd-talent-btn">🎪 Show</button>
           <button type="button" class="btn btn-sm" id="bd-playdate-btn">🎀 Playdate</button>
           <button type="button" class="btn btn-sm" id="bd-wheel-btn">🎡 Wheel</button>
+          <button type="button" class="btn btn-sm" id="bd-spa-btn">🛁 Spa</button>
+          <button type="button" class="btn btn-sm" id="bd-exp-btn">🧭 Expedition</button>
+          <button type="button" class="btn btn-sm" id="bd-studio-btn">📸 Studio</button>
+          <button type="button" class="btn btn-sm" id="bd-plumage-btn">🪶 Plumage</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
           <button type="button" class="btn btn-sm" id="bd-out">Exit (Esc)</button>
         </div>
       </div>
-      <div style="position:relative;width:100%;max-width:820px;aspect-ratio:760/460">
-        <canvas id="bd-cv" width="760" height="460" aria-label="Inside the Bird House" style="width:100%;height:100%;border-radius:14px;border:2px solid #f2c652;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#f4e6cf;cursor:pointer;display:block;touch-action:none"></canvas>
+      <div style="position:relative;width:100%;max-width:960px;aspect-ratio:960/560">
+        <canvas id="bd-cv" width="960" height="560" aria-label="Inside the Bird House" style="width:100%;height:100%;border-radius:14px;border:2px solid #f2c652;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#f4e6cf;cursor:pointer;display:block;touch-action:none"></canvas>
         <div id="bd-modal" role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(22,18,38,.97);border:2px solid #f2c652;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
       <div id="bd-prompt" style="margin-top:8px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#fff"></div>
@@ -74,7 +78,7 @@ export function enterBirdHouse(o) {
   const $ = (sel) => box.querySelector(sel);
   const cv = $("#bd-cv"), g = cv.getContext("2d"), promptEl = $("#bd-prompt"), modalEl = $("#bd-modal");
 
-  let px = 380, py = 386, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
+  let px = 480, py = 478, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
   let walkTarget = null, gameCleanup = null, seeds = null;
   const keys = new Set(), sparks = [], hearts = [], imgCache = new Map();
   let roamers = [];
@@ -98,14 +102,14 @@ export function enterBirdHouse(o) {
     $("#bd-bells").textContent = `${Number(xs()?.bells || 0).toLocaleString()} Bells`;
   }
 
-  const clampX = (x) => Math.max(238, Math.min(522, x));
-  const clampY = (y) => Math.max(140, Math.min(384, y));
+  const clampX = (x) => Math.max(260, Math.min(700, x));
+  const clampY = (y) => Math.max(145, Math.min(445, y));
   const randomSpot = () => {
     for (let i = 0; i < 20; i++) {
-      const x = 238 + Math.random() * 284, y = 140 + Math.random() * 244;
+      const x = 260 + Math.random() * 440, y = 145 + Math.random() * 300;
       if (!isSolidPt(x, y)) return { x, y };
     }
-    return { x: 270, y: 360 };
+    return { x: 340, y: 400 };
   };
 
   function rebuildRoamers() {
@@ -124,14 +128,16 @@ export function enterBirdHouse(o) {
   // Solid interior furniture [x0, y0, x1, y1]
   const OBSTACLES = [
     [54, 72, 224, 152],
-    [536, 72, 706, 152],
-    [54, 286, 224, 366],
-    [536, 286, 706, 366],
-    [338, 200, 422, 258], // Nest Pod rotunda
-    [322, 68, 438, 108], // Keeper counter
+    [736, 72, 906, 152],
+    [54, 376, 224, 456],
+    [736, 376, 906, 456],
+    [438, 254, 522, 314], // Nest Pod rotunda
+    [422, 68, 538, 108],  // Keeper counter
+    [46, 240, 134, 304],  // West Wing: Preening Spa
+    [826, 240, 914, 304], // East Wing: Skyward Expeditions
   ];
   function isSolidPt(x, y) {
-    if (x < 40 || x > 720 || y < 104 || y > 432) return true;
+    if (x < 40 || x > 920 || y < 104 || y > 532) return true;
     return OBSTACLES.some(([x0, y0, x1, y1]) => x > x0 - 10 && x < x1 + 10 && y > y0 - 8 && y < y1 + 8);
   }
 
@@ -685,10 +691,208 @@ export function enterBirdHouse(o) {
         } else {
           const res = rollBirdPod({ xs, save: saveXmas });
           msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New bird!"})`;
-          addBurst(380, 224, BIRD_TIERS[res.tier].color, 65);
+          addBurst(480, 286, BIRD_TIERS[res.tier].color, 65);
         }
         save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
         showWheel(msg);
+      };
+    });
+  }
+
+  function showSpa(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    if (av.spaDay !== today()) { av.spaDay = today(); av.spasToday = 0; }
+    const left = Math.max(0, 3 - (av.spasToday || 0));
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    openModal(`${head("🛁 Preening & Mist Spa", `Refresh a bird with a warm mist bath! (${left}/3 left today · +15 mon, +10 Bells & +30 XP · Total: ${av.spasTotal || 0})`)}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(127,232,255,.14);border:1px solid #7fe8ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px">
+        ${pool.slice(0, 24).map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(127,232,255,.25);background:rgba(127,232,255,.07);text-align:center">
+          <div>${petSvg(r.id, 1, "happy", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p?.name || r.sp[1])}</strong>
+          <button type="button" class="btn btn-sm btn-accent" data-spa="${r.id}" style="margin-top:6px" ${left ? "" : "disabled"}>🛁 Mist Bath</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-spa]").forEach((b) => (b.onclick = () => {
+        if ((av.spasToday || 0) >= 3) return;
+        const pid = b.dataset.spa, sp = species(pid);
+        if (!sp) return;
+        av.spasToday = (av.spasToday || 0) + 1;
+        av.spasTotal = (av.spasTotal || 0) + 1;
+        s.mon += 15; x.bells = (x.bells || 0) + 10;
+        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 30; x.pets[pid].joy = 100; }
+        else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 30; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(90, 272, "#7fe8ff", 48);
+        showSpa(`🛁 ${esc(sp[1])} is gleaming & refreshed! +15 mon, +10 Snowbells & +30 XP!`);
+      }));
+    });
+  }
+
+  let expTimer = null;
+  function showExpedition(lastMsg = "") {
+    if (expTimer) { clearInterval(expTimer); expTimer = null; }
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    const TIERS = {
+      glide:  { label: "🕊️ Meadow Glide", sec: 15, mon: 14, bells: 8, xp: 15, feather: 0 },
+      canopy: { label: "🌲 Canopy Flight", sec: 45, mon: 32, bells: 18, xp: 35, feather: 0 },
+      peak:   { label: "🏔️ Cloud-Peak Soar", sec: 90, mon: 65, bells: 35, xp: 75, feather: 1 },
+    };
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const choices = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    if (av.exp && TIERS[av.exp.tier]) {
+      const t = TIERS[av.exp.tier], sp = species(av.exp.pid);
+      const leftMs = Math.max(0, av.exp.endAt - Date.now());
+      const pct = Math.min(100, Math.round(((t.sec * 1000 - leftMs) / (t.sec * 1000)) * 100));
+      const ready = leftMs <= 0;
+      openModal(`${head(`🧭 Skyward Expedition · ${t.label}`, `Golden Feathers: ${av.feathers || 0}`)}
+        <div style="text-align:center;padding:10px 0">
+          <div>${petSvg(av.exp.pid, 2, ready ? "love" : "happy", { size: 96 })}</div>
+          <strong style="font-size:15px;display:block;margin:6px 0">${esc(sp?.[1] || "Flyer")}</strong>
+          <div style="max-width:340px;margin:8px auto;height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">
+            <div id="bd-exp-bar" style="height:100%;width:${pct}%;background:linear-gradient(90deg,#7fe8ff,#ffd84d);transition:width .3s"></div>
+          </div>
+          <div id="bd-exp-eta" class="muted" style="font-size:13px;margin-bottom:12px">${ready ? "Flight complete! Ready to claim." : `${Math.ceil(leftMs / 1000)}s remaining…`}</div>
+          ${ready
+            ? `<button type="button" class="btn btn-accent" id="bd-exp-claim">🎁 Claim (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.feather ? ", +1 Golden Feather" : ""})</button>`
+            : `<button type="button" class="btn btn-sm" id="bd-exp-rush" ${(s.mon || 0) >= 10 ? "" : "disabled"}>⚡ Rush Finish · 10 mon</button>`}
+        </div>`, (el) => {
+        const claimBtn = el.querySelector("#bd-exp-claim"), rushBtn = el.querySelector("#bd-exp-rush");
+        if (claimBtn) claimBtn.onclick = () => {
+          s.mon += t.mon; x.bells = (x.bells || 0) + t.bells;
+          if (t.feather) av.feathers = (av.feathers || 0) + t.feather;
+          if (x.pets?.[av.exp.pid]) { x.pets[av.exp.pid].xp = (x.pets[av.exp.pid].xp || 0) + t.xp; x.pets[av.exp.pid].joy = 100; }
+          else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
+          av.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(870, 272, "#ffd84d", 55);
+          showExpedition(`🎁 Flight complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.feather ? ", +1 Golden Feather!" : "!"}`);
+        };
+        if (rushBtn) rushBtn.onclick = () => {
+          if ((s.mon || 0) < 10 || !av.exp) return;
+          s.mon -= 10; av.exp.endAt = Date.now(); save(); refreshHeader(); showExpedition();
+        };
+        if (!ready) {
+          expTimer = setInterval(() => {
+            if (!el.isConnected || !av.exp) { clearInterval(expTimer); expTimer = null; return; }
+            const rem = Math.max(0, av.exp.endAt - Date.now());
+            const bar = el.querySelector("#bd-exp-bar"), eta = el.querySelector("#bd-exp-eta");
+            if (bar) bar.style.width = `${Math.min(100, Math.round(((t.sec * 1000 - rem) / (t.sec * 1000)) * 100))}%`;
+            if (eta) eta.textContent = rem <= 0 ? "Flight complete! Ready to claim." : `${Math.ceil(rem / 1000)}s remaining…`;
+            if (rem <= 0) { clearInterval(expTimer); expTimer = null; showExpedition(); }
+          }, 500);
+        }
+      });
+      return;
+    }
+    openModal(`${head("🧭 Skyward Expeditions", `Send a bird on a flight for mon, Snowbells & Golden Feathers! (Feathers: ${av.feathers || 0})`)}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="margin-bottom:10px"><label style="font-size:13px">Flyer: <select id="bd-exp-pet" style="margin-left:6px;padding:4px 8px;border-radius:8px;background:#1a152e;color:#fff;border:1px solid rgba(255,255,255,.25)">${choices.map((r) => `<option value="${r.id}">${esc(r.p?.name || r.sp[1])}</option>`).join("")}</select></label></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px">
+        ${Object.entries(TIERS).map(([k, t]) => `<div style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <strong style="display:block;font-size:14px">${t.label}</strong>
+          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.feather ? " · +1 Feather" : ""}</div>
+          <button type="button" class="btn btn-sm btn-accent" data-bde="${k}" style="margin-top:6px">Fly Out</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-bde]").forEach((b) => (b.onclick = () => {
+        const tier = b.dataset.bde, pid = el.querySelector("#bd-exp-pet").value;
+        if (!TIERS[tier] || !pid) return;
+        av.exp = { pid, tier, endAt: Date.now() + TIERS[tier].sec * 1000 };
+        saveXmas(); ping?.("tap"); showExpedition();
+      }));
+    });
+  }
+
+  function showStudio(selId = "", bgKey = "dawn", pose = "happy", lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    const pid = selId && pool.some((r) => r.id === selId) ? selId : pool[0]?.id;
+    const sp = species(pid);
+    const BGS = {
+      dawn:   { name: "🌅 Dawn Sky", grad: "linear-gradient(135deg,#4f5b9e,#f2a679)" },
+      hedge:  { name: "🌿 Hedgerow Blossoms", grad: "linear-gradient(135deg,#2b5e42,#77b86f)" },
+      pool:   { name: "🪷 Reed & Shore Pool", grad: "linear-gradient(135deg,#1d4e66,#5fb0c4)" },
+      canopy: { name: "🌺 Sun Canopy Court", grad: "linear-gradient(135deg,#783150,#e3914b)" },
+    };
+    const bg = BGS[bgKey] || BGS.dawn;
+    const bonusReady = av.photoDay !== today();
+    openModal(`${head("📸 Dawn Aviary Photo Studio", `Snap an aviary postcard! (Saved: ${av.postcards || 0}${bonusReady ? " · Daily bonus: +15 mon & +10 Bells!" : ""})`)}
+      ${lastMsg ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <select id="bd-st-pet" style="padding:4px 8px;border-radius:8px;background:#1a152e;color:#fff;border:1px solid rgba(255,255,255,.25)">${pool.map((r) => `<option value="${r.id}" ${r.id === pid ? "selected" : ""}>${esc(r.p?.name || r.sp[1])}</option>`).join("")}</select>
+        <select id="bd-st-bg" style="padding:4px 8px;border-radius:8px;background:#1a152e;color:#fff;border:1px solid rgba(255,255,255,.25)">${Object.entries(BGS).map(([k, v]) => `<option value="${k}" ${k === bgKey ? "selected" : ""}>${v.name}</option>`).join("")}</select>
+        <select id="bd-st-pose" style="padding:4px 8px;border-radius:8px;background:#1a152e;color:#fff;border:1px solid rgba(255,255,255,.25)">
+          <option value="happy" ${pose === "happy" ? "selected" : ""}>😊 Perched</option>
+          <option value="love" ${pose === "love" ? "selected" : ""}>💖 Adored</option>
+          <option value="signature" ${pose === "signature" ? "selected" : ""}>✨ Signature</option>
+        </select>
+      </div>
+      <div style="padding:18px;border-radius:14px;background:${bg.grad};border:2px solid #ffd27a;text-align:center;margin-bottom:12px">
+        <div>${petSvg(pid, 2, pose, { size: 112 })}</div>
+        <div style="font-weight:800;font-size:15px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);margin-top:6px">Greetings from Dawn Aviary! — ${esc(sp?.[1] || "")}</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.85)">${bg.name}</div>
+      </div>
+      <div style="text-align:center"><button type="button" class="btn btn-accent" id="bd-st-snap">📸 Snap Postcard</button></div>`, (el) => {
+      const sync = () => showStudio(el.querySelector("#bd-st-pet").value, el.querySelector("#bd-st-bg").value, el.querySelector("#bd-st-pose").value);
+      el.querySelector("#bd-st-pet").onchange = sync;
+      el.querySelector("#bd-st-bg").onchange = sync;
+      el.querySelector("#bd-st-pose").onchange = sync;
+      el.querySelector("#bd-st-snap").onclick = () => {
+        av.postcards = (av.postcards || 0) + 1;
+        let msg = `📸 Saved postcard #${av.postcards} of ${esc(sp?.[1] || "bird")}!`;
+        if (av.photoDay !== today()) {
+          av.photoDay = today(); s.mon += 15; x.bells = (x.bells || 0) + 10;
+          msg += " (+15 mon & +10 Snowbells!)";
+        }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(308, 480, "#ffd27a", 45);
+        showStudio(pid, bgKey, pose, msg);
+      };
+    });
+  }
+
+  function showPlumage(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    const RARE = [
+      ["dawnphoenix", "Dawn Phoenix", "Radiant gold-amber tail streamers lit by sunrise."],
+      ["aurorapeacock", "Aurora Peacock", "Iridescent aurora-borealis train with starry eyespots."],
+      ["hyacinthmacaw", "Hyacinth Macaw", "Deep cobalt plumage with bright golden eye-ring."],
+      ["spixmacaw", "Spix's Macaw", "Powder-blue crest and misty slate-grey face."],
+      ["quetzal", "Resplendent Quetzal", "Emerald breast & crimson belly with twin tail plumes."],
+      ["raggiana", "Raggiana Bird-of-Paradise", "Fiery sunset-orange flank plumes."],
+      ["whitepeacock", "White Peafowl", "Pure leucistic snow-white fan feathers."],
+      ["lyrebird", "Superb Lyrebird", "Lyre-shaped silver & chestnut display tail."],
+    ];
+    const studyReady = av.plumageDay !== today();
+    const gotCount = RARE.filter(([id]) => !!x.pets?.[id]).length;
+    openModal(`${head("🪶 Plumage & Crest Lab", `Rare Plumages Catalogued: ${gotCount}/${RARE.length} · Run a daily feather study for +12 mon & +20 Active XP!`)}
+      ${lastMsg ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(197,131,255,.16);border:1px solid #c583ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:12px">
+        ${RARE.map(([id, title, note]) => {
+          const got = !!x.pets?.[id];
+          return `<div style="padding:9px;border-radius:10px;border:1px solid ${got ? "#c583ff" : "rgba(255,255,255,.14)"};background:${got ? "rgba(197,131,255,.1)" : "rgba(255,255,255,.04)"}">
+            <div style="display:flex;align-items:center;gap:8px">
+              ${petSvg(id, 1, "happy", { size: 46 })}
+              <div><strong style="font-size:12.5px">${title}</strong><div style="font-size:11px;color:${got ? "#9effa8" : "#aaa"}">${got ? "In Collection ✓" : "Undiscovered"}</div></div>
+            </div>
+            <p class="muted" style="font-size:11.5px;margin:6px 0 0">${note}</p>
+          </div>`;
+        }).join("")}
+      </div>
+      <div style="text-align:center"><button type="button" class="btn btn-accent" id="bd-plu-scan" ${studyReady ? "" : "disabled"}>${studyReady ? "🪶 Run Daily Plumage Study (+12 mon, +20 XP)" : "Daily Plumage Study Complete ✓"}</button></div>`, (el) => {
+      el.querySelector("#bd-plu-scan").onclick = () => {
+        if (av.plumageDay === today()) return;
+        av.plumageDay = today(); s.mon += 12;
+        if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 20; x.pets[x.active].joy = 100; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(652, 480, "#c583ff", 50);
+        showPlumage("🪶 Plumage study logged! +12 mon & +20 Active XP!");
       };
     });
   }
@@ -702,6 +906,10 @@ export function enterBirdHouse(o) {
   $("#bd-talent-btn").onclick = showTalent;
   $("#bd-playdate-btn").onclick = showPlaydate;
   $("#bd-wheel-btn").onclick = () => showWheel("");
+  $("#bd-spa-btn").onclick = () => showSpa("");
+  $("#bd-exp-btn").onclick = () => showExpedition("");
+  $("#bd-studio-btn").onclick = () => showStudio("");
+  $("#bd-plumage-btn").onclick = () => showPlumage("");
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;
@@ -709,20 +917,24 @@ export function enterBirdHouse(o) {
   cv.addEventListener("pointerdown", (e) => {
     if (!modalEl.hidden) return;
     const r = cv.getBoundingClientRect();
-    walkTarget = { x: Math.max(46, Math.min(714, ((e.clientX - r.left) / r.width) * 760)), y: Math.max(112, Math.min(426, ((e.clientY - r.top) / r.height) * 460)) };
+    walkTarget = { x: Math.max(46, Math.min(914, ((e.clientX - r.left) / r.width) * 960)), y: Math.max(112, Math.min(526, ((e.clientY - r.top) / r.height) * 560)) };
   });
 
   const STATIONS = [
-    { x: 380, y: 230, r: 80, label: `Open a Nest Pod (${BIRD_IDS.length} birds)`, go: showPods },
-    { x: 140, y: 158, r: 62, label: "Visit the Hedgerow Song Hall", go: () => showHabitat("song") },
-    { x: 620, y: 158, r: 62, label: "Visit the High Raptor Loft", go: () => showHabitat("raptor") },
-    { x: 140, y: 280, r: 62, label: "Visit the Reed & Shore Pool", go: () => showHabitat("water") },
-    { x: 620, y: 280, r: 62, label: "Visit the Sun Canopy Court", go: () => showHabitat("tropic") },
-    { x: 380, y: 120, r: 52, label: "Rarity Board & Field Codex", go: () => showCodex() },
-    { x: 497, y: 124, r: 46, label: "Watch the Behaviour Theatre", go: showTheatre },
-    { x: 266, y: 124, r: 46, label: "Sing at the Dawn Chorus Stage", go: showChorus },
-    { x: 254, y: 408, r: 44, label: "Scatter a scoop of seed", go: scatterSeed },
-    { x: 380, y: 428, r: 34, label: "Exit Bird House to Kitsune World", go: leave },
+    { x: 480, y: 286, r: 86, label: `Open a Nest Pod (${BIRD_IDS.length} birds)`, go: showPods },
+    { x: 144, y: 166, r: 64, label: "Visit the Hedgerow Song Hall", go: () => showHabitat("song") },
+    { x: 820, y: 166, r: 64, label: "Visit the High Raptor Loft", go: () => showHabitat("raptor") },
+    { x: 144, y: 372, r: 64, label: "Visit the Reed & Shore Pool", go: () => showHabitat("water") },
+    { x: 820, y: 372, r: 64, label: "Visit the Sun Canopy Court", go: () => showHabitat("tropic") },
+    { x: 118, y: 272, r: 62, label: "🛁 Preening & Mist Spa", go: () => showSpa("") },
+    { x: 842, y: 272, r: 62, label: "🧭 Skyward Expeditions", go: () => showExpedition("") },
+    { x: 308, y: 484, r: 54, label: "📸 Aviary Photo Studio", go: () => showStudio("") },
+    { x: 652, y: 484, r: 54, label: "🪶 Plumage & Crest Lab", go: () => showPlumage("") },
+    { x: 480, y: 120, r: 56, label: "Rarity Board & Field Codex", go: () => showCodex() },
+    { x: 613, y: 124, r: 48, label: "Watch the Behaviour Theatre", go: showTheatre },
+    { x: 348, y: 124, r: 48, label: "Sing at the Dawn Chorus Stage", go: showChorus },
+    { x: 244, y: 506, r: 44, label: "Scatter a scoop of seed", go: scatterSeed },
+    { x: 480, y: 528, r: 36, label: "Exit Bird House to Kitsune World", go: leave },
   ];
 
   function nearby() {
@@ -842,8 +1054,8 @@ export function enterBirdHouse(o) {
   function drawRoom(now) {
     // Dawn sky behind the arched windows
     g.fillStyle = "#4a3a6a";
-    g.fillRect(0, 0, 760, 88);
-    for (let wx = 44; wx < 720; wx += 112) {
+    g.fillRect(0, 0, 960, 88);
+    for (let wx = 44; wx < 920; wx += 112) {
       const sky = g.createLinearGradient(0, 8, 0, 66);
       sky.addColorStop(0, "#8ab4f0");
       sky.addColorStop(1, "#ffc890");
@@ -860,8 +1072,8 @@ export function enterBirdHouse(o) {
     // Birds crossing the dawn outside
     g.strokeStyle = "#3a2c52";
     g.lineWidth = 1.6;
-    for (let i = 0; i < 5; i++) {
-      const bx = ((now / 28 + i * 173) % 840) - 40, by = 20 + (i % 3) * 10 + Math.sin(now / 500 + i) * 3, flap = Math.sin(now / 110 + i) * 3;
+    for (let i = 0; i < 6; i++) {
+      const bx = ((now / 28 + i * 173) % 1040) - 40, by = 20 + (i % 3) * 10 + Math.sin(now / 500 + i) * 3, flap = Math.sin(now / 110 + i) * 3;
       g.beginPath();
       g.moveTo(bx - 6, by - flap);
       g.quadraticCurveTo(bx - 2, by - 2, bx, by);
@@ -870,11 +1082,11 @@ export function enterBirdHouse(o) {
     }
     // Herringbone timber floor
     g.fillStyle = "#e8d0a8";
-    g.fillRect(0, 88, 760, 372);
+    g.fillRect(0, 88, 960, 472);
     g.strokeStyle = "rgba(150,106,62,.22)";
     g.lineWidth = 2;
-    for (let ty = 96; ty < 470; ty += 22) {
-      for (let tx = (ty / 22) % 2 ? 0 : 22; tx < 780; tx += 44) {
+    for (let ty = 96; ty < 570; ty += 22) {
+      for (let tx = (ty / 22) % 2 ? 0 : 22; tx < 980; tx += 44) {
         g.beginPath();
         g.moveTo(tx, ty);
         g.lineTo(tx + 22, ty + 11);
@@ -884,31 +1096,31 @@ export function enterBirdHouse(o) {
     }
     // Morning light shafts
     g.fillStyle = "rgba(255,236,180,.26)";
-    for (const sx of [160, 380, 590]) {
+    for (const sx of [180, 480, 780]) {
       g.beginPath();
-      g.moveTo(sx - 42, 88);
-      g.lineTo(sx + 42, 88);
-      g.lineTo(sx + 106, 444);
-      g.lineTo(sx, 444);
+      g.moveTo(sx - 48, 88);
+      g.lineTo(sx + 48, 88);
+      g.lineTo(sx + 116, 544);
+      g.lineTo(sx, 544);
       g.closePath();
       g.fill();
     }
     // Central rug and woven Nest Pod rotunda
     g.fillStyle = "#7a3a52";
     g.beginPath();
-    g.ellipse(380, 234, 116, 78, 0, 0, 7);
+    g.ellipse(480, 286, 138, 92, 0, 0, 7);
     g.fill();
     g.strokeStyle = "#ffd27a";
     g.lineWidth = 3;
     g.stroke();
     g.fillStyle = "#6a4426";
     g.beginPath();
-    g.ellipse(380, 242, 44, 24, 0, 0, 7);
+    g.ellipse(480, 294, 46, 26, 0, 0, 7);
     g.fill();
     g.strokeStyle = "#c89a54";
     g.lineWidth = 2;
-    for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(380, 242, 40 - i * 3, 20 - i * 2, (i - 2) * 0.09, 0, 7); g.stroke(); }
-    [["#7fe8ff", 358, 232], ["#ffd84d", 380, 220], ["#ff84c8", 402, 232]].forEach(([col, ex, ey], i) => {
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(480, 294, 42 - i * 3, 22 - i * 2, (i - 2) * 0.09, 0, 7); g.stroke(); }
+    [["#7fe8ff", 456, 284], ["#ffd84d", 480, 272], ["#ff84c8", 504, 284]].forEach(([col, ex, ey], i) => {
       const wob = Math.sin(now / 420 + i * 2) * 0.12;
       g.save();
       g.translate(ex, ey + 8);
@@ -930,17 +1142,27 @@ export function enterBirdHouse(o) {
       g.restore();
     });
     // Counter, theatre and chorus stage
-    pill(322, 72, 116, 32, "#6c482c", "#ffd27a");
-    label("📋 ODDS & CODEX", 380, 92);
-    pill(236, 76, 62, 28, "#4a3a78", "#e0a23a");
-    label("🎶 CHORUS", 267, 94);
-    pill(462, 76, 70, 28, "#6a2a40", "#ffd84d");
-    label("🎭 THEATRE", 497, 94);
+    pill(422, 72, 116, 32, "#6c482c", "#ffd27a");
+    label("📋 ODDS & CODEX", 480, 92);
+    pill(310, 76, 76, 28, "#4a3a78", "#e0a23a");
+    label("🎶 CHORUS", 348, 94);
+    pill(574, 76, 78, 28, "#6a2a40", "#ffd84d");
+    label("🎭 THEATRE", 613, 94);
+    // West Wing Preening Spa & East Wing Skyward Expeditions
+    pill(46, 240, 88, 64, "#275a6b", "#7fe8ff", 10);
+    label("🛁 MIST SPA", 90, 276, "#d9f7ff");
+    pill(826, 240, 88, 64, "#3e3a6d", "#ffd84d", 10);
+    label("🧭 EXPEDITIONS", 870, 276, "#ffe896");
+    // South-West Photo Studio & South-East Plumage Lab
+    pill(260, 470, 96, 34, "#483354", "#ffd27a", 8);
+    label("📸 STUDIO", 308, 491);
+    pill(604, 470, 96, 34, "#3b2852", "#c583ff", 8);
+    label("🪶 PLUMAGE", 652, 491, "#f2dcff");
     // Seed bin
-    pill(232, 412, 44, 24, "#8a5a32", "#ffd27a");
-    label("🌻 SEED", 254, 428, "#fff", "700 9px system-ui");
+    pill(222, 494, 44, 24, "#8a5a32", "#ffd27a");
+    label("🌻 SEED", 244, 510, "#fff", "700 9px system-ui");
     // Hanging perches
-    for (const [hx, hy] of [[288, 150], [472, 150], [300, 330], [462, 330]]) {
+    for (const [hx, hy] of [[320, 180], [640, 180], [330, 390], [630, 390]]) {
       const sway = Math.sin(now / 900 + hx) * 3;
       g.strokeStyle = "rgba(90,60,40,.55)";
       g.lineWidth = 1.5;
@@ -954,8 +1176,8 @@ export function enterBirdHouse(o) {
     }
     for (const [zone, bx, by] of BAYS) drawBay(zone, bx, by, now);
     // Exit mat
-    pill(344, 424, 72, 24, "#8a3632", "#ffd27a", 0);
-    label("EXIT", 380, 440);
+    pill(444, 524, 72, 24, "#8a3632", "#ffd27a", 0);
+    label("EXIT", 480, 540);
   }
 
   function moveBirds(dt, moving) {
