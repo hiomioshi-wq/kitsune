@@ -22,16 +22,24 @@ import { buyNest, podMessage, oddsTiles, cardGrid, birdCard, bindSignatures, FIL
 const BAY_BIRDS = {
   song: ["pr_russet_wren", "cardinal", "goldfinch", "bluetit"],
   raptor: ["pr_dusk_kestrel", "barnowl", "harpyeagle", "amberkestrel"],
+  owlery: ["snowyowl", "barnowl", "kookaburra", "raven"],
+  parrots: ["scarletmacaw", "hyacinthmacaw", "spixmacaw", "sunconure"],
   water: ["pr_copper_teal", "flamingo", "kingfisher", "mandarinduck"],
   tropic: ["pr_mango_lorikeet", "scarletmacaw", "cockatoo", "peacock"],
+};
+const EXTRA_BAYS = {
+  owlery:  { name: "Owlery & Twilight Perch", badge: "🦉", color: "#a594f9", desc: "Lantern-lit timber eaves where silent owls & ravens roost." },
+  parrots: { name: "Macaw & Parrot Vault",    badge: "🦜", color: "#58d68d", desc: "Sunlit palms & climbing vines alive with vibrant macaws & conures." },
 };
 const AMBASSADORS = ["cockatoo", "africangrey", "mallard", "bluetit", "peacock", "kookaburra", "sparrow", "toucan"];
 const SEED_MON = 15;
 const BAYS = [
   ["song", 54, 72],
-  ["raptor", 736, 72],
-  ["water", 54, 376],
-  ["tropic", 736, 376],
+  ["raptor", 1136, 72],
+  ["owlery", 54, 340],
+  ["parrots", 1136, 340],
+  ["water", 54, 590],
+  ["tropic", 1136, 590],
 ];
 
 export function enterBirdHouse(o) {
@@ -62,6 +70,9 @@ export function enterBirdHouse(o) {
           <button type="button" class="btn btn-sm" id="bd-exp-btn">🧭 Expedition</button>
           <button type="button" class="btn btn-sm" id="bd-studio-btn">📸 Studio</button>
           <button type="button" class="btn btn-sm" id="bd-plumage-btn">🪶 Plumage</button>
+          <button type="button" class="btn btn-sm" id="bd-nursery-btn">🥚 Nursery</button>
+          <button type="button" class="btn btn-sm" id="bd-vocal-btn">🎵 Vocal Studio</button>
+          <button type="button" class="btn btn-sm" id="bd-trophy-btn">🏅 Journal</button>
           <button type="button" class="btn btn-sm" id="bd-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="bd-theatre-btn">🎭 Behaviours</button>
           <button type="button" class="btn btn-sm" id="bd-codex-btn">Odds &amp; ${BIRD_IDS.length} Codex</button>
@@ -79,7 +90,9 @@ export function enterBirdHouse(o) {
   const $ = (sel) => box.querySelector(sel);
   const cv = $("#bd-cv"), g = cv.getContext("2d"), promptEl = $("#bd-prompt"), modalEl = $("#bd-modal");
 
-  let px = 480, py = 478, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
+  const WORLD_W = 1360, WORLD_H = 800;
+  let px = 680, py = 690, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
+  let camX = 200, camY = 240;
   let walkTarget = null, gameCleanup = null, seeds = null;
   const keys = new Set(), sparks = [], hearts = [], imgCache = new Map();
   let roamers = [];
@@ -103,14 +116,14 @@ export function enterBirdHouse(o) {
     $("#bd-bells").textContent = `${Number(xs()?.bells || 0).toLocaleString()} Bells`;
   }
 
-  const clampX = (x) => Math.max(260, Math.min(700, x));
-  const clampY = (y) => Math.max(145, Math.min(445, y));
+  const clampX = (x) => Math.max(270, Math.min(1090, x));
+  const clampY = (y) => Math.max(165, Math.min(675, y));
   const randomSpot = () => {
     for (let i = 0; i < 20; i++) {
-      const x = 260 + Math.random() * 440, y = 145 + Math.random() * 300;
+      const x = 270 + Math.random() * 820, y = 165 + Math.random() * 510;
       if (!isSolidPt(x, y)) return { x, y };
     }
-    return { x: 340, y: 400 };
+    return { x: 520, y: 600 };
   };
 
   function rebuildRoamers() {
@@ -118,7 +131,7 @@ export function enterBirdHouse(o) {
     const mine = owned();
     const active = xs()?.active;
     const pool = [...(mine.includes(active) ? [active] : []), ...mine.filter((id) => BIRD_BEHAVIOURS[id]), ...mine, ...AMBASSADORS];
-    roamers = [...new Set(pool)].slice(0, 8).map((id, i) => {
+    roamers = [...new Set(pool)].slice(0, 14).map((id, i) => {
       const at = randomSpot();
       sprite(id);
       if (BIRD_BEHAVIOURS[id]) sprite(id, "signature");
@@ -129,16 +142,18 @@ export function enterBirdHouse(o) {
   // Solid interior furniture [x0, y0, x1, y1]
   const OBSTACLES = [
     [54, 72, 224, 152],
-    [736, 72, 906, 152],
-    [54, 376, 224, 456],
-    [736, 376, 906, 456],
-    [438, 254, 522, 314], // Nest Pod rotunda
-    [422, 68, 538, 108],  // Keeper counter
-    [46, 240, 134, 304],  // West Wing: Preening Spa
-    [826, 240, 914, 304], // East Wing: Skyward Expeditions
+    [1136, 72, 1306, 152],
+    [54, 340, 224, 420],
+    [1136, 340, 1306, 420],
+    [54, 590, 224, 670],
+    [1136, 590, 1306, 670],
+    [638, 374, 722, 434], // Nest Pod rotunda
+    [622, 68, 738, 108],  // Keeper counter
+    [310, 240, 400, 304], // West Wing: Mist Spa
+    [960, 240, 1050, 304],// East Wing: Skyward Expeditions
   ];
   function isSolidPt(x, y) {
-    if (x < 40 || x > 920 || y < 104 || y > 532) return true;
+    if (x < 40 || x > WORLD_W - 40 || y < 104 || y > WORLD_H - 28) return true;
     return OBSTACLES.some(([x0, y0, x1, y1]) => x > x0 - 10 && x < x1 + 10 && y > y0 - 8 && y < y1 + 8);
   }
 
@@ -263,7 +278,11 @@ export function enterBirdHouse(o) {
   }
 
   function showHabitat(zone) {
-    const hab = BIRD_HABITATS[zone], list = BIRD_LIST.filter((r) => r.zone === zone), x = xs();
+    const hab = BIRD_HABITATS[zone] || EXTRA_BAYS[zone];
+    const list = BIRD_HABITATS[zone]
+      ? BIRD_LIST.filter((r) => r.zone === zone)
+      : BIRD_LIST.filter((r) => BAY_BIRDS[zone]?.includes(r.id));
+    const x = xs();
     const got = list.filter((r) => !!x?.pets?.[r.id]).length;
     const av = x ? ensureDawnAviary(x) : null;
     const care = av ? ((av.habCare ||= {})[zone] ||= { day: "", mask: 0, bonus: 0 }) : { day: "", mask: 0, bonus: 0 };
@@ -892,8 +911,110 @@ export function enterBirdHouse(o) {
         if (av.plumageDay === today()) return;
         av.plumageDay = today(); s.mon += 12;
         if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 20; x.pets[x.active].joy = 100; }
-        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(652, 480, "#c583ff", 50);
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(940, 620, "#c583ff", 50);
         showPlumage("🪶 Plumage study logged! +12 mon & +20 Active XP!");
+      };
+    });
+  }
+
+  function showNursery(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    const doneToday = av.nurseryDay === today();
+    openModal(`${head("🥚 Brood & Nestling Nursery", `${doneToday ? "Brood tended today ✓" : "1 Free Daily Brood Incubation available"} · Total Broods: ${av.clutches || 0}`)}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+        <div style="padding:12px;border-radius:12px;border:1px solid rgba(255,190,80,.4);background:rgba(255,190,80,.1);text-align:center">
+          <div style="font-size:28px">☀️</div>
+          <strong style="display:block;font-size:14px;margin:4px 0">Sunlit Brood</strong>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">+28 mon &amp; +25 XP to Active Pet</div>
+          <button type="button" class="btn btn-sm btn-accent" data-bbrood="sun" ${doneToday ? "disabled" : ""}>Warm Sunlit Brood</button>
+        </div>
+        <div style="padding:12px;border-radius:12px;border:1px solid rgba(155,170,255,.4);background:rgba(155,170,255,.1);text-align:center">
+          <div style="font-size:28px">🌙</div>
+          <strong style="display:block;font-size:14px;margin:4px 0">Moonlit Brood</strong>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">+22 Snowbells &amp; +45 XP to Active Pet</div>
+          <button type="button" class="btn btn-sm btn-accent" data-bbrood="moon" ${doneToday ? "disabled" : ""}>Tend Moonlit Brood</button>
+        </div>
+      </div>`, (el) => {
+      el.querySelectorAll("[data-bbrood]").forEach((b) => (b.onclick = () => {
+        if (av.nurseryDay === today()) return;
+        const mode = b.dataset.bbrood;
+        av.nurseryDay = today();
+        av.clutches = (av.clutches || 0) + 1;
+        if (mode === "sun") {
+          s.mon += 28;
+          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25; x.pets[x.active].joy = 100; }
+        } else {
+          x.bells = (x.bells || 0) + 22;
+          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 45; x.pets[x.active].joy = 100; }
+        }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(530, 620, "#ffd84d", 55);
+        showNursery(mode === "sun" ? "☀️ Sunlit Brood tended! +28 mon & +25 Active XP!" : "🌙 Moonlit Brood tended! +22 Snowbells & +45 Active XP!");
+      }));
+    });
+  }
+
+  function showVocalStudio(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    if (av.vocalDay !== today()) { av.vocalDay = today(); av.vocalsToday = 0; }
+    const left = Math.max(0, 3 - (av.vocalsToday || 0));
+    const list = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    openModal(`${head("🎵 Songbird Vocal Studio", `Coach a bird in Dawn Chorus harmonies! (${left}/3 left today · +20 mon, +12 Bells & +35 XP · Total: ${av.vocalsTotal || 0})`)}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(127,232,255,.14);border:1px solid #7fe8ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px">
+        ${pool.slice(0, 24).map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(127,232,255,.25);background:rgba(127,232,255,.07);text-align:center">
+          <div>${petSvg(r.id, 1, "love", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p?.name || r.sp[1])}</strong>
+          <button type="button" class="btn btn-sm btn-accent" data-vocal="${r.id}" style="margin-top:6px" ${left ? "" : "disabled"}>🎵 Coach Song</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelectorAll("[data-vocal]").forEach((b) => (b.onclick = () => {
+        if ((av.vocalsToday || 0) >= 3) return;
+        const pid = b.dataset.vocal, sp = species(pid);
+        if (!sp) return;
+        av.vocalsToday = (av.vocalsToday || 0) + 1;
+        av.vocalsTotal = (av.vocalsTotal || 0) + 1;
+        s.mon += 20; x.bells = (x.bells || 0) + 12;
+        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 35; x.pets[pid].joy = 100; }
+        else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 35; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(830, 620, "#7fe8ff", 48);
+        showVocalStudio(`🎵 ${esc(sp[1])} sang a crystal-clear melody! +20 mon, +12 Snowbells & +35 XP!`);
+      }));
+    });
+  }
+
+  function showTrophyJournal(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("The aviary is still waking up.");
+    const av = ensureDawnAviary(x);
+    const stats = [
+      ["🐦 Birds Collected", `${owned().length} / ${BIRD_IDS.length}`],
+      ["🪶 Golden Feathers", `${av.feathers || 0}`],
+      ["🛁 Mist Spa Baths", `${av.spasTotal || 0}`],
+      ["📸 Postcards Snapped", `${av.postcards || 0}`],
+      ["🥚 Broods Incubated", `${av.clutches || 0}`],
+      ["🎵 Vocal Sessions", `${av.vocalsTotal || 0}`],
+    ];
+    const stampClaimed = av.journalDay === today();
+    openModal(`${head("🏅 Dawn Aviary Trophy Hall & Field Journal", "Your Grand Aviary records & daily keeper stipend!")}
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:14px">
+        ${stats.map(([k, v]) => `<div style="padding:10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-align:center">
+          <div class="muted" style="font-size:12px">${k}</div>
+          <strong style="font-size:16px;color:#ffd84d">${v}</strong>
+        </div>`).join("")}
+      </div>
+      <div style="text-align:center"><button type="button" class="btn btn-accent" id="bd-jclaim" ${stampClaimed ? "disabled" : ""}>${stampClaimed ? "Daily Journal Stipend Claimed ✓" : "🏅 Sign Field Journal (+25 mon & +15 Snowbells)"}</button></div>`, (el) => {
+      el.querySelector("#bd-jclaim").onclick = () => {
+        if (av.journalDay === today()) return;
+        av.journalDay = today(); s.mon += 25; x.bells = (x.bells || 0) + 15;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 235, "#ffd84d", 55);
+        showTrophyJournal("🏅 Field Journal signed! +25 mon & +15 Snowbells!");
       };
     });
   }
@@ -911,6 +1032,9 @@ export function enterBirdHouse(o) {
   $("#bd-exp-btn").onclick = () => showExpedition("");
   $("#bd-studio-btn").onclick = () => showStudio("");
   $("#bd-plumage-btn").onclick = () => showPlumage("");
+  $("#bd-nursery-btn").onclick = () => showNursery("");
+  $("#bd-vocal-btn").onclick = () => showVocalStudio("");
+  $("#bd-trophy-btn").onclick = () => showTrophyJournal("");
   $("#bd-mastery-btn").onclick = showMastery;
   $("#bd-codex-btn").onclick = () => showCodex();
   $("#bd-theatre-btn").onclick = showTheatre;
@@ -918,24 +1042,29 @@ export function enterBirdHouse(o) {
   cv.addEventListener("pointerdown", (e) => {
     if (!modalEl.hidden) return;
     const r = cv.getBoundingClientRect();
-    walkTarget = { x: Math.max(46, Math.min(914, ((e.clientX - r.left) / r.width) * 960)), y: Math.max(112, Math.min(526, ((e.clientY - r.top) / r.height) * 560)) };
+    walkTarget = { x: Math.max(46, Math.min(WORLD_W - 46, ((e.clientX - r.left) / r.width) * 960 + camX)), y: Math.max(112, Math.min(WORLD_H - 34, ((e.clientY - r.top) / r.height) * 560 + camY)) };
   });
 
   const STATIONS = [
-    { x: 480, y: 286, r: 86, label: `Open a Nest Pod (${BIRD_IDS.length} birds)`, go: showPods },
+    { x: 680, y: 404, r: 88, label: `Open a Nest Pod (${BIRD_IDS.length} birds)`, go: showPods },
     { x: 144, y: 166, r: 64, label: "Visit the Hedgerow Song Hall", go: () => showHabitat("song") },
-    { x: 820, y: 166, r: 64, label: "Visit the High Raptor Loft", go: () => showHabitat("raptor") },
-    { x: 144, y: 372, r: 64, label: "Visit the Reed & Shore Pool", go: () => showHabitat("water") },
-    { x: 820, y: 372, r: 64, label: "Visit the Sun Canopy Court", go: () => showHabitat("tropic") },
-    { x: 118, y: 272, r: 62, label: "🛁 Preening & Mist Spa", go: () => showSpa("") },
-    { x: 842, y: 272, r: 62, label: "🧭 Skyward Expeditions", go: () => showExpedition("") },
-    { x: 308, y: 484, r: 54, label: "📸 Aviary Photo Studio", go: () => showStudio("") },
-    { x: 652, y: 484, r: 54, label: "🪶 Plumage & Crest Lab", go: () => showPlumage("") },
-    { x: 480, y: 120, r: 56, label: "Rarity Board & Field Codex", go: () => showCodex() },
-    { x: 613, y: 124, r: 48, label: "Watch the Behaviour Theatre", go: showTheatre },
-    { x: 348, y: 124, r: 48, label: "Sing at the Dawn Chorus Stage", go: showChorus },
-    { x: 244, y: 506, r: 44, label: "Scatter a scoop of seed", go: scatterSeed },
-    { x: 480, y: 528, r: 36, label: "Exit Bird House to Kitsune World", go: leave },
+    { x: 1220, y: 166, r: 64, label: "Visit the High Raptor Loft", go: () => showHabitat("raptor") },
+    { x: 144, y: 434, r: 64, label: "Visit the Owlery & Twilight Perch", go: () => showHabitat("owlery") },
+    { x: 1220, y: 434, r: 64, label: "Visit the Macaw & Parrot Vault", go: () => showHabitat("parrots") },
+    { x: 144, y: 576, r: 64, label: "Visit the Reed & Shore Pool", go: () => showHabitat("water") },
+    { x: 1220, y: 576, r: 64, label: "Visit the Sun Canopy Court", go: () => showHabitat("tropic") },
+    { x: 355, y: 272, r: 62, label: "🛁 Preening & Mist Spa", go: () => showSpa("") },
+    { x: 1005, y: 272, r: 62, label: "🧭 Skyward Expeditions", go: () => showExpedition("") },
+    { x: 420, y: 620, r: 54, label: "📸 Aviary Photo Studio", go: () => showStudio("") },
+    { x: 530, y: 620, r: 54, label: "🥚 Brood & Nestling Nursery", go: () => showNursery("") },
+    { x: 830, y: 620, r: 54, label: "🎵 Songbird Vocal Studio", go: () => showVocalStudio("") },
+    { x: 940, y: 620, r: 54, label: "🪶 Plumage & Crest Lab", go: () => showPlumage("") },
+    { x: 680, y: 235, r: 52, label: "🏅 Dawn Aviary Trophy Hall & Journal", go: () => showTrophyJournal("") },
+    { x: 680, y: 120, r: 56, label: "Rarity Board & Field Codex", go: () => showCodex() },
+    { x: 850, y: 124, r: 48, label: "Watch the Behaviour Theatre", go: showTheatre },
+    { x: 510, y: 124, r: 48, label: "Sing at the Dawn Chorus Stage", go: showChorus },
+    { x: 320, y: 710, r: 44, label: "Scatter a scoop of seed", go: scatterSeed },
+    { x: 680, y: 758, r: 38, label: "Exit Bird House to Kitsune World", go: leave },
   ];
 
   function nearby() {
@@ -1011,8 +1140,8 @@ export function enterBirdHouse(o) {
   }
 
   function drawBay(zone, x, y, now) {
-    const w = 170, h = 80, hab = BIRD_HABITATS[zone];
-    const sky = { song: ["#ffd9a0", "#8ab870"], raptor: ["#9ab8e8", "#7a5a44"], water: ["#bfeaf4", "#2f8ab0"], tropic: ["#7fe0b0", "#145a3a"] }[zone];
+    const w = 170, h = 80, hab = BIRD_HABITATS[zone] || EXTRA_BAYS[zone];
+    const sky = { song: ["#ffd9a0", "#8ab870"], raptor: ["#9ab8e8", "#7a5a44"], owlery: ["#3f3569", "#1d1a38"], parrots: ["#7be0c0", "#1b6b4d"], water: ["#bfeaf4", "#2f8ab0"], tropic: ["#7fe0b0", "#145a3a"] }[zone];
     const grd = g.createLinearGradient(x, y, x, y + h);
     grd.addColorStop(0, sky[0]);
     grd.addColorStop(1, sky[1]);
@@ -1052,8 +1181,8 @@ export function enterBirdHouse(o) {
   function drawRoom(now) {
     // Dawn sky behind the arched windows
     g.fillStyle = "#4a3a6a";
-    g.fillRect(0, 0, 960, 88);
-    for (let wx = 44; wx < 920; wx += 112) {
+    g.fillRect(0, 0, WORLD_W, 88);
+    for (let wx = 44; wx < WORLD_W - 40; wx += 112) {
       const sky = g.createLinearGradient(0, 8, 0, 66);
       sky.addColorStop(0, "#8ab4f0");
       sky.addColorStop(1, "#ffc890");
@@ -1070,8 +1199,8 @@ export function enterBirdHouse(o) {
     // Birds crossing the dawn outside
     g.strokeStyle = "#3a2c52";
     g.lineWidth = 1.6;
-    for (let i = 0; i < 6; i++) {
-      const bx = ((now / 28 + i * 173) % 1040) - 40, by = 20 + (i % 3) * 10 + Math.sin(now / 500 + i) * 3, flap = Math.sin(now / 110 + i) * 3;
+    for (let i = 0; i < 8; i++) {
+      const bx = ((now / 28 + i * 173) % (WORLD_W + 80)) - 40, by = 20 + (i % 3) * 10 + Math.sin(now / 500 + i) * 3, flap = Math.sin(now / 110 + i) * 3;
       g.beginPath();
       g.moveTo(bx - 6, by - flap);
       g.quadraticCurveTo(bx - 2, by - 2, bx, by);
@@ -1080,11 +1209,11 @@ export function enterBirdHouse(o) {
     }
     // Herringbone timber floor
     g.fillStyle = "#e8d0a8";
-    g.fillRect(0, 88, 960, 472);
+    g.fillRect(0, 88, WORLD_W, WORLD_H - 88);
     g.strokeStyle = "rgba(150,106,62,.22)";
     g.lineWidth = 2;
-    for (let ty = 96; ty < 570; ty += 22) {
-      for (let tx = (ty / 22) % 2 ? 0 : 22; tx < 980; tx += 44) {
+    for (let ty = 96; ty < WORLD_H + 10; ty += 22) {
+      for (let tx = (ty / 22) % 2 ? 0 : 22; tx < WORLD_W + 20; tx += 44) {
         g.beginPath();
         g.moveTo(tx, ty);
         g.lineTo(tx + 22, ty + 11);
@@ -1093,32 +1222,32 @@ export function enterBirdHouse(o) {
       }
     }
     // Morning light shafts
-    g.fillStyle = "rgba(255,236,180,.26)";
-    for (const sx of [180, 480, 780]) {
+    g.fillStyle = "rgba(255,236,180,.22)";
+    for (const sx of [220, 680, 1140]) {
       g.beginPath();
-      g.moveTo(sx - 48, 88);
-      g.lineTo(sx + 48, 88);
-      g.lineTo(sx + 116, 544);
-      g.lineTo(sx, 544);
+      g.moveTo(sx - 56, 88);
+      g.lineTo(sx + 56, 88);
+      g.lineTo(sx + 145, WORLD_H - 16);
+      g.lineTo(sx - 12, WORLD_H - 16);
       g.closePath();
       g.fill();
     }
     // Central rug and woven Nest Pod rotunda
     g.fillStyle = "#7a3a52";
     g.beginPath();
-    g.ellipse(480, 286, 138, 92, 0, 0, 7);
+    g.ellipse(680, 404, 165, 110, 0, 0, 7);
     g.fill();
     g.strokeStyle = "#ffd27a";
     g.lineWidth = 3;
     g.stroke();
     g.fillStyle = "#6a4426";
     g.beginPath();
-    g.ellipse(480, 294, 46, 26, 0, 0, 7);
+    g.ellipse(680, 412, 46, 26, 0, 0, 7);
     g.fill();
     g.strokeStyle = "#c89a54";
     g.lineWidth = 2;
-    for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(480, 294, 42 - i * 3, 22 - i * 2, (i - 2) * 0.09, 0, 7); g.stroke(); }
-    [["#7fe8ff", 456, 284], ["#ffd84d", 480, 272], ["#ff84c8", 504, 284]].forEach(([col, ex, ey], i) => {
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(680, 412, 42 - i * 3, 22 - i * 2, (i - 2) * 0.09, 0, 7); g.stroke(); }
+    [["#7fe8ff", 656, 402], ["#ffd84d", 680, 390], ["#ff84c8", 704, 402]].forEach(([col, ex, ey], i) => {
       const wob = Math.sin(now / 420 + i * 2) * 0.12;
       g.save();
       g.translate(ex, ey + 8);
@@ -1140,27 +1269,34 @@ export function enterBirdHouse(o) {
       g.restore();
     });
     // Counter, theatre and chorus stage
-    pill(422, 72, 116, 32, "#6c482c", "#ffd27a");
-    label("📋 ODDS & CODEX", 480, 92);
-    pill(310, 76, 76, 28, "#4a3a78", "#e0a23a");
-    label("🎶 CHORUS", 348, 94);
-    pill(574, 76, 78, 28, "#6a2a40", "#ffd84d");
-    label("🎭 THEATRE", 613, 94);
-    // West Wing Preening Spa & East Wing Skyward Expeditions
-    pill(46, 240, 88, 64, "#275a6b", "#7fe8ff", 10);
-    label("🛁 MIST SPA", 90, 276, "#d9f7ff");
-    pill(826, 240, 88, 64, "#3e3a6d", "#ffd84d", 10);
-    label("🧭 EXPEDITIONS", 870, 276, "#ffe896");
-    // South-West Photo Studio & South-East Plumage Lab
-    pill(260, 470, 96, 34, "#483354", "#ffd27a", 8);
-    label("📸 STUDIO", 308, 491);
-    pill(604, 470, 96, 34, "#3b2852", "#c583ff", 8);
-    label("🪶 PLUMAGE", 652, 491, "#f2dcff");
+    pill(622, 72, 116, 32, "#6c482c", "#ffd27a");
+    label("📋 ODDS & CODEX", 680, 92);
+    pill(472, 76, 76, 28, "#4a3a78", "#e0a23a");
+    label("🎶 CHORUS", 510, 94);
+    pill(811, 76, 78, 28, "#6a2a40", "#ffd84d");
+    label("🎭 THEATRE", 850, 94);
+    // West Wing Mist Spa & East Wing Skyward Expeditions
+    pill(310, 240, 90, 64, "#275a6b", "#7fe8ff", 10);
+    label("🛁 MIST SPA", 355, 276, "#d9f7ff");
+    pill(960, 240, 90, 64, "#3e3a6d", "#ffd84d", 10);
+    label("🧭 EXPEDITIONS", 1005, 276, "#ffe896");
+    // Trophy Hall & Field Journal Plinth
+    pill(632, 218, 96, 34, "#5c431f", "#ffd84d", 8);
+    label("🏅 JOURNAL", 680, 239, "#fff2ba");
+    // South Stations: Studio, Nursery, Vocal Studio, Plumage Lab
+    pill(372, 604, 96, 34, "#483354", "#ffd27a", 8);
+    label("📸 STUDIO", 420, 625);
+    pill(482, 604, 96, 34, "#5e3e24", "#ffd84d", 8);
+    label("🥚 NURSERY", 530, 625, "#fff3cc");
+    pill(782, 604, 96, 34, "#1f4b57", "#7fe8ff", 8);
+    label("🎵 VOCAL", 830, 625, "#d9f8ff");
+    pill(892, 604, 96, 34, "#3b2852", "#c583ff", 8);
+    label("🪶 PLUMAGE", 940, 625, "#f2dcff");
     // Seed bin
-    pill(222, 494, 44, 24, "#8a5a32", "#ffd27a");
-    label("🌻 SEED", 244, 510, "#fff", "700 9px system-ui");
+    pill(298, 698, 44, 24, "#8a5a32", "#ffd27a");
+    label("🌻 SEED", 320, 714, "#fff", "700 9px system-ui");
     // Hanging perches
-    for (const [hx, hy] of [[320, 180], [640, 180], [330, 390], [630, 390]]) {
+    for (const [hx, hy] of [[460, 190], [900, 190], [460, 520], [900, 520]]) {
       const sway = Math.sin(now / 900 + hx) * 3;
       g.strokeStyle = "rgba(90,60,40,.55)";
       g.lineWidth = 1.5;
@@ -1174,8 +1310,8 @@ export function enterBirdHouse(o) {
     }
     for (const [zone, bx, by] of BAYS) drawBay(zone, bx, by, now);
     // Exit mat
-    pill(444, 524, 72, 24, "#8a3632", "#ffd27a", 0);
-    label("EXIT", 480, 540);
+    pill(644, 754, 72, 24, "#8a3632", "#ffd27a", 0);
+    label("EXIT", 680, 770);
   }
 
   function moveBirds(dt, moving) {
@@ -1270,6 +1406,13 @@ export function enterBirdHouse(o) {
       if (seeds && (seeds.life -= dt) <= 0) seeds = null;
     }
 
+    const targetCamX = Math.max(0, Math.min(WORLD_W - 960, px - 480));
+    const targetCamY = Math.max(0, Math.min(WORLD_H - 560, py - 280));
+    camX += (targetCamX - camX) * Math.min(1, dt * 10);
+    camY += (targetCamY - camY) * Math.min(1, dt * 10);
+    g.save();
+    g.translate(-camX, -camY);
+
     drawRoom(now);
     if (seeds) {
       g.globalAlpha = Math.min(1, seeds.life);
@@ -1294,6 +1437,21 @@ export function enterBirdHouse(o) {
       }
     }
     g.globalAlpha = 1;
+    g.restore();
+
+    // Mini-Map HUD (top-right corner of viewport)
+    const mx = 830, my = 12, mw = 118, mh = 68;
+    g.fillStyle = "rgba(22,18,38,.82)";
+    g.beginPath(); g.roundRect(mx, my, mw, mh, 8); g.fill();
+    g.strokeStyle = "rgba(242,198,82,.65)"; g.lineWidth = 1.5; g.stroke();
+    for (const [x0, y0, x1, y1] of OBSTACLES) {
+      g.fillStyle = "rgba(242,198,82,.35)";
+      g.fillRect(mx + (x0 / WORLD_W) * mw, my + (y0 / WORLD_H) * mh, Math.max(3, ((x1 - x0) / WORLD_W) * mw), Math.max(3, ((y1 - y0) / WORLD_H) * mh));
+    }
+    g.fillStyle = "#7fe8ff";
+    g.beginPath();
+    g.arc(mx + (px / WORLD_W) * mw, my + (py / WORLD_H) * mh, 3.2, 0, Math.PI * 2);
+    g.fill();
 
     const hit = modalEl.hidden ? nearby() : null;
     const lbl = hit ? hit.label : "";

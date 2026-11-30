@@ -1,6 +1,6 @@
 // Kitsune offline support. The app shell is cached on install; pages and
 // API answers you've already opened keep working without a connection.
-const VERSION = "kitsune-v417";
+const VERSION = "kitsune-v423";
 const SHELL = [
   "/js/world/blackwood-stars.js", "/js/world/blackwood-grafting.js",
   "/js/world/blackwood-clubs.js", "/js/world/blackwood-radio.js", "/js/world/blackwood-archive.js",
@@ -16,7 +16,7 @@ const VN_PAINTINGS = [
   "morning-cove", "woodland-glade", "emerald-hall", "fluorescent-corridor",
 ]
   .map((name) => `/originals/vn-art/${name}.jpg`);
-const SERIES_LOGOS = ["the-vow-auditor","call-sheet-zero","undertone","the-night-bridge","breakwater-rooms","blackwood-university","incarnate","madison-nomad","calypso","moon-repair-club","paper-dragon-post","saltwind-kitchen"].map((name)=>`/originals/series-logos/${name}.png`);
+const SERIES_LOGOS = ["vow-auditor","call-sheet-zero","undertone","night-bridge","breakwater-rooms","blackwood-university","incarnate","madison-nomad","calypso","moon-repair-club","paper-dragon-post","saltwind-kitchen","rain-appeal","dead-letter-lease","last-save-lunch","borrowed-hours","low-water-cinema","hollow-pine-post","lake-library","every-door-at-once","backrooms","cinderbell","bureau","dreadco"].map((name)=>`/originals/series-logos/${name}.png`);
 const FEATURE_LOGOS = [
   "world", "novels", "originals", "wiki", "library", "studio",
   "books", "comics", "discover", "den", "atlas", "winterfest",
