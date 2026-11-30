@@ -51,14 +51,18 @@ export function enterReptileHouse(o) {
           <button type="button" class="btn btn-sm" id="rh-talent-btn">🎪 Show</button>
           <button type="button" class="btn btn-sm" id="rh-playdate-btn">🎀 Playdate</button>
           <button type="button" class="btn btn-sm" id="rh-wheel-btn">🎡 Wheel</button>
+          <button type="button" class="btn btn-sm" id="rh-bask-btn">☀️ Basking</button>
+          <button type="button" class="btn btn-sm" id="rh-exp-btn">🧭 Expedition</button>
+          <button type="button" class="btn btn-sm" id="rh-studio-btn">📸 Studio</button>
+          <button type="button" class="btn btn-sm" id="rh-morph-btn">🧬 Morph Lab</button>
           <button type="button" class="btn btn-sm" id="rh-mastery-btn">🏆 Mastery</button>
           <button type="button" class="btn btn-sm" id="rh-beh-btn">🍂 Behaviours &amp; Leaf Hunt</button>
           <button type="button" class="btn btn-sm" id="rh-codex-btn">Odds &amp; ${REPTILE_IDS.length} Codex</button>
           <button type="button" class="btn btn-sm" id="rh-out">Exit (Esc)</button>
         </div>
       </div>
-      <div style="position:relative;width:100%;max-width:820px;aspect-ratio:760/460">
-        <canvas id="rh-cv" width="760" height="460" aria-label="Inside Sunscale Reptile House" style="width:100%;height:100%;border-radius:14px;border:2px solid #9be36d;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#f4e6cf;cursor:pointer;display:block"></canvas>
+      <div style="position:relative;width:100%;max-width:960px;aspect-ratio:960/560">
+        <canvas id="rh-cv" width="960" height="560" aria-label="Inside Sunscale Reptile House" style="width:100%;height:100%;border-radius:14px;border:2px solid #9be36d;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#f4e6cf;cursor:pointer;display:block"></canvas>
         <div id="rh-modal" role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(16,24,20,.96);border:2px solid #8ad876;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
       <div id="rh-prompt" style="margin-top:8px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap"></div>
@@ -71,7 +75,7 @@ export function enterReptileHouse(o) {
   const promptEl = box.querySelector("#rh-prompt");
   const modalEl = box.querySelector("#rh-modal");
 
-  let px = 380, py = 398, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
+  let px = 480, py = 478, dir = "up", step = 0, alive = true, raf = 0, last = performance.now();
   let walkTarget = null;
   const keys = new Set();
   const sparks = [];
@@ -125,15 +129,15 @@ export function enterReptileHouse(o) {
     }
     roamers = list.map((id, i) => {
       const ang = (i / list.length) * Math.PI * 2;
-      const rx = 380 + Math.cos(ang) * 105;
-      const ry = 232 + Math.sin(ang) * 70;
+      const rx = 480 + Math.cos(ang) * 145;
+      const ry = 286 + Math.sin(ang) * 90;
       sprite(id);
       if (SIGNATURE_BEHAVIOURS[id]) sprite(id, "happy", "signature");
       return {
         id,
         owned: owned.includes(id),
-        x: Math.max(230, Math.min(530, rx)),
-        y: Math.max(150, Math.min(350, ry)),
+        x: Math.max(260, Math.min(700, rx)),
+        y: Math.max(150, Math.min(445, ry)),
         vx: (i % 2 ? 1 : -1) * (16 + (i % 3) * 5),
         vy: ((i + 1) % 2 ? 1 : -1) * (11 + (i % 4) * 3),
         pause: 0.4 * (i % 3),
@@ -162,16 +166,18 @@ export function enterReptileHouse(o) {
 
   // Solid interior obstacles [x0, y0, x1, y1]
   const OBSTACLES = [
-    [54, 72, 224, 152],   // Top-left Mesa terrarium
-    [536, 72, 706, 152],  // Top-right Canopy terrarium
-    [54, 286, 224, 366],  // Bottom-left Lagoon terrarium
-    [536, 286, 706, 366], // Bottom-right Outback terrarium
-    [340, 198, 420, 260], // Central Terrarium Pod rotunda plinth
-    [322, 68, 438, 108],  // Keeper counter
+    [54, 72, 234, 152],   // Top-left Mesa terrarium
+    [726, 72, 906, 152],  // Top-right Canopy terrarium
+    [54, 376, 234, 456],  // Bottom-left Lagoon terrarium
+    [726, 376, 906, 456], // Bottom-right Outback terrarium
+    [438, 252, 522, 314], // Central Terrarium Pod rotunda plinth
+    [422, 68, 538, 108],  // Keeper counter
+    [46, 240, 134, 304],  // West Wing: Basking Solarium
+    [826, 240, 914, 304], // East Wing: Expedition Board
   ];
 
   const isSolidPt = (x, y) => {
-    if (x < 40 || x > 720 || y < 104 || y > 432) return true;
+    if (x < 40 || x > 920 || y < 104 || y > 532) return true;
     return OBSTACLES.some(([x0, y0, x1, y1]) => x > x0 - 10 && x < x1 + 10 && y > y0 - 8 && y < y1 + 8);
   };
 
@@ -1110,10 +1116,217 @@ export function enterReptileHouse(o) {
         } else {
           const res = rollReptilePod(XAdapter);
           msg = `🥚 Jackpot! ${res.sp[1]} (${res.dupe ? "+60 XP!" : "New reptile!"})`;
-          addBurst(380, 224, "#9be36d", 65);
+          addBurst(480, 286, "#9be36d", 65);
         }
         save(); saveXmas(); refreshHeader(); rebuildRoamers(); hud?.(); ping?.("done");
         showWheel(msg);
+      };
+    });
+  }
+
+  function showBasking(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    if (sc.baskDay !== today()) { sc.baskDay = today(); sc.basksToday = 0; }
+    const left = Math.max(0, 3 - (sc.basksToday || 0));
+    const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#ffd84d">☀️ UV-B Basking Solarium</h3><button type="button" class="btn btn-sm" id="rh-bclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Warm a reptile under the full-spectrum sunlamp! (${left}/3 sessions left today · +15 mon, +10 Bells &amp; +30 XP · Total Basks: ${sc.basksTotal || 0})</p>
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px">
+        ${pool.slice(0, 24).map((r) => `<div style="padding:8px;border-radius:10px;border:1px solid rgba(255,216,77,.25);background:rgba(255,216,77,.07);text-align:center">
+          <div>${petSvg(r.id, 1, "happy", { size: 58 })}</div>
+          <strong style="font-size:12.5px;display:block">${esc(r.p?.name || r.sp[1])}</strong>
+          <button type="button" class="btn btn-sm btn-accent" data-bask="${r.id}" style="margin-top:6px" ${left ? "" : "disabled"}>☀️ Bask</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelector("#rh-bclose").onclick = closeModal;
+      el.querySelectorAll("[data-bask]").forEach((b) => (b.onclick = () => {
+        if ((sc.basksToday || 0) >= 3) return;
+        const pid = b.dataset.bask, sp = species(pid);
+        if (!sp) return;
+        sc.basksToday = (sc.basksToday || 0) + 1;
+        sc.basksTotal = (sc.basksTotal || 0) + 1;
+        s.mon += 15; x.bells = (x.bells || 0) + 10;
+        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 30; x.pets[pid].joy = 100; }
+        else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 30; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(90, 272, "#ffd84d", 48);
+        showBasking(`☀️ ${esc(sp[1])} soaked up golden UV-B warmth! +15 mon, +10 Snowbells & +30 XP!`);
+      }));
+    });
+  }
+
+  let expTimer = null;
+  function showExpedition(lastMsg = "") {
+    if (expTimer) { clearInterval(expTimer); expTimer = null; }
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    const TIERS = {
+      mesa:     { label: "🏜️ Mesa Trek", sec: 15, mon: 14, bells: 8, xp: 15, fossil: 0 },
+      canopy:   { label: "🌿 Canopy Survey", sec: 45, mon: 32, bells: 18, xp: 35, fossil: 0 },
+      mangrove: { label: "🐊 Mangrove Deep Dive", sec: 90, mon: 65, bells: 35, xp: 75, fossil: 1 },
+    };
+    const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const choices = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    if (sc.exp && TIERS[sc.exp.tier]) {
+      const t = TIERS[sc.exp.tier], sp = species(sc.exp.pid);
+      const leftMs = Math.max(0, sc.exp.endAt - Date.now());
+      const pct = Math.min(100, Math.round(((t.sec * 1000 - leftMs) / (t.sec * 1000)) * 100));
+      const ready = leftMs <= 0;
+      openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🧭 Herp Expedition · ${t.label}</h3><button type="button" class="btn btn-sm" id="rh-eclose">Close</button></div>
+        <div style="text-align:center;padding:10px 0">
+          <div>${petSvg(sc.exp.pid, 2, ready ? "love" : "happy", { size: 96 })}</div>
+          <strong style="font-size:15px;display:block;margin:6px 0">${esc(sp?.[1] || "Explorer")}</strong>
+          <div style="max-width:340px;margin:8px auto;height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">
+            <div id="rh-exp-bar" style="height:100%;width:${pct}%;background:linear-gradient(90deg,#9be36d,#ffd84d);transition:width .3s"></div>
+          </div>
+          <div id="rh-exp-eta" class="muted" style="font-size:13px;margin-bottom:12px">${ready ? "Expedition complete! Ready to claim." : `${Math.ceil(leftMs / 1000)}s remaining…`}</div>
+          ${ready
+            ? `<button type="button" class="btn btn-accent" id="rh-exp-claim">🎁 Claim (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.fossil ? ", +1 Amber Fossil" : ""})</button>`
+            : `<button type="button" class="btn btn-sm" id="rh-exp-rush" ${(s.mon || 0) >= 10 ? "" : "disabled"}>⚡ Rush Finish · 10 mon</button>`}
+        </div>`, (el) => {
+        el.querySelector("#rh-eclose").onclick = () => { if (expTimer) { clearInterval(expTimer); expTimer = null; } closeModal(); };
+        const claimBtn = el.querySelector("#rh-exp-claim"), rushBtn = el.querySelector("#rh-exp-rush");
+        if (claimBtn) claimBtn.onclick = () => {
+          s.mon += t.mon; x.bells = (x.bells || 0) + t.bells;
+          if (t.fossil) sc.fossils = (sc.fossils || 0) + t.fossil;
+          if (x.pets?.[sc.exp.pid]) { x.pets[sc.exp.pid].xp = (x.pets[sc.exp.pid].xp || 0) + t.xp; x.pets[sc.exp.pid].joy = 100; }
+          else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
+          sc.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(870, 272, "#9be36d", 55);
+          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.fossil ? ", +1 Amber Fossil!" : "!"}`);
+        };
+        if (rushBtn) rushBtn.onclick = () => {
+          if ((s.mon || 0) < 10 || !sc.exp) return;
+          s.mon -= 10; sc.exp.endAt = Date.now(); save(); refreshHeader(); showExpedition();
+        };
+        if (!ready) {
+          expTimer = setInterval(() => {
+            if (!el.isConnected || !sc.exp) { clearInterval(expTimer); expTimer = null; return; }
+            const rem = Math.max(0, sc.exp.endAt - Date.now());
+            const bar = el.querySelector("#rh-exp-bar"), eta = el.querySelector("#rh-exp-eta");
+            if (bar) bar.style.width = `${Math.min(100, Math.round(((t.sec * 1000 - rem) / (t.sec * 1000)) * 100))}%`;
+            if (eta) eta.textContent = rem <= 0 ? "Expedition complete! Ready to claim." : `${Math.ceil(rem / 1000)}s remaining…`;
+            if (rem <= 0) { clearInterval(expTimer); expTimer = null; showExpedition(); }
+          }, 500);
+        }
+      });
+      return;
+    }
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🧭 Sunscale Herp Expeditions</h3><button type="button" class="btn btn-sm" id="rh-eclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Dispatch a reptile to gather mon, Snowbells &amp; Amber Fossils! (Amber Fossils: ${sc.fossils || 0})</p>
+      ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(155,227,109,.14);border:1px solid #9be36d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="margin-bottom:10px"><label style="font-size:13px">Explorer: <select id="rh-exp-pet" style="margin-left:6px;padding:4px 8px;border-radius:8px;background:#14201a;color:#fff;border:1px solid rgba(255,255,255,.25)">${choices.map((r) => `<option value="${r.id}">${esc(r.p?.name || r.sp[1])}</option>`).join("")}</select></label></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px">
+        ${Object.entries(TIERS).map(([k, t]) => `<div style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
+          <strong style="display:block;font-size:14px">${t.label}</strong>
+          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.fossil ? " · +1 Fossil" : ""}</div>
+          <button type="button" class="btn btn-sm btn-accent" data-rhe="${k}" style="margin-top:6px">Send Out</button>
+        </div>`).join("")}
+      </div>`, (el) => {
+      el.querySelector("#rh-eclose").onclick = closeModal;
+      el.querySelectorAll("[data-rhe]").forEach((b) => (b.onclick = () => {
+        const tier = b.dataset.rhe, pid = el.querySelector("#rh-exp-pet").value;
+        if (!TIERS[tier] || !pid) return;
+        sc.exp = { pid, tier, endAt: Date.now() + TIERS[tier].sec * 1000 };
+        saveXmas(); ping?.("tap"); showExpedition();
+      }));
+    });
+  }
+
+  function showStudio(selId = "", bgKey = "mesa", pose = "happy", lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
+    const pool = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
+    const pid = selId && pool.some((r) => r.id === selId) ? selId : pool[0]?.id;
+    const sp = species(pid);
+    const BGS = {
+      mesa:     { name: "🏜️ Mesa Sunset", grad: "linear-gradient(135deg,#8d3b1e,#e38c39)" },
+      canopy:   { name: "🌿 Emerald Canopy", grad: "linear-gradient(135deg,#194d33,#4cb872)" },
+      mangrove: { name: "🐊 Mangrove Mist", grad: "linear-gradient(135deg,#173f4d,#439bb0)" },
+      outback:  { name: "🪨 Outback Red Rock", grad: "linear-gradient(135deg,#662619,#cc5b33)" },
+    };
+    const bg = BGS[bgKey] || BGS.mesa;
+    const bonusReady = sc.photoDay !== today();
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">📸 Sunscale Photo Studio</h3><button type="button" class="btn btn-sm" id="rh-sclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Snap a botanical conservatory postcard! (Postcards saved: ${sc.postcards || 0}${bonusReady ? " · Daily snap bonus: +15 mon & +10 Bells!" : ""})</p>
+      ${lastMsg ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(155,227,109,.14);border:1px solid #9be36d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <select id="rh-st-pet" style="padding:4px 8px;border-radius:8px;background:#14201a;color:#fff;border:1px solid rgba(255,255,255,.25)">${pool.map((r) => `<option value="${r.id}" ${r.id === pid ? "selected" : ""}>${esc(r.p?.name || r.sp[1])}</option>`).join("")}</select>
+        <select id="rh-st-bg" style="padding:4px 8px;border-radius:8px;background:#14201a;color:#fff;border:1px solid rgba(255,255,255,.25)">${Object.entries(BGS).map(([k, v]) => `<option value="${k}" ${k === bgKey ? "selected" : ""}>${v.name}</option>`).join("")}</select>
+        <select id="rh-st-pose" style="padding:4px 8px;border-radius:8px;background:#14201a;color:#fff;border:1px solid rgba(255,255,255,.25)">
+          <option value="happy" ${pose === "happy" ? "selected" : ""}>😊 Happy</option>
+          <option value="love" ${pose === "love" ? "selected" : ""}>💖 Adored</option>
+          <option value="signature" ${pose === "signature" ? "selected" : ""}>✨ Signature</option>
+        </select>
+      </div>
+      <div style="padding:18px;border-radius:14px;background:${bg.grad};border:2px solid #ffd27a;text-align:center;margin-bottom:12px">
+        <div>${petSvg(pid, 2, pose, { size: 112 })}</div>
+        <div style="font-weight:800;font-size:15px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);margin-top:6px">Greetings from Sunscale! — ${esc(sp?.[1] || "")}</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.85)">${bg.name}</div>
+      </div>
+      <div style="text-align:center"><button type="button" class="btn btn-accent" id="rh-st-snap">📸 Snap Postcard</button></div>`, (el) => {
+      el.querySelector("#rh-sclose").onclick = closeModal;
+      const sync = () => showStudio(el.querySelector("#rh-st-pet").value, el.querySelector("#rh-st-bg").value, el.querySelector("#rh-st-pose").value);
+      el.querySelector("#rh-st-pet").onchange = sync;
+      el.querySelector("#rh-st-bg").onchange = sync;
+      el.querySelector("#rh-st-pose").onchange = sync;
+      el.querySelector("#rh-st-snap").onclick = () => {
+        sc.postcards = (sc.postcards || 0) + 1;
+        let msg = `📸 Saved postcard #${sc.postcards} of ${esc(sp?.[1] || "reptile")}!`;
+        if (sc.photoDay !== today()) {
+          sc.photoDay = today(); s.mon += 15; x.bells = (x.bells || 0) + 10;
+          msg += " (+15 mon & +10 Snowbells!)";
+        }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(308, 480, "#ffd27a", 45);
+        showStudio(pid, bgKey, pose, msg);
+      };
+    });
+  }
+
+  function showMorphLab(lastMsg = "") {
+    const x = xs();
+    if (!x) return toast("Loading reptile data...");
+    const sc = ensureSanctuary(x);
+    const MORPHS = [
+      ["fwchypo", "Hypomelanistic FWC", "Reduced black pigment; warm caramel saddles."],
+      ["fwcsuperhypo", "Super Hypo FWC", "Homozygous hypo; bright amber & cream bands."],
+      ["fwctruehypo", "True Hypo FWC", "Clean translucent scales & ruby-amber eyes."],
+      ["fwclavender", "Lavender FWC", "Cool lilac-grey ground with soft violet markings."],
+      ["fwcpatternless", "Patternless Lavender FWC", "Ultra-rare solid lavender shimmer with zero pattern."],
+      ["blackdragon", "Black Dragon (Water Monitor)", "Melanistic obsidian scales across every crest."],
+      ["bluepitviper", "Blue Island Pit Viper", "Cyan-blue Komodo island morph with gold iris."],
+      ["eyelashviper", "Golden Eyelash Viper", "Oropel sunlit yellow phase with horned scales."],
+    ];
+    const studyReady = sc.morphDay !== today();
+    const ownedMorphs = MORPHS.filter(([id]) => !!x.pets?.[id]).length;
+    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#c583ff">🧬 Genetics &amp; Morph Lab</h3><button type="button" class="btn btn-sm" id="rh-mclose">Close</button></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Rare Color Morphs Discovered: <strong>${ownedMorphs}/${MORPHS.length}</strong> · Run a daily genetic scan for +12 mon &amp; +20 Active XP!</p>
+      ${lastMsg ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(197,131,255,.16);border:1px solid #c583ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:12px">
+        ${MORPHS.map(([id, title, note]) => {
+          const got = !!x.pets?.[id];
+          return `<div style="padding:9px;border-radius:10px;border:1px solid ${got ? "#c583ff" : "rgba(255,255,255,.14)"};background:${got ? "rgba(197,131,255,.1)" : "rgba(255,255,255,.04)"}">
+            <div style="display:flex;align-items:center;gap:8px">
+              ${petSvg(id, 1, "happy", { size: 46 })}
+              <div><strong style="font-size:12.5px">${title}</strong><div style="font-size:11px;color:${got ? "#9effa8" : "#aaa"}">${got ? "In Collection ✓" : "Undiscovered"}</div></div>
+            </div>
+            <p class="muted" style="font-size:11.5px;margin:6px 0 0">${note}</p>
+          </div>`;
+        }).join("")}
+      </div>
+      <div style="text-align:center"><button type="button" class="btn btn-accent" id="rh-morph-scan" ${studyReady ? "" : "disabled"}>${studyReady ? "🧬 Run Daily Morph Scan (+12 mon, +20 XP)" : "Daily Morph Scan Complete ✓"}</button></div>`, (el) => {
+      el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelector("#rh-morph-scan").onclick = () => {
+        if (sc.morphDay === today()) return;
+        sc.morphDay = today(); s.mon += 12;
+        if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 20; x.pets[x.active].joy = 100; }
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(652, 480, "#c583ff", 50);
+        showMorphLab("🧬 Morph scan logged! +12 mon & +20 Active XP!");
       };
     });
   }
@@ -1126,27 +1339,35 @@ export function enterReptileHouse(o) {
   box.querySelector("#rh-talent-btn").onclick = showTalent;
   box.querySelector("#rh-playdate-btn").onclick = showPlaydate;
   box.querySelector("#rh-wheel-btn").onclick = () => showWheel("");
+  box.querySelector("#rh-bask-btn").onclick = () => showBasking("");
+  box.querySelector("#rh-exp-btn").onclick = () => showExpedition("");
+  box.querySelector("#rh-studio-btn").onclick = () => showStudio("");
+  box.querySelector("#rh-morph-btn").onclick = () => showMorphLab("");
   box.querySelector("#rh-mastery-btn").onclick = showMastery;
   box.querySelector("#rh-beh-btn").onclick = () => showBehaviourModal("showcase");
 
   cv.addEventListener("pointerdown", (e) => {
     if (!modalEl.hidden) return;
     const rect = cv.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 760;
-    const y = ((e.clientY - rect.top) / rect.height) * 460;
-    walkTarget = { x: Math.max(46, Math.min(714, x)), y: Math.max(112, Math.min(426, y)) };
+    const x = ((e.clientX - rect.left) / rect.width) * 960;
+    const y = ((e.clientY - rect.top) / rect.height) * 560;
+    walkTarget = { x: Math.max(46, Math.min(914, x)), y: Math.max(112, Math.min(526, y)) };
   });
 
   const STATIONS = [
-    { id: "pods", x: 380, y: 232, r: 84, label: `Hatch Terrarium Egg Pod (${REPTILE_IDS.length} Reptiles)`, go: showPodMenu },
-    { id: "mesa", x: 140, y: 158, r: 62, label: "Inspect Arid Basking Mesa", go: () => showHabitatModal("mesa") },
-    { id: "canopy", x: 620, y: 158, r: 62, label: "Inspect Emerald Canopy Atrium", go: () => showHabitatModal("canopy") },
-    { id: "lagoon", x: 140, y: 280, r: 62, label: "Inspect Sunlit Mangrove Lagoon", go: () => showHabitatModal("lagoon") },
-    { id: "outback", x: 620, y: 280, r: 62, label: "Inspect Outback Varanid Pavilion", go: () => showHabitatModal("outback") },
-    { id: "keeper", x: 380, y: 120, r: 54, label: `Rarity Odds Board & ${REPTILE_IDS.length}-Species Codex`, go: () => showCodex() },
-    { id: "leafhunt", x: 497, y: 124, r: 46, label: "🍂 Spot the Leaf-Tailed Gecko & Behaviours", go: () => showBehaviourModal("hunt") },
-    { id: "cricket", x: 266, y: 124, r: 46, label: "Play Cricket Catch Feeder Table", go: showCricketModal },
-    { id: "door", x: 380, y: 428, r: 34, label: "Exit Sunscale Reptile House", go: leave },
+    { id: "pods", x: 480, y: 286, r: 88, label: `Hatch Terrarium Egg Pod (${REPTILE_IDS.length} Reptiles)`, go: showPodMenu },
+    { id: "mesa", x: 144, y: 166, r: 64, label: "Inspect Arid Basking Mesa", go: () => showHabitatModal("mesa") },
+    { id: "canopy", x: 816, y: 166, r: 64, label: "Inspect Emerald Canopy Atrium", go: () => showHabitatModal("canopy") },
+    { id: "lagoon", x: 144, y: 372, r: 64, label: "Inspect Sunlit Mangrove Lagoon", go: () => showHabitatModal("lagoon") },
+    { id: "outback", x: 816, y: 372, r: 64, label: "Inspect Outback Varanid Pavilion", go: () => showHabitatModal("outback") },
+    { id: "bask", x: 118, y: 272, r: 62, label: "☀️ UV-B Basking Solarium", go: () => showBasking("") },
+    { id: "exp", x: 842, y: 272, r: 62, label: "🧭 Herp Expeditions Board", go: () => showExpedition("") },
+    { id: "studio", x: 308, y: 484, r: 54, label: "📸 Reptile Photo Studio", go: () => showStudio("") },
+    { id: "morph", x: 652, y: 484, r: 54, label: "🧬 Genetics & Morph Lab", go: () => showMorphLab("") },
+    { id: "keeper", x: 480, y: 120, r: 56, label: `Rarity Odds Board & ${REPTILE_IDS.length}-Species Codex`, go: () => showCodex() },
+    { id: "leafhunt", x: 613, y: 124, r: 48, label: "🍂 Spot the Leaf-Tailed Gecko & Behaviours", go: () => showBehaviourModal("hunt") },
+    { id: "cricket", x: 348, y: 124, r: 48, label: "Play Cricket Catch Feeder Table", go: showCricketModal },
+    { id: "door", x: 480, y: 528, r: 36, label: "Exit Sunscale Reptile House", go: leave },
   ];
 
   function nearbyTarget() {
@@ -1363,12 +1584,12 @@ export function enterReptileHouse(o) {
         if (rm.pause <= 0) {
           const nx = rm.x + rm.vx * dt;
           const ny = rm.y + rm.vy * dt;
-          if (nx < 230 || nx > 530 || isSolidPt(nx, rm.y)) {
+          if (nx < 260 || nx > 700 || isSolidPt(nx, rm.y)) {
             rm.vx = -rm.vx;
           } else {
             rm.x = nx;
           }
-          if (ny < 145 || ny > 375 || isSolidPt(rm.x, ny)) {
+          if (ny < 145 || ny > 445 || isSolidPt(rm.x, ny)) {
             rm.vy = -rm.vy;
           } else {
             rm.y = ny;
@@ -1396,13 +1617,13 @@ export function enterReptileHouse(o) {
 
     // 1. Bright Warm Timber & Glass Skylight Header Wall
     g.fillStyle = "#224634";
-    g.fillRect(0, 0, 760, 88);
+    g.fillRect(0, 0, 960, 88);
     g.fillStyle = "#f4e6cf";
-    g.fillRect(0, 88, 760, 372);
+    g.fillRect(0, 88, 960, 472);
 
     // Checkerboard boutique conservatory tile floor
-    for (let ty = 88; ty < 460; ty += 34) {
-      for (let tx = 0; tx < 760; tx += 34) {
+    for (let ty = 88; ty < 560; ty += 34) {
+      for (let tx = 0; tx < 960; tx += 34) {
         if (((tx / 34) + (ty / 34)) % 2 === 0) {
           g.fillStyle = "rgba(214,186,144,.32)";
           g.fillRect(tx, ty, 34, 34);
@@ -1413,19 +1634,19 @@ export function enterReptileHouse(o) {
     // Sunbeam conservatory skylights across floor
     g.save();
     g.fillStyle = "rgba(255,248,204,.24)";
-    for (const sx of [160, 380, 590]) {
+    for (const sx of [180, 480, 780]) {
       g.beginPath();
-      g.moveTo(sx - 50, 88);
-      g.lineTo(sx + 50, 88);
-      g.lineTo(sx + 100, 440);
-      g.lineTo(sx - 10, 440);
+      g.moveTo(sx - 56, 88);
+      g.lineTo(sx + 56, 88);
+      g.lineTo(sx + 115, 540);
+      g.lineTo(sx - 12, 540);
       g.closePath();
       g.fill();
     }
     g.restore();
 
     // Arched Skylight Panes along top wall
-    for (let wx = 44; wx < 720; wx += 112) {
+    for (let wx = 44; wx < 920; wx += 112) {
       g.fillStyle = "#aee6e8";
       g.beginPath();
       g.roundRect(wx, 12, 82, 54, [24, 24, 4, 4]);
@@ -1438,7 +1659,7 @@ export function enterReptileHouse(o) {
     // Center Botanical Rug
     g.fillStyle = "#2b6e52";
     g.beginPath();
-    g.ellipse(380, 232, 118, 80, 0, 0, Math.PI * 2);
+    g.ellipse(480, 286, 140, 94, 0, 0, Math.PI * 2);
     g.fill();
     g.strokeStyle = "#ffd27a";
     g.lineWidth = 3;
@@ -1447,7 +1668,7 @@ export function enterReptileHouse(o) {
     // Central Incubator Rotunda (3 glowing Terrarium Egg Pods)
     g.fillStyle = "#5c3e26";
     g.beginPath();
-    g.ellipse(380, 238, 42, 26, 0, 0, Math.PI * 2);
+    g.ellipse(480, 292, 46, 28, 0, 0, Math.PI * 2);
     g.fill();
     g.strokeStyle = "#f2c652";
     g.lineWidth = 2.5;
@@ -1455,9 +1676,9 @@ export function enterReptileHouse(o) {
 
     const podCols = ["#7fe8ff", "#ffd84d", "#ff84c8"];
     [
-      [356, 224],
-      [380, 212],
-      [404, 224],
+      [456, 278],
+      [480, 266],
+      [504, 278],
     ].forEach(([px0, py0], i) => {
       const bob = Math.sin(now / 450 + i * 2) * 2.5;
       g.fillStyle = podCols[i];
@@ -1478,7 +1699,7 @@ export function enterReptileHouse(o) {
     // Keeper Counter & Odds Board
     g.fillStyle = "#6c482c";
     g.beginPath();
-    g.roundRect(322, 72, 116, 32, 6);
+    g.roundRect(422, 72, 116, 32, 6);
     g.fill();
     g.strokeStyle = "#ffd27a";
     g.lineWidth = 2;
@@ -1486,46 +1707,73 @@ export function enterReptileHouse(o) {
     g.fillStyle = "#fff";
     g.font = "700 10px system-ui";
     g.textAlign = "center";
-    g.fillText("📋 ODDS & CODEX", 380, 92);
+    g.fillText("📋 ODDS & CODEX", 480, 92);
 
     // Cricket Catch Bench
     g.fillStyle = "#3f6a3c";
     g.beginPath();
-    g.roundRect(236, 76, 62, 28, 6);
+    g.roundRect(310, 76, 76, 28, 6);
     g.fill();
     g.strokeStyle = "#b8f23a";
     g.stroke();
     g.fillStyle = "#fff";
     g.font = "700 10px system-ui";
-    g.fillText("🦗 CRICKETS", 267, 94);
+    g.fillText("🦗 CRICKETS", 348, 94);
 
     // Leaf-Litter Camouflage & Behaviour Theatre Bench
     g.fillStyle = "#5c3622";
     g.beginPath();
-    g.roundRect(462, 76, 70, 28, 6);
+    g.roundRect(574, 76, 78, 28, 6);
     g.fill();
     g.strokeStyle = "#ffd84d";
     g.stroke();
     g.fillStyle = "#fff";
     g.font = "700 10px system-ui";
-    g.fillText("🍂 LEAF HUNT", 497, 94);
+    g.fillText("🍂 LEAF HUNT", 613, 94);
 
     // 4 Live Glass Terrarium Exhibits
-    drawTerrariumBay(54, 72, 170, 80, HABITATS.mesa, "mesa", now);
-    drawTerrariumBay(536, 72, 170, 80, HABITATS.canopy, "canopy", now);
-    drawTerrariumBay(54, 286, 170, 80, HABITATS.lagoon, "lagoon", now);
-    drawTerrariumBay(536, 286, 170, 80, HABITATS.outback, "outback", now);
+    drawTerrariumBay(54, 72, 180, 80, HABITATS.mesa, "mesa", now);
+    drawTerrariumBay(726, 72, 180, 80, HABITATS.canopy, "canopy", now);
+    drawTerrariumBay(54, 376, 180, 80, HABITATS.lagoon, "lagoon", now);
+    drawTerrariumBay(726, 376, 180, 80, HABITATS.outback, "outback", now);
+
+    // West Wing: UV-B Basking Solarium
+    g.fillStyle = "rgba(255,216,77,.18)";
+    g.beginPath(); g.arc(90, 272, 54, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#7a5324";
+    g.beginPath(); g.roundRect(46, 240, 88, 64, 10); g.fill();
+    g.strokeStyle = "#ffd84d"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#ffe896"; g.font = "700 10px system-ui"; g.textAlign = "center";
+    g.fillText("☀️ BASKING", 90, 276);
+
+    // East Wing: Herp Expeditions Table
+    g.fillStyle = "#2b4d3b";
+    g.beginPath(); g.roundRect(826, 240, 88, 64, 10); g.fill();
+    g.strokeStyle = "#9be36d"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#d9ffbe"; g.font = "700 10px system-ui"; g.textAlign = "center";
+    g.fillText("🧭 EXPEDITIONS", 870, 276);
+
+    // South-West Photo Studio Backdrop & South-East Morph Lab Bench
+    g.fillStyle = "#483354";
+    g.beginPath(); g.roundRect(260, 470, 96, 34, 8); g.fill();
+    g.strokeStyle = "#ffd27a"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#fff"; g.fillText("📸 STUDIO", 308, 491);
+
+    g.fillStyle = "#31284c";
+    g.beginPath(); g.roundRect(604, 470, 96, 34, 8); g.fill();
+    g.strokeStyle = "#c583ff"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#f2dcff"; g.fillText("🧬 MORPH LAB", 652, 491);
 
     // Exit Mat
     g.fillStyle = "#8a3632";
-    g.fillRect(344, 424, 72, 24);
+    g.fillRect(444, 524, 72, 24);
     g.strokeStyle = "#ffd27a";
     g.lineWidth = 2;
-    g.strokeRect(344, 424, 72, 24);
+    g.strokeRect(444, 524, 72, 24);
     g.fillStyle = "#fff";
     g.font = "700 10px system-ui";
     g.textAlign = "center";
-    g.fillText("EXIT", 380, 440);
+    g.fillText("EXIT", 480, 540);
 
     // Depth-sorted Entities (Roaming Reptiles + Player Fox)
     const ents = [];
