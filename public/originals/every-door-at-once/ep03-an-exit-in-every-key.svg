@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>An Exit in Every Key</title>
+  <rect width="360" height="520" fill="#201e32"/>
+  <path d="M0 288q60-29 120 0t120 0 120 0v232H0z" fill="#29334b"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#f0a8c2" opacity=".6"/>
+  <circle cx="180" cy="190" r="106" fill="#f0a8c2" opacity=".15"/>
+  <path d="M101 262h158m-132 0V126h106v136m-55-95v73m-26-24 26 25 26-25" fill="none" stroke="#f0a8c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="180" y="67" text-anchor="middle" fill="#f0a8c2" font-family="sans-serif" font-size="17" letter-spacing="2">EVERY DOOR AT ONCE</text>
+  <text x="180" y="354" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="30">An Exit in Every Key</text>
+  <text x="180" y="448" text-anchor="middle" fill="#f0a8c2" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 03</text>
+</svg>

@@ -1,5 +1,6 @@
 // The walkable interior shared by every pet house built from a pack: four habitats, three hatch pods,
 // roaming pets, a daily treat station, the behaviour theatre, the codex and the house's mini-game.
+import { recordPetRowVisit } from "./petrow-state.js";
 import { esc, today } from "../util.js";
 import { species } from "../xmas/data.js";
 import { petSvg, petUrl } from "../xmas/art.js";
@@ -1053,11 +1054,7 @@ export function enterPetHouse(house, o) {
   loadXmas().then(() => {
     if (!alive) return;
     const x = xs();
-    if (x) {
-      const pr = (x.petRow ||= { visited: {}, day: "" });
-      if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
-      if (!pr.visited[house.slug]) { pr.visited[house.slug] = 1; saveXmas(); }
-    }
+    if (x && recordPetRowVisit(x, house.slug)) saveXmas();
     refreshHeader();
     rebuildRoamers();
   }).catch(() => {});

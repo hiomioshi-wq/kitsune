@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Drawer for Thunder</title>
+  <rect width="360" height="520" fill="#17252c"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#c9c0eb" opacity=".55"/>
+  <circle cx="180" cy="199" r="106" fill="#c9c0eb" opacity=".09"/>
+  <g fill="none" stroke="#c9c0eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M102 171h156v80H102zm10 12h136m-85 24h34m-15-81l-20 26h19l-14 39 39-46h-25l15-19z"/><path d="M128 251v13m104-13v13M88 265h184"/></g>
+  <g fill="#fbf2df" text-anchor="middle" font-family="Georgia, serif" font-size="33"><text x="180" y="334">The Drawer</text><text x="180" y="373">for Thunder</text></g>
+  <path d="M151 415h58" stroke="#c9c0eb"/>
+  <text x="180" y="449" text-anchor="middle" fill="#c9c0eb" font-family="sans-serif" font-size="14">The Lake Library</text>
+  <text x="180" y="475" text-anchor="middle" fill="#f7ebd3" font-family="sans-serif" font-size="10" letter-spacing="2">KITSUNE ORIGINALS</text>
+</svg>

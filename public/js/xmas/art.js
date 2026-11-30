@@ -2,6 +2,7 @@
 import { species, RARITY, ORNAMENTS, TREE_SLOTS } from "./data.js";
 import { REPTILE_FAMILIES, reptileSvg } from "./reptileart.js";
 import { BIRD_FAMILIES, birdSvg } from "./birdart.js";
+import { petVariantName } from "./variants.js";
 import { housePetSvg } from "./houses/index.js";
 
 const ears = (k, c, a, b) => ({
@@ -95,8 +96,14 @@ function fwcSvg(id, name, rar, c, b, a, tl, stage, mood, size, act = "") {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" ${size ? `width="${size}" height="${size}"` : ""} role="img" aria-label="${name}">${style}${glow}<g transform="translate(${60 - 60 * scale} ${124 - 122 * scale}) scale(${scale})"><ellipse cx="60" cy="116" rx="38" ry="5" fill="#000" opacity=".16"/><path d="M84 104C106 102 114 88 104 76C98 70 90 76 94 84" stroke="${c}" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="60" cy="96" rx="34" ry="16" fill="${c}"/><ellipse cx="60" cy="100" rx="25" ry="10" fill="${b}" opacity=".9"/><ellipse cx="60" cy="86" rx="28" ry="13" fill="${c}"/>${saddles}${hoodPath}<ellipse cx="60" cy="${sig ? 42 : 45}" rx="22" ry="16" fill="${c}"/>${eyeMask}<ellipse cx="60" cy="${sig ? 51 : 54}" rx="14" ry="8" fill="${b}" opacity=".92"/><ellipse cx="40" cy="${sig ? 48 : 51}" rx="4" ry="2.4" fill="#ff8fa8" opacity=".48"/><ellipse cx="80" cy="${sig ? 48 : 51}" rx="4" ry="2.4" fill="#ff8fa8" opacity=".48"/>${fEyes}${tongue}${scarf}${hat}</g></svg>`;
 }
 
-export function petSvg(id, stage = 1, mood = "happy", { size, act = "" } = {}) {
-  const x = species(id); if (!x) return ""; const [, name, rar, c, b, a, ear, tl] = x;
+function drawPet(id, stage, mood, size, act, variant) {
+  const x = species(id);
+  if (!x) return "";
+  const [, baseName, rar, coat, belly, accent, ear, tl] = x;
+  const name = variant ? `${petVariantName(variant)} ${baseName}` : baseName;
+  const c = variant & 1 ? "#e7a52b" : variant & 8 ? "#22aa75" : variant & 2 ? "#9a6ded" : coat;
+  const b = variant & 8 ? "#a4f5c8" : variant & 1 ? "#ffe59c" : variant & 2 ? "#f8b7e5" : belly;
+  const a = variant & 2 ? "#57e0da" : variant & 1 ? "#a65f16" : variant & 8 ? "#116344" : accent;
   if (ear === "monitor") return monitorSvg(id, name, rar, c, b, a, tl, stage, mood, size);
   if (ear === "fwc") return fwcSvg(id, name, rar, c, b, a, tl, stage, mood, size, act);
   if (REPTILE_FAMILIES.has(ear)) return reptileSvg(id, name, rar, c, b, a, ear, tl, stage, mood, size, act);
@@ -108,7 +115,18 @@ export function petSvg(id, stage = 1, mood = "happy", { size, act = "" } = {}) {
   const glow = x[2] === "l" ? `<circle cx="60" cy="66" r="54" fill="${a}" opacity=".14"/>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" ${size ? `width="${size}" height="${size}"` : ""} role="img" aria-label="${name}">${glow}<g transform="translate(${60 - 60 * scale} ${124 - 122 * scale}) scale(${scale})">${tail(tl, c, a, b)}<ellipse cx="60" cy="118" rx="30" ry="4" fill="#000" opacity=".15"/><path d="M34 112C26 88 36 72 60 72C84 72 94 88 86 112Q60 120 34 112Z" fill="${c}"/><ellipse cx="60" cy="96" rx="17" ry="18" fill="${b}"/><ellipse cx="44" cy="114" rx="9" ry="5" fill="${id === "penguin" ? a : c}"/><ellipse cx="76" cy="114" rx="9" ry="5" fill="${id === "penguin" ? a : c}"/>${ears(ear, c, a, b)}<ellipse cx="60" cy="54" rx="31" ry="27" fill="${c}"/><ellipse cx="60" cy="64" rx="17" ry="12" fill="${b}"/><ellipse cx="37" cy="65" rx="5" ry="3" fill="#ff8fa8" opacity=".55"/><ellipse cx="83" cy="65" rx="5" ry="3" fill="#ff8fa8" opacity=".55"/>${eyes(mood, id)}${mouth}${scarf}${top}</g></svg>`;
 }
-export const petUrl = (id, stage, mood, act = "") => "data:image/svg+xml," + encodeURIComponent(petSvg(id, stage, mood, { size: 120, act }));
+export function petSvg(id, stage = 1, mood = "happy", { size, act = "", variant = 0 } = {}) {
+  const art = drawPet(id, stage, mood, size, act, variant);
+  if (!art || !variant) return art;
+  const rainbow = variant & 2 ? [
+    "#ff7da7", "#ffb454", "#ffe87a", "#65e4a3", "#76c9ff", "#c29aff",
+  ].map((color, i) => `<path d="M${7 + 2 * i} 24a${17 - 2 * i} ${17 - 2 * i} 0 0 1 ${34 - 4 * i} 0" fill="none" stroke="${color}" stroke-width="2"/>`).join("") : "";
+  const shine = variant & 4 ? '<path d="M91 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM80 19l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#f5ffff" stroke="#6785ad" stroke-width=".6"/>' : "";
+  const gold = variant & 1 ? '<path d="M7 35l4 4 4-6 4 6 4-4-2 11H9Z" fill="#ffc64d" stroke="#8a4e10" stroke-width="1"/>' : "";
+  const emerald = variant & 8 ? '<path d="M79 35h10l3 6-8 8-8-8Z" fill="#49e7a1" stroke="#116344" stroke-width="1"/>' : "";
+  return art.replace(/<\/svg>$/, `<svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true">${rainbow}${shine}${gold}${emerald}</svg></svg>`);
+}
+export const petUrl = (id, stage, mood, act = "", variant = 0) => "data:image/svg+xml," + encodeURIComponent(petSvg(id, stage, mood, { size: 120, act, variant }));
 export const eggSvg = (rar, pct = 0) => { const col = RARITY[rar][1], crack = pct >= 1 ? `<path d="M30 58l9 -7 7 8 8 -9 8 8 8 -7 8 7" stroke="#1b1d33" stroke-width="2.5" fill="none"/>` : pct > .6 ? `<path d="M46 40l6 7 -5 6 7 6" stroke="#1b1d33" stroke-width="2" fill="none"/>` : ""; return `<svg viewBox="0 0 100 120" role="img" aria-label="${RARITY[rar][0]} egg"><path d="M50 6C74 6 88 48 88 72C88 96 70 112 50 112C30 112 12 96 12 72C12 48 26 6 50 6Z" fill="#f6f4ee" stroke="${col}" stroke-width="4"/><path d="M15 62q9 -9 18 0t17 0t17 0t18 0" stroke="${col}" stroke-width="5" fill="none"/><circle cx="36" cy="38" r="5" fill="${col}"/><circle cx="64" cy="30" r="4" fill="${col}"/><circle cx="50" cy="88" r="6" fill="${col}"/>${crack}</svg>`; };
 const orn = (x, y, col, id, r = 12) => `<g transform="translate(${x} ${y})"><rect x="-3" y="${-r - 5}" width="6" height="6" fill="#c9a43a"/><circle r="${r}" fill="${col}" stroke="#0003"/>${id === "fox" ? `<path d="M-7 -5L-8 -11L-2 -8ZM7 -5L8 -11L2 -8Z" fill="#fff"/><circle cx="-3" cy="-1" r="1.6" fill="#1b1d33"/><circle cx="3" cy="-1" r="1.6" fill="#1b1d33"/>` : `<ellipse cx="-4" cy="-4" rx="3" ry="4" fill="#fff" opacity=".6"/>`}</g>`;
 export function treeSvg(tree, sel) {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Guest List</title>
+  <rect width="360" height="520" fill="#271824"/>
+  <rect x="17" y="17" width="326" height="486" rx="5" fill="none" stroke="#e9a4ae" opacity=".58"/>
+  <circle cx="180" cy="190" r="105" fill="#e9a4ae" opacity=".1"/>
+  <g stroke="#e9a4ae" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M110 115h140v160H110zm21 28h98v132m-49-132v132m-14-147l14-15 14 15"/><circle cx="242" cy="197" r="3"/></g>
+  <text x="180" y="65" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#e9a4ae">BLACKWOOD UNIVERSITY</text>
+  <g text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#fff1e9"><text x="180" y="333">Guest List</text></g>
+  <path d="M155 417h50" stroke="#e9a4ae"/>
+  <text x="180" y="455" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#e9a4ae">EPISODE 40</text>
+</svg>

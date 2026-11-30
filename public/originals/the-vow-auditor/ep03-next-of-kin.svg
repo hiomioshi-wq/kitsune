@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Next of Kin</title>
+  <rect width="360" height="520" fill="#211e30"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#e5a5b8" opacity=".6"/>
+  <circle cx="180" cy="188" r="106" fill="#e5a5b8" opacity=".15"/>
+  <path d="M111 190h138m-69-69v138M94 190a86 86 0 1 1 172 0 86 86 0 1 1-172 0" fill="none" stroke="#e5a5b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="180" y="68" text-anchor="middle" fill="#e5a5b8" font-family="sans-serif" font-size="17" letter-spacing="2">THE VOW AUDITOR</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="32">Next of Kin</text>
+  <text x="180" y="448" text-anchor="middle" fill="#e5a5b8" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 03</text>
+</svg>

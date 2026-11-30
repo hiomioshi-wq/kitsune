@@ -280,12 +280,15 @@ async function go(input, { push = true, newTab: inNew = false, fresh = false } =
     const kind = /json/i.test(ctype) && !/geo\+json/i.test(ctype) ? "json" : /xml/i.test(ctype) && !/svg/i.test(ctype) ? "xml" : "text";
     return { url, ctype, kind, text: text.slice(0, 4_000_000) };
   };
-  const fetchPage = async () => isLocalUrl(url) ? localFetch() : api("browse?url=" + encodeURIComponent(url), { headers: { ...(await cookieHeaders(url)), ...(mobileFor(url) ? { "X-KB-UA": "mobile" } : {}) } });
-  let cacheHit = !push && !fresh && !settings.incognito ? WCache.get(url) : null;
+  const usePageCache = !settings.incognito && !cookiesAllowed(url);
+  const fetchPage = async () => isLocalUrl(url) ? localFetch() : api("browse?url=" + encodeURIComponent(url), {
+    cache: usePageCache ? (fresh ? "no-cache" : "default") : "no-store",
+    headers: { ...(await cookieHeaders(url)), ...(mobileFor(url) ? { "X-KB-UA": "mobile" } : {}) } });
+  let cacheHit = !push && !fresh && usePageCache ? WCache.get(url) : null;
   try { if (cacheHit) { r = cacheHit.r; } else { try { r = (await WA.tryAdapter(url, { markdown })) || (await fetchPage()); } catch (e0) { if (!/reach|timed? ?out|fetch|network|502|503|504|slow|failed/i.test(String(e0.message || e0)) || my !== navSeq) throw e0; await new Promise((ok) => setTimeout(ok, 900)); r = await fetchPage(); } } if (r.setCookies && !cacheHit) storeSetCookies(r.setCookies); }
   catch (e) {
     if (my !== navSeq) return;
-    const old = !settings.incognito && WCache.get(url, { stale: true });
+    const old = usePageCache && WCache.get(url, { stale: true });
     if (old) { r = old.r; cacheHit = old; toast(`Couldn't reach ${host(url)}. Showing the copy you loaded ${WCache.ago(old)}.`, { ms: 6000, action: "Try again", onAction: () => go(url, { push: false, fresh: true }) }); }
     else { progress(false); return errorPage(url, e.message); }
   }
@@ -301,7 +304,7 @@ async function go(input, { push = true, newTab: inNew = false, fresh = false } =
   progress(false);
   if (r.url !== url) { t.url = r.url; t.hist[t.idx] = r.url; $("#kb-url", B.view).value = r.url; }
   t.data = r;
-  if (!cacheHit) { try { const ch = await cookieHeaders(url); WCache.put(url, r, { cookied: !!ch["X-KB-Cookie"], priv: settings.incognito }); } catch {} }
+  if (!cacheHit && usePageCache && !settings.incognito && !cookiesAllowed(url)) WCache.put(url, r);
   if (r.truncated) toast("This page is very long: showing its first 4 MB.");
   if ((r.status === 404 || r.status === 410) && !settings.incognito && !/web\.archive\.org/.test(r.url)) {
     // A page that's gone: offer the Internet Archive's last copy, if it has one.
@@ -1072,7 +1075,7 @@ function overlayKiller(root, t) {
 function afterRender(root, hostEl, t) {
   { const _s = performance.now(); const _tab = t; setTimeout(() => { try { if (T() === _tab) pg().afterRender(); } catch {} }, 350); if (localStorage.getItem("kitsune.webPerf")) console.log("[perf] after:", "pg", Math.round(performance.now() - _s)); }
   { const _s = performance.now(); try { WCODE.enhance(root); } catch {} if (localStorage.getItem("kitsune.webPerf")) console.log("[perf] after:", "enhance", Math.round(performance.now() - _s)); }
-  { const _s = performance.now(); try { if (t.url) WCache.watchLinks(root, t.url, async (u) => { const ch = await cookieHeaders(u); if (ch["X-KB-Cookie"]) return null; return api("browse?url=" + encodeURIComponent(u)); }); } catch {} if (localStorage.getItem("kitsune.webPerf")) console.log("[perf] after:", "watchLinks", Math.round(performance.now() - _s)); }
+  { const _s = performance.now(); try { if (t.url && !settings.incognito) WCache.watchLinks(root, t.url, async (u) => { if (settings.incognito || cookiesAllowed(u)) return null; return api("browse?url=" + encodeURIComponent(u)); }); } catch {} if (localStorage.getItem("kitsune.webPerf")) console.log("[perf] after:", "watchLinks", Math.round(performance.now() - _s)); }
   try { setTimeout(() => { if (T() === t && t.url && !cookiesAllowed(t.url)) import("../webplus11.js").then((m) => m.indexPage(t, { priv: settings.incognito })).catch(() => {}); }, 2500); } catch {}
   try { setTimeout(() => { if (T() === t) import("../webplus16.js").then((m) => m.afterRender({ t, B })).then(() => import("../webplus17.js")).then((m) => m.afterRender({ t, B, go })).catch(() => {}); }, 600); } catch {}
   try { setTimeout(() => { if (T() === t) import("../webplus23.js").then((m) => m.afterRender({ root, t, B })).then(() => import("../webplus24.js")).then((m) => m.afterRender({ root, t, B })).then(() => import("../webplus25.js")).then((m) => m.afterRender({ t, B, go })).catch(() => {}); }, 1800); } catch {}

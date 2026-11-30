@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Winter Key</title>
+  <rect width="360" height="520" fill="#252335"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#deadc8" opacity=".6"/>
+  <circle cx="180" cy="191" r="105" fill="#deadc8" opacity=".15"/>
+  <path d="M108 260V121h144v139zm72-139v139m-72-75h144M93 263h174m-65-83 39-41" fill="none" stroke="#deadc8" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="68" text-anchor="middle" fill="#deadc8" font-family="sans-serif" font-size="17" letter-spacing="2">THE DEAD LETTER LEASE</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="32">The Winter Key</text>
+  <text x="180" y="448" text-anchor="middle" fill="#deadc8" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 02</text>
+</svg>

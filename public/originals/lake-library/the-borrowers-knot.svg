@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Borrower’s Knot">
+  <defs><radialGradient id="glow"><stop stop-color="#b4d9a7" stop-opacity=".17"/><stop offset="1" stop-color="#b4d9a7" stop-opacity="0"/></radialGradient></defs>
+  <rect width="300" height="450" fill="#183530"/>
+  <rect x="16" y="16" width="268" height="418" rx="7" fill="none" stroke="#b4d9a7" opacity=".48"/>
+  <circle cx="150" cy="193" r="118" fill="url(#glow)"/>
+  <g fill="none" stroke="#b4d9a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="translate(0 36)"><path d="M77 213c52-13 124-79 124-112 0-30-69-28-75-1-10 44 91 120 76 126-33 14-107-69-111-43-3 14 25 18 42 26" stroke-width="5"/></g>
+  <path d="M47 282h206" stroke="#b4d9a7" opacity=".52"/>
+  <text x="150" y="54" fill="#b4d9a7" font-family="sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">THE LAKE LIBRARY</text>
+  <text x="150" y="321" fill="#fff6e3" font-family="Georgia, serif" font-size="26" text-anchor="middle"><tspan x="150" dy="0">The Borrower’s</tspan><tspan x="150" dy="27">Knot</tspan></text>
+</svg>

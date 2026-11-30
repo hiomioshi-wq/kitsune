@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>A Bridge for the Morning</title>
+  <rect width="360" height="520" fill="#18252e"/>
+  <path d="M0 290q62-43 121-11t118 0 121 10v231H0z" fill="#26303a"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#edd491" opacity=".55"/>
+  <circle cx="180" cy="194" r="101" fill="#edd491" opacity=".1"/>
+  <g fill="none" stroke="#edd491" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M75 234h210m-160 0v38m110-38v38M93 232q88-110 174 0m-135-42v44m48-66v66m48-44v44"/><path d="M156 137a24 24 0 0148 0"/></g>
+  <g fill="#fff2e3" text-anchor="middle" font-family="Georgia, serif" font-size="34"><text x="180" y="344">A Bridge for</text><text x="180" y="386">the Morning</text></g>
+  <text x="180" y="443" text-anchor="middle" fill="#edd491" font-family="sans-serif" font-size="14">The Night Bridge</text>
+  <text x="180" y="468" text-anchor="middle" fill="#fff2e3" font-family="sans-serif" letter-spacing="2" font-size="10">KITSUNE ORIGINALS</text>
+</svg>

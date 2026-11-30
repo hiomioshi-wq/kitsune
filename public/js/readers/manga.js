@@ -1,13 +1,15 @@
 // Manga / comic reader.
 import { $, $$, esc, icon, toast, clamp, coverHtml, topModal, modal } from "../util.js";
-import { settings, saveSettings, pageSrc, getProgress, setProgress, logStat, sessionTimer, getMarks, setMarks, seriesGroups, coverSrc, progressPct, allProgress, kvGet, kvSet, seriesKey } from "../store.js";
+import { settings, saveSettings, pageSrc, getProgress, setProgress, logStat, sessionTimer, getMarks, setMarks, seriesGroups, coverSrc, progressPct, allProgress, kvGet, kvSet, kvFlush, seriesKey } from "../store.js";
 
 const R = { item: null, i: 0, seen: new Set(), timer: null, io: null, lazy: null, zoom: 1, tx: 0, ty: 0, auto: 0, autoRaf: 0, marks: [], loadSeq: 0, seq: 0 };
 const el = () => $("#reader");
 
 export async function openManga(item, opts = {}) {
+  const opener = el().contains(document.activeElement) ? R.opener : document.activeElement;
   closeManga(true);
-  if (!item?.pages) { if (item) toast("This volume has no pages."); return; }
+  R.opener = opener;
+  if (!Number.isInteger(item?.pages) || item.pages < 1) { if (item) toast("This volume has no pages."); return; }
   const seq = ++R.seq;
   R.item = item;
   R.onNext = opts.onNext || null;
@@ -15,7 +17,7 @@ export async function openManga(item, opts = {}) {
   R.nextLabel = opts.nextLabel || "";
   const saved = await getProgress(item.id);
   if (R.seq !== seq) return;
-  R.i = opts.from != null ? clamp(opts.from, 0, item.pages - 1) : saved && saved.pos < item.pages ? saved.pos : 0;
+  R.i = opts.from != null ? clamp(opts.from, 0, item.pages - 1) : Number.isInteger(saved?.pos) ? clamp(saved.pos, 0, item.pages - 1) : 0;
   if (saved && saved.pos >= item.pages - 1 && opts.from == null) R.i = 0;
   R.seen = new Set();
   R.marks = await getMarks("bookmarks", item.id);
@@ -182,11 +184,12 @@ async function trimmed(src, key) {
   const pad = Math.round(Math.min(c.width, c.height) * 0.012);
   top = Math.max(0, top - pad); left = Math.max(0, left - pad); bottom = Math.min(c.height - 1, bottom + pad); right = Math.min(c.width - 1, right + pad);
   const kept = ((right - left) * (bottom - top)) / (c.width * c.height);
-  if (kept > 0.96 || kept < 0.3) { trimCache.set(key, src); return src; } // nothing worth trimming, or a mostly blank page
+  if (kept > 0.96 || kept < 0.3) return src; // nothing worth trimming, or a mostly blank page
   const out = document.createElement("canvas");
   out.width = Math.round((right - left + 1) / s); out.height = Math.round((bottom - top + 1) / s);
   out.getContext("2d").drawImage(im, left / s, top / s, out.width, out.height, 0, 0, out.width, out.height);
   const blob = await new Promise((r) => out.toBlob(r, "image/jpeg", 0.92));
+  if (!blob) return src;
   const url = URL.createObjectURL(blob);
   trimCache.set(key, url);
   if (trimCache.size > 60) { const [k, u] = trimCache.entries().next().value; if (u.startsWith("blob:")) URL.revokeObjectURL(u); trimCache.delete(k); }
@@ -194,13 +197,16 @@ async function trimmed(src, key) {
 }
 
 async function setImg(img, i) {
+  const item = R.item, seq = R.loadSeq;
   try {
-    let src = await pageSrc(R.item, i);
-    if (settings.manga.trim) src = await trimmed(src, R.item.id + ":" + i).catch(() => src);
-    img.onload = () => noteSize(i, img.naturalWidth, img.naturalHeight);
-    img.src = src;
+    let src = await pageSrc(item, i);
+    if (seq !== R.loadSeq) return;
+    if (settings.manga.trim) src = await trimmed(src, src).catch(() => src);
+    if (seq !== R.loadSeq) return;
+    img.onload = () => { if (seq === R.loadSeq) noteSize(i, img.naturalWidth, img.naturalHeight); };
     img.onerror = () => { img.replaceWith(placeholder(i, "This page didn't load.")); };
-  } catch (e) { img.replaceWith(placeholder(i, e.message)); }
+    img.src = src;
+  } catch (e) { if (seq === R.loadSeq) img.replaceWith(placeholder(i, e.message)); }
 }
 
 async function useAsCover() {
@@ -226,13 +232,15 @@ function render() {
     for (let i = 0; i < n; i++) { const img = document.createElement("img"); img.dataset.i = i; img.alt = `Page ${i + 1}`; img.decoding = "async"; img.style.minHeight = "40vh"; frag.append(img); }
     box.append(frag);
     R.lazy = new IntersectionObserver((ents) => {
-      for (const en of ents) if (en.isIntersecting && !en.target.src) { setImg(en.target, Number(en.target.dataset.i)); en.target.addEventListener("load", () => (en.target.style.minHeight = ""), { once: true }); }
+      if (seq !== R.loadSeq) return;
+      for (const en of ents) if (en.isIntersecting) { R.lazy.unobserve(en.target); setImg(en.target, Number(en.target.dataset.i)); en.target.addEventListener("load", () => (en.target.style.minHeight = ""), { once: true }); }
     }, { root: $("#r-stage"), rootMargin: "150% 0px" });
     R.io = new IntersectionObserver((ents) => {
+      if (seq !== R.loadSeq) return;
       for (const en of ents) if (en.isIntersecting) { R.i = Number(en.target.dataset.i); onPage(); }
     }, { root: $("#r-stage"), rootMargin: "-48% 0px -48% 0px" });
     $$("img", box).forEach((im) => { R.lazy.observe(im); R.io.observe(im); });
-    requestAnimationFrame(() => box.children[R.i]?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => { if (seq === R.loadSeq) box.children[R.i]?.scrollIntoView({ block: "start" }); });
     onPage();
     return;
   }
@@ -251,10 +259,18 @@ function render() {
   $("#r-stage").scrollTo(0, 0);
   onPage();
   // preload ahead
-  (async () => { for (let k = 1; k <= 4; k++) { const p = pages.at(-1) + k; if (p >= n || seq !== R.loadSeq) break; try { const s = await pageSrc(R.item, p); const im = new Image(); im.onload = () => noteSize(p, im.naturalWidth, im.naturalHeight); im.src = s; } catch {} } })();
+  (async () => { for (let k = 1; k <= 4; k++) { const p = pages.at(-1) + k; if (p >= n || seq !== R.loadSeq) break; try { const s = await pageSrc(R.item, p); const im = new Image(); im.onload = () => { if (seq === R.loadSeq) noteSize(p, im.naturalWidth, im.naturalHeight); }; im.src = s; } catch {} } })();
 }
 
-let saveT;
+let saveT, pendingProgress;
+function flushProgress() {
+  clearTimeout(saveT);
+  if (!pendingProgress) return;
+  const { id, pos, total } = pendingProgress;
+  pendingProgress = null;
+  return setProgress(id, { pos, total }).catch(() => {});
+}
+addEventListener("pagehide", () => flushProgress()?.then(kvFlush));
 function onPage() {
   const n = R.item.pages, pages = mode() === "double" ? visible() : [R.i];
   $("#r-count").textContent = `${pages.map((p) => p + 1).join("–")} / ${n}`;
@@ -275,7 +291,8 @@ function onPage() {
   for (const p of pages) if (!R.seen.has(p)) { R.seen.add(p); fresh++; }
   if (fresh) logStat({ pages: fresh, itemId: R.item.id });
   clearTimeout(saveT);
-  saveT = setTimeout(() => setProgress(R.item.id, { pos: pages.at(-1), total: n }), 300);
+  pendingProgress = { id: R.item.id, pos: pages.at(-1), total: n };
+  saveT = setTimeout(flushProgress, 300);
 }
 
 function go(delta) {
@@ -312,7 +329,8 @@ function jump(i) { R.i = clamp(i, 0, R.item.pages - 1); if (mode() === "scroll")
 // ---------- end of volume ----------
 async function showEnd() {
   document.dispatchEvent(new Event("kitsune:done"));
-  setProgress(R.item.id, { pos: R.item.pages - 1, total: R.item.pages });
+  flushProgress();
+  setProgress(R.item.id, { pos: R.item.pages - 1, total: R.item.pages }).catch(() => {});
   const group = seriesGroups().find((g) => g.items.some((i) => i.id === R.item.id));
   const idx = group ? group.items.findIndex((i) => i.id === R.item.id) : -1;
   const next = idx >= 0 ? group.items[idx + 1] : null;
@@ -521,7 +539,8 @@ function moveLoupe(e) {
 // ---------- auto-scroll (long strip) ----------
 function setAuto(v) {
   R.auto = clamp(v, 0, 10);
-  $("#r-auto-v").textContent = R.auto ? `Auto ${R.auto}` : "Auto off";
+  const label = $("#r-auto-v");
+  if (label) label.textContent = R.auto ? `Auto ${R.auto}` : "Auto off";
   cancelAnimationFrame(R.autoRaf);
   if (!R.auto) return;
   let last = performance.now();
@@ -650,6 +669,9 @@ function toggleFull() {
 
 export function closeManga(silent = false) {
   if (!R.item) return;
+  R.seq++;
+  R.loadSeq++;
+  flushProgress();
   R.timer?.stop(); R.io?.disconnect(); R.lazy?.disconnect(); setAuto(0);
   clearTimeout(hideT);
   if (R.item && R.dwell) { const d = { ...R.dwell }; if (R.lastP != null) d[R.lastP] = (d[R.lastP] || 0) + Math.min(180000, Date.now() - R.lastT); const id = R.item.id; import("./mangaplus.js").then((m) => m.keepDwell(id, d)).catch(() => {}); R.dwell = null; }
@@ -660,12 +682,17 @@ export function closeManga(silent = false) {
   document.body.style.overflow = "";
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   R.item = null;
+  if (!silent) (R.opener?.isConnected && R.opener !== document.body ? R.opener : $("#view"))?.focus({ preventScroll: true });
+  R.opener = null;
   if (!silent) import("../main.js").then((m) => { if (!location.hash || /^#(home|library|item|series)/.test(location.hash)) m.refresh(); });
 }
 
 document.addEventListener("keydown", (e) => {
   if (el().hidden || !R.item || topModal() || e.target.matches?.("input[type=text], input[type=search], textarea")) return;
   const k = e.key;
+  if (e.defaultPrevented || e.isComposing || (e.target !== document && !el().contains(e.target))) return;
+  if (k !== " " && k.length === 1 && settings.a11y.shortcuts === false) return;
+  if (k === " " && e.target.closest?.("button, a[href], summary, [role=button]")) return;
   if (k === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); import("./mangaui.js").then((m) => m.quickMenu()); return; }
   if (k === "Escape") { e.preventDefault(); if (!$("#r-thumbs").hidden) $("#r-thumbs").hidden = true; else if ($("#pt-panel") && !$("#pt-panel").hidden) $("#pt-panel").hidden = true; else if (!$("#r-panel").hidden) $("#r-panel").hidden = true; else if (R.zoom > 1) resetZoom(); else closeManga(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;

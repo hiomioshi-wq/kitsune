@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Crab in the Credits</title>
+  <rect width="360" height="520" fill="#18252e"/>
+  <path d="M0 290q62-43 121-11t118 0 121 10v231H0z" fill="#26303a"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#f2ab88" opacity=".55"/>
+  <circle cx="180" cy="194" r="101" fill="#f2ab88" opacity=".1"/>
+  <g fill="none" stroke="#f2ab88" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M144 211q36-31 72 0v27q-36 22-72 0zm0 4l-34-24-19 12 12 13 16-7m97 6l34-24 19 12-12 13-16-7m-98 23l-23 15v15m96-30l24 15v15m-81-60v-15m42 15v-15"/></g>
+  <g fill="#fff2e3" text-anchor="middle" font-family="Georgia, serif" font-size="34"><text x="180" y="344">The Crab in</text><text x="180" y="386">the Credits</text></g>
+  <text x="180" y="443" text-anchor="middle" fill="#f2ab88" font-family="sans-serif" font-size="14">The Low Water Cinema</text>
+  <text x="180" y="468" text-anchor="middle" fill="#fff2e3" font-family="sans-serif" letter-spacing="2" font-size="10">KITSUNE ORIGINALS</text>
+</svg>

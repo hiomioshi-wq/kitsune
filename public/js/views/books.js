@@ -27,12 +27,26 @@ export async function render(view, name, params) {
   return renderEbooks(view, params[1] || "");
 }
 
-const head = (tab, title, lede, searchId, placeholder, q = "") => `
-  <div class="page-head"><div><p class="eyebrow">Free and public domain</p><h1 class="h1">${title}</h1><p class="lede">${lede}</p></div>
-    ${searchId ? `<form class="search" id="${searchId}" role="search">${icon("search")}<input class="field" type="search" placeholder="${esc(placeholder)}" value="${esc(q)}" aria-label="Search"><button class="btn btn-accent">Search</button></form>` : ""}</div>
-  <div class="tabs" role="tablist">${[["free", "Originals & free", "star"], ["ebooks", "Ebooks", "book"], ["standard", "Standard Ebooks", "star"], ["wikisource", "Wikisource", "globe"], ["google", "Google Books", "search"], ["poems", "Poems", "type"], ["textbooks", "Open textbooks", "list"], ["scans", "Scanned books", "pages"], ["audio", "Audiobooks", "headphones"], ["mine", "Your books", "shelf"]].map(([k, l, ic]) =>
-    `<button role="tab" type="button" data-btab="${k}" aria-selected="${tab === k}">${icon(ic)}${l}</button>`).join("")}</div>`;
-const wireTabs = (view) => $$("[data-btab]", view).forEach((b) => (b.onclick = () => (location.hash = "books/" + b.dataset.btab)));
+const BOOK_SOURCES = [
+  ["free", "Originals & free", "star"],
+  ["ebooks", "Ebooks", "book"],
+  ["audio", "Audiobooks", "headphones"],
+  ["scans", "Scanned books", "pages"],
+  ["standard", "Standard Ebooks", "star"],
+  ["wikisource", "Wikisource", "globe"],
+  ["google", "Google Books", "search"],
+  ["poems", "Poems", "type"],
+  ["textbooks", "Open textbooks", "list"],
+  ["mine", "Your books", "shelf"],
+];
+
+const head = (tab, lede, searchId, placeholder, q = "") => `
+  <header class="browse-head">
+    <div><div class="feature-logo-heading book-brand"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/books.png" alt="Kitsune Books"></div><h1 class="h1">${BOOK_SOURCES.find(([key]) => key === tab)[1]}</h1><p class="lede">${lede}</p></div>
+    ${searchId ? `<form class="search browse-search" id="${searchId}" role="search">${icon("search")}<input class="field" type="search" placeholder="${esc(placeholder)}" value="${esc(q)}" aria-label="${esc(placeholder)}"><button class="btn btn-accent">Search</button></form>` : ""}
+  </header>
+  <nav class="browse-nav books-nav" aria-label="Book sources">${BOOK_SOURCES.map(([key, name, glyph]) =>
+    `<a href="#books/${key}"${tab === key ? ' aria-current="page"' : ""}>${icon(glyph)}<span>${name}</span></a>`).join("")}</nav>`;
 
 function bookCard(b, owned) {
   return `<a class="bcard" href="#gutenberg/${b.id}">${coverHtml(b.cover, b.title, { own: owned })}
@@ -43,9 +57,9 @@ function bookCard(b, owned) {
 
 // ---------- Gutenberg ebooks ----------
 async function renderEbooks(view, q0) {
-  setCrumbs([["Books", "books"], ["Ebooks", ""]]);
+  setCrumbs([["Books", "books"], ["Ebooks", ""]], view);
   const f = { q: q0, topic: "", lang: ls.get("bLang", "en"), era: "", sort: "popular", page: 1 };
-  view.innerHTML = head("ebooks", "Books", "Over 75,000 public-domain ebooks from Project Gutenberg, with a reader you can tune: themes, fonts, highlights, read-aloud and more.", "b-form", "Title or author", q0) + `
+  view.innerHTML = head("ebooks", "Over 75,000 public-domain ebooks from Project Gutenberg, with a reader you can tune: themes, fonts, highlights, read-aloud and more.", "b-form", "Title or author", q0) + `
     <div class="toolbar">
       <select class="field" id="b-lang" style="width:auto" aria-label="Language">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${f.lang === k ? "selected" : ""}>${v}</option>`).join("")}</select>
       <select class="field" id="b-era" style="width:auto" aria-label="Author era">${Object.entries(ERAS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
@@ -92,7 +106,6 @@ async function renderEbooks(view, q0) {
     } catch (err) { toast(err.message); }
     btn.disabled = false; btn.lastChild.textContent = "Surprise me";
   };
-  wireTabs(view);
   run();
 }
 
@@ -105,10 +118,10 @@ export function gutenbergItem(b) {
 }
 
 async function renderGutenberg(view, id) {
-  setCrumbs([["Books", "books"], ["…", ""]]);
+  setCrumbs([["Books", "books"], ["…", ""]], view);
   let b;
   try { b = await getBook(id); } catch (e) { view.innerHTML = emptyState("Couldn't load this book.", e.message, `<a class="btn" href="#books">Back</a>`); return; }
-  setCrumbs([["Books", "books"], [b.title, ""]]);
+  setCrumbs([["Books", "books"], [b.title, ""]], view);
   const existing = getItem("gb-" + b.id);
   const pct = existing ? progressPct((await allProgress())[existing.id]) : 0;
   view.innerHTML = `<div class="detail">
@@ -162,12 +175,12 @@ async function renderGutenberg(view, id) {
 
 // ---------- Internet Archive scans ----------
 async function renderScans(view, q0) {
-  setCrumbs([["Books", "books"], ["Scanned books", ""]]);
+  setCrumbs([["Books", "books"], ["Scanned books", ""]], view);
   const f = { q: q0, page: 1, sort: "downloads", src: ls.get("scanSrc", "ia"), shelf: ls.get("scanShelf", "books") };
   const SRC = { ia: "Internet Archive", loc: "Library of Congress", ndl: "National Diet Library 🇯🇵", met: "The Met", cma: "Cleveland Museum", ol: "Open Library", wl: "Wellcome Collection", eu: "Europeana" };
   const SHELVES = { books: "Everything", comics: "Comics & cartoons", pulps: "Pulp magazines", magazines: "Magazines", newspapers: "Newspapers", children: "Children's books", folklore: "Fairy tales & myths", genre: "Sci-fi, mystery & horror", japanese: "Japanese books", music: "Sheet music", maps: "Maps & atlases", cookery: "Cookbooks" };
   const OPEN_LICENSES = { pdm: "Public domain", "cc-0": "CC0", "cc-by": "CC BY", "cc-by-nc": "CC BY-NC" };
-  view.innerHTML = head("scans", "Books", "Original printed pages scanned by libraries, published before 1931. Illustrations, old typefaces and all.", "s-form", "Search scanned books", q0) + `
+  view.innerHTML = head("scans", "Original printed pages scanned by libraries, published before 1931. Illustrations, old typefaces and all.", "s-form", "Search scanned books", q0) + `
     <div class="toolbar"><div class="seg" id="s-src" role="group" aria-label="Library">${Object.entries(SRC).map(([k, v]) => `<button type="button" data-src="${k}" aria-pressed="${f.src === k}">${v}</button>`).join("")}</div>
       <span class="spacer"></span><select class="field" id="s-shelf" aria-label="Internet Archive shelf" style="width:auto">${Object.entries(SHELVES).map(([k, v]) => `<option value="${k}" ${f.shelf === k ? "selected" : ""}>${v}</option>`).join("")}</select><div class="seg" id="s-sort"><button type="button" data-s="downloads" aria-pressed="true">Most viewed</button><button type="button" data-s="date">Oldest first</button></div></div>
     <div class="chips" style="margin-bottom:18px">${["Fairy tales", "Japan", "Natural history", "Atlas", "Cookery", "Botany", "Children's books", "Art"].map((t) => `<button class="chip" type="button" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
@@ -268,7 +281,6 @@ async function renderScans(view, q0) {
   $$("[data-t]", view).forEach((c) => (c.onclick = () => { f.q = c.dataset.t; $("#s-form input", view).value = f.q; run(); }));
   $$("#s-sort [data-s]", view).forEach((b) => (b.onclick = () => { f.sort = b.dataset.s; $$("#s-sort [data-s]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); run(); }));
   $("#s-more", view).onclick = () => { f.page++; run(true); };
-  wireTabs(view);
   run();
 }
 
@@ -282,10 +294,10 @@ export function iaToItem(s) {
 }
 
 async function renderScan(view, id) {
-  setCrumbs([["Books", "books"], ["…", ""]]);
+  setCrumbs([["Books", "books"], ["…", ""]], view);
   let s;
   try { s = await api("ia/" + encodeURIComponent(id)); } catch (e) { view.innerHTML = emptyState("Couldn't open this scan.", e.message, `<a class="btn" href="#books/scans">Back</a>`); return; }
-  setCrumbs([["Books", "books/scans"], [s.title, ""]]);
+  setCrumbs([["Books", "books/scans"], [s.title, ""]], view);
   const existing = getItem("ia-" + s.id);
   view.innerHTML = `<div class="detail">
     <div class="detail-side">${coverHtml(s.cover, s.title)}
@@ -317,8 +329,8 @@ async function renderScan(view, id) {
 
 // ---------- LibriVox audiobooks ----------
 async function renderAudioList(view, q0) {
-  setCrumbs([["Books", "books"], ["Audiobooks", ""]]);
-  view.innerHTML = head("audio", "Books", "Public-domain audiobooks read by LibriVox volunteers. Keep listening while you browse; Kitsune remembers where you stopped.", "a-form", "Title or author's last name", q0) + `<p class="status" id="a-status"></p><div id="a-out">${skeletonGrid(12)}</div>`;
+  setCrumbs([["Books", "books"], ["Audiobooks", ""]], view);
+  view.innerHTML = head("audio", "Public-domain audiobooks read by LibriVox volunteers. Keep listening while you browse; Kitsune remembers where you stopped.", "a-form", "Title or author's last name", q0) + `<p class="status" id="a-status"></p><div id="a-out">${skeletonGrid(12)}</div>`;
   const out = $("#a-out", view), status = $("#a-status", view);
   const run = async (q) => {
     out.innerHTML = skeletonGrid(12); status.className = "status"; status.textContent = q ? `Searching LibriVox for “${q}”…` : "Loading favorites…";
@@ -329,7 +341,6 @@ async function renderAudioList(view, q0) {
     } catch (e) { status.className = "status err"; status.textContent = e.message; out.innerHTML = ""; }
   };
   $("#a-form", view).onsubmit = (e) => { e.preventDefault(); run($("#a-form input", view).value.trim()); };
-  wireTabs(view);
   run(q0);
 }
 
@@ -341,10 +352,10 @@ export function audioToItem(b) {
 }
 
 async function renderAudio(view, id) {
-  setCrumbs([["Books", "books/audio"], ["…", ""]]);
+  setCrumbs([["Books", "books/audio"], ["…", ""]], view);
   let b;
   try { b = await api("audio/" + Number(id)); } catch (e) { view.innerHTML = emptyState("Couldn't load this audiobook.", e.message, `<a class="btn" href="#books/audio">Back</a>`); return; }
-  setCrumbs([["Audiobooks", "books/audio"], [b.title, ""]]);
+  setCrumbs([["Audiobooks", "books/audio"], [b.title, ""]], view);
   const existing = getItem("lv-" + b.id);
   const p = existing ? (await allProgress())[existing.id] : null;
   const doneSet = new Set(p?.done || []);
@@ -378,11 +389,11 @@ async function renderAudio(view, id) {
 
 // ---------- Google Books ----------
 async function renderGoogle(view, q0) {
-  setCrumbs([["Books", "books"], ["Google Books", ""]]);
+  setCrumbs([["Books", "books"], ["Google Books", ""]], view);
   const { googleBooks, getKeys } = await import("../services.js");
   const hasKey = !!(await getKeys()).google;
   const f = { q: q0, free: ls.get("gbFree", false), start: 0 };
-  view.innerHTML = head("google", "Books", "Search Google Books for any book: free public-domain editions to read, previews, and where to buy.", "gg-form", "Title, author or ISBN", q0) + `
+  view.innerHTML = head("google", "Search Google Books for any book: free public-domain editions to read, previews, and where to buy.", "gg-form", "Title, author or ISBN", q0) + `
     <div class="toolbar"><div class="seg" id="gg-free"><button type="button" data-f="0" aria-pressed="${!f.free}">All books</button><button type="button" data-f="1" aria-pressed="${f.free}">Free to read</button></div>
       <span class="spacer"></span><span class="muted" style="font-size:13px">${hasKey ? "Using your API key" : `Shared free quota · <a class="link-btn" href="#accounts">add your own key</a>`}</span></div>
     <p class="status" id="gg-status"></p><div class="book-cards" id="gg-out"></div><div class="more"><button class="btn" type="button" id="gg-more" hidden>Load more</button></div>`;
@@ -413,16 +424,16 @@ async function renderGoogle(view, q0) {
   $("#gg-form", view).onsubmit = (e) => { e.preventDefault(); f.q = $("#gg-form input", view).value.trim(); run(); };
   $("#gg-free", view).onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; f.free = b.dataset.f === "1"; ls.set("gbFree", f.free); $$("#gg-free button", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); run(); };
   $("#gg-more", view).onclick = () => run(true);
-  wireTabs(view); run();
+  run();
 }
 
 // ---------- Wikisource ----------
 const WS_STARTERS = { en: ["Frankenstein", "The Tale of Genji", "The Art of War", "Grimm's Fairy Tales", "Kwaidan", "Hōjōki"], ja: ["源氏物語", "羅生門", "坊っちゃん", "銀河鉄道の夜", "方丈記", "竹取物語"], zh: ["西遊記", "紅樓夢", "論語", "三國演義"], fr: ["Les Misérables", "Le Petit Prince", "Candide"], de: ["Faust", "Die Verwandlung", "Grimms Märchen"] };
 async function renderWikisource(view, q0) {
-  setCrumbs([["Books", "books"], ["Wikisource", ""]]);
+  setCrumbs([["Books", "books"], ["Wikisource", ""]], view);
   const { WS_LANGS, searchWikisource } = await import("../wikisource.js");
   const f = { q: q0, lang: ls.get("wsLang", (navigator.language || "en").slice(0, 2) in WS_LANGS ? (navigator.language || "en").slice(0, 2) : "en"), offset: 0 };
-  view.innerHTML = head("wikisource", "Books", "Public-domain texts transcribed by Wikisource volunteers, in many languages, including Japanese and Chinese classics. Japanese reads well with vertical text, under Aa in the reader.", "ws-form", "Title or author", q0) + `
+  view.innerHTML = head("wikisource", "Public-domain texts transcribed by Wikisource volunteers, in many languages, including Japanese and Chinese classics. Japanese reads well with vertical text, under Aa in the reader.", "ws-form", "Title or author", q0) + `
     <div class="toolbar"><select class="field" id="ws-lang" style="width:auto" aria-label="Language">${Object.entries(WS_LANGS).map(([k, v]) => `<option value="${k}" ${k === f.lang ? "selected" : ""}>${v}</option>`).join("")}</select>
       <div class="chips" id="ws-start"></div></div>
     <p class="status" id="ws-status"></p><div class="list" id="ws-out"></div><div class="more"><button class="btn" type="button" id="ws-more" hidden>Load more</button></div>`;
@@ -451,7 +462,7 @@ async function renderWikisource(view, q0) {
     const item = getItem(id) || await saveItem({ id, type: "book", title, author: "", lang: f.lang, source: { kind: "wikisource", lang: f.lang, title }, origin: `Wikisource (${WS_LANGS[f.lang]})`, tags: [], status: "reading", rating: 0, added: Math.floor(Date.now() / 1000) });
     openItem(item);
   };
-  starters(); wireTabs(view); run();
+  starters(); run();
 }
 
 // ---------- Library of Congress item ----------
@@ -461,11 +472,11 @@ export function locToItem(s) {
     origin: "Library of Congress", tags: [], status: "unread", rating: 0, added: Math.floor(Date.now() / 1000) };
 }
 async function renderLoc(view, id) {
-  setCrumbs([["Books", "books/scans"], ["…", ""]]);
+  setCrumbs([["Books", "books/scans"], ["…", ""]], view);
   view.innerHTML = `<p class="status">Loading from the Library of Congress…</p>`;
   let s;
   try { s = await api("loc/" + encodeURIComponent(id)); } catch (e) { view.innerHTML = emptyState("Couldn't open this item.", e.message, `<a class="btn" href="#books/scans">Back</a>`); return; }
-  setCrumbs([["Books", "books/scans"], [s.title, ""]]);
+  setCrumbs([["Books", "books/scans"], [s.title, ""]], view);
   const existing = getItem("loc-" + s.id);
   view.innerHTML = `<div class="detail">
     <div class="detail-side">${coverHtml(s.pages[0].replace("/full/1400,/", "/full/400,/"), s.title)}
@@ -484,9 +495,9 @@ async function renderLoc(view, id) {
 
 // ---------- Standard Ebooks ----------
 async function renderStandard(view, q0) {
-  setCrumbs([["Books", "books"], ["Standard Ebooks", ""]]);
+  setCrumbs([["Books", "books"], ["Standard Ebooks", ""]], view);
   const f = { q: q0, sort: "popular", page: 1 };
-  view.innerHTML = head("standard", "Books", "Public-domain classics re-edited and typeset with care by Standard Ebooks volunteers. Download the EPUB from their site, then add it here with one click.", "se-form", "Title or author", q0) + `
+  view.innerHTML = head("standard", "Public-domain classics re-edited and typeset with care by Standard Ebooks volunteers. Download the EPUB from their site, then add it here with one click.", "se-form", "Title or author", q0) + `
     <div class="toolbar"><div class="seg" id="se-sort"><button type="button" data-s="popular" aria-pressed="true">Popular</button><button type="button" data-s="new" aria-pressed="false">Newest</button></div>
       <span class="spacer"></span><button class="btn btn-accent" type="button" id="se-import">${icon("upload")}Add a downloaded EPUB</button></div>
     <div class="panel" style="margin-bottom:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="ico" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)">${icon("download")}</span>
@@ -510,21 +521,19 @@ async function renderStandard(view, q0) {
   $("#se-sort", view).onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b) return; f.sort = b.dataset.s; $$("#se-sort button", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); run(); };
   $("#se-more", view).onclick = () => { f.page++; run(true); };
   $("#se-import", view).onclick = async () => (await import("./link.js")).openImport(null, { mode: "files" });
-  wireTabs(view);
   run();
 }
 
 // ---------- your own book files ----------
 async function renderMine(view) {
-  setCrumbs([["Books", "books"], ["Your books", ""]]);
+  setCrumbs([["Books", "books"], ["Your books", ""]], view);
   const prog = await allProgress();
   const items = lib.items.filter((i) => i.type !== "manga").sort((a, b) => (prog[b.id]?.updated || b.added || 0) - (prog[a.id]?.updated || a.added || 0));
-  view.innerHTML = head("mine", "Books", "Ebooks and audiobooks in your library, plus EPUB, PDF and text files you add.") + `
+  view.innerHTML = head("mine", "Ebooks and audiobooks in your library, plus EPUB, PDF and text files you add.") + `
     <div class="toolbar"><button class="btn btn-accent" type="button" id="m-up">${icon("upload")}Add EPUB, PDF or TXT</button><span class="muted" style="font-size:13px">DRM-free files only. They stay on this device.</span></div>
     ${items.length ? `<div class="grid" id="m-grid">${items.map((i) => itemCard(i, prog[i.id])).join("")}</div>` : emptyState("No books yet.", "Open any ebook, scan or audiobook and it lands here, or add your own files.")}`;
   $("#m-up", view).onclick = async () => (await import("./link.js")).openImport(null, { mode: "files" });
   const g = $("#m-grid", view); if (g) wireItems(g, () => renderMine(view));
-  wireTabs(view);
 }
 
 // ---------- Poems (PoetryDB: public-domain poetry) ----------
@@ -539,11 +548,10 @@ async function poetry(path) {
   return Array.isArray(d) ? d : [];
 }
 async function renderPoems(view, q0) {
-  setCrumbs([["Books", "books"], ["Poems", ""]]);
-  view.innerHTML = head("poems", "Books", "Thousands of classic public-domain poems from PoetryDB. Read them here, or save one to your library to highlight and read aloud.", "pm-form", "Poem title or poet", q0) + `
+  setCrumbs([["Books", "books"], ["Poems", ""]], view);
+  view.innerHTML = head("poems", "Thousands of classic public-domain poems from PoetryDB. Read them here, or save one to your library to highlight and read aloud.", "pm-form", "Poem title or poet", q0) + `
     <div class="chips" style="margin-bottom:18px">${POETS.map((t) => `<button class="chip" type="button" data-poet="${esc(t)}">${esc(t)}</button>`).join("")}<button class="chip" type="button" id="pm-rand">${icon("star")}Surprise me</button></div>
     <div class="pm-layout"><div><p class="status" id="pm-s"></p><div class="list" id="pm-out"></div></div><article class="pm-read" id="pm-read" hidden></article></div>`;
-  wireTabs(view);
   const out = $("#pm-out", view), st = $("#pm-s", view);
   let list = [];
   const show = (rows, label) => {
@@ -588,11 +596,10 @@ async function renderPoems(view, q0) {
 
 // ---------- Open textbooks (Open Textbook Library, University of Minnesota) ----------
 async function renderTextbooks(view, q0) {
-  setCrumbs([["Books", "books"], ["Open textbooks", ""]]);
-  view.innerHTML = head("textbooks", "Books", "Over 2,000 free, openly licensed college textbooks, reviewed by faculty. Read them online or download the PDF or EPUB from the publisher.", "tb-form", "Subject or title, e.g. chemistry", q0) + `
+  setCrumbs([["Books", "books"], ["Open textbooks", ""]], view);
+  view.innerHTML = head("textbooks", "Over 2,000 free, openly licensed college textbooks, reviewed by faculty. Read them online or download the PDF or EPUB from the publisher.", "tb-form", "Subject or title, e.g. chemistry", q0) + `
     <div class="chips" style="margin-bottom:18px">${["Biology", "Chemistry", "Physics", "Calculus", "Statistics", "Psychology", "Economics", "History", "Computer science", "Writing", "Art", "Japanese"].map((t) => `<button class="chip" type="button" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
     <p class="status" id="tb-s"></p><div class="book-cards" id="tb-out"></div><div class="more"><button class="btn" type="button" id="tb-more" hidden>Load more</button></div>`;
-  wireTabs(view);
   const f = { q: q0, page: 1 };
   const run = async (more = false) => {
     if (!more) { f.page = 1; $("#tb-out", view).innerHTML = ""; }
@@ -621,7 +628,7 @@ async function renderTextbooks(view, q0) {
 
 // ---------- Kitsune Originals and the free classics starter shelf ----------
 async function renderFree(view, target = "") {
-  setCrumbs([["Books", "books"], ["Originals & free", ""]]);
+  setCrumbs([["Books", "books"], ["Originals & free", ""]], view);
   const { ORIGINALS, CLASSICS, SERIES, CREATOR_THEMES, buildCreatorCoverSvg, creatorCoverDataUrl, getCreatorOriginals, publishCreatorOriginal, removeCreatorOriginal, addOriginal, addClassic, addSeriesItem, itemOut, daysUntilOut } = await import("../originals.js");
   const kids = (await import("../profiles.js")).isKids();
   const creatorWorks = (await getCreatorOriginals()).filter((x) => !(kids && x.mature));
@@ -650,9 +657,9 @@ async function renderFree(view, target = "") {
       : { id: out[0].id, label: "Read again from the start" };
     return { read, started, go, out: out.length, locked: items.length - out.length };
   };
-  view.innerHTML = head("free", "Books", "Stories and manga made for Kitsune, plus a hand-picked shelf of free classics. All free, all yours to keep.", null, null) + `
+  view.innerHTML = head("free", "Stories and manga made for Kitsune, plus a hand-picked shelf of free classics. All free, all yours to keep.", null, null) + `
     <section class="section orig-hero"><div class="orig-hero-art"><img src="/originals/kitsu-delivers-1/000.svg" alt="Kitsu Delivers cover"></div>
-      <div><p class="eyebrow">Kitsune Originals</p><h2 class="h1" style="margin:4px 0 10px">Made for Kitsune</h2>
+      <div><h2 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/originals.png" alt="Kitsune Originals"></h2>
         <p class="lede" style="margin:0 0 16px">Original short stories and manga written and drawn for this app. They come with Kitsune, work offline, and are free to share under Creative Commons BY 4.0.</p>
         <div class="linkgrid"><button class="btn btn-accent" type="button" data-orig="orig-kitsu-1">${icon("book")}Read Kitsu Delivers</button><button class="btn btn-on-dark" type="button" id="fr-orig-all">${icon("plus")}Add all originals</button><button class="btn btn-on-dark" type="button" id="fr-creator-btn">${icon("edit")}Creator Program</button><a class="btn btn-on-dark" href="#lore">${icon("list")}Originals wiki</a></div></div></section>
     <section class="section" id="creator-program" style="padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)">
@@ -710,18 +717,18 @@ async function renderFree(view, target = "") {
       </form>
     </section>
     <section class="section"><div class="orig-grid">${ORIGINALS.map((o) => `<button class="orig-card" type="button" data-orig="${o.id}">
-      <img src="${o.cover}" alt="" loading="lazy"><span><span class="eyebrow">${o.type === "manga" ? "Manga" : "Short story"} · ${o.minutes} min</span><strong>${esc(o.title)}</strong><span class="muted">${esc(o.blurb)}</span>
+      <img src="${o.cover}" alt="" loading="lazy"><span><span class="eyebrow">${o.type === "manga" ? "Manga" : esc(o.label || "Short story")} · ${o.minutes} min</span><strong>${esc(o.title)}</strong><span class="muted">${esc(o.blurb)}</span>
       <span class="pill" data-have="${o.id}">${getItem(o.id) ? "In your library" : "Read free"}</span></span></button>`).join("")}</div></section>
     ${series.map((x) => { const items = x.items || [], sh = seriesHead(x), lead = items.find((i) => /^(Episode 1|Book One)/.test(i.label)) || items[0] || {}; return `<section class="section orig-series" data-series="${x.id}" id="series-${x.id}">
       <div class="series-banner" data-tint="${lead.cover || x.cover || ""}" style="--cover:url('${lead.cover || x.cover || ""}')">
         <img class="series-banner-cover" src="${lead.cover || x.cover || ""}" alt="">
-        <div class="series-banner-txt"><p class="eyebrow">Original series · ${items.length} ${items.length === 1 ? "entry" : "entries"}${x.mature ? ` · <span class="pill mature">Mature</span>` : ""}</p><h2 class="h1">${esc(x.title)}</h2>
+        <div class="series-banner-txt"><p class="eyebrow">Original series · ${items.length} ${items.length === 1 ? "entry" : "entries"}${x.mature ? ` · <span class="pill mature">Mature</span>` : ""}</p><h2 class="h1 series-title">${esc(x.title)}</h2><img class="series-wordmark" src="/originals/series-logos/${x.id}.png" alt="${esc(x.title)} logo" loading="lazy">
           <p class="series-banner-blurb">${esc(x.blurb)}</p>${x.note ? `<p class="series-banner-note">${esc(x.note)}</p>` : ""}
           ${sh.started ? `<div class="series-prog" aria-label="Read ${sh.read} of ${items.length}"><span class="series-prog-bar"><i style="width:${Math.round((sh.read / (items.length || 1)) * 100)}%"></i></span><span>Read ${sh.read} of ${items.length}</span></div>` : ""}
-          <div class="linkgrid" style="margin-top:14px"><button class="btn btn-accent" type="button" ${sh.go.id ? `data-sitem="${sh.go.id}"` : "disabled"}>${icon("book")}${esc(sh.go.label)}</button><button class="btn btn-on-dark" type="button" data-series-all="${x.id}" ${sh.locked ? `data-some="${sh.locked}"` : ""}>${icon("plus")}Add all${sh.locked ? " out now" : ""}</button><a class="btn btn-on-dark" href="#lore/s/${x.id}">${icon("list")}Wiki</a></div></div>
+          <div class="linkgrid" style="margin-top:14px"><button class="btn btn-accent" type="button" ${sh.go.id ? `data-sitem="${sh.go.id}"` : "disabled"}>${icon("book")}${esc(sh.go.label)}</button><button class="btn btn-on-dark" type="button" data-series-all="${x.id}" ${sh.locked ? `data-some="${sh.locked}"` : ""}>${icon("plus")}Add all${sh.locked ? " out now" : ""}</button><a class="btn btn-on-dark" href="#lore/s/${x.id}">${icon("list")}Wiki</a>${x.spinoff ? `<a class="btn btn-on-dark" href="#books/free/${esc(x.spinoff.id)}">${esc(x.spinoff.title)}</a>` : ""}</div></div>
       </div>
       ${items.length > SHOW || sh.started ? `<div class="series-tools"><div class="seg" role="group" aria-label="Show"><button type="button" data-sf="all" aria-pressed="true">All ${items.length}</button><button type="button" data-sf="unread" aria-pressed="false">Unread ${items.length - sh.read}</button></div></div>` : ""}
-      <div class="orig-grid">${items.map((e, i) => { const s = state(e.id), out = itemOut(e); if (!out) { const d = daysUntilOut(e); return `<div class="orig-card is-locked" aria-disabled="true"><img src="${e.cover}" alt="" loading="lazy"><span><span class="eyebrow">${i + 1} · ${esc(e.label)}${e.kind === "script" ? " · Script" : " · Novel"}</span><strong>${esc(e.title)}</strong><span class="muted">${esc(e.blurb)}</span><span class="pill">${icon("clock")}Unlocks ${outDate(e)}${d > 1 ? ` · in ${d} days` : d === 1 ? " · tomorrow" : ""}</span></span></div>`; } return `<button class="orig-card${s.done ? " is-done" : ""}" type="button" data-sitem="${e.id}" data-done="${s.done}" ${i >= SHOW ? "hidden" : ""}><img src="${e.cover}" alt="" loading="lazy"><span><span class="eyebrow">${i + 1} · ${esc(e.label)}${e.kind === "script" ? " · Script" : " · Novel"}</span><strong>${esc(e.title)}</strong><span class="muted">${esc(e.blurb)}</span>
+      <div class="orig-grid">${items.map((e, i) => { const s = state(e.id), out = itemOut(e); if (!out) { const d = daysUntilOut(e); return `<div class="orig-card is-locked" aria-disabled="true"><img src="${e.cover}" alt="" loading="lazy"><span><span class="eyebrow">${i + 1} · ${esc(e.label)}${e.kind === "script" ? " · Script" : e.minutes ? ` · ${e.minutes} min` : " · Novel"}</span><strong>${esc(e.title)}</strong><span class="muted">${esc(e.blurb)}</span><span class="pill">${icon("clock")}Unlocks ${outDate(e)}${d > 1 ? ` · in ${d} days` : d === 1 ? " · tomorrow" : ""}</span></span></div>`; } return `<button class="orig-card${s.done ? " is-done" : ""}" type="button" data-sitem="${e.id}" data-done="${s.done}" ${i >= SHOW ? "hidden" : ""}><img src="${e.cover}" alt="" loading="lazy"><span><span class="eyebrow">${i + 1} · ${esc(e.label)}${e.kind === "script" ? " · Script" : e.minutes ? ` · ${e.minutes} min` : " · Novel"}</span><strong>${esc(e.title)}</strong><span class="muted">${esc(e.blurb)}</span>
         <span class="pill${s.done ? " pill-done" : ""}" data-have="${e.id}">${pillText(s)}</span>${s.pct > 0 && !s.done ? `<span class="card-prog"><i style="width:${s.pct}%"></i></span>` : ""}</span></button>`; }).join("")}</div>
       ${items.length > SHOW ? `<button class="btn btn-ghost series-more" type="button" data-smore="${x.id}">Show all ${items.length}</button>` : ""}
       <p class="muted" style="font-size:12px;margin-top:10px">${esc(x.rights)}</p></section>`; }).join("")}
@@ -730,7 +737,6 @@ async function renderFree(view, target = "") {
       ${CLASSICS.map(([name, list], gi) => `<div class="section" style="margin-top:18px"><div class="section-head"><h3 class="h3">${esc(name)}</h3><button class="link-btn" type="button" data-shelf="${gi}">${icon("download")}Add shelf & keep offline</button></div>
         <div class="grid se-row">${list.map(([id, t]) => `<button class="card" type="button" data-gb="${id}" data-t="${esc(t)}">${coverHtml(`https://www.gutenberg.org/cache/epub/${id}/pg${id}.cover.medium.jpg`, t, { own: !!getItem("gb-" + id) })}<span class="card-t">${esc(t)}</span><span class="card-m" data-gbm="${id}">${getItem("gb-" + id)?.source?.cachedText ? "Offline ✓" : "Free · public domain"}</span></button>`).join("")}</div></div>`).join("")}
     </section>`;
-  wireTabs(view);
   if (target) requestAnimationFrame(() => view.querySelector("#series-" + CSS.escape(target))?.scrollIntoView({ block: "start", behavior: "smooth" }));
   const st = $("#fr-s", view);
   const mark = (id) => { const m = view.querySelector(`[data-gbm="${id}"]`); if (m) m.textContent = "Offline ✓"; };

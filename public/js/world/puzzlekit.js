@@ -58,3 +58,23 @@ export function dailyHouse(o, cfg) {
 
   return { st, run, reward, paid: () => !!st.done[st.day] };
 }
+
+// Boards keep their normal Tab order and also support one-cell arrow navigation.
+export function boardArrows(board, selector, columns) {
+  board.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const cells = [...board.querySelectorAll(selector)];
+    const index = cells.indexOf(event.target);
+    if (index < 0) return;
+    const column = index % columns;
+    const next = {
+      ArrowLeft: column > 0 ? index - 1 : -1,
+      ArrowRight: column < columns - 1 ? index + 1 : -1,
+      ArrowUp: index - columns,
+      ArrowDown: index + columns,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    cells[next]?.focus();
+  });
+}

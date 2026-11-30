@@ -945,3 +945,79 @@ select.field { cursor: pointer; }
   .hist-row > .hist-items { grid-area: i; }
   .hist-row > .hist-amt { grid-area: a; }
 }
+
+/* Blackwood University */
+.bw-world {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.bw-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  color: #f7e8d1;
+  background: radial-gradient(ellipse at 85% 28%, #654251, transparent 60%), linear-gradient(135deg, #281824, #15121e);
+}
+.bw-hero > div { max-width: 37rem; }
+.bw-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.75rem, 9vw, 6rem);
+  line-height: 1;
+  margin: .18em 0;
+  font-weight: 500;
+}
+.bw-hero h2 { margin: 1.1rem 0 .35rem; }
+.bw-hero .eyebrow, .bw-hero a, .bw-brief { color: #ffcb93; }
+.bw-hero a { text-decoration: underline; }
+.bw-tower {
+  position: absolute;
+  z-index: -1;
+  width: clamp(8rem, 28%, 20rem);
+  aspect-ratio: 4 / 5;
+  inset: auto 6% 0 auto;
+  background: radial-gradient(circle at 50% 45%, #eeb773 0 7%, #623f43 7.5% 9.5%, transparent 10%), linear-gradient(#322735, #101019);
+  clip-path: polygon(50% 0, 66% 33%, 66% 68%, 84% 56%, 100% 74%, 100% 100%, 0 100%, 0 75%, 19% 57%, 34% 68%, 34% 33%);
+  opacity: .6;
+}
+.bw-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.bw-campus, .bw-report, .bw-outcome, .bw-archive { padding: clamp(1rem, 3vw, 1.75rem); }
+.bw-archive { margin-top: 1rem; }
+.bw-archive summary { cursor: pointer; font-weight: 650; }
+.bw-archive li + li { margin-top: .65rem; }
+.bw-hours, .bw-leads { list-style: none; padding: 0; }
+.bw-hours, .bw-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.bw-hours li {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: .2rem .5rem;
+  font-size: .8em;
+}
+.bw-hours [aria-current] { font-weight: 750; outline: 1px solid currentColor; }
+.bw-hours .bw-elapsed { text-decoration: line-through; }
+.bw-leads li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .6rem 0;
+}
+.bw-leads li + li { border-top: 1px solid var(--line, currentColor); }
+.bw-leads small, .bw-archive small { display: block; margin-top: .25rem; }
+.bw-report fieldset { border: 0; min-inline-size: 0; padding: 0; margin: 0 0 1rem; }
+.bw-report legend { font-weight: 700; margin-bottom: .4rem; padding: 0; }
+.bw-options { display: grid; gap: .35rem; }
+.bw-world .btn { white-space: normal; height: auto; }
+.bw-options .btn { justify-content: flex-start; text-align: start; }
+.bw-report .btn[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; font-weight: 750; }
+.bw-message { margin: .6rem 0; }
+.bw-deadline { font-weight: 650; }
+@media (max-width: 52rem) {
+  .bw-workspace { grid-template-columns: 1fr; }
+}

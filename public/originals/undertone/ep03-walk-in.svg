@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Walk In</title>
+  <rect width="360" height="520" fill="#1b1832"/>
+  <path d="M0 304q45-33 90 0t90 0 90 0 90 0v216H0z" fill="#292749"/>
+  <rect x="17" y="17" width="326" height="486" rx="7" fill="none" stroke="#edd28e" opacity=".6"/>
+  <circle cx="180" cy="193" r="107" fill="#edd28e" opacity=".15"/>
+  <path d="M107 237h146m-126 0v-91h106v91m-80-40 20 0 13-19 15 33 12-14h7" stroke="#edd28e" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="180" y="70" text-anchor="middle" fill="#edd28e" font-family="sans-serif" font-size="22" letter-spacing="5">UNDERTONE</text>
+  <text x="180" y="366" text-anchor="middle" fill="#fff4ef" font-family="Georgia, serif" font-size="36">Walk In</text>
+  <text x="180" y="448" text-anchor="middle" fill="#edd28e" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 03</text>
+</svg>

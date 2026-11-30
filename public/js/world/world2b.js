@@ -398,7 +398,7 @@ export function mountWorld2b(host, api) {
       return { label: "Cyber Monday Holo-Terminal", go: () => { api.save(); location.hash = "cybermonday"; } };
     }
     const nearWild = wildPets.near(w2b.x, w2b.y);
-    if (nearWild) return { label: `Catch Wild ${nearWild.sp[1]}`, go: () => wildPets.catchPet(nearWild) };
+    if (nearWild) return { label: `Catch Wild ${wildPets.name(nearWild)}`, go: () => wildPets.catchPet(nearWild) };
     const nearCrit = critters.near(w2b.x, w2b.y);
     if (nearCrit) return { label: `Capture ${nearCrit.sp[1]}`, go: () => critters.catch(nearCrit, api, burst, sayToast, hud, addXp) };
     for (const p of people) {
@@ -661,7 +661,9 @@ export function mountWorld2b(host, api) {
     }
 
     critters.draw(g, now);
-    wildPets.draw(g, now, x0, y0, x1, y1);
+    const wildSprites = [];
+    wildPets.draw(g, wildSprites, w2b.x, w2b.y, vw, vh, now);
+    wildSprites.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
 
     // NPCs
     for (const p of people) {

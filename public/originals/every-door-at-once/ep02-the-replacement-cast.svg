@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Replacement Cast</title>
+  <rect width="360" height="520" fill="#201e32"/>
+  <path d="M0 288q60-29 120 0t120 0 120 0v232H0z" fill="#29334b"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#f0a8c2" opacity=".6"/>
+  <circle cx="180" cy="190" r="106" fill="#f0a8c2" opacity=".15"/>
+  <path d="M103 135h154v113H103zm25 25h105m-105 24h70m-70 25h93m-93 21h50" fill="none" stroke="#f0a8c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="180" y="67" text-anchor="middle" fill="#f0a8c2" font-family="sans-serif" font-size="17" letter-spacing="2">EVERY DOOR AT ONCE</text>
+  <text x="180" y="354" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="30">The Replacement Cast</text>
+  <text x="180" y="448" text-anchor="middle" fill="#f0a8c2" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 02</text>
+</svg>

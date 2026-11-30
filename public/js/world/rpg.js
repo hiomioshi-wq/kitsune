@@ -95,17 +95,17 @@ export function createRpg(store, realm, api) {
     api.ping("done");
   }
   function drink() { if (r.flasks <= 0) return api.toast("You're out of Almond Water."); if (S.hp >= maxHp() && S.sanity >= 100) return; r.flasks--; S.hp = Math.min(maxHp(), S.hp + 5); S.sanity = Math.min(100, S.sanity + 45); if (realm === "incarnate") S.corrupt = Math.max(0, S.corrupt - 25); float(api.px(), api.py() - 44, "+5", "#7dff8a"); api.ping("choice"); api.changed(); }
-  function hurt(n) { const t = now(); if (t < S.iframes) return false; if (realm === "backrooms" && S.sanity < 30) n += 1; S.hp = Math.floor(S.hp) - n; S.iframes = t + 750; float(api.px(), api.py() - 40, `-${n}`, "#ff6a7a"); api.ping("blip"); if (S.hp <= 0) { S.hp = maxHp(); S.sta = maxSta(); S.corrupt = 0; S.sanity = Math.max(S.sanity, 70); return true; } return false; }
+  function hurt(n) { const t = now(); if (t < S.iframes) return false; if (realm === "backrooms" && S.sanity < 30) n += 1; n = Math.max(1, Math.round(n * (settings.world?.realmDamageTaken || 1))); S.hp = Math.floor(S.hp) - n; S.iframes = t + 750; float(api.px(), api.py() - 40, `-${n}`, "#ff6a7a"); api.ping("blip"); if (S.hp <= 0) { S.hp = maxHp(); S.sta = maxSta(); S.corrupt = 0; S.sanity = Math.max(S.sanity, 70); return true; } return false; }
   const stats = (kind) => { const lv = r.level, t = { hound: 1, smiler: 1, follower: 2, clump: 3, partygoer: 2, mini: 1, vendbite: 2 }[kind] || 1; return { tier: t, max: 4 + t * 4 + lv * 2, hit: t > 2 ? 3 : t > 1 ? 2 : 1, speed: { clump: 118, partygoer: 150, smiler: 140, follower: 136, mini: 165 }[kind] || 148 }; };
   function update(dt, enemies) {
     const t = now(); S.sta = Math.min(maxSta(), S.sta + (22 + rank("lungs") * 7) * (settings.world?.realmStaminaRegen || 1) * dt); if (t > S.iframes + 5000 && S.hp < maxHp()) S.hp = Math.min(maxHp(), S.hp + dt * .25);
     if (realm === "backrooms") { S.sanity = Math.max(0, S.sanity - dt * .55); if (S.sanity <= 0 && hurtTick(t)) return true; }
     if (realm === "incarnate" && S.corrupt >= 100 && hurtTick(t)) return true;
-    for (const b of S.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; for (const e of enemies) if (!e.dead && Math.hypot(e.x - b.x, e.y - b.y) < 22) { strike(e, b.dmg + Math.floor(r.level / 4), t); b.life = 0; break; } if (api.blocked(b.x, b.y)) b.life = 0; } S.bolts = S.bolts.filter((b) => b.life > 0);
+    for (const b of S.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; if (b.life <= 0 || api.blocked(b.x, b.y)) { b.life = 0; continue; } for (const e of enemies) if (!e.dead && Math.hypot(e.x - b.x, e.y - b.y) < 22) { strike(e, b.dmg + Math.floor(r.level / 4), t); b.life = 0; break; } } S.bolts = S.bolts.filter((b) => b.life > 0);
     for (const e of enemies) { if (e.dead) continue; if (e.burn > t && (e.burnT || 0) < t) { e.burnT = t + 450; strike(e, 1, t); } }
     for (const f of S.fx) { f.y -= 42 * dt; f.life -= dt * 1.05; } S.fx = S.fx.filter((f) => f.life > 0); return false;
   }
-  let tickAt = 0; const hurtTick = (t) => { if (t < tickAt) return false; tickAt = t + 2600; S.iframes = 0; return hurt(1); };
+  let tickAt = 0; const hurtTick = (t) => { if (t < tickAt || t < S.iframes) return false; tickAt = t + 2600; return hurt(1); };
   function draw(g, t, still) {
     if (S.slash) { const k = (t - S.slash.at) / 160; if (k >= 1) S.slash = null; else { g.save(); g.translate(api.px(), api.py() - 2); g.strokeStyle = `rgba(255,240,200,${.85 * (1 - k)})`; g.lineWidth = 7 * (1 - k) + 2; g.lineCap = "round"; const from = S.slash.a - S.slash.arc / 2, to = from + S.slash.arc * Math.min(1, k * 2.2); g.beginPath(); g.arc(0, 0, S.slash.reach, from, to); g.stroke(); g.restore(); } }
     for (const b of S.bolts) { g.fillStyle = "rgba(108,200,255,.3)"; g.beginPath(); g.arc(b.x, b.y, 11, 0, 7); g.fill(); g.fillStyle = "#dff4ff"; g.beginPath(); g.arc(b.x, b.y, 5, 0, 7); g.fill(); }

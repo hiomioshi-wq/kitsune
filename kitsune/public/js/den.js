@@ -1,7 +1,7 @@
 // The Den: your reading grows a fox. Every level adds a tail, up to the nine-tailed kitsune.
 // XP is worked out from the reading stats already on this device, so it can't drift or be lost.
 import { esc, icon, today } from "./util.js";
-import { kvGet, kvSet, settings } from "./store.js";
+import { idb, kvGet, kvSet, settings } from "./store.js";
 
 export const LEVELS = [0, 150, 400, 800, 1400, 2300, 3600, 5400, 8000];
 export const RANKS = [
@@ -36,7 +36,66 @@ export const QUESTS = [
 ];
 const QUEST_XP = 20;
 
-export async function denState() {
+export const PETS = [
+  { id: "moth", odds: [25, 6, 16, 3], name: "Lantern Moth", glyph: "🦋", level: 1, detail: "Follows the reading lamp from shelf to shelf." },
+  { id: "frog", odds: [18, 4, 13, 9], name: "Bookmark Frog", glyph: "🐸", level: 2, detail: "Saves its favorite pages with pressed clover." },
+  { id: "owl", odds: [14, 8, 20, 4], name: "Ink Owl", glyph: "🦉", level: 3, detail: "Keeps watch over the books after closing." },
+  { id: "cat", odds: [11, 10, 24, 5], name: "Moon Cat", glyph: "🐈‍⬛", level: 5, detail: "Naps wherever moonlight crosses an open book." },
+  { id: "dragon", odds: [30, 12, 10, 7], name: "Paper Dragon", glyph: "🐉", level: 8, detail: "Builds a tiny hoard of discarded bookmarks." },
+];
+
+export const PET_TRAITS = ["Golden", "Rainbow", "Shiny", "Emerald"];
+export const PET_FORM_COUNT = 2 ** PET_TRAITS.length;
+const PET_COLLECTION_KEY = "denPetCollection";
+const validPetMask = (mask) => Number.isInteger(mask) && mask >= 0 && mask < PET_FORM_COUNT;
+
+export const petTraits = (mask) => PET_TRAITS.filter((_, index) => mask & (1 << index));
+export const petName = (pet, mask) => [...petTraits(mask), pet.name].join(" ");
+
+export function rollPetTraits(pet, random = Math.random) {
+  return pet.odds.reduce((mask, chance, index) => mask | (random() * 100 < chance ? 1 << index : 0), 0);
+}
+
+export function petFormChance(pet, mask) {
+  return pet.odds.reduce((probability, chance, index) => {
+    const matchChance = mask & (1 << index) ? chance : 100 - chance;
+    return probability * matchChance / 100;
+  }, 1);
+}
+
+export async function petCollection() {
+  return (await idb.get("kv", PET_COLLECTION_KEY))?.v ?? {};
+}
+
+export function mergePetCollection(mine = {}, theirs = {}) {
+  const merged = { ...mine };
+  for (const { id } of PETS) {
+    const incoming = theirs[id];
+    if (!Array.isArray(incoming?.masks)) continue;
+    const masks = incoming.masks.filter(validPetMask);
+    if (typeof incoming.day !== "string" || !masks.includes(incoming.last)) continue;
+    const current = merged[id];
+    const latest = !current || incoming.day > current.day ? incoming : current;
+    merged[id] = { day: latest.day, last: latest.last, masks: [...new Set([...(current?.masks || []), ...masks])] };
+  }
+  return merged;
+}
+
+export const importPetCollection = (theirs) => idb.updateKv(PET_COLLECTION_KEY, (mine) => mergePetCollection(mine, theirs));
+
+export async function scoutPet(id) {
+  const pet = PETS.find((entry) => entry.id === id);
+  if (!pet || pet.level > (await denState()).level) return;
+  const day = today();
+  return idb.updateKv(PET_COLLECTION_KEY, (saved = {}) => {
+    if (saved[id]?.day >= day) return saved;
+    const last = rollPetTraits(pet);
+    const masks = [...new Set([...(saved[id]?.masks || []), last])];
+    return { ...saved, [id]: { day, last, masks } };
+  });
+}
+
+export async function denState({ collection } = {}) {
   const st = await kvGet("stats", { days: {}, finished: [] });
   const days = st.days || {};
   const hl = Object.values(await kvGet("highlights", {})).reduce((a, l) => a + l.length, 0);
@@ -57,7 +116,21 @@ export async function denState() {
   const lo = LEVELS[level - 1], hi = LEVELS[level] ?? null;
   const t = days[today()] || {};
   const quests = QUESTS.map(([id, label, f]) => { const [have, need] = f(t); return { id, label, have: Math.min(have, need), need, done: have >= need }; });
-  return { xp, level, lo, hi, pct: hi ? (xp - lo) / (hi - lo) : 1, parts, quests, rank: RANKS[level - 1], fur: await currentFur(level) };
+  const selected = await kvGet("denPet", undefined);
+  const petId = typeof selected === "string" ? selected : selected?.id;
+  const species = PETS.find((entry) => entry.id === petId && entry.level <= level) ?? PETS[0];
+  if (selected?.mask && !collection) collection = await petCollection();
+  const mask = species.id === petId && collection?.[petId]?.masks.includes(selected?.mask) ? selected.mask : 0;
+  const pet = { ...species, mask, name: petName(species, mask) };
+  return { xp, level, lo, hi, pct: hi ? (xp - lo) / (hi - lo) : 1, parts, quests, rank: RANKS[level - 1], fur: await currentFur(level), pet };
+}
+
+export async function setPet(id, mask = 0) {
+  const collection = mask ? await petCollection() : {};
+  const { level } = await denState({ collection });
+  if (!PETS.some((pet) => pet.id === id && pet.level <= level)) return;
+  if (mask && !collection[id]?.masks.includes(mask)) return;
+  kvSet("denPet", mask ? { id, mask } : id);
 }
 
 export async function currentFur(level) {

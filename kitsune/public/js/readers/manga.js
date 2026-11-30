@@ -53,6 +53,7 @@ function build() {
       <button class="icon-btn" id="r-close" aria-label="Close reader">${icon("back")}</button>
       <div class="r-title"><strong>${esc(it.title)}</strong><span>${esc(it.series || it.author || "")}</span></div>
       <span class="r-count" id="r-count"></span>
+      <button class="r-preset" id="r-comfort" type="button" title="Warm paper, fit to screen, single page">Paper mode</button>
       <button class="icon-btn" id="r-bm" aria-label="Bookmark this page (B)" title="Bookmark (B)">${icon("bookmark")}</button>
       <button class="icon-btn" id="r-thumbs-btn" aria-label="All pages (T)" title="All pages (T)">${icon("grid")}</button>
       <button class="icon-btn" id="r-zoom" aria-label="Zoom (Z)" title="Zoom (Z)">${icon("zoom")}</button>
@@ -122,7 +123,7 @@ function applyLayout() {
 function spreads() {
   const n = R.item.pages, off = !!settings.manga.offset;
   const key = `${n}:${off}:${[...R.wide].sort((a, b) => a - b).join(",")}`;
-  if (R.spKey === key) return R.sp;
+  if (R.spKey === key) return R.spreads;
   const out = [];
   let i = 0;
   if (!off) { out.push([0]); i = 1; }
@@ -130,7 +131,7 @@ function spreads() {
     if (R.wide.has(i) || i + 1 >= n || R.wide.has(i + 1)) { out.push([i]); i++; }
     else { out.push([i, i + 1]); i += 2; }
   }
-  R.spKey = key; R.sp = out;
+  R.spKey = key; R.spreads = out;
   return out;
 }
 const spreadIndex = (i) => Math.max(0, spreads().findIndex((s) => s.includes(i)));
@@ -244,6 +245,7 @@ function onPage() {
   const n = R.item.pages, pages = mode() === "double" ? visible() : [R.i];
   $("#r-count").textContent = `${pages.map((p) => p + 1).join("–")} / ${n}`;
   $("#r-foot-l").textContent = pages[0] + 1;
+  $("#r-foot-r").textContent = `${Math.round(((pages.at(-1) + 1) / n) * 100)}%`;
   $("#r-live").textContent = `Page ${pages.map((p) => p + 1).join(" and ")} of ${n}`;
   if (pages.at(-1) >= n - 3) warmNext();
   $("#r-slider").value = R.i + 1;
@@ -252,7 +254,8 @@ function onPage() {
   for (const p of pages) if (!R.seen.has(p)) { R.seen.add(p); fresh++; }
   if (fresh) logStat({ pages: fresh, itemId: R.item.id });
   clearTimeout(saveT);
-  saveT = setTimeout(() => setProgress(R.item.id, { pos: pages.at(-1), total: n }), 300);
+  const itemId = R.item.id;
+  saveT = setTimeout(() => setProgress(itemId, { pos: pages.at(-1), total: n }), 300);
 }
 
 function go(delta) {
@@ -421,7 +424,7 @@ async function guidePage(fromEnd = false) {
 function toggleGuided(force) {
   R.guided = force ?? !R.guided;
   $("#r-guided")?.setAttribute("aria-pressed", String(R.guided));
-  if (R.guided && mode() !== "single") { settings.manga.mode = "single"; saveSettings(); applyLayout(); }
+  if (R.guided && mode() !== "single") { setPref("mode", "single"); }
   if (R.guided) { toast("Guided view: tap or press → to go panel by panel. G turns it off."); guidePage(); }
   else { const img = $("#r-pages img"); if (img) img.style.transform = ""; onPage(); }
 }
@@ -483,6 +486,7 @@ function setPref(k, v) {
 }
 
 function wire() {
+  $("#r-comfort").onclick = () => { Object.assign(settings.manga, { color: "paper", warmth: 10, brightness: 95, fit: "height" }); saveSettings(); setPref("mode", "single"); toast("Paper mode on. Fine-tune it in reader settings."); };
   $("#r-close").onclick = () => closeManga();
   $("#r-zone-l").onclick = leftAction;
   $("#r-zone-r").onclick = rightAction;

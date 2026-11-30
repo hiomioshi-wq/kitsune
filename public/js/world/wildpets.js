@@ -4,7 +4,14 @@
 import { SPECIES, RARITY } from "../xmas/data.js";
 import { petUrl } from "../xmas/art.js";
 import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
+import { PET_ROW_CHASE_IDS } from "../xmas/petrow-species.js";
+import { PET_TRAITS, petVariantName, rollPetVariant } from "../xmas/variants.js";
 import { today } from "../util.js";
+
+const chaseIds = new Set(PET_ROW_CHASE_IDS);
+const chasePool = SPECIES.filter(([id]) => chaseIds.has(id));
+const pools = Object.fromEntries(Object.keys(RARITY).map((rar) => [rar, SPECIES.filter(([id, , tier]) => tier === rar && !chaseIds.has(id))]));
+const wildName = ({ sp, variant }) => `${chaseIds.has(sp[0]) ? "Chase " : ""}${variant ? `${petVariantName(variant)} ` : ""}${sp[1]}`;
 
 const RAR_PAY = { c: [15, 10], r: [25, 16], e: [45, 25], l: [80, 45] };
 
@@ -17,21 +24,22 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
     return arr;
   })();
 
-  const sprite = (id) => {
-    if (!imgCache.has(id)) {
+  const sprite = (id, variant) => {
+    const key = `${id}:${variant}`;
+    if (!imgCache.has(key)) {
       const im = new Image();
-      im.src = petUrl(id, 1, "happy");
-      imgCache.set(id, im);
+      im.src = petUrl(id, 1, "happy", "", variant);
+      imgCache.set(key, im);
     }
-    return imgCache.get(id);
+    return imgCache.get(key);
   };
 
   function pickSpecies(seed) {
     // Weighted toward Commons/Rares, with Epics & Legendaries appearing too!
     const u = ((seed * 2654435761) >>> 0) % 1000;
     const want = u < 520 ? "c" : u < 820 ? "r" : u < 955 ? "e" : "l";
-    const pool = SPECIES.filter((sp) => sp[2] === want);
-    return (pool.length ? pool : SPECIES)[seed % (pool.length || SPECIES.length)];
+    const pool = Math.random() < .005 ? chasePool : pools[want];
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function spawnOne(i, seed) {
@@ -42,6 +50,7 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
     return {
       id: i,
       sp,
+      variant: rollPetVariant(sp[0]),
       x: ((idx % W) + 0.5) * T,
       y: (Math.floor(idx / W) + 0.5) * T,
       vx: 0,
@@ -60,6 +69,7 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
 
   return {
     list,
+    name: wildName,
     update(dt, now = performance.now()) {
       for (const p of list) {
         if (p.respawnAt) {
@@ -85,7 +95,8 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
     draw(g, things, px, py, vw, vh, now) {
       for (const p of list) {
         if (p.respawnAt || Math.abs(p.x - px) > vw || Math.abs(p.y - py) > vh) continue;
-        const im = sprite(p.sp[0]);
+        const im = sprite(p.sp[0], p.variant);
+        const isChase = chaseIds.has(p.sp[0]);
         const rar = RARITY[p.sp[2]] || RARITY.c;
         things.push([p.y + 10, () => {
           const bob = Math.sin(now / 240 + p.id) * 2;
@@ -97,7 +108,19 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
             g.fillStyle = p.sp[3] || "#ffd27a";
             g.beginPath(); g.arc(p.x, p.y - 4 + bob, 7, 0, 7); g.fill();
           }
-          if (p.sp[2] === "e" || p.sp[2] === "l") {
+          if (isChase) {
+            g.fillStyle = "#ff91d0";
+            g.font = "800 11px system-ui";
+            g.textAlign = "center";
+            g.fillText("◆", p.x, p.y - (p.variant ? 32 : 24) + bob);
+          }
+          if (p.variant) {
+            const traits = PET_TRAITS.filter(({ bit }) => p.variant & bit);
+            traits.forEach(({ color }, i) => {
+              g.fillStyle = color;
+              g.beginPath(); g.arc(p.x + (i - (traits.length - 1) / 2) * 6, p.y - 25 + bob, 2.5, 0, 7); g.fill();
+            });
+          } else if (!isChase && (p.sp[2] === "e" || p.sp[2] === "l")) {
             g.fillStyle = rar[1];
             g.font = "800 9px system-ui";
             g.textAlign = "center";
@@ -115,40 +138,49 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
       }
       return best;
     },
-    async catchPet(p) {
-      if (!p || p.respawnAt) return;
-      p.respawnAt = performance.now() + 20000;
+    async catchPet(encounter) {
+      if (!encounter || encounter.respawnAt) return;
+      encounter.respawnAt = performance.now() + 20000;
+      const { sp, variant, x: catchX, y: catchY } = encounter;
+      const name = wildName({ sp, variant });
       await loadXmas().catch(() => {});
       const x = xs();
-      const sp = p.sp;
-      const rar = RARITY[sp[2]] || RARITY.c;
+      const rarityName = chaseIds.has(sp[0]) ? "Chase" : (RARITY[sp[2]] || RARITY.c)[0];
       const [monPay, bellPay] = RAR_PAY[sp[2]] || RAR_PAY.c;
       let msg = "";
       if (x) {
         x.pets ||= {};
-        const dupe = !!x.pets[sp[0]];
-        if (dupe) {
-          x.pets[sp[0]].xp = (x.pets[sp[0]].xp || 0) + 60;
-          x.pets[sp[0]].joy = 100;
+        const id = sp[0];
+        const owned = x.pets[id];
+        const newCoat = variant && !owned?.variants?.[variant];
+        const pet = owned || (x.pets[id] = { sp: id, id, name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() });
+        if (variant) {
+          pet.variants ||= {};
+          pet.variants[variant] = (pet.variants[variant] || 0) + 1;
+          if (!owned) pet.variant = variant;
+        }
+        if (owned && !newCoat) {
+          pet.xp = (pet.xp || 0) + 60;
+          pet.joy = 100;
           s.mon += 12;
           x.bells = (x.bells || 0) + 8;
-          msg = `Caught Wild ${sp[1]}! (Already yours → +60 XP, 100% Joy, +12 mon & +8 Snowbells!)`;
+          msg = `Caught Wild ${name}! +60 XP, +12 mon & +8 Snowbells.`;
         } else {
-          x.pets[sp[0]] = { sp: sp[0], id: sp[0], name: sp[1], xp: 0, joy: 100, hunger: 100, at: Date.now(), born: today() };
           s.mon += monPay;
           x.bells = (x.bells || 0) + bellPay;
-          msg = `🎉 Caught Wild ${sp[1]} (${rar[0]})! Added to Pets & Pet Row (+${monPay} mon, +${bellPay} Snowbells)!`;
+          const reward = newCoat ? "Coat discovered" : "Added to Pets";
+          msg = `Caught Wild ${name} (${rarityName})! ${reward}. +${monPay} mon & +${bellPay} Snowbells.`;
         }
         saveXmas();
       } else {
         s.mon += monPay;
-        msg = `Caught Wild ${sp[1]}! (+${monPay} mon)`;
+        msg = `Caught Wild ${name}! (+${monPay} mon)`;
       }
       addXp?.(sp[2] === "l" ? 40 : sp[2] === "e" ? 25 : 15);
       save?.();
       hud?.();
       ping?.("done");
-      burst?.(p.x, p.y, 22);
+      burst?.(catchX, catchY, 22);
       toast?.(msg);
     },
   };

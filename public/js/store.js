@@ -8,22 +8,47 @@ import { dbName } from "./profiles.js";
 const DB_NAME = dbName();
 let dbp;
 function db() {
-  return (dbp ??= new Promise((res, rej) => {
+  if (dbp) return dbp;
+  const opening = new Promise((res, rej) => {
     const r = indexedDB.open(DB_NAME, 1);
+    let blocked = false;
     r.onupgradeneeded = () => {
       r.result.createObjectStore("items", { keyPath: "id" });
       r.result.createObjectStore("kv", { keyPath: "k" });
     };
-    r.onsuccess = () => res(r.result);
+    r.onsuccess = () => {
+      const connection = r.result;
+      if (blocked) {
+        connection.close();
+        return;
+      }
+      const release = () => { if (dbp === opening) dbp = undefined; };
+      connection.onversionchange = () => { connection.close(); release(); };
+      connection.onclose = release;
+      res(connection);
+    };
     r.onerror = () => rej(r.error);
-    r.onblocked = () => rej(new Error("Close other Kitsune tabs and reload."));
-  }));
+    r.onblocked = () => {
+      blocked = true;
+      rej(new Error("Close other Kitsune tabs and try again."));
+    };
+  });
+  dbp = opening;
+  opening.catch(() => { if (dbp === opening) dbp = undefined; });
+  return opening;
 }
 async function tx(store, mode, fn) {
   const d = await db();
   return new Promise((res, rej) => {
     const t = d.transaction(store, mode);
-    const req = fn(t.objectStore(store));
+    let req;
+    try {
+      req = fn(Array.isArray(store) ? t : t.objectStore(store));
+    } catch (error) {
+      t.abort();
+      rej(error);
+      return;
+    }
     t.oncomplete = () => res(req?.result);
     t.onerror = () => rej(t.error);
     t.onabort = () => rej(t.error || new Error("Storage is full. Free some space in Settings."));
@@ -38,23 +63,31 @@ export const idb = {
 };
 
 // ---------- key/value with in-memory mirror ----------
-const kvCache = new Map();
+const kvCache = new Map(), missingKv = Symbol("missing kv record");
 export async function kvGet(k, d) {
-  if (kvCache.has(k)) return kvCache.get(k);
-  let v = d;
-  try { const r = await idb.get("kv", k); if (r) v = r.v; } catch {}
-  kvCache.set(k, v);
-  return v;
+  if (!kvCache.has(k)) {
+    try {
+      const record = await idb.get("kv", k);
+      if (!kvCache.has(k)) kvCache.set(k, record ? record.v : missingKv);
+    } catch {}
+  }
+  const value = kvCache.has(k) ? kvCache.get(k) : missingKv;
+  return value === missingKv ? d : value;
 }
 const pendingKv = new Map();
+function writeKv(k) {
+  pendingKv.delete(k);
+  idb.put("kv", { k, v: kvCache.get(k) }).catch(() => {});
+}
 export function kvSet(k, v) {
   kvCache.set(k, v);
-  clearTimeout(pendingKv.get(k));
-  pendingKv.set(k, setTimeout(() => idb.put("kv", { k, v }).catch(() => {}), 250));
+  if (!pendingKv.has(k)) pendingKv.set(k, setTimeout(() => writeKv(k), 250));
 }
 export function kvFlush() {
-  for (const [k, t] of pendingKv) { clearTimeout(t); idb.put("kv", { k, v: kvCache.get(k) }).catch(() => {}); }
-  pendingKv.clear();
+  for (const [k, timer] of pendingKv) {
+    clearTimeout(timer);
+    writeKv(k);
+  }
 }
 addEventListener("pagehide", kvFlush);
 
@@ -64,8 +97,8 @@ export const DEFAULT_SETTINGS = {
   manga: { mode: "single", dir: "rtl", fit: "height", offset: false, gap: false, brightness: 100, warmth: 0, autoNext: true, hq: true },
   book: { theme: "paper", font: "literata", size: 19, lineHeight: 1.7, width: 36, align: "left", layout: "scroll", rate: 1 },
   audio: { rate: 1 },
-  a11y: { motion: "system", font: "default", scale: "100", underline: false, focus: false },
-  world: { aiDialogue: true, aiCommands: true, aiProvider: "auto", mindControl: true, blackwoodPowers: true, walkSpeed: 1, overworldSpeed: 1, houndAggro: 1, weatherEffects: true, worldWeather: true, showMinimap: true, nightDarkness: "auto", lanternRadius: 1, worldZoom: 1, showPet: true, realmRewards: 1, realmRespawn: true, realmDamageNumbers: true, realmStaminaRegen: 1, autoHeal: false },
+  a11y: { motion: "system", font: "default", scale: "100", underline: false, focus: false, contrast: false, targets: false, shortcuts: true, worldAnnouncements: false, worldStepControls: false, untimedFishing: false, instantDialogue: false, explicitDialogueControls: false },
+  world: { aiDialogue: true, aiCommands: true, aiProvider: "auto", mindControl: true, blackwoodPowers: true, walkSpeed: 1, overworldSpeed: 1, houndAggro: 1, weatherEffects: true, worldWeather: true, showMinimap: true, nightDarkness: "auto", lanternRadius: 1, worldZoom: 1, showPet: true, realmRewards: 1, realmRespawn: true, realmDamageNumbers: true, realmStaminaRegen: 1, autoHeal: false, worldEffects: "full", showRealmPet: true, realmDamageTaken: 1 },
   limits: { aiPerMin: 20, aiCooldown: 2, quarryPerDay: 4, arcadeCap: 250 },
   goal: 20,
   yearGoal: 12,
@@ -103,6 +136,8 @@ export function applyA11y() {
   root.style.fontSize = a.scale && a.scale !== "100" ? a.scale + "%" : "";
   root.classList.toggle("a11y-underline", !!a.underline);
   root.classList.toggle("a11y-focus", !!a.focus);
+  root.classList.toggle("a11y-contrast", !!a.contrast);
+  root.classList.toggle("a11y-targets", !!a.targets);
 }
 let dysLoaded = false;
 export function loadDyslexicFont() {
@@ -151,21 +186,21 @@ const SAMPLE = {
 };
 
 export async function loadLibrary() {
-  let items = await idb.all("items").catch(() => []);
+  let items = await idb.all("items");
   if (!ls.get("seeded", false)) {
-    if (!items.some((i) => i.id === "sample")) { await idb.put("items", SAMPLE).catch(() => {}); items.push(SAMPLE); }
+    if (!items.some((i) => i.id === "sample")) { await idb.put("items", SAMPLE); items.push(SAMPLE); }
     ls.set("seeded", true);
   }
   // Every library starts with the first Kitsune Original manga chapter (once).
   if (!ls.get("seededOriginals", false)) {
-    ls.set("seededOriginals", true);
     if (!items.some((i) => i.id === "orig-kitsu-1")) {
-      const { ORIGINALS, addOriginal } = await import("./originals.js");
+      const { ORIGINALS } = await import("./originals.js");
       const o = ORIGINALS[0];
       const it = { id: o.id, type: "manga", title: o.title, series: o.series, volume: o.volume, author: "Kitsune Originals", cover: o.cover, description: o.blurb, pages: o.pages, dir: "ltr",
         source: { kind: "urls", urls: o.urls }, origin: "Kitsune Original", credit: { creator: "Kitsune Originals", license: "Creative Commons Attribution 4.0 (CC BY 4.0)" }, tags: ["kitsune originals"], status: "unread", rating: 0, added: 2 };
-      await idb.put("items", it).catch(() => {}); items.push(it); void addOriginal;
+      await idb.put("items", it); items.push(it);
     }
+    ls.set("seededOriginals", true);
   }
   const health = await getHealth();
   lib.features = health.features || {};
@@ -217,39 +252,101 @@ export async function saveItem(item) {
   emit();
   return item;
 }
-export async function saveItems(list) { for (const it of list) await idb.put("items", { ...it, updated: Math.floor(Date.now() / 1000) }); await loadLibrary(); }
+export async function saveItems(list) {
+  const updated = Math.floor(Date.now() / 1000);
+  await tx("items", "readwrite", (store) => {
+    for (const item of list) store.put({ ...item, updated });
+  });
+  await loadLibrary();
+}
 // Removed titles wait in "Recently deleted" for 30 days (with their files and reading position) before they're gone.
 const TRASH_DAYS = 30;
-export async function getTrash() {
-  const t = (await idb.get("kv", "trash"))?.v || [];
-  const keep = t.filter((x) => Date.now() - x.at < TRASH_DAYS * 86400_000);
-  if (keep.length !== t.length) await idb.put("kv", { k: "trash", v: keep });
-  return keep;
+function recentTrash(record) {
+  const cutoff = Date.now() - TRASH_DAYS * 86400_000;
+  return (Array.isArray(record?.v) ? record.v : []).filter((entry) => entry?.item?.id && entry.at > cutoff);
 }
-async function putTrash(list) { await idb.put("kv", { k: "trash", v: list }); }
+
+export function getTrash() {
+  return tx("kv", "readwrite", (store) => {
+    const result = {};
+    const request = store.get("trash");
+    request.onsuccess = () => {
+      result.result = recentTrash(request.result);
+      if (request.result && result.result.length !== request.result.v?.length) {
+        store.put({ k: "trash", v: result.result });
+      }
+    };
+    return result;
+  });
+}
+
 export async function restoreItem(id) {
-  const t = await getTrash(), x = t.find((e) => e.item.id === id);
-  if (!x) return false;
-  await idb.put("items", x.item);
-  if (x.progress) { const p = await kvGet("progress", {}); p[id] = x.progress; kvSet("progress", p); }
-  await putTrash(t.filter((e) => e.item.id !== id));
-  await loadLibrary();
+  const restored = await tx(["items", "kv"], "readwrite", (transaction) => {
+    const items = transaction.objectStore("items"), kv = transaction.objectStore("kv");
+    const result = {};
+    const request = kv.get("trash");
+    request.onsuccess = () => {
+      const list = recentTrash(request.result);
+      const entry = list.find((x) => x.item.id === id);
+      if (!entry) return;
+      const existing = items.get(id);
+      existing.onsuccess = () => {
+        if (existing.result) return;
+        items.put(entry.item);
+        kv.put({ k: "trash", v: list.filter((x) => x.item.id !== id) });
+        result.result = entry;
+      };
+    };
+    return result;
+  });
+  if (!restored) return false;
+  if (restored.progress) {
+    const progress = readProgressMap(await allProgress());
+    if (!Object.hasOwn(progress, id)) kvSet("progress", { ...progress, [id]: restored.progress });
+    kvFlush();
+  }
+  lib.items = [...lib.items.filter((item) => item.id !== id), restored.item];
+  emit();
   return true;
 }
-export async function purgeTrash(id) { const t = await getTrash(); await putTrash(id ? t.filter((e) => e.item.id !== id) : []); }
+
+export function purgeTrash(id) {
+  return tx("kv", "readwrite", (store) => {
+    if (!id) return store.delete("trash");
+    const request = store.get("trash");
+    request.onsuccess = () => {
+      store.put({ k: "trash", v: recentTrash(request.result).filter((entry) => entry.item.id !== id) });
+    };
+  });
+}
 
 export async function deleteItem(id) {
-  const it = lib.items.find((i) => i.id === id);
-  // Titles from the library folder come back on the next rescan, so they skip the bin.
-  if (it && it.source?.kind !== "server") {
-    const full = (await idb.get("items", id)) || it;
-    const t = (await getTrash()).filter((e) => e.item.id !== id);
-    t.unshift({ item: full, progress: (await kvGet("progress", {}))[id] || null, at: Date.now() });
-    await putTrash(t);
+  const progress = readProgressMap(await allProgress());
+  await tx(["items", "kv"], "readwrite", (transaction) => {
+    const items = transaction.objectStore("items"), kv = transaction.objectStore("kv");
+    const itemRequest = items.get(id);
+    itemRequest.onsuccess = () => {
+      const item = itemRequest.result;
+      if (!item) return;
+      items.delete(id);
+      // Folder volumes come back on the next scan and skip the bin.
+      if (item.source?.kind === "server") return;
+      const request = kv.get("trash");
+      request.onsuccess = () => {
+        const list = recentTrash(request.result).filter((entry) => entry.item.id !== id);
+        list.unshift({ item, progress: progress[id] || null, at: Date.now() });
+        kv.put({ k: "trash", v: list });
+      };
+    };
+  });
+  lib.items = lib.items.filter((item) => item.id !== id);
+  const latest = readProgressMap(await allProgress());
+  if (Object.hasOwn(latest, id)) {
+    const updated = { ...latest };
+    delete updated[id];
+    kvSet("progress", updated);
+    kvFlush();
   }
-  await idb.del("items", id);
-  lib.items = lib.items.filter((i) => i.id !== id);
-  const p = await kvGet("progress", {}); delete p[id]; kvSet("progress", p);
   revokeItemUrls(id);
   emit();
 }
@@ -302,11 +399,11 @@ async function pdfPage(item, i) {
 }
 
 async function fetchedPage(item, url, i) {
-  const key = item.id + ":" + i;
-  if (urlCache.has(key)) return urlCache.get(key);
   const s = item.source;
   const headers = s.auth ? { [lib.features.proxy && s.proxy ? "X-Kitsune-Auth" : "Authorization"]: s.auth } : {};
   const target = s.proxy && lib.features.proxy ? "/api/proxy?url=" + encodeURIComponent(url) : url;
+  const key = item.id + ":" + i + ":" + target;
+  if (urlCache.has(key)) return urlCache.get(key);
   const r = await fetch(target, { headers });
   if (!r.ok) throw new Error(`Page ${i + 1} didn't load (${r.status}).`);
   return cacheUrl(key, await r.blob());
@@ -353,7 +450,7 @@ export function coverSrc(item) {
 export function canDownload(item) {
   const s = item.source || {};
   if (item.type !== "manga" || item.offline?.length) return false;
-  return s.kind === "template" || (s.kind === "urls" && !s.urls[0]?.startsWith("/sample/")) || s.kind === "server";
+  return s.kind === "template" || (s.kind === "urls" && !!s.urls?.[0] && !s.urls[0].startsWith("/sample/")) || s.kind === "server";
 }
 function downloadUrl(item, i) {
   const s = item.source;
@@ -368,11 +465,13 @@ function downloadUrl(item, i) {
   throw new Error("This item can't be saved for offline reading.");
 }
 export async function downloadItem(item, onProgress = () => {}, signal) {
+  if (!Number.isInteger(item.pages) || item.pages < 1) throw new Error("This item has no pages to save.");
   const blobs = [];
   let bytes = 0;
   for (let i = 0; i < item.pages; i++) {
     if (signal?.aborted) throw new Error("Download stopped.");
     const { url, headers } = downloadUrl(item, i);
+    if (!url) throw new Error(`Page ${i + 1} has no download URL.`);
     let r, tries = 0;
     while (true) {
       try { r = await fetch(url, { headers, signal }); if (r.ok || r.status === 404 || ++tries > 2) break; }
@@ -385,15 +484,20 @@ export async function downloadItem(item, onProgress = () => {}, signal) {
     blobs.push(b);
     onProgress((i + 1) / item.pages, bytes);
   }
-  item.offline = blobs;
-  item.offlineBytes = bytes;
-  await saveItem(item);
+  if (signal?.aborted) throw new Error("Download stopped.");
+  const current = getItem(item.id);
+  if (!current) throw new Error("This item was removed from your library.");
+  await saveItem({ ...current, offline: blobs, offlineBytes: bytes });
   return bytes;
 }
 export async function removeDownload(item) {
+  const current = getItem(item.id);
+  if (!current) return;
+  const updated = { ...current };
+  delete updated.offline;
+  delete updated.offlineBytes;
+  await saveItem(updated);
   for (const [k, u] of urlCache) if (k.startsWith(item.id + ":o")) { URL.revokeObjectURL(u); urlCache.delete(k); }
-  delete item.offline; delete item.offlineBytes;
-  await saveItem(item);
 }
 
 // ---------- Up Next queue ----------
@@ -421,19 +525,27 @@ export async function makeCoverBlob(src) {
 // ---------- progress, bookmarks, highlights ----------
 export async function getProgress(id) { return (await kvGet("progress", {}))[id] || null; }
 export async function allProgress() { return kvGet("progress", {}); }
-export async function setProgress(id, data) {
+function readProgressMap(progress) {
+  const latest = kvCache.get("progress");
+  return latest && latest !== missingKv ? latest : progress;
+}
+export async function setProgress(id, data, { finishedChapter = null } = {}) {
   if (settings.incognito) return; // incognito: nothing is recorded
-  const p = await kvGet("progress", {});
-  p[id] = { ...(p[id] || {}), ...data, updated: Math.floor(Date.now() / 1000) };
-  kvSet("progress", p);
+  const progress = readProgressMap(await allProgress());
+  const previous = progress[id];
+  progress[id] = { ...previous, ...data, updated: Math.floor(Date.now() / 1000) };
+  if (finishedChapter !== null) progress[id].done = [...new Set([...(previous?.done || []), finishedChapter])];
+  kvSet("progress", progress);
   const item = getItem(id);
   if (item) {
-    const done = data.total && data.pos >= data.total - 1;
+    const done = data.total && (item.type === "audio"
+      ? finishedChapter === data.total - 1
+      : data.pos >= data.total - 1);
     let want = item.status || "unread";
     if (done) want = "completed";
     else if (want === "unread" || want === "plan") want = "reading";
-    if (done) markFinished(id);
-    if (item.status !== want) { item.status = want; item.lastRead = Math.floor(Date.now() / 1000); saveItem(item); }
+    if (done) markFinished(id).catch(() => {});
+    if (item.status !== want) { item.status = want; item.lastRead = Math.floor(Date.now() / 1000); saveItem(item).catch(() => {}); }
     else if (!item.lastRead || Date.now() / 1000 - item.lastRead > 60) { item.lastRead = Math.floor(Date.now() / 1000); idb.put("items", item).catch(() => {}); }
   }
 }

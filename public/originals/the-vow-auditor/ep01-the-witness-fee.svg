@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Witness Fee</title>
+  <rect width="360" height="520" fill="#211e30"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#e5a5b8" opacity=".6"/>
+  <circle cx="180" cy="188" r="97" fill="#e5a5b8" opacity=".15"/>
+  <path d="M104 131h152v135H104zm26 25h100m-100 25h100m-100 25h67m14 17 22 20 37-49" fill="none" stroke="#e5a5b8" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="68" text-anchor="middle" fill="#e5a5b8" font-family="sans-serif" font-size="17" letter-spacing="3">THE VOW AUDITOR</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="32">The Witness Fee</text>
+  <text x="180" y="448" text-anchor="middle" fill="#e5a5b8" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 01</text>
+</svg>

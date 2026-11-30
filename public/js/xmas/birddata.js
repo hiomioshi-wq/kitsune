@@ -1,5 +1,6 @@
-// Canonical 48-bird Dawn Aviary catalog: habitats, exact Nest Pod odds and signature behaviours.
+// Dawn Aviary catalog: habitats, exact Nest Pod odds and signature behaviours.
 import { species } from "./data.js";
+import { AVIARY_ARRIVALS } from "./petrow-species.js";
 import { today } from "../util.js";
 
 export const BIRD_TIERS = {
@@ -87,6 +88,7 @@ const ROWS = [
   ["spixmacaw", "Cyanopsitta spixii", "Brazilian Caatinga", "chase", "tropic"],
   ["whitepeacock", "Pavo cristatus (leucistic)", "Snow-White Courtier Morph", "chase", "tropic"],
   ["aurorapeacock", "Pavo aurora (storybook)", "A Hundred Waking Skies", "chase", "tropic"],
+  ...AVIARY_ARRIVALS.map(({ row: [id, , rarity], zone, tier = rarity }) => [id, "Kitsune World original", BIRD_HABITATS[zone].name, tier, zone]),
 ];
 
 const countOf = (t) => ROWS.filter((r) => r[3] === t).length;

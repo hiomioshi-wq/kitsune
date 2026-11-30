@@ -646,12 +646,14 @@ async function renderFree(view, target = "") {
     return { read, started, go };
   };
   view.innerHTML = head("free", "Books", "Stories and manga made for Kitsune, plus a hand-picked shelf of free classics. All free, all yours to keep.", null, null) + `
-    <section class="section orig-hero"><div class="orig-hero-art"><img src="/originals/kitsu-delivers-1/000.svg" alt="Kitsu Delivers cover"></div>
-      <div><p class="eyebrow">Kitsune Originals</p><h2 class="h1" style="margin:4px 0 10px">Made for Kitsune</h2>
-        <p class="lede" style="margin:0 0 16px">Original short stories and manga written and drawn for this app. They come with Kitsune, work offline, and are free to share under Creative Commons BY 4.0.</p>
-        <div class="linkgrid"><button class="btn btn-accent" type="button" data-orig="orig-kitsu-1">${icon("book")}Read Kitsu Delivers</button><button class="btn btn-on-dark" type="button" id="fr-orig-all">${icon("plus")}Add all originals</button></div></div></section>
-    <section class="section"><div class="orig-grid">${ORIGINALS.map((o) => `<button class="orig-card" type="button" data-orig="${o.id}">
-      <img src="${o.cover}" alt="" loading="lazy"><span><span class="eyebrow">${o.type === "manga" ? "Manga" : "Short story"} · ${o.minutes} min</span><strong>${esc(o.title)}</strong><span class="muted">${esc(o.blurb)}</span>
+    <section class="section orig-hero"><div class="orig-hero-art"><img src="/originals/moon-repair/000.svg" alt="Moon Repair Club cover"></div>
+      <div><p class="eyebrow">Kitsune Originals</p><h2 class="h1" style="margin:4px 0 10px">Small stories.<br>Strange new worlds.</h2>
+        <p class="lede" style="margin:0 0 16px">Three new illustrated adventures have landed. Follow Kitsu beyond the tide, repair the moon on a night shift, or tune into a station that should not exist. Read free, keep them offline, and find your next favorite.</p>
+        <div class="linkgrid"><button class="btn btn-accent" type="button" data-orig="orig-moon-repair">${icon("book")}Read Moon Repair Club</button><button class="btn btn-on-dark" type="button" id="fr-orig-all">${icon("plus")}Add all originals</button><a class="btn btn-on-dark" href="#novels">Play visual novels</a></div></div></section>
+    <section class="section originals-shelf"><div class="section-head"><div><p class="eyebrow">The Originals collection</p><h2 class="h2">Pick your next escape</h2></div><span id="orig-result-count" class="muted" aria-live="polite">${ORIGINALS.length} stories</span></div>
+      <div class="originals-tools"><div class="seg" id="orig-filters" aria-label="Original format"><button type="button" data-format="all" aria-pressed="true">All originals</button><button type="button" data-format="manga" aria-pressed="false">Illustrated manga</button><button type="button" data-format="book" aria-pressed="false">Short stories</button><button type="button" data-format="new" aria-pressed="false">New arrivals</button></div><input id="orig-search" type="search" class="input" placeholder="Find a title, mood or world…" aria-label="Search originals"></div>
+      <p class="muted" id="orig-empty" hidden>No stories match. Try a different title or format.</p><div class="orig-grid" id="orig-grid">${ORIGINALS.map((o) => `<button class="orig-card" type="button" data-orig="${o.id}">
+      <img src="${o.cover}" alt="" loading="lazy"><span><span class="eyebrow">${o.fresh ? "NEW · " : ""}${o.type === "manga" ? "Manga" : "Short story"} · ${o.minutes} min${o.genre ? " · " + esc(o.genre) : ""}</span><strong>${esc(o.title)}</strong><span class="muted">${esc(o.blurb)}</span>
       <span class="pill" data-have="${o.id}">${getItem(o.id) ? "In your library" : "Read free"}</span></span></button>`).join("")}</div></section>
     ${series.map((x) => { const sh = seriesHead(x); return `<section class="section orig-series" data-series="${x.id}" id="series-${x.id}">
       <div class="series-banner" data-tint="${(x.items.find((i) => /^(Episode 1|Book One)/.test(i.label)) || x.items[0]).cover}" style="--cover:url('${(x.items.find((i) => /^(Episode 1|Book One)/.test(i.label)) || x.items[0]).cover}')">
@@ -659,7 +661,7 @@ async function renderFree(view, target = "") {
         <div class="series-banner-txt"><p class="eyebrow">Original series · ${x.items.length} ${x.items.length === 1 ? "entry" : "entries"}${x.mature ? ` · <span class="pill mature">Mature</span>` : ""}</p><h2 class="h1">${esc(x.title)}</h2>
           <p class="series-banner-blurb">${esc(x.blurb)}</p>${x.note ? `<p class="series-banner-note">${esc(x.note)}</p>` : ""}
           ${sh.started ? `<div class="series-prog" aria-label="Read ${sh.read} of ${x.items.length}"><span class="series-prog-bar"><i style="width:${Math.round((sh.read / x.items.length) * 100)}%"></i></span><span>Read ${sh.read} of ${x.items.length}</span></div>` : ""}
-          <div class="linkgrid" style="margin-top:14px"><button class="btn btn-accent" type="button" data-sitem="${sh.go.id}">${icon("book")}${esc(sh.go.label)}</button><button class="btn btn-on-dark" type="button" data-series-all="${x.id}">${icon("plus")}Add all</button></div></div>
+          <div class="linkgrid" style="margin-top:14px"><button class="btn btn-accent" type="button" data-sitem="${sh.go.id}">${icon("book")}${esc(sh.go.label)}</button><button class="btn btn-on-dark" type="button" data-series-all="${x.id}">${icon("plus")}Add all</button>${x.id === "blackwood" ? '<a class="btn btn-on-dark" href="#blackwood">Play Night Desk</a>' : ""}</div></div>
       </div>
       ${x.items.length > SHOW || sh.started ? `<div class="series-tools"><div class="seg" role="group" aria-label="Show"><button type="button" data-sf="all" aria-pressed="true">All ${x.items.length}</button><button type="button" data-sf="unread" aria-pressed="false">Unread ${x.items.length - sh.read}</button></div></div>` : ""}
       <div class="orig-grid">${x.items.map((e, i) => { const s = state(e.id); return `<button class="orig-card${s.done ? " is-done" : ""}" type="button" data-sitem="${e.id}" data-done="${s.done}" ${i >= SHOW ? "hidden" : ""}><img src="${e.cover}" alt="" loading="lazy"><span><span class="eyebrow">${i + 1} · ${esc(e.label)}${e.kind === "script" ? " · Script" : " · Novel"}</span><strong>${esc(e.title)}</strong><span class="muted">${esc(e.blurb)}</span>
@@ -721,6 +723,27 @@ async function renderFree(view, target = "") {
     if (sh) { sh.disabled = true; await bulk(CLASSICS[Number(sh.dataset.shelf)][1]); return; }
   });
   $("#fr-all", view).onclick = async (e) => { e.currentTarget.disabled = true; await bulk(CLASSICS.flatMap(([, l]) => l)); };
+  let originalFormat = "all";
+  const filterOriginals = () => {
+    const query = $("#orig-search", view).value.trim().toLowerCase();
+    let count = 0;
+    for (const card of $$("#orig-grid [data-orig]", view)) {
+      const o = ORIGINALS.find((item) => item.id === card.dataset.orig);
+      const matches = (originalFormat === "all" || (originalFormat === "new" ? o.fresh : o.type === originalFormat)) && `${o.title} ${o.blurb} ${o.genre || ""}`.toLowerCase().includes(query);
+      card.hidden = !matches;
+      if (matches) count++;
+    }
+    $("#orig-result-count", view).textContent = `${count} ${count === 1 ? "story" : "stories"}`;
+    $("#orig-empty", view).hidden = count > 0;
+  };
+  $("#orig-search", view).oninput = filterOriginals;
+  $("#orig-filters", view).onclick = (e) => {
+    const button = e.target.closest("[data-format]");
+    if (!button) return;
+    originalFormat = button.dataset.format;
+    $$("button", e.currentTarget).forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    filterOriginals();
+  };
   $("#fr-orig-all", view).onclick = async () => {
     for (const o of ORIGINALS) { try { await addOriginal(o); const p = view.querySelector(`[data-have="${o.id}"]`); if (p) p.textContent = "In your library"; } catch {} }
     toast("All Kitsune Originals are in your library.", { action: "View", onAction: () => (location.hash = "library") });

@@ -4,7 +4,9 @@
 // highlights and bookmarks are combined, and reading days keep the larger counts.
 import { idb, kvGet, kvSet, kvFlush, lib, loadLibrary } from "./store.js";
 
-const KEYS = ["progress", "bookmarks", "highlights", "stats", "vocab", "readingSpeed", "denFur", "seriesPrefs", "queue", "wishlist"];
+import { petCollection, importPetCollection } from "./den.js";
+
+const KEYS = ["progress", "bookmarks", "highlights", "stats", "vocab", "readingSpeed", "denFur", "denPet", "seriesPrefs", "queue", "wishlist"];
 const FILE_KEY = "syncFile";
 
 // Library entries that can be rebuilt anywhere (originals, public-domain books, links). Your own files stay put.
@@ -14,6 +16,7 @@ export async function snapshot() {
   kvFlush();
   const kv = {};
   for (const k of KEYS) { const v = await kvGet(k, undefined); if (v !== undefined) kv[k] = v; }
+  kv.denPetCollection = await petCollection();
   const items = lib.items.filter(portable).map((it) => { const c = { ...it, source: { ...it.source } }; delete c.coverBlob; delete c.offline; delete c.offlineBytes; delete c.source.epubBlob; return c; });
   return { app: "Kitsune", sync: 1, at: Date.now(), kv, items };
 }
@@ -62,6 +65,8 @@ export async function merge(snap) {
   if (t.seriesPrefs) kvSet("seriesPrefs", { ...t.seriesPrefs, ...(mine.seriesPrefs || {}) });
   if (t.readingSpeed && (!mine.readingSpeed || (t.readingSpeed.secs || 0) > (mine.readingSpeed.secs || 0))) kvSet("readingSpeed", t.readingSpeed);
   if (t.denFur && !mine.denFur) kvSet("denFur", t.denFur);
+  if (t.denPetCollection) await importPetCollection(t.denPetCollection);
+  if (t.denPet && !mine.denPet) kvSet("denPet", t.denPet);
   kvFlush();
   if (newItems) await loadLibrary();
   return { newItems, progress: Object.keys(t.progress || {}).length };

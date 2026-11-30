@@ -11,6 +11,7 @@ const NAV_ALL = [
   ["library", "Library", "shelf"],
   ["discover", "Discover", "compass"],
   ["books", "Books", "book"],
+  ["novels", "Visual novels", "star"],
   ["wiki", "Wikis", "globe"],
   ["find", "Where to read", "search"],
   ["link", "Link & import", "link"],
@@ -18,6 +19,7 @@ const NAV_ALL = [
   ["notebook", "Notebook", "highlight"],
   ["stats", "Stats", "chart"],
   ["den", "Den", "tails"],
+  ["blackwood", "Blackwood", "compass"],
   ["atlas", "Atlas", "atlas"],
   ["settings", "Settings", "gear"],
 ];
@@ -31,6 +33,7 @@ const routes = {
   discover: () => import("./views/discover.js"),
   manga: () => import("./views/discover.js"),
   books: () => import("./views/books.js"),
+  novels: () => import("./views/novels.js"),
   gutenberg: () => import("./views/books.js"),
   scan: () => import("./views/books.js"),
   loc: () => import("./views/books.js"),
@@ -38,6 +41,7 @@ const routes = {
   link: () => import("./views/link.js"),
   stats: () => import("./views/stats.js"),
   den: () => import("./views/den.js"),
+  blackwood: () => import("./views/blackwood.js"),
   atlas: () => import("./views/atlas.js"),
   notebook: () => import("./views/notebook.js"),
   list: () => import("./views/list.js"),
@@ -53,7 +57,7 @@ const routes = {
   settings: () => import("./views/settings.js"),
 };
 
-const KIDS_HIDDEN = new Set(["discover", "manga"]);
+const KIDS_HIDDEN = new Set(["discover", "manga", "blackwood"]);
 function profileChip() {
   const p = currentProfile(), init = esc([...p.name][0]?.toUpperCase() || "?");
   $("#profile-btn").innerHTML = `<span class="av" style="background:${esc(p.color)}">${init}</span><span>${esc(p.name)}<small>${p.kids ? "Kids profile" : getProfiles().length > 1 ? "Switch profile" : "Add a profile"}</small></span>`;
@@ -191,6 +195,7 @@ export function showShortcuts() {
     ["Anywhere", [["⌘K  /", "Search everything"], ["1 – 5", "Home, Library, Discover, Books, Link"], ["6 / 7", "Den, Atlas"], ["?", "This list"], ["K", "Play or pause the audiobook"]]],
     ["Manga reader", [["← →", "Turn the page"], ["Space", "Next page"], ["Home / End", "First / last page"], ["T", "All pages"], ["B", "Bookmark"], ["Z  + −", "Zoom"], ["M", "Magnifier"], ["N", "Night colours"], ["F", "Full screen"], ["S", "Settings"], ["?", "Help"], ["Esc", "Close"]]],
     ["Book reader", [["← →", "Turn the page (page layout)"], ["T", "Contents"], ["X", "X-Ray: people and places"], ["/", "Search in the book"], ["B", "Bookmark"], ["R", "Read aloud"], ["S", "Sleep timer"], ["M", "Soundscape on / off"], ["A", "Auto-scroll"], ["[  ]", "Auto-scroll slower / faster"], ["L", "Reading ruler"], ["D", "Define, translate or look up"], ["+ −", "Text size"], ["Esc", "Close"]]],
+    ["Visual novels", [["→", "Continue dialogue"], ["←", "Rewind one beat"], ["Space", "Continue when the story stage is focused"]]],
     ["Flashcards", [["Space", "Show the meaning"], ["1", "Didn't know"], ["2", "Knew it"]]],
   ];
   import("./util.js").then(({ modal }) => modal({ title: "Keyboard shortcuts", wide: true, body: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">${groups.map(([t, rows]) =>

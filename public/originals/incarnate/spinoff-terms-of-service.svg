@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Calypso: Terms of Service</title>
+  <rect width="360" height="520" fill="#211727"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#eac4ad" opacity=".55"/>
+  <circle cx="180" cy="189" r="103" fill="#eac4ad" opacity=".13"/>
+  <g stroke="#eac4ad" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M119 108h120v151H119zm20 31h79m-79 20h79m-79 20h79m-79 53h32m35-33 17-17 12 12-17 17-17 4z"/></g>
+  <text x="180" y="63" text-anchor="middle" fill="#eac4ad" font-family="sans-serif" font-size="16" letter-spacing="4">CALYPSO</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff0f6" font-family="Georgia, serif" font-size="34">Terms of Service</text>
+  <text x="180" y="446" text-anchor="middle" fill="#eac4ad" font-family="sans-serif" font-size="12" letter-spacing="2">AFTERPARTY · PART 2</text>
+</svg>

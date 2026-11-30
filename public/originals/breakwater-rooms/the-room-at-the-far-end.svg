@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Room at the Far End">
+  <defs><radialGradient id="glow"><stop stop-color="#e9bb7c" stop-opacity=".17"/><stop offset="1" stop-color="#e9bb7c" stop-opacity="0"/></radialGradient></defs>
+  <rect width="300" height="450" fill="#142e3b"/>
+  <rect x="16" y="16" width="268" height="418" rx="7" fill="none" stroke="#e9bb7c" opacity=".48"/>
+  <circle cx="150" cy="193" r="118" fill="url(#glow)"/>
+  <g fill="none" stroke="#e9bb7c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="translate(0 36)"><path d="M95 224V81h107v143M105 224l64-24V91l-64 12zm-24 0h137"/><circle cx="151" cy="155" r="3"/></g>
+  <path d="M47 282h206" stroke="#e9bb7c" opacity=".52"/>
+  <text x="150" y="54" fill="#e9bb7c" font-family="sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">THE BREAKWATER ROOMS</text>
+  <text x="150" y="321" fill="#fff6e3" font-family="Georgia, serif" font-size="26" text-anchor="middle"><tspan x="150" dy="0">The Room at the</tspan><tspan x="150" dy="27">Far End</tspan></text>
+</svg>

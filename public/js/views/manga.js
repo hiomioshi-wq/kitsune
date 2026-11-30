@@ -2,7 +2,7 @@
 import { $, $$, esc, icon, coverHtml, api, plural, toast, ls, modal } from "../util.js";
 import { lib, coverSrc, allProgress, progressPct, seriesGroups, kvGet, kvSet, saveItem } from "../store.js";
 import { itemCard, wireItems, openItem, getCopies, editCopy, copiesHtml, emptyState, skeletonGrid, STATUS as LIB_STATUS } from "./common.js";
-import { ORIGINALS, SERIES, addOriginal, addSeriesItem } from "../originals.js";
+import { ORIGINALS, SERIES, addOriginal, addSeriesItem, itemOut, itemOutWhen } from "../originals.js";
 import { setCrumbs } from "../main.js";
 import { isKids } from "../profiles.js";
 
@@ -1211,23 +1211,39 @@ async function renderTracker(view) {
 // ---------- 5. Kitsune Originals Manga ----------
 async function renderOriginals(view) {
   setCrumbs([["Manga", "manga"], ["Kitsune Originals", ""]]);
-  const kitsuManga = ORIGINALS.filter((o) => o.type === "manga");
+  const originalManga = ORIGINALS.filter((o) => o.type === "manga");
   const bwSeries = SERIES.find((s) => s.id === "blackwood");
   const bwManga = bwSeries?.items.find((e) => e.id === "bw-oneshot");
   const pageZero = ORIGINALS.find((o) => o.id === "orig-page-zero");
+  const nextReleases = [...new Set(originalManga.filter((o) => !itemOut(o)).map((o) => o.release))]
+    .sort().slice(0, 6).map((date) => ({
+      date,
+      entries: originalManga.filter((o) => o.release === date).sort((a, b) => a.title.localeCompare(b.title)),
+    }));
+  const scheduleHtml = nextReleases.length ? `
+    <section class="section" aria-labelledby="manga-release-heading">
+      <div class="section-head"><div><h2 class="h2" id="manga-release-heading">Weekly chapter schedule</h2>
+        <p class="muted" style="margin:4px 0 0;font-size:13.5px">New chapters unlock every Monday. Chapter ones and one shots are available now.</p></div></div>
+      <div class="sources">${nextReleases.map(({ date, entries }) => `
+        <article class="source"><strong>${new Date(date + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</strong>
+          <p>${entries.map((o) => esc(o.title)).join("<br>")}</p>
+          <span class="fmts">${entries.length} chapter${entries.length === 1 ? "" : "s"}</span>
+        </article>`).join("")}</div>
+    </section>` : "";
 
-  view.innerHTML = headHtml("originals") + `
+  view.innerHTML = headHtml("originals") + scheduleHtml + `
     <section class="section">
-      <div class="section-head"><div><h2 class="h2">Kitsu Delivers</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Original illustrated manga made for Kitsune (CC BY 4.0). Opens directly in the Manga Reader.</p></div></div>
-      <div class="list">${kitsuManga.map((o) => `
+      <div class="section-head"><div><h2 class="h2">Original manga</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Original illustrated manga made for Kitsune (CC BY 4.0). Opens directly in the Manga Reader.</p></div></div>
+      <div class="list">${originalManga.map((o) => `
         <div class="row" style="grid-template-columns:64px minmax(0,1fr) auto;cursor:default">
           ${coverHtml(o.cover, o.title)}
           <div class="row-main">
             <strong>${esc(o.title)}</strong>
-            <span class="sub">${o.pages} pages · ${o.minutes} min read · Volume ${o.volume} · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></span>
+            <span class="sub">${o.pages} pages · ${o.minutes} min read · ${o.volume ? `Chapter ${o.volume}` : "One-shot"} · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></span>
             <span class="sub" style="white-space:normal">${esc(o.blurb)}</span>
+            ${itemOut(o) ? "" : `<span class="sub manga-release">🔒 Chapter ${o.volume} unlocks ${itemOutWhen(o).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span>`}
           </div>
-          <button class="btn btn-accent" type="button" data-read-orig="${esc(o.id)}">${icon("book")}Read now</button>
+          <button class="btn btn-accent" type="button" data-read-orig="${esc(o.id)}" ${itemOut(o) ? "" : "disabled"}>${itemOut(o) ? `${icon("book")}Read now` : "Coming soon"}</button>
         </div>`).join("")}
       </div>
     </section>
@@ -1244,7 +1260,7 @@ async function renderOriginals(view) {
 
   wireTabs(view);
   $$("[data-read-orig]", view).forEach((b) => (b.onclick = async () => {
-    const o = kitsuManga.find((x) => x.id === b.dataset.readOrig);
+    const o = originalManga.find((x) => x.id === b.dataset.readOrig);
     if (!o) return;
     const item = await addOriginal(o);
     openItem(item);

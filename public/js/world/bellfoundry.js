@@ -38,21 +38,21 @@ export function createBellFoundry(o) {
           <button type="button" class="btn" id="bf-ring" ${canRing ? "" : "disabled"}>${canRing ? "Daily Resonance (+20 mon)" : "Tested Today ✓"}</button>
         </div>`;
     } else {
-      const inBand = mold.temp >= mold.spec.min && mold.temp <= mold.spec.max;
+      const heatStatus = mold.temp < mold.spec.min ? "Below target" : mold.temp > mold.spec.max ? "Above target" : "In target range";
       body = `
         <div class="se-mkt" style="margin-bottom:12px">
           <div class="se-good">
             <span><strong>🔔 ${esc(mold.spec.name)}</strong><small>Target Band: ${mold.spec.min}°C – ${mold.spec.max}°C</small></span>
-            <strong>${mold.temp}°C ${inBand ? "✓" : ""}</strong>
+            <strong id="bf-temp">${mold.temp}°C · ${heatStatus}</strong>
           </div>
         </div>
-        <p class="muted">Bellows steps: <strong>${mold.strikes}/6</strong></p>
+        <p class="muted" id="bf-steps">Bellows steps: <strong>${mold.strikes}/6</strong></p>
         <div class="px-row">
-          <button type="button" class="btn" id="bf-cool" ${mold.over || mold.strikes >= 6 ? "disabled" : ""}>Cool (−70°C)</button>
-          <button type="button" class="btn" id="bf-heat" ${mold.over || mold.strikes >= 6 ? "disabled" : ""}>Stoke (+90°C)</button>
-          <button type="button" class="btn btn-accent" id="bf-strike" ${mold.over ? "disabled" : ""}>Quench &amp; Cast</button>
+          <button type="button" class="btn" id="bf-cool" aria-describedby="bf-temp bf-steps" ${mold.over || mold.strikes >= 6 ? "disabled" : ""}>Cool (−70°C)</button>
+          <button type="button" class="btn" id="bf-heat" aria-describedby="bf-temp bf-steps" ${mold.over || mold.strikes >= 6 ? "disabled" : ""}>Stoke (+90°C)</button>
+          <button type="button" class="btn btn-accent" id="bf-strike" aria-describedby="bf-temp bf-steps" ${mold.over ? "disabled" : ""}>Quench &amp; Cast</button>
         </div>
-        ${mold.over ? `<div style="margin-top:10px"><button type="button" class="btn btn-accent" id="bf-go">New Mold</button></div>` : ""}`;
+        ${mold.over ? `<div style="margin-top:10px"><button type="button" class="btn btn-accent" id="bf-go" data-refocus>New Mold</button></div>` : ""}`;
     }
 
     panel("Kitsune Bell Foundry", body, (e) => {

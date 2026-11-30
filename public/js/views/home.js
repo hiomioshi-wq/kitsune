@@ -44,22 +44,21 @@ export async function render(view) {
     const greet = hour < 5 ? "Up late" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
     view.innerHTML = `
-      ${hero ? `<header class="home-greet"><p class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</p><h1 class="h1">${greet}.</h1></header>` : ""}
+      <header class="home-greet"><p class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</p><h1 class="h1">${greet}.</h1></header>
       <div class="bento">
       ${hero ? heroCard(hero, prog[hero.id]) : `
         <section class="hero hero-empty hero-spot">
           <div>
-            <p class="eyebrow">${greet}</p>
-            <h2>Your shelf, your rules.</h2>
-            <p>Read the manga and books you own, thousands of free classics, and stories made only for Kitsune.</p>
+            <h2>Find your next story.</h2>
+            <p>Explore Kitsune Originals, read free classics, or bring your own books and manga.</p>
             <div class="hero-actions" style="margin-top:20px">
               <a class="btn btn-accent btn-lg" href="#books/free">${icon("star")}Explore Kitsune Originals</a>
               <button class="btn btn-lg" type="button" data-action="import">${icon("upload")}Add your own</button>
             </div>
           </div>
           <div class="hero-stack" aria-hidden="true">
-            <img src="/originals/kitsu-delivers-1/000.svg" alt="" style="--r:-8deg;--x:-40px">
-            <img src="/originals/covers/the-color-thief-of-oz.svg" alt="" style="--r:5deg;--x:40px">
+            <img src="/originals/kitsu-delivers-1/000.svg" alt="" style="--r:-12deg;--x:-56px">
+            <img src="/originals/covers/the-color-thief-of-oz.svg" alt="" style="--r:11deg;--x:56px">
             <img src="/originals/incarnate/spinoff-ember.svg" alt="" style="--r:-1deg;--x:0px">
           </div>
         </section>`}
@@ -81,10 +80,16 @@ export async function render(view) {
         <div id="r-flow">${coverflowHtml(stack, prog, { label: "Your stack" })}</div></section>` : ""}
 
       <div class="home-portals">
+        <a class="portal portal-world" href="#world"><span class="portal-art" aria-hidden="true">${icon("atlas")}</span><span><strong>Kitsune World</strong><em>Explore towns, meet critters, and relight the Nine Lanterns.</em></span>${icon("next")}</a>
         <a class="portal portal-den" href="#den"><span class="portal-art" id="home-fox" aria-hidden="true"></span><span><small>Your den</small><strong id="home-fox-rank">Your fox</strong><em id="home-fox-sub">Grows a tail as you read</em></span></a>
         <a class="portal portal-atlas" href="#atlas"><span class="portal-art portal-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><small>Atlas</small><strong>Your library as a night sky</strong><em>${lib.items.length} ${lib.items.length === 1 ? "star" : "stars"}</em></span></a>
       </div>
 
+      <nav class="home-feature-shortcuts" aria-label="Explore more of Kitsune">
+        <a href="#vn"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/film.png" alt=""><span>Visual novels</span></a>
+        ${!isKids() ? `<a href="#manga"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/manga.png" alt=""><span>Manga</span></a>` : ""}
+        <a href="#plus/chat"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/chat.png" alt=""><span>Live chatroom</span></a>
+      </nav>
       <div id="home-plans"></div>
       <section class="section recall-sec" id="recall" hidden></section>
       <section class="section" id="home-alerts" hidden></section>

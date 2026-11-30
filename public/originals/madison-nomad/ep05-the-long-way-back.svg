@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img">
+  <title>The Long Way Back</title>
+  <rect width="400" height="600" fill="#211c2c"/>
+  <path d="M0 317l57-37 45 9 32-27 54 24 30-14 46 37 46-16 90 39v268H0z" fill="#34263a"/>
+  <circle cx="200" cy="219" r="110" fill="#f4d998" opacity=".12"/>
+  <path d="M0 395l160-74h80l160 74M187 342h26" fill="none" stroke="#f4d998" opacity=".28"/>
+  <rect x="16" y="16" width="368" height="568" rx="4" fill="none" stroke="#f4d998" opacity=".56"/>
+  <g fill="none" stroke="#f4d998" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M102 167q0-20 20-20h156q20 0 20 20v100H102zm14 0h168v58H116zm56 0v58m56-58v58M102 246h196m-172 21v13m148-13v13"/><circle cx="139" cy="272" r="10"/><circle cx="261" cy="272" r="10"/></g>
+  <g text-anchor="middle" font-family="sans-serif" fill="#f4d998" letter-spacing="3">
+    <text x="200" y="69" font-size="19">MADISON, NOMAD</text>
+    <text x="200" y="537" font-size="13">EPISODE 05</text>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, serif" fill="#fff1e7" font-size="41">
+    <text x="200" y="426">The Long</text>
+    <text x="200" y="478">Way Back</text>
+  </g>
+</svg>

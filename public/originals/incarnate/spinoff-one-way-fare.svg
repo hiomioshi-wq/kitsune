@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Calypso: One-Way Fare</title>
+  <rect width="360" height="520" fill="#201b31"/>
+  <path d="M0 282q45-26 90 0t90 0 90 0 90 0v238H0z" fill="#253047"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#efacd0" opacity=".56"/>
+  <circle cx="180" cy="190" r="106" fill="#efacd0" opacity=".13"/>
+  <path d="M78 220h204l-30 40H113zm43 0v-55h109v55m-81-55v-29h52v29M84 277q48-17 96 0t96 0" stroke="#efacd0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="180" y="64" text-anchor="middle" fill="#efacd0" font-family="sans-serif" font-size="16" letter-spacing="4">CALYPSO</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff0f6" font-family="Georgia, serif" font-size="34">One-Way Fare</text>
+  <text x="180" y="446" text-anchor="middle" fill="#efacd0" font-family="sans-serif" font-size="12" letter-spacing="2">PELAGIA · PART 1</text>
+</svg>

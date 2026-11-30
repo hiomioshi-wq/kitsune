@@ -1,3 +1,5 @@
+import { AVIARY_ARRIVALS } from "./petrow-species.js";
+
 // The 48 Dawn Aviary birds, in the same row format as SPECIES in data.js:
 // id, name, rarity, body, belly, accent, family, tail, personality. Pure data, no imports.
 export const BIRD_SPECIES = [
@@ -70,4 +72,5 @@ export const BIRD_SPECIES = [
   ["spixmacaw", "Spix's Macaw", "l", "#4a7ec4", "#7aa8d8", "#b8c8dc", "bparrot", "long", "Soft sky-blue legend, once silent in the wild, now singing again."],
   ["whitepeacock", "White Peafowl", "l", "#fcfcff", "#eef2fc", "#c4d0ee", "bfan", "fan", "Snow-white courtier who fans a frozen firework of feathers."],
   ["aurorapeacock", "Aurora Peacock", "l", "#2fae9a", "#5ac8c0", "#b58cff", "bfan", "fan", "Unfolds a hundred eyes of green and violet, and expects applause."],
+  ...AVIARY_ARRIVALS.map(({ row }) => row),
 ];

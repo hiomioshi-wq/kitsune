@@ -42,3 +42,32 @@ export function applyBranches(story, spec, stops) {
 }
 
 export const flagsOf = (G, picks) => { const f = new Set(); for (const c of G.choices) { const o = c.opts[picks[c.at]]; if (o?.set) f.add(o.set); } return f; };
+
+export function availableOptions(graph, picks, choice) {
+  const flags = graph ? flagsOf(graph, picks) : new Set();
+  return choice.opts.map((option, index) => ({ option, index })).filter(({ option }) =>
+    (!option.need || flags.has(option.need)) && (!option.not || !flags.has(option.not)));
+}
+
+export function rememberChoice(journal, beat, snapshot, index) {
+  const entry = journal[beat];
+  return {
+    ...journal,
+    [beat]: {
+      snapshot,
+      explored: [...new Set([...(entry?.explored || []), ...(index == null ? [] : [index])])],
+    },
+  };
+}
+
+export function mergeChoiceJournals(local = {}, remote = {}) {
+  const merged = { ...local };
+  for (const [beat, entry] of Object.entries(remote)) {
+    const current = merged[beat];
+    merged[beat] = {
+      snapshot: !current || entry.snapshot.at > current.snapshot.at ? entry.snapshot : current.snapshot,
+      explored: [...new Set([...(current?.explored || []), ...entry.explored])],
+    };
+  }
+  return merged;
+}

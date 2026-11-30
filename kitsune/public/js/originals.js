@@ -7,6 +7,15 @@ const LICENSE = "Creative Commons Attribution 4.0 (CC BY 4.0)";
 const credit = { creator: "Kitsune Originals", license: LICENSE, url: "https://creativecommons.org/licenses/by/4.0/" };
 
 export const ORIGINALS = [
+  { id: "orig-kitsu-delivers-2", type: "manga", title: "Kitsu Delivers · Ch. 2: The Station Between Tides", series: "Kitsu Delivers", volume: 2, pages: 8, minutes: 4, genre: "Fantasy", fresh: true,
+    cover: "/originals/kitsu-delivers-2/000.svg", blurb: "The last train left at low tide. Kitsu arrived carrying a ticket addressed to tomorrow.",
+    urls: Array.from({ length: 8 }, (_, i) => `/originals/kitsu-delivers-2/${String(i).padStart(3, "0")}.svg`) },
+  { id: "orig-moon-repair", type: "manga", title: "Moon Repair Club · The Missing Crescent", series: "Moon Repair Club", volume: 1, pages: 8, minutes: 4, genre: "Slice of life", fresh: true,
+    cover: "/originals/moon-repair/000.svg", blurb: "Every night, Nao repaired the lamps above the sleeping city. Tonight, someone had left the moon on her workbench.",
+    urls: Array.from({ length: 8 }, (_, i) => `/originals/moon-repair/${String(i).padStart(3, "0")}.svg`) },
+  { id: "orig-lost-frequency", type: "manga", title: "Lost Frequency · The Radio at Platform Nine", series: "Lost Frequency", volume: 1, pages: 8, minutes: 4, genre: "Mystery", fresh: true,
+    cover: "/originals/lost-frequency/000.svg", blurb: "Ren repaired radios in a station where no trains stopped. At 11:11, a voice said: “Please do not switch me off.”",
+    urls: Array.from({ length: 8 }, (_, i) => `/originals/lost-frequency/${String(i).padStart(3, "0")}.svg`) },
   { id: "orig-kitsu-1", type: "manga", title: "Kitsu Delivers · Ch. 1: The Letter With No Name", series: "Kitsu Delivers", volume: 1, pages: 9,
     cover: "/originals/kitsu-delivers-1/000.svg", blurb: "A young fox courier finds a letter with no name and follows its glow all the way to the sea. A short illustrated manga.",
     urls: Array.from({ length: 9 }, (_, i) => `/originals/kitsu-delivers-1/${String(i).padStart(3, "0")}.svg`), minutes: 5 },

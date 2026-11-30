@@ -1,9 +1,11 @@
 // Explorable 2D Sunscale Reptile House interior: sunlit conservatory pet shop with 4 live glass biome bays,
-// central Terrarium Egg Pods, wandering hatched reptiles, Rarity Odds & 63-Species Codex, and Cricket Catch.
-import { esc, today } from "../util.js";
+// central Terrarium Egg Pods, wandering hatched reptiles, Rarity Odds & Herpetarium Codex, and Cricket Catch.
+import { REPTILE_ARRIVALS } from "../xmas/petrow-species.js";
+import { recordPetRowVisit } from "./petrow-state.js";
+import { esc, keepTabIn, today } from "../util.js";
 import { species, RARITY } from "../xmas/data.js";
 import { petSvg, petUrl } from "../xmas/art.js";
-import { xs, loadXmas, save as saveXmas, earn, grant, isSeason } from "../xmas/core.js";
+import { xs, loadXmas, save as saveXmas, earn, grant, isSeason, petLevel, petStage } from "../xmas/core.js";
 import { settings } from "../store.js";
 import {
   REPTILE_TIERS,
@@ -20,12 +22,12 @@ import {
 } from "../xmas/reptiledata.js";
 
 const BAY_SPECIES = {
-  mesa: ["beardeddragon", "leopardgecko", "uromastyx", "radiatedtortoise", "gilamonster", "spiderviper"],
-  canopy: ["pantherchameleon", "leaftailgecko", "emeraldtreeboa", "veiledchameleon", "bluepitviper", "boomslang"],
+  mesa: ["pr_apricot_gecko", "beardeddragon", "leopardgecko", "uromastyx", "radiatedtortoise", "gilamonster", "spiderviper"],
+  canopy: ["pr_lichen_gecko", "pantherchameleon", "leaftailgecko", "emeraldtreeboa", "veiledchameleon", "bluepitviper", "boomslang"],
   tortoise: ["galapagostortoise", "aldabratortoise", "sulcatatortoise", "redfoottortoise", "radiatedtortoise", "boxturtle"],
   serpent: ["reticpython", "kingcobra", "blackmamba", "rainbowboa", "eyelashviper", "fwc_patternless"],
-  lagoon: ["matamata", "alligatorsnapper", "fwc_lavender", "gharial", "pignoseturtle", "spectacledcaiman"],
-  outback: ["crocmonitor", "frilledlizard", "bluetongueskink", "ackiemonitor", "komodo", "blackdragon"],
+  lagoon: ["pr_copper_iguana", "matamata", "alligatorsnapper", "fwc_lavender", "gharial", "pignoseturtle", "spectacledcaiman"],
+  outback: ["pr_ember_monitor", "crocmonitor", "frilledlizard", "bluetongueskink", "ackiemonitor", "komodo", "blackdragon"],
 };
 
 const EXTRA_HABITATS = {
@@ -98,10 +100,12 @@ export function enterReptileHouse(o) {
   let leafStreak = 0;
 
   const sprite = (id, mood = "happy", act = "") => {
-    const key = `${id}:${mood}:${act}`;
+    const pet = xs()?.pets?.[id];
+    const stage = pet ? petStage(petLevel(pet).level) : 2, variant = pet?.variant || 0;
+    const key = `${id}:${stage}:${variant}:${mood}:${act}`;
     if (!imgCache.has(key)) {
       const im = new Image();
-      im.src = petUrl(id, 2, mood, act);
+      im.src = petUrl(id, stage, mood, act, variant);
       imgCache.set(key, im);
     }
     return imgCache.get(key);
@@ -167,11 +171,7 @@ export function enterReptileHouse(o) {
   loadXmas().then(() => {
     if (!alive) return;
     const x = xs();
-    if (x) {
-      const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0 });
-      if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
-      if (!pr.visited.reptilehouse) { pr.visited.reptilehouse = 1; saveXmas(); }
-    }
+    if (x && recordPetRowVisit(x, "reptilehouse")) saveXmas();
     refreshHeader();
     rebuildRoamers();
   }).catch(() => {});
@@ -203,7 +203,14 @@ export function enterReptileHouse(o) {
     }
   }
 
+  let expTimer = null;
+  function stopExpeditionTimer() {
+    if (expTimer !== null) clearInterval(expTimer);
+    expTimer = null;
+  }
+
   function closeModal() {
+    stopExpeditionTimer();
     cricketCleanup?.();
     cricketCleanup = null;
     modalEl.hidden = true;
@@ -212,12 +219,15 @@ export function enterReptileHouse(o) {
   }
 
   function openModal(html, bind) {
+    stopExpeditionTimer();
     cricketCleanup?.();
     cricketCleanup = null;
     keys.clear();
     walkTarget = null;
     modalEl.hidden = false;
     modalEl.innerHTML = html;
+    modalEl.scrollTop = 0;
+    modalEl.querySelector("button")?.focus({ preventScroll: true });
     bind?.(modalEl);
   }
 
@@ -225,6 +235,7 @@ export function enterReptileHouse(o) {
 
   async function doHatch(currency) {
     await loadXmas().catch(() => {});
+    if (!alive || modalEl.hidden) return;
     const xsState = xs();
     if (!xsState) return toast("Could not access pet storage.");
     const sc = ensureSanctuary(xsState);
@@ -275,7 +286,7 @@ export function enterReptileHouse(o) {
           <div style="padding:8px;border-radius:10px;border:1px solid ${t.color}66;background:rgba(255,255,255,.04)">
             <strong style="color:${t.color}">${esc(t.label)}</strong>
             <div style="font-size:16px;font-weight:800">${esc(t.totalPct)}</div>
-            <small class="muted">${esc(t.perPct)} each</small>
+            <small class="muted">${esc(t.note)}</small>
           </div>
         `).join("")}
       </div>
@@ -398,7 +409,7 @@ export function enterReptileHouse(o) {
           const got = !!xsState?.pets?.[r.id];
           return `
             <div style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;border:1px solid ${got ? t.color : "rgba(255,255,255,.15)"};background:rgba(255,255,255,${got ? ".07" : ".02"})">
-              <div style="width:62px;height:62px;flex:0 0 62px">${petSvg(r.id, got ? 2 : 1, got ? "happy" : "sleepy", { size: 62 })}</div>
+              <div style="width:62px;height:62px;flex:0 0 62px">${petSvg(r.id, got ? petStage(petLevel(xsState.pets[r.id]).level) : 1, got ? "happy" : "sleepy", { size: 62, variant: xsState?.pets?.[r.id]?.variant })}</div>
               <div style="min-width:0">
                 <strong style="font-size:13px">${esc(sp[1])}</strong>
                 <div><span class="pill" style="color:${t.color};font-size:10px">${esc(t.label)} · ${esc(r.chance)}</span></div>
@@ -413,6 +424,7 @@ export function enterReptileHouse(o) {
       el.querySelectorAll("[data-rcare]").forEach((b) => (b.onclick = () => {
         const bit = +b.dataset.rcare;
         if (!xsState || (care.mask & bit)) return;
+        if (care.day !== today()) return showHabitatModal(zoneId);
         care.mask |= bit; s.mon += 12; xsState.bells = (xsState.bells || 0) + 8;
         let boosted = 0;
         for (const r of list) if (xsState.pets?.[r.id]) { xsState.pets[r.id].xp = (xsState.pets[r.id].xp || 0) + 15; xsState.pets[r.id].joy = Math.min(100, (xsState.pets[r.id].joy || 0) + 10); boosted++; }
@@ -429,22 +441,28 @@ export function enterReptileHouse(o) {
     });
   }
 
-  function showCodex(filterTier = "all") {
+  function showCodex(filterTier = "all", query = "", ownedOnly = false) {
     const xsState = xs();
-    const list = filterTier === "all" ? REPTILE_LIST : REPTILE_LIST.filter((r) => r.tier === filterTier);
+    const term = query.trim().toLowerCase();
+    const list = REPTILE_LIST.filter((r) => (filterTier === "all" || r.tier === filterTier)
+      && (!ownedOnly || xsState?.pets?.[r.id])
+      && (!term || `${species(r.id)?.[1] || ""} ${r.sci} ${HABITATS[r.zone].name}`.toLowerCase().includes(term)));
     const totalOwned = REPTILE_IDS.filter((id) => !!xsState?.pets?.[id]).length;
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <div>
           <h2 style="margin:0">📋 Sunscale Rarity Board &amp; Herpetarium Codex (${totalOwned}/${REPTILE_IDS.length})</h2>
-          <small class="muted">Common 55% (13) · Rare 28% (12) · Epic 12% (19) · Legendary 4.845% (15) · Chase 0.155% (4)</small>
+          <small class="muted">${Object.values(REPTILE_TIERS).map((tier) => `${tier.label} ${tier.totalPct} (${tier.count})`).join(" · ")}</small>
         </div>
         <button type="button" class="btn btn-sm" id="rh-mclose">Close</button>
       </div>
       <div class="chips" style="margin-bottom:10px">
+        <label>Find a reptile <input id="rh-codex-search" class="field" type="text" inputmode="search" value="${esc(query)}"></label>
+        <button type="button" class="chip${ownedOnly ? " on" : ""}" id="rh-owned" aria-pressed="${ownedOnly}">Owned only</button>
         <button type="button" class="chip${filterTier === "all" ? " on" : ""}" data-tf="all">All (${REPTILE_IDS.length})</button>
         ${Object.values(REPTILE_TIERS).map((t) => `<button type="button" class="chip${filterTier === t.key ? " on" : ""}" data-tf="${t.key}" style="color:${t.color}">${esc(t.label)} · ${esc(t.totalPct)}</button>`).join("")}
       </div>
+      ${!list.length ? "<p>No reptiles match these filters.</p>" : ""}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px">
         ${list.map((r) => {
           const sp = species(r.id);
@@ -452,7 +470,7 @@ export function enterReptileHouse(o) {
           const got = !!xsState?.pets?.[r.id];
           return `
             <div style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;border:1px solid ${got ? t.color : "rgba(255,255,255,.15)"};opacity:${got ? 1 : 0.78}">
-              <div style="width:58px;height:58px;flex:0 0 58px">${petSvg(r.id, got ? 2 : 1, got ? "happy" : "sleepy", { size: 58 })}</div>
+              <div style="width:58px;height:58px;flex:0 0 58px">${petSvg(r.id, got ? petStage(petLevel(xsState.pets[r.id]).level) : 1, got ? "happy" : "sleepy", { size: 58, variant: xsState?.pets?.[r.id]?.variant })}</div>
               <div style="min-width:0">
                 <strong style="font-size:12.5px">${esc(sp[1])}</strong>
                 <div><span class="pill" style="color:${t.color};font-size:10px">${esc(t.label)} · ${esc(r.chance)}</span></div>
@@ -464,8 +482,18 @@ export function enterReptileHouse(o) {
       </div>
     `, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelector("#rh-owned").onclick = () => showCodex(filterTier, query, !ownedOnly);
+      const search = el.querySelector("#rh-codex-search");
+      search.oninput = (event) => {
+        if (event.isComposing) return;
+        const caret = search.selectionStart;
+        showCodex(filterTier, search.value, ownedOnly);
+        const next = el.querySelector("#rh-codex-search");
+        next.focus({ preventScroll: true });
+        next.setSelectionRange(caret, caret);
+      };
       el.querySelectorAll("[data-tf]").forEach((btn) => {
-        btn.onclick = () => showCodex(btn.dataset.tf);
+        btn.onclick = () => showCodex(btn.dataset.tf, query, ownedOnly);
       });
     });
   }
@@ -793,10 +821,12 @@ export function enterReptileHouse(o) {
   const leave = () => {
     if (!alive) return;
     alive = false;
+    stopExpeditionTimer();
     cricketCleanup?.();
     cancelAnimationFrame(raf);
     window.removeEventListener("keydown", onKey, true);
     window.removeEventListener("keyup", onUp, true);
+    window.removeEventListener("blur", onBlur);
     box.remove();
     onLeave?.();
   };
@@ -1174,9 +1204,7 @@ export function enterReptileHouse(o) {
     });
   }
 
-  let expTimer = null;
   function showExpedition(lastMsg = "") {
-    if (expTimer) { clearInterval(expTimer); expTimer = null; }
     const x = xs();
     if (!x) return toast("Loading reptile data...");
     const sc = ensureSanctuary(x);
@@ -1184,11 +1212,13 @@ export function enterReptileHouse(o) {
       mesa:     { label: "🏜️ Mesa Trek", sec: 15, mon: 14, bells: 8, xp: 15, fossil: 0 },
       canopy:   { label: "🌿 Canopy Survey", sec: 45, mon: 32, bells: 18, xp: 35, fossil: 0 },
       mangrove: { label: "🐊 Mangrove Deep Dive", sec: 90, mon: 65, bells: 35, xp: 75, fossil: 1 },
+      outback:  { label: "🦎 Outback Ridge Survey", sec: 150, mon: 95, bells: 52, xp: 110, fossil: 2 },
     };
     const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
     const choices = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
     if (sc.exp && TIERS[sc.exp.tier]) {
-      const t = TIERS[sc.exp.tier], sp = species(sc.exp.pid);
+      const job = sc.exp;
+      const t = TIERS[job.tier], sp = species(job.pid);
       const leftMs = Math.max(0, sc.exp.endAt - Date.now());
       const pct = Math.min(100, Math.round(((t.sec * 1000 - leftMs) / (t.sec * 1000)) * 100));
       const ready = leftMs <= 0;
@@ -1201,31 +1231,34 @@ export function enterReptileHouse(o) {
           </div>
           <div id="rh-exp-eta" class="muted" style="font-size:13px;margin-bottom:12px">${ready ? "Expedition complete! Ready to claim." : `${Math.ceil(leftMs / 1000)}s remaining…`}</div>
           ${ready
-            ? `<button type="button" class="btn btn-accent" id="rh-exp-claim">🎁 Claim (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.fossil ? ", +1 Amber Fossil" : ""})</button>`
+            ? `<button type="button" class="btn btn-accent" id="rh-exp-claim">🎁 Claim (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}` : ""})</button>`
             : `<button type="button" class="btn btn-sm" id="rh-exp-rush" ${(s.mon || 0) >= 10 ? "" : "disabled"}>⚡ Rush Finish · 10 mon</button>`}
         </div>`, (el) => {
-        el.querySelector("#rh-eclose").onclick = () => { if (expTimer) { clearInterval(expTimer); expTimer = null; } closeModal(); };
+        el.querySelector("#rh-eclose").onclick = closeModal;
         const claimBtn = el.querySelector("#rh-exp-claim"), rushBtn = el.querySelector("#rh-exp-rush");
         if (claimBtn) claimBtn.onclick = () => {
+          if (sc.exp !== job || job.endAt > Date.now()) return;
           s.mon += t.mon; x.bells = (x.bells || 0) + t.bells;
           if (t.fossil) sc.fossils = (sc.fossils || 0) + t.fossil;
           if (x.pets?.[sc.exp.pid]) { x.pets[sc.exp.pid].xp = (x.pets[sc.exp.pid].xp || 0) + t.xp; x.pets[sc.exp.pid].joy = 100; }
           else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
           sc.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(870, 272, "#9be36d", 55);
-          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.fossil ? ", +1 Amber Fossil!" : "!"}`);
+          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}!` : "!"}`);
         };
         if (rushBtn) rushBtn.onclick = () => {
-          if ((s.mon || 0) < 10 || !sc.exp) return;
-          s.mon -= 10; sc.exp.endAt = Date.now(); save(); refreshHeader(); showExpedition();
+          if ((s.mon || 0) < 10 || sc.exp !== job) return;
+          if (job.endAt <= Date.now()) return showExpedition();
+          s.mon -= 10; job.endAt = Date.now();
+          save(); saveXmas(); refreshHeader(); hud?.(); showExpedition();
         };
         if (!ready) {
           expTimer = setInterval(() => {
-            if (!el.isConnected || !sc.exp) { clearInterval(expTimer); expTimer = null; return; }
+            if (!el.isConnected || sc.exp !== job) return stopExpeditionTimer();
             const rem = Math.max(0, sc.exp.endAt - Date.now());
             const bar = el.querySelector("#rh-exp-bar"), eta = el.querySelector("#rh-exp-eta");
             if (bar) bar.style.width = `${Math.min(100, Math.round(((t.sec * 1000 - rem) / (t.sec * 1000)) * 100))}%`;
             if (eta) eta.textContent = rem <= 0 ? "Expedition complete! Ready to claim." : `${Math.ceil(rem / 1000)}s remaining…`;
-            if (rem <= 0) { clearInterval(expTimer); expTimer = null; showExpedition(); }
+            if (rem <= 0) showExpedition();
           }, 500);
         }
       });
@@ -1238,14 +1271,14 @@ export function enterReptileHouse(o) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px">
         ${Object.entries(TIERS).map(([k, t]) => `<div style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
           <strong style="display:block;font-size:14px">${t.label}</strong>
-          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.fossil ? " · +1 Fossil" : ""}</div>
+          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.fossil ? ` · +${t.fossil} Fossil${t.fossil > 1 ? "s" : ""}` : ""}</div>
           <button type="button" class="btn btn-sm btn-accent" data-rhe="${k}" style="margin-top:6px">Send Out</button>
         </div>`).join("")}
       </div>`, (el) => {
       el.querySelector("#rh-eclose").onclick = closeModal;
       el.querySelectorAll("[data-rhe]").forEach((b) => (b.onclick = () => {
         const tier = b.dataset.rhe, pid = el.querySelector("#rh-exp-pet").value;
-        if (!TIERS[tier] || !pid) return;
+        if (sc.exp || !TIERS[tier] || !choices.some((choice) => choice.id === pid)) return;
         sc.exp = { pid, tier, endAt: Date.now() + TIERS[tier].sec * 1000 };
         saveXmas(); ping?.("tap"); showExpedition();
       }));
@@ -1309,34 +1342,55 @@ export function enterReptileHouse(o) {
     if (!x) return toast("Loading reptile data...");
     const sc = ensureSanctuary(x);
     const MORPHS = [
-      ["fwchypo", "Hypomelanistic FWC", "Reduced black pigment; warm caramel saddles."],
-      ["fwcsuperhypo", "Super Hypo FWC", "Homozygous hypo; bright amber & cream bands."],
-      ["fwctruehypo", "True Hypo FWC", "Clean translucent scales & ruby-amber eyes."],
-      ["fwclavender", "Lavender FWC", "Cool lilac-grey ground with soft violet markings."],
-      ["fwcpatternless", "Patternless Lavender FWC", "Ultra-rare solid lavender shimmer with zero pattern."],
+      ["fwc_hypo", "Hypomelanistic FWC", "Reduced black pigment; warm caramel saddles."],
+      ["fwc_superhypo", "Super Hypo FWC", "Homozygous hypo; bright amber & cream bands."],
+      ["fwc_truehypo", "True Hypo FWC", "Clean translucent scales & ruby-amber eyes."],
+      ["fwc_lavender", "Lavender FWC", "Cool lilac-grey ground with soft violet markings."],
+      ["fwc_patternless", "Patternless Lavender FWC", "Ultra-rare solid lavender shimmer with zero pattern."],
       ["blackdragon", "Black Dragon (Water Monitor)", "Melanistic obsidian scales across every crest."],
       ["bluepitviper", "Blue Island Pit Viper", "Cyan-blue Komodo island morph with gold iris."],
+      ["pr_chase_violet_viper", "Violet Glass Viper", "Violet scales with a pale lilac belly."],
+      ...REPTILE_ARRIVALS.filter(({ morph }) => morph).map(({ row: [id, name, , , , , , , note] }) => [id, name, note]),
       ["eyelashviper", "Golden Eyelash Viper", "Oropel sunlit yellow phase with horned scales."],
     ];
+    const grants = [[6, 60, 25], [12, 125, 50], [18, 220, 90]];
+    const claimed = (sc.morphGrants ||= {});
     const studyReady = sc.morphDay !== today();
     const ownedMorphs = MORPHS.filter(([id]) => !!x.pets?.[id]).length;
     openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#c583ff">🧬 Genetics &amp; Morph Lab</h3><button type="button" class="btn btn-sm" id="rh-mclose">Close</button></div>
-      <p class="muted" style="font-size:13px;margin:0 0 10px">Rare Color Morphs Discovered: <strong>${ownedMorphs}/${MORPHS.length}</strong> · Run a daily genetic scan for +12 mon &amp; +20 Active XP!</p>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">Color Morphs Discovered: <strong>${ownedMorphs}/${MORPHS.length}</strong> · Run a daily genetic scan for +12 mon &amp; +20 Active XP!</p>
       ${lastMsg ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(197,131,255,.16);border:1px solid #c583ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:12px">
         ${MORPHS.map(([id, title, note]) => {
-          const got = !!x.pets?.[id];
+          const pet = x.pets?.[id], got = !!pet;
+          const tier = REPTILE_TIERS[REPTILE_META[id][2]];
           return `<div style="padding:9px;border-radius:10px;border:1px solid ${got ? "#c583ff" : "rgba(255,255,255,.14)"};background:${got ? "rgba(197,131,255,.1)" : "rgba(255,255,255,.04)"}">
             <div style="display:flex;align-items:center;gap:8px">
-              ${petSvg(id, 1, "happy", { size: 46 })}
-              <div><strong style="font-size:12.5px">${title}</strong><div style="font-size:11px;color:${got ? "#9effa8" : "#aaa"}">${got ? "In Collection ✓" : "Undiscovered"}</div></div>
+              ${petSvg(id, pet ? petStage(petLevel(pet).level) : 1, "happy", { size: 46, variant: pet?.variant })}
+              <div><strong style="font-size:12.5px">${title}</strong><div style="font-size:11px;color:${got ? "#9effa8" : "#aaa"}">${got ? "In Collection ✓" : "Undiscovered"} · ${tier.label}</div></div>
             </div>
             <p class="muted" style="font-size:11.5px;margin:6px 0 0">${note}</p>
           </div>`;
         }).join("")}
       </div>
+      <h4>Collection grants</h4>
+      <div class="chips" style="margin-bottom:12px">${grants.map(([need, mon, bells]) => `
+        <button type="button" class="btn btn-sm" data-morph-grant="${need}" ${claimed[need] || ownedMorphs < need ? "disabled" : ""}>
+          ${need} morphs · ${claimed[need] ? "Claimed" : `+${mon} mon &amp; +${bells} Snowbells`}
+        </button>`).join("")}</div>
       <div style="text-align:center"><button type="button" class="btn btn-accent" id="rh-morph-scan" ${studyReady ? "" : "disabled"}>${studyReady ? "🧬 Run Daily Morph Scan (+12 mon, +20 XP)" : "Daily Morph Scan Complete ✓"}</button></div>`, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelectorAll("[data-morph-grant]").forEach((button) => (button.onclick = () => {
+        const reward = grants.find(([need]) => need === +button.dataset.morphGrant);
+        if (!reward) return;
+        const [need, mon, bells] = reward;
+        if (claimed[need] || MORPHS.filter(([id]) => x.pets?.[id]).length < need) return;
+        claimed[need] = true;
+        s.mon += mon;
+        x.bells = (x.bells || 0) + bells;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        showMorphLab(`Collection grant claimed. +${mon} mon &amp; +${bells} Snowbells.`);
+      }));
       el.querySelector("#rh-morph-scan").onclick = () => {
         if (sc.morphDay === today()) return;
         sc.morphDay = today(); s.mon += 12;
@@ -1547,28 +1601,38 @@ export function enterReptileHouse(o) {
   }
 
   const onKey = (e) => {
-    if (!alive || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!alive || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
-    e.stopPropagation();
+    if (k === "tab") {
+      if (!modalEl.hidden) keepTabIn(e, modalEl);
+      return;
+    }
     if (k === "escape") {
+      e.stopPropagation();
       e.preventDefault();
+      if (e.repeat) return;
       if (!modalEl.hidden) closeModal();
       else leave();
       return;
     }
-    if (!modalEl.hidden) return;
+    if (!modalEl.hidden || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
     if (k === "e" || k === " " || k === "enter") {
+      if (k !== "e" && e.target.closest?.("button, a[href]")) return;
+      e.stopPropagation();
       e.preventDefault();
       if (!e.repeat) nearbyTarget()?.go();
       return;
     }
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
+      e.stopPropagation();
       e.preventDefault();
       walkTarget = null;
       keys.add(k);
     }
   };
   const onUp = (e) => keys.delete(e.key.toLowerCase());
+  const onBlur = () => keys.clear();
+  window.addEventListener("blur", onBlur);
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onUp, true);
 
@@ -1651,7 +1715,8 @@ export function enterReptileHouse(o) {
   }
 
   const frame = (now) => {
-    if (!alive || !box.isConnected) return;
+    if (!alive) return;
+    if (!box.isConnected) return leave();
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
 

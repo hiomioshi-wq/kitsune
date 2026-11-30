@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img">
+  <title>No Vacancy for Miracles</title>
+  <rect width="400" height="600" fill="#211c2c"/>
+  <path d="M0 317l57-37 45 9 32-27 54 24 30-14 46 37 46-16 90 39v268H0z" fill="#34263a"/>
+  <circle cx="200" cy="219" r="110" fill="#ffbd8d" opacity=".12"/>
+  <path d="M0 395l160-74h80l160 74M187 342h26" fill="none" stroke="#ffbd8d" opacity=".28"/>
+  <rect x="16" y="16" width="368" height="568" rx="4" fill="none" stroke="#ffbd8d" opacity=".56"/>
+  <g fill="none" stroke="#ffbd8d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M108 226h184v52H108zm22-49h140v49H130zm20 101v24m100-24v24M180 253h40M197 118l-19 31h20l-9 24 34-37h-23l10-18z"/></g>
+  <g text-anchor="middle" font-family="sans-serif" fill="#ffbd8d" letter-spacing="3">
+    <text x="200" y="69" font-size="19">MADISON, NOMAD</text>
+    <text x="200" y="537" font-size="13">EPISODE 03</text>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, serif" fill="#fff1e7" font-size="41">
+    <text x="200" y="426">No Vacancy</text>
+    <text x="200" y="478">for Miracles</text>
+  </g>
+</svg>

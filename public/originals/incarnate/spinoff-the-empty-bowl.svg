@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Incarnate: The Empty Bowl</title>
+  <rect width="360" height="520" fill="#192529"/>
+  <rect x="17" y="17" width="326" height="486" rx="5" fill="none" stroke="#adc1b8" opacity=".58"/>
+  <circle cx="180" cy="190" r="105" fill="#adc1b8" opacity=".1"/>
+  <g stroke="#adc1b8" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M89 187h182q-15 74-91 74t-91-74zm20 0q70-38 141 0m-105 74h70m-58-110q-18-15 0-30m39 30q-18-15 0-30"/></g>
+  <text x="180" y="65" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#adc1b8">INCARNATE</text>
+  <g text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#fff1e9"><text x="180" y="333">The Empty Bowl</text></g>
+  <path d="M155 417h50" stroke="#adc1b8"/>
+  <text x="180" y="455" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#adc1b8">SPINOFF · FAMINE</text>
+</svg>

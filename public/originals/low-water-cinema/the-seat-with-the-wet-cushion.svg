@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Seat with the Wet Cushion</title>
+  <rect width="360" height="520" fill="#17252c"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#a5d6d0" opacity=".55"/>
+  <circle cx="180" cy="199" r="106" fill="#a5d6d0" opacity=".09"/>
+  <g fill="none" stroke="#a5d6d0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M115 209v-62a20 20 0 0120-20h90a20 20 0 0120 20v62m-130-3h130l20 31H95zM112 237v28m136-28v28"/><path d="M168 266q12-7 24 0m-43 14q31-12 62 0M180 170v19m-8-12h16"/></g>
+  <g fill="#fbf2df" text-anchor="middle" font-family="Georgia, serif" font-size="33"><text x="180" y="334">The Seat with</text><text x="180" y="373">the Wet Cushion</text></g>
+  <path d="M151 415h58" stroke="#a5d6d0"/>
+  <text x="180" y="449" text-anchor="middle" fill="#a5d6d0" font-family="sans-serif" font-size="14">The Low Water Cinema</text>
+  <text x="180" y="475" text-anchor="middle" fill="#f7ebd3" font-family="sans-serif" font-size="10" letter-spacing="2">KITSUNE ORIGINALS</text>
+</svg>

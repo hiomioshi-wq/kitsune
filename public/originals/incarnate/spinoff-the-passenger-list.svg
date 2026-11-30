@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Calypso: The Passenger List</title>
+  <rect width="360" height="520" fill="#201b31"/>
+  <path d="M0 282q45-26 90 0t90 0 90 0 90 0v238H0z" fill="#253047"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#b3c8fd" opacity=".56"/>
+  <circle cx="180" cy="190" r="106" fill="#b3c8fd" opacity=".13"/>
+  <path d="M102 128h93l57 57v86H102zm93 0v57h57m-126 5h43m-43 28h91m-91 27h91" stroke="#b3c8fd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="180" y="64" text-anchor="middle" fill="#b3c8fd" font-family="sans-serif" font-size="16" letter-spacing="4">CALYPSO</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff0f6" font-family="Georgia, serif" font-size="34">The Passenger List</text>
+  <text x="180" y="446" text-anchor="middle" fill="#b3c8fd" font-family="sans-serif" font-size="12" letter-spacing="2">PELAGIA · PART 2</text>
+</svg>

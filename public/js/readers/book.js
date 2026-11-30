@@ -25,21 +25,27 @@ const ambVol = () => (settings.book.ambVol ?? 40) / 100;
 const THEMES = { paper: ["#f7f4ec", "#2a2730", "Paper"], sepia: ["#f1e5cc", "#4a3a26", "Sepia"], matcha: ["#e8eedf", "#26301f", "Matcha"], night: ["#171a2e", "#d8d6e6", "Night"], ink: ["#000", "#c9c9c9", "Ink"] };
 const WPM = 250;
 
-const B = { item: null, blocks: [], words: [], totalWords: 0, toc: [], pos: 0, lastLogged: 0, timer: null, marks: [], hls: [], urls: [], speaking: false, panel: null, page: 0, speakAt: null, speakGen: 0, ttsAt: null, ttsChunks: null };
+const B = { seq: 0, ready: false, item: null, blocks: [], words: [], totalWords: 0, toc: [], pos: 0, lastLogged: 0, timer: null, marks: [], hls: [], urls: [], speaking: false, panel: null, page: 0, speakAt: null, speakGen: 0, ttsAt: null, ttsChunks: null };
 const el = () => $("#book");
 
 export async function openBook(item, opts = {}) {
+  const opener = el().contains(document.activeElement) ? B.opener : document.activeElement;
   closeBook(true);
+  B.opener = opener;
+  const seq = ++B.seq;
   B.item = item; B.xray = null; B.xrayTexts = null;
-  B.timer = sessionTimer(item.id);
-  B.marks = await getMarks("bookmarks", item.id);
-  B.hls = await getMarks("highlights", item.id);
-  B.speed = { words: 0, secs: 0, ...(await kvGet("readingSpeed", {})) };
+  const [marks, highlights, speed, font, prefs] = await Promise.all([
+    getMarks("bookmarks", item.id), getMarks("highlights", item.id), kvGet("readingSpeed", {}),
+    loadUserFont(), kvGet("bookPrefs", {}),
+  ]);
+  if (seq !== B.seq) return;
+  B.marks = marks;
+  B.hls = highlights;
+  B.speed = { words: 0, secs: 0, ...speed };
   B.speedT = Date.now(); B.autoOn = false;
-  B.userFont = await loadUserFont();
-  // Settings remembered for just this book are layered over your usual ones while it's open.
+  B.userFont = font;
   B.globalBook = null;
-  const own = (await kvGet("bookPrefs", {}))[item.id];
+  const own = prefs[item.id];
   if (own) { B.globalBook = { ...settings.book }; Object.assign(settings.book, own); }
   const r = el();
   r.innerHTML = shell();
@@ -48,37 +54,39 @@ export async function openBook(item, opts = {}) {
   applyStyle();
   wire();
   // The reader takes its accent from the book's cover: progress, headings and the glow at the top.
-  coverTint(coverSrc(item)).then((t) => { if (t && B.item === item) { r.style.setProperty("--bk-tint", t); r.classList.add("tinted"); } }).catch(() => {});
+  coverTint(coverSrc(item)).then((t) => { if (t && seq === B.seq) { r.style.setProperty("--bk-tint", t); r.classList.add("tinted"); } }).catch(() => {});
   $("#b-close").focus();
   $("#b-text").innerHTML = `<p class="r-msg">Opening ${esc(item.title)}…</p>`;
   try {
-    await load();
-  } catch (e) { if (B.item === item) $("#b-text").innerHTML = `<p class="r-msg">${esc(e.message)}</p>`; return; }
-  if (B.item !== item) return;
+    await load(seq);
+  } catch (e) { if (seq === B.seq) $("#b-text").innerHTML = `<p class="r-msg">${esc(e.message)}</p>`; return; }
+  if (seq !== B.seq) return;
   try { await endCard(); } catch { /* the end card is optional */ }
   const saved = await getProgress(item.id);
-  if (B.item !== item) return;
+  if (seq !== B.seq) return;
   const start = opts.para ?? opts.from ?? (saved && saved.pos < B.blocks.length - 1 ? saved.pos : 0);
+  B.ready = true;
+  B.timer = sessionTimer(item.id);
   B.pos = start; B.lastLogged = start;
   B.sess = { t: Date.now(), from: start };
-  requestAnimationFrame(() => { if (B.item !== item) return; layout(); goTo(start, false); renderHighlights(); syncBold(); });
+  requestAnimationFrame(() => { if (seq !== B.seq) return; layout(); goTo(start, false); renderHighlights(); syncBold(); });
   // Back after a few days away: a short "previously in…" to get you back into the story.
   const away = saved?.updated ? (Date.now() / 1000 - saved.updated) / 86400 : 0;
-  if (away >= 3 && start > 3 && opts.para == null && opts.from == null && !opts.find && settings.book.recap !== false) setTimeout(() => { if (B.item === item) showRecap(away); }, 450);
-  if (opts.find) setTimeout(() => findInBook(opts.find), 120);
+  if (away >= 3 && start > 3 && opts.para == null && opts.from == null && !opts.find && settings.book.recap !== false) setTimeout(() => { if (seq === B.seq) showRecap(away); }, 450);
+  if (opts.find) setTimeout(() => { if (seq === B.seq) findInBook(opts.find); }, 120);
   if (settings.book.ambience && !currentSoundscape()) playSoundscape(settings.book.ambience, ambVol());
   syncFx();
-  B.ui = null; import("./bookui.js").then((m) => { if (B.item === item) { B.ui = m.attach(uiCtx()); } }).catch(() => {});
-  if (start === 0 && opts.para == null && opts.from == null && !opts.find) await contentGate(item);
+  B.ui = null; import("./bookui.js").then((m) => { if (seq === B.seq) { B.ui = m.attach(uiCtx()); } }).catch(() => {});
+  if (start === 0 && opts.para == null && opts.from == null && !opts.find) await contentGate(item, seq);
 }
 
 // Before a first read: show the author's content notes, if the text has them.
-async function contentGate(item) {
+async function contentGate(item, seq) {
   if (settings.book.contentNotes === false) return;
   const notes = contentNotes(B.blocks.slice(0, 10).map((b) => b.textContent).join("\n"));
   if (!notes) return;
   const seen = await kvGet("contentNotesSeen", []);
-  if (seen.includes(item.id) || B.item !== item) return;
+  if (seen.includes(item.id) || seq !== B.seq) return;
   const gate = document.createElement("div");
   gate.className = "cn-gate";
   gate.setAttribute("role", "dialog"); gate.setAttribute("aria-modal", "true"); gate.setAttribute("aria-labelledby", "cn-h");
@@ -124,12 +132,20 @@ function shell() {
 }
 
 // ---------- loading ----------
-async function load() {
+async function load(seq) {
   const it = B.item, s = it.source;
+  const assertCurrent = () => { if (seq !== B.seq) throw new Error("Book changed"); };
   let html = "";
   const fromEpub = async (blob, endNote) => {
     const ep = await openEpub(blob);
-    const chapters = await epubChapters(ep, async (path, make) => { const u = URL.createObjectURL(await make()); B.urls.push(u); return u; });
+    const chapters = await epubChapters(ep, async (_path, make) => {
+      const media = await make();
+      assertCurrent();
+      const url = URL.createObjectURL(media);
+      B.urls.push(url);
+      return url;
+    });
+    assertCurrent();
     B.epubToc = ep.toc;
     return chapters.map((c) => `<section data-ch="${c.i}" data-href="${esc(c.href)}">${c.html}</section>`).join("") + `<p class="end">${endNote}</p>`;
   };
@@ -154,7 +170,7 @@ async function load() {
     let chapters = s.cachedChapters;
     if (!chapters) {
       const { loadWork } = await import("../wikisource.js");
-      const w = await loadWork(s.lang, s.title, (msg) => { const t = $("#b-text"); if (t) t.innerHTML = `<p class="r-msg">${esc(msg)}</p>`; });
+      const w = await loadWork(s.lang, s.title, (msg) => { const t = seq === B.seq && $("#b-text"); if (t) t.innerHTML = `<p class="r-msg">${esc(msg)}</p>`; });
       chapters = w.chapters;
       s.cachedChapters = chapters; saveItem(it).catch(() => {});
     }
@@ -175,7 +191,7 @@ async function load() {
   } else if (s.kind === "epub") {
     html = await fromEpub(s.blob, "End");
   } else throw new Error("This book has no text Kitsune can show.");
-  if (B.item !== it) throw new Error("superseded"); // another book was opened while this one loaded
+  assertCurrent();
   const text = $("#b-text");
   text.innerHTML = html;
   // index readable blocks
@@ -286,7 +302,7 @@ function showNote(anchor, text, goThere) {
 // At the end of a book: what to read next. The next part of the same series first, otherwise the top of Up Next.
 async function endCard() {
   B.doneSound = false;
-  const end = $("#b-text .end"), it = B.item;
+  const end = $("#b-text .end"), it = B.item, seq = B.seq;
   B.next = null;
   if (!end || !it) return;
   rateCard(end, it);
@@ -303,7 +319,7 @@ async function endCard() {
     const q = getItem((await getQueue()).find((x) => x !== it.id));
     if (q) next = { kicker: "Up next", title: q.title, cover: typeof q.cover === "string" && /^(\/|https:)/.test(q.cover) ? q.cover : "", blurb: q.author || "", go: async () => q };
   }
-  if (!next || B.item !== it) return;
+  if (!next || seq !== B.seq) return;
   B.next = next;
   const card = document.createElement("span");
   card.className = "next-card";
@@ -521,8 +537,8 @@ function pageFlip(d, apply) {
 
 // The reader counts the last couple of lines (the end note) as finished, so save it as the very end.
 const savedPos = () => (B.blocks.length && B.pos >= B.blocks.length - 2 ? B.blocks.length - 1 : B.pos);
-const save = debounce(() => {
-  if (!B.item) return;
+const save = debounce((seq) => {
+  if (seq !== B.seq || !B.ready) return;
   setProgress(B.item.id, { pos: savedPos(), total: B.blocks.length });
   const words = (B.cum[B.pos] || 0) - (B.cum[B.lastLogged] || 0);
   if (words > 0 && words < 20000) { logStat({ words, pages: Math.round(words / 300), itemId: B.item.id }); }
@@ -589,7 +605,7 @@ function onMove() {
   $("#b-bm").setAttribute("aria-pressed", String(B.marks.some((m) => Math.abs(m.pos - B.pos) <= 1)));
   B.ui?.ticks?.();
   if (B.panel === "toc") $$(".b-toc button").forEach((b) => b.classList.toggle("cur", ch && Number(b.dataset.p) === ch.p));
-  save();
+  save(B.seq);
 }
 
 // ---------- side panel ----------
@@ -1213,12 +1229,15 @@ addEventListener("pagehide", restoreGlobalLook);
 
 export function closeBook(silent = false) {
   if (!B.item) return;
+  B.seq++;
   restoreGlobalLook();
   stopSpeak();
   boldIO?.disconnect(); boldIO = null;
   B.autoOn = false; clearInterval(B.autoRaf);
-  setProgress(B.item.id, { pos: savedPos(), total: B.blocks.length || 1 });
+  if (B.ready && B.blocks.length) setProgress(B.item.id, { pos: savedPos(), total: B.blocks.length }).catch(() => {});
+  B.ready = false;
   B.timer?.stop();
+  B.timer = null;
   if (!silent) { sessionSummary(); stopSoundscape(); }
   document.removeEventListener("selectionchange", onSel);
   removeEventListener("resize", onResize);
@@ -1227,6 +1246,8 @@ export function closeBook(silent = false) {
   const r = el(); r.hidden = true; r.innerHTML = "";
   document.body.style.overflow = "";
   B.item = null; B.panel = null; B.epubToc = null; B.xray = null; B.xrayTexts = null; B.sess = null; B.next = null; B.sleep = null;
+  if (!silent) (B.opener?.isConnected && B.opener !== document.body ? B.opener : $("#view"))?.focus({ preventScroll: true });
+  B.opener = null;
   if (!silent) import("../main.js").then((m) => { if (!location.hash || /^#(home|library|item|series|books)/.test(location.hash)) m.refresh(); });
 }
 
@@ -1234,6 +1255,9 @@ document.addEventListener("keydown", (e) => {
   if (el().hidden || !B.item || e.target.matches?.("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
   if (topModal() && !document.querySelector(".cn-gate")) return;
   const k = e.key;
+  if (e.defaultPrevented || e.isComposing || (e.target !== document && !el().contains(e.target))) return;
+  if (k !== " " && k.length === 1 && settings.a11y.shortcuts === false) return;
+  if (k === " " && e.target.closest?.("button, a[href], summary, [role=button]")) return;
   if (document.querySelector(".cn-gate")) { if (k === "Escape") { e.preventDefault(); closeBook(); } return; }
   if (k === "Escape") { e.preventDefault(); if ($(".b-recap", el())) $(".b-recap", el()).remove(); else if (!$("#b-side").hidden) { $("#b-side").hidden = true; B.panel = null; relayout(); } else closeBook(); }
   else if (vertical() && (k === "ArrowLeft" || k === "ArrowRight")) { e.preventDefault(); turn(k === "ArrowLeft" ? 1 : -1); }

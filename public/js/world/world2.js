@@ -616,7 +616,7 @@ export function mountWorld2(host, api) {
     if (gt) return { label: gt.label, go: () => garden.interact(gt, { s, api, page, closePage, sayToast, burst, hud }) };
     const nearWild = wildPets.near(w2.x, w2.y);
     if (nearWild) {
-      return { label: `Catch Wild ${nearWild.sp[1]}`, go: () => wildPets.catchPet(nearWild) };
+      return { label: `Catch Wild ${wildPets.name(nearWild)}`, go: () => wildPets.catchPet(nearWild) };
     }
     const nearCrit = critters.near(w2.x, w2.y);
     if (nearCrit) {

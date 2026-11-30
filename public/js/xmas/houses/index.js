@@ -1,5 +1,6 @@
 // Registry of the pet houses built from packs. Add a house by importing its data and art here.
 // Packs are pure data and art only imports artkit.js, so data.js can depend on this file without cycles.
+import { expandPetRowPack } from "../petrow-species.js";
 import { buildHouse } from "./shared.js";
 import cats from "./cats.js";
 import catsArt from "./cats-art.js";
@@ -78,7 +79,7 @@ const PACKS = [
   [sharks, sharksArt, () => import("./sharks-game.js")],
 ];
 
-export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...pack, loadGame }, art));
+export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...expandPetRowPack(pack), loadGame }, art));
 export const HOUSE_BY_SLUG = Object.fromEntries(HOUSES.map((h) => [h.slug, h]));
 export const HOUSE_SPECIES = HOUSES.flatMap((h) => h.species);
 export const HOUSE_BEHAVIOURS = Object.assign({}, ...HOUSES.map((h) => h.behaviours));
@@ -87,5 +88,5 @@ export const HOUSE_CHASE = HOUSES.flatMap((h) => h.chaseIds);
 /** Draw a pet whose SPECIES row has family "house:<slug>". */
 export function housePetSvg(family, id, name, tier, c, b, a, stage, mood, size, act) {
   const house = HOUSE_BY_SLUG[family.slice(6)];
-  return house ? house.art({ id, name, tier, c, b, a, stage, mood, size, act }) : "";
+  return house ? house.art({ id: house.artModels?.[id] || id, name, tier, c, b, a, stage, mood, size, act }) : "";
 }

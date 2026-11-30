@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Incarnate: Soundings</title>
+  <rect width="360" height="520" fill="#192529"/>
+  <rect x="17" y="17" width="326" height="486" rx="5" fill="none" stroke="#adc1b8" opacity=".58"/>
+  <circle cx="180" cy="190" r="105" fill="#adc1b8" opacity=".1"/>
+  <g stroke="#adc1b8" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M180 102v96m-16 8 16-14 16 14 13 64h-58zm-54 20q35-13 70 0t70 0m-147 59q39-13 77 0t77 0"/></g>
+  <text x="180" y="65" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#adc1b8">INCARNATE</text>
+  <g text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#fff1e9"><text x="180" y="333">Soundings</text></g>
+  <path d="M155 417h50" stroke="#adc1b8"/>
+  <text x="180" y="455" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#adc1b8">SPINOFF · WREN</text>
+</svg>

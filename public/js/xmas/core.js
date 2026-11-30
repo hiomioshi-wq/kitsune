@@ -3,6 +3,7 @@ import { kvGet, kvSet, settings, saveSettings } from "../store.js";
 import { ls, toast, today } from "../util.js";
 import { SPECIES, species, RARITY, TREATS, CATALOG, item, ORNAMENTS, DAILY, GOALS, ADVENT, WISH_COST, PITY, WELL_ONLY } from "./data.js";
 import { mythicMultiplier } from "./mythic.js";
+import { CHASE_REPTILES } from "./reptiledata.js";
 import { CHASE_BIRDS } from "./birddata.js";
 import { HOUSE_CHASE } from "./houses/index.js";
 
@@ -17,8 +18,24 @@ export function save() { if (!S) return; kvSet("xmas", S); ls.set("xmasOwned", S
 const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 
 export function loadXmas() {
-  if (S) return Promise.resolve(S);
-  return (loading ||= (async () => { const v = await kvGet("xmas", null), b = blank(); S = { ...b, ...(v || {}), opts: { ...b.opts, ...(v?.opts || {}) } }; for (const [k, p] of Object.entries(S.pets || {})) { if (p && !p.sp) p.sp = k; if (p && !p.name) p.name = species(p.sp)?.[1] || k; } if (Array.isArray(S.eggs)) S.eggs = S.eggs.map((e) => e && e.rar && e.sp ? e : { id: e?.id || ("e" + Date.now().toString(36)), sp: e?.sp || eggFor("r"), rar: e?.rar || "r", have: e?.have ?? 0, need: e?.need || 35 }); roll(); ls.set("xmasOwned", S.owned); return S; })());
+  if (S) { roll(); return Promise.resolve(S); }
+  return (loading ||= (async () => {
+    const v = await kvGet("xmas", null), b = blank();
+    const state = { ...b, ...(v || {}), opts: { ...b.opts, ...(v?.opts || {}) } };
+    state.pets = Object.fromEntries(Object.entries(state.pets || {}).filter(([, pet]) => pet && typeof pet === "object"));
+    for (const [id, pet] of Object.entries(state.pets)) {
+      pet.sp ||= id;
+      pet.name ||= species(pet.sp)?.[1] || id;
+      if (!Number.isFinite(pet.hunger)) pet.hunger = 92;
+      if (!Number.isFinite(pet.joy)) pet.joy = 96;
+    }
+    if (!Array.isArray(state.eggs)) state.eggs = [];
+    S = state;
+    S.eggs = S.eggs.map((e, index) => e && e.rar && e.sp ? e : { id: e?.id || `e${Date.now().toString(36)}-${index}`, sp: e?.sp || eggFor("r"), rar: e?.rar || "r", have: e?.have ?? 0, need: e?.need || 35 });
+    roll();
+    ls.set("xmasOwned", S.owned);
+    return S;
+  })().catch((error) => { S = null; throw error; }).finally(() => { loading = null; }));
 }
 function roll() { if (S.day === today()) return decay(); S.day = today(); S.c = {}; S.claimed = {}; S.drops = 0; S.readCap = 0; S.doneCap = 0; S.plays = 0; decay(); kvSet("xmas", S); }
 function decay() { const now = Date.now(); for (const p of Object.values(S.pets)) { const hrs = Math.max(0, (now - (p.at || now)) / 36e5); if (hrs < .05) continue; p.hunger = Math.max(10, p.hunger - hrs * 2.2); p.joy = Math.max(10, p.joy - hrs * 1.6); p.at = now; } }
@@ -26,12 +43,12 @@ function decay() { const now = Date.now(); for (const p of Object.values(S.pets)
 export const activePet = () => (S?.active && S.pets[S.active]) || null;
 export const petLevel = (p) => { let l = 1, x = p.xp || 0; while (l < 20 && x >= l * 22) { x -= l * 22; l++; } return { level: l, into: x, need: l * 22 }; };
 export const petStage = (l) => (l >= 12 ? 3 : l >= 5 ? 2 : 1);
-export const petBonus = () => { const p = activePet(); if (!p) return 0; const sp = species(p.sp), mood = (p.hunger + p.joy) / 200; return Math.round((RARITY[sp[2]][2] + petLevel(p).level / 2) * (mood > .35 ? 1 : .5)); };
+export const petBonus = () => { const p = activePet(); if (!p) return 0; const sp = species(p.sp); if (!sp) return 0; const mood = (p.hunger + p.joy) / 200; return Math.round((RARITY[sp[2]][2] + petLevel(p).level / 2) * (mood > .35 ? 1 : .5)); };
 
-export function earn(n, { bonus = true } = {}) { if (!S || !isSeason() || settings.incognito) return 0; const x = bonus ? n * (1 + petBonus() / 100) + (S.frac || 0) : n; const w = Math.floor(x); S.frac = bonus ? x - w : S.frac; S.bells += w; S.earned += w; if (w > 0) { S.c.bellrun = (S.c.bellrun || 0) + w; S.tot.bellrun = (S.tot.bellrun || 0) + w; } save(); return w; }
+export function earn(n, { bonus = true } = {}) { if (!S || !isSeason() || settings.incognito) return 0; roll(); const x = bonus ? n * (1 + petBonus() / 100) + (S.frac || 0) : n; const w = Math.floor(x); S.frac = bonus ? x - w : S.frac; S.bells += w; S.earned += w; if (w > 0) { S.c.bellrun = (S.c.bellrun || 0) + w; S.tot.bellrun = (S.tot.bellrun || 0) + w; } save(); return w; }
 export function grant(n) { S.bells += n; S.earned += n; }
-export function bump(k, n = 1) { if (!S || !isSeason() || settings.incognito) return; S.c[k] = (S.c[k] || 0) + n; S.tot[k] = (S.tot[k] || 0) + n; save(); }
-export const todaysQuests = () => { const r = hash(S.day), pool = DAILY.slice(2).map((q, i) => [hash(S.day + q[0]) + i, q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return [DAILY[r % 2], ...pool.slice(0, 4)].map(([k, label, need, reward]) => ({ k, label, need, reward, have: Math.min(need, Math.floor(S.c[k] || 0)), claimed: !!S.claimed[k] })); };
+export function bump(k, n = 1) { if (!S || !isSeason() || settings.incognito) return; roll(); S.c[k] = (S.c[k] || 0) + n; S.tot[k] = (S.tot[k] || 0) + n; save(); }
+export const todaysQuests = () => { roll(); const r = hash(S.day), pool = DAILY.slice(2).map((q, i) => [hash(S.day + q[0]) + i, q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return [DAILY[r % 2], ...pool.slice(0, 4)].map(([k, label, need, reward]) => ({ k, label, need, reward, have: Math.min(need, Math.floor(S.c[k] || 0)), claimed: !!S.claimed[k] })); };
 export function claimQuest(k) { const q = todaysQuests().find((x) => x.k === k); if (!q || q.claimed || q.have < q.need) return false; S.claimed[k] = 1; grant(q.reward); S.tot.quests = (S.tot.quests || 0) + 1; save(); document.dispatchEvent(new Event("kitsune:done")); return true; }
 const GOAL_MAP = { wells100: "well", wells150: "well", crafts75: "crafted", snowball100: "snowball", toys50: "toy", toys75: "toy", fish50: "fish", snowman24: "snowman", quests60: "quests", fbkill200: "fbkill", arcade200: "arcade" };
 const goalHave = (k) => {
@@ -49,8 +66,8 @@ export function claimGoal(k) { const g = goalList().find((x) => x.k === k); if (
 export const giftReady = () => S.lastGift !== today();
 export function dailyGift() { if (!giftReady()) return 0; const y = new Date(); y.setDate(y.getDate() - 1); const ys = today(y); S.streak = S.lastGift === ys ? S.streak + 1 : 1; S.lastGift = today(); const n = 20 + Math.min(7, S.streak) * 5; grant(n); S.treats.cookie = (S.treats.cookie || 0) + 1; save(); return n; }
 
-export const CHASE_ONLY = new Set(["blackdragon", "fwc_lavender", "fwc_patternless", "bluepitviper", ...CHASE_BIRDS, ...HOUSE_CHASE]);
-const eggFor = (rar) => { const list = SPECIES.filter((x) => x[2] === rar && !CHASE_ONLY.has(x[0])), mine = new Set([...Object.keys(S.pets), ...S.eggs.map((e) => e.sp)]), fresh = list.filter((x) => !mine.has(x[0])), l = rar === "l" ? list : (fresh.length ? fresh : list); return l[Math.floor(Math.random() * l.length)][0]; };
+export const CHASE_ONLY = new Set([...CHASE_REPTILES, ...CHASE_BIRDS, ...HOUSE_CHASE]);
+const eggFor = (rar) => { const list = SPECIES.filter((x) => x[2] === rar && !CHASE_ONLY.has(x[0])), mine = new Set([...Object.keys(S.pets), ...S.eggs.map((e) => e?.sp)]), fresh = list.filter((x) => !mine.has(x[0])), l = rar === "l" ? list : (fresh.length ? fresh : list); return l[Math.floor(Math.random() * l.length)][0]; };
 export function addEgg(rar) { const sp = eggFor(rar), id = "e" + Date.now().toString(36) + Math.floor(Math.random() * 1e4); S.eggs.push({ id, sp, rar, have: 0, need: { c: 20, r: 35, e: 60, l: 90 }[rar] }); return id; }
 export function warmEgg(n) { for (const e of S.eggs) e.have = Math.min(e.need, e.have + n); }
 export function hatch(id) { const i = S.eggs.findIndex((e) => e.id === id); if (i < 0 || S.eggs[i].have < S.eggs[i].need) return null; const e = S.eggs[i]; S.eggs.splice(i, 1); if (S.pets[e.sp]) { const r = { c: 60, r: 140, e: 320, l: 700 }[e.rar]; grant(r); S.pets[e.sp].xp += 40; save(); return { dupe: true, sp: e.sp, refund: r }; } S.pets[e.sp] = { sp: e.sp, name: species(e.sp)[1], xp: 0, hunger: 80, joy: 80, at: Date.now(), born: today() }; if (!S.active) S.active = e.sp; save(); return { sp: e.sp }; }
@@ -95,7 +112,7 @@ export function startEarning() {
   document.addEventListener("kitsune:stat", (e) => { if (!S) return; roll(); const { pages = 0, secs = 0, listen = 0 } = e.detail || {}, mins = (secs + listen) / 60; const p = activePet(); if (p && (pages || mins)) { p.xp += (pages * .5 + mins) * mythicMultiplier("xp_mult"); } warmEgg(pages + mins); if (pages) bump("pages", pages); if (mins) bump("mins", mins); if (!isSeason()) return save(); const value = Math.min(Math.max(0, 300 - S.readCap), pages * .5 + mins); S.readCap += value; if (value > 0) { const got = earn(value); if (got && Date.now() - lastBell > 45000 && S.c.pages >= 5) { lastBell = Date.now(); document.dispatchEvent(new CustomEvent("xmas:bell", { detail: got })); } } else save(); });
   document.addEventListener("kitsune:finished", () => { if (!S) return; bump("done"); earn(60); toast("Finished! +60 Snowbells"); });
   document.addEventListener("kitsune:world", (e) => { if (!S) return; const { k, n = 1 } = e.detail || {}; if (k === "fish") { bump("fish", n); earn(3); } if (k === "present") { bump("present", n); earn(25, { bonus: false }); } });
-  document.addEventListener("kitsune:done", () => { if (!S || S.doneCap >= 5) return; S.doneCap++; earn(3); });
+  document.addEventListener("kitsune:done", () => { if (!S || !isSeason() || settings.incognito) return; roll(); if (S.doneCap >= 5) return; S.doneCap++; earn(3); });
   const seen = { world: "world", vn: "vn", story: "story", shrine: "shrine", den: "den", library: "lib", web: "web", stats: "stats" };
   const visit = () => { if (!S) return; roll(); const k = seen[location.hash.slice(1).split("/")[0]]; if (k && !S.c[k]) bump(k); };
   addEventListener("hashchange", visit); visit();

@@ -1159,3 +1159,5 @@ mark.wk-hit.on { background: var(--accent); color: #fff; }
 .grid > .card, .grid > * { content-visibility: auto; contain-intrinsic-size: auto 250px; }
 .list > .row, .fd-item { content-visibility: auto; contain-intrinsic-size: auto 72px; }
 .wc-page, .ft-book { content-visibility: auto; contain-intrinsic-size: auto 160px; }
+/* Optional user-selected background artwork, kept subtle beneath readable surfaces. */
+body { background-color:var(--bg); background-image:linear-gradient(rgb(0 0 0 / var(--user-wallpaper-dim,0)),rgb(0 0 0 / var(--user-wallpaper-dim,0))),var(--user-wallpaper, none); background-size:cover,var(--user-wallpaper-size,cover); background-attachment:fixed; background-position:center,var(--user-wallpaper-position,center); background-repeat:no-repeat; }

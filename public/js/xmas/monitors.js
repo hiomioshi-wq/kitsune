@@ -1,4 +1,4 @@
-// Sunscale Reptile House Hub: 63 reptiles across 5 tiers, exact drop probabilities, Terrarium Egg Pods, and Cricket Catch.
+// Sunscale Reptile House Hub: reptiles across five tiers, exact drop probabilities, Terrarium Egg Pods, and Cricket Catch.
 import { esc, today } from "../util.js";
 import { species } from "./data.js";
 import { petSvg } from "./art.js";

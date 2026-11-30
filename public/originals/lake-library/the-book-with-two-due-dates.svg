@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Book with Two Due Dates</title>
+  <rect width="360" height="520" fill="#17252c"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#b1d7ca" opacity=".55"/>
+  <circle cx="180" cy="199" r="106" fill="#b1d7ca" opacity=".09"/>
+  <g fill="none" stroke="#b1d7ca" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M106 134h148v107H106zM106 158h148m-120-35v21m92-21v21"/><path d="M139 201c0-28 40-28 41 0s41 27 41 0-40-28-41 0-41 27-41 0zM84 263q48-13 96 0t96 0"/></g>
+  <g fill="#fbf2df" text-anchor="middle" font-family="Georgia, serif" font-size="33"><text x="180" y="334">The Book with</text><text x="180" y="373">Two Due Dates</text></g>
+  <path d="M151 415h58" stroke="#b1d7ca"/>
+  <text x="180" y="449" text-anchor="middle" fill="#b1d7ca" font-family="sans-serif" font-size="14">The Lake Library</text>
+  <text x="180" y="475" text-anchor="middle" fill="#f7ebd3" font-family="sans-serif" font-size="10" letter-spacing="2">KITSUNE ORIGINALS</text>
+</svg>

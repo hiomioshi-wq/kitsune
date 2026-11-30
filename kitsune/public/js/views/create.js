@@ -3,6 +3,7 @@ import { $, $$, esc, icon, toast, modal, coverHtml, getJSZip, plural, uid, timeA
 import { lib, saveItem, coverSrc, pageSrc } from "../store.js";
 import { openItem, emptyState } from "./common.js";
 import { setCrumbs } from "../main.js";
+import { isKids } from "../profiles.js";
 
 export const LICENSES = {
   arr: ["All rights reserved", "Readers can read and keep their copy, but not share or reuse it without asking you.", null],
@@ -20,7 +21,7 @@ export async function render(view) {
   view.innerHTML = `
     <div class="page-head"><div><p class="eyebrow">Yours</p><h1 class="h1">Create</h1>
       <p class="lede">Publish comics and writing you made. Kitsune keeps your name and licence with the work, and packages it as a CBZ or EPUB that anyone can open, in Kitsune or any other reader.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#panels">${icon("grid")}Panel studio</a><button class="btn btn-accent" type="button" id="cr-new">${icon("plus")}New work</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${isKids() ? "" : '<a class="btn" href="#novels/studio">Story studio</a>'}<a class="btn" href="#panels">${icon("grid")}Panel studio</a><button class="btn btn-accent" type="button" id="cr-new">${icon("plus")}New work</button></div></div>
     ${works.length ? `<div class="list">${works.map((w) => `<div class="row" style="grid-template-columns:52px minmax(0,1fr) auto;cursor:default">
         ${coverHtml(coverSrc(w), w.title)}
         <div class="row-main"><strong>${esc(w.title)}</strong><span class="sub">${esc([`by ${w.work.creator}`, w.type === "manga" ? plural(w.pages, "page") : "Writing", LICENSES[w.work.license]?.[0], timeAgo(w.added)].filter(Boolean).join(" · "))}</span></div>

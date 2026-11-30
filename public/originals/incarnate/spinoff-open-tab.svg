@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Calypso: Open Tab</title>
+  <rect width="360" height="520" fill="#211727"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#f9a3c9" opacity=".55"/>
+  <circle cx="180" cy="189" r="103" fill="#f9a3c9" opacity=".13"/>
+  <g stroke="#f9a3c9" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M130 100h100v169l-17-12-17 12-16-12-17 12-17-12-16 12zM149 132h62m-62 25h62m-62 26h38m-38 37h62"/></g>
+  <text x="180" y="63" text-anchor="middle" fill="#f9a3c9" font-family="sans-serif" font-size="16" letter-spacing="4">CALYPSO</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff0f6" font-family="Georgia, serif" font-size="34">Open Tab</text>
+  <text x="180" y="446" text-anchor="middle" fill="#f9a3c9" font-family="sans-serif" font-size="12" letter-spacing="2">AFTERPARTY · PART 1</text>
+</svg>

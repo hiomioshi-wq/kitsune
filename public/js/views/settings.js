@@ -1,7 +1,100 @@
 import { $, $$, esc, icon, toast, fmtBytes, confirmBox, getJSZip, plural, modal } from "../util.js";
 import { mountTabs } from "./settingtabs.js";
 import { settings, saveSettings, ACCENTS, DEFAULT_SETTINGS, lib, idb, kvFlush, loadLibrary, kvGet, kvSet } from "../store.js";
-import { setCrumbs } from "../main.js";
+import { setCrumbs, showShortcuts } from "../main.js";
+
+const imageChoices = [
+  ["sakura", "Sakura dusk", "linear-gradient(135deg,#40223e,#d77b9b 48%,#f7d69c)"],
+  ["foxglow", "Foxfire forest", "radial-gradient(ellipse at 70% 25%,#ffc96b 0 3%,transparent 18%),linear-gradient(135deg,#101c2e,#174c4b 55%,#d47739)"],
+  ["nightmarket", "Night market", "linear-gradient(135deg,#130d2b,#54265f 48%,#f06d48)"],
+  ["snow", "Snow country", "linear-gradient(135deg,#b9d6e8,#eff4f6 55%,#b1c6d5)"],
+  ["washi", "Washi paper", "repeating-linear-gradient(135deg,#f5ead5,#f5ead5 8px,#eee0c8 9px,#f5ead5 11px)"],
+  ["ocean", "Moonlit ocean", "radial-gradient(ellipse at 70% 20%,#94d7e8,#275a82 38%,#111d3b 78%)"],
+  ["momiji", "Autumn momiji", "linear-gradient(135deg,#f5c881,#bd563d 50%,#38243e)"],
+  ["lavender", "Lavender dream", "linear-gradient(135deg,#30274b,#9279b8 52%,#f0c9de)"],
+  ["matcha", "Matcha garden", "linear-gradient(135deg,#182c21,#688a4c 55%,#d7bd78)"],
+  ["starlight", "Starlight", "radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 60%,#b5d8ff 0 1px,transparent 2px),linear-gradient(135deg,#0b1029,#32275b)"],
+  ["candy", "Candy nebula", "radial-gradient(ellipse at 28% 24%,#ffa8d2,transparent 36%),radial-gradient(ellipse at 76% 72%,#85c9ff,transparent 38%),linear-gradient(135deg,#29204c,#682f72)"],
+  ["citrus", "Yuzu grove", "radial-gradient(circle at 24% 28%,#f6da66 0 12%,transparent 13%),radial-gradient(circle at 77% 70%,#b2c96a 0 17%,transparent 18%),linear-gradient(135deg,#263b28,#829554)"],
+  ["inkwash", "Sumi ink wash", "radial-gradient(ellipse at 35% 25%,#484a56,transparent 40%),radial-gradient(ellipse at 70% 70%,#777783,transparent 35%),linear-gradient(135deg,#d9d5c9,#f4eee0)"],
+  ["lanterns", "Lantern festival", "radial-gradient(ellipse at 20% 25%,#ffbc56 0 5%,transparent 6%),radial-gradient(ellipse at 70% 30%,#ff6d4a 0 5%,transparent 6%),radial-gradient(ellipse at 50% 70%,#ffd46e 0 5%,transparent 6%),linear-gradient(135deg,#170f25,#622d3a)"],
+  ["pearl", "Pearl shimmer", "radial-gradient(ellipse at 20% 20%,#fff,#dfd5f2 35%,transparent 66%),linear-gradient(135deg,#d5eef2,#f5d9e7 55%,#e9e2fb)"],
+  ["volcanic", "Volcanic dusk", "radial-gradient(ellipse at 75% 85%,#ff9a42,transparent 32%),linear-gradient(155deg,#171525,#452c43 55%,#8c4337)"],
+  ["bamboo", "Bamboo rain", "repeating-linear-gradient(95deg,transparent 0 29px,#416348 30px 34px,transparent 35px 62px),linear-gradient(135deg,#12251f,#58765a 55%,#b2ae79)"],
+  ["clouds", "Peach cloud sea", "radial-gradient(ellipse at 18% 80%,#fff0d8 0 18%,transparent 42%),radial-gradient(ellipse at 78% 35%,#fff4ea 0 15%,transparent 40%),linear-gradient(135deg,#f49b8c,#b5a4d4 70%,#6e7eaa)"],
+  ["bluehour", "Blue hour city", "linear-gradient(180deg,#17284e,#556c9a 58%,#edaa91),linear-gradient(90deg,transparent 20%,#26304b 20% 25%,transparent 25% 58%,#34334f 58% 66%,transparent 66%)"],
+  ["rosewindow", "Rose window", "repeating-conic-gradient(from 15deg at 50% 50%,#f7bfd1 0deg 22deg,#9b91d1 22deg 44deg,#f4dc9a 44deg 66deg,#83b8b2 66deg 88deg)"],
+  ["plumrain", "Plum rain", "radial-gradient(ellipse at 18% 25%,#f3b7cc 0 6%,transparent 18%),radial-gradient(ellipse at 63% 62%,#dc8dae 0 7%,transparent 20%),linear-gradient(145deg,#322344,#86617e 55%,#c9a6a8)"],
+  ["coralreef", "Coral reef", "radial-gradient(ellipse at 25% 78%,#ffb277 0 12%,transparent 34%),radial-gradient(ellipse at 78% 20%,#7de0d2 0 14%,transparent 38%),linear-gradient(135deg,#16495c,#267b83 60%,#e29c73)"],
+  ["library", "After-hours library", "repeating-linear-gradient(90deg,transparent 0 19%,#725135 20% 21%,transparent 22% 39%),linear-gradient(180deg,#33243c,#826342 55%,#201c2d)"],
+  ["aurora", "Aurora veil", "radial-gradient(ellipse at 24% 35%,#6de3ccaa,transparent 43%),radial-gradient(ellipse at 75% 28%,#9f87ff99,transparent 42%),linear-gradient(160deg,#09152c,#183e54 62%,#17213a)"],
+  ["strawberry", "Strawberry milk", "radial-gradient(circle at 25% 28%,#fff 0 2px,transparent 3px),radial-gradient(circle at 72% 65%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#f5c5d4,#f6e3cf 55%,#dca6c4)"],
+  ["copper", "Copper moon", "radial-gradient(circle at 72% 25%,#ffd99c 0 12%,transparent 13%),linear-gradient(145deg,#211c35,#704552 57%,#c5764c)"],
+  ["tatami", "Quiet tatami", "repeating-linear-gradient(0deg,#c8bd92 0 2px,#d8d0ad 3px 8px),linear-gradient(90deg,transparent 49%,#a69b78 50%,transparent 51%)"],
+  ["fireflies", "Firefly meadow", "radial-gradient(circle at 18% 26%,#fff49c 0 2px,transparent 4px),radial-gradient(circle at 67% 44%,#f4ee91 0 2px,transparent 4px),radial-gradient(circle at 84% 72%,#fff49c 0 2px,transparent 4px),linear-gradient(160deg,#102c30,#31583e 65%,#101d28)"],
+  ["blueprint", "Moon garden blueprint", "repeating-linear-gradient(0deg,transparent 0 27px,#ffffff18 28px),repeating-linear-gradient(90deg,transparent 0 27px,#ffffff18 28px),linear-gradient(135deg,#172a4b,#315c78)"],
+  ["goldenhour", "Golden hour shrine", "radial-gradient(circle at 70% 20%,#fff1a8 0 11%,transparent 12%),linear-gradient(155deg,#7c3945,#dc8157 56%,#f5cb7b)"],
+  ["rainywindow", "Rainy window", "repeating-linear-gradient(105deg,transparent 0 23px,#d8eff022 24px 26px,transparent 27px 51px),linear-gradient(145deg,#1d304c,#607b93 55%,#c1a9a1)"],
+  ["wisteria", "Wisteria bridge", "radial-gradient(ellipse at 25% 18%,#d5b5f2 0 13%,transparent 34%),radial-gradient(ellipse at 76% 27%,#bca5e7 0 15%,transparent 35%),linear-gradient(160deg,#24384b,#718b91 65%,#cfb4a2)"],
+  ["sugarplum", "Sugarplum sky", "radial-gradient(circle at 18% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 81% 72%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#514177,#b77ba9 54%,#f0c3bc)"],
+  ["cobalt", "Cobalt wave", "repeating-radial-gradient(ellipse at 0% 100%,transparent 0 20px,#b2e8ee44 22px 25px,transparent 27px 43px),linear-gradient(145deg,#102d55,#16708b 65%,#4bc2b1)"],
+  ["tea-room", "Tea room morning", "repeating-linear-gradient(90deg,transparent 0 32%,#6c4c3022 33% 34%,transparent 35% 66%),linear-gradient(160deg,#e8d8b4,#f7edcf 58%,#a7af7e)"],
+  ["rose-gold", "Rose gold foil", "repeating-linear-gradient(135deg,#f4c9c2 0 8px,#e9bba9 9px,#fae1d2 12px),linear-gradient(135deg,#f4c9c2,#fae1d2)"],
+  ["mountain-dawn", "Mountain dawn", "linear-gradient(165deg,transparent 0 48%,#343a52 49% 63%,transparent 64%),linear-gradient(195deg,transparent 0 58%,#68727c 59% 72%,transparent 73%),linear-gradient(180deg,#f4b88e,#eddfc0 55%,#8297a0)"],
+  ["mossstone", "Mossy stone path", "radial-gradient(ellipse at 20% 30%,#82936c 0 13%,transparent 31%),radial-gradient(ellipse at 74% 72%,#667c58 0 15%,transparent 35%),linear-gradient(145deg,#24372f,#59685a 58%,#b3a77d)"],
+  ["papercranes", "Paper crane sky", "radial-gradient(ellipse at 25% 24%,#fff9e9 0 8%,transparent 10%),radial-gradient(ellipse at 72% 46%,#fff9e9 0 7%,transparent 9%),linear-gradient(160deg,#7ba5c8,#d3d9e4 62%,#f2c4bd)"]
+];
+const iconChoices = ["default","fox","moon","sakura","star","book","cat","torii","tea","crystal","lantern","koi","kitsune","cloud","mushroom","bell","wave","plum","tanuki","leaf","foxmask","crane","sun","planet"];
+function mountImageChoices(root) {
+  if (!root) return;
+  const current = () => settings.wallpaper || "";
+  const fav = () => settings.faviconChoice || "default";
+  const render = () => {
+    root.innerHTML = `<div class="muted" style="font-size:12px;margin:0 0 7px">Background gallery · ${imageChoices.length} designs</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px">${imageChoices.map(([id,name,bg]) => `<button type="button" data-wall="${id}" aria-pressed="${current() === id}" style="min-width:0;padding:0;border:2px solid ${current() === id ? "var(--accent)" : "var(--line)"};border-radius:10px;overflow:hidden;background:var(--surface);color:var(--ink);text-align:left"><span style="display:block;height:58px;background:${bg}"></span><span style="display:block;padding:6px 8px;font-size:12px">${name}</span></button>`).join("")}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-sm" type="button" data-wall="">Clear background</button><label class="btn btn-sm" style="position:relative;overflow:hidden">Upload background<input type="file" data-upload="wall" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label><label class="muted" style="font-size:12px;display:flex;align-items:center;gap:5px">Image fit<select class="field" data-wall-fit style="width:auto;padding:5px"><option value="cover" ${settings.wallpaperFit !== "contain" ? "selected" : ""}>Fill screen</option><option value="contain" ${settings.wallpaperFit === "contain" ? "selected" : ""}>Show full image</option></select></label><label class="muted" style="font-size:12px;display:flex;align-items:center;gap:5px">Position<select class="field" data-wall-pos style="width:auto;padding:5px"><option value="center" ${!settings.wallpaperPosition || settings.wallpaperPosition === "center" ? "selected" : ""}>Center</option><option value="top" ${settings.wallpaperPosition === "top" ? "selected" : ""}>Top</option><option value="bottom" ${settings.wallpaperPosition === "bottom" ? "selected" : ""}>Bottom</option><option value="left" ${settings.wallpaperPosition === "left" ? "selected" : ""}>Left</option><option value="right" ${settings.wallpaperPosition === "right" ? "selected" : ""}>Right</option></select></label><label class="muted" style="font-size:12px;display:flex;align-items:center;gap:5px">Zoom <input data-wall-zoom type="range" min="50" max="180" step="5" value="${settings.wallpaperZoom || 100}" style="width:90px"><span>${settings.wallpaperZoom || 100}%</span></label><label class="muted" style="font-size:12px;display:flex;align-items:center;gap:5px">Dim <input data-wall-dim type="range" min="0" max="70" step="5" value="${settings.wallpaperDim || 0}" style="width:90px"><span>${settings.wallpaperDim || 0}%</span></label></div><div class="muted" style="font-size:12px;margin:16px 0 7px">Favicon gallery · ${iconChoices.length-1} icon designs</div><div style="display:flex;gap:8px;flex-wrap:wrap">${iconChoices.map((id) => `<button class="btn btn-sm" type="button" data-icon="${id}" aria-pressed="${fav() === id}" title="${id}">${iconPreview(id)} ${id[0].toUpperCase()+id.slice(1)}</button>`).join("")}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><label class="btn btn-sm" style="position:relative;overflow:hidden">Upload favicon<input type="file" data-upload="icon" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label><button class="btn btn-sm" type="button" data-icon="default">Reset icon</button></div>`;
+  };
+  const iconPreview = (id) => `<span aria-hidden="true" style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#f6b24c,#9d3b2e);color:white;font-size:14px">${({default:"狐",fox:"🦊",moon:"☾",sakura:"✿",star:"✦",book:"▤",cat:"🐈",torii:"⛩",tea:"茶",crystal:"◇",lantern:"提",koi:"鯉",kitsune:"狐",cloud:"☁",mushroom:"🍄",bell:"🔔",wave:"〰",plum:"梅",tanuki:"狸",leaf:"葉",foxmask:"面",crane:"鶴",sun:"☼",planet:"🪐"})[id]}</span>`;
+  const setIcon = (data) => {
+    let link = document.querySelector('link[rel="icon"]');
+    if (!link) { link = document.createElement("link"); link.rel = "icon"; document.head.append(link); }
+    link.href = data || "/icon.svg"; link.type = data?.startsWith("/") ? "image/svg+xml" : data ? (data.match(/^data:(image\/[^;,]+)/)?.[1] || "image/png") : "image/svg+xml";
+    const apple = document.querySelector('link[rel="apple-touch-icon"]'); if (apple) apple.href = link.href;
+  };
+  const applyWall = () => {
+    const choice = current(); let value = "";
+    if (choice.startsWith("custom:")) value = `url("${choice.slice(7)}")`;
+    else if (choice) { const bg = imageChoices.find((x) => x[0] === choice)?.[2]; if (bg) value = bg; }
+    document.documentElement.style.setProperty("--user-wallpaper", value || "none");
+    const zoom = Math.min(180, Math.max(50, Number(settings.wallpaperZoom) || 100));
+    document.documentElement.style.setProperty("--user-wallpaper-fit", settings.wallpaperFit === "contain" ? "contain" : "cover");
+    document.documentElement.style.setProperty("--user-wallpaper-size", settings.wallpaperFit === "contain" ? `${zoom}% auto` : `${zoom}vw ${zoom}vh`);
+    document.documentElement.style.setProperty("--user-wallpaper-position", settings.wallpaperPosition || "center");
+    document.documentElement.style.setProperty("--user-wallpaper-dim", String(Math.min(70, Math.max(0, Number(settings.wallpaperDim) || 0)) / 100));
+  };
+  root.onclick = (e) => {
+    const wall = e.target.closest("[data-wall]");
+    if (wall) { settings.wallpaper = wall.dataset.wall; saveSettings(); applyWall(); render(); return; }
+    const ic = e.target.closest("[data-icon]");
+    if (ic) { settings.faviconChoice = ic.dataset.icon; saveSettings(); setIcon(ic.dataset.icon === "default" ? "" : `/icons/${ic.dataset.icon}.svg`); render(); }
+  };
+  root.onchange = (e) => {
+    if (e.target.matches("[data-wall-fit]")) { settings.wallpaperFit = e.target.value; saveSettings(); applyWall(); return; }
+    if (e.target.matches("[data-wall-pos]")) { settings.wallpaperPosition = e.target.value; saveSettings(); applyWall(); return; }
+    if (e.target.matches("[data-wall-dim]")) { settings.wallpaperDim = Number(e.target.value); saveSettings(); applyWall(); render(); return; }
+    if (e.target.matches("[data-wall-zoom]")) { settings.wallpaperZoom = Number(e.target.value); saveSettings(); applyWall(); render(); return; }
+    const input = e.target.closest("[data-upload]"); const file = input?.files?.[0]; if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { toast("Choose an image under 5 MB."); return; }
+    const reader = new FileReader(); reader.onload = () => {
+      const data = String(reader.result);
+      if (input.dataset.upload === "wall") { settings.wallpaper = `custom:${data}`; saveSettings(); applyWall(); render(); }
+      else { settings.customFavicon = data; settings.faviconChoice = "custom"; saveSettings(); setIcon(data); render(); }
+      toast("Image saved.");
+    }; reader.readAsDataURL(file);
+  };
+  applyWall();
+  if (fav() === "custom" && settings.customFavicon) setIcon(settings.customFavicon);
+  else if (fav() !== "default") setIcon(`/icons/${fav()}.svg`);
+  render();
+}
 
 export async function render(view, _name, params) {
   setCrumbs([["Settings", "settings"]]);
@@ -11,7 +104,7 @@ export async function render(view, _name, params) {
   const userFontName = (await kvGet("userFont", null))?.name || "";
   const P = await import("../profiles.js");
   const profs = P.getProfiles(), curId = P.currentId();
-  const seg = (key, sub, opts) => `<div class="seg" data-set="${key}" data-sub="${sub}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${String(settings[sub][key]) === String(v)}">${l}</button>`).join("")}</div>`;
+  const seg = (key, sub, opts) => `<div class="seg" data-set="${key}" data-sub="${sub}"${sub === "a11y" ? ` role="group" aria-labelledby="s-a11y-${key}"` : ""}>${opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${String(settings[sub][key]) === String(v)}">${l}</button>`).join("")}</div>`;
 
   view.innerHTML = `
     <div class="page-head"><div><p class="eyebrow">Make it yours</p><h1 class="h1">Settings</h1></div></div>
@@ -29,6 +122,8 @@ export async function render(view, _name, params) {
           <a class="btn btn-accent" href="#studio">${icon("sliders")}Open theme studio</a></div>
         <div class="setting" id="s-cursors" style="display:block"></div>
         <div class="setting" id="s-decor" style="display:block"></div>
+        <div class="setting" style="display:block"><div><strong>Background and app icon</strong><p>Choose from the Kitsune image gallery or upload your own. Backgrounds are shown behind the app; icons update the browser tab and home screen icon.</p></div>
+          <div id="s-images" style="margin-top:12px"></div></div>
         <div class="setting"><div><strong>Theme</strong><p>System follows your device.</p></div>
           <div class="seg" id="s-theme">${[["system", "System"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${settings.theme === v}">${l}</button>`).join("")}</div></div>
         <div class="setting"><div><strong>Dark at night</strong><p>Switches to the dark theme between these times, and back to light in the day.</p></div>
@@ -49,12 +144,22 @@ export async function render(view, _name, params) {
       ${(await import("../privacy.js")).privacyPanelHtml()}
 
       <div class="panel" id="a11y"><h3 class="h3">Accessibility</h3>
-        <div class="setting"><div><strong>Motion</strong><p>Reduce turns off page turns, the 3D cover flow, page transitions, Wrapped animations and moving backgrounds. "Follow device" uses your system setting.</p></div>${seg("motion", "a11y", [["system", "Follow device"], ["reduce", "Reduce motion"]])}</div>
-        <div class="setting"><div><strong>Interface font</strong><p>Atkinson Hyperlegible is designed for low vision. OpenDyslexic has weighted letter bottoms some dyslexic readers find easier. Both are also in the book reader's Aa menu.</p></div>${seg("font", "a11y", [["default", "Default"], ["hyperlegible", "Hyperlegible"], ["dyslexic", "OpenDyslexic"]])}</div>
-        <div class="setting"><div><strong>Text size</strong><p>Scales the whole interface. Readers have their own size controls.</p></div>${seg("scale", "a11y", [["100", "100%"], ["112", "112%"], ["125", "125%"], ["140", "140%"]])}</div>
-        <div class="setting"><div><strong>Underline links</strong><p>So links don't rely on colour alone.</p></div><input type="checkbox" data-a11y="underline" ${settings.a11y.underline ? "checked" : ""} style="accent-color:var(--accent);width:20px;height:20px"></div>
-        <div class="setting"><div><strong>Strong focus outlines</strong><p>A thick, high-contrast ring around whatever the keyboard is on.</p></div><input type="checkbox" data-a11y="focus" ${settings.a11y.focus ? "checked" : ""} style="accent-color:var(--accent);width:20px;height:20px"></div>
-        <p class="hint">Screen readers: pages, buttons and both readers are labelled, the manga reader announces each page, and every view can be reached with the keyboard (press ? for shortcuts).</p>
+        <div class="setting"><div><strong id="s-a11y-motion">Motion</strong><p>Reduce turns off page turns, the 3D cover flow, page transitions, Wrapped animations and moving backgrounds. "Follow device" uses your system setting.</p></div>${seg("motion", "a11y", [["system", "Follow device"], ["reduce", "Reduce motion"]])}</div>
+        <div class="setting"><div><strong id="s-a11y-font">Interface font</strong><p>Atkinson Hyperlegible is designed for low vision. OpenDyslexic has weighted letter bottoms some dyslexic readers find easier. Both are also in the book reader's Aa menu.</p></div>${seg("font", "a11y", [["default", "Default"], ["hyperlegible", "Hyperlegible"], ["dyslexic", "OpenDyslexic"]])}</div>
+        <div class="setting"><div><strong id="s-a11y-scale">Text size</strong><p>Scales the whole interface. Readers have their own size controls.</p></div>${seg("scale", "a11y", [["100", "100%"], ["112", "112%"], ["125", "125%"], ["140", "140%"]])}</div>
+        ${[
+          ["underline", "Underline links", "Make links easier to distinguish from surrounding text."],
+          ["focus", "Strong focus outlines", "Show a thicker outline around the focused control."],
+          ["contrast", "Higher contrast", "Increase contrast for text, borders and controls in the app shell."],
+          ["targets", "Larger controls", "Increase the tap area for navigation and common controls."],
+          ["shortcuts", "Single-key shortcuts", "Use letter, number and punctuation shortcuts in navigation, the readers and the main World map. Ctrl or Command plus K still opens Search."],
+          ["worldAnnouncements", "World location announcements", "Announce region changes and nearby actions on the main map while it has focus."],
+          ["worldStepControls", "World step buttons", "Move north, south, east or west one tile at a time with a click, tap or keyboard activation."],
+          ["untimedFishing", "Untimed World fishing", "Wait for a bite, then reel in whenever you are ready. Applies to fishing on the main World map."],
+          ["instantDialogue", "Instant visual novel text", "Show each line in full as soon as it appears."],
+          ["explicitDialogueControls", "Deliberate visual novel advance", "Use Continue, choices, or the keyboard. Clicking the scene or scrolling will leave the current line in place."],
+        ].map(([key, label, help]) => `<div class="setting"><div><label for="a11y-${key}"><strong>${label}</strong></label><p id="a11y-${key}-help">${help}</p></div><input type="checkbox" id="a11y-${key}" data-a11y="${key}" aria-describedby="a11y-${key}-help" ${settings.a11y[key] ? "checked" : ""}></div>`).join("")}
+        <div class="setting"><a href="#world">Open Kitsune World</a><a href="#vn">Open visual novels</a></div>
       </div>
 
       <div class="panel" id="sync"><h3 class="h3">Sync between devices</h3>
@@ -111,6 +216,9 @@ export async function render(view, _name, params) {
         <div class="setting"><div><strong>Overworld pet companion</strong><p>Show your active Winterfest pet following beside you in the overworld.</p></div>${seg("showPet", "world", [[true, "Show"], [false, "Hide"]])}</div>
         <div class="setting"><div><strong>Realm damage numbers</strong><p>Show floating hit, heal, and XP numbers during Book Realm combat.</p></div>${seg("realmDamageNumbers", "world", [[true, "On"], [false, "Off"]])}</div>
         <div class="setting"><div><strong>Realm stamina recovery</strong><p>Multiply how quickly stamina refills in Book Realms.</p></div>${seg("realmStaminaRegen", "world", [[1, "1×"], [1.5, "1.5×"], [2, "2×"]])}</div>
+        <div class="setting"><div><strong>World visual effects</strong><p>Reduce particles and weather animation for a lighter map.</p></div>${seg("worldEffects", "world", [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]])}</div>
+        <div class="setting"><div><strong>Realm pet companion</strong><p>Let your active Winterfest pet follow and help during realm battles.</p></div>${seg("showRealmPet", "world", [[true, "Show"], [false, "Hide"]])}</div>
+        <div class="setting"><div><strong>Realm damage taken</strong><p>Adjust how much health enemy attacks remove in Book Realms.</p></div>${seg("realmDamageTaken", "world", [[0.75, "Gentle"], [1, "Normal"], [1.25, "Hard"]])}</div>
       </div>
 
       <div class="panel" id="limits"><h3 class="h3">Rate limits</h3>
@@ -140,17 +248,18 @@ export async function render(view, _name, params) {
         <p class="status" id="s-status" role="status"></p>
       </div>
 
-      <div class="panel"><h3 class="h3">Keyboard</h3>
+      <div class="panel" data-tab="a11y"><h3 class="h3">Keyboard</h3>
         <p class="mono" style="font-size:12.5px;line-height:2;margin:0;color:var(--muted)">
           ⌘K or / · search everything<br>1–5 · Home, Library, Discover, Books, Link<br>
           Manga: ← → turn · Space next · T thumbnails · B bookmark · F full screen · Z zoom · S settings · Esc close<br>
-          Books: ← → page · T contents · / search in book · B bookmark · R read aloud · Esc close</p></div>
+          Books: ← → page · T contents · / search in book · B bookmark · R read aloud · Esc close</p><button class="btn" type="button" id="s-shortcut-help">Show keyboard shortcuts</button></div>
 
       <div class="panel"><h3 class="h3">About</h3>
         <p class="muted" style="margin:0">Kitsune ${lib.features.host === "local" ? "is running on this computer" : "is hosted on Vercel"}. Book and series info comes from Project Gutenberg (Gutendex), Internet Archive, LibriVox and AniList. Your files never leave this device.</p></div>
     </div>`;
 
   mountTabs(view, params);
+  $("#s-shortcut-help", view).onclick = showShortcuts;
   if (params?.[0] === "data") $("#data", view).scrollIntoView({ block: "start" });
   if (params?.[0] === "profiles") $("#profiles", view).scrollIntoView({ block: "start" });
 
@@ -205,6 +314,7 @@ export async function render(view, _name, params) {
   $("#s-accent", view).onclick = (e) => { const x = e.target.closest("[data-v]"); if (!x) return; settings.accent = x.dataset.v; saveSettings(); $$("#s-accent .swatch", view).forEach((y) => y.setAttribute("aria-pressed", String(y === x))); };
   import("./cursorpicker.js").then((m) => { const b = $("#s-cursors", view); if (b) m.mountCursorPicker(b); }).catch(() => {});
   import("./decorpicker.js").then((m) => { const b = $("#s-decor", view); if (b) m.mountDecor(b); }).catch(() => {});
+  mountImageChoices($("#s-images", view));
   $("#s-custom", view).oninput = (e) => { settings.accent = "custom"; settings.customAccent = e.target.value; saveSettings(); $$("#s-accent .swatch", view).forEach((y) => y.setAttribute("aria-pressed", String(y.tagName === "LABEL"))); };
   $("#s-font", view).onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
@@ -223,7 +333,7 @@ export async function render(view, _name, params) {
   $$("[data-set]", view).forEach((g) => (g.onclick = (e) => {
     const x = e.target.closest("[data-v]"); if (!x) return;
     const v = x.dataset.v;
-    settings[g.dataset.sub][g.dataset.set] = v === "true" ? true : v === "false" ? false : (g.dataset.sub === "limits" || (g.dataset.sub === "world" && ["walkSpeed", "overworldSpeed", "houndAggro", "lanternRadius", "worldZoom", "realmRewards", "realmStaminaRegen"].includes(g.dataset.set))) ? Number(v) : v;
+    settings[g.dataset.sub][g.dataset.set] = v === "true" ? true : v === "false" ? false : (g.dataset.sub === "limits" || (g.dataset.sub === "world" && ["walkSpeed", "overworldSpeed", "houndAggro", "lanternRadius", "worldZoom", "realmRewards", "realmStaminaRegen", "realmDamageTaken"].includes(g.dataset.set))) ? Number(v) : v;
     saveSettings();
     $$("button", g).forEach((y) => y.setAttribute("aria-pressed", String(y === x)));
   }));

@@ -35,7 +35,7 @@ let petEl = null, petRaf = 0, petKey = "", P = { x: 90, to: 200, dir: 1, wait: 0
 function petSync() {
   const p = activePet(), s = xs(), on = p && s.opts.pet; if (!on) { petEl?.remove(); petEl = null; cancelAnimationFrame(petRaf); petRaf = 0; return; }
   if (!petEl) { petEl = document.createElement("div"); petEl.id = "xm-pet"; petEl.setAttribute("aria-hidden", "true"); petEl.innerHTML = `<img alt=""><span></span>`; document.body.append(petEl); petKey = ""; }
-  const stage = petStage(petLevel(p).level), mood = p.hunger < 28 ? "sad" : p.joy > 88 ? "love" : "happy", k = p.sp + stage + mood; if (k !== petKey) { petKey = k; petEl.querySelector("img").src = petUrl(p.sp, stage, mood); }
+  const stage = petStage(petLevel(p).level), mood = p.hunger < 28 ? "sad" : p.joy > 88 ? "love" : "happy", k = `${p.sp}:${stage}:${mood}:${p.variant || 0}`; if (k !== petKey) { petKey = k; petEl.querySelector("img").src = petUrl(p.sp, stage, mood, "", p.variant); }
   if (!petRaf) { let last = performance.now(); const walk = (t) => { petRaf = requestAnimationFrame(walk); const dt = Math.min(.1, (t - last) / 1000); last = t; const hide = (reading() && !xs().opts.readers) || route() === "world" || route() === "vn"; petEl.style.display = hide ? "none" : ""; if (hide) return; const max = innerWidth - 90; if (!calm()) { if (P.wait > 0) P.wait -= dt; else { const d = P.to - P.x; if (Math.abs(d) < 3) { P.wait = 2 + Math.random() * 7; P.to = 24 + Math.random() * (max - 24); } else { P.dir = Math.sign(d); P.x += P.dir * 34 * dt; } } } P.x = Math.max(10, Math.min(max, P.x)); const bob = !calm() && P.wait <= 0 ? Math.abs(Math.sin(t / 130)) * 4 : 0; petEl.style.transform = `translate(${Math.round(P.x)}px,${-bob}px) scaleX(${P.dir < 0 ? -1 : 1})`; }; petRaf = requestAnimationFrame(walk); }
 }
 // The pet never sits on top of a button: a click only counts as a pat when nothing else was clicked.
@@ -50,7 +50,7 @@ function onDocClick(e) {
   if (sig) {
     const stage = petStage(petLevel(p).level);
     const mood = p.hunger < 28 ? "sad" : p.joy > 88 ? "love" : "happy";
-    petEl.querySelector("img").src = petUrl(p.sp, stage, mood, "signature");
+    petEl.querySelector("img").src = petUrl(p.sp, stage, mood, "signature", p.variant);
     clearTimeout(sigTimer);
     sigTimer = setTimeout(() => { petKey = ""; petSync(); }, 3600);
     toast(`${p.name}: ${sig.tag}!`, { ms: 2000 });

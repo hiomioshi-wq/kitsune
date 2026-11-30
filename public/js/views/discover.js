@@ -29,7 +29,7 @@ async function renderBrowse(view, q0) {
   setCrumbs([["Discover", "discover"]]);
   const f = { q: q0, sort: q0 ? "match" : ls.get("dSort", "trending"), genre: "", country: "", status: "", page: 1 };
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Series info from AniList</p><h1 class="h1">Discover</h1>
+    <div class="page-head"><div><p class="eyebrow">Series info from AniList</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="222" src="/originals/feature-logos/discover.png" alt="Discover"></h1>
       <p class="lede">Find your next series, then read the copies you own or follow the official links to buy them.</p></div>
       <form class="search" id="d-form" role="search">${icon("search")}<input class="field" id="d-q" type="search" placeholder="Search manga, manhwa, manhua" value="${esc(q0)}" aria-label="Search manga"><button class="btn btn-accent">Search</button></form></div>
     ${tabsHtml("browse")}

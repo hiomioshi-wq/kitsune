@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Hold for Sound</title>
+  <rect width="360" height="520" fill="#211e30"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#bdc6ff" opacity=".6"/>
+  <circle cx="180" cy="188" r="106" fill="#bdc6ff" opacity=".15"/>
+  <path d="M145 164a35 35 0 0 1 70 0v32a35 35 0 0 1-70 0zm-20 24v8a55 55 0 0 0 110 0v-8m-55 63v26m-27 0h54" fill="none" stroke="#bdc6ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="180" y="68" text-anchor="middle" fill="#bdc6ff" font-family="sans-serif" font-size="17" letter-spacing="2">CALL SHEET ZERO</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="32">Hold for Sound</text>
+  <text x="180" y="448" text-anchor="middle" fill="#bdc6ff" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 03</text>
+</svg>

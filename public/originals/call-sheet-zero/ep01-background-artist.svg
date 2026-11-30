@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Background Artist</title>
+  <rect width="360" height="520" fill="#211e30"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#bdc6ff" opacity=".6"/>
+  <circle cx="180" cy="188" r="97" fill="#bdc6ff" opacity=".15"/>
+  <path d="M90 156h180v97H90zm0 0-10-33 177-33 13 34zm31-40 24 30m19-39 24 30m19-39 24 30m-68 48 42 23-42 23z" fill="none" stroke="#bdc6ff" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="68" text-anchor="middle" fill="#bdc6ff" font-family="sans-serif" font-size="17" letter-spacing="3">CALL SHEET ZERO</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="32">Background Artist</text>
+  <text x="180" y="448" text-anchor="middle" fill="#bdc6ff" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 01</text>
+</svg>

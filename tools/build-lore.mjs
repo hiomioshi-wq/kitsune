@@ -15,8 +15,8 @@ const block = src.slice(start, end).replace(/export const /g, "const ").replace(
 const { ORIGINALS, SERIES } = vm.runInNewContext(block + "\n;({ ORIGINALS, SERIES });", Object.create(null));
 
 const works = [];
-works.push(...ORIGINALS.map((o, i) => ({ id: o.id, series: "kitsune", order: i, title: o.title, label: o.type === "manga" ? "Illustrated manga" : "Story", kind: o.type === "manga" ? "manga" : "text", file: o.file || null, cover: o.cover, blurb: o.blurb, minutes: o.minutes })));
-for (const s of SERIES) s.items.forEach((it, i) => works.push({ id: it.id, series: s.id, order: i, title: it.title, label: it.label || "", kind: it.kind, file: it.file, cover: it.cover, blurb: it.blurb || "" }));
+works.push(...ORIGINALS.map((o, i) => ({ id: o.id, series: "kitsune", order: i, title: o.title, label: o.type === "manga" ? "Illustrated manga" : o.label || "Story", kind: o.type === "manga" ? "manga" : "text", file: o.file || null, cover: o.cover, blurb: o.blurb, minutes: o.minutes })));
+for (const s of SERIES) s.items.forEach((it, i) => works.push({ id: it.id, series: s.id, order: i, title: it.title, label: it.label || "", kind: it.kind, file: it.file, cover: it.cover, blurb: it.blurb || "", minutes: it.minutes }));
 const seriesInfo = [{ id: "kitsune", title: "Kitsune Originals", blurb: "Short illustrated stories and manga written for Kitsune: fox couriers, lantern-lit mountain towns, libraries under lakes, and four new tales of Oz.", rights: "Text released under Creative Commons Attribution 4.0." },
   ...SERIES.map((s) => ({ id: s.id, title: s.title, blurb: s.blurb, rights: s.rights, note: s.note || "", mature: !!s.mature }))];
 

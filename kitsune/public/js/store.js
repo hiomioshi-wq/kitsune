@@ -33,6 +33,18 @@ export const idb = {
   all: (s) => tx(s, "readonly", (o) => o.getAll()),
   get: (s, k) => tx(s, "readonly", (o) => o.get(k)),
   put: (s, v) => tx(s, "readwrite", (o) => o.put(v)),
+  updateKv: async (k, update) => {
+    let value;
+    await tx("kv", "readwrite", (store) => {
+      const request = store.get(k);
+      request.onsuccess = () => {
+        const current = request.result?.v;
+        value = update(current);
+        if (value !== current) store.put({ k, v: value });
+      };
+    });
+    return value;
+  },
   del: (s, k) => tx(s, "readwrite", (o) => o.delete(k)),
   clear: (s) => tx(s, "readwrite", (o) => o.clear()),
 };

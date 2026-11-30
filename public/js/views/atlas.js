@@ -56,7 +56,7 @@ export async function render(view) {
   const far = Array.from({ length: 260 }, () => ({ x: home.x - 600 + rnd() * (home.w + 1200), y: home.y - 600 + rnd() * (home.h + 1200), r: rnd() * 1.4 + 0.3, o: rnd() * 0.6 + 0.15, d: rnd() * 6 }));
 
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Your library, mapped</p><h1 class="h1">Atlas</h1>
+    <div class="page-head"><div><p class="eyebrow">Your library, mapped</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="222" src="/originals/feature-logos/atlas.png" alt="Atlas"></h1>
       <p class="lede">${items.length} ${items.length === 1 ? "star" : "stars"} in ${cons.length} ${cons.length === 1 ? "constellation" : "constellations"}. Gold for finished, glowing for in progress, faint for waiting.</p></div></div>
     <div class="atlas" id="atlas">
       <div class="atlas-tools">

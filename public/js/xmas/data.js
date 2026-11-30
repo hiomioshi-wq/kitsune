@@ -1,5 +1,6 @@
 // Winterfest data: pets, shop stock, quests, goals, advent gifts, well odds and the daily snowfall forecast.
 import { today } from "../util.js";
+import { REPTILE_ARRIVALS } from "./petrow-species.js";
 import { BIRD_SPECIES } from "./birdspecies.js";
 import { HOUSE_SPECIES } from "./houses/index.js";
 
@@ -145,9 +146,11 @@ export const SPECIES = [
   ["saltie", "Saltwater Crocodile", "l", "#4e5e44", "#dfd8b8", "#283222", "croc", "scute", "Apex mangrove sovereign armored in bronze-olive scutes and golden eyes."],
   ["aldabra", "Aldabra Giant Tortoise", "l", "#3e4046", "#b8b6ac", "#222428", "chelonian", "dome", "Gentle coral-atoll elder with a high charcoal dome and wise, unhurried stride."],
   ...BIRD_SPECIES,
+  ...REPTILE_ARRIVALS.map(({ row }) => row),
   ...HOUSE_SPECIES,
 ];
-export const species = (id) => SPECIES.find((x) => x[0] === id);
+const speciesById = new Map(SPECIES.map((row) => [row[0], row]));
+export const species = (id) => speciesById.get(id);
 
 export const TREATS = { cookie: ["Sugar cookie", 8, 12, 6, "#e8c078"], cocoa: ["Hot cocoa", 14, 18, 12, "#6a3f25"], cane: ["Candy cane", 20, 10, 18, "#e0343e"], feast: ["Midwinter feast", 45, 60, 40, "#c8863a"] }; // name, price, hunger, xp, colour
 

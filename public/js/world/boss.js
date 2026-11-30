@@ -1,7 +1,9 @@
+import { MIDNIGHT_REGISTRAR, PATROL_BOSS } from "./blackwood-midnight-patrol.js";
 // Boss fights for the book realms: dodge what the book throws at you and grab the one thing that hurts it.
 import { DELVE_BOSSES } from "./delve.js";
 const AW = 720, AH = 460;
 export const BOSSES = {
+  [PATROL_BOSS]: MIDNIGHT_REGISTRAR,
   paperwork: { name: "The End of Paperwork", hp: 9, token: "PLEASE", tokenC: "#ffe28a", floor: "#17171f", line: "#2a2a36", shot: "#f2efe2", color: "#d9d5c6", need: "reaper", lock: "Every form ever filled in, pressing against the fog. You don't know enough yet to answer it. Ask the Reaper what's past the Ring Road first.",
     intro: "Ten thousand years of boxes ticked, folded into something the size of the sky. A single sheet drifts down and lands at your feet. NOTICE OF CLOSURE. SIGN HERE. If it gets through the Seam it files everything. There's only one word that has ever worked on it.", fight: "Answer it", win: "You say it nine times. The enormous page stops. Ink crawls across it in a small, round, Yorkshire hand. APPLICATION DENIED. HAVE A LOVELY DAY.", lose: "You've been filed. In triplicate. Kevin would like you to know it's not personal, and that you forgot to say please.", hat: "reaper", hatName: "Reaper's hood", furn: "denied", furnName: "APPLICATION DENIED stamp", attacks: ["rain", "fan", "sweep", "ring"], story: "bw-kevin-slides-4" },
   stairwell: { name: "The Hungry Stairwell", hp: 8, token: "HANDRAIL", tokenC: "#ffd84d", floor: "#15121a", line: "#2b2434", shot: "#f4ead8", color: "#8d8778", need: "printer", lock: "The steps are grinding together in the dark. You'd need to know what Tray Three opens onto first.",

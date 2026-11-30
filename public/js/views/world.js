@@ -1,8 +1,8 @@
 // Kitsune World: a walkable country built from the Kitsune stories. Talk to the residents, relight the Nine Lanterns,
 // fish, collect foxfire, spend what you earn by reading, and decorate your house. Progress lives in kv "world".
-import { $, $$, esc, toast, coverHtml, today } from "../util.js";
+import { $, $$, esc, toast, coverHtml, today, keepTabIn } from "../util.js";
 import { setCrumbs } from "../main.js";
-import { lib, kvGet, kvSet, kvFlush, getItem, coverSrc, settings, allProgress } from "../store.js";
+import { lib, kvGet, kvSet, kvFlush, getItem, coverSrc, settings, allProgress, saveSettings } from "../store.js";
 import { inkWeather, tailStatus, loadMarginaliaGhosts, addRumour, activeRumour, TAX_UPGRADES, taxDue } from "../world/living.js";
 import { createBookworm } from "../world/bookworm.js";
 import { createCivic } from "../world/civic.js";
@@ -111,7 +111,7 @@ const speciesRar = (sp) => petSpecies(sp)?.[2];
 
 const fresh = () => ({ v: 1, x: (SPAWN[0] + .5) * T, y: (SPAWN[1] + .5) * T, mon: 0, orbs: {}, met: {}, took: {}, done: {}, lit: {}, caught: 0, fish: {}, hats: [], hat: "", furn: {}, room: {}, visited: {}, mail: -1, bank: 0, read: 0, final: 0, time: "auto" });
 const ping = (n) => document.dispatchEvent(new CustomEvent("kitsune:" + n));
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = () => settings.a11y.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const orbCount = (s) => Object.keys(s.orbs).length;
 const litCount = (s) => LANTERNS.filter((l) => s.lit[l.id]).length + (s.final ? 1 : 0);
 const npcById = (id) => NPCS.find((n) => n[0] === id);
@@ -130,20 +130,35 @@ function objective(s) {
   return `${l.name}: ${bits.join(", ")}.`;
 }
 
+const STEP_DIRECTIONS = [
+  ["up", "north", "↑", 0, -1],
+  ["left", "west", "←", -1, 0],
+  ["down", "south", "↓", 0, 1],
+  ["right", "east", "→", 1, 0],
+];
+
 export async function render(view, _n, params = []) {
   setCrumbs([["Kitsune World", "world"]]);
-  view.innerHTML = `<div class="world" id="wd" tabindex="0" aria-label="Kitsune World game. Move with W A S D or the arrow keys. Press E to interact."><canvas id="wd-c"></canvas>
-    <div class="wd-hud"><div class="wd-stats"><span title="Mon"><b class="wd-coin"></b><strong id="wd-mon">0</strong></span><span title="Foxfire"><b class="wd-orb"></b><strong id="wd-orbs">0</strong></span><span title="Lanterns"><b class="wd-lamp"></b><strong id="wd-lit">0</strong>/9</span></div><p id="wd-obj"></p><p id="wd-sq" hidden></p></div>
-    <div class="wd-btns"><button type="button" data-p="journal">Journal <kbd>J</kbd></button><button type="button" data-p="map">Map <kbd>M</kbd></button><button type="button" id="wd-bag">Bag <kbd>B</kbd></button><button type="button" id="wd-ride">Ride <kbd>R</kbd></button><button type="button" id="wd-nexus">Nexus</button><button type="button" id="wd-desert">Glass Desert</button><button type="button" id="wd-world2">World 2</button><button type="button" id="wd-world2b">World 2B</button><button type="button" id="wd-cyber">Cyber Monday</button><button type="button" id="wd-thanks">Thanksgiving</button><button type="button" id="wd-play">Activities <kbd>K</kbd></button><button type="button" id="wd-time">Time</button><button type="button" id="wd-full" aria-label="Full screen">⛶</button></div>
+  view.innerHTML = `<h1 class="feature-logo-heading world-brand"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/world.png" alt="Kitsune World"></h1><div class="world" id="wd" role="region" tabindex="0" aria-label="Kitsune World map" aria-describedby="wd-help"><canvas id="wd-c" aria-hidden="true"></canvas>
+    <p class="visually-hidden" id="wd-help">Use the arrow keys to move and Enter to interact. Tab to the map, location and activity controls.</p><div class="visually-hidden" id="wd-status" role="status" aria-atomic="true"></div>
+    <div class="wd-hud"><div class="wd-stats"><span title="Mon"><b class="wd-coin"></b><span class="visually-hidden">Mon: </span><strong id="wd-mon">0</strong></span><span title="Foxfire"><b class="wd-orb"></b><span class="visually-hidden">Foxfire: </span><strong id="wd-orbs">0</strong></span><span title="Lanterns"><b class="wd-lamp"></b><span class="visually-hidden">Lanterns: </span><strong id="wd-lit">0</strong>/9</span></div><p id="wd-obj"></p><p id="wd-sq" hidden></p></div>
+    <div class="wd-btns"><button type="button" data-p="journal"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/journal.png" alt="">Journal <kbd>J</kbd></button><button type="button" data-p="map"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Map <kbd>M</kbd></button><button type="button" id="wd-location"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Location</button><button type="button" id="wd-bag"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/satchel.png" alt="">Bag <kbd>B</kbd></button><button type="button" id="wd-ride"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/lantern.png" alt="">Ride <kbd>R</kbd></button><details class="wd-travel"><summary>Travel</summary><div class="wd-destinations"><button type="button" id="wd-nexus">Nexus</button><button type="button" id="wd-desert">Glass Desert</button><button type="button" id="wd-world2">World 2</button><button type="button" id="wd-world2b">World 2B</button><button type="button" id="wd-cyber">Cyber Monday</button><button type="button" id="wd-thanks">Thanksgiving</button></div></details><button type="button" id="wd-play"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/arcade.png" alt="">Activities <kbd>K</kbd></button><button type="button" id="wd-time">Time</button><button type="button" id="wd-full" aria-label="Full screen">⛶</button></div>
     <canvas id="wd-mini" width="240" height="180" aria-hidden="true"></canvas><div class="wd-banner" id="wd-banner" hidden></div><button type="button" class="wd-prompt" id="wd-prompt" hidden></button>
+    <div class="wd-steps" id="wd-steps" role="group" aria-label="World step controls" hidden>
+      ${STEP_DIRECTIONS.map(([key, direction, arrow]) => `<button class="btn" type="button" data-step="${key}" aria-label="Step ${direction}">${arrow}</button>`).join("")}
+    </div>
     <div class="wd-pad" id="wd-pad" aria-hidden="true"><i></i></div><button type="button" class="wd-act" id="wd-act" aria-label="Interact">E</button>
-    <div class="wd-talk" id="wd-talk" hidden role="dialog" aria-live="polite"></div><div class="wd-panel" id="wd-panel" hidden role="dialog"></div><div class="wd-load" id="wd-load">Lighting the lamps…</div></div>`;
+    <div class="wd-talk" id="wd-talk" tabindex="-1" hidden role="dialog" aria-modal="true" aria-label="World conversation" aria-describedby="wd-dialogue"></div><div class="wd-panel" id="wd-panel" tabindex="-1" hidden role="dialog" aria-modal="true" aria-labelledby="wd-panel-title"></div><div class="wd-load" id="wd-load">Lighting the lamps…</div></div>`;
   const root = $("#wd", view), c = $("#wd-c", root), g = c.getContext("2d"), talkEl = $("#wd-talk", root), panelEl = $("#wd-panel", root), promptEl = $("#wd-prompt", root), bannerEl = $("#wd-banner", root);
+  const worldStatus = $("#wd-status", root), stepControls = $("#wd-steps", root);
   const [saved, cast, den, progMap, histRaw] = await Promise.all([kvGet("world", null), loadCast(), denState().catch(() => ({ level: 1, fur: ["amber", "Amber", "#e0782c"] })), allProgress().catch(() => ({})), kvGet("save-history", [])]);
   if (!root.isConnected) return;
-  await loadXmas().catch(() => {}); const winter = !!(isSeason() && xs()?.opts.on), s = { ...fresh(), ...(saved || {}) }, map = buildMap(), tiles = tileSprites(winter), fur = String(den.fur?.[2] || "#e0782c");
+  await loadXmas().catch(() => {});
+  if (!root.isConnected) return;
+  const winter = !!(isSeason() && xs()?.opts.on), s = { ...fresh(), ...(saved || {}) }, map = buildMap(), tiles = tileSprites(winter), fur = String(den.fur?.[2] || "#e0782c");
   const tailInfo = tailStatus(lib.items, progMap, s), tailsN = Math.max(tailInfo.tails, s.final ? 9 : 1), ink = inkWeather(lib.items);
   const marginalia = await loadMarginaliaGhosts(kvGet, lib.items, { x: s.x, y: s.y });
+  if (!root.isConnected) return;
   const saveHistory = Array.isArray(histRaw) ? histRaw : [];
   if (!saveHistory.some((h) => h.date === today())) { saveHistory.push({ date: today(), fur, hat: s.hat || "", label: saveHistory.length ? today() : "1 Year Ago" }); if (saveHistory.length > 12) saveHistory.shift(); kvSet("save-history", saveHistory); }
   const isHalloween = new Date().getMonth() === 9 && new Date().getDate() === 31;
@@ -175,10 +190,11 @@ export async function render(view, _n, params = []) {
     if (!panelEl.hidden) closePanel();
     keys.clear();
     let closed = false, innerOff = null;
-    realm = { close() { closed = true; innerOff?.(); } };
+    const doorway = { close() { closed = true; innerOff?.(); } };
+    realm = doorway;
     try {
       const enter = await load();
-      if (closed || !alive) return;
+      if (closed || !alive || !root.isConnected) return;
       innerOff = enter({
         root,
         s,
@@ -190,6 +206,7 @@ export async function render(view, _n, params = []) {
         save,
         hud: () => { hud(); refreshPet(); },
         onLeave: () => {
+          if (closed || !alive || realm !== doorway) return;
           realm = null;
           if (location.hash === `#world/${slug}`) history.replaceState(null, "", "#world");
           root.focus({ preventScroll: true });
@@ -197,9 +214,12 @@ export async function render(view, _n, params = []) {
         },
       });
     } catch (err) {
+      if (!alive || realm !== doorway) return;
       console.error(err);
       realm = null;
-      toast(`Couldn't open the ${name} — try reloading.`);
+      root.focus({ preventScroll: true });
+      toast(`Couldn't open ${name}.`);
+      back?.();
     }
   }
   const enterReptile = (back) => enterPetHouse("reptilehouse", "Reptile House", async () => (await import("../world/reptilehouse.js")).enterReptileHouse, back);
@@ -244,7 +264,7 @@ export async function render(view, _n, params = []) {
   const gates = isKids() ? [] : GATES; if (gates.length) applyGates(map); s.realm ||= {}; let realm = null;
   const blockedTile = (x, y) => x < 0 || y < 0 || x >= W || y >= H || map.solid[y * W + x];
   const blocked = (x, y) => [[-9, 2], [9, 2], [-9, 13], [9, 13]].some(([a, b]) => blockedTile(Math.floor((x + a) / T), Math.floor((y + b) / T)));
-  if (blocked(s.x, s.y)) { s.x = (SPAWN[0] + .5) * T; s.y = (SPAWN[1] + .5) * T; }
+  if (!Number.isFinite(s.x) || !Number.isFinite(s.y) || blocked(s.x, s.y)) { s.x = (SPAWN[0] + .5) * T; s.y = (SPAWN[1] + .5) * T; }
   const realmPortrait = (n, ser) => {
     const d = (n?.cast && cast?.[`${ser}:${n.cast}`]) || n?.look || { c: "#3a3744", a: "#d8d2c4", st: 3, sk: 1, h: "#26222c", e: "#222", f: "casual" };
     return characterSvg(n?.cast || n?.name || "Resident", d, n?.mood || "calm").replace('width="100%" height="100%"', 'width="300" height="420"');
@@ -257,7 +277,7 @@ export async function render(view, _n, params = []) {
   const roundIds = () => { let h = 7; for (const c of s.win.day) h = (h * 31 + c.charCodeAt(0)) >>> 0; const out = []; for (let i = 0; out.length < 3 && i < 40; i++) { const id = NPCS[(h + i * 7) % NPCS.length][0]; if (!out.includes(id)) out.push(id); } return out; }, wantsGift = (id) => winter && roundIds().includes(id) && !s.win.round[id];
   const people = NPCS.map((n, i) => { const [x, y] = npcPos(n), d = cast["kitsune:" + n[1]] || n[8] || { c: "#6b6d78", a: "#e8dcc0", st: 2, sk: 1, h: "#3a2a20", e: "#222", f: "casual" }, svg = characterSvg(n[1], d, "calm"), img = new Image(); img.src = "data:image/svg+xml," + encodeURIComponent(svg.replace('width="100%" height="100%"', 'width="300" height="420"')); return { n, id: n[0], x: (x + .5) * T, y: (y + .5) * T, d, img, tw: i * 1.3, line: 0 }; });
   const save = () => kvSet("world", s), lamps = [...LANTERNS, FINAL_LANTERN].map((l) => ({ l, x: (l.x + .5) * T, y: (l.y + .5) * T }));
-  let wp = null, petImg = null, petKey = "", orbReach = 26; const refreshPet = () => { wp = winter ? activePet() : null; const st = wp ? petStage(petLevel(wp).level) : 0, k = wp ? wp.sp + st : ""; orbReach = winter && wp ? 26 + Math.min(20, petLevel(wp).level) * 1.5 : 26; if (k === petKey) return; petKey = k; petImg = wp ? svgPet(wp.sp, st) : null; }, svgPet = (sp, st) => { const i = new Image(); i.src = petUrl(sp, st, "happy"); return i; }; refreshPet(); let petX = s.x - 34, petY = s.y + 6;
+  let wp = null, petImg = null, petKey = "", orbReach = 26; const refreshPet = () => { const companion = activePet(); wp = winter || companion?.variant ? companion : null; const st = wp ? petStage(petLevel(wp).level) : 0, k = wp ? `${wp.sp}:${st}:${wp.variant || 0}` : ""; orbReach = winter && wp ? 26 + Math.min(20, petLevel(wp).level) * 1.5 : 26; if (k === petKey) return; petKey = k; petImg = wp ? svgPet(wp.sp, st, wp.variant) : null; }, svgPet = (sp, st, variant) => { const i = new Image(); i.src = petUrl(sp, st, "happy", "", variant); return i; }; refreshPet(); let petX = s.x - 34, petY = s.y + 6;
   const giftImg = new Image(); giftImg.src = "data:image/svg+xml," + encodeURIComponent(giftSvg().replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" '));
   const presents = winter ? map.orbs.filter((_, i) => i % 2 === 1).slice(0, 25) : [], TREE = { x: 64 * T, y: 47 * T }; s.gifts ||= {};
   let dir = "down", step = 0, moving = false, alive = true, raf = 0, last = performance.now(), cw = 0, ch = 0, zoom = 1, camX = 0, camY = 0, target = null, region = "", bannerT = 0, fishing = null, fireworks = 0, sparks = [], weather = [], joy = null, saveT = 0, miniT = 0;
@@ -292,15 +312,15 @@ export async function render(view, _n, params = []) {
   };
   function say(person, text, btns = []) {
     const special = btns.some((b) => b[2] === "gift" || b[2] === "q"), list = [...btns, ...(person && !special ? quests.btns(person) : []), ...(person && !special ? extras.talkBtns(person) : []), ...(person && !special && people.some((x) => x.id === person.id) ? [...(tale?.btns(person) || []), ...(life?.btns(person) || []), ["Duel at cards", () => enterCards(person.id)], ...aiChatBtn(person)] : []), ["Goodbye", closeTalk]];
-    talkEl.hidden = false; ping("blip");
-    talkEl.innerHTML = `${person ? `<div class="wd-face">${person.d ? characterSvg(person.n[1], person.d, /!/.test(text) ? "happy" : "calm") : person.img?.src ? `<img src="${esc(person.img.src)}" alt="">` : ""}</div>` : ""}<div class="wd-say">${person ? `<strong>${esc(person.n[2])}</strong>` : ""}<p>${esc(text)}</p><div class="wd-opts">${list.map(([l], i) => `<button class="btn${i === 0 && list.length > 1 ? " btn-accent" : ""}" type="button" data-o="${i}"><kbd>${i + 1}</kbd> ${esc(l)}</button>`).join("")}</div></div>`;
+    talkEl.hidden = false; keys.clear(); ping("blip");
+    talkEl.innerHTML = `${person ? `<div class="wd-face" aria-hidden="true">${person.d ? characterSvg(person.n[1], person.d, /!/.test(text) ? "happy" : "calm") : person.img?.src ? `<img src="${esc(person.img.src)}" alt="">` : ""}</div>` : ""}<div class="wd-say">${person ? `<strong>${esc(person.n[2])}</strong>` : ""}<p id="wd-dialogue">${esc(text)}</p><div class="wd-opts">${list.map(([l], i) => `<button class="btn${i === 0 && list.length > 1 ? " btn-accent" : ""}" type="button" data-o="${i}"><kbd>${i + 1}</kbd> ${esc(l)}</button>`).join("")}</div></div>`;
     $$("[data-o]", talkEl).forEach((b) => (b.onclick = () => list[+b.dataset.o][1]()));
     $("[data-o]", talkEl)?.focus({ preventScroll: true });
   }
   const storyBtns = (p) => { const e = ORIGINALS.find((o) => o.id === p.n[3]); return e ? [[`Read ${e.title}`, () => openStory(e, "read")], ["Play as visual novel", () => openStory(e, "vn")]] : []; };
   async function openStory(e, how) { s.read = 1; save(); kvFlush(); hud(); if (how === "vn") { location.hash = "vn/" + encodeURIComponent(e.id); return; } let it = getItem(e.id); if (!it) { await addOriginal(e); it = getItem(e.id); } if (it) openItem(it); else toast("That story couldn't be opened."); }
   function light(l) { if (l.need.pay) s.mon -= l.need.pay; s.lit[l.id] = 1; s.mon += 30; if (winter) earn(20, { bonus: false }); save(); hud(); ping("done"); burst(lamps.find((x) => x.l === l)); }
-  function burst(a, n = 34) { if (!a || calm()) return; for (let i = 0; i < n; i++) { const t = Math.random() * 6.28, v = 40 + Math.random() * 130; sparks.push({ x: a.x, y: a.y - 20, vx: Math.cos(t) * v, vy: Math.sin(t) * v, life: 1, c: ["#ffd27a", "#ff8a2a", "#fff", "#7fd0ff"][i % 4] }); } }
+  function burst(a, n = 34) { if (!a || calm() || settings.world?.worldEffects === "off") return; if (settings.world?.worldEffects === "reduced") n = Math.ceil(n * .3); for (let i = 0; i < n; i++) { const t = Math.random() * 6.28, v = 40 + Math.random() * 130; sparks.push({ x: a.x, y: a.y - 20, vx: Math.cos(t) * v, vy: Math.sin(t) * v, life: 1, c: ["#ffd27a", "#ff8a2a", "#fff", "#7fd0ff"][i % 4] }); } }
   function talk(p) {
     const id = p.id; if (!s.met[id]) { s.met[id] = 1; save(); }
     const fq = FAR_QUESTS.find((x) => x.who === id && !s.far.lit[x.id]);
@@ -333,22 +353,24 @@ export async function render(view, _n, params = []) {
   function goVillage() { s.x = (VILLAGE.cx + .5) * T; s.y = (VILLAGE.cy + 3.5) * T; petX = s.x - 34; petY = s.y + 6; save(); if (!panelEl.hidden) closePanel(); }
   // Activities redraw their panel after every move. Redrawing the one that's already open keeps the
   // player's scroll position and focused control; opening a different one starts fresh at the top.
+  let panelOpener = null;
   function panel(title, html, bind) {
+    if (panelEl.hidden) panelOpener = document.activeElement?.closest(".wd-btns button");
     const name = title.split(" · ")[0], again = !panelEl.hidden && panelEl.dataset.name === name;
     const top = again ? $(".wd-pbody", panelEl)?.scrollTop || 0 : 0;
     const held = again && panelEl.contains(document.activeElement) ? document.activeElement : null;
     stopEmbed(); closeTalk();
     const mark = !held ? "" : held.id ? `#${CSS.escape(held.id)}` : [...held.attributes].filter((a) => a.name.startsWith("data-") && a.name !== "data-refocus").map((a) => `[${a.name}="${CSS.escape(a.value)}"]`).join("");
-    panelEl.hidden = false; panelEl.dataset.name = name; ping("open");
-    panelEl.innerHTML = `<header><h2>${esc(title)}</h2><button class="btn" type="button" id="wd-x">Close <kbd>Esc</kbd></button></header><div class="wd-pbody">${html}</div>`;
+    panelEl.hidden = false; keys.clear(); panelEl.dataset.name = name; ping("open");
+    panelEl.innerHTML = `<header><h2 id="wd-panel-title">${esc(title)}</h2><button class="btn" type="button" id="wd-x">Close <kbd>Esc</kbd></button></header><div class="wd-pbody">${html}</div>`;
     $("#wd-x", panelEl).onclick = closePanel; bind?.(panelEl);
     // An activity can mark where the next move is with data-refocus.
     const back = (again && $(".wd-pbody [data-refocus]:not(:disabled)", panelEl)) || (mark ? $(`.wd-pbody ${mark}`, panelEl) : null);
     (back && !back.disabled ? back : $("#wd-x", panelEl)).focus({ preventScroll: true });
     if (top) $(".wd-pbody", panelEl).scrollTop = top;
   }
-  function closePanel() { stopEmbed(); refreshPet(); if (location.hash.startsWith("#world/xmas")) history.replaceState(null, "", "#world"); if (fishing) { cancelAnimationFrame(fishing.raf); fishing = null; } panelEl.hidden = true; panelEl.innerHTML = ""; ping("close"); root.focus({ preventScroll: true }); }
-  const tabsHtml = (tabs, on) => `<div class="chips">${tabs.map(([k, l]) => `<button class="chip${k === on ? " on" : ""}" type="button" data-t="${k}">${l}</button>`).join("")}</div>`;
+  function closePanel() { stopEmbed(); refreshPet(); if (location.hash.startsWith("#world/xmas")) history.replaceState(null, "", "#world"); if (fishing) { cancelAnimationFrame(fishing.raf); fishing = null; } panelEl.hidden = true; panelEl.innerHTML = ""; ping("close"); (panelOpener?.isConnected ? panelOpener : root).focus({ preventScroll: true }); panelOpener = null; }
+  const tabsHtml = (tabs, on) => `<div class="chips">${tabs.map(([k, l]) => `<button class="chip${k === on ? " on" : ""}" type="button" aria-pressed="${k === on}" data-t="${k}">${l}</button>`).join("")}</div>`;
   function journal(tab = "lanterns") {
     const tabs = [["lanterns", "Lanterns"], ["people", `Residents ${Object.keys(s.met).length}/${NPCS.length}`], ["fish", `Fish ${Object.keys(s.fish).length}/${FISH.length}`], ["far", `Far Beacons ${Object.keys(s.far.lit).length}/${FAR_QUESTS.length}`], ["quests", `Quests ${Object.keys(s.sq?.done || {}).length}/${QUESTS.length}`], ["bounties", `Bounties ${Object.keys(s.bounty.done).length}/${BOUNTIES.length}`], ["trials", `Trials ${trials.filter((q) => s.trials[q.id]?.medal).length}/${trials.length}`], ...(winter ? [["winter", "Winterfest"]] : []), ["help", "How to play"]];
     const body = tab === "lanterns" ? `<ol class="wd-list">${LANTERNS.map((l) => `<li class="${s.lit[l.id] ? "ok" : ""}"><strong>${esc(l.name)}</strong><span>${s.lit[l.id] ? "Lit" : s.took[l.id] ? "In progress" : `Keeper: ${esc(nameOf(l.who))}`}</span></li>`).join("")}<li class="${s.final ? "ok" : ""}"><strong>The Lantern Shrine</strong><span>${s.final ? "Lit" : "Last of all"}</span></li></ol>${s.mail >= 0 ? `<p class="muted">Mail round: ${s.mail >= MAIL.length ? "finished" : `${s.mail}/${MAIL.length}, next is ${esc(nameOf(MAIL[s.mail][0]))}`}.</p>` : ""}`
@@ -362,9 +384,36 @@ export async function render(view, _n, params = []) {
       : `<ul class="wd-help"><li><b>Move</b> W A S D, arrows or the on-screen pad. Hold Shift to run.</li><li><b>Interact</b> E or Space: talk, enter, fish at the water's edge.</li><li><b>Earn mon</b> from foxfire, fish, mail and quests. Reading earns the most: cash it in at Foxfire Goods.</li>${winter ? `<li><b>Winterfest</b> X opens the event anywhere. Its village is east of Hollow Pine. T throws a snowball and P builds a snowman.</li>` : ""}${gates.length ? `<li><b>Book realms</b> The Blackwood Gate is south of the road to Haru's Studio. The Seam and the Wrong Wall are on the road west to Brask.</li>` : ""}<li><b>Explore</b> Walk over glinting things to forage. Press E to catch critters and open chests. B opens your bag, recipes, friends, bounties and achievements.</li><li><b>Foxhold</b> Your own town, through the red gate just southwest of your house.</li><li><b>Far Lands</b> Roads run east from Oz and south from Saltwick and Platform Zero. R rides your cart.</li><li><b>Farm</b> The plot beside your house. Stand on it and press E to till, plant, water and harvest.</li><li><b>Treasure</b> G digs where you stand and tells you if you're getting warmer. Three new treasures every day.</li><li><b>Keys</b> J journal, M map, B bag, R ride, G dig, 1 to 9 pick a reply, Esc closes.</li></ul>`;
     panel("Journal", tabsHtml(tabs, tab) + body, (p) => { $$("[data-t]", p).forEach((b) => (b.onclick = () => journal(b.dataset.t))); $$("[data-track]", p).forEach((b) => (b.onclick = () => { quests.setTrack(b.dataset.track); journal("quests"); })); $$("[data-who]", p).forEach((b) => (b.onclick = () => { const x = people.find((q) => q.id === b.dataset.who); closePanel(); say(x, x.n[7][0], storyBtns(x)); })); });
   }
+  const locationName = () => {
+    const key = regKey(Math.floor(s.x / T), Math.floor(s.y / T));
+    return REGS[key]?.[0] || key;
+  };
+  function locationPanel() {
+    const nearby = findTarget();
+    const location = locationName();
+    const closest = Object.entries(REGS)
+      .filter(([key, region]) => s.visited[key] && region[0] !== location)
+      .map(([, [name, x, y]]) => {
+        const dx = x - s.x / T, dy = y - s.y / T;
+        const angle = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
+        const direction = ["east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"][(angle + 8) % 8];
+        return { name, direction, distance: Math.round(Math.hypot(dx, dy)) };
+      })
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, 5);
+    panel("Your location", `<p>You are in <strong>${esc(location)}</strong>. Map coordinates ${Math.floor(s.x / T)} east, ${Math.floor(s.y / T)} south.</p>
+      <p>${nearby ? "Nearby action: " + esc(nearby.label) : "No action within reach."}</p>
+      <h3>Nearby visited places</h3>
+      ${closest.length ? `<ul class="wd-list">${closest.map(({ name, direction, distance }) => `<li><strong>${esc(name)}</strong><span>${distance} tiles ${direction}</span></li>`).join("")}</ul>` : "<p>Visited places will appear as you explore.</p>"}
+      ${nearby ? `<button class="btn btn-accent" type="button" id="wd-location-action">${esc(nearby.label)}</button>` : ""}
+      <button class="btn" type="button" id="wd-location-map">Open map and fast travel</button>`, (p) => {
+      $("#wd-location-map", p).onclick = bigMap;
+      if (nearby) $("#wd-location-action", p).onclick = () => { closePanel(); nearby.go(); };
+    });
+  }
   function bigMap() {
     const here = regKey(Math.floor(s.x / T), Math.floor(s.y / T));
-    panel("Map", `<div class="wd-bigmap"><img src="${miniUrl()}" alt="Map of the country">${Object.entries(REGS).map(([k, r]) => `<span style="left:${(r[1] / W) * 100}%;top:${(r[2] / H) * 100}%" class="${s.visited[k] ? "seen" : ""}">${s.visited[k] ? esc(r[0]) : "?"}</span>`).join("")}<i style="left:${(s.x / T / W) * 100}%;top:${(s.y / T / H) * 100}%"></i></div><p class="muted">Fast travel to anywhere you've been.</p><div class="chips">${Object.entries(REGS).filter(([k]) => s.visited[k] && k !== here).map(([k, r]) => `<button class="chip" type="button" data-go="${k}">${esc(r[0])}</button>`).join("") || `<span class="muted">Explore to unlock.</span>`}</div>`, (p) => $$("[data-go]", p).forEach((b) => (b.onclick = () => { const r = REGS[b.dataset.go]; let best = null, d = 1e9; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (map.reach[y * W + x] && !blocked((x + .5) * T, (y + .5) * T)) { const q = (x - r[1]) ** 2 + (y - r[2]) ** 2; if (q < d) { d = q; best = [x, y]; } } if (best) { s.x = (best[0] + .5) * T; s.y = (best[1] + .5) * T; save(); } closePanel(); })));
+    panel("Map", `<p>Current location: <strong>${esc(locationName())}</strong></p><div class="wd-bigmap" aria-hidden="true"><img src="${miniUrl()}" alt="Map of the country">${Object.entries(REGS).map(([k, r]) => `<span style="left:${(r[1] / W) * 100}%;top:${(r[2] / H) * 100}%" class="${s.visited[k] ? "seen" : ""}">${s.visited[k] ? esc(r[0]) : "?"}</span>`).join("")}<i style="left:${(s.x / T / W) * 100}%;top:${(s.y / T / H) * 100}%"></i></div><p class="muted">Fast travel to anywhere you've been.</p><div class="chips">${Object.entries(REGS).filter(([k]) => s.visited[k] && k !== here).map(([k, r]) => `<button class="chip" type="button" data-go="${k}">${esc(r[0])}</button>`).join("") || `<span class="muted">Explore to unlock.</span>`}</div>`, (p) => $$("[data-go]", p).forEach((b) => (b.onclick = () => { const r = REGS[b.dataset.go]; let best = null, d = 1e9; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (map.reach[y * W + x] && !blocked((x + .5) * T, (y + .5) * T)) { const q = (x - r[1]) ** 2 + (y - r[2]) ** 2; if (q < d) { d = q; best = [x, y]; } } if (best) { s.x = (best[0] + .5) * T; s.y = (best[1] + .5) * T; save(); } closePanel(); })));
   }
   async function shop(tab = "hats") {
     const st = await kvGet("stats", { days: {}, finished: [] }), pages = Object.values(st.days || {}).reduce((a, d) => a + (d.pages || 0), 0), earned = Math.floor(pages / 5) + (st.finished || []).length * 40, due = Math.max(0, earned - s.bank);
@@ -394,7 +443,18 @@ export async function render(view, _n, params = []) {
     panel("The Great Shelf", list.length ? `<p class="muted">Everything in your library lives here.</p><div class="wd-shelf">${list.map((i) => `<button type="button" data-open="${esc(i.id)}" title="${esc(i.title)}">${coverHtml(coverSrc(i), i.title)}</button>`).join("")}</div>` : `<p class="muted">The shelves are bare. Add something to your library and it appears here.</p>`, (p) => $$("[data-open]", p).forEach((b) => (b.onclick = () => { save(); kvFlush(); const it = getItem(b.dataset.open); if (it) openItem(it); })));
   }
   const trialRec = (id) => (s.trials[id] ||= { best: 0, medal: 0, day: "", plays: 0 });
-  const loadMod = async (box, p) => { try { return await p; } catch { box.remove(); realm = null; toast("Couldn't load that area."); return null; } };
+  function failArea(box, error) {
+    if (!alive || !box.isConnected) return;
+    console.error(error);
+    box.remove();
+    realm = null;
+    root.focus({ preventScroll: true });
+    toast("Couldn't load that area.");
+  }
+  const loadMod = async (box, pending) => {
+    try { return await pending; }
+    catch (error) { failArea(box, error); return null; }
+  };
   async function enterCards(foe) {
     if (realm) return; closeTalk(); if (!panelEl.hidden) closePanel(); keys.clear(); const box = document.createElement("div"); box.className = "rm rm-cards"; root.appendChild(box); realm = { close() { try { off?.(); } catch {} box.remove(); } }; let off = null; const D = await loadMod(box, import("../world/duel.js")); if (!D) return; try { registerCards((await plusState()).cards); } catch {} if (!alive || !box.isConnected) return;
     const leave = () => { try { off?.(); } catch {} box.remove(); realm = null; save(); kvFlush(); hud(); root.focus({ preventScroll: true }); };
@@ -405,8 +465,10 @@ export async function render(view, _n, params = []) {
     const box = document.createElement("div"); box.className = "rm " + cls; root.appendChild(box); let off = null; realm = { close() { try { off?.(); } catch {} box.remove(); } };
     const M = await loadMod(box, load()); if (!M || !alive || !box.isConnected) return;
     const leave = () => { try { off?.(); } catch {} box.remove(); realm = null; save(); kvFlush(); hud(); onLeave?.(); root.focus({ preventScroll: true }); };
-    off = M[fn](box, { state: s, people, ping, save, leave, drawFox, fur, tails: s.final ? 9 : tailsN, mon: () => s.mon, addMon: (n) => { s.mon += n; save(); hud(); }, giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); }, giveFurn: (f) => { s.furn[f] = (s.furn[f] || 0) + 1; save(); } });
-    root.__game[key] = box;
+    try {
+      off = M[fn](box, { state: s, people, ping, save, leave, drawFox, fur, tails: s.final ? 9 : tailsN, mon: () => s.mon, addMon: (n) => { s.mon += n; save(); hud(); }, giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); }, giveFurn: (f) => { s.furn[f] = (s.furn[f] || 0) + 1; save(); } });
+      root.__game[key] = box;
+    } catch (error) { failArea(box, error); }
   }
   const enterBay = () => mountArea("rm-bay", () => import("../world/bay.js"), "mountBay", "bay");
   const enterSky = () => mountArea("rm-bay rm-sky", () => import("../world/sky.js"), "mountSky", "sky");
@@ -422,8 +484,8 @@ export async function render(view, _n, params = []) {
     off = M.mountTide(box, { hearts: tale.hearts(), ping, drawFox, fur, tails: s.final ? 9 : tailsN, hat: s.hat, leave: (won) => { box.remove(); realm = null; save(); kvFlush(); hud(); root.focus({ preventScroll: true }); tale.finaleResult(won); } }); root.__game.tide = box;
   }
   async function enterTrial(t) {
-    if (realm) return; closeTalk(); if (!panelEl.hidden) closePanel(); keys.clear(); const box = document.createElement("div"); box.className = "rm rm-trial"; root.appendChild(box); realm = { close() { box.remove(); } }; const mods = await loadMod(box, Promise.all([import("../world/trials.js"), import("../world/rpg.js")])); if (!mods || !alive || !box.isConnected) return; const [M, RP] = mods; s.rpg ||= { weapon: "claws", owned: ["claws"], perks: {}, level: 1, xp: 0, points: 0, flasks: 3, kills: 0 }; s.rpg.forged ||= {};
-    const wName = () => RP.WEAPONS[s.rpg.weapon || "claws"]?.[0] || "Fox claws", forgeCost = () => { const n = s.rpg.forged[s.rpg.weapon || "claws"] || 0; return { n, ob: 1 + n, mon: 40 + n * 50 }; }; let off = null; const leave = () => { try { off?.(); } catch {} box.remove(); realm = null; hud(); root.focus({ preventScroll: true }); };
+    if (realm) return; closeTalk(); if (!panelEl.hidden) closePanel(); keys.clear(); const box = document.createElement("div"); box.className = "rm rm-trial"; root.appendChild(box); let off = null; realm = { close() { off?.(); box.remove(); } }; const mods = await loadMod(box, Promise.all([import("../world/trials.js"), import("../world/rpg.js")])); if (!mods || !alive || !box.isConnected) return; const [M, RP] = mods; s.rpg ||= { weapon: "claws", owned: ["claws"], perks: {}, level: 1, xp: 0, points: 0, flasks: 3, kills: 0 }; s.rpg.forged ||= {};
+    const wName = () => RP.WEAPONS[s.rpg.weapon || "claws"]?.[0] || "Fox claws", forgeCost = () => { const n = s.rpg.forged[s.rpg.weapon || "claws"] || 0; return { n, ob: 1 + n, mon: 40 + n * 50 }; }; const leave = () => { try { off?.(); } catch {} box.remove(); realm = null; hud(); root.focus({ preventScroll: true }); };
     off = M.mountTrial(box, t, { ping, leave, record: trialRec, note: (x) => { if (x.id !== "forge") return ""; const f = forgeCost(); return f.n >= 5 ? `${wName()} is fully forged.` : `Bronze or better upgrades ${wName()} to +${f.n + 1}. Costs ${f.ob} Obsidian and ${f.mon} mon, only if you succeed. You have ${extras.state.bag.obsidian || 0} Obsidian and ${s.mon} mon.`; }, finish: (x, n) => { const r = trialRec(x.id), day = new Date().toDateString(); if (r.day !== day) { r.day = day; r.plays = 0; } const medal = medalFor(x, n), isNew = medal > r.medal, wasGoldAll = trials.every((q) => trialRec(q.id).medal === 3); r.best = Math.max(r.best, n); let pay = 0; if (isNew) { for (let m = r.medal + 1; m <= medal; m++) pay += [0, 60, 120, 250][m]; r.medal = medal; } if (r.plays < 3 && n > 0) { r.plays++; pay += 8 + medal * 10; } s.mon += pay; if (pay && winter) earn(Math.round(pay / 4), { bonus: false }); const p = activePet(); if (p && medal) p.xp += medal * 3; let text = pay ? `+${pay} mon` : n ? "Rewards for today are used up. Medals still count." : "No score that time. Have another go."; if (x.id === "forge" && medal) { const f = forgeCost(), w = s.rpg.weapon || "claws"; if (f.n >= 5) text += ". This weapon is already fully forged."; else if ((extras.state.bag.obsidian || 0) >= f.ob && s.mon >= f.mon) { extras.state.bag.obsidian -= f.ob; s.mon -= f.mon; s.rpg.forged[w] = f.n + 1; text += `. Ignis hands back ${wName()} +${f.n + 1}.`; } else text += `. You'd need ${f.ob} Obsidian and ${f.mon} mon to keep the upgrade.`; } if (!wasGoldAll && trials.every((q) => trialRec(q.id).medal === 3)) { s.mon += 1000; if (!s.hats.includes("champion")) s.hats.push("champion"); s.hat = "champion"; text += " All eight Gold! The Champion's laurel is yours, plus 1000 mon."; } save(); hud(); ping(medal ? "done" : "blip"); return { medal, isNew, text }; } }); realm = { close() { try { off?.(); } catch {} box.remove(); } }; root.__game.trial = box;
   }
   const digSpots = () => { if (s.dig.day !== today()) { s.dig.day = today(); s.dig.found = {}; } const open = (digOpen ||= (() => { const road = new Set([TILE.path, TILE.brick, TILE.plaza, TILE.market, TILE.bridge, TILE.rail]), l = []; for (let i = 0; i < W * H; i++) if (map.reach[i] && !map.solid[i] && !road.has(map.g[i])) l.push(i); return l; })()); let h = 11; for (const c of s.dig.day) h = (h * 31 + c.charCodeAt(0)) >>> 0; return [0, 1, 2].map((n) => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + n + 7) >>> 0; const i = open[h % open.length], x = i % W, y = (i - x) / W; return { n, x, y, region: regionAt(x, y) }; }); };
@@ -434,12 +496,59 @@ export async function render(view, _n, params = []) {
     const dx = q.x - tx, dy = q.y - ty, way = (Math.abs(dy) > Math.abs(dx) * .45 ? (dy < 0 ? "north" : "south") : "") + (Math.abs(dx) > Math.abs(dy) * .45 ? (dx < 0 ? "west" : "east") : ""), heat = d > 60 ? "Freezing" : d > 30 ? "Cold" : d > 14 ? "Warm" : d > 5 ? "Hot" : "Burning hot"; toast(d > 30 ? `${heat}. Your map points ${way}, toward ${REGIONS[q.region][0]}.` : `${heat}. Dig further ${way}.`);
   }
   async function enterFoxhold() {
-    if (realm) return; closeTalk(); if (!panelEl.hidden) closePanel(); keys.clear(); const box = document.createElement("div"); box.className = "rm rm-town"; root.appendChild(box); realm = { close() { box.remove(); } }; const M = await loadMod(box, import("./town.js")); if (!M || !alive || !box.isConnected) return; refreshPet();
-    let off = null; import("../plus/audio.js").then((a) => a.playTownTheme()).catch(() => {}); const leave = () => { import("../plus/audio.js").then((a) => { if (a.audioDebug.R.song?.isSeq) a.stopAll(); }).catch(() => {}); try { off?.(); } catch {} box.remove(); realm = null; hud(); if (location.hash.startsWith("#world/town")) history.replaceState(null, "", "#world"); root.focus({ preventScroll: true }); };
-    off = await M.mountTown(box, { met: s.met, people, fur, tails: s.final ? 9 : tailsN, hat: s.hat, petImg, addMon: (n) => { s.mon += n; save(); hud(); }, onLeave: leave }); if (!alive) { off?.(); return; } realm = { close() { try { off?.(); } catch {} box.remove(); } }; root.__game.town = box;
+    if (realm) return;
+    closeTalk();
+    if (!panelEl.hidden) closePanel();
+    keys.clear();
+    const box = document.createElement("div");
+    box.className = "rm rm-town";
+    root.appendChild(box);
+    let off, stopTheme;
+    const close = () => {
+      try { off?.(); } finally { stopTheme?.(); box.remove(); }
+    };
+    realm = { close };
+    const current = () => alive && box.isConnected;
+    const town = await loadMod(box, import("./town.js"));
+    if (!town || !current()) return;
+    refreshPet();
+    const leave = () => {
+      if (!current()) return;
+      close();
+      realm = null;
+      hud();
+      if (location.hash.startsWith("#world/town")) history.replaceState(null, "", "#world");
+      root.focus({ preventScroll: true });
+    };
+    try {
+      off = await town.mountTown(box, {
+        met: s.met, people, fur, tails: s.final ? 9 : tailsN, hat: s.hat, petImg,
+        addMon: (n) => { s.mon += n; save(); hud(); }, onLeave: leave,
+      });
+    } catch (error) { failArea(box, error); return; }
+    if (!current()) { off?.(); return; }
+    root.__game.town = box;
+    import("../plus/audio.js").then((audio) => audio.playTownTheme(current)).then((stop) => {
+      if (current()) stopTheme = stop;
+      else stop?.();
+    }).catch(() => {});
   }
   async function enterRealm(id) {
-    if (realm) return; closeTalk(); if (!panelEl.hidden) closePanel(); const [{ openRealm }, O] = await Promise.all([import("../world/realm.js"), import("../originals.js")]); if (!alive || realm) return;
+    if (realm) return;
+    closeTalk();
+    if (!panelEl.hidden) closePanel();
+    let mods;
+    try { mods = await Promise.all([import("../world/realm.js"), import("../originals.js")]); }
+    catch (error) {
+      if (alive && root.isConnected && !realm) {
+        console.error(error);
+        root.focus({ preventScroll: true });
+        toast("Couldn't load that realm.");
+      }
+      return;
+    }
+    if (!alive || !root.isConnected || realm) return;
+    const [{ openRealm }, O] = mods;
     const series = O.SERIES.find((x) => x.id === id), findStory = (sid) => { for (const x of [series, ...O.SERIES]) { const hit = x?.items?.find((i) => i.id === sid); if (hit) return [x, hit]; } return [series, null]; }, entry = (sid) => findStory(sid)[1]; keys.clear(); s.realm[id] ||= {};
     realm = openRealm(root, id, { state: s.realm[id], cast, fur, tails: s.final ? 9 : tailsN, hat: s.hat, save, ping, toast, rpg: (s.rpg ||= {}), pet: (() => { refreshPet(); if (!wp || !petImg) return null; const lv = petLevel(wp).level, rar = { c: 1, r: 2, e: 3, l: 4 }[speciesRar(wp.sp)] || 1; return { name: wp.name, img: petImg, dmg: 1 + rar + Math.floor(lv / 3), role: { bunny: "heal", cat: "heal", spirit: "heal", ermine: "stun", fawn: "stun", ninefox: "stun", kit: "burn", gingerbread: "burn", penguin: "frost", yeti: "frost", dragon: "frost" }[wp.sp] || "hit" }; })(), onStair: (n, rs) => { const day = today(); if (rs.payDay !== day) { rs.payDay = day; rs.paid = 0; } const pay = rs.paid < 3 ? 15 * n + n * n * 2 : 0; if (pay) rs.paid++; s.mon += pay; if (pay && winter) earn(Math.round(pay / 5), { bonus: false }); save(); hud(); toast(`Stair run over: ${n} ${n === 1 ? "floor" : "floors"} cleared.${pay ? ` +${pay} mon` : " Daily rewards used up."}`); }, onBounty: (bid) => { const b = BOUNTIES.find((q) => q.id === bid), day = today(), first = !s.bounty.done[bid], paid = s.bounty.day[bid] === day, pay = first ? 140 + b.lv * 70 : paid ? 0 : 40 + b.lv * 14; s.bounty.done[bid] = (s.bounty.done[bid] || 0) + 1; s.bounty.day[bid] = day; s.mon += pay; if (pay && winter) earn(Math.round(pay / 4), { bonus: false }); let extra = ""; if (BOUNTIES.every((q) => s.bounty.done[q.id]) && !s.hats.includes("hunter")) { s.hats.push("hunter"); s.hat = "hunter"; s.mon += 800; extra = " All twelve hunted! The Bounty Hunter's hat is yours, plus 800 mon."; } save(); hud(); ping("done"); toast(`${b.name} is down!${pay ? ` +${pay} mon.` : " Already paid today."}${extra}`); }, trophy: (hat, furn) => { if (!s.hats.includes(hat)) s.hats.push(hat); s.furn[furn] = (s.furn[furn] || 0) + 1; s.mon += 300; if (winter) earn(100, { bonus: false }); save(); hud(); }, reward: (n) => { s.mon += n; if (winter) earn(Math.round(n / 3), { bonus: false }); save(); hud(); }, title: (sid) => entry(sid)?.title || "", close: () => { realm = null; hud(); root.focus({ preventScroll: true }); if (/^#world\/(blackwood2?|incarnate|backrooms)/.test(location.hash)) history.replaceState(null, "", "#world"); }, openStory: async (sid) => { const [ser, e] = findStory(sid); if (!e) return; save(); kvFlush(); try { openItem(await O.addSeriesItem(ser, e)); } catch (err) { toast(err.message); } } });
     root.__game.realm = realm;
@@ -473,19 +582,99 @@ export async function render(view, _n, params = []) {
   }
 
   function fishGame(zone) {
-    const pool = FISH.filter((f) => f[2] === "any" || f[2] === zone), total = pool.reduce((a, f) => a + 1 / f[3], 0); let r = Math.random() * total, fish = pool[0]; for (const f of pool) { r -= 1 / f[3]; if (r <= 0) { fish = f; break; } }
-    panel("Fishing", `<div class="wd-fishing"><p id="wf-msg">The line is in the water. Wait for a bite…</p><div class="wf-bar" hidden><i id="wf-zone"></i><b id="wf-mark"></b></div><button class="btn btn-accent" type="button" id="wf-go"><kbd>E</kbd> Waiting…</button></div>`, (p) => {
-      const msg = $("#wf-msg", p), bar = $(".wf-bar", p), zoneEl = $("#wf-zone", p), mark = $("#wf-mark", p), go = $("#wf-go", p), F = fishing = { phase: "wait", raf: 0, t0: performance.now(), biteAt: 900 + Math.random() * 2600 }; const width = Math.min(.8, fish[4] * (square?.fishMul() || 1) * (1 + nexusStats(s).fish / 100) * (s.luck > 0 ? (s.luck--, toast("Lucky ripple! An easier catch."), 1.6) : 1)), left = .1 + Math.random() * (.8 - width); let pos = 0;
-      const again = () => { go.textContent = "Cast again"; go.onclick = () => fishGame(zone); F.phase = "over"; };
-      const hit = () => {
-        if (F.phase === "wait") { msg.textContent = "Too soon. You scared it off."; ping("blip"); again(); }
-        else if (F.phase === "bite") { F.phase = "reel"; bar.hidden = false; zoneEl.style.left = left * 100 + "%"; zoneEl.style.width = width * 100 + "%"; msg.textContent = "Stop the marker in the gold!"; go.innerHTML = "<kbd>E</kbd> Reel in"; F.t0 = performance.now(); }
-        else if (F.phase === "reel") { if (pos >= left && pos <= left + width) { s.caught++; s.fish[fish[0]] = (s.fish[fish[0]] || 0) + 1; s.mon += fish[3]; save(); hud(); ping("done"); document.dispatchEvent(new CustomEvent("kitsune:world", { detail: { k: "fish" } })); msg.innerHTML = `You caught: <strong>${esc(fish[1])}</strong> (+${fish[3]} mon)`; } else { ping("blip"); msg.textContent = "It got away."; } again(); }
-        else if (F.phase === "over") go.click();
+    const pool = FISH.filter((fish) => fish[2] === "any" || fish[2] === zone);
+    let roll = Math.random() * pool.reduce((total, fish) => total + 1 / fish[3], 0);
+    const fish = pool.find((entry) => (roll -= 1 / entry[3]) <= 0) || pool[0];
+    const untimed = settings.a11y.untimedFishing;
+
+    panel("Fishing", `<div class="wd-fishing">
+      <p id="wf-msg" role="status" aria-atomic="true">The line is in the water. Wait for a bite…</p>
+      <div class="wf-bar" aria-hidden="true" hidden><i id="wf-zone"></i><b id="wf-mark"></b></div>
+      <button class="btn btn-accent" type="button" id="wf-go" data-refocus aria-disabled="${!!untimed}">Waiting…</button>
+      <label class="check"><input type="checkbox" id="wf-untimed" ${untimed ? "checked" : ""}> Untimed fishing</label>
+      <p class="muted">${untimed ? "When a fish bites, reel it in at your own pace." : "Strike when a fish bites, then stop the marker in the highlighted zone."}</p>
+    </div>`, (p) => {
+      const msg = $("#wf-msg", p), bar = $(".wf-bar", p), zoneEl = $("#wf-zone", p);
+      const mark = $("#wf-mark", p), go = $("#wf-go", p), mode = $("#wf-untimed", p);
+      if (fishing) cancelAnimationFrame(fishing.raf);
+      const cast = fishing = { phase: "wait", raf: 0, t0: performance.now(), biteAt: 900 + Math.random() * 2600 };
+      let width = 0, left = 0, position = 0;
+      const finish = () => {
+        cast.phase = "over";
+        go.textContent = "Cast again";
       };
-      F.hit = hit; go.onclick = hit;
-      const tick = (now) => { if (fishing !== F || F.phase === "over") return; if (F.phase === "wait" && now - F.t0 > F.biteAt) { F.phase = "bite"; F.t0 = now; msg.textContent = "A bite! Quick!"; go.innerHTML = "<kbd>E</kbd> Strike!"; ping("choice"); } else if (F.phase === "bite" && now - F.t0 > 1400) { msg.textContent = "It stole the bait."; again(); return; } else if (F.phase === "reel") { pos = (Math.sin((now - F.t0) / (260 + width * 900) - 1.57) + 1) / 2; mark.style.left = pos * 100 + "%"; } F.raf = requestAnimationFrame(tick); };
-      F.raf = requestAnimationFrame(tick);
+      const catchFish = () => {
+        s.caught++;
+        s.fish[fish[0]] = (s.fish[fish[0]] || 0) + 1;
+        s.mon += fish[3];
+        save();
+        hud();
+        ping("done");
+        document.dispatchEvent(new CustomEvent("kitsune:world", { detail: { k: "fish" } }));
+        msg.innerHTML = `You caught <strong>${esc(fish[1])}</strong> and earned ${fish[3]} mon.`;
+        finish();
+      };
+      const hit = () => {
+        if (cast.phase === "over") return fishGame(zone);
+        if (cast.phase === "wait") {
+          if (untimed) return;
+          msg.textContent = "Too soon. You scared it off.";
+          ping("blip");
+          finish();
+          return;
+        }
+        if (untimed) return catchFish();
+        if (cast.phase === "bite") {
+          const luck = s.luck > 0;
+          if (luck) {
+            s.luck--;
+            save();
+            toast("Lucky ripple! An easier catch.");
+          }
+          width = Math.min(.8, fish[4] * (square?.fishMul() || 1) * (1 + nexusStats(s).fish / 100) * (luck ? 1.6 : 1));
+          left = .1 + Math.random() * (.8 - width);
+          cast.phase = "reel";
+          cast.t0 = performance.now();
+          zoneEl.style.left = left * 100 + "%";
+          zoneEl.style.width = width * 100 + "%";
+          bar.hidden = false;
+          msg.textContent = "Stop the marker in the highlighted zone.";
+          go.textContent = "Reel in";
+          return;
+        }
+        if (position >= left && position <= left + width) return catchFish();
+        ping("blip");
+        msg.textContent = "It got away.";
+        finish();
+      };
+      go.onclick = cast.hit = hit;
+      mode.onchange = () => {
+        settings.a11y.untimedFishing = mode.checked;
+        saveSettings();
+        fishGame(zone);
+        $("#wf-untimed", p)?.focus({ preventScroll: true });
+      };
+      const tick = (now) => {
+        if (fishing !== cast || cast.phase === "over") return;
+        if (cast.phase === "wait" && now - cast.t0 > cast.biteAt) {
+          cast.phase = "bite";
+          cast.t0 = now;
+          msg.textContent = untimed ? "A fish bit. Reel in when you are ready." : "A bite! Strike now!";
+          go.textContent = untimed ? "Reel in" : "Strike";
+          go.removeAttribute("aria-disabled");
+          ping("choice");
+          if (untimed) return;
+        } else if (cast.phase === "bite" && now - cast.t0 > 1400) {
+          msg.textContent = "It stole the bait.";
+          finish();
+          return;
+        } else if (cast.phase === "reel") {
+          position = (Math.sin((now - cast.t0) / (260 + width * 900) - 1.57) + 1) / 2;
+          mark.style.left = position * 100 + "%";
+        }
+        cast.raf = requestAnimationFrame(tick);
+      };
+      cast.raf = requestAnimationFrame(tick);
     });
   }
 
@@ -505,7 +694,7 @@ export async function render(view, _n, params = []) {
     for (const t of trials) if (Math.hypot((t.x + .5) * T - s.x, (t.y + .9) * T - s.y) < 48) return { label: `Play ${t.name}`, go: () => enterTrial(t) };
     for (const d of delves) if (Math.hypot((d.x + .5) * T - s.x, (d.y + .9) * T - s.y) < 54) return { label: `Enter ${d.name}`, go: () => enterRealm(d.id) };
     const xt = extras?.target(); if (xt) return xt;
-    const nw = wildPets?.near(s.x, s.y); if (nw) return { label: `Catch Wild ${nw.sp[1]}`, go: () => wildPets.catchPet(nw) };
+    const nw = wildPets?.near(s.x, s.y); if (nw) return { label: `Catch Wild ${wildPets.name(nw)}`, go: () => wildPets.catchPet(nw) };
     { const md = meadowAt(); if (Math.hypot((md[0] + .5) * T - s.x, (md[1] + .5) * T - s.y) < 50) return { label: "Visit the migrating meadow", go: () => ozcity.meadowPage(true) }; }
     for (const p of gates) if (Math.hypot(p.cx * T - s.x, (p.cy + .6) * T - s.y) < 62) return { label: p.label, go: () => askGate(p) };
     if (winter) { for (const p of SPOTS) { const [a, b] = spotDoor(p); if (Math.hypot(a - s.x, b - s.y) < 48) return { label: p.label, go: () => eventPanel(p.tab) }; } if (Math.hypot(BR.x - s.x, BR.y - s.y) < 50) return { label: "Talk to Bracken", go: bracken }; for (const q of deer) if (!s.win.deer[q.id] && Math.hypot(q.x - s.x, q.y - s.y) < 48) return { label: `Rescue ${q.name}`, go: () => findDeer(q) }; if (Math.hypot(TREE.x - s.x, TREE.y + 20 - s.y) < 54) return { label: "Decorate the tree", go: () => eventPanel("tree") }; }
@@ -555,6 +744,17 @@ export async function render(view, _n, params = []) {
   const timeLabel = () => ({ auto: "Time: real", day: "Time: day", night: "Time: night" })[s.time];
   $("#wd-time", root).textContent = timeLabel(); $("#wd-time", root).onclick = () => { s.time = { auto: "day", day: "night", night: "auto" }[s.time]; $("#wd-time", root).textContent = timeLabel(); save(); root.focus({ preventScroll: true }); };
   $("#wd-full", root).onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen?.().catch(() => {}); root.focus({ preventScroll: true }); };
+  $("#wd-location", root).onclick = locationPanel;
+  const travelMenu = $(".wd-travel", root);
+  travelMenu.addEventListener("click", (event) => {
+    if (event.target.closest(".wd-destinations button")) {
+      travelMenu.open = false;
+      if (travelMenu.contains(document.activeElement)) root.focus({ preventScroll: true });
+    }
+  });
+  travelMenu.addEventListener("focusout", (event) => {
+    if (!travelMenu.contains(event.relatedTarget)) travelMenu.open = false;
+  });
   $$("[data-p]", root).forEach((b) => (b.onclick = () => (b.dataset.p === "map" ? bigMap() : journal())));
   let offBells = null; if (winter) { $(".wd-stats", root).insertAdjacentHTML("beforeend", `<span title="Snowbells"><b class="wd-bell"></b><strong id="wd-bells">0</strong></span>`); $("#wd-time", root).insertAdjacentHTML("beforebegin", `<button type="button" id="wd-event">Winterfest <kbd>X</kbd></button>`); $("#wd-event", root).onclick = () => eventPanel(); const bells = () => { const e = $("#wd-bells", root); if (e) e.textContent = Number(xs()?.bells ?? 0).toLocaleString(); }; bells(); offBells = onXmas(bells); if (XCore.worldLive) XCore.worldLive.fn = (kind, id) => { if (kind === "worldhat") { if (!s.hats.includes(id)) s.hats.push(id); } else s.furn[id] = (s.furn[id] || 0) + 1; save(); }; }
   promptEl.onclick = act; $("#wd-act", root).onclick = act;
@@ -628,7 +828,28 @@ export async function render(view, _n, params = []) {
   canalLock = createCanalLock({ s, panel, toast, ping, save, hud, addRenown: (n) => tale.addRenown(n), giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); }, giveFurn: (f) => { s.furn[f] = (s.furn[f] || 0) + 1; save(); } });
   stainedGlass = createStainedGlass({ s, panel, toast, ping, save, hud, addRenown: (n) => tale.addRenown(n), giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); }, giveFurn: (f) => { s.furn[f] = (s.furn[f] || 0) + 1; save(); } });
   badges = createBadges({ s, panel, toast, ping, save, hud, addRenown: (n) => tale.addRenown(n) });
-  const plusOverlay = async (cls, mount) => { if (realm) return; closeTalk(); if (!panelEl.hidden) closePanel(); keys.clear(); const box = document.createElement("div"); box.className = "rm " + cls; root.appendChild(box); realm = { close() { box.remove(); } }; const leave = () => { box.remove(); realm = null; save(); hud(); root.focus({ preventScroll: true }); }; await mount(box, leave); root.__game.overlay = box; };
+  const plusOverlay = async (cls, mount) => {
+    if (realm) return;
+    closeTalk();
+    if (!panelEl.hidden) closePanel();
+    keys.clear();
+    const box = document.createElement("div");
+    box.className = "rm " + cls;
+    root.appendChild(box);
+    realm = { close() { box.remove(); } };
+    const leave = () => {
+      if (!alive || !box.isConnected) return;
+      box.remove();
+      realm = null;
+      save();
+      hud();
+      root.focus({ preventScroll: true });
+    };
+    try {
+      await mount(box, leave);
+      if (alive && box.isConnected) root.__game.overlay = box;
+    } catch (error) { failArea(box, error); }
+  };
   travel = createTravel({ s, map, W, H, T, TILE, REGIONS, root, toast, ping, save, hud, burst, calm, esc, panel, closePanel, setZoom: (k) => { zoomMul *= k; if (Math.abs(zoomMul - 1) < .01) zoomMul = 1; resize(); }, moved: () => { petX = s.x - 30; petY = s.y + 6; }, photo: () => plusW.photo() });
   plusW = createPlusWorld({ travel: () => travel, darkness, s, map, W, H, T, REGIONS, root, drawFox, fur, tails: s.final ? 9 : tailsN, toast, ping, save, hud, panel, closePanel, calm, overlay: plusOverlay, pause: (v) => { photoOn = v; keys.clear(); }, teleport: (x, y) => { s.x = x; s.y = y; petX = x - 30; petY = y + 6; save(); } });
   life = createLife({ travel: () => travel, drawFox, fur, tails: s.final ? 9 : tailsN, s, map, W, H, T, REGIONS, people, root, panel, closePanel, say, closeTalk, toast, ping, save, hud, burst, calm, esc, extras, overlay: plusOverlay, regionAt, FISH, darkness, realWeather, activePet, fireworks: () => { fireworks = 5; }, timeChanged: () => { $("#wd-time", root).textContent = timeLabel(); }, teleport: (x, y) => { s.x = x; s.y = y; petX = x - 30; petY = y + 6; save(); } });
@@ -646,9 +867,24 @@ export async function render(view, _n, params = []) {
   $("#wd-thanks", root).onclick = () => { location.hash = "thanksgiving"; };
   const onKey = (e) => {
     if (realm || photoOn) return;
-    if (!root.isConnected || e.metaKey || e.ctrlKey || e.altKey || document.querySelector(".modal") || e.target.matches?.("input,textarea,select")) return;
+    if (!root.isConnected || !root.contains(e.target) || e.isComposing || e.metaKey || e.ctrlKey || e.altKey || document.querySelector(".modal, #reader:not([hidden]), #book:not([hidden]), .pop")) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (k === "Tab") return;
+    if (k === "Tab") {
+      keepTabIn(e, !panelEl.hidden ? panelEl : !talkEl.hidden ? talkEl : null);
+      return;
+    }
+    if (travelMenu.open && travelMenu.contains(e.target)) {
+      if (k === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        travelMenu.open = false;
+        $("summary", travelMenu).focus();
+      }
+      return;
+    }
+    if (e.target.closest?.("input,textarea,select,[contenteditable]")) return;
+    if ((k === " " || k === "Enter") && e.target.closest?.("button, a[href], summary")) return;
+    if (k !== " " && k.length === 1 && settings.a11y.shortcuts === false) return;
     e.stopPropagation();
     if (derby.active && panelEl.hidden && derby.key(k, e)) return;
     if (siege.active && panelEl.hidden && siege.key(k, e)) return;
@@ -662,10 +898,41 @@ export async function render(view, _n, params = []) {
     if (k === "e" || k === " " || k === "Enter") { e.preventDefault(); if (!e.repeat) act(); }
     else if (k === "j") journal(); else if (k === "c") enterCards(); else if (k === "v") derby.board(); else if (k === "h") siege.board(); else if (k === "n") sea.log(); else if (k === "y") enterBay(); else if (k === "f") enterSky(); else if (k === "k") tale.hub(); else if (k === "l") events.log(); else if (k === "o") plusW.photo(); else if (k === "u") life.almanac(); else if (k === "i") square.hub(); else if (k === "z") agency.board(); else if (k === "q") apothecary.board(); else if (k === "m") bigMap(); else if (k === "x" && winter) eventPanel(); else if (k === "b") inventory.open(); else if (k === "r") { e.preventDefault(); if (!e.repeat) toggleRide(); } else if (k === "g") { e.preventDefault(); if (!e.repeat) digHere(); } else if (k === "t" && wplay) { e.preventDefault(); wplay.toss(); } else if (k === "p" && wplay) { e.preventDefault(); if (!e.repeat) wplay.snowman(); } else if (k === "1") apiary?.open(); else if (k === "2") aviary?.open(); else if (k === "3") loom?.open(); else if (k === "4") perfumery?.open(); else if (k === "5") hedgeMaze?.open(); else if (k === "6") bindery?.open(); else if (k === "7") openPuzzle("locksmith"); else if (k === "8") openPuzzle("mosaic"); else if (k === "9") openPuzzle("canallock"); else if (k === "0") openPuzzle("stainedglass");
   };
+  const clearOutside = (e) => { if (!root.contains(e.relatedTarget)) keys.clear(); };
+  root.addEventListener("focusout", clearOutside);
   const onUp = (e) => keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key), onBlur = () => keys.clear();
   document.addEventListener("keydown", onKey, true); document.addEventListener("keyup", onUp, true); addEventListener("blur", onBlur);
 
+  const canStep = () => !busy() && !photoOn && !derby.active && !siege.active && !sea.active && !travel?.active;
+  stepControls.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-step]");
+    if (!button || !canStep()) return;
+    const [facing, direction, , dx, dy] = STEP_DIRECTIONS.find(([key]) => key === button.dataset.step);
+    dir = facing;
+    const startX = s.x, startY = s.y;
+    // Check the path in small increments so a step stops at the same obstacles as walking.
+    for (let distance = 2; distance <= T; distance += 2) {
+      const x = startX + dx * distance, y = startY + dy * distance;
+      if (blocked(x, y)) break;
+      s.x = x;
+      s.y = y;
+    }
+    const moved = s.x !== startX || s.y !== startY;
+    if (moved) save();
+    const near = findTarget();
+    worldStatus.textContent = [
+      moved ? `Stepped ${direction}.` : `Facing ${direction}. Path blocked.`,
+      `${locationName()}. Coordinates ${Math.floor(s.x / T)} east, ${Math.floor(s.y / T)} south.`,
+      near?.label,
+    ].filter(Boolean).join(" ");
+  });
+
   function update(dt, now) {
+    const hideSteps = !settings.a11y.worldStepControls || !canStep();
+    if (stepControls.hidden !== hideSteps) {
+      stepControls.hidden = hideSteps;
+      root.classList.toggle("wd-with-steps", !hideSteps);
+    }
     let ax = 0, ay = 0; if (!busy() && !derby.locked()) { if (keys.has("a") || keys.has("ArrowLeft")) ax--; if (keys.has("d") || keys.has("ArrowRight")) ax++; if (keys.has("w") || keys.has("ArrowUp")) ay--; if (keys.has("s") || keys.has("ArrowDown")) ay++; if (joy && Math.hypot(joy.x, joy.y) > .18) { ax = joy.x; ay = joy.y; } }
     moving = !!(ax || ay);
     if (travel?.drives()) { if (!busy()) travel.drive(ax, ay, dt); if (moving) { dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down"; step += dt * 4; } }
@@ -688,9 +955,13 @@ export async function render(view, _n, params = []) {
     }
     const reg = regionAt(Math.floor(s.x / T), Math.floor(s.y / T)), rk = regKey(Math.floor(s.x / T), Math.floor(s.y / T)); if (rk !== region) { region = rk; if (!s.visited[rk]) { s.visited[rk] = 1; save(); } bannerEl.textContent = REGS[rk]?.[0] || rk; bannerEl.hidden = false; bannerT = now + 2600; } if (bannerT && now > bannerT) { bannerEl.hidden = true; bannerT = 0; }
     if (!busy()) { const nt = findTarget(); if (nt?.label !== target?.label) { promptEl.hidden = !nt; if (nt) promptEl.innerHTML = `<kbd>E</kbd> ${esc(nt.label)}`; } target = nt; } else { promptEl.hidden = true; target = null; }
+    if (settings.a11y.worldAnnouncements && !busy() && document.activeElement === root) {
+      const label = [REGS[rk]?.[0] || rk, target?.label].filter(Boolean).join(". ");
+      if (worldStatus.textContent !== label) worldStatus.textContent = label;
+    }
     for (const p of sparks) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 110 * dt; p.life -= dt * 1.1; } sparks = sparks.filter((p) => p.life > 0);
-    if (fireworks > 0 && !calm()) { fireworks -= dt; if (Math.random() < dt * 3) burst({ x: s.x + (Math.random() - .5) * cw / zoom, y: s.y - Math.random() * ch / zoom / 2 + 20 }, 42); }
-    if (settings.world?.worldWeather === false) { if (weather.length) weather = []; } else if (!calm()) { const rw = realWeather(), kind = rw === "snow" ? "snow" : rw === "rain" ? "rain" : rw === "clear" || rw === "cloudy" || rw === "fog" ? "" : winter || reg === "peaks" || reg === "whiteback" ? "snow" : reg === "lake" || reg === "market" || reg === "mire" ? "rain" : ""; if (kind && weather.length < 90) weather.push({ x: Math.random() * cw, y: -10, s: kind === "snow" ? 40 + Math.random() * 50 : 480 + Math.random() * 200, k: kind, p: Math.random() * 6 }); for (const w of weather) { w.y += w.s * dt; if (w.k === "snow") w.x += Math.sin(now / 700 + w.p) * .5; else w.x -= 60 * dt; } weather = weather.filter((w) => w.y < ch + 10 && (w.k === (kind || "none") || w.y < ch)); }
+    if (fireworks > 0 && !calm() && settings.world?.worldEffects !== "off") { fireworks -= dt; if (Math.random() < dt * (settings.world?.worldEffects === "reduced" ? 1 : 3)) burst({ x: s.x + (Math.random() - .5) * cw / zoom, y: s.y - Math.random() * ch / zoom / 2 + 20 }, settings.world?.worldEffects === "reduced" ? 12 : 42); }
+    if (settings.world?.worldWeather === false) { if (weather.length) weather = []; } else if (!calm()) { const rw = realWeather(), kind = rw === "snow" ? "snow" : rw === "rain" ? "rain" : rw === "clear" || rw === "cloudy" || rw === "fog" ? "" : winter || reg === "peaks" || reg === "whiteback" ? "snow" : reg === "lake" || reg === "market" || reg === "mire" ? "rain" : ""; if (kind && weather.length < (settings.world?.worldEffects === "reduced" ? 24 : settings.world?.worldEffects === "off" ? 0 : 90)) weather.push({ x: Math.random() * cw, y: -10, s: kind === "snow" ? 40 + Math.random() * 50 : 480 + Math.random() * 200, k: kind, p: Math.random() * 6 }); for (const w of weather) { w.y += w.s * dt; if (w.k === "snow") w.x += Math.sin(now / 700 + w.p) * .5; else w.x -= 60 * dt; } weather = weather.filter((w) => w.y < ch + 10 && (w.k === (kind || "none") || w.y < ch)); }
     if ((saveT += dt) > 6) { saveT = 0; save(); }
   }
   const groundFor = (v, x, y) => { const far = x >= 120 || y >= 90; if (v === TILE.tree) return tiles[far && regionAt(x, y) === "mire" ? TILE.marsh : TILE.grass]; if (v === TILE.pine) return tiles[TILE.snow]; if (v === TILE.rock) { if (!far) return tiles[TILE.snow]; const r = regionAt(x, y); return tiles[r === "caldera" ? TILE.ash : r === "dunes" ? TILE.dune : TILE.snow]; } return tiles[v]; };

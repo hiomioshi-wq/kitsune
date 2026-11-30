@@ -1,7 +1,7 @@
 // Kitsune app entry: navigation, routing, global shortcuts.
 import { navVisible, navPins } from "./plus/shell.js";
-import { $, $$, esc, icon, toast, topModal, applyTints } from "./util.js";
-import { loadSettings, loadLibrary, lib, onLibraryChange } from "./store.js";
+import { $, $$, esc, icon, modal, toast, topModal, applyTints, keepTabIn } from "./util.js";
+import { loadSettings, loadLibrary, lib, onLibraryChange, settings } from "./store.js";
 import { openPalette } from "./palette.js";
 import { updateNowPill } from "./nowpill.js";
 import { restorePlayer } from "./readers/audio.js";
@@ -36,7 +36,13 @@ const NAV_ALL = [
   ["plus", "Kitsune Plus", "spark"],
   ["settings", "Settings", "gear"],
 ];
-const TABBAR_ALL = ["home", "library", "discover", "books", "link"];
+const NAV_GROUPS = [
+  ["Reading", ["home", "library", "books", "manga", "discover", "comics", "find"]],
+  ["Stories & world", ["world", "vn", "story", "lore", "den", "atlas", "shrine", "xmas", "cybermonday"]],
+  ["Workspace", ["link", "create", "notebook", "stats", "tools", "ai", "web", "feeds", "wiki"]],
+  ["Preferences", ["plus", "settings"]],
+];
+const TABBAR_ALL = ["home", "library", "books", "world"];
 
 const ROUTE_MODS = {
   home: "./views/home.js",
@@ -88,16 +94,10 @@ const ROUTE_MODS = {
   bingo: "./views/bingo.js",
 };
 const routes = Object.fromEntries(Object.entries(ROUTE_MODS).map(([k, p]) => [k, () => import(p)]));
-async function purgeAppCaches() {
+async function checkAppUpdate() {
   try {
-    if ("caches" in window) {
-      const ks = await caches.keys();
-      await Promise.all(ks.filter((k) => k.startsWith("kitsune-v")).map((k) => caches.delete(k)));
-    }
-    if ("serviceWorker" in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map((r) => r.update().catch(() => {})));
-    }
+    const registration = await navigator.serviceWorker?.getRegistration();
+    await registration?.update();
   } catch {}
 }
 
@@ -126,16 +126,43 @@ async function leaveProfile(id) {
 }
 
 function renderNav() {
-  const counts = { library: lib.items.length };
+  const focused = document.activeElement?.closest("#nav a, #tabbar a, #mobile-more");
+  const nav = focused?.closest("#nav, #tabbar");
   profileChip();
-  const shown = navVisible(), pins = navPins(), base = (isKids() ? NAV_ALL.filter(([r]) => !KIDS_HIDDEN.has(r)) : NAV_ALL);
-  const NAV = [...base.filter(([r]) => pins.includes(r) && shown.has(r)), ...base.filter(([r]) => !pins.includes(r) && shown.has(r))];
-  const TABBAR = isKids() ? ["home", "library", "books", "notebook", "stats"] : TABBAR_ALL;
-  $("#nav").innerHTML = NAV.map(([r, label, ic], i) =>
-    (r === "link" ? `<div class="nav-label">Yours</div>` : "") +
-    `<a href="#${r}" data-route="${r}">${icon(ic)}<span>${label}</span>${counts[r] ? `<span class="count">${counts[r]}</span>` : ""}</a>`).join("");
-  $("#tabbar").innerHTML = TABBAR.filter((r) => NAV.some((n) => n[0] === r)).map((r) => { const [, label, ic] = NAV.find((n) => n[0] === r); return `<a href="#${r}" data-route="${r}">${icon(ic)}<span>${label.split(" ")[0]}</span></a>`; }).join("");
+  const shown = navVisible();
+  const available = NAV_ALL.filter(([r]) => shown.has(r) && !(isKids() && KIDS_HIDDEN.has(r)));
+  const byRoute = new Map(available.map((entry) => [entry[0], entry]));
+  const pins = [...new Set(navPins())].filter((r) => byRoute.has(r));
+  const groups = [["Pinned", pins], ...NAV_GROUPS.map(([label, routes]) =>
+    [label, routes.filter((r) => byRoute.has(r) && !pins.includes(r))])];
+  const link = (r, label, count = false) => {
+    const [, name, ic] = byRoute.get(r);
+    return `<a href="#${r}" data-route="${r}">${icon(ic)}<span>${label || name}</span>${count && r === "library" && lib.items.length ? `<span class="count">${lib.items.length}</span>` : ""}</a>`;
+  };
+  const groupLinks = (count) => groups.filter(([, routes]) => routes.length).map(([label, routes]) =>
+    `<div class="nav-group"><div class="nav-label">${label}</div>${routes.map((r) => link(r, "", count)).join("")}</div>`).join("");
+  $("#nav").innerHTML = groupLinks(true);
+  const tabs = TABBAR_ALL.filter((r) => byRoute.has(r));
+  const tabbar = $("#tabbar");
+  tabbar.style.setProperty("--mobile-tabs", tabs.length + 1);
+  tabbar.innerHTML = tabs.map((r) => link(r, r === "world" ? "World" : "")).join("") +
+    `<button type="button" id="mobile-more" aria-haspopup="dialog">${icon("list")}<span>More</span></button>`;
+  $("#mobile-more").onclick = () => {
+    const sheet = modal({ title: "Explore Kitsune", body: `<nav class="nav nav-sheet" aria-label="All destinations">${groupLinks(false)}</nav>` });
+    markNav();
+    sheet.root.addEventListener("click", (event) => {
+      const destination = event.target.closest("a[data-route]");
+      if (!destination || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      sheet.close();
+      location.hash = destination.hash;
+    });
+  };
   markNav();
+  if (focused?.id === "mobile-more") $("#mobile-more").focus({ preventScroll: true });
+  else if (nav) {
+    [...nav.querySelectorAll("[data-route]")].find((a) => a.dataset.route === focused.dataset.route)?.focus({ preventScroll: true });
+  }
   const f = lib.features;
   $("#side-note").textContent = f.host === "local" ? "Running on this computer · library folder on" : "Your files stay on this device";
 }
@@ -144,27 +171,47 @@ export const refreshNav = () => renderNav();
 const SECTION_OF = { own: "link", panels: "create", write: "create", studio: "settings", sources: "link", accounts: "link", item: "library", series: "library", gutenberg: "books", scan: "books", loc: "books", audiobook: "books" };
 function markNav() {
   const r = location.hash.slice(1).split("/")[0] || "home";
-  const sec = SECTION_OF[r] || r;
+  const sec = Object.hasOwn(SECTION_OF, r) ? SECTION_OF[r] : r;
   $$("[data-route]").forEach((a) => (a.dataset.route === sec ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
 }
 
 let cleanup = null, renderSeq = 0;
-export function setCrumbs(parts) {
+export function setCrumbs(parts, view) {
+  if (view && !view.isConnected) return;
   $("#crumbs").innerHTML = parts.map((p, i) => (i < parts.length - 1 ? `<a href="#${p[1]}">${esc(p[0])}</a>${icon("next")}` : `<strong>${esc(p[0])}</strong>`)).join("");
   document.title = parts.length ? `${parts.at(-1)[0]} · Kitsune` : "Kitsune";
 }
 
-async function route() {
+async function route(event) {
   const seq = ++renderSeq;
+  const previousFocus = document.activeElement;
+  const moveFocus = () => {
+    if (seq !== renderSeq || topModal() || document.querySelector("#vn, #reader:not([hidden]), #book:not([hidden])")) return;
+    const current = document.activeElement;
+    if (event?.type === "hashchange" && (current === previousFocus || current === document.body)) view.focus({ preventScroll: true });
+    else if (!previousFocus?.isConnected && current === document.body) view.focus({ preventScroll: true });
+  };
   const safeDec = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
   const [name, ...params] = (location.hash.slice(1) || "home").split("/").map(safeDec);
-  const loader = routes[name] || routes.home;
+  const knownRoute = Object.hasOwn(routes, name);
+  const loader = knownRoute ? routes[name] : routes.home;
   markNav();
   try { cleanup?.(); } catch {}
   cleanup = null;
-  const view = $("#view");
+  let view = $("#view");
+  const resetView = () => {
+    // Give each render its own DOM so late results can only update a detached view.
+    const next = view.cloneNode(false);
+    view.replaceWith(next);
+    view = next;
+    tintObserver.disconnect();
+    tintObserver.observe(view, { childList: true, subtree: true });
+  };
   if (isKids() && (KIDS_HIDDEN.has(name) || (name === "library" && params[0] === "tracking") || (name === "settings" && params[0] === "profiles"))) {
+    resetView();
     view.innerHTML = `<div class="empty"><svg class="empty-fox"><use href="#fox"/></svg><p><strong>Not in this profile.</strong> ${esc(currentProfile().name)}'s profile has books, classic manga and their own shelf.</p><a class="btn" href="#books">Find a book</a></div>`;
+    setCrumbs([["Profile restriction", name]]);
+    moveFocus();
     return;
   }
   try {
@@ -173,8 +220,8 @@ async function route() {
       mod = await loader();
     } catch (loadErr) {
       if (/module script|dynamically imported module|error loading|failed to fetch/i.test(loadErr?.message || "")) {
-        await purgeAppCaches();
-        const mp = ROUTE_MODS[name] || ROUTE_MODS.home;
+        await checkAppUpdate();
+        const mp = knownRoute ? ROUTE_MODS[name] : ROUTE_MODS.home;
         mod = await import(mp + "?v=" + Date.now());
       } else {
         throw loadErr;
@@ -183,9 +230,12 @@ async function route() {
     try { sessionStorage.removeItem("kitsune_mod_retry"); } catch {}
     if (seq !== renderSeq) return;
     const draw = async () => {
-      view.innerHTML = "";
+      if (seq !== renderSeq) return;
+      resetView();
       window.scrollTo(0, 0);
-      cleanup = (await mod.render(view, routes[name] ? name : "home", params)) || null;
+      const dispose = await mod.render(view, knownRoute ? name : "home", params);
+      if (seq === renderSeq) cleanup = dispose || null;
+      else dispose?.();
     };
     // Cross-fade between pages where the browser supports it. Pages that wait on the network
     // still render in full, but the animation never holds the screen for more than a moment.
@@ -199,9 +249,11 @@ async function route() {
       await draw();
     }
   } catch (e) {
+    if (seq !== renderSeq) return;
     console.error(e);
     if (/module script|dynamically imported module|error loading|failed to fetch/i.test(e?.message || "")) {
-      await purgeAppCaches();
+      await checkAppUpdate();
+      if (seq !== renderSeq) return;
       try {
         if (!sessionStorage.getItem("kitsune_mod_retry")) {
           sessionStorage.setItem("kitsune_mod_retry", "1");
@@ -210,13 +262,15 @@ async function route() {
         }
       } catch {}
     }
+    resetView();
     view.innerHTML = `<div class="empty"><svg class="empty-fox"><use href="#fox"/></svg><p><strong>This page didn't load.</strong> ${esc(e.message)}</p><div style="display:flex;gap:8px;justify-content:center"><button class="btn" type="button" id="mod-reload">Reload</button><a class="btn" href="#home">Go home</a></div></div>`;
     $("#mod-reload", view)?.addEventListener("click", async () => {
       try { sessionStorage.removeItem("kitsune_mod_retry"); } catch {}
-      await purgeAppCaches();
+      await checkAppUpdate();
       location.reload();
     });
   }
+  moveFocus();
   if (seq === renderSeq) updateNowPill().catch(() => {});
   if (seq === renderSeq) import("./xmas/fx.js").then((x) => x.decorate(name)).catch(() => {});
   // Celebrate a new tail on the fox, a moment after the page settles.
@@ -225,9 +279,12 @@ async function route() {
 export const go = (hash) => { if (location.hash === "#" + hash) route(); else location.hash = hash; };
 export const refresh = () => route();
 
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", (event) => {
+  const hash = location.hash;
+  route(event).then(() => { if (shareReady && hash === location.hash && shareHash.test(hash)) pickUpShared(hash); });
+});
 // Pages tint themselves from their covers; this also catches sections that render after the first paint.
-new MutationObserver(() => applyTints($("#view"))).observe($("#view"), { childList: true, subtree: true });
+const tintObserver = new MutationObserver(() => applyTints($("#view")));
 $("#open-palette").addEventListener("click", () => openPalette());
 $("#profile-btn").addEventListener("click", (e) => profileMenu(e.currentTarget));
 $("#profile-btn-m").addEventListener("click", (e) => profileMenu(e.currentTarget));
@@ -235,10 +292,17 @@ $("#open-palette-m").addEventListener("click", () => openPalette());
 $("#add-btn").addEventListener("click", async () => (await import("./views/link.js")).openImport());
 
 document.addEventListener("keydown", (e) => {
-  const typing = !!e.target.matches?.("input, textarea, select, [contenteditable]");
+  if (e.key !== "Tab" || e.target.closest?.(".pop")) return;
+  keepTabIn(e, topModal()?.root || document.querySelector("#vn, #book:not([hidden]), #reader:not([hidden])"));
+}, true);
+
+$("#skip-link")?.addEventListener("click", () => $("#view").focus());
+document.addEventListener("keydown", (e) => {
+  if (e.defaultPrevented || e.isComposing) return;
+  const typing = !!e.target.closest?.("input, textarea, select, [contenteditable]");
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); return; }
   if (e.key === "Escape") { const m = topModal(); if (m) { e.preventDefault(); m.close(); } return; }
-  if (typing || !$("#reader").hidden || !$("#book").hidden || topModal()) return;
+  if (typing || settings.a11y.shortcuts === false || e.metaKey || e.ctrlKey || e.altKey || !$("#reader").hidden || !$("#book").hidden || topModal()) return;
   if (e.key === "/") { e.preventDefault(); openPalette(); }
   if (e.key === "?") { e.preventDefault(); showShortcuts(); }
   const g = { 1: "home", 2: "library", 3: "discover", 4: "books", 5: "link", 6: "den", 7: "atlas", 8: "comics", 9: "web" }[e.key];
@@ -246,23 +310,45 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Files or a link shared from another app (phone Share menu), parked by the service worker.
-async function pickUpShared() {
-  history.replaceState(null, "", "#home");
+const shareHash = /^#shared(?:\/(\d+-[a-f0-9-]+))?$/i;
+let shareReady = false;
+const pendingShares = new Set();
+async function pickUpShared(hash) {
+  const match = shareHash.exec(hash);
+  if (!match || pendingShares.has(hash)) return;
+  pendingShares.add(hash);
   try {
+    const batch = match[1];
     const cache = await caches.open("kitsune-share");
-    const keys = await cache.keys();
+    const keys = (await cache.keys()).filter((key) => {
+      const path = new URL(key.url).pathname;
+      return batch ? path.startsWith(`/shared/${batch}/`) : /^\/shared\/(?:\d+|link)$/.test(path);
+    });
     const files = [];
     let link = null;
-    for (const k of keys) {
-      const res = await cache.match(k);
-      if (k.url.endsWith("/shared/link")) link = await res.text();
-      else files.push(new File([await res.blob()], decodeURIComponent(res.headers.get("X-Name") || "shared"), { type: res.headers.get("Content-Type") || "" }));
-      await cache.delete(k);
+    for (const key of keys) {
+      const response = await cache.match(key);
+      if (!response) continue;
+      if (key.url.endsWith("/link")) link = await response.text();
+      else {
+        const encoded = response.headers.get("X-Name") || "shared";
+        let name = encoded;
+        try { name = decodeURIComponent(encoded); } catch {}
+        files.push(new File([await response.blob()], name, { type: response.headers.get("Content-Type") || "" }));
+      }
     }
     const { openImport } = await import("./views/link.js");
+    if (location.hash !== hash) return;
     if (files.length) openImport(files);
     else if (link) openImport(null, /archive\.org/.test(link) ? { mode: "archive", prefill: link } : /manifest|iiif/i.test(link) ? { mode: "iiif", prefill: link } : { mode: "links", prefill: link });
-  } catch { toast("The shared item couldn't be read. Try adding it from Link & import."); }
+    else toast("There are no files or links left in this share.");
+    history.replaceState(null, "", "#home");
+    await Promise.allSettled(keys.map((key) => cache.delete(key)));
+  } catch {
+    toast("The shared item couldn't be read. Reload to retry, or try adding it from Link & import.");
+  } finally {
+    pendingShares.delete(hash);
+  }
 }
 
 export function showShortcuts() {
@@ -303,7 +389,6 @@ async function start() {
   onLibraryChange(() => updateNowPill().catch(() => {}));
   await route();
   restorePlayer();
-  $("#skip-link")?.addEventListener("click", () => $("#view").focus());
   import("./sync.js").then((s) => s.startAutoSync()).catch(() => {});
   import("./reminders.js").then((r) => r.startReminders()).catch(() => {});
   import("./xmas/fx.js").then((x) => x.startXmas()).catch(() => {});
@@ -312,10 +397,13 @@ async function start() {
   // Files opened with the installed app (desktop "Open with Kitsune").
   if ("launchQueue" in window) window.launchQueue.setConsumer(async (params) => {
     if (!params.files?.length) return;
-    const files = await Promise.all(params.files.map((h) => h.getFile()));
-    (await import("./views/link.js")).openImport(files);
+    const results = await Promise.allSettled(params.files.map((handle) => handle.getFile()));
+    const files = results.filter((result) => result.status === "fulfilled").map((result) => result.value);
+    if (results.length !== files.length) toast("Some files couldn't be opened.");
+    if (files.length) (await import("./views/link.js")).openImport(files);
   });
-  if (location.hash === "#shared") pickUpShared();
+  shareReady = true;
+  if (shareHash.test(location.hash)) pickUpShared(location.hash);
   else if (!location.hash.startsWith("#list/")) import("./welcome.js").then((w) => w.maybeWelcome());
   addEventListener("offline", () => toast("You're offline. Your library and saved volumes still work."));
   addEventListener("online", () => toast("Back online."));

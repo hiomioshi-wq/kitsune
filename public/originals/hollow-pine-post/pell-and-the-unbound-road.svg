@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Pell and the Unbound Road</title>
+  <rect width="360" height="520" fill="#17252c"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#ddb4cd" opacity=".55"/>
+  <circle cx="180" cy="199" r="106" fill="#ddb4cd" opacity=".09"/>
+  <g fill="none" stroke="#ddb4cd" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M92 139q45-15 88 10 43-25 88-10v109q-45-15-88 10-43-25-88-10zM180 149v109"/><path d="M112 219q44-43 68-25t64-25m-47 37l24 16m-88-22l-15-21"/></g>
+  <g fill="#fbf2df" text-anchor="middle" font-family="Georgia, serif" font-size="33"><text x="180" y="334">Pell and the</text><text x="180" y="373">Unbound Road</text></g>
+  <path d="M151 415h58" stroke="#ddb4cd"/>
+  <text x="180" y="449" text-anchor="middle" fill="#ddb4cd" font-family="sans-serif" font-size="14">The Hollow Pine Post</text>
+  <text x="180" y="475" text-anchor="middle" fill="#f7ebd3" font-family="sans-serif" font-size="10" letter-spacing="2">KITSUNE ORIGINALS</text>
+</svg>

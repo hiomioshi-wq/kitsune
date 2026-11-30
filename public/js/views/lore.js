@@ -4,11 +4,13 @@
 import { $, $$, esc, icon, toast } from "../util.js";
 import { setCrumbs } from "../main.js";
 import { isKids } from "../profiles.js";
+import { lib, coverSrc, allProgress } from "../store.js";
+import { openItem } from "./common.js";
 import { SERIES_LORE, CHARACTERS, CONCEPTS, TIMELINES, WORK_LORE, CROSS_LINKS } from "../lore-curated.js";
 
 const NOISE = new Set(["MAGIC PICTURE", "MISTMOTH", "MISTMOTHS", "REMEMBERERS", "SEAM", "DOCTOR", "TENANT", "BACKROOMS", "FRONTROOMS", "PARTYGOERS", "COAT CHECK", "PRINCIPAL", "FRESHMAN", "STUDENT", "STUDENT 1", "STUDENT 2", "STUDENT 3", "PROFESSOR", "GHOST", "WOMAN", "MAN", "GIRL", "BOY", "CHILD", "WAITER", "WAITRESS", "SALES ASSOCIATE", "YOUNG MAN", "FRIEND", "A STUDENT", "ANOTHER ALUMNUS", "CRUNCH", "POP", "DENNY", "BIRD", "VOICE", "RADIO", "PHONE", "TV", "NURSE", "COP", "GUARD", "TWENTY", "HORSEMAN", "SOUND", "COURIER", "TITLE", "SCREEN"]);
-const NEWEST = ["br-ep2", "inc-b2", "bw-noncanon-want", "bw-ep22", "bw-ep21", "bw-sasha", "bw-lux-velvette", "bw-ep20", "bw-kevin-slides-4", "bw-kevin-slides-3", "bw-kevin-slides-2", "bw-kevin-slides-1", "bw-ep19"];
-const SERIES_ORDER = ["kitsune", "blackwood", "incarnate", "calypso", "backrooms", "cinderbell", "bureau", "dreadco", "midnight-switchboard"];
+const NEWEST = ["every-door-at-once-ep01", "the-rain-appeal-ep01", "the-vow-auditor-ep03", "call-sheet-zero-ep03", "the-vow-auditor-ep01", "call-sheet-zero-ep01", "dead-letter-lease-ep01", "last-save-lunch-ep01", "undertone-ep03", "undertone-ep02", "undertone-ep01", "mn-ep09", "mn-ep08", "mn-ep07", "cal-dry-land", "cal-the-passenger-list", "cal-one-way-fare", "cal-the-print-room", "cal-terms-of-service", "cal-open-tab", "bw-ep44", "bw-ep43", "bw-ep42", "bw-ep41", "bw-ep40", "bw-ep39", "bw-ep38", "inc-soundings", "inc-second-hinge", "inc-errata", "inc-empty-bowl", "br-ep2", "inc-b2", "bw-noncanon-want", "bw-ep22", "bw-ep21", "bw-sasha", "bw-lux-velvette", "bw-ep20", "bw-kevin-slides-4", "bw-kevin-slides-3", "bw-kevin-slides-2", "bw-kevin-slides-1", "bw-ep19"];
+const SERIES_ORDER = ["kitsune", "every-door-at-once", "the-rain-appeal", "the-vow-auditor", "call-sheet-zero", "dead-letter-lease", "last-save-lunch", "undertone", "blackwood", "madison-nomad", "incarnate", "calypso", "backrooms", "cinderbell", "bureau", "dreadco", "midnight-switchboard", "borrowed-hours", "low-water-cinema", "hollow-pine-post", "lake-library", "the-night-bridge"];
 let DATA = null;
 const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 60);
 const pretty = (s) => s.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bMeg\b/, "M.E.G.");
@@ -41,6 +43,24 @@ const seriesOf = (d, id) => d.series.find((s) => s.id === id);
 const charHref = (c) => `#lore/c/${c.series}/${c.slug}`;
 const charName = (c) => c.cur?.title || pretty(c.name);
 const workHref = (id) => `#lore/w/${encodeURIComponent(id)}`;
+
+const originalItem = (item) => item && (item.tags?.includes("kitsune originals") || /Kitsune Original/i.test(item.origin || "") || /^orig-/.test(item.id));
+const originalItems = () => lib.items.filter(originalItem);
+const tidy = (s) => String(s || "").toLowerCase().replace(/[·:,.!?'"“”‘’]/g, " ").replace(/\s+/g, " ").trim();
+function libraryMatch(w) {
+  const target = tidy(w.title);
+  return originalItems().find((item) => { const title = tidy(item.title); return title === target || title.includes(target) || target.includes(title); });
+}
+function librarySeriesItems(s) {
+  const target = tidy(s.title);
+  return originalItems().filter((item) => { const name = tidy(item.series || item.title); return name === target || name.includes(target) || target.includes(name); });
+}
+function readerButton(item) {
+  return item ? '<button class="btn btn-sm btn-accent lw-read" type="button" data-open-original="' + esc(item.id) + '">' + icon("book") + 'Read in Kitsune</button>' : "";
+}
+function wireReaderButtons(view) {
+  view.addEventListener("click", (e) => { const b = e.target.closest("[data-open-original]"); if (!b) return; e.preventDefault(); const item = lib.items.find((x) => x.id === b.dataset.openOriginal); if (item) openItem(item); });
+}
 
 // ---------- tiny markup: paragraphs, lists, **bold**, *italic*, [[series:slug|text]] ----------
 function md(d, text) {
@@ -78,6 +98,7 @@ export async function render(view, _name, params = []) {
   if (kind === "p") return conceptPage(view, d, a, b);
   if (kind === "song") return songPage(view, d, a);
   if (kind === "cat") return categoryPage(view, d, a, b);
+  if (kind === "reading") return readingPage(view, d);
   if (kind === "search") return searchPage(view, d, a);
   if (kind === "stats") return statsPage(view, d);
   if (kind === "crossovers") return crossoversPage(view, d);
@@ -92,7 +113,9 @@ function homePage(view, d) {
   const curated = d.charList.filter((c) => c.cur);
   const guideCount = d.works.filter((w) => WORK_LORE?.[w.id]).length;
   const featured = curated[(new Date().getDate() * 7) % curated.length];
-  const body = `<header class="lw-hero"><h1>The Originals wiki</h1><p class="lede">An in-depth fan wiki for every Kitsune Original: ${fmt(d.works.length)} works (${fmt(totalWords)} words), ${fmt(d.charList.length)} characters (${fmt(curated.length)} curated articles, ${fmt(guideCount)} episode &amp; story guides), ${fmt(d.songList.length)} songs and ${fmt(d.placeList.length + d.concepts.length)} places and ideas, measured from the texts themselves.</p>
+  const shelf = originalItems().slice().sort((a, b) => (b.added || 0) - (a.added || 0)).slice(0, 12);
+  const shelfHtml = shelf.length ? '<section class="lw-library"><h2 class="lw-h2">Your Originals shelf</h2><p class="muted">The wiki stays connected to the reader. Continue a chapter or open any built-in story directly from its canon archive.</p><div class="lw-grid">' + shelf.map((item) => '<div class="lw-card"><img src="' + esc(coverSrc(item) || "") + '" alt="" loading="lazy"><strong>' + esc(item.title) + '</strong><small>' + esc(item.series || "Kitsune Original") + '</small><button class="btn btn-sm lw-read" type="button" data-open-original="' + esc(item.id) + '">Read</button></div>').join("") + '</div></section>' : "";
+  const body = `<header class="lw-hero"><h1 class="feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/wiki.png" alt="The Originals wiki"></h1><p class="lede">An in-depth fan wiki for every Kitsune Original: ${fmt(d.works.length)} works (${fmt(totalWords)} words), ${fmt(d.charList.length)} characters (${fmt(curated.length)} curated articles, ${fmt(guideCount)} episode &amp; story guides), ${fmt(d.songList.length)} songs and ${fmt(d.placeList.length + d.concepts.length)} places and ideas, measured from the texts themselves.</p>
       <div class="lw-tools"><a class="btn" href="#lore/random">${icon("star")}Random character</a><a class="btn" href="#lore/random-work">${icon("book")}Random episode/book</a><a class="btn" href="#lore/cat/all/songs">${icon("headphones")}All songs</a><a class="btn" href="#lore/crossovers">${icon("link")}Crossovers</a><a class="btn" href="#lore/stats">${icon("chart")}Statistics</a><a class="btn" href="#books/free">${icon("book")}Read the Originals</a></div></header>
     <h2 class="lw-h2">Series</h2><div class="lw-portals">${d.series.map((s) => { const w = d.works.find((x) => x.series === s.id); return `<a class="lw-portal" href="#lore/s/${s.id}"><img src="${esc(w?.cover || "")}" alt="" loading="lazy"><span><strong>${esc(s.title)}</strong><small>${esc(SERIES_LORE[s.id]?.tagline || s.blurb || "")}</small><em>${fmt(s.works)} works · ${fmt(s.words)} words${s.mature ? " · mature" : ""}</em></span></a>`; }).join("")}</div>
     ${featured ? `<h2 class="lw-h2">Featured article</h2><div class="lw-featured"><a href="${charHref(featured)}"><strong>${esc(charName(featured))}</strong></a> · <span class="muted">${esc(seriesOf(d, featured.series)?.title || "")}</span>${md(d, (featured.cur.sections[0]?.b || "").split("\n\n")[0])}<a class="btn btn-sm" href="${charHref(featured)}">Read more</a></div>` : ""}
@@ -101,12 +124,36 @@ function homePage(view, d) {
     <h2 class="lw-h2">Notable places &amp; ideas</h2>${chips(d.concepts.slice(0, 28).map((c) => `<a class="lw-chip" href="#lore/p/${c.series}/${c.slug}">${c.kind === "place" ? "⌂" : "✦"} ${esc(c.title)}</a>`))}
     <h2 class="lw-h2">Browse</h2><div class="lw-cats">${d.series.map((s) => `<div><h4>${esc(s.title)}</h4><a href="#lore/cat/${s.id}/characters">Characters</a> · <a href="#lore/cat/${s.id}/works">Episodes &amp; books</a> · <a href="#lore/cat/${s.id}/places">Places &amp; ideas</a>${d.songList.some((x) => x.series === s.id) ? ` · <a href="#lore/cat/${s.id}/songs">Songs</a>` : ""}</div>`).join("")}</div>`;
   shell(view, [], body);
+  const hero = $(".lw-hero", view);
+  $(".lw-tools", view)?.insertAdjacentHTML("afterbegin", '<a class="btn" href="#lore/reading">' + icon("book") + 'Reading dashboard</a>');
+  if (hero && shelfHtml) hero.insertAdjacentHTML("afterend", shelfHtml);
+  wireReaderButtons(view);
+}
+
+async function readingPage(view, d) {
+  const items = originalItems().slice().sort((a, b) => (a.series || "").localeCompare(b.series || "") || (Number(a.volume ?? 999999) - Number(b.volume ?? 999999)) || String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
+  const progress = await allProgress();
+  const pct = (item) => {
+    const p = progress[item.id];
+    return p && item.pages ? Math.max(0, Math.min(100, Math.round(((Number(p.pos || 0) + 1) / item.pages) * 100))) : 0;
+  };
+  const groups = new Map();
+  for (const item of items) { const key = item.series || "Standalone Originals"; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(item); }
+  const rows = [...groups.entries()].map(([name, list]) => '<section class="lw-read-group" data-group="' + esc((name + " " + list.map((x) => x.title).join(" ")).toLowerCase()) + '"><div class="section-head"><h2 class="lw-h2">' + esc(name) + '</h2><span class="muted">' + list.length + ' chapter' + (list.length === 1 ? "" : "s") + '</span></div><div class="lw-read-list">' + list.map((item) => {
+    const p = pct(item), state = p >= 100 ? "Finished" : p ? p + "% read" : "Unread";
+    return '<div class="lw-read-row"><img src="' + esc(coverSrc(item) || "") + '" alt="" loading="lazy"><div><strong>' + esc(item.title) + '</strong><small>' + esc(state) + ' · ' + esc(String(item.pages || 0)) + ' pages</small><div class="lw-progress"><i style="width:' + p + '%"></i></div></div><button class="btn btn-sm ' + (p ? "btn-accent" : "") + ' lw-read" type="button" data-open-original="' + esc(item.id) + '">' + (p ? "Continue" : "Read") + '</button></div>';
+  }).join("") + '</div></section>').join("");
+  const body = '<h1 class="lw-title">Originals reading dashboard</h1><p class="lw-sub">Your chapter-by-chapter route through the Kitsune canon.</p><div class="lw-tools"><a class="btn" href="#lore">← Wiki home</a><input class="field" id="lw-reading-filter" type="search" placeholder="Filter series or chapters" style="min-width:240px"></div><div id="lw-reading-list">' + (rows || '<p class="muted">No Originals are on your shelf yet.</p>') + '</div>';
+  shell(view, [["Reading dashboard", "lore/reading"]], body);
+  $("#lw-reading-filter", view)?.addEventListener("input", (e) => { const q = e.target.value.toLowerCase(); $$("#lw-reading-list [data-group]", view).forEach((x) => { x.hidden = q && !x.dataset.group.includes(q); }); });
+  wireReaderButtons(view);
 }
 
 // ---------- series portal ----------
 function seriesPage(view, d, sid) {
   const s = seriesOf(d, sid); if (!s) return homePage(view, d);
   const L = SERIES_LORE[sid] || { sections: [] }, works = d.works.filter((w) => w.series === sid).sort((a, b) => a.order - b.order);
+  const editions = librarySeriesItems(s);
   const cast = d.charList.filter((c) => c.series === sid), songs = d.songList.filter((x) => x.series === sid), places = d.placeList.filter((p) => p.series === sid), concepts = d.concepts.filter((c) => c.series === sid);
   const tl = TIMELINES[sid];
   const toc = ["Overview", ...L.sections.slice(1).map((x) => x.h), "Episode guide", "Characters", songs.length ? "Songs" : null, "Places and ideas", tl ? "Timeline" : null].filter(Boolean);
@@ -122,6 +169,11 @@ function seriesPage(view, d, sid) {
     ${tl ? `<h2 class="lw-h2" id="lw-timeline">Timeline</h2><ol class="lw-timeline">${tl.map(([when, id, text]) => `<li><span>${esc(when)}</span><div><a href="${workHref(id)}">${esc(d.work[id]?.title || id)}</a><p>${esc(text)}</p></div></li>`).join("")}</ol>` : ""}`;
   const side = infobox(s.title, works[0]?.cover, [["Works", fmt(works.length)], ["Words", fmt(s.words)], ["Characters", fmt(cast.length)], ["Songs", songs.length ? fmt(songs.length) : ""], ["Rights", esc(s.rights || "")], ["Read", `<a href="#books/free/${sid === "kitsune" ? "" : sid}">Open in Originals &amp; free</a>`]]);
   shell(view, [[s.title, "lore/s/" + sid]], body, side);
+  if (editions.length) {
+    const block = '<section class="lw-library"><h2 class="lw-h2">Reader editions</h2><p class="muted">These chapters are currently available in your Kitsune library.</p><div class="lw-grid">' + editions.map((item) => '<div class="lw-card"><img src="' + esc(coverSrc(item) || "") + '" alt="" loading="lazy"><strong>' + esc(item.title) + '</strong><small>' + esc(item.description || item.blurb || "") + '</small><button class="btn btn-sm lw-read" type="button" data-open-original="' + esc(item.id) + '">Read</button></div>').join("") + '</div></section>';
+    $(".lw-main", view)?.insertAdjacentHTML("afterbegin", block);
+  }
+  wireReaderButtons(view);
   wireToc(view);
 }
 
@@ -157,6 +209,7 @@ function charPage(view, d, sid, sl) {
 function workPage(view, d, id) {
   const w = d.work[id]; if (!w) return homePage(view, d);
   const s = seriesOf(d, w.series), siblings = d.works.filter((x) => x.series === w.series).sort((a, b) => a.order - b.order), i = siblings.indexOf(w);
+  const edition = libraryMatch(w);
   const wl = WORK_LORE?.[id];
   const cast = (w.cast || []).map((x) => ({ ...x, c: d.chars.get(w.series + ":" + slug(x.name)) })).filter((x) => x.c && !NOISE.has(x.name));
   const body = `<h1 class="lw-title">${esc(w.title)}</h1><p class="lw-sub">${esc(w.label)}${w.label ? " · " : ""}<a href="#lore/s/${w.series}">${esc(s.title)}</a></p>
@@ -172,6 +225,10 @@ function workPage(view, d, id) {
     <div class="lw-pager">${i > 0 ? `<a class="btn" href="${workHref(siblings[i - 1].id)}">← ${esc(siblings[i - 1].title)}</a>` : "<span></span>"}${i < siblings.length - 1 ? `<a class="btn" href="${workHref(siblings[i + 1].id)}">${esc(siblings[i + 1].title)} →</a>` : ""}</div>`;
   const side = infobox(w.title, w.cover, [["Series", `<a href="#lore/s/${w.series}">${esc(s.title)}</a>`], ["Format", esc(w.kind === "script" ? "Screenplay" : w.kind === "manga" ? "Illustrated manga" : "Prose")], ["Placement", esc(w.label || "")], ["Length", w.words ? `${fmt(w.words)} words` : ""], ["Reading time", w.minutes ? `About ${w.minutes} min` : ""], ["Scenes", w.scenes ? fmt(w.scenes) : ""], ["Songs", w.songs?.length ? fmt(w.songs.length) : ""], ["Speaking parts", w.cast?.length && !w.cast[0].mentions ? fmt(w.cast.filter((x) => !x.group).length) : ""], ["Read", `<a href="#books/free/${w.series === "kitsune" ? "" : w.series}">Open in Originals &amp; free</a>`]]);
   shell(view, [[s.title, "lore/s/" + w.series], [w.title, location.hash.slice(1)]], body, side);
+  if (edition) {
+    $(".lw-main", view)?.querySelector(".lw-sub")?.insertAdjacentHTML("afterend", '<div class="lw-tools">' + readerButton(edition) + '</div>');
+  }
+  wireReaderButtons(view);
 }
 
 // ---------- place / idea ----------
@@ -226,6 +283,7 @@ function searchPage(view, d, q) {
     ...d.concepts.filter((c) => hit(c.title) || hit(c.body)).map((c) => ({ href: `#lore/p/${c.series}/${c.slug}`, title: c.title, sub: (c.kind === "place" ? "Place" : "Concept") + " · " + seriesOf(d, c.series)?.title })),
     ...d.placeList.filter((p) => hit(p.name) && !d.concepts.some((c) => c.series === p.series && c.slug === slug(p.name))).map((p) => ({ href: `#lore/p/${p.series}/${slug(p.name)}`, title: p.name, sub: "Location · " + seriesOf(d, p.series)?.title })),
   ];
+  res.push(...originalItems().filter((item) => hit(item.title) || hit(item.description) || hit(item.series)).map((item) => ({ href: "#lore", title: item.title, sub: "Library edition · " + (item.series || "Kitsune Original") })));
   const body = `<h1 class="lw-title">Search: ${esc(q)}</h1><p class="muted">${fmt(res.length)} result${res.length === 1 ? "" : "s"}.</p><div class="lw-results">${res.slice(0, 200).map((r) => `<a href="${r.href}"><strong>${esc(r.title)}</strong><small>${esc(r.sub)}</small></a>`).join("") || `<p>No articles match. Try a character's first name.</p>`}</div>`;
   shell(view, [["Search", location.hash.slice(1)]], body);
   $("#lw-q", view).value = q;

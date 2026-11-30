@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>No Screenies</title>
+  <rect width="360" height="520" fill="#241a30"/>
+  <path d="M0 302l66-43 41 19 53-37 51 31 48-15 101 45v218H0z" fill="#372940"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#d0bcf6" opacity=".55"/>
+  <circle cx="180" cy="183" r="102" fill="#d0bcf6" opacity=".14"/>
+  <g stroke="#d0bcf6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M90 135h180v117H90zm104 0v117m13-99h43v29h-43m-78 38q-45-29-19-44 13-8 25 5 12-13 25-5 26 15-19 44l-6 5z"/></g>
+  <text x="180" y="63" text-anchor="middle" fill="#d0bcf6" font-family="sans-serif" font-size="16" letter-spacing="3">MADISON, NOMAD</text>
+  <text x="180" y="355" text-anchor="middle" fill="#fff1ec" font-family="Georgia, serif" font-size="36">No Screenies</text>
+  <text x="180" y="455" text-anchor="middle" fill="#d0bcf6" font-family="sans-serif" font-size="12" letter-spacing="2">SEASON 2 · EPISODE 4</text>
+</svg>

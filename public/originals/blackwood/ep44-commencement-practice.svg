@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Commencement Practice</title>
+  <rect width="360" height="520" fill="#271824"/>
+  <rect x="17" y="17" width="326" height="486" rx="5" fill="none" stroke="#e9a4ae" opacity=".58"/>
+  <circle cx="180" cy="190" r="105" fill="#e9a4ae" opacity=".1"/>
+  <g stroke="#e9a4ae" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M85 270V153h26v117m138 0V153h26v117M111 254h138m-112 0v-80m28 80v-99m30 99v-99m28 99v-80M111 198q69-82 138 0"/></g>
+  <text x="180" y="65" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#e9a4ae">BLACKWOOD UNIVERSITY</text>
+  <g text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#fff1e9"><text x="180" y="333">Commencement</text><text x="180" y="375">Practice</text></g>
+  <path d="M155 417h50" stroke="#e9a4ae"/>
+  <text x="180" y="455" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#e9a4ae">EPISODE 44</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img">
+  <title>Return to Sender</title>
+  <rect width="400" height="600" fill="#211c2c"/>
+  <path d="M0 317l57-37 45 9 32-27 54 24 30-14 46 37 46-16 90 39v268H0z" fill="#34263a"/>
+  <circle cx="200" cy="219" r="110" fill="#c6b8f1" opacity=".12"/>
+  <path d="M0 395l160-74h80l160 74M187 342h26" fill="none" stroke="#c6b8f1" opacity=".28"/>
+  <rect x="16" y="16" width="368" height="568" rx="4" fill="none" stroke="#c6b8f1" opacity=".56"/>
+  <g fill="none" stroke="#c6b8f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M106 169h188v116H106zM106 169l94 72 94-72m-188 116 70-62m118 62-70-62"/><path d="M257 179h23v19h-23zM129 152l-14-19m31 16-3-29"/></g>
+  <g text-anchor="middle" font-family="sans-serif" fill="#c6b8f1" letter-spacing="3">
+    <text x="200" y="69" font-size="19">MADISON, NOMAD</text>
+    <text x="200" y="537" font-size="13">EPISODE 04</text>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, serif" fill="#fff1e7" font-size="41">
+    <text x="200" y="426">Return to</text>
+    <text x="200" y="478">Sender</text>
+  </g>
+</svg>

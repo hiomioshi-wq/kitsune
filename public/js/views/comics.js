@@ -33,7 +33,7 @@ export async function render(view, _n, params = []) {
   const tab = params[0] || "";
   setCrumbs([["Comics", "comics"], ...(tab ? [[TABS.find((t) => t[0] === tab)?.[1] || "", ""]] : [])]);
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Read free, from the artists</p><h1 class="h1">Comics</h1>
+    <div class="page-head"><div><p class="eyebrow">Read free, from the artists</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="222" src="/originals/feature-logos/comics.png" alt="Comics"></h1>
       <p class="lede">Webcomics straight from their creators' feeds, all of xkcd, and Pepper&amp;Carrot in dozens of languages. Every strip links back to its artist. Support the ones you love.</p></div></div>
     <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" type="button" data-ctab="${k}" aria-selected="${tab === k}">${l}</button>`).join("")}</div>
     <div id="cx"></div>`;

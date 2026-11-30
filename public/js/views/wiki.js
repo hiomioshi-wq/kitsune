@@ -1,6 +1,6 @@
 // Wikis: Wikipedia, Wikibooks, Fandom, Miraheze (like Mental Block) and any other MediaWiki wiki.
 import { $, $$, esc, icon, toast, confirmBox, plural, menu, modal, debounce, timeAgo } from "../util.js";
-import { kvGet, kvSet, saveItem, getItem, lib } from "../store.js";
+import { kvGet, kvSet, saveItem, getItem, lib, allProgress, coverSrc, seriesKey } from "../store.js";
 import { openItem, emptyState } from "./common.js";
 import { setCrumbs } from "../main.js";
 import {
@@ -80,6 +80,9 @@ function pushTrail(w, title) {
 }
 
 export async function render(view, _name, params) {
+  if (params[0] === "kitsune-world") {
+    return params[1] ? localSeriesPage(view, dec(params.slice(1).join("/"))) : localWiki(view);
+  }
   const wikis = await getWikis();
   if (params[0]) {
     let w = wikis.find((x) => x.id === params[0] || x.id === params[0].replace(/-w$/, ""));
@@ -97,6 +100,83 @@ export async function render(view, _name, params) {
   return hub(view, wikis);
 }
 
+// The local story index is generated from the same library that powers the reader.
+// That keeps new Originals, imported chapters, books, and future series visible here
+// without maintaining a second catalog by hand.
+function storyEntries() {
+  return lib.items.filter((item) => item.type === "manga" || item.series).map((item) => ({
+    ...item,
+    storyKey: seriesKey(item),
+    storyTitle: item.series || item.title,
+  }));
+}
+
+function storyGroups() {
+  const map = new Map();
+  for (const item of storyEntries()) {
+    if (!map.has(item.storyKey)) map.set(item.storyKey, { key: item.storyKey, title: item.storyTitle, items: [] });
+    map.get(item.storyKey).items.push(item);
+  }
+  return [...map.values()].map((group) => ({
+    ...group,
+    items: group.items.sort((a, b) => (Number(a.volume ?? 999999) - Number(b.volume ?? 999999)) || String(a.title).localeCompare(String(b.title), undefined, { numeric: true })),
+  })).sort((a, b) => a.title.localeCompare(b.title));
+}
+
+function storyProgress(item, progress) {
+  const p = progress[item.id];
+  if (!p || !item.pages) return 0;
+  return Math.max(0, Math.min(100, Math.round(((p.pos + 1) / item.pages) * 100)));
+}
+
+async function localWiki(view) {
+  setCrumbs([["Wikis", "wiki"], ["Kitsune Story Wiki", ""]]);
+  const groups = storyGroups();
+  const progress = await allProgress();
+  const chapters = groups.reduce((n, g) => n + g.items.length, 0);
+  const complete = groups.reduce((n, g) => n + g.items.filter((i) => storyProgress(i, progress) >= 100).length, 0);
+  view.innerHTML = `
+    <div class="page-head"><div><p class="eyebrow">Kitsune Originals · Living index</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/wiki.png" alt="Kitsune Story Wiki"></h1>
+      <p class="lede">Every series, chapter, one-shot, spinoff, and imported story in your library, collected in one browseable canon guide.</p>
+      <div class="wk-stats muted">${groups.length} ${groups.length === 1 ? "series" : "series"} · ${chapters} ${chapters === 1 ? "chapter" : "chapters"} · ${complete} finished</div></div>
+      <form class="search" id="ks-search" role="search">${icon("search")}<input class="field" type="search" placeholder="Search series or chapters"><button class="btn btn-accent">Search</button></form></div>
+    <section class="section"><div class="section-head"><h2 class="h2">Story index</h2><span class="muted" id="ks-count">${groups.length} series</span></div>
+      <div class="wk-picks" id="ks-groups"></div></section>
+    ${!groups.length ? `<section class="section"><div class="panel"><p class="muted" style="margin:0">Add a chapter to your library and it will appear here automatically.</p></div></section>` : ""}`;
+  const draw = (query = "") => {
+    const q = query.trim().toLowerCase();
+    const list = groups.filter((g) => !q || g.title.toLowerCase().includes(q) || g.items.some((i) => i.title.toLowerCase().includes(q)));
+    $("#ks-count", view).textContent = `${list.length} ${list.length === 1 ? "series" : "series"}`;
+    $("#ks-groups", view).innerHTML = list.map((g) => {
+      const done = g.items.filter((i) => storyProgress(i, progress) >= 100).length;
+      const latest = g.items[g.items.length - 1];
+      return `<a class="panel wk-pick" href="#wiki/kitsune-world/${esc(encodeURIComponent(g.key))}">
+        ${latest ? `<img src="${esc(coverSrc(latest) || "")}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:6px;background:var(--bg-2)" onerror="this.style.display='none'">` : ""}
+        <strong>${esc(g.title)}</strong><span class="muted">${plural(g.items.length, "chapter")} · ${done}/${g.items.length} finished</span>
+        <span class="muted">${esc(g.items.slice(0, 3).map((i) => i.title).join(" · "))}${g.items.length > 3 ? " · …" : ""}</span></a>`;
+    }).join("") || `<p class="muted">No stories match “${esc(query)}”.</p>`;
+  };
+  $("#ks-search", view).onsubmit = (e) => { e.preventDefault(); draw($("#ks-search input", view).value); };
+  $("#ks-search input", view).oninput = (e) => draw(e.target.value);
+  draw();
+}
+
+async function localSeriesPage(view, key) {
+  const group = storyGroups().find((g) => g.key === key);
+  if (!group) { view.innerHTML = emptyState("Story series not found.", "The library entry may have been removed.", `<a class="btn" href="#wiki/kitsune-world">Back to Story Wiki</a>`); return; }
+  const progress = await allProgress();
+  const first = group.items[0];
+  setCrumbs([["Wikis", "wiki"], ["Kitsune Story Wiki", "wiki/kitsune-world"], [group.title, ""]]);
+  view.innerHTML = `<div class="page-head"><div><p class="eyebrow">Kitsune Story Wiki · Series</p><h1 class="h1">${esc(group.title)}</h1>
+    <p class="lede">${esc(first.description || first.blurb || "A Kitsune library series with chapter notes and reading links.")}</p>
+    <div class="linkgrid"><a class="btn btn-sm" href="#wiki/kitsune-world">← All stories</a><span class="muted" style="align-self:center">${plural(group.items.length, "chapter")}</span></div></div></div>
+    <section class="section"><div class="section-head"><h2 class="h2">Chapters and editions</h2></div><div class="list">${group.items.map((item, i) => {
+      const pct = storyProgress(item, progress);
+      return `<div class="row" style="grid-template-columns:64px minmax(0,1fr) auto;gap:12px"><img src="${esc(coverSrc(item) || "")}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:6px;background:var(--bg-2)" onerror="this.style.display='none'"><div class="row-main"><strong>${esc(item.title)}</strong><span class="sub">${item.volume != null ? `Chapter ${esc(String(item.volume))} · ` : ""}${plural(item.pages || 0, "page")} · ${pct >= 100 ? "Finished" : pct ? `${pct}% read` : "Unread"}</span><span class="sub" style="white-space:normal">${esc(item.description || item.blurb || "No chapter summary yet.")}</span></div><button class="btn btn-sm btn-accent" type="button" data-open-story="${esc(item.id)}">${pct ? "Continue" : "Read"}</button></div>`;
+    }).join("")}</div></section>`;
+  view.addEventListener("click", (e) => { const b = e.target.closest("[data-open-story]"); if (b) { const item = getItem(b.dataset.openStory); if (item) openItem(item); } });
+}
+
 async function hub(view, wikis) {
   setCrumbs([["Wikis", "wiki"]]);
   const kids = isKids();
@@ -109,12 +189,16 @@ async function hub(view, wikis) {
   const notes = Object.values(notesMap || {}).filter((n) => n?.text?.trim()).sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 8);
   const recent = history.filter((x) => wikis.some((w) => w.id === x.wid)).slice(0, 10);
   const offline = lib.items.filter((i) => i.source?.kind === "wiki").slice(0, 12);
+  const localGroups = storyGroups();
+  const localChapters = localGroups.reduce((n, g) => n + g.items.length, 0);
   const groups = Object.values(WIKI_GROUPS);
   view.innerHTML = `
     <div class="page-head"><div><p class="eyebrow">Read the wikis</p><h1 class="h1">Wikis</h1>
       <p class="lede">Wikipedia, Fandom, Miraheze and any other wiki built on MediaWiki, in a clean reader. Follow links without leaving Kitsune, switch languages, bookmark pages, and save articles to your library.</p></div>
       <form class="search" id="wk-all" role="search">${icon("search")}<input class="field" type="search" placeholder="Search all your wikis at once"><button class="btn btn-accent">Search</button></form></div>
     <div id="wk-allres"></div>
+    <section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Kitsune Story Wiki</h2><span class="muted" style="font-size:13px">${localGroups.length} series · ${localChapters} chapters</span></div>
+      <a class="panel wk-pick" href="#wiki/kitsune-world"><strong>Browse every local story</strong><span class="muted">Series pages, chapter order, summaries, covers, reading progress, and one-click reader links for everything in your library.</span><span class="fmts">Open Story Wiki →</span></a></section>
     ${bookmarks.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Bookmarked articles</h2><span class="muted" style="font-size:13px">${plural(bookmarks.length, "article")}</span></div>
       <div class="chips" id="wk-marks">${bookmarks.map((b) => `<span class="chip wk-mark"><a href="#wiki/${esc(b.wid)}/${esc(enc(b.title))}">${icon("star")}${esc(b.title)} <span class="n">${esc(b.wiki)}</span></a><button class="wk-unmark" type="button" data-unmark="${esc(b.wid)}|${esc(b.title)}" aria-label="Remove bookmark">${icon("x")}</button></span>`).join("")}</div></section>` : ""}
     ${notes.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Your wiki notes</h2><span class="muted" style="font-size:13px">${plural(notes.length, "note")}</span></div>

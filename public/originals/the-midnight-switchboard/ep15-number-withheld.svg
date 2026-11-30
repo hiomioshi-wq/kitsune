@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="Number Withheld">
+  <defs><radialGradient id="glow"><stop stop-color="#a6ccea" stop-opacity=".17"/><stop offset="1" stop-color="#a6ccea" stop-opacity="0"/></radialGradient></defs>
+  <rect width="300" height="450" fill="#262542"/>
+  <rect x="16" y="16" width="268" height="418" rx="7" fill="none" stroke="#a6ccea" opacity=".48"/>
+  <circle cx="150" cy="193" r="118" fill="url(#glow)"/>
+  <g fill="none" stroke="#a6ccea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="translate(0 36)"><path d="M87 133h112v49a32 32 0 0 1-32 32h-48a32 32 0 0 1-32-32zm112 12h15a20 20 0 0 1 0 40h-15M72 225h155M129 115q-18-20 0-39m32 39q-18-20 0-39"/></g>
+  <path d="M47 282h206" stroke="#a6ccea" opacity=".52"/>
+  <text x="150" y="54" fill="#a6ccea" font-family="sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">THE MIDNIGHT SWITCHBOARD</text>
+  <text x="150" y="321" fill="#fff6e3" font-family="Georgia, serif" font-size="26" text-anchor="middle"><tspan x="150" dy="0">Number Withheld</tspan></text>
+</svg>

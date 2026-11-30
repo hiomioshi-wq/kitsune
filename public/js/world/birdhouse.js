@@ -1,5 +1,6 @@
 // Explorable Dawn Aviary Bird House: a glass-domed bird shop with 4 live habitat flights, woven Nest Pods,
 // free-flying hatched birds, a seed scoop, the behaviour theatre, the 48-bird codex and the Dawn Chorus.
+import { recordPetRowVisit } from "./petrow-state.js";
 import { esc, today } from "../util.js";
 import { species } from "../xmas/data.js";
 import { petSvg, petUrl } from "../xmas/art.js";
@@ -19,10 +20,10 @@ import {
 import { buyNest, podMessage, oddsTiles, cardGrid, birdCard, bindSignatures, FILTERS, filterBirds, mountChorus } from "../xmas/birds.js";
 
 const BAY_BIRDS = {
-  song: ["cardinal", "goldfinch", "bluetit"],
-  raptor: ["barnowl", "harpyeagle", "amberkestrel"],
-  water: ["flamingo", "kingfisher", "mandarinduck"],
-  tropic: ["scarletmacaw", "cockatoo", "peacock"],
+  song: ["pr_russet_wren", "cardinal", "goldfinch", "bluetit"],
+  raptor: ["pr_dusk_kestrel", "barnowl", "harpyeagle", "amberkestrel"],
+  water: ["pr_copper_teal", "flamingo", "kingfisher", "mandarinduck"],
+  tropic: ["pr_mango_lorikeet", "scarletmacaw", "cockatoo", "peacock"],
 };
 const AMBASSADORS = ["cockatoo", "africangrey", "mallard", "bluetit", "peacock", "kookaburra", "sparrow", "toucan"];
 const SEED_MON = 15;
@@ -989,11 +990,7 @@ export function enterBirdHouse(o) {
   loadXmas().then(() => {
     if (!alive) return;
     const x = xs();
-    if (x) {
-      const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0 });
-      if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; }
-      if (!pr.visited.birdhouse) { pr.visited.birdhouse = 1; saveXmas(); }
-    }
+    if (x && recordPetRowVisit(x, "birdhouse")) saveXmas();
     refreshHeader(); rebuildRoamers();
   }).catch(() => {});
   refreshHeader();
@@ -1037,10 +1034,11 @@ export function enterBirdHouse(o) {
       g.fillStyle = zone === "tropic" ? "#2fb06a" : "#5a9a4a";
       if (zone !== "raptor") for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(x + 14 + i * 24, y + 70 + (i % 2) * 3, 8, 3.5, i, 0, 7); g.fill(); }
     }
+    const perchWidth = (w - 12) / BAY_BIRDS[zone].length;
     BAY_BIRDS[zone].forEach((id, i) => {
       const act = BIRD_BEHAVIOURS[id] && Math.floor(now / 3600 + i) % 3 === 0 ? "signature" : "";
       const im = sprite(id, act);
-      if (im.complete && im.naturalWidth) g.drawImage(im, x + 8 + i * 52, y + 16 + Math.sin(now / 800 + i * 2) * 1.5, 50, 52);
+      if (im.complete && im.naturalWidth) g.drawImage(im, x + 6 + i * perchWidth, y + 16 + Math.sin(now / 800 + i * 2) * 1.5, perchWidth - 2, perchWidth);
     });
     g.beginPath();
     g.roundRect(x, y, w, h, 10);

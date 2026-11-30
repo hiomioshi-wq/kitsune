@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Last Light on the Screen</title>
+  <rect width="360" height="520" fill="#17252c"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#e8cb99" opacity=".55"/>
+  <circle cx="180" cy="199" r="106" fill="#e8cb99" opacity=".09"/>
+  <g fill="none" stroke="#e8cb99" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M106 118h148v96H106zm0 112h148m-131-16v16m114-16v16M91 249q44-12 89 0t89 0m-178 19q44-12 89 0t89 0"/><path d="M181 148l11 18-11 18-11-18z"/></g>
+  <g fill="#fbf2df" text-anchor="middle" font-family="Georgia, serif" font-size="33"><text x="180" y="334">The Last Light</text><text x="180" y="373">on the Screen</text></g>
+  <path d="M151 415h58" stroke="#e8cb99"/>
+  <text x="180" y="449" text-anchor="middle" fill="#e8cb99" font-family="sans-serif" font-size="14">The Low Water Cinema</text>
+  <text x="180" y="475" text-anchor="middle" fill="#f7ebd3" font-family="sans-serif" font-size="10" letter-spacing="2">KITSUNE ORIGINALS</text>
+</svg>

@@ -40,6 +40,41 @@ export function sceneSvg(key) {
   cacheBg.set(key, svg); return svg;
 }
 
+// Painted scenes sit over the vector art, which stays visible while the image loads
+// and when the image is unavailable. Weather-specific paintings take precedence.
+const PAINTED_SCENES = new Map([
+  ["forest:night", "moonlit-forest"],
+  ["forest:day:", "woodland-glade"],
+  ["sea:day:", "morning-cove"],
+  ["castle:night", "emerald-hall"],
+  ["void:day", "fluorescent-corridor"],
+  ["void:dawn", "fluorescent-corridor"],
+  ["void:dusk", "fluorescent-corridor"],
+  ["void:night", "fluorescent-corridor"],
+  ["cafe:dusk", "station-teashop"],
+  ["cafe:night", "station-teashop"],
+  ["lighthouse:dusk", "storm-lighthouse"],
+  ["lighthouse:night", "storm-lighthouse"],
+  ["street:dusk", "lantern-street"],
+  ["street:night", "lantern-street"],
+  ["mountain:dawn:snow", "snowbound-pass"],
+  ["mountain:dusk:snow", "snowbound-pass"],
+  ["mountain:night:snow", "snowbound-pass"],
+  ["library:dusk", "moonlit-archive"],
+  ["library:night", "moonlit-archive"],
+  ["market:dusk", "lantern-market"],
+  ["market:night", "lantern-market"],
+  ["train:dusk", "twilight-carriage"],
+  ["train:night", "twilight-carriage"],
+]);
+
+export function sceneBackdrop(key, weather = "") {
+  const painting = PAINTED_SCENES.get(`${key}:${weather}`) || PAINTED_SCENES.get(key);
+  return sceneSvg(key) + (painting
+    ? `<span class="vn-painting" aria-hidden="true" style="background-image:url('/originals/vn-art/${painting}.jpg')"></span>`
+    : "");
+}
+
 // ---------- portraits ----------
 const SKIN = ["#f6d7bd", "#eec39f", "#dca97f", "#c18a5e", "#9c6a44", "#744a2e", "#573622"], HAIRC = ["#1d1a20", "#3a2719", "#6b4426", "#a8703a", "#d9b162", "#b23a26", "#e8e2d4", "#8a8d99", "#d874a4", "#4a6fd0", "#3f9a7c", "#7b4fc0"], CLOTH = ["#2c3560", "#7b2f3e", "#2f6650", "#5a3f80", "#8a5a24", "#27496b", "#3c3c46", "#a33d5f", "#1f6f78"];
 const HAIRN = { platinum: "#efe6c8", blonde: "#e2c070", blond: "#e2c070", black: "#17151a", raven: "#17151a", red: "#b5301f", ginger: "#c9622a", auburn: "#853a20", silver: "#c8ccd6", white: "#f0ede6", grey: "#92949e", gray: "#92949e", brown: "#5e3b22", brunette: "#4b2e1b", pink: "#e684b4", blue: "#4a78dc", green: "#3aa07c", purple: "#7d4fc6", violet: "#8c5bd6", teal: "#2f9c9c" };

@@ -1,13 +1,25 @@
 // Pet Row: a bustling lantern-lit promenade of 16+ pet-house storefronts, roaming pets,
 // Wishing Fountain, District Passport, Pet Salon, Talent Stage, and Treat Bakery Cart.
-import { esc, today } from "../util.js";
+import { esc, keepTabIn, today } from "../util.js";
 import { petUrl, petSvg } from "../xmas/art.js";
-import { xs, loadXmas, save as saveXmas, addEgg } from "../xmas/core.js";
+import { xs, loadXmas, save as saveXmas, addEgg, petLevel, petStage } from "../xmas/core.js";
 import { species } from "../xmas/data.js";
+import { createPetHallActivities, PET_HALLS, HALL_W, HALL_H, HALL_EXIT, HALL_WALLS } from "./petrow-halls.js";
+import { HABITATS } from "./petrow-conservatory.js";
+import { dailyRescue, petAcquiredAt, petRowState } from "./petrow-state.js";
+import { greenhouseBeds } from "./petrow-greenhouse.js";
 
-const SHOP_W = 168, SHOP_H = 132, PITCH = 212, LEFT = 40;
-const ROW_TOP = [12, 272];
-const VIEW_W = 780, VIEW_H = 470;
+const SHOP_W = 240, SHOP_H = 172, PITCH = 292, LEFT = 40;
+const ROW_TOP = [12, 326];
+const VIEW_W = 780, VIEW_H = 560;
+
+const HALL_DECOR = {
+  archive: ["📚", "🔬", "💎", "🖼️"],
+  lodge: ["🗺️", "🎒", "🔭", "📚"],
+  academy: ["🥏", "🚩", "🪴", "🏆"],
+  greenhouse: ["🌻", "🥣", "🧺", "🌿"],
+  conservatory: ["🍄", "🐚", "☁️", "🎟️"],
+};
 
 const CAT_MAP = {
   cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry", deer: "furry", bears: "furry", sloths: "furry",
@@ -48,13 +60,14 @@ export function enterPetRow(o) {
     <div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:radial-gradient(circle at top,#34305c,#100e1e);padding:8px 12px;box-sizing:border-box;overflow:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:860px;margin-bottom:6px;color:#fff;gap:6px;flex-wrap:wrap">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <strong style="font-size:15px">🏮 Pet Row Promenade</strong>
+          <strong data-place style="font-size:15px">🏮 Pet Row Promenade</strong>
           <span class="pill" data-total></span>
           <span class="pill" data-mon></span>
           <span class="pill" data-bells></span>
         </div>
         <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" data-kiosk="passport">🛂 Passport</button>
+          <a class="btn btn-sm" href="#xmas/pets">Variant coats</a>
           <button type="button" class="btn btn-sm" data-kiosk="flock">💖 My Flock</button>
           <button type="button" class="btn btn-sm" data-kiosk="fountain">⛲ Fountain</button>
           <button type="button" class="btn btn-sm" data-kiosk="salon">🎀 Salon</button>
@@ -72,6 +85,9 @@ export function enterPetRow(o) {
         <canvas width="${VIEW_W}" height="${VIEW_H}" aria-label="Pet Row, a bustling street of pet shops" style="width:100%;height:100%;border-radius:14px;border:2px solid #ffd27a;box-shadow:0 18px 46px rgba(0,0,0,.55);background:#b9a58c;cursor:pointer;display:block;touch-action:none"></canvas>
         <div data-modal role="dialog" hidden style="position:absolute;inset:10px;border-radius:12px;background:rgba(18,16,32,.97);border:2px solid #ffd27a;padding:14px;overflow:auto;color:#fff;z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.7)"></div>
       </div>
+      <nav class="chips" data-hall-nav aria-label="Pet Row buildings" style="justify-content:center;margin-top:6px">
+        ${PET_HALLS.map((h) => `<button type="button" class="chip" data-hall="${h.id}">${h.icon} ${h.name}</button>`).join("")}
+      </nav>
       <div data-filters style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:6px"></div>
       <nav class="chips" aria-label="Pet shops" style="margin-top:5px;justify-content:center;max-width:860px;max-height:92px;overflow:auto;flex:none"></nav>
       <div data-prompt style="margin-top:4px;min-height:32px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none"></div>
@@ -80,66 +96,72 @@ export function enterPetRow(o) {
 
   const $ = (sel) => box.querySelector(sel);
   const cv = $("canvas"), g = cv.getContext("2d"), promptEl = $("[data-prompt]"), modalEl = $("[data-modal]");
-  const chipsEl = $("nav.chips"), filtersEl = $("[data-filters]");
+  const chipsEl = $('nav[aria-label="Pet shops"]'), filtersEl = $("[data-filters]"), hallNav = $("[data-hall-nav]");
 
   const cols = Math.max(4, Math.ceil(shops.length / 2));
-  const streetW = Math.max(VIEW_W, LEFT * 2 + (cols - 1) * PITCH + SHOP_W);
+  const annexX = LEFT + cols * PITCH + 60;
+  const halls = PET_HALLS.map((building, index) => {
+    const x = annexX + index * 468;
+    return { ...building, x, y: 18, w: 408, h: 168, door: { x: x + 204, y: 204 } };
+  });
+  const streetW = annexX + halls.length * 468;
   const plots = shops.map((h, i) => {
     const x = LEFT + Math.floor(i / 2) * PITCH, y = ROW_TOP[i % 2];
     const sprites = h.show.slice(0, 2).map((id) => { const im = new Image(); im.src = petUrl(id, 1, "happy"); return im; });
     return { ...h, x, y, cat: CAT_MAP[h.slug] || "furry", door: { x: x + SHOP_W / 2, y: y + SHOP_H + 12 }, sprites };
   });
 
-  // 5 interactive street kiosks placed along the wide central promenade
+  // Street kiosks run along the central promenade.
   const KIOSKS = [
-    { id: "passport", x: 160, y: 204, icon: "🛂", label: "Pet Row Passport & Stamps", col: "#ffd27a" },
-    { id: "fountain", x: 460, y: 204, icon: "⛲", label: "Wishing Fountain", col: "#7fe0ff" },
-    { id: "salon",    x: 780, y: 204, icon: "🎀", label: "Pet Salon & Grooming", col: "#ff9ed0" },
-    { id: "stage",    x: 1120, y: 204, icon: "🏆", label: "Pet Talent Stage", col: "#ffb84d" },
-    { id: "bakery",   x: 1460, y: 204, icon: "🥐", label: "Treat Bakery Cart", col: "#a8f08a" },
-    { id: "raffle",   x: 1740, y: 204, icon: "🎟️", label: "Mystery Wheel Raffle", col: "#ffd84c" },
-    { id: "photo",    x: 2020, y: 204, icon: "📸", label: "Postcard Photo Booth", col: "#c8a8ff" },
-    { id: "rescue",   x: 2300, y: 204, icon: "🏡", label: "Stray Rescue Board", col: "#9ef0a8" },
+    { id: "passport", x: 160, y: 247, icon: "🛂", label: "Pet Row Passport & Stamps", col: "#ffd27a" },
+    { id: "fountain", x: 460, y: 247, icon: "⛲", label: "Wishing Fountain", col: "#7fe0ff" },
+    { id: "salon",    x: 780, y: 247, icon: "🎀", label: "Pet Salon & Grooming", col: "#ff9ed0" },
+    { id: "stage",    x: 1120, y: 247, icon: "🏆", label: "Pet Talent Stage", col: "#ffb84d" },
+    { id: "bakery",   x: 1460, y: 247, icon: "🥐", label: "Treat Bakery Cart", col: "#a8f08a" },
+    { id: "raffle",   x: 1740, y: 247, icon: "🎟️", label: "Mystery Wheel Raffle", col: "#ffd84c" },
+    { id: "photo",    x: 2020, y: 247, icon: "📸", label: "Postcard Photo Booth", col: "#c8a8ff" },
+    { id: "rescue",   x: 2300, y: 247, icon: "🏡", label: "Stray Rescue Board", col: "#9ef0a8" },
   ];
 
   // 6 glowing Golden Pawprints along the promenade (daily scavenger hunt)
   const PAWPRINTS = [
-    { id: 0, x: 290,  y: 186 },
-    { id: 1, x: 620,  y: 232 },
-    { id: 2, x: 960,  y: 184 },
-    { id: 3, x: 1300, y: 230 },
-    { id: 4, x: 1620, y: 186 },
-    { id: 5, x: 1900, y: 228 },
+    { id: 0, x: 290,  y: 222 },
+    { id: 1, x: 620,  y: 280 },
+    { id: 2, x: 960,  y: 222 },
+    { id: 3, x: 1300, y: 280 },
+    { id: 4, x: 1620, y: 222 },
+    { id: 5, x: 1900, y: 280 },
   ];
 
   // Ambient strolling pets on the promenade
   const AMBIENT_IDS = ["cats_ginger", "pups_corgi", "fx_fennec", "tu_otter", "po_capybara", "my_kodama"];
   const roamers = AMBIENT_IDS.map((id, i) => {
     const im = new Image(); im.src = petUrl(id, 1, "happy");
-    return { id, im, x: 120 + i * 260, y: 185 + (i % 2) * 40, dir: i % 2 ? 1 : -1, spd: 22 + (i % 3) * 8 };
+    return { id, im, x: 120 + i * 260, y: 227 + (i % 2) * 54, dir: i % 2 ? 1 : -1, spd: 22 + (i % 3) * 8 };
   });
 
   const start = plots.find((h) => h.slug === from);
-  let px = start ? start.door.x : 380, py = start ? start.door.y + 14 : 210, dir = "down", step = 0;
-  let petX = px - 26, petY = py + 8, activeIm = null, activeId = "";
-  let alive = true, raf = 0, last = performance.now(), walkTarget = null, camX = 0, skyMode = 0, filterCat = "all", searchQ = "";
+  let px = start ? start.door.x : 380, py = start ? start.door.y + 14 : 250, dir = "down", step = 0;
+  let petX = px - 26, petY = py + 8, activeIm = null, activeKey = "";
+  let alive = true, raf = 0, last = performance.now(), walkTarget = null, camX = 0, camY = 0, hall = null, streetReturn = null, skyMode = 0, filterCat = "all", searchQ = "";
   const SKY_LABELS = ["🌙 Dusk", "✨ Night", "☀️ Sunny"];
   const keys = new Set();
   const streetHearts = [];
 
-  const isSolid = (x, y) =>
-    x < 14 || x > streetW - 14 || y < 148 || y > 454 ||
-    plots.some((h) => x > h.x - 6 && x < h.x + SHOP_W + 6 && y > h.y - 6 && y < h.y + SHOP_H + 4);
+  const inBox = (x, y, [left, top, width, height]) =>
+    x > left - 5 && x < left + width + 5 && y > top - 5 && y < top + height + 5;
+  const footprints = [
+    ...plots.map(({ x, y }) => [x, y, SHOP_W, SHOP_H]),
+    ...halls.map(({ x, y, w, h }) => [x, y, w, h]),
+  ];
+  const isSolid = (x, y) => hall
+    ? x < 22 || x > HALL_W - 22 || y < 22 || y > HALL_H - 22 || HALL_WALLS.some((wall) => inBox(x, y, wall))
+    : x < 14 || x > streetW - 14 || y < 193 || y > VIEW_H - 14 || footprints.some((footprint) => inBox(x, y, footprint));
 
   function ensurePR() {
     const x = xs();
     if (!x) return null;
-    const pr = (x.petRow ||= { visited: {}, day: "", stampDone: 0, milestones: {}, showsDay: "", shows: 0, paws: {} });
-    if (pr.day !== today()) { pr.day = today(); pr.visited = {}; pr.stampDone = 0; pr.paws = {}; }
-    if (pr.showsDay !== today()) { pr.showsDay = today(); pr.shows = 0; }
-    pr.milestones ||= {};
-    pr.paws ||= {};
-    return { x, pr };
+    return { x, pr: petRowState(x) };
   }
 
   function totalProgress() {
@@ -152,17 +174,24 @@ export function enterPetRow(o) {
     return { have, total };
   }
 
-  function refreshBar() {
+  function refreshHeader() {
     const x = xs();
     const { have, total } = totalProgress();
     $("[data-total]").textContent = `🐾 ${have}/${total} friends`;
     $("[data-mon]").textContent = `🪙 ${Number(s.mon || 0).toLocaleString()} mon`;
     $("[data-bells]").textContent = `🔔 ${Number(x?.bells || 0).toLocaleString()} Bells`;
-    if (x?.active && x.active !== activeId) {
-      activeId = x.active;
-      activeIm = new Image();
-      activeIm.src = petUrl(activeId, x.pets?.[activeId]?.stage || 1, "happy");
+    const pet = x?.pets?.[x.active];
+    const stage = pet ? petStage(petLevel(pet).level) : 1;
+    const key = pet ? `${x.active}:${stage}:${pet.variant || 0}` : "";
+    if (key !== activeKey) {
+      activeKey = key;
+      activeIm = pet ? new Image() : null;
+      if (activeIm) activeIm.src = petUrl(x.active, stage, "happy", "", pet.variant);
     }
+  }
+
+  function refreshBar() {
+    refreshHeader();
     renderShops();
   }
 
@@ -188,12 +217,9 @@ export function enterPetRow(o) {
       visit(pool[Math.floor(Math.random() * pool.length)]);
     };
     const sIn = filtersEl.querySelector("[data-search]");
-    if (sIn) sIn.oninput = (e) => {
-      searchQ = e.target.value;
-      const pos = sIn.selectionStart;
+    if (sIn) sIn.oninput = () => {
+      searchQ = sIn.value;
       renderChipsOnly();
-      const cur = filtersEl.querySelector("[data-search]");
-      if (cur && pos != null) { cur.focus(); cur.setSelectionRange(pos, pos); }
     };
     renderChipsOnly();
   }
@@ -222,15 +248,19 @@ export function enterPetRow(o) {
     chipsEl.querySelectorAll("[data-shop]").forEach((b) => (b.onclick = () => visit(plots[+b.dataset.shop])));
   }
 
+  let modalTrigger = null;
   function closeModal() {
     modalEl.hidden = true;
     modalEl.innerHTML = "";
-    box.focus({ preventScroll: true });
+    const target = modalTrigger?.isConnected && box.contains(modalTrigger) ? modalTrigger : box;
+    modalTrigger = null;
+    target.focus({ preventScroll: true });
   }
 
   function openModal(title, sub, body, bind) {
     keys.clear();
     walkTarget = null;
+    if (modalEl.hidden) modalTrigger = document.activeElement;
     modalEl.hidden = false;
     modalEl.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
@@ -239,7 +269,9 @@ export function enterPetRow(o) {
       </div>
       ${body}`;
     modalEl.scrollTop = 0;
-    modalEl.querySelector("[data-close]").onclick = closeModal;
+    const close = modalEl.querySelector("[data-close]");
+    close.onclick = closeModal;
+    close.focus({ preventScroll: true });
     bind?.(modalEl);
   }
 
@@ -285,7 +317,7 @@ export function enterPetRow(o) {
       </div>`, (el) => {
       const sb = el.querySelector("#pr-stamp");
       if (sb) sb.onclick = () => {
-        if (pr.stampDone || visits < 3) return;
+        if (petRowState(x).stampDone || Object.keys(pr.visited).length < 3) return openPassport();
         pr.stampDone = 1; s.mon += 120; x.bells = (x.bells || 0) + 25;
         save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
         toast?.("Stamp Rally Complete! +120 mon & +25 Snowbells!");
@@ -293,7 +325,7 @@ export function enterPetRow(o) {
       };
       const stB = el.querySelector("#pr-stipend");
       if (stB) stB.onclick = () => {
-        if (!canStipend) return;
+        if (!masteredCount || pr.stipendDay === today()) return openPassport();
         pr.stipendDay = today(); s.mon += stipendMon; x.bells = (x.bells || 0) + stipendBells;
         save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
         toast?.(`Mastered-Shop Stipend! +${stipendMon} mon & +${stipendBells} Snowbells!`);
@@ -361,7 +393,7 @@ export function enterPetRow(o) {
     ];
     openModal("🎀 Pet Row Salon & Grooming", pet ? `Pampering ${esc(pet.name || sp[1])}` : "Set an active pet in Winterfest Pets to groom!", `
       ${pet ? `<div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:12px">
-        <div>${petSvg(x.active, pet.stage || 1, "love", { size: 92 })}</div>
+        <div>${petSvg(x.active, petStage(petLevel(pet).level), "love", { size: 92, variant: pet.variant })}</div>
         <div><strong>${esc(pet.name || sp[1])}</strong><div class="muted">Joy: ${pet.joy || 0}% · XP: ${pet.xp || 0}</div></div>
       </div>` : `<p class="muted" style="text-align:center">No active pet selected yet!</p>`}
       <div style="display:grid;gap:8px">
@@ -379,6 +411,7 @@ export function enterPetRow(o) {
         if (sv.freeDaily) pr.salonDay = today();
         if (sv.cost) s.mon -= sv.cost;
         pet.joy = 100; pet.hunger = Math.min(100, (pet.hunger || 0) + 25);
+        pet.at = Date.now();
         pet.xp = (pet.xp || 0) + sv.xp;
         x.bells = (x.bells || 0) + sv.bells;
         save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
@@ -394,6 +427,7 @@ export function enterPetRow(o) {
     const { x, pr } = d;
     const pet = x.active && x.pets?.[x.active];
     const sp = pet ? species(x.active) : null;
+    const stage = pet ? petStage(petLevel(pet).level) : 1;
     const left = Math.max(0, 3 - (pr.shows || 0));
     const events = [
       { id: "agility", name: "🌀 Agility Hoop Dash", base: 28 },
@@ -402,7 +436,7 @@ export function enterPetRow(o) {
       { id: "finale",  name: "🌟 Starlight Grand Finale", base: 55 },
     ];
     openModal("🏆 Pet Row Talent Stage", `${left}/3 rewarded shows left today`, `
-      ${pet ? `<div style="text-align:center;margin-bottom:10px">${petSvg(x.active, pet.stage || 1, "happy", { size: 84 })}<div><strong>${esc(pet.name || sp[1])}</strong> (Stage ${pet.stage || 1})</div></div>`
+      ${pet ? `<div style="text-align:center;margin-bottom:10px">${petSvg(x.active, stage, "happy", { size: 84, variant: pet.variant })}<div><strong>${esc(pet.name || sp[1])}</strong> (Stage ${stage})</div></div>`
         : `<p class="muted" style="text-align:center">Pick an active pet first in Winterfest → Pets!</p>`}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px">
         ${events.map((ev) => `<button type="button" class="btn btn-accent" data-ev="${ev.id}" ${!pet || !left ? "disabled" : ""} style="height:auto;padding:12px;flex-direction:column;gap:4px">
@@ -411,10 +445,10 @@ export function enterPetRow(o) {
       </div>`, (el) => {
       el.querySelectorAll("[data-ev]").forEach((b) => (b.onclick = () => {
         const ev = events.find((q) => q.id === b.dataset.ev);
-        if (!ev || !pet || !left) return;
+        if (!ev || !pet || petRowState(x).shows >= 3) return openStage();
         pr.shows = (pr.shows || 0) + 1;
-        const rarBonus = { c: 0, r: 8, e: 16, l: 28 }[sp[2]] || 6;
-        const pay = ev.base + (pet.stage || 1) * 10 + rarBonus + Math.floor(Math.random() * 18);
+        const rarBonus = { c: 0, r: 8, e: 16, l: 28 }[sp?.[2]] ?? 6;
+        const pay = ev.base + petStage(petLevel(pet).level) * 10 + rarBonus + Math.floor(Math.random() * 18);
         const bells = 12 + Math.floor(pay / 4);
         s.mon += pay; x.bells = (x.bells || 0) + bells;
         pet.xp = (pet.xp || 0) + 25;
@@ -445,6 +479,7 @@ export function enterPetRow(o) {
         pet.xp = (pet.xp || 0) + tr.xp;
         pet.joy = Math.min(100, (pet.joy || 0) + tr.joy);
         pet.hunger = Math.min(100, (pet.hunger || 0) + tr.joy);
+        pet.at = Date.now();
         x.bells = (x.bells || 0) + tr.bells;
         save(); saveXmas(); refreshBar(); hud?.(); ping?.("blip");
         toast?.(`Yum! Fed ${pet.name || sp[1]} a ${tr.name} (+${tr.xp} XP, +${tr.bells} Snowbells)!`);
@@ -457,7 +492,8 @@ export function enterPetRow(o) {
     const d = ensurePR();
     if (!d) return;
     const { x, pr } = d;
-    if (pr.raffleDay !== today()) { pr.raffleDay = today(); pr.raffleSpins = 0; }
+    const day = today();
+    if (pr.raffleDay !== day) { pr.raffleDay = day; pr.raffleSpins = 0; }
     const left = Math.max(0, 2 - (pr.raffleSpins || 0));
     openModal("🎟️ Pet Row Mystery Wheel", `25 mon per spin · ${left}/2 spins left today`, `
       <div style="text-align:center;padding:12px">
@@ -466,7 +502,7 @@ export function enterPetRow(o) {
         <button type="button" class="btn btn-accent" id="pr-spin" ${!left || (s.mon || 0) < 25 ? "disabled" : ""}>${left ? "Spin Wheel · 25 mon" : "Come back tomorrow!"}</button>
       </div>`, (el) => {
       el.querySelector("#pr-spin").onclick = () => {
-        if (!left || (s.mon || 0) < 25) return;
+        if (pr.raffleDay !== today() || pr.raffleSpins >= 2 || (s.mon || 0) < 25) return openRaffle();
         pr.raffleSpins = (pr.raffleSpins || 0) + 1;
         s.mon -= 25;
         const r = Math.random();
@@ -505,7 +541,8 @@ export function enterPetRow(o) {
         <canvas id="pr-card" width="520" height="300" style="width:100%;max-width:520px;border-radius:12px;border:2px solid #ffd27a;background:#1c1836"></canvas>
         <button type="button" class="btn btn-accent" id="pr-dl">Download Postcard PNG</button>
       </div>`, (el) => {
-      const pc = el.querySelector("#pr-card"), pg = pc.getContext("2d");
+      const pc = el.querySelector("#pr-card"), pg = pc.getContext("2d"), download = el.querySelector("#pr-dl");
+      const companion = pet ? activeIm : null;
       const grad = pg.createLinearGradient(0, 0, 520, 300);
       grad.addColorStop(0, "#2c224c"); grad.addColorStop(1, "#5c3458");
       pg.fillStyle = grad; pg.fillRect(0, 0, 520, 300);
@@ -516,7 +553,14 @@ export function enterPetRow(o) {
         pg.beginPath(); pg.arc(46 + i * 62, 46, 10, 0, 7); pg.fill();
       }
       drawFox(pg, 220, 224, "down", 0, fur, tailsN, s.hat, 0, false);
-      if (activeIm?.complete && activeIm.naturalWidth) pg.drawImage(activeIm, 265, 186, 56, 56);
+      if (companion?.complete && companion.naturalWidth) {
+        pg.drawImage(companion, 265, 186, 56, 56);
+      } else if (companion && !companion.complete) {
+        download.disabled = true;
+        companion.decode().then(() => {
+          if (pc.isConnected) pg.drawImage(companion, 265, 186, 56, 56);
+        }).catch(() => {}).finally(() => { download.disabled = false; });
+      }
       pg.fillStyle = "#ffd27a"; pg.font = "800 22px system-ui"; pg.textAlign = "left";
       pg.fillText("Greetings from Pet Row!", 28, 92);
       pg.fillStyle = "#eef4ff"; pg.font = "600 13px system-ui";
@@ -524,7 +568,7 @@ export function enterPetRow(o) {
       if (sp) pg.fillText(`Companion: ${pet.name || sp[1]}`, 28, 138);
       pg.fillStyle = "#ffd27a"; pg.font = "700 11px system-ui"; pg.textAlign = "right";
       pg.fillText(today(), 490, 276);
-      el.querySelector("#pr-dl").onclick = () => {
+      download.onclick = () => {
         const a = document.createElement("a");
         a.download = "kitsune-pet-row-postcard.png";
         a.href = pc.toDataURL("image/png");
@@ -533,27 +577,29 @@ export function enterPetRow(o) {
     });
   }
 
-  function openFlock(qText = "", sortBy = "recent") {
+  function openFlock(qText = "", sortBy = "recent", page = 0) {
     const x = xs();
     if (!x) return toast?.("Loading Pet Row data...");
     const all = Object.entries(x.pets || {}).map(([id, p]) => ({ id, p, sp: species(p.sp || id) })).filter((r) => r.sp);
     if (sortBy === "xp") all.sort((a, b) => (b.p.xp || 0) - (a.p.xp || 0));
     else if (sortBy === "name") all.sort((a, b) => (a.p.name || a.sp[1]).localeCompare(b.p.name || b.sp[1]));
-    else all.sort((a, b) => (b.p.born || 0) - (a.p.born || 0));
+    else all.sort((a, b) => petAcquiredAt(b.p) - petAcquiredAt(a.p));
     const q = qText.trim().toLowerCase();
     const list = q ? all.filter((r) => r.sp[1].toLowerCase().includes(q) || (r.p.name || "").toLowerCase().includes(q)) : all;
+    const pageSize = 24, pageCount = Math.max(1, Math.ceil(list.length / pageSize));
+    page = Math.max(0, Math.min(page, pageCount - 1));
     openModal(`💖 My Flock (${all.length} collected)`, "Switch your active companion, rename favorites, or pet anyone for +3 XP!", `
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-        <input type="search" id="fl-q" value="${esc(qText)}" placeholder="Filter your pets…" style="flex:1;min-width:170px;max-width:280px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff">
+        <input type="text" inputmode="search" aria-label="Filter your pets" id="fl-q" value="${esc(qText)}" placeholder="Filter your pets…" style="flex:1;min-width:170px;max-width:280px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff">
         ${[["recent", "Recent"], ["xp", "Top XP"], ["name", "A–Z"]].map(([k, lbl]) =>
           `<button type="button" class="btn btn-sm${sortBy === k ? " btn-accent" : ""}" data-sort="${k}">${lbl}</button>`
         ).join("")}
       </div>
       ${list.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px">
-        ${list.slice(0, 60).map((r) => {
+        ${list.slice(page * pageSize, (page + 1) * pageSize).map((r) => {
           const isAct = x.active === r.id;
           return `<div style="padding:8px;border-radius:10px;border:1px solid ${isAct ? "#ffd27a" : "rgba(255,255,255,.16)"};background:rgba(255,255,255,.06);text-align:center">
-            <div>${petSvg(r.id, 1, "happy", { size: 58 })}</div>
+            <div>${petSvg(r.sp[0], petStage(petLevel(r.p).level), "happy", { size: 58, variant: r.p.variant })}</div>
             <strong style="font-size:12.5px;display:block">${esc(r.p.name || r.sp[1])}</strong>
             <small class="muted" style="display:block;margin-bottom:6px">XP ${r.p.xp || 0} · Joy ${r.p.joy || 0}%</small>
             <div style="display:flex;gap:4px;justify-content:center">
@@ -563,7 +609,12 @@ export function enterPetRow(o) {
             </div>
           </div>`;
         }).join("")}
-      </div>` : `<p class="muted">No pets match yet — explore Pet Row shops or catch wild pets on the map!</p>`}`, (el) => {
+      </div>` : `<p class="muted">No pets match yet — explore Pet Row shops or catch wild pets on the map!</p>`}
+      ${pageCount > 1 ? `<nav class="chips" aria-label="Flock pages">
+        <button type="button" class="btn btn-sm" data-fl-page="${page - 1}" ${page === 0 ? "disabled" : ""}>Previous</button>
+        <span>Page ${page + 1} of ${pageCount}</span>
+        <button type="button" class="btn btn-sm" data-fl-page="${page + 1}" ${page + 1 >= pageCount ? "disabled" : ""}>Next</button>
+      </nav>` : ""}`, (el) => {
       const inp = el.querySelector("#fl-q");
       if (inp) inp.oninput = (e) => {
         const pos = inp.selectionStart;
@@ -571,19 +622,20 @@ export function enterPetRow(o) {
         const cur = modalEl.querySelector("#fl-q");
         if (cur && pos != null) { cur.focus(); cur.setSelectionRange(pos, pos); }
       };
+      el.querySelectorAll("[data-fl-page]").forEach((b) => (b.onclick = () => openFlock(qText, sortBy, +b.dataset.flPage)));
       el.querySelectorAll("[data-sort]").forEach((b) => (b.onclick = () => openFlock(qText, b.dataset.sort)));
       el.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
         x.active = b.dataset.act;
         saveXmas(); refreshBar(); hud?.(); ping?.("choice");
         toast?.(`${species(x.active)?.[1] || x.active} is now following you!`);
-        openFlock(qText, sortBy);
+        openFlock(qText, sortBy, page);
       }));
       el.querySelectorAll("[data-pat]").forEach((b) => (b.onclick = () => {
         const p = x.pets?.[b.dataset.pat];
         if (!p) return;
         p.xp = (p.xp || 0) + 3; p.joy = Math.min(100, (p.joy || 0) + 5);
         saveXmas(); ping?.("blip");
-        openFlock(qText, sortBy);
+        openFlock(qText, sortBy, page);
       }));
       el.querySelectorAll("[data-ren]").forEach((b) => (b.onclick = () => {
         const p = x.pets?.[b.dataset.ren];
@@ -593,28 +645,22 @@ export function enterPetRow(o) {
         if (next && next.trim()) {
           p.name = next.trim().slice(0, 24);
           saveXmas(); ping?.("choice");
-          openFlock(qText, sortBy);
+          openFlock(qText, sortBy, page);
         }
       }));
     });
   }
 
   function openRescue() {
-    const x = xs();
-    if (!x) return toast?.("Loading Pet Row data...");
-    const pr = ensurePr(x);
+    const d = ensurePR();
+    if (!d) return toast?.("Loading Pet Row data...");
+    const { x, pr } = d;
+    const day = today();
+    const pool = shops.flatMap((h) => (h.show || []).filter((id) => species(id)));
+    const saveLineup = pr.rescueDay !== day || !Array.isArray(pr.rescuePicks);
+    const pick = dailyRescue(pr, pool, x.pets, day);
+    if (saveLineup) saveXmas();
     const rescued = (pr.rescued ||= {});
-    const pool = [...new Set(shops.flatMap((h) => h.show || []))].filter((id) => species(id));
-    let seed = [...today()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-    const pick = [];
-    const missing = pool.filter((id) => !x.pets?.[id]);
-    const src = missing.length >= 3 ? missing : pool;
-    for (let i = 0; i < 3 && src.length; i++) {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      const id = src[seed % src.length];
-      if (!pick.includes(id)) pick.push(id);
-      else pick.push(src[(seed + i + 1) % src.length]);
-    }
     const stamps = Object.keys(pr.visited || {}).length;
     const free = stamps >= 3;
     const cost = free ? 0 : 30;
@@ -622,6 +668,7 @@ export function enterPetRow(o) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
         ${pick.map((id, idx) => {
           const sp = species(id);
+          if (!sp) return "";
           const own = !!x.pets?.[id];
           const done = !!rescued[idx];
           return `<div style="padding:12px;border-radius:12px;border:1px solid ${done ? "rgba(158,240,168,.55)" : "rgba(255,255,255,.18)"};background:rgba(255,255,255,.06);text-align:center">
@@ -634,13 +681,14 @@ export function enterPetRow(o) {
       </div>`, (el) => {
       el.querySelectorAll("[data-res]").forEach((b) => (b.onclick = () => {
         const idx = b.dataset.res, id = b.dataset.sp, sp = species(id);
-        if (rescued[idx] || !sp) return;
+        if (pr.rescueDay !== day || day !== today()) return openRescue();
+        if (rescued[idx] || !sp || pick[idx] !== id) return;
         if (!free && (s.mon || 0) < cost) return toast?.(`Need ${cost} mon (or 3 Passport stamps today for FREE)!`);
         if (!free) { s.mon -= cost; save(); }
         rescued[idx] = 1;
         if (!x.pets?.[id]) {
           x.pets = x.pets || {};
-          x.pets[id] = { sp: id, name: sp[1], xp: 10, joy: 80, mood: "happy", born: Date.now() };
+          x.pets[id] = { sp: id, name: sp[1], xp: 10, joy: 80, hunger: 92, at: Date.now(), born: day };
           if (!x.active) x.active = id;
           toast?.(`🏡 Rescued ${sp[1]}! Welcome to your flock!`);
         } else {
@@ -656,9 +704,9 @@ export function enterPetRow(o) {
   }
 
   function openBadges() {
-    const x = xs();
-    if (!x) return toast?.("Loading Pet Row data...");
-    const pr = ensurePr(x);
+    const d = ensurePR();
+    if (!d) return toast?.("Loading Pet Row data...");
+    const { x, pr } = d;
     pr.badges ||= {};
     const totalPets = Object.keys(x.pets || {}).length;
     const totalStars = Object.values(x.pets || {}).reduce((sum, p) => sum + (p?.stars || 1), 0);
@@ -687,7 +735,7 @@ export function enterPetRow(o) {
         if (!b || !b.ok || pr.badges[b.id]) return;
         pr.badges[b.id] = 1; s.mon += b.mon; x.bells = (x.bells || 0) + b.bells;
         save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
-        toast(`${b.label} claimed! +${b.mon} mon & +${b.bells} Snowbells!`);
+        toast?.(`${b.label} claimed! +${b.mon} mon & +${b.bells} Snowbells!`);
         openBadges();
       }));
     });
@@ -695,12 +743,68 @@ export function enterPetRow(o) {
 
   const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, badges: openBadges, photo: openPhoto };
 
+  const habitatGroups = new Map([
+    ...["kit", "bunny", "ermine", "fawn", "cub", "cat", "arcticfox", "snowleopard", "snowhare", "caribou"].map((id) => [id, "furry"]),
+    ...["yeti", "dragon", "spirit", "ninefox", "winternine", "frostwyrm"].map((id) => [id, "mythic"]),
+    ...["penguin", "narwhal", "walrus"].map((id) => [id, "aquatic"]),
+    ...["robin", "owl", "celestialowl", "puffin"].map((id) => [id, "avian"]),
+    ...plots.flatMap(({ ids, cat }) => ids.map((id) => [id, cat])),
+  ]);
+  const activities = createPetHallActivities({
+    habitatGroup: (id) => habitatGroups.get(id),
+    ensurePR, openModal, s, toast,
+    commit() { save(); saveXmas(); refreshHeader(); hud?.(); ping?.("choice"); },
+  });
+
+  function changeBuilding(nextHall) {
+    if (!modalEl.hidden) closeModal();
+    keys.clear();
+    walkTarget = null;
+    if (nextHall) {
+      streetReturn = nextHall.door;
+      hall = nextHall;
+      px = HALL_EXIT.x;
+      py = HALL_EXIT.y - 22;
+    } else {
+      hall = null;
+      px = streetReturn.x;
+      py = streetReturn.y + 10;
+    }
+    petX = px - 26;
+    petY = py + 8;
+    camX = Math.max(0, Math.min((hall ? HALL_W : streetW) - VIEW_W, px - VIEW_W / 2));
+    camY = hall ? Math.max(0, Math.min(HALL_H - VIEW_H, py - VIEW_H / 2)) : 0;
+    filtersEl.hidden = !!hall;
+    chipsEl.hidden = !!hall;
+    filtersEl.style.display = hall ? "none" : "flex";
+    chipsEl.style.display = hall ? "none" : "";
+    hallNav.innerHTML = hall
+      ? `<button type="button" class="chip" data-hall-exit>Return to Pet Row</button>${hall.rooms.map((room) => `<button type="button" class="chip" data-room="${room.id}">${room.icon} ${room.label}</button>`).join("")}`
+      : halls.map((h) => `<button type="button" class="chip" data-hall="${h.id}">${h.icon} ${h.name}</button>`).join("");
+    $("[data-place]").textContent = hall ? `${hall.icon} ${hall.name}` : "🏮 Pet Row Promenade";
+    $("[data-sky]").hidden = !!hall;
+    $("[data-out]").textContent = hall ? "Back to street (Esc)" : "Exit (Esc)";
+    cv.setAttribute("aria-label", hall ? `${hall.name}, four walkable rooms` : "Pet Row, a bustling street of pet shops");
+    box.focus({ preventScroll: true });
+    ping?.("open");
+  }
+
+  hallNav.onclick = (event) => {
+    const btn = event.target.closest("button");
+    if (!btn) return;
+    if (btn.hasAttribute("data-hall-exit")) return changeBuilding(null);
+    if (btn.dataset.room && hall) return activities.open(hall, hall.rooms.find((room) => room.id === btn.dataset.room));
+    const building = halls.find((h) => h.id === btn.dataset.hall);
+    if (building) changeBuilding(building);
+  };
+
   const leave = () => {
     if (!alive) return;
     alive = false;
     cancelAnimationFrame(raf);
     window.removeEventListener("keydown", onKey, true);
     window.removeEventListener("keyup", onUp, true);
+    window.removeEventListener("blur", onBlur);
     box.remove();
     onLeave?.();
   };
@@ -710,22 +814,38 @@ export function enterPetRow(o) {
     onVisit(h.slug);
   };
 
-  $("[data-out]").onclick = leave;
+  $("[data-out]").onclick = () => hall ? changeBuilding(null) : leave();
   $("[data-sky]").onclick = (e) => { skyMode = (skyMode + 1) % 3; e.currentTarget.textContent = SKY_LABELS[skyMode]; };
   box.querySelectorAll("[data-kiosk]").forEach((b) => (b.onclick = () => KIOSK_OPEN[b.dataset.kiosk]?.()));
 
   cv.addEventListener("pointerdown", (e) => {
-    if (!modalEl.hidden) return;
+    if (!modalEl.hidden || e.button !== 0) return;
+    if (e.pointerType !== "touch") { e.preventDefault(); box.focus({ preventScroll: true }); }
     const r = cv.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * VIEW_W + camX, y = ((e.clientY - r.top) / r.height) * VIEW_H;
+    if (!r.width || !r.height) return;
+    const x = ((e.clientX - r.left) / r.width) * VIEW_W + camX, y = ((e.clientY - r.top) / r.height) * VIEW_H + camY;
+    if (hall) {
+      const station = [...hall.rooms, HALL_EXIT].find((point) => Math.hypot(point.x - x, point.y - y) < 40);
+      if (station) return use({ type: "station", ...station });
+      if (!isSolid(x, y)) walkTarget = { x, y };
+      return;
+    }
+    const building = halls.find((h) => x > h.x && x < h.x + h.w && y > h.y && y < h.y + h.h);
+    if (building) return changeBuilding(building);
     const k = KIOSKS.find((q) => Math.hypot(q.x - x, q.y - y) < 28);
     if (k) return KIOSK_OPEN[k.id]?.();
     const shop = plots.find((h) => x > h.x && x < h.x + SHOP_W && y > h.y && y < h.y + SHOP_H);
     if (shop) return visit(shop);
-    walkTarget = { x: Math.max(20, Math.min(streetW - 20, x)), y: Math.max(152, Math.min(450, y)) };
+    walkTarget = { x: Math.max(20, Math.min(streetW - 20, x)), y: Math.max(193, Math.min(VIEW_H - 14, y)) };
   });
 
   const near = () => {
+    if (hall) {
+      const station = [...hall.rooms, HALL_EXIT].find((point) => Math.hypot(point.x - px, point.y - py) < 52);
+      return station ? { type: "station", ...station } : null;
+    }
+    const building = halls.find((h) => Math.hypot(h.door.x - px, h.door.y - py) < 46);
+    if (building) return { type: "building", ...building };
     const k = KIOSKS.find((q) => Math.hypot(q.x - px, q.y - py) < 42);
     if (k) return { type: "kiosk", ...k };
     const h = plots.find((q) => Math.hypot(q.door.x - px, q.door.y - py) < 42);
@@ -733,35 +853,50 @@ export function enterPetRow(o) {
     return null;
   };
 
+  function use(hit) {
+    if (hit.type === "station") return hit.id === "exit" ? changeBuilding(null) : activities.open(hall, hit);
+    if (hit.type === "building") return changeBuilding(hit);
+    if (hit.type === "kiosk") return KIOSK_OPEN[hit.id]?.();
+    visit(hit);
+  }
+
   const onKey = (e) => {
-    if (!alive || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!alive || !box.contains(e.target) || e.isComposing || e.metaKey || e.ctrlKey || e.altKey
+      || document.querySelector(".modal, #reader:not([hidden]), #book:not([hidden]), .pop")) return;
     const k = e.key.toLowerCase();
-    if (k === "tab") return;
-    e.stopPropagation();
+    if (k === "tab") {
+      if (!modalEl.hidden) keepTabIn(e, modalEl);
+      return;
+    }
     if (k === "escape") {
+      e.stopPropagation();
       e.preventDefault();
+      if (e.repeat) return;
       if (!modalEl.hidden) closeModal();
+      else if (hall) changeBuilding(null);
       else leave();
       return;
     }
-    if (!modalEl.hidden) return;
+    if (!modalEl.hidden || e.target.closest?.("input, select, textarea, [contenteditable]")) return;
     if (k === "e" || k === " " || k === "enter") {
-      if (k !== "e" && e.target.closest?.("button")) return;
+      if (k !== "e" && e.target.closest?.("button, a")) return;
+      e.stopPropagation();
       e.preventDefault();
       const hit = near();
-      if (hit && !e.repeat) {
-        if (hit.type === "kiosk") KIOSK_OPEN[hit.id]?.();
-        else visit(hit);
-      }
+      if (hit && !e.repeat) use(hit);
       return;
     }
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
+      e.stopPropagation();
       e.preventDefault();
       walkTarget = null;
       keys.add(k);
     }
   };
   const onUp = (e) => keys.delete(e.key.toLowerCase());
+  const onBlur = () => keys.clear();
+  box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget)) onBlur(); });
+  window.addEventListener("blur", onBlur);
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onUp, true);
 
@@ -788,17 +923,17 @@ export function enterPetRow(o) {
     pill(x + 6, y + 34, SHOP_W - 12, SHOP_H - 34, h.front, "rgba(0,0,0,.3)", [4, 4, 2, 2]);
     pill(x, y + 10, SHOP_W, 30, h.roof, h.accent, [18, 18, 2, 2]);
     g.fillStyle = h.roof;
-    for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(x + 12 + i * 24, y + 40, 12, 0, Math.PI); g.fill(); }
+    for (let i = 0; i < SHOP_W / 24; i++) { g.beginPath(); g.arc(x + 12 + i * 24, y + 40, 12, 0, Math.PI); g.fill(); }
     pill(x + 10, y, SHOP_W - 20, 24, "rgba(24,18,38,.94)", h.accent, 8);
     label(`${h.icon} ${h.name}`, x + SHOP_W / 2, y + 16, "#fff", "700 11px system-ui", SHOP_W - 30);
-    [x + 14, x + SHOP_W - 64].forEach((wx, i) => {
-      pill(wx, y + 60, 50, 50, "#fff2c8", h.accent, [22, 22, 4, 4]);
+    [x + 22, x + SHOP_W - 92].forEach((wx, i) => {
+      pill(wx, y + 65, 70, 72, "#fff2c8", h.accent, [22, 22, 4, 4]);
       const im = h.sprites[i];
-      if (im?.complete && im.naturalWidth) g.drawImage(im, wx + 3, y + 64 + Math.sin(now / 600 + wx) * 2, 44, 45);
+      if (im?.complete && im.naturalWidth) g.drawImage(im, wx + 4, y + 70 + Math.sin(now / 600 + wx) * 2, 62, 62);
     });
-    pill(x + SHOP_W / 2 - 17, y + 74, 34, SHOP_H - 74, "#4a2c1c", h.accent, [17, 17, 0, 0]);
+    pill(x + SHOP_W / 2 - 17, y + 99, 34, SHOP_H - 99, "#4a2c1c", h.accent, [17, 17, 0, 0]);
     g.fillStyle = h.accent;
-    g.beginPath(); g.arc(x + SHOP_W / 2 + 9, y + 106, 2.5, 0, 7); g.fill();
+    g.beginPath(); g.arc(x + SHOP_W / 2 + 9, y + 138, 2.5, 0, 7); g.fill();
     const have = h.ids.filter((id) => !!xs()?.pets?.[id]).length;
     pill(x + SHOP_W / 2 - 24, y + 47, 48, 16, "rgba(24,18,38,.85)", null, 8);
     label(`${have}/${h.ids.length}`, x + SHOP_W / 2, y + 58, have === h.ids.length ? "#8cff98" : "#ffe896");
@@ -813,6 +948,123 @@ export function enterPetRow(o) {
     label(k.icon, k.x, k.y - 1 + b, "#fff", "18px system-ui");
     pill(k.x - 42, k.y + 16, 84, 15, "rgba(20,16,32,.86)", null, 6);
     label(k.label.split(" ")[0] + " " + (k.label.split(" ")[1] || ""), k.x, k.y + 27, k.col, "700 9.5px system-ui", 80);
+  }
+
+  function drawBuilding(building) {
+    const { x, y, w, h, color, front, icon, name } = building;
+    pill(x + 6, y + 40, w - 12, h - 40, front, color, 6);
+    pill(x + 28, y + 9, w - 56, 53, "#25213b", color, [28, 28, 4, 4]);
+    pill(x + 92, y, w - 184, 35, "#302644", color, [18, 18, 5, 5]);
+    label(`${icon} ${name}`, x + w / 2, y + 24, color, "800 17px system-ui", w - 194);
+    for (const offset of [28, 98, w - 148, w - 78]) {
+      pill(x + offset, y + 67, 50, 64, "#ffe9ac", color, [19, 19, 3, 3]);
+      g.fillStyle = front;
+      g.fillRect(x + offset + 24, y + 68, 3, 62);
+      g.fillRect(x + offset + 2, y + 97, 46, 3);
+    }
+    pill(x + w / 2 - 32, y + 74, 64, h - 74, "#251e33", color, [31, 31, 2, 2]);
+    pill(x + w / 2 - 40, y + h, 80, 8, color, null, 2);
+  }
+
+  const exhibitImages = new Map();
+
+  function specimenImage(id, variant = 0) {
+    const key = `${id}:${variant}`;
+    if (!exhibitImages.has(key)) {
+      const image = new Image();
+      image.src = petUrl(id, 1, "happy", "", variant);
+      exhibitImages.set(key, image);
+    }
+    return exhibitImages.get(key);
+  }
+  function drawExhibits(station) {
+    const exhibits = xs()?.petRow?.district?.research?.exhibits || [];
+    for (let i = 0; i < 4; i++) {
+      const x = station.x - 102 + i * 68, y = station.y - 88;
+      pill(x - 24, y - 23, 48, 46, "#211c35", hall.color, 10);
+      const key = exhibits[i];
+      if (!key) continue;
+      const [id, variant] = key.split(":");
+      const image = specimenImage(id, +variant);
+      if (image.complete && image.naturalWidth) g.drawImage(image, x - 20, y - 21, 40, 40);
+    }
+  }
+
+  function drawHabitat(station, now) {
+    const { x, y, id } = station;
+    const data = xs();
+    const wing = data?.petRow?.district?.conservatory?.wings[id];
+    pill(x - 148, y - 111, 296, 63, HABITATS[id].color, wing?.enriched ? "#ffda83" : hall.color, 30);
+    for (let i = 0; i < 4; i++) {
+      const px = x + (i - 1.5) * 62;
+      pill(px - 17, y - 73, 34, 12, "#252340", null, 6);
+      const petId = wing?.residents[i], pet = data?.pets[petId];
+      if (!pet) continue;
+      const image = specimenImage(petId, pet.variant);
+      const bob = Math.sin(now / 360 + i * 2) * 2;
+      if (image.complete && image.naturalWidth) g.drawImage(image, px - 21, y - 105 + bob, 42, 42);
+    }
+  }
+
+  function drawHall(now, moving) {
+    camX = Math.max(0, Math.min(HALL_W - VIEW_W, px - VIEW_W / 2));
+    camY = Math.max(0, Math.min(HALL_H - VIEW_H, py - VIEW_H / 2));
+    g.save();
+    g.translate(-Math.round(camX), -Math.round(camY));
+    g.fillStyle = "#222038";
+    g.fillRect(0, 0, HALL_W, HALL_H);
+    pill(15, 15, HALL_W - 30, HALL_H - 30, hall.front, hall.color, 20);
+    pill(527, 24, 126, HALL_H - 48, "#26223e", hall.color, 15);
+    pill(24, 344, HALL_W - 48, 72, "#26223e", null, 15);
+    for (const station of hall.rooms) {
+      const [x, y, w, h] = station.room;
+      pill(x, y, w, h, "#332b48", hall.color, 18);
+      pill(x + 20, y + 18, w - 40, h - 36, hall.front, null, 14);
+      for (const offset of [46, w - 86]) {
+        pill(x + offset, y + 32, 40, 56, "#f6d791", hall.color, [18, 18, 4, 4]);
+        pill(x + offset + 19, y + 33, 2, 52, hall.front, null, 0);
+      }
+      pill(station.x - 105, station.y - 45, 210, 108, "#29243c", hall.color, 20);
+      label(station.icon, station.x, station.y + 7, "#fff", "32px system-ui");
+      label(station.label, station.x, station.y + 42, hall.color, "700 15px system-ui", 194);
+      const prop = HALL_DECOR[hall.id][hall.rooms.indexOf(station)];
+      for (const offset of [-160, 160]) {
+        pill(station.x + offset - 29, station.y + 17, 58, 37, "#241e31", hall.color, 9);
+        label(prop, station.x + offset, station.y + 43, "#fff", "23px system-ui");
+      }
+      if (HABITATS[station.id]) drawHabitat(station, now);
+      if (station.id === "gallery") drawExhibits(station);
+      if (station.id === "beds") {
+        const beds = greenhouseBeds(xs()?.petRow?.district?.greenhouse);
+        beds.forEach(({ icon, ready }, i) => {
+          const x = station.x + (i - (beds.length - 1) / 2) * 52, y = station.y - 88;
+          pill(x - 22, y - 18, 44, 36, "#533f32", ready ? "#ffda83" : "#896e55", 7);
+          label(ready ? icon : icon ? "🌱" : "·", x, y + 7, "#ffe8b3", "20px system-ui");
+        });
+      }
+    }
+    for (const [x, y, w, h] of HALL_WALLS) pill(x, y, w, h, "#241e31", hall.color, 3);
+    pill(HALL_EXIT.x - 50, HALL_EXIT.y - 10, 100, 28, "#231d38", hall.color, 9);
+    label("Street exit", HALL_EXIT.x, HALL_EXIT.y + 9, hall.color, "700 13px system-ui");
+    if (activeIm?.complete && activeIm.naturalWidth) g.drawImage(activeIm, petX - 18, petY - 30, 36, 36);
+    drawFox(g, px, py, dir, step, fur, tailsN, s.hat, now, moving);
+    g.restore();
+    pill(12, 12, 218, 28, "#231e35", hall.color, 9);
+    label(`${hall.icon} ${hall.name}`, 121, 31, hall.color, "800 14px system-ui", 205);
+  }
+
+  function updatePrompt() {
+    const hit = near();
+    const key = hit ? hit.id || hit.slug : hall?.id || "street";
+    if (promptEl.dataset.lbl === key && promptEl.firstChild) return;
+    promptEl.dataset.lbl = key;
+    const title = hit?.name || hit?.label;
+    const action = hit?.type === "building" || hit?.type === "shop" ? `Enter ${title}` : title;
+    promptEl.innerHTML = hit
+      ? `<button type="button" class="btn btn-accent btn-sm" data-act><kbd>E</kbd> ${esc(action)}</button>`
+      : `<span class="muted">${hall ? "Walk to a room to use its station." : "Walk to a storefront or use a building shortcut."}</span>`;
+    const btn = promptEl.querySelector("[data-act]");
+    if (btn) btn.onclick = () => use(hit);
   }
 
   const frame = (now) => {
@@ -830,10 +1082,10 @@ export function enterPetRow(o) {
     const moving = !!(ax || ay);
     if (moving) {
       const m = Math.hypot(ax, ay), nx = px + (ax / m) * 230 * dt, ny = py + (ay / m) * 230 * dt;
-      let went = false;
-      if (!isSolid(nx, py)) { px = nx; went = true; }
-      if (!isSolid(px, ny)) { py = ny; went = true; }
-      if (!went) walkTarget = null;
+      const priorX = px, priorY = py;
+      if (!isSolid(nx, py)) px = nx;
+      if (!isSolid(px, ny)) py = ny;
+      if (px === priorX && py === priorY) walkTarget = null;
       dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down";
       step += dt * 12;
     }
@@ -847,7 +1099,7 @@ export function enterPetRow(o) {
     }
 
     // Collect Golden Pawprints when walking over them
-    const dpr = ensurePR();
+    const dpr = hall ? null : ensurePR();
     if (dpr) {
       for (const pw of PAWPRINTS) {
         if (!dpr.pr.paws[pw.id] && Math.hypot(pw.x - px, pw.y - py) < 28) {
@@ -868,6 +1120,13 @@ export function enterPetRow(o) {
       }
     }
 
+    if (hall) {
+      drawHall(now, moving);
+      updatePrompt();
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+
     camX = Math.max(0, Math.min(streetW - VIEW_W, px - VIEW_W / 2));
     g.save();
     g.translate(-Math.round(camX), 0);
@@ -876,36 +1135,37 @@ export function enterPetRow(o) {
     g.fillStyle = skyMode === 2 ? "#cdb89c" : skyMode === 1 ? "#6f6478" : "#b9a58c";
     g.fillRect(0, 0, streetW, VIEW_H);
     g.fillStyle = "rgba(80,62,48,.16)";
-    for (let ty = 0; ty < VIEW_H; ty += 18) for (let tx = (ty / 18) % 2 ? -12 : 0; tx < streetW; tx += 26) { g.beginPath(); g.roundRect(tx + 1, ty + 1, 23, 15, 6); g.fill(); }
+    for (let ty = 0; ty < VIEW_H; ty += 18) for (let tx = Math.floor(camX / 26) * 26 - ((ty / 18) % 2 ? 12 : 0); tx < camX + VIEW_W; tx += 26) { g.beginPath(); g.roundRect(tx + 1, ty + 1, 23, 15, 6); g.fill(); }
 
     // Central promenade strip
     g.fillStyle = "rgba(255,244,220,.22)";
-    g.fillRect(0, 172, streetW, 74);
+    g.fillRect(0, 210, streetW, 96);
     g.fillStyle = "#8a6c54";
-    g.fillRect(0, 170, streetW, 3);
-    g.fillRect(0, 244, streetW, 3);
+    g.fillRect(0, 209, streetW, 3);
+    g.fillRect(0, 305, streetW, 3);
 
     // Planters & benches between shops
     for (let i = 1; i < cols; i++) {
       const bx = LEFT + i * PITCH - 22;
-      pill(bx - 12, 154, 24, 10, "#5e3c24", "#3a2212", 3); // bench
-      pill(bx - 10, 250, 20, 10, "#4a7a42", "#2e4e28", 4); // planter
+      pill(bx - 12, 195, 24, 10, "#5e3c24", "#3a2212", 3); // bench
+      pill(bx - 10, 311, 20, 10, "#4a7a42", "#2e4e28", 4); // planter
       g.fillStyle = "#ff9eb8";
-      g.beginPath(); g.arc(bx - 4, 254, 2.5, 0, 7); g.arc(bx + 4, 254, 2.5, 0, 7); g.fill();
+      g.beginPath(); g.arc(bx - 4, 315, 2.5, 0, 7); g.arc(bx + 4, 315, 2.5, 0, 7); g.fill();
     }
 
     // Lantern strings across the promenade
     g.strokeStyle = "#4a3426";
     g.lineWidth = 1.5;
-    g.beginPath(); g.moveTo(0, 162); for (let i = 0; i * 100 < streetW; i++) g.quadraticCurveTo(i * 100 + 50, 178, i * 100 + 100, 162); g.stroke();
+    g.beginPath(); g.moveTo(0, 201); for (let i = 0; i * 100 < streetW; i++) g.quadraticCurveTo(i * 100 + 50, 217, i * 100 + 100, 201); g.stroke();
     for (let i = 0; 26 + i * 51 < streetW; i++) {
-      const lx = 26 + i * 51, ly = 170 + Math.sin(now / 700 + i) * 2;
+      const lx = 26 + i * 51, ly = 208 + Math.sin(now / 700 + i) * 2;
       g.globalAlpha = skyMode === 1 ? 0.42 : 0.24;
       g.fillStyle = "#ffd27a"; g.beginPath(); g.arc(lx, ly, 13, 0, 7); g.fill();
       g.globalAlpha = 1; pill(lx - 5, ly - 7, 10, 14, i % 2 ? "#e8483c" : "#ffb83c", null, 5);
     }
 
-    plots.forEach((h) => drawShop(h, now));
+    plots.filter(({ x }) => x + SHOP_W >= camX && x <= camX + VIEW_W).forEach((h) => drawShop(h, now));
+    halls.filter(({ x, w }) => x + w >= camX && x <= camX + VIEW_W).forEach(drawBuilding);
     KIOSKS.forEach((k) => drawKiosk(k, now));
 
     // Golden Pawprints
@@ -920,7 +1180,7 @@ export function enterPetRow(o) {
 
     // Ambient strolling pets
     for (const r of roamers) {
-      if (r.im.complete && r.im.naturalWidth) {
+      if (r.x >= camX - 30 && r.x <= camX + VIEW_W + 30 && r.im.complete && r.im.naturalWidth) {
         g.drawImage(r.im, r.x - 16, r.y - 26 + Math.sin(now / 260 + r.x) * 1.5, 32, 32);
       }
     }
@@ -950,16 +1210,7 @@ export function enterPetRow(o) {
     if (camX > 4) label("‹", 16, 212, "#7a2f2a", "900 30px system-ui");
     if (camX < streetW - VIEW_W - 4) label("›", VIEW_W - 16, 212, "#7a2f2a", "900 30px system-ui");
 
-    const hit = near();
-    const lbl = hit ? (hit.type === "kiosk" ? hit.id : hit.slug) : "";
-    if (promptEl.dataset.lbl !== lbl || !promptEl.firstChild) {
-      promptEl.dataset.lbl = lbl;
-      promptEl.innerHTML = hit
-        ? `<button type="button" class="btn btn-accent btn-sm" data-act><kbd>E</kbd> ${hit.type === "kiosk" ? `Use ${esc(hit.label)}` : `Enter ${esc(hit.name)}`}</button>`
-        : `<span class="muted">Walk to any shop or plaza booth, or tap it directly.</span>`;
-      const act = promptEl.querySelector("[data-act]");
-      if (act) act.onclick = () => (hit.type === "kiosk" ? KIOSK_OPEN[hit.id]?.() : visit(hit));
-    }
+    updatePrompt();
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);

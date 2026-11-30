@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Tutorial Soup</title>
+  <rect width="360" height="520" fill="#252335"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#e3c395" opacity=".6"/>
+  <circle cx="180" cy="191" r="97" fill="#e3c395" opacity=".15"/>
+  <path d="M104 169h133v55q0 32-35 32h-63q-35 0-35-32zm133 10h25v35h-25m-84-69q-20-18 0-34m43 34q-20-18 0-34m-103 155h177" fill="none" stroke="#e3c395" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="68" text-anchor="middle" fill="#e3c395" font-family="sans-serif" font-size="17" letter-spacing="2">LAST SAVE AT LUNCH</text>
+  <text x="180" y="356" text-anchor="middle" fill="#fff4e8" font-family="Georgia, serif" font-size="32">Tutorial Soup</text>
+  <text x="180" y="448" text-anchor="middle" fill="#e3c395" font-family="sans-serif" font-size="13" letter-spacing="3">EPISODE 01</text>
+</svg>

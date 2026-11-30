@@ -1,8 +1,8 @@
 // Persistent audiobook player (LibriVox).
-import { $, $$, esc, icon, toast, fmtDuration, modal, api, ls, coverHtml } from "../util.js";
-import { settings, saveSettings, getProgress, setProgress, logStat, getItem, saveItem, coverSrc, sessionTimer } from "../store.js";
+import { $, $$, esc, icon, toast, fmtDuration, modal, menu, api, ls, coverHtml } from "../util.js";
+import { settings, saveSettings, getProgress, setProgress, getItem, saveItem, coverSrc, sessionTimer, kvFlush } from "../store.js";
 
-const A = { item: null, ch: 0, audio: null, timer: null, sleepAt: 0, sleepEnd: false, sleepT: 0, lastSave: 0 };
+const A = { item: null, ch: 0, audio: null, timer: null, sleepAt: 0, sleepEnd: false, lastSave: 0, request: 0 };
 const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 
 function audioEl() {
@@ -12,7 +12,12 @@ function audioEl() {
     A.audio.addEventListener("timeupdate", onTime);
     A.audio.addEventListener("ended", onEnded);
     A.audio.addEventListener("play", () => { draw(); A.timer ??= sessionTimer(A.item?.id, "listen"); });
-    A.audio.addEventListener("pause", () => { draw(); A.timer?.stop(); A.timer = null; save(); });
+    A.audio.addEventListener("pause", () => {
+      if (!A.audio.paused) return;
+      stopTimer();
+      draw();
+      save()?.catch(() => {});
+    });
     A.audio.addEventListener("error", () => toast("This chapter didn't load. Check your connection, then press play again."));
     A.audio.addEventListener("loadedmetadata", draw);
   }
@@ -22,29 +27,60 @@ function audioEl() {
 async function chaptersOf(item) {
   if (item.source.chapters?.length) return item.source.chapters;
   const b = await api("audio/" + item.source.lid);
-  item.source.chapters = b.chapters; await saveItem(item);
+  if (!b.chapters?.length) return [];
+  const current = getItem(item.id);
+  if (current) await saveItem({ ...current, source: { ...current.source, chapters: b.chapters } }).catch(() => {});
   return b.chapters;
 }
 
-export async function playItem(item, opts = {}) {
-  const chapters = await chaptersOf(item).catch((e) => { toast(e.message); return null; });
-  if (!chapters?.length) return;
-  const saved = await getProgress(item.id);
-  const same = A.item?.id === item.id;
-  A.item = item;
-  A.ch = opts.chapter ?? (same ? A.ch : saved?.pos ?? 0);
+function stopTimer() {
+  A.timer?.stop();
+  A.timer = null;
+}
+
+function loadChapter(item, chapters, index, time) {
+  const chapter = Number.isInteger(index) && chapters[index]?.url ? index : chapters.findIndex((ch) => ch?.url);
+  if (chapter < 0) return null;
+  const url = new URL(chapters[chapter].url, document.baseURI).href;
   const a = audioEl();
-  const url = chapters[A.ch].url;
-  if (a.src !== url) {
-    a.src = url;
-    const t = opts.t ?? (opts.chapter == null && saved && saved.pos === A.ch ? Math.max(0, (saved.t || 0) - 3) : 0);
-    a.addEventListener("loadedmetadata", () => { if (t) a.currentTime = t; }, { once: true });
-  } else if (opts.t != null) a.currentTime = opts.t;
+  if (A.item && (A.item.id !== item.id || A.ch !== chapter)) {
+    save()?.catch(() => {});
+    stopTimer();
+    a.pause();
+  }
+  A.item = { ...item, source: { ...item.source, chapters } };
+  A.ch = chapter;
+  A.lastSave = Date.now();
+  A.loadedRequest = A.request;
+  const seek = () => { a.currentTime = Math.min(Number.isFinite(a.duration) ? a.duration : Infinity, time); };
+  a.onloadedmetadata = null;
+  if (a.src !== url) a.src = url;
+  if (a.readyState >= 1) seek();
+  else a.onloadedmetadata = seek;
   a.playbackRate = settings.audio.rate;
+  return a;
+}
+
+export async function playItem(item, opts = {}) {
+  const request = ++A.request;
+  const chapters = await chaptersOf(item).catch((e) => {
+    if (request === A.request) toast(e.message);
+    return null;
+  });
+  if (!chapters?.length || request !== A.request) return;
+  const saved = await getProgress(item.id);
+  if (request !== A.request) return;
+  const same = A.item?.id === item.id;
+  const chapter = opts.chapter ?? (same ? A.ch : saved?.pos ?? 0);
+  const time = opts.t ?? (opts.chapter == null
+    ? (same ? A.audio.currentTime : Math.max(0, (saved?.t || 0) - 3))
+    : 0);
+  const a = loadChapter(item, chapters, chapter, chapters[chapter]?.url ? time : 0);
+  if (!a) return;
   ls.set("player", { id: item.id });
-  try { await a.play(); } catch { draw(); }
   mediaSession();
   draw();
+  await a.play().catch(() => {});
 }
 
 function onTime() {
@@ -52,29 +88,30 @@ function onTime() {
   const seek = $("#pl-seek");
   if (seek && !seek.matches(":active")) { seek.max = a.duration || 0; seek.value = a.currentTime; }
   const c = $("#pl-cur"); if (c) c.textContent = fmtDuration(a.currentTime);
-  if (Date.now() - A.lastSave > 10_000) save();
+  if (Date.now() - A.lastSave > 10_000) save()?.catch(() => {});
   if (A.sleepAt && Date.now() >= A.sleepAt) { a.pause(); A.sleepAt = 0; toast("Sleep timer: paused."); }
 }
-function save() {
-  if (!A.item || !A.audio) return;
+function save(ended = false) {
+  const { item, ch, audio } = A;
+  if (!item || audio.readyState < 1) return;
   A.lastSave = Date.now();
-  const chapters = A.item.source.chapters || [];
-  getProgress(A.item.id).then((p) => {
-    const done = new Set(p?.done || []);
-    if (A.audio.duration && A.audio.currentTime > A.audio.duration - 15) done.add(A.ch);
-    setProgress(A.item.id, { pos: A.ch, total: chapters.length, t: Math.floor(A.audio.currentTime), done: [...done] });
-  });
+  const total = item.source.chapters.length;
+  const t = (ended || audio.ended) && ch === total - 1 ? 0 : Math.floor(audio.currentTime);
+  return setProgress(item.id, { pos: ch, total, t }, { finishedChapter: ended ? ch : null });
 }
 function onEnded() {
-  save();
+  const { item, ch } = A;
+  if (!item) return;
+  save(true)?.catch(() => {});
   if (A.sleepEnd) { A.sleepEnd = false; toast("Sleep timer: stopped at the end of the chapter."); draw(); return; }
-  const chapters = A.item.source.chapters;
-  if (A.ch + 1 < chapters.length) playItem(A.item, { chapter: A.ch + 1 });
-  else { toast(`Finished ${A.item.title}.`); setProgress(A.item.id, { pos: chapters.length - 1, total: chapters.length, t: 0 }); draw(); }
+  if (ch + 1 < item.source.chapters.length) {
+    if (A.loadedRequest === A.request) playItem(item, { chapter: ch + 1 });
+  } else { toast(`Finished ${item.title}.`); draw(); }
 }
 
 function draw() {
   const p = $("#player");
+  if (!p) return;
   if (!A.item) { p.hidden = true; return; }
   const a = audioEl(), ch = A.item.source.chapters?.[A.ch];
   p.hidden = false;
@@ -97,24 +134,36 @@ function draw() {
   $("#pl-rew").onclick = () => (a.currentTime = Math.max(0, a.currentTime - 15));
   $("#pl-fwd").onclick = () => (a.currentTime = Math.min(a.duration || 1e9, a.currentTime + 30));
   $("#pl-prev").onclick = () => (a.currentTime > 5 || A.ch === 0 ? (a.currentTime = 0) : playItem(A.item, { chapter: A.ch - 1 }));
-  $("#pl-next").onclick = () => A.ch + 1 < A.item.source.chapters.length && playItem(A.item, { chapter: A.ch + 1 });
+  $("#pl-next").onclick = () => A.item && A.ch + 1 < A.item.source.chapters.length && playItem(A.item, { chapter: A.ch + 1 });
   $("#pl-seek").oninput = (e) => (a.currentTime = Number(e.target.value));
   $("#pl-rate").onclick = () => { settings.audio.rate = RATES[(RATES.indexOf(settings.audio.rate) + 1) % RATES.length]; a.playbackRate = settings.audio.rate; saveSettings(); draw(); };
   $("#pl-sleep").onclick = sleepMenu;
   $("#pl-bm").onclick = async () => {
+    const { item, ch } = A;
+    const t = Math.floor(a.currentTime);
     const { getMarks, setMarks } = await import("../store.js");
-    const list = await getMarks("bookmarks", A.item.id);
-    const t = Math.floor(a.currentTime), ch = A.item.source.chapters[A.ch];
-    list.push({ pos: A.ch, t, label: `${ch?.title || "Chapter " + (A.ch + 1)} · ${fmtDuration(t)}`, created: Math.floor(Date.now() / 1000) });
-    await setMarks("bookmarks", A.item.id, list);
+    const list = await getMarks("bookmarks", item.id);
+    list.push({ pos: ch, t, label: `${item.source.chapters[ch]?.title || "Chapter " + (ch + 1)} · ${fmtDuration(t)}`, created: Math.floor(Date.now() / 1000) });
+    await setMarks("bookmarks", item.id, list);
     toast("Bookmarked this moment. Find it in your Notebook.");
   };
   $("#pl-open").onclick = showChapters;
-  $("#pl-x").onclick = () => { save(); a.pause(); A.item = null; ls.set("player", null); draw(); };
+  $("#pl-x").onclick = () => {
+    A.request++;
+    save()?.catch(() => {});
+    stopTimer();
+    a.pause();
+    A.item = null;
+    A.sleepAt = 0;
+    A.sleepEnd = false;
+    a.onloadedmetadata = null;
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
+    ls.set("player", null);
+    draw();
+  };
 }
 
-async function sleepMenu(e) {
-  const { menu } = await import("../util.js");
+function sleepMenu(e) {
   menu(e.currentTarget, [
     ...[5, 15, 30, 45, 60].map((m) => ({ label: `In ${m} minutes`, run: () => { A.sleepAt = Date.now() + m * 60_000; A.sleepEnd = false; toast(`Pausing in ${m} minutes.`); draw(); } })),
     { label: "At the end of this chapter", run: () => { A.sleepEnd = true; A.sleepAt = 0; toast("Stopping at the end of this chapter."); draw(); } },
@@ -123,47 +172,46 @@ async function sleepMenu(e) {
 }
 
 async function showChapters() {
-  const p = await getProgress(A.item.id);
+  const item = A.item;
+  const p = await getProgress(item.id);
+  if (A.item !== item) return;
   const done = new Set(p?.done || []);
-  const m = modal({ title: A.item.title, wide: true, body: `<div class="chapters">${A.item.source.chapters.map((c, i) => `<button class="chapter ${i === A.ch ? "current" : ""}" type="button" data-ch="${i}"><span class="n">${done.has(i) ? `<span class="done">${icon("check")}</span>` : c.n}</span><div style="min-width:0"><strong style="display:block">${esc(c.title)}</strong><span class="muted" style="font-size:12px">${esc(c.readers.join(", "))}</span></div><span class="t">${fmtDuration(c.secs)}</span></button>`).join("")}</div>
+  const m = modal({ title: A.item.title, wide: true, body: `<div class="chapters">${A.item.source.chapters.map((c, i) => `<button class="chapter ${i === A.ch ? "current" : ""}" type="button" data-ch="${i}"><span class="n">${done.has(i) ? `<span class="done">${icon("check")}</span>` : c.n}</span><div style="min-width:0"><strong style="display:block">${esc(c.title)}</strong><span class="muted" style="font-size:12px">${esc(c.readers?.join(", ") || "")}</span></div><span class="t">${fmtDuration(c.secs)}</span></button>`).join("")}</div>
     <a class="btn btn-ghost" style="margin-top:12px" href="#item/${encodeURIComponent(A.item.id)}" data-close>Details</a>` });
-  $$("[data-ch]", m.root).forEach((b) => (b.onclick = () => { m.close(); playItem(A.item, { chapter: Number(b.dataset.ch) }); }));
+  $$("[data-ch]", m.root).forEach((b) => (b.onclick = () => { m.close(); playItem(item, { chapter: Number(b.dataset.ch) }); }));
   $(".chapter.current", m.root)?.scrollIntoView({ block: "center" });
 }
 
 function mediaSession() {
-  if (!("mediaSession" in navigator) || !A.item) return;
+  if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined" || !A.item) return;
   const ch = A.item.source.chapters[A.ch];
   const art = coverSrc(A.item);
   navigator.mediaSession.metadata = new MediaMetadata({ title: ch?.title || A.item.title, artist: A.item.author || "", album: A.item.title, artwork: art ? [{ src: art, sizes: "512x512" }] : [] });
   const a = A.audio;
   const set = (k, fn) => { try { navigator.mediaSession.setActionHandler(k, fn); } catch {} };
-  set("play", () => a.play()); set("pause", () => a.pause());
+  set("play", () => A.item && a.play().catch(() => {})); set("pause", () => a.pause());
   set("seekbackward", () => (a.currentTime -= 15)); set("seekforward", () => (a.currentTime += 30));
-  set("previoustrack", () => A.ch > 0 && playItem(A.item, { chapter: A.ch - 1 }));
-  set("nexttrack", () => A.ch + 1 < A.item.source.chapters.length && playItem(A.item, { chapter: A.ch + 1 }));
+  set("previoustrack", () => A.item && A.ch > 0 && playItem(A.item, { chapter: A.ch - 1 }));
+  set("nexttrack", () => A.item && A.ch + 1 < A.item.source.chapters.length && playItem(A.item, { chapter: A.ch + 1 }));
 }
 
 export async function restorePlayer() {
+  if (A.request) return;
   const p = ls.get("player", null);
   if (!p?.id) return;
   const item = getItem(p.id);
   if (!item || item.type !== "audio") return;
-  A.item = item;
-  const saved = await getProgress(item.id);
-  A.ch = saved?.pos || 0;
-  const chapters = await chaptersOf(item).catch(() => null);
-  if (!chapters) { A.item = null; return; }
-  const a = audioEl();
-  a.src = chapters[A.ch].url;
-  a.playbackRate = settings.audio.rate;
-  a.addEventListener("loadedmetadata", () => { if (saved?.t) a.currentTime = Math.max(0, saved.t - 3); }, { once: true });
+  const request = ++A.request;
+  const [saved, chapters] = await Promise.all([getProgress(item.id), chaptersOf(item).catch(() => null)]);
+  if (!chapters?.length || request !== A.request) return;
+  const chapter = saved?.pos ?? 0;
+  if (!loadChapter(item, chapters, chapter, chapters[chapter]?.url ? Math.max(0, (saved?.t || 0) - 3) : 0)) return;
   mediaSession();
   draw();
 }
 
-addEventListener("pagehide", save);
+addEventListener("pagehide", () => save()?.then(kvFlush).catch(() => {}));
 document.addEventListener("keydown", (e) => {
-  if (!A.item || e.target.matches?.("input, textarea, select") || document.querySelector(".modal")) return;
-  if (e.key === "k" && !e.metaKey && !e.ctrlKey) { const a = audioEl(); a.paused ? a.play().catch(() => {}) : a.pause(); }
+  if (!A.item || settings.a11y.shortcuts === false || e.defaultPrevented || e.isComposing || e.target.closest?.("input, textarea, select, [contenteditable]") || document.querySelector(".modal")) return;
+  if (e.key === "k" && !e.metaKey && !e.ctrlKey && !e.altKey) { const a = audioEl(); a.paused ? a.play().catch(() => {}) : a.pause(); }
 });

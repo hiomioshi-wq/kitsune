@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Listening Test">
+  <defs><radialGradient id="glow"><stop stop-color="#a6ccea" stop-opacity=".17"/><stop offset="1" stop-color="#a6ccea" stop-opacity="0"/></radialGradient></defs>
+  <rect width="300" height="450" fill="#262542"/>
+  <rect x="16" y="16" width="268" height="418" rx="7" fill="none" stroke="#a6ccea" opacity=".48"/>
+  <circle cx="150" cy="193" r="118" fill="url(#glow)"/>
+  <g fill="none" stroke="#a6ccea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="translate(0 36)"><path d="M85 166v-18a65 65 0 0 1 130 0v18M85 165h22v47H85q-15 0-15-15v-17q0-15 15-15zm130 0h-22v47h22q15 0 15-15v-17q0-15-15-15z"/></g>
+  <path d="M47 282h206" stroke="#a6ccea" opacity=".52"/>
+  <text x="150" y="54" fill="#a6ccea" font-family="sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">THE MIDNIGHT SWITCHBOARD</text>
+  <text x="150" y="321" fill="#fff6e3" font-family="Georgia, serif" font-size="26" text-anchor="middle"><tspan x="150" dy="0">The Listening</tspan><tspan x="150" dy="27">Test</tspan></text>
+</svg>

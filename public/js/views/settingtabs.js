@@ -2,9 +2,9 @@
 import { ls, esc, toast, confirmBox } from "../util.js";
 import { settings, saveSettings, kvGet, kvSet } from "../store.js";
 
-const TABS = [["look", "Appearance"], ["sounds", "Sounds"], ["reading", "Reading"], ["browser", "Browser"], ["vn", "Visual novels"], ["winter", "Winterfest"], ["sync", "Sync and profiles"], ["data", "Data and about"]];
-const tabOf = (p) => { const t = (p.querySelector("h3")?.textContent || "").toLowerCase(), id = p.id; if (p.dataset.tab) return p.dataset.tab; if (id === "a11y" || /appearance/.test(t)) return "look"; if (id === "reminder" || /reader|reminder|reading/.test(t)) return "reading"; if (id === "sync" || id === "profiles" || id === "ai") return "sync"; return "data"; };
-const DEEP = { data: "data", profiles: "sync", reminder: "reading", sync: "sync", ai: "sync", a11y: "look", browser: "browser", vn: "vn", winter: "winter", sounds: "sounds", reading: "reading", look: "look" };
+const TABS = [["look", "Appearance"], ["a11y", "Accessibility"], ["sounds", "Sounds"], ["reading", "Reading"], ["browser", "Browser"], ["vn", "Visual novels"], ["winter", "Winterfest"], ["sync", "Sync and profiles"], ["data", "Data and about"]];
+const tabOf = (p) => { const t = (p.querySelector("h3")?.textContent || "").toLowerCase(), id = p.id; if (p.dataset.tab) return p.dataset.tab; if (id === "a11y") return "a11y"; if (/appearance/.test(t)) return "look"; if (id === "reminder" || /reader|reminder|reading/.test(t)) return "reading"; if (id === "sync" || id === "profiles" || id === "ai") return "sync"; return "data"; };
+const DEEP = { data: "data", profiles: "sync", reminder: "reading", sync: "sync", ai: "sync", a11y: "a11y", browser: "browser", vn: "vn", winter: "winter", sounds: "sounds", reading: "reading", look: "look" };
 
 const row = (label, help, control) => `<div class="setting"><div><strong>${esc(label)}</strong>${help ? `<p>${esc(help)}</p>` : ""}</div>${control}</div>`;
 const check = (attr, on, label) => `<label class="check" style="flex:none"><input type="checkbox" ${attr} ${on ? "checked" : ""} aria-label="${esc(label)}"></label>`;
@@ -76,12 +76,70 @@ async function vnPanel(p) {
 export function mountTabs(view, params = []) {
   const box = view.querySelector(".settings"); if (!box) return;
   for (const [id] of [["sounds"], ["browser"], ["vn"], ["winter"]]) { const p = document.createElement("div"); p.className = "panel"; p.id = "st-" + id; p.dataset.tab = id; p.innerHTML = `<p class="muted" style="margin:0">Loading…</p>`; box.append(p); }
-  const bar = document.createElement("div"); bar.className = "chips"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Settings sections"); bar.style.cssText = "position:sticky;top:64px;z-index:6;padding:8px;border-radius:12px;background:var(--surface);border:1px solid var(--line)"; bar.innerHTML = TABS.map(([k, l]) => `<button class="chip" type="button" role="tab" data-st="${k}">${esc(l)}</button>`).join(""); box.prepend(bar);
-  const loaded = {}, loaders = { sounds: soundsPanel, browser: browserPanel, vn: vnPanel, winter: winterPanel };
-  const applyTab = (k) => { for (const p of box.querySelectorAll(":scope > .panel")) p.hidden = tabOf(p) !== k; };
-  let cur = DEEP[params[0]] || (() => { try { return sessionStorage.getItem("kitsune.settingsTab"); } catch { return null; } })() || "look"; if (!TABS.some((t) => t[0] === cur)) cur = "look";
-  const open = (k) => { cur = k; try { sessionStorage.setItem("kitsune.settingsTab", k); } catch {} bar.querySelectorAll("[data-st]").forEach((b) => { const on = b.dataset.st === k; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-selected", String(on)); }); applyTab(k); if (loaders[k] && !loaded[k]) { loaded[k] = true; loaders[k](box.querySelector("#st-" + k)).catch((e) => { box.querySelector("#st-" + k).innerHTML = `<p class="muted">${esc(e.message)}</p>`; loaded[k] = false; }); } };
-  bar.onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { open(b.dataset.st); window.scrollTo({ top: 0 }); } };
-  new MutationObserver(() => applyTab(cur)).observe(box, { childList: true });
-  open(cur);
+  const bar = document.createElement("div");
+  bar.className = "chips settings-tabs";
+  bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", "Settings sections");
+  bar.innerHTML = TABS.map(([key, label]) => `<button class="chip" type="button" role="tab" id="st-tab-${key}" aria-controls="st-section-${key}" data-st="${key}">${esc(label)}</button>`).join("");
+  box.prepend(bar);
+
+  const sections = new Map(TABS.map(([key]) => {
+    const section = document.createElement("div");
+    section.className = "settings-section";
+    section.id = "st-section-" + key;
+    section.setAttribute("role", "tabpanel");
+    section.setAttribute("aria-labelledby", "st-tab-" + key);
+    section.tabIndex = 0;
+    box.append(section);
+    return [key, section];
+  }));
+  const placePanels = () => {
+    for (const panel of box.querySelectorAll(":scope > .panel")) sections.get(tabOf(panel))?.append(panel);
+  };
+  placePanels();
+  new MutationObserver(placePanels).observe(box, { childList: true });
+
+  const tabs = [...bar.querySelectorAll("[role=tab]")];
+  const loaded = new Set();
+  const loaders = { sounds: soundsPanel, browser: browserPanel, vn: vnPanel, winter: winterPanel };
+  const open = (key) => {
+    try { sessionStorage.setItem("kitsune.settingsTab", key); } catch {}
+    for (const tab of tabs) {
+      const selected = tab.dataset.st === key;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      sections.get(tab.dataset.st).hidden = !selected;
+    }
+    if (!loaders[key] || loaded.has(key)) return;
+    loaded.add(key);
+    const panel = box.querySelector("#st-" + key);
+    loaders[key](panel).catch((error) => {
+      panel.innerHTML = `<p class="muted" role="status">${esc(error.message)}</p><button class="btn" type="button">Retry</button>`;
+      panel.querySelector("button").onclick = () => open(key);
+      loaded.delete(key);
+    });
+  };
+  bar.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-st]");
+    if (tab) { open(tab.dataset.st); window.scrollTo({ top: 0 }); }
+  });
+  bar.addEventListener("keydown", (event) => {
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+    const next = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+    if (typeof next !== "number") return;
+    event.preventDefault();
+    event.target.tabIndex = -1;
+    tabs[next].tabIndex = 0;
+    tabs[next].focus();
+  });
+  bar.addEventListener("focusout", (event) => {
+    if (bar.contains(event.relatedTarget)) return;
+    for (const tab of tabs) tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+  });
+  let initial = DEEP[params[0]];
+  if (!initial) {
+    try { initial = sessionStorage.getItem("kitsune.settingsTab"); } catch {}
+  }
+  open(sections.has(initial) ? initial : "look");
 }

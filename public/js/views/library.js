@@ -32,12 +32,29 @@ async function renderTrash(view) {
         <div class="row-main"><strong>${esc(x.item.title)}</strong><span class="sub">Removed ${timeAgo(Math.floor(x.at / 1000))} · ${plural(daysLeft(x.at), "day")} left</span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-accent" type="button" data-restore="${esc(x.item.id)}">Restore</button><button class="btn btn-sm btn-ghost" type="button" data-purge="${esc(x.item.id)}">Delete now</button></div></div>`).join("")}</div>`
       : emptyState("Nothing here.", "Titles you remove land here for 30 days.", `<a class="btn" href="#library">Back to library</a>`)}`;
-  $$(".tabs [data-tab]", view).forEach((b) => b.addEventListener("click", () => (location.hash = "library/" + b.dataset.tab)));
   view.onclick = async (e) => {
     const r = e.target.closest("[data-restore]"), p = e.target.closest("[data-purge]");
-    if (r) { await restoreItem(r.dataset.restore); toast("Restored to your library."); renderTrash(view); }
-    else if (p) { if (await confirmBox("Delete it for good?", "Its files and reading position are removed from this device. This can't be undone.", "Delete")) { await purgeTrash(p.dataset.purge); renderTrash(view); } }
-    else if (e.target.closest("#tr-empty")) { if (await confirmBox(`Delete ${plural(list.length, "title")} for good?`, "Everything in Recently deleted is removed from this device. This can't be undone.", "Delete all")) { await purgeTrash(); renderTrash(view); } }
+    const empty = e.target.closest("#tr-empty");
+    const button = r || p || empty;
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    try {
+      if (r) {
+        const restored = await restoreItem(r.dataset.restore);
+        toast(restored ? "Restored to your library." : "The title is already on your shelf or is no longer in Recently deleted.");
+      } else if (p) {
+        if (!await confirmBox("Delete it for good?", "Its files and reading position are removed from this device. This can't be undone.", "Delete")) return;
+        await purgeTrash(p.dataset.purge);
+      } else {
+        if (!await confirmBox(`Delete ${plural(list.length, "title")} for good?`, "Everything in Recently deleted is removed from this device. This can't be undone.", "Delete all")) return;
+        await purgeTrash();
+      }
+      if (view.isConnected) await renderTrash(view);
+    } catch (error) {
+      toast(error.message);
+    } finally {
+      button.disabled = false;
+    }
   };
 }
 
@@ -60,7 +77,6 @@ async function renderWishlist(view) {
           <button class="btn btn-sm btn-accent" type="button" data-got="${w.id}">${icon("check")}I got it</button>
           <button class="btn btn-sm btn-ghost" type="button" data-rmw="${w.id}">Remove</button></div></div>`).join("")}</div>`
       : emptyState("Your wishlist is empty.", "Open any series in Discover and choose Add to wishlist.", `<a class="btn" href="#discover">Browse series</a>`)}`;
-  $$(".tabs [data-tab]", view).forEach((b) => b.addEventListener("click", () => (location.hash = "library/" + b.dataset.tab)));
   view.addEventListener("click", async (e) => {
     const r = e.target.closest("[data-rmw]"), g = e.target.closest("[data-got]");
     if (r) { kvSet("wishlist", list.filter((w) => w.id !== Number(r.dataset.rmw))); return renderWishlist(view); }
@@ -96,9 +112,9 @@ async function renderCollections(view) {
     <h2 class="h2" style="margin:36px 0 14px">Your collections</h2>
     ${tags.size ? `<div class="grid">${[...tags].sort((a, b) => naturalCompare(a[0], b[0])).map(([t, l]) => shelf(t, l, "#library/all/" + encodeURIComponent(t))).join("")}</div>`
       : `<p class="muted">None yet. Open an item's ⋯ menu → Edit details → Collections, or select several and choose Add to collection.</p>`}`;
-  $$(".tabs [data-tab]", view).forEach((b) => b.addEventListener("click", () => (location.hash = "library/" + b.dataset.tab)));
 }
-const libTabs = (cur) => `<div class="tabs" role="tablist">${LIB_TABS.map(([k, l]) => `<button role="tab" type="button" data-tab="${k}" aria-selected="${k === cur}">${l}</button>`).join("")}</div>`;
+const libTabs = (cur, counts = {}) => `<nav class="browse-nav library-nav" aria-label="Library sections">${LIB_TABS
+  .map(([key, label]) => `<a href="#library/${key}"${key === cur ? ' aria-current="page"' : ""}><span>${label}</span>${counts[key] != null ? `<span class="pill">${counts[key]}</span>` : ""}</a>`).join("")}</nav>`;
 
 // ---------- Up Next queue ----------
 async function renderQueue(view) {
@@ -122,7 +138,6 @@ async function renderQueue(view) {
           <button class="icon-btn" type="button" data-rmq="${esc(id)}" aria-label="Remove from Up next">${icon("x")}</button>
         </div></div>`; }).join("")}</div>`
       : emptyState("Nothing lined up.", "Use “Add to Up Next” in any item's ⋯ menu to build your reading queue.", `<a class="btn" href="#library">Go to library</a>`)}`;
-  $$(".tabs [data-tab]", view).forEach((b) => b.addEventListener("click", () => (location.hash = "library/" + b.dataset.tab)));
   $("#q-start", view)?.addEventListener("click", () => openItem(getItem(ids[0])));
   $("#q-share", view)?.addEventListener("click", async () => (await import("./list.js")).shareListDialog(ids.map(getItem).filter(Boolean), "Up next"));
   $("#q-list", view)?.addEventListener("click", async (e) => {
@@ -156,7 +171,7 @@ async function renderLibrary(view, tab, tag = "") {
   if (tab === "smart") { smart = tag; tag = ""; tab = "all"; }
   setCrumbs([["Library", "library"]]);
   ls.set("libTab", tab);
-  const state = { q: "", statuses: new Set(), tag, smart, sort: ls.get("libSort", "recent"), layout: ls.get("libLayout", "grid"), select: false, selected: new Set() };
+  const state = { q: "", status: "", tag, smart, sort: ls.get("libSort", "recent"), layout: ls.get("libLayout", "grid"), select: false, selected: new Set() };
   let views = ls.get("libViews", []);
   if (!Array.isArray(views)) views = [];
   const prog = await allProgress();
@@ -168,30 +183,42 @@ async function renderLibrary(view, tab, tag = "") {
   counts.collections = tags.length;
 
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Your library</p><h1 class="h1">Library</h1>
-      <p class="lede">${plural(counts.manga, "manga volume")}, ${plural(counts.book, "book")} and ${plural(counts.audio, "audiobook")}. Everything you add stays on this device.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <header class="browse-head">
+      <div><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/library.png" alt="Library"></h1><p class="lede">${plural(counts.manga, "manga volume")}, ${plural(counts.book, "book")} and ${plural(counts.audio, "audiobook")}</p></div>
+      <div class="library-actions">
         ${lib.features.libraryFolder ? `<button class="btn" type="button" id="rescan">${icon("folder")}Rescan folder</button>` : ""}
-        <button class="btn btn-accent" type="button" id="lib-add">${icon("plus")}Add</button></div></div>
-    <div class="tabs" role="tablist">
-      ${LIB_TABS.map(([k, l]) =>
-        `<button role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}">${l}${counts[k] != null ? ` <span class="pill">${counts[k]}</span>` : ""}</button>`).join("")}
-    </div>
+        <button class="btn btn-accent" type="button" id="lib-add">${icon("plus")}Add to library</button>
+      </div>
+    </header>
+    ${libTabs(tab, counts)}
     ${contStrip(tab, tag, smart, prog)}
-    <div class="toolbar">
-      <div class="search" style="flex:1 1 260px;max-width:340px">${icon("search")}<input class="field" id="lib-q" type="search" placeholder="Filter by title, series, author" aria-label="Filter"></div>
-      <select class="field" id="lib-status" style="width:auto" aria-label="Status"><option value="">Any status</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
-      ${tags.length ? `<select class="field" id="lib-tag" style="width:auto" aria-label="Collection"><option value="">All collections</option>${tags.map((t) => `<option ${t === tag ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
-      ${smart ? `<button class="chip" type="button" aria-pressed="true" id="lib-smart">${esc(smart)} ${icon("x")}</button>` : ""}
-      <select class="field" id="lib-sort" style="width:auto" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${state.sort === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-      <button class="btn btn-sm btn-ghost" type="button" id="lib-ft" title="Search the words inside your books">${icon("search")}Inside books</button>
-      <button class="btn btn-sm btn-ghost" type="button" id="lib-dups" title="Find titles added more than once">${icon("list")}Duplicates</button>
-      <span class="spacer"></span>
-      <div class="seg" role="group" aria-label="Layout">
-        <button type="button" data-layout="grid" aria-pressed="${state.layout === "grid"}" aria-label="Grid">${icon("grid")}</button>
-        <button type="button" data-layout="list" aria-pressed="${state.layout === "list"}" aria-label="List">${icon("list")}</button><button type="button" data-layout="shelf" aria-pressed="${state.layout === "shelf"}" aria-label="Shelf" title="Shelf view">${icon("shelf")}</button></div>
-      <button class="btn" type="button" id="lib-select">${icon("check")}Select</button>
-      <button class="icon-btn" type="button" id="lib-csv" title="Export your library as a spreadsheet (CSV)" aria-label="Export your library as CSV">${icon("download")}</button>
+    <div class="library-controls">
+      <div class="toolbar library-filters" role="group" aria-label="Filter your library">
+        <div class="search">${icon("search")}<input class="field" id="lib-q" type="search" placeholder="Title, series, or author" aria-label="Search your library"></div>
+        <select class="field" id="lib-status" aria-label="Status"><option value="">Any status</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+        ${tags.length ? `<select class="field" id="lib-tag" aria-label="Collection"><option value="">All collections</option>${tags.map((t) => `<option ${t === tag ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
+        ${smart ? `<button class="chip" type="button" id="lib-smart" aria-label="Remove ${esc(smart)} filter">${esc(smart)} ${icon("x")}</button>` : ""}
+        <button class="btn btn-sm" type="button" id="lib-reset" hidden>Clear filters</button>
+      </div>
+      <div class="library-resultbar">
+        <p class="muted" id="lib-result-count" role="status"></p>
+        <div class="library-actions">
+          <select class="field" id="lib-sort" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${state.sort === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+          <div class="seg" role="group" aria-label="Layout">
+            <button type="button" data-layout="grid" aria-pressed="${state.layout === "grid"}" aria-label="Grid">${icon("grid")}</button>
+            <button type="button" data-layout="list" aria-pressed="${state.layout === "list"}" aria-label="List">${icon("list")}</button><button type="button" data-layout="shelf" aria-pressed="${state.layout === "shelf"}" aria-label="Shelf">${icon("shelf")}</button>
+          </div>
+          <button class="btn btn-sm" type="button" id="lib-select" aria-pressed="false">${icon("check")}Select</button>
+          <details class="library-tools">
+            <summary class="btn btn-sm">Tools</summary>
+            <div class="library-tools-menu">
+              <button class="btn btn-sm btn-ghost" type="button" id="lib-ft">${icon("search")}Search inside books</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="lib-dups">${icon("list")}Find duplicates</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="lib-csv">${icon("download")}Export as CSV</button>
+            </div>
+          </details>
+        </div>
+      </div>
     </div>
     <div class="toolbar" id="bulk" hidden style="padding:10px 12px;border-radius:10px;background:var(--accent-soft)">
       <strong id="bulk-n">0 selected</strong><span class="spacer"></span>
@@ -206,6 +233,11 @@ async function renderLibrary(view, tab, tag = "") {
     <div id="lib-out"></div>`;
 
   const out = $("#lib-out", view);
+  const resultCount = $("#lib-result-count", view);
+  const reset = $("#lib-reset", view);
+  const search = $("#lib-q", view);
+  const statusFilter = $("#lib-status", view);
+  const collection = $("#lib-tag", view);
   const filtered = () => {
     const q = state.q.toLowerCase();
     let items = lib.items.filter((i) => (tab === "all" || tab === "series" || i.type === tab) && (tab !== "series" || i.type === "manga"));
@@ -231,14 +263,20 @@ async function renderLibrary(view, tab, tag = "") {
   };
   const draw = () => {
     const items = filtered();
+    const groups = tab === "series" ? seriesGroups(items).sort((a, b) => naturalCompare(a.title, b.title)) : null;
+    const count = groups ? `${groups.length} series` : plural(items.length, "item");
+    if (resultCount.textContent !== count) resultCount.textContent = count;
+    reset.hidden = !(state.q || state.status || state.tag || state.smart);
     if (!lib.items.length) {
       out.innerHTML = emptyState("Your library is empty.", "Add CBZ, ZIP, PDF or EPUB files you own, link a server, or open a public-domain book.", `<button class="btn btn-accent" type="button" data-imp>${icon("upload")}Add files</button>`);
       $("[data-imp]", out).onclick = async () => (await import("./link.js")).openImport();
       return;
     }
-    if (!items.length) { out.innerHTML = `<p class="status">Nothing matches these filters.</p>`; return; }
-    if (tab === "series") {
-      const groups = seriesGroups(items).sort((a, b) => naturalCompare(a.title, b.title));
+    if (!items.length) {
+      out.innerHTML = emptyState("No matching titles", reset.hidden ? "This section is empty." : "Try a different search or clear your filters.");
+      return;
+    }
+    if (groups) {
       out.innerHTML = `<div class="grid">${groups.map((g) => {
         const read = g.items.filter((i) => progressPct(prog[i.id]) >= 100).length;
         return `<a class="card ${g.items.length > 1 ? "stack" : ""}" href="#series/${encodeURIComponent(g.key)}">
@@ -270,17 +308,28 @@ async function renderLibrary(view, tab, tag = "") {
     state.selected.has(id) ? state.selected.delete(id) : state.selected.add(id);
     draw(); updateBulk();
   }, true);
-  $$(".tabs [data-tab]", view).forEach((b) => b.addEventListener("click", () => (location.hash = "library/" + b.dataset.tab)));
   $$("[data-cont]", view).forEach((b) => b.addEventListener("click", () => openItem(getItem(b.dataset.cont))));
   $("#lib-ft", view)?.addEventListener("click", async () => (await import("../fulltext.js")).openFullText($("#lib-q", view)?.value || ""));
   $("#lib-dups", view)?.addEventListener("click", async () => (await import("./common.js")).findDuplicates());
-  $("#lib-q", view).addEventListener("input", (e) => { state.q = e.target.value; draw(); });
-  $("#lib-status", view).addEventListener("change", (e) => { state.status = e.target.value; draw(); });
-  $("#lib-tag", view)?.addEventListener("change", (e) => { state.tag = e.target.value; draw(); });
+  reset.addEventListener("click", () => {
+    if (state.smart || tag) {
+      location.hash = "library/all";
+      return;
+    }
+    state.q = search.value = "";
+    state.status = statusFilter.value = "";
+    state.tag = "";
+    if (collection) collection.value = "";
+    draw();
+    search.focus();
+  });
+  search.addEventListener("input", (e) => { state.q = e.target.value; draw(); });
+  statusFilter.addEventListener("change", (e) => { state.status = e.target.value; draw(); });
+  collection?.addEventListener("change", (e) => { state.tag = e.target.value; draw(); });
   $("#lib-smart", view)?.addEventListener("click", () => (location.hash = "library/all"));
   $("#lib-sort", view).addEventListener("change", (e) => { state.sort = e.target.value; ls.set("libSort", state.sort); draw(); });
   $$("[data-layout]", view).forEach((b) => b.addEventListener("click", () => { state.layout = b.dataset.layout; ls.set("libLayout", state.layout); $$("[data-layout]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
-  $("#lib-select", view).addEventListener("click", () => { state.select = !state.select; state.selected.clear(); if (state.select && state.layout !== "grid") { state.layout = "grid"; } $("#lib-select", view).setAttribute("aria-pressed", String(state.select)); draw(); updateBulk(); });
+  $("#lib-select", view).addEventListener("click", () => { state.select = !state.select; state.selected.clear(); if (state.select && state.layout !== "grid") { state.layout = "grid"; $$("[data-layout]", view).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layout === "grid"))); } $("#lib-select", view).setAttribute("aria-pressed", String(state.select)); draw(); updateBulk(); });
   $("#lib-add", view).addEventListener("click", async () => (await import("./link.js")).openImport());
   $("#lib-csv", view).addEventListener("click", () => {
     const cell = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
@@ -435,6 +484,7 @@ async function renderSeries(view, key) {
   const trk = await import("../trackers.js");
   let trackers = await trk.getLinks(key);
   let info = null;
+  let commentLink = null, comments = [], commentPeerReady = false;
   const read = g.items.filter((i) => progressPct(prog[i.id]) >= 100).length;
   const next = g.items.find((i) => progressPct(prog[i.id]) < 100) || g.items[0];
 
@@ -464,6 +514,7 @@ async function renderSeries(view, key) {
         <div class="panel" style="margin-top:16px"><div class="section-head" style="margin-bottom:10px"><h3 class="h3" style="margin:0">Copies you own elsewhere</h3><button class="btn btn-sm" type="button" id="s-addcopy">${icon("plus")}Add</button></div>
           <p class="muted" style="margin:0 0 12px;font-size:13px">Keep track of print volumes on your shelf and digital copies in other apps, with links to where you read them.</p>
           <div id="s-copies">${copiesHtml(copies)}</div></div>
+        <section class="panel" style="margin-top:16px" id="s-p2p"><div class="section-head" style="margin-bottom:10px"><h3 class="h3" style="margin:0">Series comments</h3></div><p class="muted">Connect directly with a friend to discuss this series. Comments are shared live in this room and stay on your devices.</p><div id="s-p2p-room"></div></section>
       </div></div>`;
     $("#s-next", view).onclick = () => openItem(next);
     $("#s-offline", view)?.addEventListener("click", () => saveSeriesOffline(g.items.filter(canDownload), () => renderSeries(view, key)));
@@ -474,9 +525,47 @@ async function renderSeries(view, key) {
     $("#s-addcopy", view).onclick = () => editCopy(key, null, () => renderSeries(view, key));
     trk.wireLinks($("#s-trk", view), key, g.title, async () => { trackers = await trk.getLinks(key); draw(); });
     $("#s-copies", view).addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) editCopy(key, copies.find((c) => c.id === b.dataset.copy), () => renderSeries(view, key)); });
+    const room = $("#s-p2p-room", view);
+    if (commentLink?.open && commentPeerReady) drawSeriesComments(room, commentLink, comments, g.title);
+    else if (commentLink) room.innerHTML = `<p class="status">Waiting for the other reader to connect…</p>`;
+    else import("../plus/social.js").then(({ connectUi }) => {
+      if (!room.isConnected) return;
+      commentLink = connectUi(room, (L) => {
+        commentLink = L; L.seriesKey = key;
+        L.on("series-room", (m) => {
+          if (m.key !== key) { room.innerHTML = `<p class="status err">This room is for a different series. Disconnect and start a new room.</p>`; L.close(); commentLink = null; return; }
+          commentPeerReady = true; drawSeriesComments(room, L, comments, g.title);
+        }).on("series-comment", (m) => { if (m.key !== key || !commentPeerReady) return; comments.push({ ...m, mine: false, reactions: {} }); drawSeriesComments(room, L, comments, g.title, true); })
+          .on("series-reaction", (m) => { if (m.key !== key || !commentPeerReady) return; const c = comments.find((x) => x.id === m.id); if (c && ["❤️", "😂", "👏", "🤔", "✨"].includes(m.emoji)) { c.reactions ||= {}; c.reactions[m.emoji] = (c.reactions[m.emoji] || 0) + 1; drawSeriesComments(room, L, comments, g.title); } });
+        L.send("series-room", { key, title: g.title });
+      });
+    });
   };
   await draw();
   if (g.link?.anilistId) { try { info = await api("manga/" + g.link.anilistId); draw(); } catch {} }
+  return () => { commentLink?.close(); commentLink = null; };
+}
+
+const seriesRevealed = new WeakMap();
+const seriesReplyTarget = new WeakMap();
+const seriesFeedState = new WeakMap();
+function drawSeriesComments(el, L, comments, title, incoming = false) {
+  if (!el?.isConnected) return;
+  const draft = el.querySelector("#s-p2p-text")?.value || "", focused = el.querySelector("#s-p2p-text") === document.activeElement, spoiler = el.querySelector("#s-p2p-spoiler")?.checked || false, revealed = seriesRevealed.get(el) || new Set(), replyTo = seriesReplyTarget.get(el) || ""; seriesRevealed.set(el, revealed);
+  const oldFeed = el.querySelector(".s-comment-feed"), pinned = !oldFeed || oldFeed.scrollHeight - oldFeed.scrollTop - oldFeed.clientHeight < 48, oldTop = oldFeed?.scrollTop || 0, feedState = seriesFeedState.get(el) || { unread: 0 }; seriesFeedState.set(el, feedState);
+  if (incoming) feedState.unread = pinned ? 0 : feedState.unread + 1;
+  const reply = comments.find((m) => m.id === replyTo);
+  el.innerHTML = `<p class="status"><span class="chat-live"><i></i> Connected</span> · <strong>${esc(title)}</strong> · comments are live for this session</p>${feedState.unread ? `<button class="s-new-comments" type="button" id="s-new-comments">${feedState.unread} new ${feedState.unread === 1 ? "comment" : "comments"} · Jump to latest ↓</button>` : ""}<div class="px-feed s-comment-feed" role="log" aria-live="polite">${comments.map((m) => { const hidden = m.spoiler && !revealed.has(m.id), parent = m.parentId && comments.find((x) => x.id === m.parentId); return `<article class="s-comment${parent ? " is-reply" : ""}"><small>${esc(m.name)}${m.mine ? " · you" : ""} · ${new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}${parent ? ` · replying to ${esc(parent.name)}` : ""}</small>${m.spoiler ? `<button type="button" class="s-spoiler" data-reveal="${esc(m.id)}">${hidden ? "Spoiler · reveal comment" : "Spoiler comment"}</button>` : ""}<p>${hidden ? "This comment contains a spoiler." : esc(m.text)}</p><div class="s-react">${["❤️", "😂", "👏", "🤔", "✨"].map((emoji) => `<button type="button" data-react="${esc(m.id)}" data-emoji="${emoji}" aria-label="React ${emoji}">${emoji}${m.reactions?.[emoji] ? ` ${m.reactions[emoji]}` : ""}</button>`).join("")}<button type="button" class="s-reply" data-reply="${esc(m.id)}">Reply</button></div></article>`; }).join("") || `<p class="muted">No comments yet. Start the conversation.</p>`}</div><form class="s-comment-form" id="s-p2p-form">${reply ? `<div class="s-replying">Replying to <strong>${esc(reply.name)}</strong><button type="button" id="s-reply-cancel">Cancel reply</button></div>` : ""}<div class="s-comment-compose"><input class="field" id="s-p2p-name" maxlength="24" value="${esc(ls.get("plus:clubName") || "Reader")}" aria-label="Your display name"><input class="field" id="s-p2p-text" maxlength="500" value="${esc(draft)}" placeholder="${reply ? "Write a reply…" : "Comment on this series…"}" aria-label="Series comment" required><button class="btn btn-accent" type="submit">${reply ? "Reply" : "Comment"}</button></div><div class="s-comment-tools"><div class="chat-emojis" aria-label="Insert emoji">${["😀", "😂", "🥹", "😍", "🤔", "🎉", "❤️", "✨", "📚", "🦊", "🌙", "👏"].map((x) => `<button type="button" data-insert="${x}" aria-label="Insert ${x}">${x}</button>`).join("")}</div><label><input type="checkbox" id="s-p2p-spoiler" ${spoiler ? "checked" : ""}> Mark as spoiler</label></div></form>`;
+  const feed = el.querySelector(".s-comment-feed"); feed.scrollTop = pinned ? feed.scrollHeight : oldTop;
+  feed.addEventListener("scroll", () => { if (feed.scrollHeight - feed.scrollTop - feed.clientHeight < 48) { feedState.unread = 0; el.querySelector("#s-new-comments")?.remove(); } });
+  el.querySelector("#s-new-comments")?.addEventListener("click", () => { feedState.unread = 0; feed.scrollTop = feed.scrollHeight; el.querySelector("#s-new-comments")?.remove(); });
+  const input = el.querySelector("#s-p2p-text"); if (focused) input.focus();
+  el.querySelectorAll("[data-insert]").forEach((b) => b.onclick = () => { const a = input.selectionStart, z = input.selectionEnd; input.setRangeText(b.dataset.insert, a, z, "end"); input.focus(); });
+  el.querySelectorAll("[data-reveal]").forEach((b) => b.onclick = () => { revealed.add(b.dataset.reveal); drawSeriesComments(el, L, comments, title); });
+  el.querySelectorAll("[data-reply]").forEach((b) => b.onclick = () => { seriesReplyTarget.set(el, b.dataset.reply); drawSeriesComments(el, L, comments, title); el.querySelector("#s-p2p-text")?.focus(); });
+  el.querySelector("#s-reply-cancel")?.addEventListener("click", () => { seriesReplyTarget.delete(el); drawSeriesComments(el, L, comments, title); });
+  el.querySelectorAll("[data-react]").forEach((b) => b.onclick = () => { const m = { key: L.seriesKey, id: b.dataset.react, emoji: b.dataset.emoji }; const c = comments.find((x) => x.id === m.id); if (!c) return; c.reactions ||= {}; c.reactions[m.emoji] = (c.reactions[m.emoji] || 0) + 1; L.send("series-reaction", m); drawSeriesComments(el, L, comments, title); });
+  el.querySelector("#s-p2p-form").onsubmit = (e) => { e.preventDefault(); const text = input.value.trim(), name = el.querySelector("#s-p2p-name").value.trim() || "Reader"; if (!text || !L.open) return; ls.set("plus:clubName", name); const m = { key: L.seriesKey, id: crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`, parentId: replyTo || "", name: name.slice(0,24), text: text.slice(0,500), spoiler: el.querySelector("#s-p2p-spoiler").checked, at: Date.now() }; L.send("series-comment", m); comments.push({ ...m, mine: true, reactions: {} }); seriesReplyTarget.delete(el); drawSeriesComments(el, L, comments, title); };
 }
 
 // Save every volume of a series for offline reading, one after another, with one progress bar.
@@ -525,8 +614,7 @@ async function renderTracking(view) {
         <div class="grid">${t.entries.filter((e) => filter === "OWNED" ? ownedIds.has(e.media.id) : e.status === filter).sort((a, b) => b.updatedAt - a.updatedAt).map((e) => `
           <a class="card" href="#manga/${e.media.id}">${coverHtml(e.media.cover, e.media.title, { color: e.media.color, own: ownedIds.has(e.media.id), pct: e.media.chapters ? Math.round((e.progress / e.media.chapters) * 100) : 0 })}
           <span class="card-t">${esc(e.media.title)}</span><span class="card-m">Ch. ${e.progress || 0}${e.media.chapters ? "/" + e.media.chapters : ""}${e.score ? ` · ★${e.score}` : ""}</span></a>`).join("") || `<p class="status">Nothing here.</p>`}</div>` : ""}`;
-    $$(".tabs [data-tab]", view).forEach((b) => b.addEventListener("click", () => (location.hash = "library/" + b.dataset.tab)));
-    $$("[data-f]", view).forEach((c) => (c.onclick = () => { filter = c.dataset.f; draw(); }));
+      $$("[data-f]", view).forEach((c) => (c.onclick = () => { filter = c.dataset.f; draw(); }));
     $("#tr-form", view).addEventListener("submit", async (e) => {
       e.preventDefault();
       const s = $("#tr-status", view); s.className = "status"; s.textContent = "Reading your AniList list…";

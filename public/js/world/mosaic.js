@@ -1,5 +1,5 @@
 // The Mosaic Court: turning a tile also turns its neighbours. Turn the whole floor sun-side up.
-import { dailyHouse, seeded } from "./puzzlekit.js";
+import { boardArrows, dailyHouse, seeded } from "./puzzlekit.js";
 
 export const SIDE = 5;
 export const PRESSES = 7;
@@ -43,18 +43,20 @@ export function createMosaic(o) {
     const run = house.run();
     const clear = !run.floor.some(Boolean);
     const next = run.hint && !clear ? remaining(run)[0] : -1;
-    const tiles = run.floor.map((v, i) => `<button type="button" data-key="t${i}" data-tile="${i}" ${clear ? "disabled" : ""} aria-label="Row ${Math.floor(i / SIDE) + 1}, column ${(i % SIDE) + 1}: ${v ? "moon" : "sun"}${i === next ? ", suggested" : ""}" style="aspect-ratio:1;border-radius:8px;cursor:pointer;font-size:22px;padding:0;min-width:0;background:${v ? "#2f3a6a" : "#f2b84a"};border:3px ${i === next ? "dashed #35d68a" : `solid ${v ? "#8a9ad8" : "#fff0c0"}`}">${v ? "🌙" : "☀️"}</button>`).join("");
+    const tiles = run.floor.map((v, i) => `<button type="button" data-key="t${i}" data-tile="${i}" ${clear ? "disabled" : ""} aria-label="Row ${Math.floor(i / SIDE) + 1}, column ${(i % SIDE) + 1}: ${v ? "moon" : "sun"}${i === next ? ", suggested" : ""}" style="aspect-ratio:1;border-radius:8px;cursor:pointer;font-size:clamp(11px,3vw,16px);font-weight:700;color:${v ? "#fff" : "#201400"};padding:0;min-width:0;background:${v ? "#2f3a6a" : "#f2b84a"};border:3px ${i === next ? "dashed #35d68a" : `solid ${v ? "#8a9ad8" : "#fff0c0"}`}">${v ? "Moon" : "Sun"}${i === next ? "<br>Hint" : ""}</button>`).join("");
 
     panel(`Mosaic Court · ${house.st.solves} floor${house.st.solves === 1 ? "" : "s"} laid`, `
       <p class="muted">Tap a tile to turn it over, along with the tiles touching its sides. Get every tile sun-side up. A fresh floor is laid every day.</p>
-      <div><div style="display:grid;grid-template-columns:repeat(${SIDE},1fr);gap:5px;flex:none;width:100%;max-width:330px;margin:10px auto">${tiles}</div></div>
+      ${next >= 0 ? `<p class="hint" id="mosaic-hint">Suggested tile: row ${Math.floor(next / SIDE) + 1}, column ${next % SIDE + 1}.</p>` : ""}
+      <div id="mosaic-board" role="group" aria-label="Mosaic tiles"><div style="display:grid;grid-template-columns:repeat(${SIDE},1fr);gap:5px;flex:none;width:100%;max-width:330px;margin:10px auto">${tiles}</div></div>
       <p style="text-align:center;margin:8px 0"><strong>Moons left:</strong> ${run.floor.filter(Boolean).length} · <strong>Turns:</strong> ${run.moves}${house.paid() ? " · <strong>Fee paid today</strong>" : ""}</p>
       <div class="chips" style="justify-content:center">
-        <button type="button" class="btn" data-key="hint" ${clear ? "disabled" : ""}>${run.hint ? "Hide the mason's hint" : "Mason's hint (halves the fee)"}</button>
-        <button type="button" class="btn" data-key="reset">Lay it again</button>
+        <button type="button" class="btn" data-key="hint" ${next >= 0 ? 'aria-describedby="mosaic-hint"' : ""} ${clear ? "disabled" : ""}>${run.hint ? "Hide the mason's hint" : "Mason's hint (halves the fee)"}</button>
+        <button type="button" class="btn" data-key="reset" ${clear ? "data-refocus" : ""}>Lay it again</button>
       </div>
       ${note ? `<p class="hint" aria-live="polite">${note}</p>` : ""}
     `, (e) => {
+      boardArrows(e.querySelector("#mosaic-board"), "[data-tile]", SIDE);
       e.querySelectorAll("[data-tile]").forEach((b) => (b.onclick = () => {
         const i = +b.dataset.tile;
         run.floor = press(run.floor, i);

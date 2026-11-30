@@ -16,7 +16,7 @@ export async function render(view) {
         <div class="den-sky" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 47) % 100}%;top:${(i * 29) % 70}%;--d:${(i % 9) * 0.4}s"></i>`).join("")}</div>
         <div class="den-stage">${foxSvg(s.level, s.fur, { size: 360 })}</div>
         <div class="den-info">
-          <p class="eyebrow">Your den · level ${s.level} of 9</p>
+          <div class="feature-logo-heading"><img class="feature-logo" width="512" height="222" src="/originals/feature-logos/den.png" alt="Kitsune Den"></div><p class="eyebrow">Level ${s.level} of 9</p>
           <h1 class="den-rank">${esc(s.rank[0])}</h1>
           <p class="den-flavour">${esc(s.rank[1])}</p>
           <div class="den-xp" role="progressbar" aria-valuemin="${s.lo}" aria-valuemax="${s.hi ?? s.xp}" aria-valuenow="${s.xp}" aria-label="Experience">

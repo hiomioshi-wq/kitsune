@@ -23,7 +23,7 @@ export async function render(view) {
   const cur = settings.theme;
   const customCursor = ls.get("customCursorUrl", "");
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Make it yours</p><h1 class="h1">Theme studio</h1>
+    <div class="page-head"><div><p class="eyebrow">Make it yours</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/studio.png" alt="Theme studio"></h1>
       <p class="lede">Pick a theme, build your own colours and fonts, and choose a cursor. Themes are saved per profile and can be shared as a code.</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="st-import">${icon("download")}Import a theme code</button><button class="btn btn-accent" type="button" id="st-new">${icon("plus")}New theme</button></div></div>
 

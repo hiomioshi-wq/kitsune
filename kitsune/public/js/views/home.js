@@ -86,7 +86,7 @@ export async function render(view) {
 
       <section class="section recall-sec" id="recall" hidden></section>
 
-      <section class="section"><div class="section-head"><div><h2 class="h2">Kitsune Originals</h2><p class="lede" style="margin-top:4px">Series, stories and manga you can only read here.</p></div><a href="#books/free">All originals ${icon("next")}</a></div>
+      <section class="section"><div class="section-head"><div><h2 class="h2">Kitsune Originals</h2><p class="lede" style="margin-top:4px">Series, stories and manga you can only read here.</p></div><div class="vn-controls"><a class="btn btn-sm" href="#novels">Visual novels ${icon("next")}</a><a class="btn btn-sm" href="#books/free">All originals ${icon("next")}</a></div></div>
         <div class="orig-rail" id="r-orig">${loadingRail()}</div></section>
 
 
@@ -123,7 +123,7 @@ export async function render(view) {
     ["#r-continue", "#r-recent", "#r-queue"].forEach((s) => { const el = $(s, view); if (el) wireItems(el, draw); });
     $("#r-shelf", view)?.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) openItem(getItem(b.dataset.id)); });
     $("#home-wrapped", view)?.addEventListener("click", async (e) => (await import("../wrapped.js")).openWrapped(Number(e.currentTarget.dataset.year)));
-    import("../den.js").then(async (D) => { const st = await D.denState(); const art = $("#home-fox", view); if (!art) return; art.innerHTML = D.foxSvg(st.level, st.fur, { size: 92, wisps: false }); $("#home-fox-rank", view).textContent = st.rank[0]; $("#home-fox-sub", view).textContent = `Level ${st.level} · ${st.quests.filter((q) => q.done).length} of ${st.quests.length} quests today`; }).catch(() => {});
+    import("../den.js").then(async (D) => { const st = await D.denState(); const art = $("#home-fox", view); if (!art) return; art.innerHTML = D.foxSvg(st.level, st.fur, { size: 92, wisps: false }); $("#home-fox-rank", view).textContent = `${st.rank[0]} · ${st.pet.name}`; $("#home-fox-sub", view).textContent = `Level ${st.level} · ${st.quests.filter((q) => q.done).length} of ${st.quests.length} quests today`; }).catch(() => {});
     import("../recall.js").then((R) => { const h = $("#recall", view); if (h) R.homeCard(h); }).catch(() => {});
     wireCoverflow($("#r-flow", view), (id) => { const it = getItem(id); if (it) openItem(it); });
     fill(view);

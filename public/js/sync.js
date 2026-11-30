@@ -1,3 +1,4 @@
+import { mergeChoiceJournals } from "./vnbranch.js";
 // Sync between devices without an account: a sync file in a folder your cloud drive already syncs
 // (iCloud Drive, Dropbox, OneDrive, Google Drive), or a sync code you paste on the other device.
 // Both carry the same snapshot and merge it, so nothing is overwritten: the newest position wins,
@@ -106,7 +107,7 @@ export async function merge(snap) {
   if (t.smartShelves || G.smart) kvSet("smartShelves", mergeRecords(mine.smartShelves, t.smartShelves, (x) => x.name, G.smart));
   if (t.readingPlans || G.plans) kvSet("readingPlans", mergeKeyed(mine.readingPlans, t.readingPlans, G.plans));
   if (t.gamebooks) { const out = { ...(mine.gamebooks || {}) }; for (const [id, x] of Object.entries(t.gamebooks)) { const c = out[id]; if (!c) { out[id] = x; continue; } const newest = (x.at || 0) > (c.at || 0) ? x : c; out[id] = { ...newest, endings: { ...(c.endings || {}), ...(x.endings || {}) }, seen: [...new Set([...(c.seen || []), ...(x.seen || [])])], taken: [...new Set([...(c.taken || []), ...(x.taken || [])])] }; } kvSet("gamebooks", out); }
-  if (t.vnSaves) { const out = { ...(mine.vnSaves || {}) }; for (const [id, x] of Object.entries(t.vnSaves)) { const c = out[id]; if (!c) { out[id] = x; continue; } const newest = (x.at || 0) > (c.at || 0) ? x : c, slots = []; for (let k = 0; k < 4; k++) { const a = c.slots?.[k], b = x.slots?.[k]; slots[k] = !a ? b || null : !b ? a : (b.at || 0) > (a.at || 0) ? b : a; } out[id] = { ...newest, slots, endings: { ...(c.endings || {}), ...(x.endings || {}) }, max: Math.max(c.max || 0, x.max || 0), done: !!(c.done || x.done) }; } kvSet("vnSaves", out); }
+  if (t.vnSaves) { const out = { ...(mine.vnSaves || {}) }; for (const [id, x] of Object.entries(t.vnSaves)) { const c = out[id]; if (!c) { out[id] = x; continue; } const newest = (x.at || 0) > (c.at || 0) ? x : c, slots = []; for (let k = 0; k < 4; k++) { const a = c.slots?.[k], b = x.slots?.[k]; slots[k] = !a ? b || null : !b ? a : (b.at || 0) > (a.at || 0) ? b : a; } out[id] = { ...newest, slots, journal: mergeChoiceJournals(c.journal, x.journal), endings: { ...(c.endings || {}), ...(x.endings || {}) }, max: Math.max(c.max || 0, x.max || 0), done: !!(c.done || x.done) }; } kvSet("vnSaves", out); }
   if (t.vnMatureOk) kvSet("vnMatureOk", { ...(mine.vnMatureOk || {}), ...t.vnMatureOk });
   if (t.castNotes || G.cast) kvSet("castNotes", mergeNotes(mine.castNotes, t.castNotes, G.cast));
   for (const k of bingoKeys()) if (t[k] || G.bingo) kvSet(k, mergeKeyed(await kvGet(k, {}), t[k], G.bingo, k + ":"));

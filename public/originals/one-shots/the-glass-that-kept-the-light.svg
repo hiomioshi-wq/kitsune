@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Glass That Kept the Light">
+  <defs><radialGradient id="glow"><stop stop-color="#ebbbc6" stop-opacity=".17"/><stop offset="1" stop-color="#ebbbc6" stop-opacity="0"/></radialGradient></defs>
+  <rect width="300" height="450" fill="#3a2b43"/>
+  <rect x="16" y="16" width="268" height="418" rx="7" fill="none" stroke="#ebbbc6" opacity=".48"/>
+  <circle cx="150" cy="193" r="118" fill="url(#glow)"/>
+  <g fill="none" stroke="#ebbbc6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="translate(0 36)"><path d="M93 211V88h114v123zm57-123v123m-57-61h114m-101 42 26-26m34-29 27-27m-17 27 17-17"/></g>
+  <path d="M47 282h206" stroke="#ebbbc6" opacity=".52"/>
+  <text x="150" y="54" fill="#ebbbc6" font-family="sans-serif" font-size="13" letter-spacing="1" text-anchor="middle">KITSUNE ORIGINALS</text>
+  <text x="150" y="321" fill="#fff6e3" font-family="Georgia, serif" font-size="26" text-anchor="middle"><tspan x="150" dy="0">The Glass That</tspan><tspan x="150" dy="27">Kept the Light</tspan></text>
+</svg>

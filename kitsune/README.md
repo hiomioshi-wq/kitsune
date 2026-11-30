@@ -34,6 +34,8 @@ The static app is in `public/`, and the API runs as one Vercel function (`api/ro
 
 **Book reader**: scroll or page-turn layout; Paper, Sepia, Matcha, Night and Ink themes; Literata, Shippori Mincho, Atkinson Hyperlegible or sans; size, spacing and width; contents; search in the book; bookmarks; four highlight colors with notes; read-aloud; time left.
 
+**Visual novels**: play three branching Kitsune Originals with 11 endings across the collection. Rewind dialogue and choices, review the transcript, or set an auto-advance pace. Each story has automatic resume and three manual save slots. Story Studio validates, playtests, imports and exports story JSON. Stories and saves are stored per profile in the current browser. The built-in stories are available offline after installation.
+
 **Audiobooks**: LibriVox player that keeps playing while you browse, with chapters, speeds, ±15/30 s skips, sleep timer, lock-screen controls and resume.
 
 **Discover**: AniList trending, popular, top rated and newest, filtered by genre, origin and status, plus recommendations. Classic manga: Hokusai's sketchbooks and Edo-period picture books (published before 1931).

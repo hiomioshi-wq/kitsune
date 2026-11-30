@@ -28,7 +28,7 @@ export async function api(path, opts = {}) {
 }
 
 let health;
-export const getHealth = () => (health ??= api("health").catch(() => ({ features: {} })));
+export const getHealth = () => (health ??= api("health").catch(() => { health = undefined; return { features: {} }; }));
 
 // ---------- formatting ----------
 export const plural = (n, one, many = one + "s") => `${Number(n).toLocaleString()} ${n === 1 ? one : many}`;
@@ -62,37 +62,82 @@ export function fmtBytes(b) {
 }
 
 // ---------- toast ----------
-let toastTimer;
+let toastTimer, toastAnnouncement;
 export function toast(msg, { action, onAction, ms = 3600 } = {}) {
   document.dispatchEvent(new CustomEvent("kitsune:toast", { detail: msg }));
-  const t = $("#toast");
+  const t = $("#toast"), status = $("#toast-status");
+  if (status) {
+    status.textContent = "";
+    clearTimeout(toastAnnouncement);
+    toastAnnouncement = setTimeout(() => { status.textContent = action ? msg + " Action available: " + action + "." : msg; }, 50);
+  }
   t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action)}</button>` : ""}`;
   t.hidden = false;
   if (action) $("button", t).onclick = () => { t.hidden = true; onAction?.(); };
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), ms);
+  clearTimeout(toastTimer);
+  const dismiss = () => {
+    if (t.matches(":hover, :focus-within")) { toastTimer = setTimeout(dismiss, 1000); return; }
+    t.hidden = true;
+  };
+  toastTimer = setTimeout(dismiss, ms);
 }
 
 // ---------- modal ----------
-let modalStack = [];
+let modalStack = [], modalId = 0;
+const focusable = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [tabindex], [contenteditable="true"]';
+const visible = (element) => !element.closest("[hidden], [inert]") &&
+  element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible";
+
+export function keepTabIn(event, root) {
+  if (event.key !== "Tab" || !root) return;
+  const controls = [...root.querySelectorAll(focusable)].filter((node) =>
+    node.tabIndex >= 0 && !node.matches(":disabled") && visible(node));
+  const first = controls[0], last = controls.at(-1), active = document.activeElement;
+  if (controls.length && controls.includes(active) && (event.shiftKey ? active !== first : active !== last)) return;
+  event.preventDefault();
+  (event.shiftKey ? last || root : first || root).focus();
+}
 export function modal({ title, body, wide = false, onClose, actions = "" }) {
   const root = document.createElement("div");
   root.className = "modal";
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-modal", "true");
+  root.tabIndex = -1;
+  const titleId = "kt-modal-title-" + ++modalId;
+  root.setAttribute("aria-labelledby", titleId);
   root.innerHTML = `<div class="modal-scrim" data-close></div>
     <div class="modal-card ${wide ? "wide" : ""}">
-      <header class="modal-head"><h2 class="h3">${esc(title)}</h2><button class="icon-btn" type="button" data-close aria-label="Close">${icon("x")}</button></header>
+      <header class="modal-head"><h2 class="h3" id="${titleId}">${esc(title)}</h2><button class="icon-btn" type="button" data-close aria-label="Close">${icon("x")}</button></header>
       <div class="modal-body">${body}</div>
       ${actions ? `<footer class="modal-foot">${actions}</footer>` : ""}
     </div>`;
   const prev = document.activeElement;
   document.body.append(root);
-  const close = () => { root.remove(); modalStack = modalStack.filter((m) => m !== api); document.dispatchEvent(new Event("kitsune:close")); onClose?.(); prev?.focus?.(); };
-  document.dispatchEvent(new Event("kitsune:open"));
+  const close = () => {
+    if (!root.isConnected) return;
+    const wasTop = topModal() === api;
+    root.remove();
+    modalStack = modalStack.filter((entry) => entry !== api);
+    document.dispatchEvent(new Event("kitsune:close"));
+    onClose?.();
+    if (!wasTop || document.activeElement !== document.body) return;
+    const next = topModal()?.root;
+    if (prev?.isConnected && (!next || next.contains(prev)) && visible(prev)) prev.focus();
+    else (next || $("#view"))?.focus({ preventScroll: true });
+  };
   const api = { root, close };
-  root.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
+  root.addEventListener("click", (event) => {
+    if (topModal() === api && event.target.closest("[data-close]")) close();
+  });
   modalStack.push(api);
-  requestAnimationFrame(() => (root.querySelector("[autofocus], input, select, textarea, .modal-body button") || root.querySelector("[data-close]")).focus());
+  document.dispatchEvent(new Event("kitsune:open"));
+  requestAnimationFrame(() => {
+    if (topModal() !== api || root.contains(document.activeElement)) return;
+    const initial = [...root.querySelectorAll("[autofocus], .modal-body :is(input, select, textarea, button)")].find(
+      (control) => !control.matches(":disabled") && visible(control)
+    );
+    (initial || root.querySelector("button[data-close]")).focus();
+  });
   return api;
 }
 export const topModal = () => modalStack.at(-1);
@@ -111,31 +156,50 @@ export function confirmBox(title, text, okLabel = "Delete", danger = true) {
 }
 
 // Simple popover menu anchored to a button.
+let closeMenu;
 export function menu(anchor, items) {
-  document.querySelector(".pop")?.remove();
+  closeMenu?.();
+  if (!items.some((item) => item !== "-")) return;
   const pop = document.createElement("div");
   pop.className = "pop";
   pop.setAttribute("role", "menu");
-  pop.innerHTML = items.map((it, i) => (it === "-" ? `<hr>` : `<button type="button" role="menuitem" data-i="${i}" class="${it.danger ? "danger" : ""}">${it.icon ? icon(it.icon) : ""}<span>${esc(it.label)}</span></button>`)).join("");
+  pop.setAttribute("aria-label", anchor.getAttribute("aria-label") || anchor.title || anchor.textContent.trim() || "Options");
+  anchor.setAttribute("aria-haspopup", "menu");
+  anchor.setAttribute("aria-expanded", "true");
+  pop.innerHTML = items.map((it, i) => (it === "-" ? `<hr role="separator">` : `<button type="button" role="menuitem" tabindex="-1" data-i="${i}" class="${it.danger ? "danger" : ""}">${it.icon ? icon(it.icon) : ""}<span>${esc(it.label)}</span></button>`)).join("");
   document.body.append(pop);
   const r = anchor.getBoundingClientRect();
   const w = pop.offsetWidth, h = pop.offsetHeight;
   pop.style.left = clamp(r.right - w, 8, innerWidth - w - 8) + "px";
   pop.style.top = (r.bottom + h + 8 > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + "px";
-  const off = (e) => { if (!pop.contains(e.target)) { pop.remove(); document.removeEventListener("pointerdown", off, true); } };
-  setTimeout(() => document.addEventListener("pointerdown", off, true));
-  pop.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-i]"); if (!b) return;
-    pop.remove(); document.removeEventListener("pointerdown", off, true);
-    items[Number(b.dataset.i)].run();
+  const buttons = $$("button", pop);
+  const off = (event) => { if (!pop.contains(event.target)) close(); };
+  const close = (restore = false) => {
+    closeMenu = null;
+    document.removeEventListener("pointerdown", off, true);
+    anchor.setAttribute("aria-expanded", "false");
+    pop.remove();
+    if (restore) anchor.focus({ preventScroll: true });
+  };
+  closeMenu = close;
+  document.addEventListener("pointerdown", off, true);
+  pop.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-i]");
+    if (!button) return;
+    close(true);
+    items[Number(button.dataset.i)].run();
   });
-  $("button", pop)?.focus();
-  pop.addEventListener("keydown", (e) => {
-    const bs = $$("button", pop), i = bs.indexOf(document.activeElement);
-    if (e.key === "ArrowDown") { e.preventDefault(); bs[(i + 1) % bs.length].focus(); }
-    if (e.key === "ArrowUp") { e.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
-    if (e.key === "Escape") { pop.remove(); anchor.focus(); }
+  pop.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" || event.key === "Tab") {
+      if (event.key === "Escape") event.preventDefault();
+      close(true);
+      return;
+    }
+    const index = buttons.indexOf(document.activeElement);
+    const next = { ArrowDown: (index + 1) % buttons.length, ArrowUp: (index - 1 + buttons.length) % buttons.length, Home: 0, End: buttons.length - 1 }[event.key];
+    if (typeof next === "number") { event.preventDefault(); buttons[next].focus(); }
   });
+  buttons[0].focus();
 }
 
 // Lazy-load a classic script once.

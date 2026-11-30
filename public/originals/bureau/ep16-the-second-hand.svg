@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Second Hand">
+  <defs><radialGradient id="glow"><stop stop-color="#f3c881" stop-opacity=".17"/><stop offset="1" stop-color="#f3c881" stop-opacity="0"/></radialGradient></defs>
+  <rect width="300" height="450" fill="#33261d"/>
+  <rect x="16" y="16" width="268" height="418" rx="7" fill="none" stroke="#f3c881" opacity=".48"/>
+  <circle cx="150" cy="193" r="118" fill="url(#glow)"/>
+  <g fill="none" stroke="#f3c881" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="translate(0 36)"><circle cx="150" cy="150" r="72"/><path d="M150 105v45l31 16m-31-16-39 23m39-88v8m66 57h-8m-58 65v-8m-65-57h8"/></g>
+  <path d="M47 282h206" stroke="#f3c881" opacity=".52"/>
+  <text x="150" y="54" fill="#f3c881" font-family="sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">THE BUREAU OF SMALL DELAYS</text>
+  <text x="150" y="321" fill="#fff6e3" font-family="Georgia, serif" font-size="26" text-anchor="middle"><tspan x="150" dy="0">The Second Hand</tspan></text>
+</svg>

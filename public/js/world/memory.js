@@ -1,8 +1,10 @@
 // Foxfire Memory Match: 4x4 Classic & 5x4 Blackwood Hard Mode card-matching game with par bonus, mon + Renown rewards, and a daily free game.
 import { today } from "../util.js";
+import { boardArrows } from "./puzzlekit.js";
 
-const PAIRS = ["🦊", "🏮", "🌸", "💎", "⛵", "🕰️", "🦉", "👑"];
-const HARD_PAIRS = ["🧁", "🦆", "📦", "🗝️", "🐕", "🐚", "🔭", "🌺", "☄️", "🪑"];
+const PAIRS = [["🦊", "Fox"], ["🏮", "Lantern"], ["🌸", "Blossom"], ["💎", "Gem"], ["⛵", "Sailboat"], ["🕰️", "Clock"], ["🦉", "Owl"], ["👑", "Crown"]];
+const HARD_PAIRS = [["🧁", "Cupcake"], ["🦆", "Duck"], ["📦", "Box"], ["🗝️", "Key"], ["🐕", "Dog"], ["🐚", "Shell"], ["🔭", "Telescope"], ["🌺", "Hibiscus"], ["☄️", "Comet"], ["🪑", "Chair"]];
+const position = (index, columns) => `Row ${Math.floor(index / columns) + 1}, column ${index % columns + 1}`;
 
 export function createMemory(o) {
   const { s, panel, toast, ping, save, hud, addRenown } = o;
@@ -25,16 +27,16 @@ export function createMemory(o) {
     game = {
       hard,
       pairs: pool.length,
-      cards: deck.map((sym) => ({ sym, open: false, matched: false })),
+      cards: deck.map(([sym, name]) => ({ sym, name, open: false, matched: false })),
       flipped: [],
       moves: 0,
       locked: false,
       over: false,
     };
-    ping("choice"); save(); hud(); open();
+    ping("choice"); save(); hud(); open('[data-mm="0"]');
   }
 
-  function open() {
+  function open(focus = "") {
     const canFree = st.freeDay !== today();
     let body = "";
 
@@ -51,16 +53,32 @@ export function createMemory(o) {
       const cols = game.hard ? 5 : 4;
       const grid = game.cards.map((c, i) => {
         const show = c.open || c.matched;
-        return `<button type="button" data-mm="${i}" ${c.matched || game.locked ? "disabled" : ""} style="height:64px;border-radius:10px;border:2px solid ${c.matched ? "#7dff8a" : show ? "#ffd84d" : "#8a7ac8"};background:${c.matched ? "rgba(60,140,80,.28)" : show ? "rgba(255,216,77,.16)" : "rgba(90,70,130,.3)"};font-size:26px;cursor:pointer">${show ? c.sym : "❓"}</button>`;
+        const label = `${position(i, cols)}: ${show ? c.name + (c.matched ? ", matched" : ", revealed") : "face down"}`;
+        return `<button type="button" data-mm="${i}" aria-label="${label}" aria-disabled="${show || game.locked}" style="height:64px;border-radius:10px;border:2px solid ${c.matched ? "#7dff8a" : show ? "#ffd84d" : "#8a7ac8"};background:${c.matched ? "rgba(60,140,80,.28)" : show ? "rgba(255,216,77,.16)" : "rgba(90,70,130,.3)"};font-size:26px;cursor:pointer"><span aria-hidden="true">${show ? c.sym : "❓"}${c.matched ? " ✓" : ""}</span></button>`;
       }).join("");
 
       body = `
+        <p class="muted">Reveal two cards. If they differ, review them before turning them face down again.</p>
         <p class="muted">Moves: <strong>${game.moves}</strong> · Matched: <strong>${game.cards.filter((c) => c.matched).length / 2}/${game.pairs}</strong></p>
-        <div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;max-width:${game.hard ? 420 : 340}px;margin:10px 0">${grid}</div>
+        <div id="mm-board" role="group" aria-label="Memory cards" style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;max-width:${game.hard ? 420 : 340}px;margin:10px 0">${grid}</div>
+        ${game.message ? `<p class="hint" id="mm-result">${game.message}</p>` : ""}
+        ${game.locked ? '<button type="button" class="btn btn-accent" id="mm-hide" data-refocus aria-describedby="mm-result">Turn unmatched cards back over</button>' : ""}
         ${game.over ? `<div class="px-row"><button type="button" class="btn btn-accent" id="mm-go" ${!canFree && s.mon < 10 ? "disabled" : ""}>${canFree ? "Daily Free Match" : "4×4 Classic (10 mon)"}</button><button type="button" class="btn btn-accent" id="mm-hard" ${s.mon < 20 ? "disabled" : ""}>5×4 Blackwood Hard (20 mon)</button></div>` : ""}`;
     }
 
     panel(`Foxfire Memory Match · ${s.mon} mon`, body, (e) => {
+      const board = e.querySelector("#mm-board");
+      if (board) boardArrows(board, "[data-mm]", game.hard ? 5 : 4);
+      const hide = e.querySelector("#mm-hide");
+      if (hide) hide.onclick = () => {
+        const [first, second] = game.flipped;
+        game.cards[first].open = game.cards[second].open = false;
+        game.flipped = [];
+        game.locked = false;
+        game.message = "The unmatched cards are face down again.";
+        open(`[data-mm="${second}"]`);
+      };
+      if (focus) e.querySelector(focus)?.setAttribute("data-refocus", "");
       const go = e.querySelector("#mm-go");
       if (go) go.onclick = () => startGame(st.freeDay !== today() ? 0 : 10, false);
       const hardBtn = e.querySelector("#mm-hard");
@@ -81,6 +99,7 @@ export function createMemory(o) {
           const c = game.cards[idx];
           if (c.open || c.matched) return;
           c.open = true;
+          game.message = "";
           game.flipped.push(idx);
           ping("blip");
 
@@ -90,6 +109,7 @@ export function createMemory(o) {
             const ca = game.cards[a], cb = game.cards[bIdx];
             if (ca.sym === cb.sym) {
               ca.matched = cb.matched = true;
+              game.message = `Matched ${ca.name}.`;
               game.flipped = [];
               ping("choice");
               if (game.cards.every((x) => x.matched)) {
@@ -105,21 +125,15 @@ export function createMemory(o) {
                 toast(`All ${game.pairs} pairs in ${game.moves} moves! +${pay} mon!`);
                 save(); hud();
               }
-              open();
+              open(`[data-mm="${idx}"]`);
             } else {
+              game.message = `${ca.name} and ${cb.name} do not match.`;
               game.locked = true;
               open();
-              setTimeout(() => {
-                if (!game) return;
-                ca.open = cb.open = false;
-                game.flipped = [];
-                game.locked = false;
-                if (e.isConnected && !e.closest("[hidden]")) open();
-              }, 650);
             }
             return;
           }
-          open();
+          open(`[data-mm="${idx}"]`);
         };
       });
     });
