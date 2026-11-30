@@ -660,7 +660,7 @@ async function renderFree(view, target = "") {
         <div>
           <p class="eyebrow" style="margin:0">Kitsune Creator Program</p>
           <h2 class="h2" style="margin:4px 0 4px">Write &amp; Publish Your Own Original</h2>
-          <p class="muted" style="margin:0;font-size:13.5px">Publish standalone short stories or new episodes for any Kitsune series straight to your offline library with an auto-generated cover, or export a `.txt` + `.svg` submission kit.</p>
+          <p class="muted" style="margin:0;font-size:13.5px">Publish standalone short stories or new episodes for any Kitsune series straight to your offline library with an auto-generated cover, or export a .txt + .svg submission kit.</p>
         </div>
         <button class="btn btn-accent" type="button" id="cp-toggle">${icon("plus")}New Original</button>
       </div>
