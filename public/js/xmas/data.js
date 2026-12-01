@@ -159,6 +159,7 @@ export const SPECIES = [
   ["eyelashviper", "Golden Eyelash Viper", "l", "#f5c828", "#fff4a8", "#e86828", "snake", "perch", "Saffron-gold rainforest jewel crowned with spiky supraocular eyelash scales."],
   ["saltie", "Saltwater Crocodile", "l", "#4e5e44", "#dfd8b8", "#283222", "croc", "scute", "Apex mangrove sovereign armored in bronze-olive scutes and golden eyes."],
   ["aldabra", "Aldabra Giant Tortoise", "l", "#3e4046", "#b8b6ac", "#222428", "chelonian", "dome", "Gentle coral-atoll elder with a high charcoal dome and wise, unhurried stride."],
+  ["egg_ultra_wishstar", "Wishstar Kitsune", "l", "#30214e", "#f8eaff", "#ffd84d", "fox", "nine", "A once-in-half-a-million egg-born companion with nine tails of quiet starlight."],
   ...BIRD_SPECIES,
   ...REPTILE_ARRIVALS.map(({ row }) => row),
   ...HOUSE_SPECIES,

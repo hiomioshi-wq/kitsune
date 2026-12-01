@@ -17,13 +17,15 @@ import { characterSvg, outfitFor, poseFor, OUTFITS, MOODS } from "../vnchar.js";
 let castDB = null;
 export const loadCast = async () => { if (!castDB) { try { const r = await fetch("/originals/vn-cast.json?v=11"); castDB = r.ok ? await r.json() : {}; } catch { return {}; } } return castDB; };
 export const castKey = (n) => String(n).replace(/^(?:Mrs?\.|Ms\.|Dr\.|Professor|Master|Captain|Old|Lady|Lord|Queen|King|Princess|Prince)\s/, "").trim();
+const brandSlug = (id, label) => ({ "the-rain-appeal": "rain-appeal", "the-vow-auditor": "vow-auditor", "the-night-bridge": "night-bridge", blackwood: "blackwood-university" }[id] || String(label || id || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+const brandUrl = (id, label) => `/originals/series-logos/${brandSlug(id, label)}.png`;
 
 export function vnCatalog() {
   const kids = isKids();
   return [
-    ...ORIGINALS.filter((o) => o.type === "manga" && itemOut(o) && (!o.mature || !kids)).map((o) => ({ id: o.id, title: o.title, urls: o.urls, cover: o.cover, blurb: o.blurb, group: "Kitsune Originals", kind: "comic", label: "Comic", mature: false })),
+    ...ORIGINALS.filter((o) => o.type === "manga" && itemOut(o) && (!o.mature || !kids)).map((o) => ({ id: o.id, title: o.title, urls: o.urls, cover: o.cover, blurb: o.blurb, group: o.series || "Kitsune Originals", seriesName: o.series, seriesLogo: o.series ? brandUrl(null, o.series) : "", kind: "comic", label: o.series ? `Comic · ${o.series}` : "Comic", mature: false })),
     ...ORIGINALS.filter((o) => o.type === "book").map((o) => ({ id: o.id, title: o.title, file: o.file, cover: o.cover, blurb: o.blurb, group: "Kitsune Originals", kind: "text", mature: false })),
-    ...SERIES.filter((s) => !(kids && s.mature)).flatMap((s) => (s.items || []).filter((e) => e.file).map((e) => ({ id: e.id, title: e.title, label: e.label, file: e.file, cover: e.cover, blurb: e.blurb, group: s.title, sid: s.id, kind: e.kind, mature: !!s.mature }))),
+    ...SERIES.filter((s) => !(kids && s.mature)).flatMap((s) => (s.items || []).filter((e) => e.file).map((e) => ({ id: e.id, title: e.title, label: e.label, file: e.file, cover: e.cover, blurb: e.blurb, group: s.title, sid: s.id, seriesName: s.title, seriesLogo: brandUrl(s.id, s.title), kind: e.kind, mature: !!s.mature }))),
   ];
 }
 // Crowds, machines and things that talk get a name on the text box but no face.
@@ -66,6 +68,7 @@ const CSS = `<style id="vn-css">
 .vnl-cover img { display:block; width:100%; height:100%; object-fit:cover; }
 .vnl-branch { position:absolute; bottom:8px; left:8px; padding:3px 7px; border-radius:5px; color:#ffdb9b; background:#171725; font:600 11px/1.3 system-ui; }
 .vnl-info { flex:1; display:grid; align-content:start; gap:5px; padding:10px 11px; font-size:13px; line-height:1.3; }
+.vnl-series-mark { display:block; width:min(100%,190px); height:42px; object-fit:contain; object-position:left center; margin:2px 0; }
 .vnl-b { display:block; height:4px; background:var(--line); overflow:hidden; }
 .vnl-b i { display:block; height:100%; background:var(--accent); }
 .vnl-resume { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:10px; }
@@ -220,7 +223,7 @@ export async function render(view, _n, params = []) {
         ${item.cover ? `<img src="${esc(item.cover)}" alt="" loading="lazy" decoding="async">` : ""}
         ${branched[item.id] && !resume ? '<span class="vnl-branch">Branching plot</span>' : ""}
       </div>
-      <div class="vnl-info"><b>${esc(item.title)}</b><small class="muted">${esc(details.join(" · "))}</small></div>
+      <div class="vnl-info"><b>${esc(item.title)}</b>${item.seriesLogo ? `<img class="vnl-series-mark" src="${esc(item.seriesLogo)}" alt="${esc(item.seriesName || item.group)} logo" loading="lazy" onerror="this.hidden=true">` : ""}<small class="muted">${esc(details.join(" · "))}</small></div>
       ${save ? `<span class="vnl-b" role="img" aria-label="${progress}% explored"><i style="width:${progress}%"></i></span>` : ""}
     </a>`;
   };

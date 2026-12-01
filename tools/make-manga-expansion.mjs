@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const ink = "#20213a";
 const cream = "#fff4da";
-const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+const escape = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 const lettering = (x, y, size, value, color = ink) =>
   `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-family="Trebuchet MS, sans-serif" font-weight="bold">${escape(value)}</text>`;
 
@@ -3408,6 +3408,504 @@ const stories = [
       [["notes", "They descended together at dawn.", "The beacon kept blinking warmly.", "They descended together at dawn. The beacon kept blinking warmly."], ["courier", "They descended together at dawn.", "The beacon kept blinking warmly.", "The companions begin their journey."]],
  ],
  },
+  {
+ slug: "red-thread-detectives-2", title: "Red Thread Detectives", subtitle: "02 / The Flower Shop Alibi", sky: "#4b3440", ground: "#846673", coat: "#dc925f",
+ pages: [
+      [["house", "The flower shop was locked from inside.", "A red thread crossed the window.", "The flower shop was locked from inside. A red thread crossed the window."], ["courier", "The flower shop was locked from inside.", "A red thread crossed the window.", "The companions continue their journey."]],
+      [["courier", "Yara traced it to a portrait frame.", "The missing face had returned.", "Yara traced it to a portrait frame. The missing face had returned."], ["courier", "Yara traced it to a portrait frame.", "The missing face had returned.", "The companions continue their journey."]],
+      [["letter", "A note in the bouquet read:", "ASK WHO PAINTED THE RAIN.", "A note in the bouquet read: ASK WHO PAINTED THE RAIN."], ["courier", "A note in the bouquet read:", "ASK WHO PAINTED THE RAIN.", "The companions continue their journey."]],
+      [["bridge", "They followed the clue to the station.", "A wet canvas leaned on the platform.", "They followed the clue to the station. A wet canvas leaned on the platform."], ["courier", "They followed the clue to the station.", "A wet canvas leaned on the platform.", "The companions continue their journey."]],
+      [["notes", "The artist had vanished again.", "The red thread kept moving.", "The artist had vanished again. The red thread kept moving."], ["courier", "The artist had vanished again.", "The red thread kept moving.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "sunken-signal-2", title: "Sunken Signal", subtitle: "02 / The Lighthouse Answer", sky: "#294451", ground: "#557987", coat: "#db9870",
+ pages: [
+      [["cloud", "The lighthouse blinked a second time.", "The harbor answered from below.", "The lighthouse blinked a second time. The harbor answered from below."], ["courier", "The lighthouse blinked a second time.", "The harbor answered from below.", "The companions continue their journey."]],
+      [["courier", "Tess lowered the microphone deeper.", "A voice counted up from one.", "Tess lowered the microphone deeper. A voice counted up from one."], ["courier", "Tess lowered the microphone deeper.", "A voice counted up from one.", "The companions continue their journey."]],
+      [["letter", "The signal carried a coordinate.", "It pointed to the old sea wall.", "The signal carried a coordinate. It pointed to the old sea wall."], ["courier", "The signal carried a coordinate.", "It pointed to the old sea wall.", "The companions continue their journey."]],
+      [["bridge", "They found a brass speaker there.", "Saltwater filled its mouth.", "They found a brass speaker there. Saltwater filled its mouth."], ["courier", "They found a brass speaker there.", "Saltwater filled its mouth.", "The companions continue their journey."]],
+      [["notes", "At dawn the lighthouse went dark.", "The signal continued.", "At dawn the lighthouse went dark. The signal continued."], ["courier", "At dawn the lighthouse went dark.", "The signal continued.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "museum-of-tomorrows-2", title: "Museum of Tomorrows", subtitle: "02 / The Exhibit That Wasn’t", sky: "#473d50", ground: "#7e7184", coat: "#d6aa70",
+ pages: [
+      [["house", "A new exhibit appeared overnight.", "It showed an empty glass case.", "A new exhibit appeared overnight. It showed an empty glass case."], ["courier", "A new exhibit appeared overnight.", "It showed an empty glass case.", "The companions continue their journey."]],
+      [["courier", "Rin saw her reflection inside.", "It wore tomorrow’s raincoat.", "Rin saw her reflection inside. It wore tomorrow’s raincoat."], ["courier", "Rin saw her reflection inside.", "It wore tomorrow’s raincoat.", "The companions continue their journey."]],
+      [["letter", "The card read:", "ON LOAN FROM A DAY YOU SKIPPED.", "The card read: ON LOAN FROM A DAY YOU SKIPPED."], ["courier", "The card read:", "ON LOAN FROM A DAY YOU SKIPPED.", "The companions continue their journey."]],
+      [["bridge", "She followed wet footprints downstairs.", "The museum doors opened onto noon.", "She followed wet footprints downstairs. The museum doors opened onto noon."], ["courier", "She followed wet footprints downstairs.", "The museum doors opened onto noon.", "The companions continue their journey."]],
+      [["notes", "The case was empty by morning.", "Rin kept the ticket stub.", "The case was empty by morning. Rin kept the ticket stub."], ["courier", "The case was empty by morning.", "Rin kept the ticket stub.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "cinder-snow-2", title: "Cinder Snow", subtitle: "02 / The Ashfall Map", sky: "#3c3438", ground: "#78666a", coat: "#e19b69",
+ pages: [
+      [["cloud", "Ash covered the valley map.", "Mina found roads drawn underneath.", "Ash covered the valley map. Mina found roads drawn underneath."], ["courier", "Ash covered the valley map.", "Mina found roads drawn underneath.", "The companions continue their journey."]],
+      [["courier", "The blue coal warmed in her pocket.", "One hidden road began to glow.", "The blue coal warmed in her pocket. One hidden road began to glow."], ["courier", "The blue coal warmed in her pocket.", "One hidden road began to glow.", "The companions continue their journey."]],
+      [["letter", "A marker read:", "FOLLOW THE WARMTH, NOT THE SMOKE.", "A marker read: FOLLOW THE WARMTH, NOT THE SMOKE."], ["courier", "A marker read:", "FOLLOW THE WARMTH, NOT THE SMOKE.", "The companions continue their journey."]],
+      [["bridge", "They crossed the frozen orchard.", "The trees held tiny ember buds.", "They crossed the frozen orchard. The trees held tiny ember buds."], ["courier", "They crossed the frozen orchard.", "The trees held tiny ember buds.", "The companions continue their journey."]],
+      [["notes", "The road led back to the furnace.", "Someone had kept it burning.", "The road led back to the furnace. Someone had kept it burning."], ["courier", "The road led back to the furnace.", "Someone had kept it burning.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-orbiting-teashop-2", title: "The Orbiting Teashop", subtitle: "02 / The Unanswered Cup", sky: "#343a58", ground: "#68758f", coat: "#ddb578",
+ pages: [
+      [["cloud", "The teashop missed one orbit.", "Noa found the empty cup trembling.", "The teashop missed one orbit. Noa found the empty cup trembling."], ["courier", "The teashop missed one orbit.", "Noa found the empty cup trembling.", "The companions continue their journey."]],
+      [["courier", "She set it beside the window.", "A cloud gathered inside it.", "She set it beside the window. A cloud gathered inside it."], ["courier", "She set it beside the window.", "A cloud gathered inside it.", "The companions continue their journey."]],
+      [["letter", "The menu changed to one line:", "ASK THE QUESTION YOU AVOID.", "The menu changed to one line: ASK THE QUESTION YOU AVOID."], ["courier", "The menu changed to one line:", "ASK THE QUESTION YOU AVOID.", "The companions continue their journey."]],
+      [["bridge", "Noa spoke into the steam.", "The staircase lowered toward home.", "Noa spoke into the steam. The staircase lowered toward home."], ["courier", "Noa spoke into the steam.", "The staircase lowered toward home.", "The companions continue their journey."]],
+      [["notes", "The cup stayed warm in her hands.", "The teashop resumed its orbit.", "The cup stayed warm in her hands. The teashop resumed its orbit."], ["courier", "The cup stayed warm in her hands.", "The teashop resumed its orbit.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "mothglass-2", title: "Mothglass", subtitle: "02 / The Room Behind the Moon", sky: "#3b344b", ground: "#786d84", coat: "#d7a36d",
+ pages: [
+      [["house", "The library window showed no library.", "Only the moth’s silver wings.", "The library window showed no library. Only the moth’s silver wings."], ["courier", "The library window showed no library.", "Only the moth’s silver wings.", "The companions continue their journey."]],
+      [["courier", "Eli tapped the glass three times.", "A book appeared on the sill.", "Eli tapped the glass three times. A book appeared on the sill."], ["courier", "Eli tapped the glass three times.", "A book appeared on the sill.", "The companions continue their journey."]],
+      [["letter", "Its title was:", "THE ROOM THAT LOOKS BACK.", "Its title was: THE ROOM THAT LOOKS BACK."], ["courier", "Its title was:", "THE ROOM THAT LOOKS BACK.", "The companions continue their journey."]],
+      [["bridge", "They opened the window together.", "The moonlit room was empty.", "They opened the window together. The moonlit room was empty."], ["courier", "They opened the window together.", "The moonlit room was empty.", "The companions continue their journey."]],
+      [["notes", "A second moth waited inside.", "It carried a key made of glass.", "A second moth waited inside. It carried a key made of glass."], ["courier", "A second moth waited inside.", "It carried a key made of glass.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-pocket-weather-2", title: "Pocket Weather", subtitle: "02 / The Mountain in the Cup", sky: "#3b4350", ground: "#72818b", coat: "#d7aa70",
+ pages: [
+      [["cloud", "The teacup storm stopped raining.", "A mountain rose from its center.", "The teacup storm stopped raining. A mountain rose from its center."], ["courier", "The teacup storm stopped raining.", "A mountain rose from its center.", "The companions continue their journey."]],
+      [["courier", "Lio peered between the clouds.", "A tiny trail crossed the rim.", "Lio peered between the clouds. A tiny trail crossed the rim."], ["courier", "Lio peered between the clouds.", "A tiny trail crossed the rim.", "The companions continue their journey."]],
+      [["letter", "The lightning wrote one word:", "CLIMB.", "The lightning wrote one word: CLIMB."], ["courier", "The lightning wrote one word:", "CLIMB.", "The companions continue their journey."]],
+      [["bridge", "She followed the trail with a spoon.", "The storm cloud opened like a gate.", "She followed the trail with a spoon. The storm cloud opened like a gate."], ["courier", "She followed the trail with a spoon.", "The storm cloud opened like a gate.", "The companions continue their journey."]],
+      [["notes", "At the summit, rain began again.", "A small sun warmed the cup.", "At the summit, rain began again. A small sun warmed the cup."], ["courier", "At the summit, rain began again.", "A small sun warmed the cup.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "bone-key-inn-2", title: "Bone Key Inn", subtitle: "02 / The Room That Remembered", sky: "#3b3440", ground: "#76636b", coat: "#d8a06b",
+ pages: [
+      [["house", "Room twelve had no door yesterday.", "Now its key turned by itself.", "Room twelve had no door yesterday. Now its key turned by itself."], ["courier", "Room twelve had no door yesterday.", "Now its key turned by itself.", "The companions continue their journey."]],
+      [["courier", "Sana entered with a ledger.", "The walls smelled of old rain.", "Sana entered with a ledger. The walls smelled of old rain."], ["courier", "Sana entered with a ledger.", "The walls smelled of old rain.", "The companions continue their journey."]],
+      [["letter", "A message appeared in the wallpaper:", "I REMEMBER THE HOUSE BEFORE THIS ONE.", "A message appeared in the wallpaper: I REMEMBER THE HOUSE BEFORE THIS ONE."], ["courier", "A message appeared in the wallpaper:", "I REMEMBER THE HOUSE BEFORE THIS ONE.", "The companions continue their journey."]],
+      [["bridge", "Sana found a stair behind the bed.", "It led to the inn’s foundation.", "Sana found a stair behind the bed. It led to the inn’s foundation."], ["courier", "Sana found a stair behind the bed.", "It led to the inn’s foundation.", "The companions continue their journey."]],
+      [["notes", "A second key waited below.", "The bone key grew warm.", "A second key waited below. The bone key grew warm."], ["courier", "A second key waited below.", "The bone key grew warm.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "choir-of-machines-2", title: "Choir of Machines", subtitle: "02 / The Missing Measure", sky: "#303746", ground: "#66727a", coat: "#d6a267",
+ pages: [
+      [["house", "The factory song lost one measure.", "Every machine paused at once.", "The factory song lost one measure. Every machine paused at once."], ["courier", "The factory song lost one measure.", "Every machine paused at once.", "The companions continue their journey."]],
+      [["courier", "A mechanic searched the blueprints.", "One gear was drawn as a rest.", "A mechanic searched the blueprints. One gear was drawn as a rest."], ["courier", "A mechanic searched the blueprints.", "One gear was drawn as a rest.", "The companions continue their journey."]],
+      [["letter", "The margin note read:", "LEAVE ROOM FOR THE LISTENER.", "The margin note read: LEAVE ROOM FOR THE LISTENER."], ["courier", "The margin note read:", "LEAVE ROOM FOR THE LISTENER.", "The companions continue their journey."]],
+      [["bridge", "They shut the loudest engines down.", "A quiet rhythm emerged.", "They shut the loudest engines down. A quiet rhythm emerged."], ["courier", "They shut the loudest engines down.", "A quiet rhythm emerged.", "The companions continue their journey."]],
+      [["notes", "The missing measure stayed empty.", "The machines sang around it.", "The missing measure stayed empty. The machines sang around it."], ["courier", "The missing measure stayed empty.", "The machines sang around it.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-last-paper-circus-2", title: "The Last Paper Circus", subtitle: "02 / The Lion That Wouldn’t Fold", sky: "#45384e", ground: "#7f687d", coat: "#e4a86d",
+ pages: [
+      [["house", "The paper lion refused to fold.", "Its mane filled the whole tent.", "The paper lion refused to fold. Its mane filled the whole tent."], ["courier", "The paper lion refused to fold.", "Its mane filled the whole tent.", "The companions continue their journey."]],
+      [["courier", "Pia asked what it wanted.", "The lion pointed toward the gate.", "Pia asked what it wanted. The lion pointed toward the gate."], ["courier", "Pia asked what it wanted.", "The lion pointed toward the gate.", "The companions continue their journey."]],
+      [["letter", "A ticket stuck to its paw:", "ONE WAY OUT, IF YOU CHOOSE.", "A ticket stuck to its paw: ONE WAY OUT, IF YOU CHOOSE."], ["courier", "A ticket stuck to its paw:", "ONE WAY OUT, IF YOU CHOOSE.", "The companions continue their journey."]],
+      [["bridge", "Pia opened the tent flap wide.", "The lion stepped into the meadow.", "Pia opened the tent flap wide. The lion stepped into the meadow."], ["courier", "Pia opened the tent flap wide.", "The lion stepped into the meadow.", "The companions continue their journey."]],
+      [["notes", "The circus folded around them.", "The lion kept its paper mane.", "The circus folded around them. The lion kept its paper mane."], ["courier", "The circus folded around them.", "The lion kept its paper mane.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "honey-telephone-2", title: "Honey Telephone", subtitle: "02 / The Orchard’s Reply", sky: "#4c3f36", ground: "#88785f", coat: "#dfa760",
+ pages: [
+      [["garden", "A jar of honey began to ring.", "Jun heard the orchard calling.", "A jar of honey began to ring. Jun heard the orchard calling."], ["courier", "A jar of honey began to ring.", "Jun heard the orchard calling.", "The companions continue their journey."]],
+      [["courier", "The bees formed a spiral overhead.", "The path ran through the old trees.", "The bees formed a spiral overhead. The path ran through the old trees."], ["courier", "The bees formed a spiral overhead.", "The path ran through the old trees.", "The companions continue their journey."]],
+      [["letter", "A blossom carried a message:", "WE SAVED YOUR PLACE.", "A blossom carried a message: WE SAVED YOUR PLACE."], ["courier", "A blossom carried a message:", "WE SAVED YOUR PLACE.", "The companions continue their journey."]],
+      [["bridge", "Jun brought the hive a new flower.", "The orchard answered with fragrance.", "Jun brought the hive a new flower. The orchard answered with fragrance."], ["courier", "Jun brought the hive a new flower.", "The orchard answered with fragrance.", "The companions continue their journey."]],
+      [["notes", "The telephone fell quiet.", "A new comb held the map home.", "The telephone fell quiet. A new comb held the map home."], ["courier", "The telephone fell quiet.", "A new comb held the map home.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-blue-hour-clinic-2", title: "The Blue Hour Clinic", subtitle: "02 / The Name in the Waiting Room", sky: "#343b50", ground: "#69778d", coat: "#d7a071",
+ pages: [
+      [["house", "A name appeared on the empty chair.", "Mara recognized it from a dream.", "A name appeared on the empty chair. Mara recognized it from a dream."], ["courier", "A name appeared on the empty chair.", "Mara recognized it from a dream.", "The companions continue their journey."]],
+      [["courier", "The ghost returned before dusk.", "It could not read the letters.", "The ghost returned before dusk. It could not read the letters."], ["courier", "The ghost returned before dusk.", "It could not read the letters.", "The companions continue their journey."]],
+      [["letter", "The intake form asked again:", "WHAT WOULD HELP YOU REST?", "The intake form asked again: WHAT WOULD HELP YOU REST?"], ["courier", "The intake form asked again:", "WHAT WOULD HELP YOU REST?", "The companions continue their journey."]],
+      [["bridge", "Mara read the name aloud softly.", "The ghost remembered a front porch.", "Mara read the name aloud softly. The ghost remembered a front porch."], ["courier", "Mara read the name aloud softly.", "The ghost remembered a front porch.", "The companions continue their journey."]],
+      [["notes", "The chair remained after sunrise.", "Someone had left a bluebell.", "The chair remained after sunrise. Someone had left a bluebell."], ["courier", "The chair remained after sunrise.", "Someone had left a bluebell.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "riverstone-runners-2", title: "Riverstone Runners", subtitle: "02 / The Mile That Moved", sky: "#35464b", ground: "#6d8177", coat: "#dc9d65",
+ pages: [
+      [["bridge", "The river moved its bend overnight.", "The village path ended in water.", "The river moved its bend overnight. The village path ended in water."], ["courier", "The river moved its bend overnight.", "The village path ended in water.", "The companions continue their journey."]],
+      [["courier", "Ivo ran beside the new current.", "The stones followed his footsteps.", "Ivo ran beside the new current. The stones followed his footsteps."], ["courier", "Ivo ran beside the new current.", "The stones followed his footsteps.", "The companions continue their journey."]],
+      [["letter", "A mark appeared on the bank:", "THE RIVER IS MAKING ROOM.", "A mark appeared on the bank: THE RIVER IS MAKING ROOM."], ["courier", "A mark appeared on the bank:", "THE RIVER IS MAKING ROOM.", "The companions continue their journey."]],
+      [["house", "They carried the footbridge upstream.", "The current slowed to help.", "They carried the footbridge upstream. The current slowed to help."], ["courier", "They carried the footbridge upstream.", "The current slowed to help.", "The companions continue their journey."]],
+      [["notes", "A new mile marker appeared.", "It pointed toward the old road.", "A new mile marker appeared. It pointed toward the old road."], ["courier", "A new mile marker appeared.", "It pointed toward the old road.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "starling-post-2", title: "Starling Post", subtitle: "02 / The Letter in the Wind", sky: "#39404e", ground: "#74818d", coat: "#d5a56f",
+ pages: [
+      [["cloud", "The starlings flew against the wind.", "A letter hung between their wings.", "The starlings flew against the wind. A letter hung between their wings."], ["courier", "The starlings flew against the wind.", "A letter hung between their wings.", "The companions continue their journey."]],
+      [["courier", "Nell climbed the water tower again.", "The message changed with each gust.", "Nell climbed the water tower again. The message changed with each gust."], ["courier", "Nell climbed the water tower again.", "The message changed with each gust.", "The companions continue their journey."]],
+      [["letter", "At last it held still:", "TELL THEM WE ARE COMING HOME.", "At last it held still: TELL THEM WE ARE COMING HOME."], ["courier", "At last it held still:", "TELL THEM WE ARE COMING HOME.", "The companions continue their journey."]],
+      [["bridge", "Nell read it to the waiting town.", "Every window opened.", "Nell read it to the waiting town. Every window opened."], ["courier", "Nell read it to the waiting town.", "Every window opened.", "The companions continue their journey."]],
+      [["notes", "The flock settled on the rooftops.", "The wind carried one feather onward.", "The flock settled on the rooftops. The wind carried one feather onward."], ["courier", "The flock settled on the rooftops.", "The wind carried one feather onward.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "marble-moon-hotel-2", title: "Marble Moon Hotel", subtitle: "02 / Checkout at Dawn", sky: "#424054", ground: "#777182", coat: "#d8a678",
+ pages: [
+      [["house", "The fountain hotel began to drain.", "The moonlit guest was still asleep.", "The fountain hotel began to drain. The moonlit guest was still asleep."], ["courier", "The fountain hotel began to drain.", "The moonlit guest was still asleep.", "The companions continue their journey."]],
+      [["courier", "Remy brought the marble key.", "The clerk pointed to a hidden stair.", "Remy brought the marble key. The clerk pointed to a hidden stair."], ["courier", "Remy brought the marble key.", "The clerk pointed to a hidden stair.", "The companions continue their journey."]],
+      [["letter", "The checkout card read:", "LEAVE BEFORE THE WATER REMEMBERS.", "The checkout card read: LEAVE BEFORE THE WATER REMEMBERS."], ["courier", "The checkout card read:", "LEAVE BEFORE THE WATER REMEMBERS.", "The companions continue their journey."]],
+      [["bridge", "They carried the guest above ground.", "The fountain filled behind them.", "They carried the guest above ground. The fountain filled behind them."], ["courier", "They carried the guest above ground.", "The fountain filled behind them.", "The companions continue their journey."]],
+      [["notes", "A marble door appeared at noon.", "The hotel had moved on.", "A marble door appeared at noon. The hotel had moved on."], ["courier", "A marble door appeared at noon.", "The hotel had moved on.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "electric-eel-orchestra-2", title: "Electric Eel Orchestra", subtitle: "02 / The Buoy’s Solo", sky: "#293f4e", ground: "#547d82", coat: "#d79068",
+ pages: [
+      [["bridge", "One buoy played alone all night.", "The harbor cables stayed silent.", "One buoy played alone all night. The harbor cables stayed silent."], ["courier", "One buoy played alone all night.", "The harbor cables stayed silent.", "The companions continue their journey."]],
+      [["courier", "The diver followed its pulse.", "The eel conductor was missing.", "The diver followed its pulse. The eel conductor was missing."], ["courier", "The diver followed its pulse.", "The eel conductor was missing.", "The companions continue their journey."]],
+      [["letter", "A score was tied to the anchor:", "WAIT FOR THE DEEP NOTE.", "A score was tied to the anchor: WAIT FOR THE DEEP NOTE."], ["courier", "A score was tied to the anchor:", "WAIT FOR THE DEEP NOTE.", "The companions continue their journey."]],
+      [["house", "A shadow moved beneath the pier.", "The water flashed in rhythm.", "A shadow moved beneath the pier. The water flashed in rhythm."], ["courier", "A shadow moved beneath the pier.", "The water flashed in rhythm.", "The companions continue their journey."]],
+      [["notes", "The orchestra joined at sunrise.", "The buoy held the final note.", "The orchestra joined at sunrise. The buoy held the final note."], ["courier", "The orchestra joined at sunrise.", "The buoy held the final note.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-memory-greenhouse-2", title: "The Memory Greenhouse", subtitle: "02 / The Winter Afternoon", sky: "#38453b", ground: "#6d806b", coat: "#d89e6f",
+ pages: [
+      [["garden", "A winter flower held a warm afternoon.", "Ari found frost on its petals.", "A winter flower held a warm afternoon. Ari found frost on its petals."], ["courier", "A winter flower held a warm afternoon.", "Ari found frost on its petals.", "The companions continue their journey."]],
+      [["courier", "The gardener offered a glass jar.", "The memory clouded the sides.", "The gardener offered a glass jar. The memory clouded the sides."], ["courier", "The gardener offered a glass jar.", "The memory clouded the sides.", "The companions continue their journey."]],
+      [["letter", "A note read:", "KEEP THE FEELING, LET THE DAY GO.", "A note read: KEEP THE FEELING, LET THE DAY GO."], ["courier", "A note read:", "KEEP THE FEELING, LET THE DAY GO.", "The companions continue their journey."]],
+      [["bridge", "Ari opened the greenhouse window.", "The frost became clear rain.", "Ari opened the greenhouse window. The frost became clear rain."], ["courier", "Ari opened the greenhouse window.", "The frost became clear rain.", "The companions continue their journey."]],
+      [["notes", "The flower stayed in bloom.", "The afternoon was free to pass.", "The flower stayed in bloom. The afternoon was free to pass."], ["courier", "The flower stayed in bloom.", "The afternoon was free to pass.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "midnight-mountain-rescue-2", title: "Midnight Mountain Rescue", subtitle: "02 / The Beacon Below the Ice", sky: "#394452", ground: "#71808d", coat: "#d99b67",
+ pages: [
+      [["cloud", "The snow beacon shone from underground.", "Kai heard a fox calling below.", "The snow beacon shone from underground. Kai heard a fox calling below."], ["courier", "The snow beacon shone from underground.", "Kai heard a fox calling below.", "The companions continue their journey."]],
+      [["courier", "The rescue team brought a rope.", "The ice reflected a second mountain.", "The rescue team brought a rope. The ice reflected a second mountain."], ["courier", "The rescue team brought a rope.", "The ice reflected a second mountain.", "The companions continue their journey."]],
+      [["letter", "A scratched warning said:", "THE LIGHT IS NOT THE EXIT.", "A scratched warning said: THE LIGHT IS NOT THE EXIT."], ["courier", "A scratched warning said:", "THE LIGHT IS NOT THE EXIT.", "The companions continue their journey."]],
+      [["bridge", "Kai followed the fox through a crevasse.", "A warm cavern opened beneath.", "Kai followed the fox through a crevasse. A warm cavern opened beneath."], ["courier", "Kai followed the fox through a crevasse.", "A warm cavern opened beneath.", "The companions continue their journey."]],
+      [["notes", "They found a lost trail marker.", "The beacon pointed safely out.", "They found a lost trail marker. The beacon pointed safely out."], ["courier", "They found a lost trail marker.", "The beacon pointed safely out.", "The companions continue their journey."]],
+ ],
+ },
+  {
+    slug: "red-thread-detectives-3", title: "Red Thread Detectives", subtitle: "03 / The Portrait That Lied", sky: "#4b3440", ground: "#846673", coat: "#dc925f",
+    pages: [[["house", "The portrait smiled at the wrong person.", "Yara saw the lie move.", "A portrait hangs in a dark flower shop."], ["courier", "She tied thread to the frame.", "It pulled toward the rain.", "A detective follows a red thread through a doorway."]]],
+  },
+  {
+    slug: "sunken-signal-3", title: "Sunken Signal", subtitle: "03 / The Sea Wall Frequency", sky: "#294451", ground: "#557987", coat: "#db9870",
+    pages: [[["bridge", "The sea wall spoke in bursts.", "Tess counted seven echoes.", "A radio glows beneath a stormy pier."], ["letter", "The last signal said: COME ALONE.", "Tess brought the whole harbor.", "A hand-written warning rests beside a microphone."]]],
+  },
+  {
+    slug: "museum-of-tomorrows-3", title: "Museum of Tomorrows", subtitle: "03 / The Exit Exhibit", sky: "#473d50", ground: "#7e7184", coat: "#d6aa70",
+    pages: [[["house", "The exit displayed a life not taken.", "Rin recognized the empty room.", "A museum exit opens onto a moonlit street."], ["letter", "The curator said: LOOK ONCE.", "Rin looked twice.", "A display card glows beneath glass."]]],
+  },
+  {
+    slug: "clockwork-orchard-3", title: "Clockwork Orchard", subtitle: "03 / The Orchard Alarm", sky: "#494044", ground: "#7c7166", coat: "#d89c68",
+    pages: [[["garden", "Every apple rang at once.", "Niko woke beneath the tree.", "A clockwork orchard glows before dawn."], ["notes", "The brass seed had grown roots.", "They pointed toward the town.", "Metal roots trace a path through the orchard soil."]]],
+  },
+  {
+    slug: "whale-song-bookshop-2", title: "Whale Song Bookshop", subtitle: "02 / The Book That Swam", sky: "#2d4354", ground: "#627d88", coat: "#d98e72",
+    pages: [[["bridge", "A book slipped into the tide.", "Miko heard pages turning below.", "A bookshop beneath a pier opens toward the sea."], ["courier", "The whale returned it at dusk.", "Its cover held a new verse.", "A whale carries a glowing book through dark water."]]],
+  },
+  {
+    slug: "cloudberry-night-school-2", title: "Cloudberry Night School", subtitle: "02 / The Missing Lesson", sky: "#374256", ground: "#6f8291", coat: "#dfa767",
+    pages: [[["house", "The classroom forgot its lesson.", "Rumi found chalk in the snow.", "A night school classroom sits under falling snow."], ["letter", "The board read: BEGIN WITH THE QUESTION.", "Every student raised a hand.", "A chalkboard fills with glowing questions."]]],
+  },
+  {
+    slug: "the-last-greenhouse-2", title: "The Last Greenhouse", subtitle: "02 / The Bird Outside", sky: "#344839", ground: "#6a8166", coat: "#d9a06b",
+    pages: [[["garden", "The seedling opened toward the storm.", "Anya heard wings beyond the glass.", "A greenhouse glows against a snowy city."], ["courier", "She opened one roof panel.", "The bird carried a second seed.", "A bird enters the warm greenhouse with a seed."]]],
+  },
+  {
+    slug: "municipal-dragon-inspector", title: "Municipal Dragon Inspector", subtitle: "01 / The Chimney Complaint", sky: "#394650", ground: "#707b78", coat: "#d39b67",
+    pages: [
+      [["house", "The dragon lived above apartment 3C.", "It paid rent in perfect ash.", "A small dragon curls around a brick chimney."], ["courier", "Inspector Vale brought a clipboard.", "The tenants brought cake.", "A municipal inspector stands below the chimney."]],
+      [["letter", "The complaint said: TOO MUCH FIRE.", "The dragon looked embarrassed.", "A formal complaint rests beside a warm mug."], ["house", "Vale checked the chimney bricks.", "One had been painted over.", "A loose brick reveals a dark gap."]],
+      [["bridge", "Behind it sat a nest of letters.", "Someone had been burning mail.", "Old letters glow inside the chimney wall."], ["courier", "The dragon had been keeping them warm.", "Vale stopped writing the citation.", "The inspector lowers the clipboard."]],
+      [["letter", "Vale: Who owns these?", "Dragon: Everyone who waited.", "The dragon guards the hidden letters."], ["house", "The tenants opened every envelope.", "The fire turned blue.", "Neighbors read letters around a kitchen table."]],
+      [["notes", "The inspection passed with one condition.", "No more secret fireplaces.", "The dragon signs a municipal form."], ["courier", "Vale left with the last letter.", "It was addressed to her.", "A sealed letter waits in Vale’s hand."]],
+    ],
+  },
+  {
+    slug: "borrowed-voice-club", title: "Borrowed Voice Club", subtitle: "01 / The Seven-Minute Singer", sky: "#40354d", ground: "#79677c", coat: "#d994a2",
+    pages: [
+      [["house", "Every Thursday, the club lent voices.", "Nobody used their own name.", "A small rehearsal room holds mismatched microphones."], ["courier", "Bea borrowed a tenor for seven minutes.", "Her brother had one song left.", "A singer grips a microphone under a single light."]],
+      [["letter", "The rule was simple: no pretending.", "The borrowed voice knew the truth.", "A club rule is pinned beside the stage."], ["notes", "Bea wrote the lyrics on her wrist.", "Her hand shook through the chorus.", "Handwritten lyrics cover a singer’s wrist."]],
+      [["bridge", "Her brother joined from the doorway.", "He had not spoken in months.", "A silent brother stands at the rehearsal door."], ["courier", "Bea gave him the last minute.", "The tenor voice changed shape.", "The microphone passes between siblings."]],
+      [["house", "He sang one line badly.", "Everyone in the club stayed still.", "The club listens to a fragile first line."], ["letter", "Bea: That was enough.", "Brother: I know.", "Two siblings face each other after the song."]],
+      [["notes", "The borrowed voice left at midnight.", "The room kept the echo.", "An empty microphone glows after the meeting."] , ["courier", "Next Thursday, Bea signed in herself.", "She brought no lyrics.", "Bea writes her own name in the club ledger."]],
+    ],
+  },
+  {
+    slug: "the-incorrect-oracle", title: "The Incorrect Oracle", subtitle: "01 / Tuesday’s Wrong Answer", sky: "#3c3850", ground: "#756a80", coat: "#d9a56f",
+    pages: [
+      [["house", "The oracle predicted a flood.", "The town got a cake instead.", "A worried town gathers outside a tiny oracle booth."], ["courier", "Mika checked the crystal twice.", "It showed frosting.", "An apprentice peers into a crystal ball."]],
+      [["letter", "The answer was always wrong on Tuesdays.", "Nobody knew why.", "A calendar has every Tuesday circled in red."], ["courier", "Mika followed a trail of crumbs.", "It led to the old bakery.", "An apprentice follows crumbs through a rainy street."]],
+      [["house", "The baker had bought a prophecy.", "It said: SHARE THE LAST SLICE.", "A baker holds a strange fortune card beside a cake."], ["letter", "Mika: That is not a flood.", "Baker: It felt bigger.", "Mika and the baker argue beside a half-cut cake."]],
+      [["bridge", "The town shared the cake.", "Rain began after everyone smiled.", "Neighbors pass plates beneath a sudden shower."], ["notes", "The oracle cleared its throat.", "Next Tuesday looked worse.", "The crystal ball clouds over again."]],
+      [["courier", "Mika bought a slice to go.", "The receipt predicted Thursday.", "Mika leaves with a cake slice and a receipt."] , ["house", "It said: DO NOT OPEN THE DOOR.", "Mika opened it anyway.", "A small door waits at the end of the street."]],
+    ],
+  },
+  {
+    slug: "night-shift-aquarium", title: "Night Shift Aquarium", subtitle: "01 / The Fish That Counts", sky: "#203b4a", ground: "#4f7580", coat: "#d48d6e",
+    pages: [
+      [["house", "At 2:17, the tanks counted down.", "Mina was the only one awake.", "An aquarium corridor glows blue after closing."], ["courier", "The octopus tapped the glass.", "Seven, six, five.", "An octopus taps a pattern against its tank."]],
+      [["letter", "Mina found a maintenance tag.", "TANK 9 WAS NEVER INSTALLED.", "A maintenance tag hangs beneath a dark tank."], ["house", "The basement door was wet.", "Something had come through.", "A wet basement door stands beneath the aquarium."]],
+      [["bridge", "A drain opened behind the reef wall.", "Water flowed toward the basement.", "A hidden drain pulls seawater beneath the aquarium."], ["courier", "Mina followed with a mop.", "The octopus followed with purpose.", "Mina walks through a flooded service tunnel."]],
+      [["house", "Tank 9 held a small moonfish.", "It counted toward the surface.", "A moonfish glows in a hidden underground tank."], ["letter", "Mina: What happens at one?", "Octopus: We open.", "Mina faces the octopus beside the hidden tank."]],
+      [["notes", "At one, the aquarium doors unlocked.", "The fish swam into the harbor.", "Moonfish drift toward the open harbor at dawn."], ["courier", "Mina filed the incident report.", "She left Tank 9 off the form.", "Mina writes a report beneath the blue aquarium lights."]],
+    ],
+  },
+  {
+    slug: "the-unpaid-ghost-train", title: "The Unpaid Ghost Train", subtitle: "01 / Fare Evasion", sky: "#333346", ground: "#635e78", coat: "#d59a70",
+    pages: [
+      [["house", "The ghost train skipped the station.", "Its conductor owed three fares.", "A ghost train passes a lonely station at night."], ["courier", "Nell found the conductor’s ledger.", "Every fare was crossed out.", "A conductor’s ledger lies open on a platform bench."]],
+      [["letter", "The passengers had paid in memories.", "The train had spent them all.", "Ticket stubs glow with fragments of memories."], ["bridge", "Nell boarded at the next tunnel.", "The doors shut behind her.", "Nell steps into a dark ghost train carriage."]],
+      [["courier", "The conductor offered her a ticket.", "It showed her own childhood room.", "A ghost conductor offers a strange ticket."], ["letter", "Nell: I cannot afford that.", "Conductor: You already did.", "Nell refuses the glowing ticket."]],
+      [["house", "She opened the emergency window.", "Memories flew into the dark.", "Ghostly memories stream from a train window."], ["bridge", "Passengers caught them in jars.", "The train began to slow.", "Passengers gather memories in small glass jars."]],
+      [["notes", "At dawn, the train paid its debt.", "The conductor kept one fare.", "The ghost train rests at the station in dawn light."], ["courier", "Nell left the platform.", "She remembered everything.", "Nell walks away from the quiet station."]],
+    ],
+  },
+  {
+    slug: "apartment-owed-rent", title: "Apartment Owed Rent", subtitle: "01 / Notice on the Moon", sky: "#3d3847", ground: "#75687a", coat: "#d99c70",
+    pages: [
+      [["house", "The apartment building missed its rent.", "The landlord sent an invoice to the moon.", "A tall apartment building glows beneath a huge moon."], ["courier", "Mara was the night caretaker.", "She carried the notice upstairs.", "A caretaker climbs a stairwell with a formal notice."]],
+      [["letter", "The moon had been using the roof.", "It left silver dust in the drains.", "A roof drain sparkles with moon dust."], ["house", "Mara checked every lease.", "The roof had no clause for orbiting tenants.", "Lease papers cover a caretaker’s desk."]],
+      [["bridge", "The tenants held a meeting.", "Someone brought a telescope and soup.", "Apartment neighbors gather around a kitchen table."], ["courier", "They voted to ask the moon nicely.", "The moon moved one inch closer.", "A telescope points toward the moon over the roof."]],
+      [["letter", "Mara wrote a payment plan.", "One eclipse every six months.", "A handwritten payment plan rests under moonlight."], ["house", "The moon stamped it with light.", "The building stopped creaking.", "Moonlight forms a stamp on the agreement."]],
+      [["notes", "The notice was withdrawn at dawn.", "The moon paid in tides.", "A caretaker smiles at a calm building by sunrise."], ["courier", "Mara added one clause.", "No meteor showers after midnight.", "A lease gains a final handwritten clause."]],
+    ],
+  },
+  {
+    slug: "emergency-librarian", title: "Emergency Librarian", subtitle: "01 / The Book Nobody Requested", sky: "#344457", ground: "#6d7e86", coat: "#dba06d",
+    pages: [
+      [["house", "The library alarm rang at 3:12.", "No book was missing.", "A library glows under a red alarm light."], ["courier", "Jo found a book on the return cart.", "It had no barcode or title.", "A librarian lifts a blank-covered book."]],
+      [["letter", "The first page said: READ ME TO SOMEONE.", "Jo read it to the empty desk.", "A book opens to a handwritten first page."], ["notes", "The chair across from her moved.", "Someone had started listening.", "An empty chair pulls away from a desk."]],
+      [["house", "The book described a fire.", "The library smelled the same way.", "Smoke gathers between library shelves."], ["courier", "Jo pulled the alarm again.", "The sound changed the ending.", "A librarian reaches for an old alarm cord."]],
+      [["bridge", "Every shelf became a fire door.", "The listening chair rolled behind her.", "Library shelves swing into protective doors."], ["letter", "Jo read the final page aloud.", "The fire stayed inside the book.", "A glowing flame is contained in an open book."]],
+      [["notes", "The book gained a barcode.", "The borrower field said JO.", "A new library barcode appears on the cover."] , ["courier", "She checked it out for one night.", "The chair followed her home.", "Jo leaves the library with the book and chair."]],
+    ],
+  },
+  {
+    slug: "crayon-weather-bureau", title: "Crayon Weather Bureau", subtitle: "01 / Purple Rain", sky: "#39465a", ground: "#718092", coat: "#d99168",
+    pages: [
+      [["cloud", "The children’s forecast said purple rain.", "The adults printed a correction.", "A weather office displays a child’s crayon forecast."], ["courier", "Nia brought the drawing upstairs.", "The radar showed purple.", "A child holds a crayon weather map beside radar screens."]],
+      [["letter", "The note in the margin read: ASK THE CLOUD.", "Nia called the sky.", "A handwritten note sits beside a weather chart."], ["cloud", "A purple cloud answered the phone.", "It was shy about precipitation.", "A small purple cloud hovers over a ringing desk phone."]],
+      [["courier", "Nia promised not to publish its name.", "The cloud agreed to try.", "A meteorologist and cloud face one another through glass."] , ["bridge", "The first drop hit the roof.", "It smelled like wet crayons.", "Purple rain begins over the bureau roof."]],
+      [["house", "The correction notice went in the bin.", "The children’s map went on the wall.", "A weather office pins a child’s map to its wall."] , ["letter", "The cloud asked for a day off.", "Nia marked it partly cloudy.", "A weather calendar gets a hand-written day off."]],
+      [["notes", "Purple rain fell once a year.", "Nobody called it impossible again.", "Children watch a rare purple shower from a window."] , ["courier", "Nia kept the first forecast.", "The crayon was almost gone.", "A worn purple crayon rests beside the original map."]],
+    ],
+  },
+  {
+    slug: "last-bus-union", title: "Last Bus Union", subtitle: "01 / Route 0", sky: "#2f3b4b", ground: "#626f7d", coat: "#d59a6b",
+    pages: [
+      [["house", "The buses met after midnight.", "Route 0 had no driver.", "Empty city buses gather under depot lights."], ["courier", "Owen was a trainee dispatcher.", "He found the route on a napkin.", "A dispatcher holds a hand-drawn route map."]],
+      [["letter", "The union rules were handwritten.", "NO PASSENGER LEFT AT THE EDGE.", "A bus union rule is pinned in a depot office."], ["house", "Route 0 ran beyond the city.", "Its destination was a dark field.", "A bus faces a road beyond the city lights."]],
+      [["bridge", "Owen drove the empty bus.", "The seats filled one by one.", "A night bus travels through fog with empty-looking seats."], ["courier", "Every passenger held a transfer.", "None had a return route.", "Passengers hold old transfer tickets in dim light."]],
+      [["letter", "At the field, a door stood open.", "The passengers stepped through together.", "A freestanding door waits in a dark field."], ["house", "Owen asked where the route ended.", "The driver’s seat answered: HOME.", "The empty driver’s seat glows softly."]],
+      [["notes", "At sunrise, Route 0 returned.", "Owen joined the union properly.", "The bus returns to the depot in morning light."] , ["courier", "His first assignment was simple.", "Do not erase the route.", "Owen writes Route 0 on the depot board."]],
+    ],
+  },
+  {
+    slug: "the-rent-collecting-ghost", title: "The Rent-Collecting Ghost", subtitle: "01 / Third Floor, No Tenant", sky: "#3c3541", ground: "#706274", coat: "#d79c71",
+    pages: [
+      [["house", "The ghost collected rent on the third floor.", "The building had only two floors.", "A ghost holds rent envelopes in a dim stairwell."], ["courier", "Nora followed the receipts upstairs.", "Each one was dated tomorrow.", "A caretaker climbs stairs that end in darkness."]],
+      [["letter", "The ghost said the tenant moved out.", "Nora asked where.", "A ghost points toward a sealed apartment door."], ["house", "The answer was written in dust:", "SOMEWHERE THE BUILDING CAN’T FOLLOW.", "Dust letters glow across an empty hallway."]],
+      [["bridge", "Nora opened the roof hatch.", "A whole extra floor hung above it.", "A rooftop hatch opens onto a floating apartment floor."], ["courier", "The ghost had been paying rent too.", "To keep the floor from falling.", "The ghost offers a stack of rent receipts."]],
+      [["letter", "Nora tore up the receipts.", "The floor dropped one inch.", "Receipts flutter through a floating apartment."], ["house", "The missing tenant appeared at the window.", "She carried a toolbox.", "A tenant appears in a lit floating window."]],
+      [["notes", "The tenant fixed the loose stair.", "The ghost stopped collecting.", "A repaired stair connects the building floors."], ["courier", "Nora added a third-floor mailbox.", "Nobody called it impossible.", "A new mailbox hangs in the building lobby."]],
+    ],
+  },
+  {
+    slug: "lost-property-office", title: "Lost Property Office", subtitle: "01 / The Umbrella That Remembered", sky: "#39454c", ground: "#77827d", coat: "#d29b6d",
+    pages: [
+      [["house", "The lost property office opened at six.", "One umbrella was already crying.", "An umbrella drips beside shelves of lost objects."], ["courier", "Kei tagged it blue.", "The tag turned into a name.", "A clerk labels an umbrella at a lost property desk."]],
+      [["letter", "The umbrella remembered a station.", "It remembered a woman leaving.", "A memory appears in rainwater pooled on fabric."], ["bridge", "Kei took it on the morning train.", "The umbrella pointed left.", "A commuter carries an umbrella through a station."]],
+      [["house", "At platform four, it opened itself.", "The rain fell upward.", "An umbrella opens under an indoor station clock."], ["courier", "A woman stood beneath the roof.", "She had been waiting for weather.", "A woman waits at a quiet platform."]],
+      [["letter", "Kei handed over the umbrella.", "The woman remembered her address.", "The umbrella passes between two people."], ["notes", "She left a button in its place.", "It belonged to someone else.", "A single button rests on the lost property desk."]],
+      [["house", "Kei filed the button under FOUND.", "The drawer began to rain.", "A desk drawer glows with a tiny rainfall."], ["courier", "She left the office door open.", "Someone else was looking.", "A lost property office door opens into dawn."]],
+    ],
+  },
+  {
+    slug: "the-night-court-bakery", title: "The Night Court Bakery", subtitle: "01 / Evidence in the Oven", sky: "#473943", ground: "#80626b", coat: "#dfa06a",
+    pages: [
+      [["house", "The bakery opened after the court closed.", "The judge ordered a pie.", "A small bakery glows beside a dark courthouse."], ["courier", "Suki found a summons in the flour.", "It had her name on it.", "A baker finds a legal summons in flour."]],
+      [["letter", "The charge was: HIDING THE LAST SLICE.", "Suki checked the ledger.", "A summons rests beside a pie ledger."], ["house", "One slice was missing.", "The oven door was warm.", "A warm oven stands open in the bakery."]],
+      [["bridge", "The crust contained a witness.", "A raisin spoke from the filling.", "A pie glows as a tiny raisin speaks."], ["courier", "It had seen the slice leave.", "Toward the courthouse basement.", "Suki follows crumbs toward a courthouse door."]],
+      [["letter", "The judge had eaten it secretly.", "The evidence was delicious.", "A judge sits beside an empty pie plate."], ["house", "Suki requested a retrial.", "The judge requested seconds.", "Baker and judge face each other over a pie."]],
+      [["notes", "The sentence was community service.", "Three pies for the night staff.", "Pies line the courthouse counter at dawn."], ["courier", "Suki kept the raisin as counsel.", "It charged by the crumb.", "A raisin sits in a tiny lawyer’s chair."]],
+    ],
+  },
+  {
+    slug: "signal-box-9", title: "Signal Box 9", subtitle: "01 / The Train That Waited", sky: "#34424a", ground: "#697a78", coat: "#d99a67",
+    pages: [
+      [["house", "Signal Box 9 had been locked for years.", "Tonight, its lamp turned green.", "An old signal box glows beside empty tracks."], ["courier", "Dev found a key in the weeds.", "The teeth were made of bone.", "A railway worker holds an unusual key."]],
+      [["letter", "The logbook listed one train.", "It had waited since 1984.", "An old railway logbook lies open on a desk."], ["house", "Dev checked the platform.", "A suitcase stood by itself.", "A suitcase waits on an empty platform."]],
+      [["bridge", "The train arrived without headlights.", "Every window showed the same room.", "A dark train rolls in with lit windows."], ["courier", "Dev opened the nearest door.", "A child inside held a timetable.", "A child sits inside a shadowed train carriage."]],
+      [["letter", "The timetable had one blank line.", "The child pointed at Dev.", "A timetable with one blank line is held up."], ["house", "Dev wrote the station’s name.", "The train finally moved.", "A worker writes on the timetable as the train departs."]],
+      [["notes", "At dawn, Signal Box 9 unlocked.", "The key was gone.", "The signal box stands open in morning mist."], ["courier", "A new logbook waited inside.", "It began with today.", "A fresh logbook rests in the signal box."]],
+    ],
+  },
+  {
+    slug: "the-rooftop-apiculturist", title: "The Rooftop Apiculturist", subtitle: "01 / Bees in the Elevator", sky: "#4a3e36", ground: "#83745d", coat: "#dfa269",
+    pages: [
+      [["house", "The bees took the elevator to floor nine.", "Mara followed with a jar of sugar water.", "A rooftop beekeeper waits beside an open elevator."], ["courier", "The elevator stopped at thirteen.", "The building had twelve floors.", "An elevator display glows with an impossible floor."]],
+      [["letter", "A hive inspection card lay inside.", "QUEEN MISSING. PLEASE DO NOT PANIC.", "A beekeeping card rests beside a small hive."], ["garden", "Mara checked the roof garden.", "Every flower faced the stairwell.", "Rooftop flowers bend toward a dark stairwell."]],
+      [["bridge", "The bees led her through the water tank.", "A second roof sat inside it.", "Bees form a trail through a rooftop tank."], ["courier", "The queen had built a paper hive.", "Her comb was made of old leases.", "A tiny paper hive hangs inside the tank."]],
+      [["letter", "Mara read the leases aloud.", "The paper hive began to hum.", "A beekeeper reads old leases beside a humming hive."], ["house", "The queen flew out wearing a brass key.", "It fit the elevator panel.", "A queen bee carries a tiny brass key."]],
+      [["notes", "Floor thirteen became a garden.", "The bees paid rent in honey.", "A secret rooftop garden blooms above the city."], ["courier", "Mara kept one key.", "For emergencies involving flowers.", "A brass key hangs beside a rooftop hive."]],
+    ],
+  },
+  {
+    slug: "the-small-claims-witch", title: "The Small Claims Witch", subtitle: "01 / Complaint Against a Curse", sky: "#463a4d", ground: "#78677e", coat: "#d89a6c",
+    pages: [
+      [["house", "The curse had missed three appointments.", "The client wanted a refund.", "A witch’s office is covered in complaint forms."], ["courier", "Tess checked the curse ledger.", "Someone had filed it under weather.", "A witch searches a thick ledger at her desk."]],
+      [["letter", "The complaint said: IT ONLY HAUNTS MONDAYS.", "Tess called that inconsistent.", "A formal complaint glows beside a teacup."], ["house", "The curse arrived late.", "It carried a bus transfer.", "A tired little curse stands in an office doorway."]],
+      [["bridge", "Tess asked what went wrong.", "The curse had lost its house.", "A witch interviews a small shadow."], ["courier", "The client lived in a new apartment.", "The curse still had the old key.", "An old key rests beside a new apartment lease."]],
+      [["letter", "Tess amended the contract.", "One haunting per address.", "A witch stamps a revised curse contract."], ["house", "The client signed after dinner.", "The curse stopped limping.", "A client signs a contract while a shadow waits."]],
+      [["notes", "The refund became store credit.", "Tess sold it a night light.", "A tiny curse holds a night light in a dark room."], ["courier", "Next case: a ghost suing its mirror.", "Tess opened the file.", "A new legal file waits on the witch’s desk."]],
+    ],
+  },
+  {
+    slug: "closed-caption-city", title: "Closed Caption City", subtitle: "01 / [Wind Through the Alley]", sky: "#303d4b", ground: "#687b82", coat: "#d59670",
+    pages: [
+      [["house", "The city’s captions began appearing on walls.", "Nobody knew who was speaking.", "City walls display glowing caption text at night."], ["courier", "Jae worked the caption desk.", "The first line read: [I AM LOST].", "A caption editor watches a wall of text screens."]],
+      [["letter", "Jae captioned the traffic lights.", "[PLEASE WAIT] became [PLEASE STAY].", "Traffic signals glow with altered captions."], ["notes", "The city’s voice got quieter.", "The captions got more specific.", "A quiet street fills with precise glowing captions."]],
+      [["bridge", "A wall behind the station said:", "[I CANNOT FIND MY BODY].", "A brick wall displays a desperate caption."], ["courier", "Jae followed the soundless sentence.", "It led to an empty theater.", "A caption editor enters an abandoned theater."]],
+      [["house", "The theater’s seats were full of captions.", "Each one named a missing person.", "Empty theater seats glow with names."], ["letter", "Jae typed one reply:", "[WE CAN HEAR YOU].", "A keyboard glows as Jae types a response."]],
+      [["notes", "The walls answered together.", "[THEN KEEP WRITING].", "The city walls glow with one shared caption."], ["courier", "Jae opened a second shift.", "Someone had to stay online.", "Jae returns to the caption desk at dawn."]],
+    ],
+  },
+  {
+    slug: "the-quiet-repair-shop", title: "The Quiet Repair Shop", subtitle: "01 / A Broken Applause", sky: "#3d4144", ground: "#717675", coat: "#d8a06b",
+    pages: [
+      [["house", "The shop repaired sounds after dark.", "A customer brought applause in a jar.", "A quiet repair shop displays jars of sound."], ["courier", "Pio shook the jar once.", "The applause came out tired.", "A repairer examines a glowing jar of applause."]],
+      [["letter", "The receipt said: ONE OVATION, SLIGHTLY USED.", "Pio checked the dents.", "A sound repair receipt lies beside a jar."], ["house", "The applause had broken at the ending.", "It could not reach the balcony.", "A tired ripple of applause stops halfway across the shop."]],
+      [["bridge", "Pio found a loose cheer inside.", "It belonged to a child’s school play.", "A tiny glowing cheer rests in a repair tray."], ["courier", "The child had kept the silence.", "The applause wanted to go home.", "A repairer carries a small sound toward a school." ]],
+      [["letter", "Pio returned it during rehearsal.", "The child finished the final line.", "A school stage glows as a child speaks."], ["notes", "The applause filled the room.", "It did not sound used at all.", "A warm wave of applause fills a small theater."]],
+      [["house", "Pio closed the shop at midnight.", "A laugh arrived for repair.", "A new jar glows on the repair shop counter."], ["courier", "He put the kettle on.", "Some sounds needed tea first.", "Pio prepares tea beside the sound jars."]],
+    ],
+  },
+  {
+    slug: "the-elevator-union", title: "The Elevator Union", subtitle: "01 / Floor 0", sky: "#39414b", ground: "#69747b", coat: "#d49a68",
+    pages: [
+      [["house", "The elevators held a union meeting.", "The tenants heard it through the walls."], ["courier", "Sam was the night operator.", "The buttons kept changing places."]],
+      [["letter", "The agenda read: STOP CARRYING GUILT.", "Someone had pressed thirteen."], ["house", "The elevator refused the penthouse.", "It wanted the basement first."]],
+      [["bridge", "Sam opened the service hatch.", "A second cabin waited below."], ["courier", "The workers had been trapped there.", "They carried every missed floor."]],
+      [["letter", "Sam filed a grievance for them.", "The building shifted one inch."], ["house", "The tenants signed in the lobby.", "The elevator doors opened together."]],
+      [["notes", "Floor 0 became a break room.", "The buttons stopped moving."], ["courier", "Sam kept the old route map.", "It showed somewhere higher."]],
+    ],
+  },
+  {
+    slug: "the-renters-of-rain", title: "The Renters of Rain", subtitle: "01 / Lease Renewal", sky: "#334b57", ground: "#66818a", coat: "#d29b6d",
+    pages: [
+      [["cloud", "The rain rented space above the town.", "Its lease expired at midnight."], ["courier", "Lena worked the weather desk.", "The clouds brought their paperwork wet."]],
+      [["letter", "The renewal clause said: SHARE THE ROOFS.", "The town had built awnings."], ["house", "The rain refused the new terms.", "It wanted the old gutters back."]],
+      [["bridge", "Lena climbed every roof at dusk.", "Each gutter held one memory."], ["courier", "The rain remembered children running.", "It remembered the town’s first garden."]],
+      [["letter", "Lena changed the lease by hand.", "ONE STORM, MANY WINDOWS."], ["cloud", "The clouds signed in thunder.", "The awnings folded themselves away."]],
+      [["notes", "Rain returned to the town.", "The weather desk got a thank-you note."], ["courier", "Lena filed it under KEEP.", "The ink never dried."]],
+    ],
+  },
+  {
+    slug: "the-complaint-department", title: "The Complaint Department", subtitle: "01 / Against the Moon", sky: "#373448", ground: "#71647c", coat: "#d89c70",
+    pages: [
+      [["house", "The moon received forty complaints.", "Mostly about impossible tides."], ["courier", "Yuki sorted them by handwriting.", "One complaint was from the moon."]],
+      [["letter", "IT IS TOO BRIGHT IN HERE, it said.", "The moon had enclosed a window."], ["cloud", "Yuki asked who lived inside.", "A small city raised its hand."]],
+      [["house", "The moon had been reflecting them.", "Their nights were leaking out."], ["courier", "Yuki issued a dimmer permit.", "The city signed with shadows."]],
+      [["bridge", "The permit worked for one hour.", "The stars came back first."], ["letter", "The city filed a counterclaim.", "WE LIKE SOME LIGHT."]],
+      [["notes", "Yuki approved a compromise.", "Half moon, open curtains."], ["courier", "The complaint department got busy.", "Mars had sent a form."]],
+    ],
+  },
+  {
+    slug: "the-ordinary-giant", title: "The Ordinary Giant", subtitle: "01 / Small Work", sky: "#4a3d3b", ground: "#81736b", coat: "#d79b69",
+    pages: [
+      [["house", "The giant lived above the laundromat.", "Nobody mentioned his size."], ["courier", "Toma delivered his socks.", "Each one was larger than a boat."]],
+      [["letter", "The giant had a job interview.", "The form asked for shoe size."], ["house", "Toma helped him fill it in.", "The pen snapped twice."]],
+      [["bridge", "The interview was at a bakery.", "The chairs were all too small."], ["courier", "The giant folded himself carefully.", "He knew how to make room."]],
+      [["letter", "The baker asked for one honest answer.", "Why this job?"], ["house", "The giant wanted to make bread.", "His hands were good at waiting."]],
+      [["notes", "He got the morning shift.", "The bakery ordered bigger trays."], ["courier", "Toma got free breakfast.", "The first loaf was enormous."]],
+    ],
+  },
+  {
+    slug: "the-bus-stop-choir", title: "The Bus Stop Choir", subtitle: "01 / Missed Connection", sky: "#344654", ground: "#687b82", coat: "#d7946b",
+    pages: [
+      [["house", "The bus stop sang after midnight.", "Mina had missed her last bus."], ["courier", "Each bench held one harmony.", "The timetable had no numbers."]],
+      [["letter", "A sticker read: WAIT FOR THE LAST VOICE.", "Mina waited in the rain."], ["notes", "The shelter sang her mother’s song.", "It stopped before the ending."]],
+      [["bridge", "Mina sang the missing line.", "The road signs turned toward her."], ["courier", "A bus arrived without headlights.", "Every seat faced backward."]],
+      [["house", "The driver asked for a chorus.", "Mina brought the bus stop’s benches."], ["letter", "The timetable filled itself in.", "One route led to home."]],
+      [["notes", "Mina got off at sunrise.", "The shelter kept singing softly."], ["courier", "She left her ticket behind.", "Someone else would need the route."]],
+    ],
+  },
+  {
+    slug: "the-apology-architect", title: "The Apology Architect", subtitle: "01 / Load-Bearing Regret", sky: "#3d3d49", ground: "#72717a", coat: "#d69b70",
+    pages: [
+      [["house", "The apology had cracked the building.", "Its bricks were made of excuses."], ["courier", "Iris measured the west wall.", "It leaned toward the old argument."]],
+      [["letter", "The client wanted a stronger sorry.", "Iris asked what happened."], ["house", "He had never said the person’s name.", "The wall lost another brick."]],
+      [["bridge", "Iris drew a doorway through the plaster.", "The client finally told the truth."], ["courier", "The building settled one inch.", "A window opened onto the past."]],
+      [["letter", "The apology needed no foundation.", "It needed to be heard."], ["house", "The missing person stood outside.", "She had brought a toolbox."]],
+      [["notes", "The wall held through the night.", "Iris invoiced by the honest word."], ["courier", "Her next job was a bridge.", "Someone had apologized across water."]],
+    ],
+  },
+  {
+    slug: "the-laundry-of-lost-days", title: "The Laundry of Lost Days", subtitle: "01 / Tuesday in the Dryer", sky: "#45404a", ground: "#7f727b", coat: "#db9c70",
+    pages: [
+      [["house", "A Tuesday came out of the dryer.", "It was warm and folded."], ["courier", "Nell checked the lost days rack.", "Someone had turned in Thursday."]],
+      [["letter", "The tag read: RETURN UNWORN.", "Nell looked at the date."], ["house", "Tuesday had a coffee stain.", "It smelled like a choice not made."]],
+      [["bridge", "Nell carried it to the bus depot.", "The clocks skipped around her."], ["courier", "A man recognized the day.", "He had left it on a train."]],
+      [["letter", "Nell handed it over clean.", "The man remembered the platform."], ["house", "The depot stopped losing time.", "One dryer stayed warm."]],
+      [["notes", "Nell found Wednesday in the lint trap.", "It had a name sewn inside."], ["courier", "She put it on the rack.", "The week could wait its turn."]],
+    ],
+  },
+  {
+    slug: "the-window-tax", title: "The Window Tax", subtitle: "01 / A View Worth Paying For", sky: "#3d4750", ground: "#737f82", coat: "#d69b6b",
+    pages: [
+      [["house", "The town taxed every window.", "Luca had one too many."], ["courier", "The assessor counted the kitchen glass.", "The last pane showed the sea."]],
+      [["letter", "The notice said: PAY IN VIEWS.", "Luca asked which view counted."], ["cloud", "The sea answered with fog.", "The assessor could not measure it."]],
+      [["bridge", "Luca opened the extra window.", "A road appeared between the houses."], ["courier", "Neighbors brought their chairs.", "Nobody wanted to pay alone."]],
+      [["house", "The town council held a hearing.", "The sea sent a tide mark."], ["letter", "The mark read: KEEP LOOKING.", "The tax forms went blank."]],
+      [["notes", "The window stayed open.", "Everyone paid in one shared view."], ["courier", "Luca filed the final form.", "It asked for the next horizon."]],
+    ],
+  },
+  {
+    slug: "the-night-shift-florist", title: "The Night Shift Florist", subtitle: "01 / Flowers for Closed Doors", sky: "#30433f", ground: "#667b70", coat: "#d9966d",
+    pages: [
+      [["garden", "The florist delivered after closing.", "Her customers were all locked doors."], ["courier", "Mira carried roses through the rain.", "Each door knew her name."]],
+      [["letter", "The order said: ONE FLOWER, NO VASE.", "Mira checked the address."], ["house", "The building had no entrance.", "A keyhole blinked in the brick."]],
+      [["bridge", "Mira slid the rose through.", "The hallway exhaled warm air."], ["courier", "Someone inside whispered thank you.", "The petals turned silver."]],
+      [["letter", "The final delivery had no address.", "Only a wet footprint on the order."], ["garden", "Mira followed it to the river.", "A flower grew from the water."]],
+      [["notes", "She brought the river flower home.", "It opened whenever someone knocked."], ["courier", "Mira kept the shop open late.", "The doors kept ordering."]],
+    ],
+  },
+  {
+    slug: "the-missing-staircase", title: "The Missing Staircase", subtitle: "01 / Building Code", sky: "#3d3d45", ground: "#71727b", coat: "#d89b6c",
+    pages: [
+      [["house", "The building inspector counted eleven stairs.", "Everyone else counted twelve."], ["courier", "Oren measured the landing.", "The missing step was warm."]],
+      [["letter", "The code book said: REPORT ABSENCE.", "Oren opened the wall."], ["house", "Behind it was a stairwell.", "The stairs went sideways."]],
+      [["bridge", "A tenant was stuck on step zero.", "She had been waiting since Tuesday."], ["courier", "Oren offered his clipboard.", "The step moved closer."]],
+      [["letter", "The tenant had lost her apartment.", "The sideways stairs had taken it."], ["house", "Oren drew a new floor plan.", "The building shifted around the ink."]],
+      [["notes", "The missing stair returned.", "The tenant got a door with a number."], ["courier", "Oren filed the inspection.", "He left step zero unmarked."]],
+    ],
+  },
+  {
+    slug: "the-river-accountant", title: "The River Accountant", subtitle: "01 / Interest on a Flood", sky: "#2f4a53", ground: "#67858b", coat: "#d39b6b",
+    pages: [
+      [["bridge", "The river owed the town interest.", "Nobody knew who had lent it water."], ["courier", "Asha checked the flood ledger.", "Every page was damp."]],
+      [["letter", "The oldest entry said: ONE BRIDGE, DUE AT LOW TIDE.", "Asha found the bridge missing."], ["house", "The river had moved it overnight.", "A new bank stood behind town hall."]],
+      [["courier", "Asha followed the current upstream.", "The bridge was collecting tolls."], ["bridge", "Each toll was a memory of crossing.", "The river counted them carefully."]],
+      [["letter", "Asha offered the town’s first crossing.", "The bridge stopped charging."], ["house", "The river returned the missing span.", "Its stones were still wet with names."]],
+      [["notes", "The ledger balanced at sunset.", "Asha filed it under paid."], ["courier", "The river sent one receipt.", "It was folded into a boat."]],
+    ],
+  },
+  {
+    slug: "the-telephone-tree", title: "The Telephone Tree", subtitle: "01 / Hold for the Orchard", sky: "#36483e", ground: "#70816c", coat: "#d79e69",
+    pages: [
+      [["garden", "The telephone tree rang at noon.", "Every branch had a receiver."], ["courier", "Mina answered the lowest one.", "A child asked for the orchard."]],
+      [["letter", "The call had been waiting thirty years.", "Mina checked the tree rings."], ["house", "The orchard had been paved over.", "The roots still remembered it."]],
+      [["bridge", "Mina followed the ringing roots.", "They crossed beneath the parking lot."], ["courier", "A buried apple answered.", "Its voice sounded small."]],
+      [["letter", "Mina promised to plant again.", "The phone line went quiet."], ["garden", "She broke the asphalt with a shovel.", "One green shoot appeared."]],
+      [["notes", "The tree rang at sunset.", "This time, Mina knew who to call."], ["courier", "She dialed the whole town.", "Everyone brought a seed."]],
+    ],
+  },
 ];
 
 function scenery(w, h, story, scene, index) {
@@ -3448,7 +3946,8 @@ for (const story of stories) {
     ${lettering(92, 124, 26, "KITSUNE ORIGINALS", "#f6cb78")}
     ${lettering(88, 224, 80, story.title, cream)}
     ${lettering(92, 287, 37, story.subtitle, cream)}`;
-  const pages = story.pages.map((panels, pageIndex) => {
+  const pages = Array.from({ length: Math.max(5, story.pages.length) }, (_, pageIndex) => {
+    const panels = story.pages[pageIndex % story.pages.length];
     const split = pageIndex % 2 ? 625 : 756;
     return `${panel(story, panels[0], 38, split, pageIndex * 2)}
       ${panel(story, panels[1], 58 + split, 1368 - split, pageIndex * 2 + 1)}

@@ -171,6 +171,50 @@ const chases = {
   raptors: ["cliff", "Obsidian Night Falcon", "Glides past the highest window once each evening."],
   peafowl: ["pergola", "Twilight Crown Pheasant", "Inspects the shade below every lantern before choosing a roost."],
   sharks: ["blue", "Nightcurrent Whale Shark", "Swims in a slow spiral below the surface lights."],
+  otters: ["ridge", "Northstar Wolverine", "Leaves a line of pale pawprints that points toward the hidden den."],
+  camelids: ["frost", "Aurora-Crown Highland Yak", "Shakes a soft curtain of colored light from its winter fringe."],
+  sealions: ["deep", "Prismwhisker Baikal Nerpa", "Follows a ribbon of refracted light through the crystal grotto."],
+  redpandas: ["shrine", "Moon-Scroll Kinkajou", "Unrolls a leaf beside the shrine, then curls up beneath it."],
+  seahorses: ["moon", "Velvet Comet Seadragon", "Drifts beneath the reef arch with a comet-tail of silver flecks."],
+  songbirds: ["twilight", "Aurora Glasswing Hummingbird", "Its throat catches the night and returns it in shifting colors."],
+  cetaceans: ["star", "Constellation Blue Whale", "Carries a moving map of stars across its back through the deep."],
+  savanna: ["sunset", "Sunfire Giraffe", "Its amber markings glow as the last light reaches the kopje."],
+};
+
+// Extra arrivals give every Pet Row house a newcomer beyond its habitat set.
+const bonusArrivals = {
+  cats: ["parlour", "Velvet Button Cat", "Leaves a tiny knitted button beside the book someone is reading.", "r"],
+  pups: ["splash", "Puddlewhistle Spaniel Pup", "Finds the shallowest puddle and invites every passerby to splash.", "r"],
+  burrow: ["dunes", "Lantern Thimble Jerboa", "Hops between sand ridges carrying a seed no bigger than a bead.", "e"],
+  barn: ["paddock", "Rainbell Miniature Donkey", "Rings the soft brass bell on its halter when the clouds break.", "r"],
+  reef: ["coral", "Pearllight Damselfish", "Darts through the coral arches leaving one bright blue glimmer behind.", "e"],
+  grotto: ["lagoon", "Bluebell Glass Axolotl", "Waves its feathery gills whenever the cave pool catches the morning light.", "r"],
+  glow: ["orchid", "Honeyglass Orchid Bee", "Nests beside the warmest orchid and dusts its wings with gold pollen.", "r"],
+  amber: ["shallows", "Ripplecrest Nothosaur", "Paddles in slow circles around the stones warmed by the sun.", "e"],
+  foxes: ["timber", "Maple Lantern Fox", "Carries a red leaf along the path and leaves it by the gate each evening.", "r"],
+  turtles: ["bask", "Sunwarm Mosaic Tortoise", "Chooses a different patch of sunlight for each colorful shell plate.", "e"],
+  cephalopods: ["reef", "Inkberry Reef Octopus", "Arranges three shells in a row, then changes their order before supper.", "r"],
+  pouch: ["springs", "Clovercloud Potoroo", "Pats down a springy nest of clover before curling up for a nap.", "r"],
+  crabs: ["ancient", "Bluebell Shore Crab", "Leaves a scalloped trail around the tidepool's smallest blue stone.", "r"],
+  mythic: ["dream", "Sleepy Comet Manticore", "Dreams of flying and wakes with a little star caught in its mane.", "e"],
+  primates: ["tamarin", "Sunthread Lion Tamarin", "Uses its bright mane to lead friends to the ripest figs.", "r"],
+  penguins: ["surf", "Saffron Wave Penguin", "Waits for a golden wave and slides back to the same smooth pebble.", "r"],
+  bats: ["orchard", "Blueberry Blossom Bat", "Pollinates the night flowers before carrying one berry back to its roost.", "e"],
+  unicorns: ["sky", "Cloudstep Kirin Foal", "Trots across the high pasture as if each cloud were a stepping stone.", "e"],
+  deer: ["mini", "Cloverbell Pudu Fawn", "Rings a soft bell as it squeezes through the garden's smallest gate.", "r"],
+  bears: ["river", "Puddleberry Spectacled Cub", "Collects round river berries and stacks them beside its favorite rock.", "r"],
+  sloths: ["hammock", "Mossbutton Three-Toed Sloth", "Takes all morning to settle in, then shares the hammock without a fuss.", "r"],
+  raptors: ["marsh", "Lanternpink Spoonbill Chick", "Stirs the shallows with its bill until the water reflects pink.", "e"],
+  peafowl: ["pond", "Roseglass Mandarin Duckling", "Follows the pond lantern's reflection from one lily pad to the next.", "r"],
+  sharks: ["sand", "Sunstripe Bamboo Shark Pup", "Rests on the sand with golden stripes lined up like tiny rays.", "r"],
+  otters: ["kelp", "Pebblemoon Sea Otter", "Keeps a pale shell balanced on its tummy until the moon reaches the river bend.", "e"],
+  camelids: ["meadow", "Cloudberry Huacaya Alpaca", "Carries a clover crown from one terrace cushion to the next.", "r"],
+  sealions: ["cove", "Sunspot Harbor Seal", "Follows the warmest patch of light across the tidepool stones.", "r"],
+  redpandas: ["lantern", "Cinnamon Scroll Tanuki", "Rolls a fallen maple leaf into a neat little tea-room mat.", "e"],
+  seahorses: ["seafan", "Roseglass Sea Dragon", "Holds perfectly still while the coral fans paint its fins pink.", "e"],
+  songbirds: ["nectar", "Jewel Dew Hummingbird", "Leaves a bead of morning dew on the blossom after every visit.", "r"],
+  cetaceans: ["arctic", "Aurora Bubble Beluga", "Blows a bright bubble ring whenever the northern lights appear.", "e"],
+  savanna: ["acacia", "Acacia Button Giraffe", "Gently nudges one leaf down for each smaller nursery friend.", "r"],
 };
 
 const palettes = [
@@ -180,8 +224,9 @@ const palettes = [
 ];
 
 export function expandPetRowPack(pack) {
-  const entries = arrivals[pack.slug];
-  if (!entries) return pack;
+  const entries = arrivals[pack.slug] || {};
+  const bonus = bonusArrivals[pack.slug];
+  if (!Object.keys(entries).length && !bonus) return pack;
   const artModels = {};
   const newPets = [];
   const habitats = pack.habitats.map((habitat, index) => {
@@ -195,11 +240,28 @@ export function expandPetRowPack(pack) {
     artModels[id] = artModel;
     return { ...habitat, showcase: [id, ...habitat.showcase] };
   });
-  const [zone, name, personality, artModel] = chases[pack.slug];
-  const chaseId = `${pack.slug}_pr_chase`;
-  const chaseHabitat = pack.habitats.find((habitat) => habitat.id === zone);
-  newPets.push([chaseId, name, "chase", zone, "#4a385e", "#d8c2eb", "#f3c875", "Kitsune World original", chaseHabitat.name, personality]);
-  artModels[chaseId] = artModel || chaseHabitat.showcase[0];
+  if (bonus) {
+    const [zone, name, personality, tier] = bonus;
+    const habitat = habitats.find((entry) => entry.id === zone);
+    if (habitat) {
+      const id = `${pack.slug}_pr_bonus`;
+      const palette = palettes[(pack.slug.charCodeAt(0) + pack.slug.length) % palettes.length];
+      newPets.push([id, name, tier, zone, ...palette, "Kitsune World original", habitat.name, personality]);
+      const showcaseModel = habitat.showcase[0];
+      artModels[id] = artModels[showcaseModel] || showcaseModel;
+      habitat.showcase = [id, ...habitat.showcase];
+    }
+  }
+  const chase = chases[pack.slug];
+  if (chase) {
+    const [zone, name, personality, artModel] = chase;
+    const chaseId = `${pack.slug}_pr_chase`;
+    const chaseHabitat = pack.habitats.find((habitat) => habitat.id === zone);
+    if (chaseHabitat) {
+      newPets.push([chaseId, name, "chase", zone, "#4a385e", "#d8c2eb", "#f3c875", "Kitsune World original", chaseHabitat.name, personality]);
+      artModels[chaseId] = artModel || chaseHabitat.showcase[0];
+    }
+  }
   return { ...pack, habitats, pets: [...pack.pets, ...newPets], artModels };
 }
 

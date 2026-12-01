@@ -220,6 +220,7 @@ export function enterPetRow(o) {
     ];
     filtersEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip${filterCat === k ? " on" : ""}" data-cat="${k}" style="font-size:11.5px;padding:3px 9px">${lbl}</button>`).join("")
       + `<button type="button" class="chip" data-hop style="font-size:11.5px;padding:3px 9px;border-color:rgba(255,210,122,.55);color:#ffd27a">🎲 Surprise Shop</button>`
+      + `<button type="button" class="chip" data-missing-hop style="font-size:11.5px;padding:3px 9px;border-color:rgba(255,158,184,.65);color:#ffd1df">🎯 Find Missing Pet</button>`
       + `<label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#fff">Sort <select data-shop-sort aria-label="Sort Pet Row shops" style="padding:4px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:#211c35;color:#fff;font-size:11.5px"><option value="default"${shopSort === "default" ? " selected" : ""}>Row order</option><option value="progress"${shopSort === "progress" ? " selected" : ""}>Most collected</option><option value="name"${shopSort === "name" ? " selected" : ""}>Name</option><option value="size"${shopSort === "size" ? " selected" : ""}>Most species</option></select></label>`
       + `<input type="search" data-search value="${esc(searchQ)}" placeholder="Search shops or pets…" aria-label="Search Pet Row shops or pets" style="padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:11.5px;width:155px;outline:none">`;
     filtersEl.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { filterCat = b.dataset.cat; renderShops(); }));
@@ -229,7 +230,15 @@ export function enterPetRow(o) {
     if (hopBtn) hopBtn.onclick = () => {
       const todo = plots.filter((h) => !x?.pets || h.ids.some((id) => !x.pets[id]));
       const pool = todo.length ? todo : plots;
-      visit(pool[Math.floor(Math.random() * pool.length)]);
+      if (pool.length) visit(pool[Math.floor(Math.random() * pool.length)]);
+    };
+    const missingHop = filtersEl.querySelector("[data-missing-hop]");
+    if (missingHop) missingHop.onclick = () => {
+      const missing = plots.flatMap((shop) => shop.ids.filter((id) => !x?.pets?.[id]).map((id) => ({ shop, id })));
+      if (!missing.length) return toast?.("Your Pet Row collection is complete!");
+      const target = missing[Math.floor(Math.random() * missing.length)];
+      toast?.(`Next to find: ${species(target.id)?.[1] || target.id} at ${target.shop.name}.`);
+      visit(target.shop);
     };
     const sIn = filtersEl.querySelector("[data-search]");
     if (sIn) sIn.oninput = () => {

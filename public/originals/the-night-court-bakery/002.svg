@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>The Night Court Bakery · Page 2</title>
+      <rect width="1000" height="1500" fill="#fff4da"/><svg x="42" y="38" width="916" height="625" viewBox="0 0 916 625">
+    <title>A summons rests beside a pie ledger.</title><rect width="916" height="625" fill="#473943"/><circle cx="293.12" cy="175.00000000000003" r="59" fill="#f2d7a3" opacity=".75"/>
+    <path d="M0 450Q229 231.25 458 481.25T916 375V625H0Z" fill="#80626b"/>
+    <g transform="translate(503.80000000000007 356.24999999999994) scale(1.48)" fill="#20213a" stroke="#20213a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-9)"><rect x="-114" y="-65" width="228" height="130" rx="8" fill="#fff4da"/><path d="M-112-60 0 12 112-60" fill="none"/><circle cy="11" r="14" fill="#bc415f"/></g></g>
+    <rect x="22" y="510" width="720" height="95" rx="9" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="44" y="549" fill="#20213a" font-size="31" font-family="Trebuchet MS, sans-serif" font-weight="bold">The charge was: HIDING THE LAST SLICE.</text><text x="44" y="586" fill="#20213a" font-size="31" font-family="Trebuchet MS, sans-serif" font-weight="bold">Suki checked the ledger.</text>
+    <rect x="3" y="3" width="910" height="619" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+      <svg x="42" y="683" width="916" height="743" viewBox="0 0 916 743">
+    <title>A warm oven stands open in the bakery.</title><rect width="916" height="743" fill="#473943"/><circle cx="137.4" cy="208.04000000000002" r="44" fill="#f2d7a3" opacity=".75"/>
+    <path d="M0 534.96Q229 274.91 458 572.11T916 445.8V743H0Z" fill="#80626b"/>
+    <g transform="translate(503.80000000000007 423.51) scale(1.23)" fill="#20213a" stroke="#20213a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-102 10V98H102V10L0-89Z" fill="#b8a5aa"/><path d="M-119 16L0-100 119 16" fill="none"/><path d="M-77 98v45l-24 22m75-67v54l-12 20m65-74v54l18 20m34-74v44l28 20"/><rect x="-58" y="23" width="46" height="39" fill="#ffcf73"/><path d="M25 98V40h41v58"/></g>
+    <rect x="22" y="628" width="720" height="95" rx="9" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="44" y="667" fill="#20213a" font-size="31" font-family="Trebuchet MS, sans-serif" font-weight="bold">One slice was missing.</text><text x="44" y="704" fill="#20213a" font-size="31" font-family="Trebuchet MS, sans-serif" font-weight="bold">The oven door was warm.</text>
+    <rect x="3" y="3" width="910" height="737" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+      <text x="480" y="1475" fill="#20213a" font-size="25" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+    </svg>

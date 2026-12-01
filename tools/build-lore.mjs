@@ -48,8 +48,8 @@ const read = (f) => {
 const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 60);
 const titleCase = (s) => s.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bOf\b/g, "of").replace(/\bThe\b(?!^)/g, (m, i) => (i ? "the" : m));
 const NOT_NAMES = new Set(["INT", "EXT", "ACT", "TEASER", "TAG", "CUT TO", "CUT TO BLACK", "END", "THE END", "FADE IN", "FADE OUT", "TITLE", "CUT TO TITLE", "SMASH CUT", "MONTAGE", "LATER", "CONTINUOUS", "SUPER", "BEAT", "SILENCE", "INTERCUT", "BACK TO SCENE", "DISSOLVE TO", "MATCH CUT", "BLACKWOOD UNIVERSITY", "SEASON TWO", "SEASON ONE", "END OF EPISODE", "ON SCREEN", "OVER BLACK", "TITLE CARD", "FLASHBACK", "END FLASHBACK", "PRESENT DAY", "THE NEXT MORNING", "MOMENTS LATER", "SAME TIME", "NIGHT", "DAY", "MORNING", "EVENING", "APPROVED", "PENDING", "COLD OPEN", "INSERT", "VISUAL", "LEVEL", "SPLASH", "CRASH", "FLASH", "BACKROOMS", "FRONTROOMS", "SOUND", "THUD", "BANG", "BOOM", "CLICK", "DING", "SILENCE", "PAUSE", "LATER THAT NIGHT", "SCREEN", "TEXT", "CAPTION", "NOTE", "LYRICS", "HORSEMEN CHRONICLES", "A BLACKWOOD UNIVERSITY SPINOFF", "KEVIN SLIDES", "ARREST NOW", "ARREST AFTER FINALS", "SLOW FADE", "LUX AND VELVETTE", "FREEZE FRAME", "END OF ACT"]);
-for (const label of ["NOTE", "OBJECTIVE", "REWARD", "OUTCOME", "COOPERATION", "POPULATION", "INSIDE", "STATUS", "WARNING", "SYSTEM", "PROMPT", "RESPONSE", "RESULT", "ERROR", "NOTICE", "INSTRUCTIONS"]) NOT_NAMES.add(label);
-const BW_ALIASES = { "REAPER": "GRIM REAPER", "DEATH": "GRIM REAPER", "THE ARCHITECT": "ARCHITECT", "THE ASSIGNOR": "ASSIGNOR", "DEAN ASHDOWN": "MARGUERITE ASHDOWN", "STEVE": "STEVE ACTING DIRECTOR", "BOX": "THE PARCEL", "SOFIA": "SOFIA HALVORSEN", "COMMISSIONER": "REAPERS MOTHER" };
+for (const label of ["NOTE", "OBJECTIVE", "REWARD", "OUTCOME", "COOPERATION", "POPULATION", "INSIDE", "STATUS", "WARNING", "SYSTEM", "PROMPT", "RESPONSE", "RESULT", "ERROR", "NOTICE", "INSTRUCTIONS", "STYLE", "BLACKWOOD", "CUT", "TO", "NEW BANNER", "RETURN PENDING"]) NOT_NAMES.add(label);
+const BW_ALIASES = { "REAPER": "GRIM REAPER", "GRIM": "GRIM REAPER", "DEATH": "GRIM REAPER", "THE ARCHITECT": "ARCHITECT", "THE ASSIGNOR": "ASSIGNOR", "DEAN ASHDOWN": "MARGUERITE ASHDOWN", "STEVE": "STEVE ACTING DIRECTOR", "BOX": "THE PARCEL", "SOFIA": "SOFIA HALVORSEN", "COMMISSIONER": "REAPERS MOTHER" };
 const SERIES_ALIASES = {
   blackwood: BW_ALIASES,
   kitsune: { "PATCHWORK GIRL": "SCRAPS", "TAM POTTLEBURY": "TAM" },
@@ -57,16 +57,21 @@ const SERIES_ALIASES = {
   backrooms: { "DIRECTOR STERLING": "STERLING", "THE GRAIL KNIGHT": "THE KNIGHT", "REAL KEVIN": "KEVIN" },
   dreadco: { "UNDERMANAGER": "QUILL" },
 };
-const GROUP = /^(ALL|ENSEMBLE|STUDENTS?|CROWD|EVERYONE|BOTH|CHORUS|ALL THREE|ALL FOUR|GHOST CHORUS|GHOST ENSEMBLE|PAPERS|MINI-MADISONS|OBJECTS|ALL OBJECTS|PROTESTERS|FACULTY|BAND|CHOIR|VOICES?|KIDS|GIRLS|BOYS|SOLDIERS|GUARDS|FANS|AUDIENCE|ENSEMBLE OF .*)$/;
+const GROUP = /^(ALL|ENSEMBLE|STUDENTS?|STUDENT\s+\d+|CROWD|INFECTED (?:ENSEMBLE|CROWD)|EVERYONE|BOTH|CHORUS|ALL THREE|ALL FOUR|GHOST CHORUS|GHOST ENSEMBLE|PAPERS|MINI-MADISONS|OBJECTS|ALL OBJECTS|PROTESTERS|FACULTY|BAND|CHOIR|VOICES?|KIDS|GIRLS|BOYS|SOLDIERS|GUARDS|FANS|AUDIENCE|ENSEMBLE OF .*)$/;
 const cleanCue = (raw) => raw.replace(/\s*\((?:V\.O\.|O\.S\.|CONT'?D|CONT’D|O\.C\.|ON PHONE|ON SCREEN|SINGING|FILTERED|PRE-LAP|OVER RADIO|INTO RADIO|ON RADIO|THROUGH THE GARGOYLE)\)/gi, "").replace(/\s*\(.*$/, "").replace(/,\s*(SINGING|O\.S\.|V\.O\.|FROM .*|ON .*|INTO .*|THROUGH .*|OVER .*|WHISPERING|QUIETLY|MUFFLED|FADING|IN .*|AT .*|DISTANTLY|VERY .*|SOFTLY|SUNG|CONT.*|LOUDLY|ALOUD|STILL .*|NOW .*|HALF .*|WITH .*|UNDER .*|BEHIND .*|AS .*|TO .*|PRE CHORUS.*|CHORUS.*|VERSE.*|BRIDGE.*|OUTRO.*|INTRO.*|[A-Z ]{2,}VOICE.*)$/i, "").replace(/\s+(V\.O\.|O\.S\.)$/, "").replace(/[.:!?,;]+$/, "").trim();
 
 const SCRIPT_HEADING = /^(?:ACT\s+[A-Z0-9IVX]+|TEASER|TAG|COLD OPEN|TITLE CARD|END OF (?:ACT|EPISODE)|FADE (?:IN|OUT)|CUT TO(?: BLACK)?|SMASH CUT|DISSOLVE TO|MATCH CUT|MONTAGE|CONTINUOUS|LATER(?: THAT NIGHT)?|PRESENT DAY|FLASHBACK|END FLASHBACK|THE NEXT MORNING|MOMENTS LATER|SAME TIME|ON SCREEN|OVER BLACK|SUPER|INSERT|INTERCUT|BACK TO SCENE|END|THE END)(?:\b|$)/i;
+const isSongLyricLine = (line) => {
+  const value = String(line || "").trim();
+  return !!value && !/^(?:page\s+\d+\s+of\s+\d+|blackwood university\s*[—–-]\s*(?:pilot|episode|draft)|(?:the\s+)?(?:beat|music|song|track)\s+(?:drops|slows|starts|continues|fades|swells|cuts)|a blown-out,|hundreds of students,)/i.test(value);
+};
 function speakerCue(line) {
   const match = line.match(/^(.*?)(?:\s*\((?:V\.O\.|O\.S\.|O\.C\.|CONT'?D|CONT’D|ON PHONE|ON RADIO|SINGING|FILTERED|WHISPERING|INTO RADIO|OVER RADIO)\))?\s*$/i);
   if (!match) return "";
   const raw = match[1].trim();
-  if (!raw || raw !== raw.toUpperCase() || !/[A-Z]/.test(raw) || raw.length > 72) return "";
-  const name = cleanCue(raw);
+  const cueName = raw.replace(/\s*,\s*(?:SINGING|SINGS|SUNG|VERSE(?:\s+\d+)?|CHORUS|BRIDGE|FINAL CHORUS|REPRISE)\b.*$/i, "").replace(/\s*:\s*$/, "").replace(/\s*\([^)]{1,140}\)\s*$/, "").trim();
+  if (!cueName || cueName !== cueName.toUpperCase() || !/[A-Z]/.test(cueName) || cueName.length > 72) return "";
+  const name = cleanCue(cueName);
   if (!name || name.length > 58 || name.split(/\s+/).length > 8 || NOT_NAMES.has(name) || SCRIPT_HEADING.test(name)) return "";
   if (/^(?:INT|EXT|INT\/EXT|I\/E)\b/.test(name) || /^\d/.test(name)) return "";
   // Long all-caps prose is almost always a card, lyric or action line, not a cue.
@@ -75,8 +80,16 @@ function speakerCue(line) {
 }
 
 function parseScript(text, aliases = null) {
-  const lines = text.replace(/\r/g, "").split("\n");
-  const speakers = new Map(), songs = [], places = new Map(), quotes = new Map(), order = [];
+  const splitLongLine = (line) => line
+    // Some imported scripts are flattened into one enormous line. Recover the
+    // screenplay's structural boundaries before cue and scene extraction.
+    .replace(/\s+(?=(?:INT\.|EXT\.|INT\/EXT\b|I\/E\.|ACT\s+[A-Z0-9IVX]+\b|TEASER\b|TAG\b|MUSIC\s+(?:CUE|SWELLS|STARTS|FADES|CONTINUES|STOPS|CUTS|UNDER|OVER|IN)\s*:))/g, "\n")
+    .replace(/\s+(?=[“"][A-Z0-9][A-Z0-9 ,.!?'’&\-:]{2,80}[”"]\s+(?:[A-Z][a-z]+|ENSEMBLE|SOLO|DUET)\b)/g, "\n")
+    .replace(/\s+(?=[A-Z][A-Z0-9 .'’&-]{1,38},\s*(?:singing|sings|sung|verse(?:\s+\d+)?|chorus|bridge|final chorus|reprise)\b)/gi, "\n")
+    .replace(/\s+(?=[A-Z][A-Z0-9 .'’&-]{1,38}:\s+[A-Z“"([])/g, "\n")
+    .split("\n");
+  const lines = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n").flatMap(splitLongLine);
+const speakers = new Map(), songs = [], places = new Map(), quotes = new Map(), order = [];
   let currentSong = null, curSpeaker = null, scenes = 0, acts = [];
   const sceneList = [], said = new Map(), pendingInline = []; let sc = null, act = "", ownCues = 0;
   const add = (rawName, line) => {
@@ -87,9 +100,17 @@ function parseScript(text, aliases = null) {
     if (sc && !GROUP.test(name)) { sc.who.add(name); sc.lines++; }
     if (line && line.length >= 22 && line.length <= 140 && !/^[“"(]/.test(line)) (quotes.get(name) || quotes.set(name, []).get(name)).push(line);
   };
+  const addSinger = (rawName) => {
+    for (const part of rawName.split(/\s+(?:AND|&)\s+/i)) {
+      const candidate = part.trim();
+      const name = (aliases && aliases[candidate]) || candidate;
+      if (name && !name.includes(":") && !/^(?:CUT|TO|BACK|NEW|BANNER|STYLE|BLACKWOOD|RETURN PENDING|CROWD\b)/i.test(name) && !GROUP.test(name)) currentSong?.singers.add(name);
+    }
+  };
   for (let i = 0; i < lines.length; i++) {
     const L = lines[i].trim();
     if (!L) { curSpeaker = null; continue; }
+    if (currentSong && /^(?:(?:THE\s+)?SONG\s+(?:ENDS|CONCLUDES)|END OF SONG|MUSIC\s+(?:FADES|STOPS|CUTS))\b/i.test(L)) currentSong = null;
     const scene = L.match(/^(INT\.|EXT\.|INT\/EXT\.?|I\/E\.?)\s*(.+)$/);
     if (scene) {
       scenes++; currentSong = null;
@@ -101,21 +122,45 @@ function parseScript(text, aliases = null) {
       continue;
     }
     if (/^ACT [A-Z0-9IVX]+$|^TEASER$|^TAG$/.test(L)) { acts.push(L); act = L; currentSong = null; curSpeaker = null; continue; }
-    // a song title on its own line: “JUST FOLLOWING UP”
-    const song = L.match(/^[“"]([A-Z0-9][A-Z0-9 ,.!?'’&\-:]{2,60})[”"]$/);
-    if (song) { currentSong = { title: titleCase(song[1]), singers: new Set(), lines: 0, act: act || "", scene: sc?.h || "", excerpt: [] }; songs.push(currentSong); sc?.songs.push(currentSong.title); continue; }
+    // Songs appear as bare quoted titles, SONG: headers, and annotated headers
+    // such as “ICONIC” Madison solo ... or “MADISON SAYS” REPRISE.
+    const startSong = (rawTitle, details = "") => {
+      const title = titleCase(rawTitle.replace(/\s+/g, " ").trim());
+      currentSong = { title, singers: new Set(), lines: 0, act: act || "", scene: sc?.h || "", details: details.trim(), excerpt: [] };
+      songs.push(currentSong);
+      sc?.songs.push(title);
+    };
+    const songHeader = L.match(/^(?:SONG|MUSICAL NUMBER|NUMBER)\s*:\s*[“"]([^”"]{2,100})[”"]\s*(.*)$/i);
+    const annotatedTitle = L.match(/^[“"]([A-Z0-9][A-Z0-9 ,.!?'’&\-:]{2,80})[”"]\s+(.+)$/);
+    const bareTitle = L.match(/^[“"]([A-Z0-9][A-Z0-9 ,.!?'’&\-:]{2,80})[”"]$/);
+    if (songHeader) { startSong(songHeader[1], songHeader[2]); continue; }
+    if (annotatedTitle && /\b(?:solo|reprise|duet|ensemble|song|musical|number|chorus|verse|bridge|placement|music starts)\b/i.test(annotatedTitle[2])) {
+      startSong(annotatedTitle[1], annotatedTitle[2]); continue;
+    }
+    if (bareTitle) { startSong(bareTitle[1]); continue; }
     if (sc && !sc.first && L.length > 25 && L !== L.toUpperCase()) sc.first = L.slice(0, 200);
+    // Inline musical cues commonly flatten to "CHARACTER, singing ... lyrics".
+    const singingCue = L.match(/^([A-Z][A-Z0-9 .'’&\-]{1,48}),\s*(?:[Ss]inging|[Ss]ings|[Ss]ung)\b(?:,\s*[^A-Z.!?]{1,50})?\s+(.{2,})$/);
+    if (singingCue && !NOT_NAMES.has(singingCue[1].trim())) {
+      const name = cleanCue(singingCue[1]);
+      if (name) {
+        if (!currentSong) startSong(`Untitled Song ${songs.length + 1}`, "Inferred from a singing cue");
+        curSpeaker = name; addSinger(name); add(name, singingCue[2].trim());
+        if (isSongLyricLine(singingCue[2])) { currentSong.lines++; if (currentSong.excerpt.length < 6) currentSong.excerpt.push(singingCue[2].trim().slice(0, 140)); }
+        continue;
+      }
+    }
     // Compact transcripts sometimes put dialogue on the same line as its cue.
     // Require a plausible short name and non-heading dialogue to avoid labels
     // such as REWARD: or OBJECTIVE: becoming speaking parts.
-    const colonCue = L.match(/^([A-Z][A-Z0-9 .'’&\-]{1,48}):\s+(.{2,})$/);
+    const colonCue = L.match(/^([A-Z][A-Z0-9 .'’&\-]{1,48}(?:\s+\([^)]{1,120}\))?):\s+(.{2,})$/);
     if (colonCue && !NOT_NAMES.has(colonCue[1].trim()) && !SCRIPT_HEADING.test(colonCue[1]) && !/^(?:INT|EXT|CUT|ACT|CHAPTER|EPISODE|TITLE|REWARD|OBJECTIVE|OUTCOME|COOPERATION|POPULATION|INSERT|NOTE|SCREEN|TEXT)\b/i.test(colonCue[1].trim()) && colonCue[1].trim().split(/\s+/).length <= 5 && /[a-z]/.test(colonCue[2])) {
       const name = cleanCue(colonCue[1]);
       if (name) {
         curSpeaker = name;
-        if (currentSong && !GROUP.test(name)) currentSong.singers.add((aliases && aliases[name]) || name);
+        if (currentSong && !/^(?:STYLE|BLACKWOOD|NEW BANNER|RETURN PENDING|CUT|TO)$/.test(name)) addSinger(name);
         add(name, colonCue[2].trim());
-        if (currentSong) { currentSong.lines++; if (currentSong.excerpt.length < 6) currentSong.excerpt.push(colonCue[2].trim().slice(0, 140)); }
+        if (currentSong && isSongLyricLine(colonCue[2])) { currentSong.lines++; if (currentSong.excerpt.length < 6) currentSong.excerpt.push(colonCue[2].trim().slice(0, 140)); }
         continue;
       }
     }
@@ -124,8 +169,9 @@ function parseScript(text, aliases = null) {
     if (cue) {
       const name = cue;
       if (name && !NOT_NAMES.has(name) && !/^(?:END OF|EPISODE|SPECIAL|PART|CHAPTER|SCENE|ACT\b|\d)/.test(name)) {
+        if (!currentSong && /\b(?:SINGING|SINGS|SUNG)\b/i.test(L)) startSong(`Untitled Song ${songs.length + 1}`, "Inferred from a singing cue");
         curSpeaker = name;
-        if (currentSong && !GROUP.test(name)) currentSong.singers.add((aliases && aliases[name]) || name);
+        if (currentSong) addSinger(name);
         // the line itself is the next non-empty line
         let j = i + 1; while (j < lines.length && !lines[j].trim()) j++;
         const nxt = (lines[j] || "").trim();
@@ -133,7 +179,7 @@ function parseScript(text, aliases = null) {
         if (!nxt || SCRIPT_HEADING.test(nxt) || /^(?:INT\.|EXT\.|INT\/EXT|I\/E\.)/.test(nxt) || /^[“"][A-Z]/.test(nxt) || speakerCue(nxt)) { continue; }
         ownCues++;
         add(name, nxt);
-        if (currentSong) { currentSong.lines++; if (currentSong.excerpt.length < 6 && !/^\(.*\)$/.test(nxt)) currentSong.excerpt.push(nxt.slice(0, 140)); }
+        if (currentSong && isSongLyricLine(nxt)) { currentSong.lines++; if (currentSong.excerpt.length < 6 && !/^\(.*\)$/.test(nxt)) currentSong.excerpt.push(nxt.slice(0, 140)); }
         i = j; continue;
       }
     }
@@ -141,7 +187,7 @@ function parseScript(text, aliases = null) {
     // continuation with its cue until a blank, scene, or new cue ends it.
     if (curSpeaker && !SCRIPT_HEADING.test(L) && !/^(?:INT\.|EXT\.|INT\/EXT|I\/E\.)/.test(L)) {
       const continuation = L.replace(/\s+/g, " ").trim();
-      if (continuation && continuation.length < 1000 && !speakerCue(continuation)) {
+      if (continuation && !speakerCue(continuation)) {
         const name = (aliases && aliases[curSpeaker]) || curSpeaker;
         const list = said.get(name) || (said.set(name, []), said.get(name));
         const prev = list[list.length - 1];
@@ -152,7 +198,7 @@ function parseScript(text, aliases = null) {
           speakers.set(name, (speakers.get(name) || 0) + 1);
           if (sc && !GROUP.test(name)) { sc.who.add(name); sc.lines++; }
         }
-        if (currentSong) { currentSong.lines++; if (currentSong.excerpt.length < 6 && !/^\(.*\)$/.test(continuation)) currentSong.excerpt.push(continuation.slice(0, 140)); }
+        if (currentSong && isSongLyricLine(continuation)) { currentSong.lines++; if (currentSong.excerpt.length < 6 && !/^\(.*\)$/.test(continuation)) currentSong.excerpt.push(continuation.slice(0, 140)); }
         continue;
       }
     }
@@ -221,37 +267,93 @@ function parseProse(text, series = "") {
 // ---------- run over every work ----------
 const chars = new Map(); // key series::NAME
 const coScene = new Map(), allSaid = new Map();
-const allSongs = [], allPlaces = new Map();
+const allSongs = [], allMusicCues = [], allPlaces = new Map();
 for (const w of works) {
   const source = read(w.file), text = source.text;
   w.sourceStatus = source.status;
   if (source.error) w.sourceError = source.error;
   w.words = text ? text.split(/\s+/).filter(Boolean).length : 0;
   if (!w.minutes) w.minutes = Math.max(1, Math.round(w.words / 230));
-  w.cast = []; w.songs = []; w.places = []; w.chapters = [];
+  w.cast = []; w.songs = []; w.musicCues = []; w.places = []; w.chapters = [];
+  // Explicit score directions are distinct from original songs. Preserve cue
+  // type, optional track/artist credit, source line, and full direction text.
+  for (const [index, rawLine] of text.replace(/\r\n?/g, "\n").split("\n").entries()) {
+    const cues = [...rawLine.matchAll(/(?:^|\s)(?:THE\s+)?MUSIC\s+(CUE|SWELLS|STARTS|FADES|CONTINUES|STOPS|CUTS|UNDER|OVER|IN|RESUMES|BEGINS|RETURNS)\s*(?::|[.!—–-])\s*(.*?)(?=\s+(?:(?:THE\s+)?MUSIC\s+(?:CUE|SWELLS|STARTS|FADES|CONTINUES|STOPS|CUTS|UNDER|OVER|IN|RESUMES|BEGINS|RETURNS)\s*(?::|[.!—–-])|INT\.|EXT\.)|$)/gi)];
+    for (const cue of cues) {
+    const detail = cue[2].replace(/\[\d+\]/g, "").trim();
+    const track = detail.match(/^[“"]([^”"]{2,120})[”"](.*)$/i);
+    let artist = "", description = detail;
+    if (track) {
+      const remainder = track[2].trim().replace(/^[-—–]\s*/, "");
+      description = remainder;
+      const creditText = remainder.replace(/\b(Mr|Mrs|Ms|Dr)\./g, "$1§").replace(/—(?=[a-z])/g, ". ");
+      const credit = creditText.match(/^by\s+(.+?)(?:(?:\.(?=\s+[A-Z]))|(?:[!?](?=\s|$))|$)/i);
+      if (credit) {
+        artist = credit[1].replace(/§/g, ".").trim().replace(/\s+$/, "");
+        description = remainder.slice(credit[0].length).replace(/^\s*[.?!—–-]\s*/, "").trim();
+        const originalVersion = artist.match(/^(.*?)(\s+\((?:the\s+)?(?:original|remix|version|instrumental|edit|acoustic).*)$/i);
+        if (originalVersion) { artist = originalVersion[1].trim(); description = `${originalVersion[2]} ${description}`.trim(); }
+      }
+    }
+    const entry = {
+      title: track ? track[1].trim() : "Instrumental cue",
+      artist,
+      kind: cue[1].toLowerCase(),
+      description: description.replace(/^\s*[.\-–—]\s*/, "").trim().slice(0, 300),
+      line: index + 1,
+    };
+    w.musicCues.push(entry);
+    allMusicCues.push({ ...entry, work: w.id, series: w.series });
+    }
+  }
   if (!text) continue;
   const normalizedSearchText = text.replace(/^\s*#+\s*/gm, "").replace(/\s+/g, " ").trim();
   const SEARCH_CHUNK = 24_000, SEARCH_OVERLAP = 240;
   w.searchChunks = [];
-  for (let at = 0; at < normalizedSearchText.length; at += SEARCH_CHUNK - SEARCH_OVERLAP) {
+  for (let at = 0; at < normalizedSearchText.length;) {
     let end = Math.min(normalizedSearchText.length, at + SEARCH_CHUNK);
     if (end < normalizedSearchText.length) { const boundary = normalizedSearchText.lastIndexOf(" ", end); if (boundary > at + SEARCH_CHUNK * 0.75) end = boundary; }
     w.searchChunks.push(normalizedSearchText.slice(at, end));
     if (end === normalizedSearchText.length) break;
-    at = end - (SEARCH_CHUNK - SEARCH_OVERLAP);
+    // Advance from the actual end so each adjacent chunk shares context. This
+    // keeps quoted lines, names, and song lyrics searchable across boundaries.
+    at = Math.max(at + 1, end - SEARCH_OVERLAP);
   }
   const headingCount = (text.match(/^\s*(?:INT\.|EXT\.|INT\/EXT\b|I\/E\.)/gm) || []).length;
-  const isScript = w.kind === "script" || headingCount >= 3;
+  const sourceLines = text.replace(/\r\n?/g, "\n").split("\n");
+  const standaloneCueCount = sourceLines.reduce((n, line) => {
+    const cue = speakerCue(line.trim());
+    return n + (cue && !/^(?:END OF|EPISODE|SPECIAL|PART|CHAPTER|SCENE|ACT\b|\d)/.test(cue) ? 1 : 0);
+  }, 0);
+  const inlineCueCount = (text.match(/(?:^|\n)[A-Z][A-Z0-9 .'’&-]{1,40}:\s+\S/gm) || []).length;
+  const inferredScript = headingCount >= 3 || (standaloneCueCount >= 5 && standaloneCueCount >= inlineCueCount);
+  const isScript = w.kind === "script" || inferredScript;
+  w.processing = {
+    parser: isScript ? "script" : "prose",
+    parserBasis: w.kind === "script" ? "catalogue" : headingCount >= 3 ? "scene headings" : inferredScript ? "speaker cues" : "prose default",
+    lines: sourceLines.length,
+    nonEmptyLines: sourceLines.reduce((n, line) => n + !!line.trim(), 0),
+    longestLine: sourceLines.reduce((n, line) => Math.max(n, line.length), 0),
+    searchCharacters: normalizedSearchText.length,
+    searchChunks: w.searchChunks.length,
+    sceneHeadings: headingCount,
+    speakerCueCandidates: standaloneCueCount,
+    inlineCueCandidates: inlineCueCount,
+    musicCues: w.musicCues.length,
+  };
   if (isScript) {
     const r = parseScript(text, SERIES_ALIASES[w.series] || null);
     w.scenes = r.scenes; w.acts = r.acts;
+    w.processing.dialogueEntries = [...r.speakers.values()].reduce((n, count) => n + count, 0);
     w.sceneList = r.sceneList.map((x) => ({ h: x.h, a: x.a || x.act, who: [...x.who].slice(0, 12), n: x.lines, f: x.first, s: x.songs }));
     for (const x of r.sceneList) { const who = [...x.who]; for (let i = 0; i < who.length; i++) for (let j = 0; j < who.length; j++) if (i !== j) { const k = w.series + "::" + who[i]; const m = coScene.get(k) || coScene.set(k, new Map()).get(k); m.set(who[j], (m.get(who[j]) || 0) + 1); } }
     for (const [n, ls] of r.said) { if (GROUP.test(n)) continue; const k = w.series + "::" + n; (allSaid.get(k) || allSaid.set(k, []).get(k)).push(...ls); }
     const longest = [...r.said].filter(([n]) => !GROUP.test(n)).flatMap(([n, ls]) => ls.map((t) => [n, t])).sort((a, b) => b[1].length - a[1].length)[0];
     w.trivia = { swears: (text.match(/\bfuck\w*/gi) || []).length, longest: longest ? { n: longest[0], t: longest[1].slice(0, 420) } : null, opening: (r.said.values().next().value || [])[0]?.slice(0, 200) || "" };
     w.cast = [...r.speakers].filter(([n, c]) => c >= 2 || !GROUP.test(n)).sort((a, b) => b[1] - a[1]).map(([n, c]) => ({ name: n, lines: c, group: GROUP.test(n) }));
-    w.songs = r.songs.map((s) => ({ title: s.title, singers: [...s.singers].slice(0, 12), act: s.act, scene: s.scene, excerpt: s.excerpt }));
+    w.songs = r.songs.map((s) => ({ title: s.title, singers: [...s.singers].slice(0, 12), act: s.act, scene: s.scene, details: s.details, lines: s.lines, excerpt: s.excerpt }));
+    w.processing.songs = w.songs.length;
+    w.processing.songLyricLines = w.songs.reduce((n, song) => n + song.lines, 0);
     w.places = [...r.places].sort((a, b) => b[1] - a[1]).map(([p, c]) => ({ name: p, scenes: c }));
     for (const [n, c] of r.speakers) {
       if (GROUP.test(n) || c < 1) continue;
@@ -268,6 +370,7 @@ for (const w of works) {
   } else {
     const r = parseProse(text, w.series);
     w.chapters = r.chapters;
+    w.processing.chapters = r.chapters.length;
     const body = text.split(/\n{2,}/).map((p) => p.replace(/\s+/g, " ").trim()).filter((p) => p.length > 80 && !/Creative Commons|Kitsune Original|^[A-Z0-9 .:'’,-]+$/.test(p));
     w.trivia = { opening: (body[0] || "").split(/(?<=[.!?])\s+/).slice(0, 3).join(" ").slice(0, 420), dialogue: (text.match(/[“"][^”"]{2,}[”"]/g) || []).length };
     const repeatedNames = r.names.filter(([, c]) => c >= 3);
@@ -334,15 +437,26 @@ for (const p of placeValues) {
 }
 const out = {
   built: new Date().toISOString(),
+  processing: {
+    readableWorks: works.filter((w) => w.sourceStatus === "ok").length,
+    missingWorks: works.filter((w) => ["missing", "empty", "unreadable"].includes(w.sourceStatus)).length,
+    processedLines: works.reduce((n, w) => n + (w.processing?.lines || 0), 0),
+    searchCharacters: works.reduce((n, w) => n + (w.processing?.searchCharacters || 0), 0),
+    searchChunks: works.reduce((n, w) => n + (w.processing?.searchChunks || 0), 0),
+    scriptWorks: works.filter((w) => w.processing?.parser === "script").length,
+    proseWorks: works.filter((w) => w.processing?.parser === "prose").length,
+    longestSourceLine: Math.max(0, ...works.map((w) => w.processing?.longestLine || 0)),
+  },
   series: seriesInfo.map((s) => ({ ...s, works: works.filter((w) => w.series === s.id).length, words: works.filter((w) => w.series === s.id).reduce((n, w) => n + w.words, 0) })),
   works,
   characters: charList.sort((a, b) => (b.lines + (b.mentions || 0)) - (a.lines + (a.mentions || 0))),
   songs: allSongs,
+  musicCues: allMusicCues,
   places: placeValues,
 };
 const seenIds = new Set(out.works.map((w) => w.id));
 if (seenIds.size !== CATALOGUE_IDS.size || [...CATALOGUE_IDS].some((id) => !seenIds.has(id))) throw new Error("Originals output did not preserve every catalogue work");
 const sourceIssues = works.filter((w) => ["missing", "empty", "unreadable"].includes(w.sourceStatus));
 fs.writeFileSync(path.join(PUB, "originals/lore-data.json"), JSON.stringify(out));
-console.log(`works ${works.length} · characters ${out.characters.length} · songs ${out.songs.length} · places ${out.places.length} · source issues ${sourceIssues.length} · ${Math.round(JSON.stringify(out).length / 1024)} KB`);
+console.log(`works ${works.length} · characters ${out.characters.length} · songs ${out.songs.length} · music cues ${out.musicCues.length} · places ${out.places.length} · source issues ${sourceIssues.length} · ${Math.round(JSON.stringify(out).length / 1024)} KB`);
 for (const w of sourceIssues) console.warn(`source ${w.sourceStatus}: ${w.id}${w.file ? ` (${w.file})` : ""}${w.sourceError ? ` [${w.sourceError}]` : ""}`);

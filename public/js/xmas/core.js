@@ -31,7 +31,7 @@ export function loadXmas() {
     }
     if (!Array.isArray(state.eggs)) state.eggs = [];
     S = state;
-    S.eggs = S.eggs.map((e, index) => e && e.rar && e.sp ? e : { id: e?.id || `e${Date.now().toString(36)}-${index}`, sp: e?.sp || eggFor("r"), rar: e?.rar || "r", have: e?.have ?? 0, need: e?.need || 35 });
+    S.eggs = S.eggs.map((e, index) => e && e.rar && e.sp ? e : { id: e?.id || `e${Date.now().toString(36)}-${index}`, sp: e?.sp || eggFor("r", false), rar: e?.rar || "r", have: e?.have ?? 0, need: e?.need || 35 });
     roll();
     ls.set("xmasOwned", S.owned);
     return S;
@@ -72,8 +72,17 @@ export function admireSnowman() { if (!snowmanReady()) return false; S.snowmanDa
 export const postReady = () => isSeason() && S.postDay !== today();
 export function sendPostcard(to, msg) { if (!postReady()) return false; S.postDay = today(); S.postcards = [{ to: String(to || "Bracken").slice(0, 24), msg: String(msg || "Happy Winterfest!").trim().slice(0, 140) || "Happy Winterfest!", at: today() }, ...(S.postcards || [])].slice(0, 20); grant(15); save(); return true; }
 
-export const CHASE_ONLY = new Set([...CHASE_REPTILES, ...CHASE_BIRDS, ...HOUSE_CHASE]);
-const eggFor = (rar) => { const list = SPECIES.filter((x) => x[2] === rar && !CHASE_ONLY.has(x[0])), mine = new Set([...Object.keys(S.pets), ...S.eggs.map((e) => e?.sp)]), fresh = list.filter((x) => !mine.has(x[0])), l = rar === "l" ? list : (fresh.length ? fresh : list); return l[Math.floor(Math.random() * l.length)][0]; };
+export const EGG_ULTRA_CHASE_ID = "egg_ultra_wishstar";
+export const EGG_ULTRA_CHASE_ODDS = 500_000;
+export const CHASE_ONLY = new Set([...CHASE_REPTILES, ...CHASE_BIRDS, ...HOUSE_CHASE, EGG_ULTRA_CHASE_ID]);
+const eggFor = (rar, includeUltra = true) => {
+  if (includeUltra && Math.random() < 1 / EGG_ULTRA_CHASE_ODDS) return EGG_ULTRA_CHASE_ID;
+  const list = SPECIES.filter((x) => x[2] === rar && !CHASE_ONLY.has(x[0]));
+  const mine = new Set([...Object.keys(S.pets), ...S.eggs.map((e) => e?.sp)]);
+  const fresh = list.filter((x) => !mine.has(x[0]));
+  const pool = rar === "l" ? list : (fresh.length ? fresh : list);
+  return pool[Math.floor(Math.random() * pool.length)][0];
+};
 export function addEgg(rar) { const sp = eggFor(rar), id = "e" + Date.now().toString(36) + Math.floor(Math.random() * 1e4); S.eggs.push({ id, sp, rar, have: 0, need: { c: 20, r: 35, e: 60, l: 90 }[rar] }); return id; }
 export function warmEgg(n) { for (const e of S.eggs) e.have = Math.min(e.need, e.have + n); }
 export function hatch(id) { const i = S.eggs.findIndex((e) => e.id === id); if (i < 0 || S.eggs[i].have < S.eggs[i].need) return null; const e = S.eggs[i]; S.eggs.splice(i, 1); if (S.pets[e.sp]) { const r = { c: 60, r: 140, e: 320, l: 700 }[e.rar]; grant(r); S.pets[e.sp].xp += 40; save(); return { dupe: true, sp: e.sp, refund: r }; } S.pets[e.sp] = { sp: e.sp, name: species(e.sp)[1], xp: 0, hunger: 80, joy: 80, at: Date.now(), born: today() }; if (!S.active) S.active = e.sp; save(); return { sp: e.sp }; }

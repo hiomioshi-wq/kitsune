@@ -1,0 +1,184 @@
+EPISODE 63 — “THE CHOIR OF UNSENT VOICEMAILS”
+
+Rated R. Content notes: strong language, stalking, grief, threats, supernatural horror.
+
+COLD OPEN
+
+INT. BLACKWOOD IT SERVER ROOM — NIGHT
+
+A retired phone server powers on. Its screens show hundreds of unsent voicemail drafts.
+
+A playback begins: a young man’s voice, shaking.
+
+VOICE
+Hey. I know you’re busy. I just wanted to say I’m sorry about—
+
+The message cuts off.
+
+A second message starts. Then a third. The voices overlap until the server racks vibrate like a choir.
+
+One screen displays: AUDITORIUM. 11:59 PM. BLOOD.
+
+CUT TO TITLES.
+
+ACT ONE
+
+INT. IT HELP DESK — NIGHT
+
+MINA and KEVIN try to shut down the server. The messages keep migrating to every connected device. A student’s phone plays her own unsent apology. Another hears a confession from a dead parent.
+
+MINA
+It’s an old voicemail archive. It shouldn’t be on the network.
+
+KEVIN
+Nothing should be on this network.
+
+The server plays a message in Mina’s voice.
+
+MINA (RECORDING)
+I should have told you the truth before you found out from the system logs.
+
+Mina freezes.
+
+KEVIN
+Did you record that?
+
+MINA
+No.
+
+A new message appears: MINA THREAD — UNSENT — 2009.
+
+MINA
+I didn’t have a phone in 2009.
+
+Yuki arrives, hearing a message meant for her. It is a voice she recognizes from a death intake she handled years ago.
+
+VOICE (RECORDING)
+You did enough. You can stop checking the door.
+
+Yuki reaches for the speaker, then pulls away.
+
+YUKI
+Shut it off.
+
+Mina finds the source code. The server has been collecting messages from every phone on campus, including messages that users deleted before sending.
+
+SASHA
+That is illegal.
+
+MINA
+That is horrifying.
+
+SASHA
+Both can be true.
+
+The server begins playing a message from a student who is in the room.
+
+VOICE (RECORDING)
+I’m going to hurt someone tonight.
+
+The room goes still.
+
+ACT TWO
+
+INT. AUDITORIUM — NIGHT
+
+The group traces the message to a student, JONAH, who is backstage, terrified. He has been receiving anonymous threats from the server and has come to stop whoever is sending them.
+
+JONAH
+I wrote that message when I was angry. I deleted it. I never sent it.
+
+YUKI
+Are you planning to hurt anyone now?
+
+JONAH
+No. I came because it said someone would die here.
+
+A phone rings in the empty auditorium. The server’s voice echoes from every seat.
+
+SERVER
+The message is true because you heard it.
+
+The lights flicker. The stage curtains move though there is no air. A shadow climbs the back wall, holding a phone.
+
+MUSICAL NUMBER: “DRAFTS”
+
+The voices form a dissonant choral piece, each line almost but never quite finishing.
+
+VOICES
+I should have called. I should have stayed.
+I should have told you what I made.
+I should have known. I should have tried.
+I typed the words and left them inside.
+
+Mina sings over the chorus, trying to isolate the real message.
+
+MINA
+A thought is not a deed. A draft is not a vow.
+A fear is not a prophecy. We’re here together now.
+
+Yuki turns off the auditorium’s speakers. The chorus continues through the phones.
+
+YUKI
+The server is using unfinished words to write an ending.
+
+SASHA
+Then we need to complete the record.
+
+They ask the students in the room to speak what they actually mean, not what the recordings imply.
+
+JONAH
+I was angry. I wanted him to understand how much he hurt me. I am not going to hurt him.
+
+The shadow shrinks.
+
+ACT THREE
+
+INT. SERVER ROOM — NIGHT
+
+Mina opens the old server’s casing. Inside is a tangled bundle of phone wires, each one wrapped around a tiny speaker. The voices are trapped in a loop.
+
+Mina finds her own unsent message. She does not play it. She deletes the file from the archive and disconnects the server from the network.
+
+The choir swells. Yuki speaks over it.
+
+YUKI
+You can be unfinished. You can stop here.
+
+One by one, the messages end. Some finish their sentences. Some do not. The final voice is a student from the present day.
+
+VOICE
+I don’t know what to say yet.
+
+The server powers down.
+
+The room is silent.
+
+Mina removes the drives and seals them as evidence. Sasha prepares a notification for every affected student, with instructions for support and deletion requests.
+
+KEVIN
+What did your message say?
+
+MINA
+It wasn’t sent.
+
+KEVIN
+Okay.
+
+MINA
+I’m not ready to tell you.
+
+KEVIN
+Okay.
+
+TAG
+
+INT. AUDITORIUM — LATER
+
+Jonah leaves a voice message for the person he was angry with. He records it, listens once, and deletes it.
+
+He puts the phone away and walks out.
+
+The stage lights stay dark.
+
+CUT TO BLACK.
