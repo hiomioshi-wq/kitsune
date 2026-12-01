@@ -68,9 +68,12 @@ export async function ensureWiki(input) {
   return (await addDiscoveredWiki(await discover(input))).wiki;
 }
 
-function importAddresses(raw) {
+function parseWikiAddresses(raw) {
   const entries = [];
+  const ignored = [];
   const add = (value) => {
+    const original = typeof value === "string" ? value.trim() : "";
+    if (value && typeof value === "object") value = value.address || value.url || value.input || value.host || value.domain || value.wiki || "";
     let address = String(value || "").trim();
     if (!address || address.startsWith("#")) return;
     // Accept Markdown links, bullets, labels, and pasted paragraphs containing URLs.
@@ -78,17 +81,19 @@ function importAddresses(raw) {
       .replace(/^(?:[-*+•]|\d+[.)])\s*/, "").trim();
     const markdown = address.match(/^\[[^\]]+\]\((https?:\/\/[^\s)]+)\)$/i);
     if (markdown) address = markdown[1];
-    const urls = address.match(/https?:\/\/[^\s<>\])},;]+/gi);
-    if (urls?.length) { urls.forEach((url) => entries.push(url.replace(/[.,!?]+$/, ""))); return; }
+    const urls = address.match(/(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s<>\])},;]+)?/gi);
+    if (urls?.length) { urls.forEach((url) => entries.push(url.replace(/[.,!?;:)\]}]+$/, ""))); return; }
     address = address.replace(/^(?:wiki|address|url)\s*[:=]\s*/i, "");
     // A host or API path can be wrapped in Markdown punctuation or quotes.
     address = address.replace(/^[<("'`]+|[>"'`]+$/g, "").trim();
-    if (/^(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s,;]*)?$/i.test(address)) entries.push(address);
+    if (/^(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s,;]*)?$/i.test(address) || /^(?:[a-z]{2,3}(?:-[a-z]+)?|simple)$/i.test(address)) entries.push(address);
+    else if (original && !/^```(?:text|txt|url|urls)?$/i.test(original)) ignored.push(original);
   };
-  for (const line of String(raw || "").split(/[\r\n]+/)) {
+  if (Array.isArray(raw)) raw.forEach(add);
+  else for (const line of String(raw || "").split(/\r\n?|\n|\u2028|\u2029/)) {
     for (const part of line.split(/[,;]+/)) add(part);
   }
-  return [...new Set(entries)];
+  return { addresses: [...new Set(entries)], ignored: [...new Set(ignored)] };
 }
 
 async function importWikiAddresses(addresses, onProgress = () => {}) {
@@ -107,6 +112,16 @@ async function importWikiAddresses(addresses, onProgress = () => {}) {
   };
   await Promise.all(Array.from({ length: Math.min(3, addresses.length) }, worker));
   return { added, alreadyHad, failed, total: addresses.length };
+}
+
+async function importWikiInput(raw, onProgress) {
+  const parsed = parseWikiAddresses(raw);
+  const result = await importWikiAddresses(parsed.addresses, onProgress);
+  return {
+    ...result,
+    failed: [...result.failed, ...parsed.ignored.map((address) => ({ address, error: "No wiki address was found on this line." }))],
+    total: result.total + parsed.ignored.length,
+  };
 }
 
 // Articles you've opened recently, newest first.
@@ -460,26 +475,31 @@ async function hub(view, wikis) {
         try { parsed = JSON.parse(raw); } catch (error) {
           if (/^[{[]/.test(raw)) throw new Error("This looks like JSON but could not be parsed. Check the brackets and quotes, then try again.");
         }
-        const asAddressList = Array.isArray(parsed)
+        const asAddressList = Array.isArray(parsed) && parsed.every((item) => typeof item === "string" || (item && typeof item === "object" && (item.address || item.url || item.input || item.host || item.domain || item.wiki)))
           ? parsed
           : Array.isArray(parsed?.wikis) && parsed.wikis.every((item) => typeof item === "string") && !Array.isArray(parsed.bookmarks)
             ? parsed.wikis : null;
         if (asAddressList) {
-          const addresses = importAddresses(asAddressList.join("\n"));
-          const result = await importWikiAddresses(addresses, (done, count) => { status.textContent = `Checking wiki ${done} of ${count}…`; });
+          const result = await importWikiInput(asAddressList, (done, count) => { status.textContent = `Checking wiki ${done} of ${count}…`; });
           added = result.added; alreadyHad = result.alreadyHad; failedItems = result.failed; total = result.total;
           status.textContent = failedItems.length
-            ? `Finished ${total} wiki addresses. Added ${added}, already listed ${alreadyHad}, failed ${failedItems.length}.\n\n${failedItems.map((item) => `${item.address}: ${item.error}`).join("\n")}`
-            : `Finished ${total} wiki addresses. Added ${added}; ${alreadyHad} were already in your list.`;
+            ? `Finished ${total} input entries. Added ${added}, already listed ${alreadyHad}, failed ${failedItems.length}.\n\n${failedItems.map((item) => `${item.address}: ${item.error}`).join("\n")}`
+            : `Finished ${total} input entries. Added ${added}; ${alreadyHad} were already in your list.`;
         } else if (parsed && typeof parsed === "object" && (Array.isArray(parsed.wikis) || Array.isArray(parsed.bookmarks))) {
-          const imported = (parsed.wikis || []).filter((w) => w?.id && w?.api);
+          const wikiRows = parsed.wikis || [];
+          const imported = wikiRows.filter((w) => w && typeof w === "object" && w.id && w.api);
           await updateWikis((cur) => {
             const ids = new Set(cur.map((x) => x.id));
             const merged = [...cur];
             for (const w of imported) if (!ids.has(w.id)) { ids.add(w.id); merged.push(w); added++; }
             return merged;
           });
-          total += (parsed.wikis || []).length;
+          total += imported.length;
+          const addressRows = wikiRows.filter((w) => typeof w === "string" || (w && typeof w === "object" && (w.address || w.url || w.input || w.host || w.domain)));
+          if (addressRows.length) {
+            const result = await importWikiInput(addressRows, (done, count) => { status.textContent = `Checking wiki ${done} of ${count}…`; });
+            added += result.added; alreadyHad += result.alreadyHad; failedItems.push(...result.failed); total += result.total;
+          }
         }
         if (Array.isArray(parsed?.bookmarks)) {
           const curB = await getBookmarks();
@@ -489,12 +509,12 @@ async function hub(view, wikis) {
           await kvSet("wikiBookmarks", mergedB.slice(0, 80));
           total += parsed.bookmarks.length;
         }
-        else if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && !asAddressList) {
+        else if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && !asAddressList && !Array.isArray(parsed.wikis) && !Array.isArray(parsed.bookmarks)) {
           throw new Error("JSON backup must contain a wikis or bookmarks array.");
-        } else if (parsed !== null && !asAddressList) {
+        } else if (parsed !== null && !asAddressList && !(parsed && typeof parsed === "object" && (Array.isArray(parsed.wikis) || Array.isArray(parsed.bookmarks)))) {
           throw new Error("Paste a JSON backup or a list of wiki addresses.");
         } else if (parsed === null) {
-          const result = await importWikiAddresses(importAddresses(raw), (done, count) => {
+          const result = await importWikiInput(raw, (done, count) => {
             status.textContent = `Checking wiki ${done} of ${count}…`;
           });
           added = result.added;
@@ -502,8 +522,8 @@ async function hub(view, wikis) {
           failedItems = result.failed;
           total = result.total;
           status.textContent = failedItems.length
-            ? `Finished ${total} wiki addresses. Added ${added}, already listed ${alreadyHad}, failed ${failedItems.length}.\n\n${failedItems.map((item) => `${item.address}: ${item.error}`).join("\n")}`
-            : `Finished ${total} wiki addresses. Added ${added}; ${alreadyHad} were already in your list.`;
+            ? `Finished ${total} input entries. Added ${added}, already listed ${alreadyHad}, failed ${failedItems.length}.\n\n${failedItems.map((item) => `${item.address}: ${item.error}`).join("\n")}`
+            : `Finished ${total} input entries. Added ${added}; ${alreadyHad} were already in your list.`;
         }
       } catch (error) {
         status.textContent = error.message || "Import failed.";
@@ -512,9 +532,9 @@ async function hub(view, wikis) {
       }
       if (failedItems.length) {
         button.disabled = false;
-        button.textContent = "Retry failed addresses";
+        button.textContent = "Fix and retry lines";
         $("#wk-io-txt", m.root).value = failedItems.map((item) => item.address).join("\n");
-        toast(`Added ${added}; ${failedItems.length} wiki ${failedItems.length === 1 ? "address needs" : "addresses need"} attention. Retry targets only failed addresses.`);
+        toast(`Added ${added}; ${failedItems.length} import ${failedItems.length === 1 ? "line needs" : "lines need"} attention. Retry targets only failed lines.`);
         return;
       }
       m.close();

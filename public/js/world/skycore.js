@@ -1,5 +1,5 @@
 // The Skyward Isles: floating archipelago data, map builder, constellations, chimes and sky goods.
-export const SW = 96, SH = 64, ST = 32;
+export const SW = 116, SH = 74, ST = 32;
 export const STILE = { sky: 0, cloud: 1, meadow: 2, plaza: 3, bridge: 4, ruin: 5, flower: 6, tree: 7 };
 
 export const SKY_ISLANDS = [
@@ -11,6 +11,20 @@ export const SKY_ISLANDS = [
   { id: "terrace", name: "The Aurora Terrace", cx: 48, cy: 52, rx: 10, ry: 8, base: STILE.plaza, accent: STILE.flower, c: "#a8ffd8" },
   { id: "kiteyard", name: "The Kite Yard", cx: 16, cy: 9, rx: 12, ry: 7, base: STILE.meadow, accent: STILE.flower, c: "#f4c8dd" },
   { id: "lanternloft", name: "The Lantern Loft", cx: 80, cy: 6, rx: 11, ry: 6, base: STILE.plaza, accent: STILE.flower, c: "#ffd9a0" },
+  { id: "clockcloud", name: "The Cloud-Clock Terrace", cx: 85, cy: 48, rx: 9, ry: 8, base: STILE.plaza, accent: STILE.flower, c: "#ffe0b0" },
+  { id: "blackwoodspire", name: "The Floating Belfry", cx: 41, cy: 33, rx: 7, ry: 6, base: STILE.ruin, accent: STILE.cloud, c: "#d4b8ff" },
+  { id: "cloudbakery", name: "The 2:00 A.M. Cloud Oven", cx: 102, cy: 24, rx: 10, ry: 7, base: STILE.meadow, accent: STILE.flower, c: "#ffc470" },
+  { id: "paperairway", name: "Origami Crane Roost", cx: 102, cy: 46, rx: 10, ry: 7, base: STILE.plaza, accent: STILE.cloud, c: "#ffe8b0" },
+  { id: "arcadecloud", name: "Last Light Nimbus", cx: 48, cy: 66, rx: 10, ry: 6, base: STILE.ruin, accent: STILE.plaza, c: "#5ee6ff" },
+  { id: "saltwindnest", name: "Saltwind Sky-Galley", cx: 102, cy: 62, rx: 9, ry: 6, base: STILE.meadow, accent: STILE.flower, c: "#7fd0ea" },
+  { id: "moonlitledge", name: "Moonlit Bazaar Terrace", cx: 21, cy: 64, rx: 9, ry: 6, base: STILE.plaza, accent: STILE.ruin, c: "#d68fff" },
+  { id: "raincistern", name: "Upper Cloud-Cistern", cx: 96, cy: 10, rx: 9, ry: 6, base: STILE.cloud, accent: STILE.plaza, c: "#92c8ff" },
+  { id: "foxgloveshoal", name: "Foxglove Channel Isle", cx: 66, cy: 65, rx: 9, ry: 6, base: STILE.meadow, accent: STILE.flower, c: "#d992ff" },
+  { id: "hollowchimereef", name: "Hollow Chime Spire", cx: 81, cy: 65, rx: 9, ry: 6, base: STILE.plaza, accent: STILE.cloud, c: "#ffd878" },
+  { id: "papermoonroost", name: "Paper Moon Sanctuary", cx: 65, cy: 9, rx: 9, ry: 6, base: STILE.cloud, accent: STILE.plaza, c: "#92d8ff" },
+  { id: "saltlantern_sky", name: "Salt Lantern Cloud-Stage", cx: 32, cy: 22, rx: 8, ry: 6, base: STILE.plaza, accent: STILE.flower, c: "#ffe8b0" },
+  { id: "tealine_sky", name: "Mountain Tea Cloud-Siding", cx: 88, cy: 24, rx: 8, ry: 6, base: STILE.meadow, accent: STILE.cloud, c: "#b8ffd4" },
+  { id: "moonrepair_sky", name: "Moon Repair Cloud-Loft", cx: 56, cy: 30, rx: 8, ry: 6, base: STILE.cloud, accent: STILE.plaza, c: "#dfefff" },
 ];
 
 export const SKY_SPAWN = [22, 34];
@@ -26,6 +40,20 @@ export const SKY_BUILDINGS = [
   { id: "kiteworks", x: 10, y: 4, w: 6, h: 4, roof: "#b8586e", name: "The Kite Works" },
   { id: "windwatch", x: 17, y: 4, w: 6, h: 4, roof: "#4a7a9a", name: "Wind-Reader's Watch" },
   { id: "lanternarchive", x: 78, y: 2, w: 6, h: 4, roof: "#b8863a", name: "The Lantern Archive" },
+  { id: "cloudclockhall", x: 82, y: 42, w: 6, h: 4, roof: "#c9963a", name: "Cloud-Clock Hall" },
+  { id: "floatingbelfry", x: 38, y: 28, w: 6, h: 4, roof: "#5b4894", name: "The Floating Belfry" },
+  { id: "skyoven", x: 99, y: 18, w: 6, h: 4, roof: "#c97a2c", name: "Cloud Bakery Loft" },
+  { id: "skyroost", x: 99, y: 40, w: 6, h: 4, roof: "#3a6ea5", name: "Paper Crane Rookery" },
+  { id: "skyarcade", x: 45, y: 61, w: 6, h: 4, roof: "#5a2468", name: "Nimbus Cabinet Hall" },
+  { id: "skybistro", x: 98, y: 57, w: 6, h: 4, roof: "#2f6874", name: "Saltwind Sky-Bistro" },
+  { id: "moonstall", x: 18, y: 59, w: 6, h: 4, roof: "#522866", name: "Moonlit Terrace Stall" },
+  { id: "raindome", x: 93, y: 5, w: 6, h: 4, roof: "#2b4560", name: "Upper Cloud-Cistern" },
+  { id: "foxglovedock", x: 63, y: 60, w: 6, h: 4, roof: "#4b305c", name: "Foxglove Sky-Pier" },
+  { id: "chimespire", x: 78, y: 60, w: 6, h: 4, roof: "#664d24", name: "Cloud Chime Belfry" },
+  { id: "papermoonloft", x: 62, y: 4, w: 6, h: 4, roof: "#2c5070", name: "Origami Moon Loft" },
+  { id: "saltlanternloft", x: 29, y: 17, w: 6, h: 4, roof: "#5a2838", name: "Salt Lantern Sky-Stage" },
+  { id: "tealinelost", x: 85, y: 19, w: 6, h: 4, roof: "#345646", name: "Kettle Cloud Station" },
+  { id: "moonrepairloft", x: 53, y: 25, w: 6, h: 4, roof: "#2f406a", name: "Moon Repair Cloud-Loft" },
 ];
 
 const L = (c, a, st, sk, h, f) => ({ c, a, st, sk, h, e: "#222", f });
@@ -118,6 +146,118 @@ export const SKY_NPCS = [
       "Fish off the east rail where the lantern glow pools. The Ember Mothfish bites only under its own light.",
     ],
   },
+  {
+    id: "clocksmith_sky", key: "Clocksmith", name: "Clocksmith Taro", x: 85, y: 48,
+    look: L("#c79a2e", "#fff1c8", 5, 2, "#8a867c", "coat"),
+    lines: [
+      "Every Brass Clock-Wheel up here runs three seconds slow—just like Brask down in the valley.",
+      "Collect 20 Star-Shards across the islands to ring the Cloud-Clock Bell.",
+    ],
+  },
+  {
+    id: "belfry_ringer", key: "Belfry Ringer", name: "Belfry Ringer Sol", x: 41, y: 34,
+    look: L("#4a3678", "#d8b4ff", 4, 1, "#2a2020", "robe"),
+    lines: [
+      "A stray wing of Blackwood's Bell Tower floated right out above Galeharbor during finals week.",
+      "Chart The Blackwood Belfry constellation to awaken our Floating Belfry Bell.",
+    ],
+  },
+  {
+    id: "sky_baker", key: "Sky Baker", name: "Cloud-Baker Pippa", x: 102, y: 25,
+    look: L("#c97a2c", "#fff0d0", 4, 1, "#e8e8e8", "apron"),
+    lines: [
+      "At this altitude, midnight sourdough rises faster than rainclouds.",
+      "Catch 6 Sky Fish to ring the Cloud Oven Bell!",
+    ],
+  },
+  {
+    id: "crane_post", key: "Crane Master", name: "Crane-Keeper Haru", x: 102, y: 47,
+    look: L("#3a6ea5", "#ffe8b0", 5, 2, "#2a1820", "uniform"),
+    lines: [
+      "Every paper dragon escaping Paper Dragon Post circles our eastern thermals.",
+      "Chart 7 Constellations at Astrid's Telescope to ring the Crane Roost Bell!",
+    ],
+  },
+  {
+    id: "nimbus_tech", key: "Nimbus Tech", name: "Nimbus Operator Kay", x: 48, y: 66,
+    look: L("#5a2468", "#5ee6ff", 3, 1, "#1a1820", "coat"),
+    lines: [
+      "Cabinet Zero bounced one stray phosphor wave straight onto the southern rim.",
+      "Bring 25 Star-Shards to chime the Nimbus Bell!",
+    ],
+  },
+  {
+    id: "sky_linnet", key: "Linnet", name: "Sky-Chef Linnet", x: 101, y: 63,
+    look: L("#2f6874", "#ffefc4", 4, 2, "#2a1e18", "apron"),
+    lines: [
+      "Warm kelp broth boils at half atmospheric pressure up here on Saltwind Galley.",
+      "Chart The Saltwind Buoy constellation to chime the Sky-Galley Bell!",
+    ],
+  },
+  {
+    id: "moon_yael", key: "Yael", name: "Bazaar-Master Yael", x: 21, y: 65,
+    look: L("#522866", "#ffe39a", 5, 2, "#1d1824", "robe"),
+    lines: [
+      "Lost mittens and borrowed shooting stars trade briskly at midnight across Moonlit Terrace.",
+      "Collect 28 Star-Shards to chime the Moonlit Bazaar Bell!",
+    ],
+  },
+  {
+    id: "rain_verasky", key: "Vera-Rain", name: "Cloud-Curator Vera", x: 96, y: 11,
+    look: L("#284a68", "#dff4ff", 4, 1, "#1f2a38", "coat"),
+    lines: [
+      "Every unfiled April shower condenses neatly into cisterns above Paper Dragon Post.",
+      "Catch 8 Sky Fish to awaken the Upper Cistern Bell!",
+    ],
+  },
+  {
+    id: "sky_soren_fox", key: "Soren-Sky", name: "Sky-Ferryman Soren", x: 66, y: 66,
+    look: L("#4a2d5e", "#f6d8ff", 4, 2, "#262030", "coat"),
+    lines: [
+      "Purple foxgloves drift across these high cloud-channels whenever evening rain nears Hollow Pine.",
+      "Chart The Foxglove Oar constellation to chime the Foxglove Isle Bell!",
+    ],
+  },
+  {
+    id: "sky_orin_chime", key: "Orin-Sky", name: "Cloud-Tuner Orin", x: 81, y: 66,
+    look: L("#6b4e22", "#ffe6a6", 5, 2, "#2a241e", "robe"),
+    lines: [
+      "Seven tuned cedar bells answer cleanly across the southern thermals.",
+      "Collect 32 Star-Shards to awaken the Hollow Chime Spire Bell!",
+    ],
+  },
+  {
+    id: "sky_lio_moon", key: "Lio-Sky", name: "Sky-Diver Lio", x: 65, y: 10,
+    look: L("#285074", "#d8f4ff", 4, 2, "#182436", "coat"),
+    lines: [
+      "Waxed paper lanterns drift peacefully between our northern reefs.",
+      "Catch 10 Sky Fish to wake the Paper Moon Sanctuary Bell!",
+    ],
+  },
+  {
+    id: "sky_mae_slt", key: "Mae-Sky", name: "Sky-Usher Mae", x: 32, y: 23,
+    look: L("#364666", "#ffe8b0", 4, 2, "#1d2638", "coat"),
+    lines: [
+      "Salt lanterns glow gold whenever cloud-tides wash below our balcony.",
+      "Chart The Salt Stage constellation to ring the Salt Lantern Cloud-Stage Bell!",
+    ],
+  },
+  {
+    id: "sky_hana_mtl", key: "Hana-Sky", name: "Sky-Stationmistress Hana", x: 88, y: 25,
+    look: L("#385446", "#f4ffe8", 4, 2, "#2a2016", "coat"),
+    lines: [
+      "Hot oolong steam marks flag stops between cirrus ridges.",
+      "Collect 36 Star-Shards to chime the Mountain Tea Cloud-Siding Bell!",
+    ],
+  },
+  {
+    id: "sky_maren_mrc", key: "Maren-Sky", name: "Cloud-Seamster Maren", x: 56, y: 31,
+    look: L("#2f3e66", "#dfefff", 4, 2, "#1d2238", "robe"),
+    lines: [
+      "Every frayed crescent rim mends neatest high above the frost line.",
+      "Catch 12 Sky Fish to awaken the Moon Repair Cloud-Loft Bell!",
+    ],
+  },
 ];
 
 export const SKY_BELLS = [
@@ -129,6 +269,20 @@ export const SKY_BELLS = [
   { id: "aurora_bell", name: "Aurora Bell", island: "terrace", x: 53, y: 50, who: "lyra_sky", need: "5 Constellations", check: (st) => Object.keys(st.stars || {}).length >= 5, desc: "Chart 5 constellations at Astrid's Telescope." },
   { id: "kiteyard", name: "Kite Yard Bell", island: "kiteyard", x: 26, y: 11, who: "sela", need: "Paper Kitefish", check: (st) => !!st.fish?.paperkite, desc: "Catch the Paper Kitefish where the kites dip, off the yard's east edge." },
   { id: "lanternloft", name: "Lantern Loft Bell", island: "lanternloft", x: 87, y: 7, who: "mirabel", need: "The Paper Lantern Charted", check: (st) => !!st.stars?.lantern, desc: "Chart The Paper Lantern constellation at Astrid's Telescope." },
+  { id: "clockcloud", name: "Cloud-Clock Bell", island: "clockcloud", x: 89, y: 46, who: "clocksmith_sky", need: "20 Star-Shards", check: (st) => (st.shards || 0) >= 20, desc: "Gather 20 Star-Shards across the Skyward Isles." },
+  { id: "blackwoodspire", name: "Floating Belfry Bell", island: "blackwoodspire", x: 44, y: 33, who: "belfry_ringer", need: "The Blackwood Belfry Charted", check: (st) => !!st.stars?.belfry, desc: "Chart The Blackwood Belfry constellation at Astrid's Telescope." },
+  { id: "cloudbakery", name: "Cloud Oven Bell", island: "cloudbakery", x: 106, y: 24, who: "sky_baker", need: "6 Sky Fish", check: (st) => (st.caught || 0) >= 6, desc: "Catch 6 Sky Fish from any cloud edge." },
+  { id: "paperairway", name: "Crane Roost Bell", island: "paperairway", x: 106, y: 46, who: "crane_post", need: "7 Constellations", check: (st) => Object.keys(st.stars || {}).length >= 7, desc: "Chart 7 constellations at Astrid's Telescope." },
+  { id: "arcadecloud", name: "Nimbus Bell", island: "arcadecloud", x: 52, y: 66, who: "nimbus_tech", need: "25 Star-Shards", check: (st) => (st.shards || 0) >= 25, desc: "Gather 25 Star-Shards across the Skyward Isles." },
+  { id: "saltwindnest", name: "Sky-Galley Bell", island: "saltwindnest", x: 107, y: 62, who: "sky_linnet", need: "The Saltwind Buoy Charted", check: (st) => !!st.stars?.saltwindbuoy, desc: "Chart The Saltwind Buoy constellation at Astrid's Telescope." },
+  { id: "moonlitledge", name: "Moonlit Terrace Bell", island: "moonlitledge", x: 26, y: 64, who: "moon_yael", need: "28 Star-Shards", check: (st) => (st.shards || 0) >= 28, desc: "Gather 28 Star-Shards across the Skyward Isles." },
+  { id: "raincistern", name: "Upper Cistern Bell", island: "raincistern", x: 101, y: 10, who: "rain_verasky", need: "8 Sky Fish", check: (st) => (st.caught || 0) >= 8, desc: "Catch 8 Sky Fish from any cloud bank." },
+  { id: "foxgloveshoal", name: "Foxglove Isle Bell", island: "foxgloveshoal", x: 61, y: 65, who: "sky_soren_fox", need: "The Foxglove Oar Charted", check: (st) => !!st.stars?.foxgloveoar, desc: "Chart The Foxglove Oar constellation at Astrid's Telescope." },
+  { id: "hollowchimereef", name: "Hollow Chime Cloud Bell", island: "hollowchimereef", x: 86, y: 65, who: "sky_orin_chime", need: "32 Star-Shards", check: (st) => (st.shards || 0) >= 32, desc: "Gather 32 Star-Shards across the Skyward Isles." },
+  { id: "papermoonroost", name: "Paper Moon Sanctuary Bell", island: "papermoonroost", x: 60, y: 9, who: "sky_lio_moon", need: "10 Sky Fish", check: (st) => (st.caught || 0) >= 10, desc: "Catch 10 Sky Fish from any cloud ledge." },
+  { id: "saltlantern_sky", name: "Salt Lantern Sky Bell", island: "saltlantern_sky", x: 36, y: 22, who: "sky_mae_slt", need: "The Salt Stage Charted", check: (st) => !!st.stars?.saltstage, desc: "Chart The Salt Stage constellation at Astrid's Telescope." },
+  { id: "tealine_sky", name: "Mountain Tea Cloud Bell", island: "tealine_sky", x: 92, y: 24, who: "sky_hana_mtl", need: "36 Star-Shards", check: (st) => (st.shards || 0) >= 36, desc: "Gather 36 Star-Shards across the Skyward Isles." },
+  { id: "moonrepair_sky", name: "Moon Repair Sky Bell", island: "moonrepair_sky", x: 60, y: 30, who: "sky_maren_mrc", need: "12 Sky Fish", check: (st) => (st.caught || 0) >= 12, desc: "Catch 12 Sky Fish from any cloud ledge." },
 ];
 
 export const SKY_FISH = [
@@ -150,6 +304,34 @@ export const SKY_FISH = [
   ["galefox", "Gale-Tail Foxfish", 74, 0.04],
   ["solar_moth", "Solaris Mothfish", 84, 0.03],
   ["horizon_marlin", "Horizon Star-Marlin", 98, 0.02],
+  ["clockfish", "Brass-Gear Cloud-Fish", 52, 0.08],
+  ["belfry_moth", "Belfry Gargoyle Moth", 66, 0.05],
+  ["velvet_cometfish", "Velvet Comet-Trout", 78, 0.04],
+  ["thimble_minnow", "Silver Thimble Minnow", 44, 0.11],
+  ["yeast_minnow", "2 A.M. Cloud Minnow", 48, 0.10],
+  ["vellum_ray", "Origami Vellum-Ray", 64, 0.06],
+  ["neon_darter", "Phosphor Sky-Darter", 72, 0.05],
+  ["curtain_eel", "Stage-Silk Cloud-Eel", 86, 0.03],
+  ["nomad_kitefish", "Freeway Cloud-Glider", 92, 0.03],
+  ["hoa_swallow", "Cul-de-Sac Sky-Swallow", 60, 0.07],
+  ["saltwind_gull", "Saltwind Broth-Gull", 58, 0.07],
+  ["moonlit_mothray", "Bazaar Moon-Moth Ray", 70, 0.05],
+  ["cistern_minnow", "Silver Drizzle Minnow", 46, 0.11],
+  ["brasswing_dart", "Clockwork Brasswing Darter", 80, 0.04],
+  ["siren_cloudray", "Boardwalk Siren-Ray", 88, 0.03],
+  ["hinge_pike", "Second-Hinge Storm Pike", 96, 0.02],
+  ["foxglove_skyfish", "Foxglove Lavender Glider", 66, 0.06],
+  ["chime_cloudtrout", "Bronze-Bell Cloud Trout", 74, 0.05],
+  ["papermoon_darter", "Crescent Vellum Darter", 84, 0.04],
+  ["garden89_moth", "89.3 FM Sphinx-Mothfish", 90, 0.03],
+  ["smiler_sky_eel", "Floor 4.B Cloud-Eel", 98, 0.02],
+  ["corbenic_skyray", "Three-Moons Sky Manta", 112, 0.02],
+  ["saltstage_minnow", "Salt-Footlight Minnow", 62, 0.07],
+  ["tealine_glider", "Oolong Cloud-Glider", 74, 0.05],
+  ["moonneedle_ray", "Silver Thimble Ray", 86, 0.04],
+  ["sashavelvette_koi", "Velvet Annex Sky-Koi", 94, 0.03],
+  ["twelvebell_skychar", "Twelve-Bell Cirrus Char", 106, 0.02],
+  ["solstice_skywhale", "Solstice Crown Whale", 128, 0.02],
 ];
 
 export const CONSTELLATIONS = [
@@ -165,6 +347,20 @@ export const CONSTELLATIONS = [
   { id: "hourglass", name: "The Hourglass", pts: [[-32, -44], [32, -44], [0, 0], [-32, 44], [32, 44]] },
   { id: "biscuit", name: "The Eight-Legged Hound", pts: [[-36, 12], [-20, -16], [18, -16], [36, 12], [-28, 38], [-12, 38], [12, 38], [28, 38]] },
   { id: "sovereign", name: "The Elysian Schooner", pts: [[0, -52], [24, -18], [-24, -18], [-38, 18], [38, 18], [0, 34]] },
+  { id: "belfry", name: "The Blackwood Belfry", pts: [[0, -56], [-20, -18], [20, -18], [-24, 28], [24, 28], [0, 12]] },
+  { id: "velvetcomet", name: "The Velvet Comet", pts: [[-48, -22], [-18, -10], [12, 0], [42, 18], [16, -24], [38, -6]] },
+  { id: "bakeryloaf", name: "The 2:00 A.M. Crescent", pts: [[-36, 12], [-18, -24], [18, -24], [36, 12], [0, 32]] },
+  { id: "origamidragon", name: "The Paper Dragon", pts: [[-52, 0], [-18, -28], [0, -6], [24, -32], [52, 0], [0, 34]] },
+  { id: "cabinetzero", name: "Cabinet Zero", pts: [[-22, -44], [22, -44], [22, 44], [-22, 44], [0, -10]] },
+  { id: "saltwindbuoy", name: "The Saltwind Buoy", pts: [[0, -52], [-20, -14], [20, -14], [0, 18], [-32, 36], [32, 36]] },
+  { id: "moonlitscales", name: "Moonlit Scales", pts: [[0, -44], [0, 28], [-38, -16], [38, -16], [-38, 12], [38, 12]] },
+  { id: "brasswingbird", name: "The Brasswing", pts: [[-54, -18], [-22, -4], [0, -34], [22, -4], [54, -18], [0, 36]] },
+  { id: "foxgloveoar", name: "The Foxglove Oar", pts: [[-48, -14], [-18, 0], [18, 0], [48, 14], [12, -28], [-12, 28]] },
+  { id: "hollowbell_star", name: "The Ridge Chime", pts: [[0, -54], [-22, -16], [22, -16], [-30, 22], [30, 22], [0, 42]] },
+  { id: "spiralcrown", name: "The Infinite Spiral", pts: [[0, -50], [26, -30], [20, 6], [-18, 22], [-34, -12], [0, 46]] },
+  { id: "saltstage", name: "The Salt Stage", pts: [[-44, 18], [-22, -24], [0, -8], [22, -24], [44, 18], [0, 34]] },
+  { id: "kettlepass", name: "The Kettle Switchback", pts: [[-50, -14], [-20, 12], [10, -14], [40, 12], [16, 34]] },
+  { id: "moonthimble", name: "The Silver Thimble", pts: [[-18, -42], [18, -42], [26, 22], [-26, 22], [0, 44]] },
 ];
 
 export const SKY_GOODS = [
@@ -249,6 +445,24 @@ export function buildSkyMap() {
   bridge([34, 52], [50, 50]);
   bridge([17, 23], [14, 14]);
   bridge([74, 16], [78, 10]);
+  bridge([74, 48], [78, 48]);
+  bridge([34, 32], [36, 33]);
+  bridge([85, 24], [94, 24]);
+  bridge([92, 48], [94, 46]);
+  bridge([41, 56], [41, 65]);
+  bridge([105, 48], [105, 62]);
+  bridge([22, 52], [22, 58]);
+  bridge([29, 65], [39, 65]);
+  bridge([85, 8], [89, 10]);
+  bridge([98, 15], [98, 18]);
+  bridge([55, 65], [60, 65]);
+  bridge([72, 65], [76, 65]);
+  bridge([81, 53], [81, 59]);
+  bridge([71, 8], [75, 8]);
+  bridge([54, 13], [59, 11]);
+  bridge([26, 26], [30, 23]);
+  bridge([80, 24], [84, 24]);
+  bridge([50, 19], [54, 27]);
 
   // Dock pier on west edge of Galeharbor
   for (let x = SKY_DOCK[0] - 2; x <= SKY_DOCK[0] + 4; x++) {

@@ -12,7 +12,7 @@ import { PET_TRAITS, petVariantName, petVariantOdds } from "../xmas/variants.js"
 import { applyXmas } from "../xmas/fx.js";
 
 const SIGNATURE_BEHAVIOURS = { ...REPTILE_BEHAVIOURS, ...BIRD_BEHAVIOURS, ...HOUSE_BEHAVIOURS };
-const TABS = [["hub", "Winterfest"], ["advent", "Advent"], ["quests", "Quests"], ["pets", "Pets"], ["monitors", "Reptile House"], ["birds", "Bird House"], ["houses", "Pet Row"], ["well", "Wishing Well"], ["shop", "Shop"], ["tree", "Tree"], ["snowman", "Snowman"], ["catch", "Snow Catch"], ["frostbound", "Frostbound"], ["arcade", "Arcade"], ["workshop", "Workshop"], ["pass", "Winter Pass"]];
+const TABS = [["hub", "Winterfest"], ["advent", "Advent"], ["newyear", "Twelfth Night"], ["quests", "Quests"], ["pets", "Pets"], ["monitors", "Reptile House"], ["birds", "Bird House"], ["houses", "Pet Row"], ["well", "Wishing Well"], ["shop", "Shop"], ["tree", "Tree"], ["snowman", "Snowman"], ["post", "Post Office"], ["carols", "Carol Jukebox"], ["globes", "Snowglobes"], ["bakery", "Cookie Kitchen"], ["rink", "Ice Rink"], ["aurora", "Observatory"], ["exchange", "Gift Exchange"], ["parade", "Pet Parade"], ["bingo", "Bingo"], ["chronicle", "Chronicle"], ["almanac", "Almanac"], ["catch", "Snow Catch"], ["frostbound", "Frostbound"], ["arcade", "Arcade"], ["workshop", "Workshop"], ["pass", "Winter Pass"]];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const bells = (n) => `<span class="xm-b">${bellIcon(15)}${Number(n).toLocaleString()}</span>`;
 const ping = (n) => document.dispatchEvent(new Event("kitsune:" + n));
@@ -33,7 +33,7 @@ export async function render(view, _n, params = [], opts = {}) {
   const confetti = () => { if (calm()) return; const box = $("#xm-burst", view); if (!box) return; box.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${50 + (Math.random() - .5) * 60}%;--x:${(Math.random() - .5) * 340}px;--y:${-120 - Math.random() * 240}px;background:${["#e0343e", "#ffd27a", "#3fae6a", "#fff", "#6cc8ff"][i % 5]}"></i>`).join(""); setTimeout(() => { if (box.isConnected) box.innerHTML = ""; }, 1300); };
 
   function hub() {
-    const q = X.todaysQuests(), done = q.filter((x) => x.claimed).length, p = X.activePet(), tiles = [["advent", "Advent calendar", `Door ${Math.min(25, s.advent + (X.adventReady() ? 1 : 0))} of 25${X.adventReady() ? " is ready" : ""}`], ["quests", "Quests", `${done} of ${q.length} done today`], ["pets", "Pets", `${Object.keys(s.pets).length} of ${SPECIES.length} found${s.eggs.length ? `, ${s.eggs.length} in the nest` : ""}`], ["monitors", "Sunscale Reptile House", "63 reptiles, exact odds & walkable conservatory"], ["birds", "Dawn Aviary Bird House", `${BIRD_IDS.filter((id) => s.pets[id]).length} of ${BIRD_IDS.length} birds, Nest Pods & Dawn Chorus`], ["houses", "Pet Row", `${HOUSES.length} more pet shops: ${HOUSES.reduce((n, h) => n + h.ids.filter((id) => s.pets[id]).length, 0)} of ${HOUSES.reduce((n, h) => n + h.ids.length, 0)} friends found`], ["well", "Wishing Well", `${s.wishes} wishes made`], ["shop", "Shop", "Themes, cursors, eggs, treats"], ["tree", "Your tree", `${Object.keys(s.tree).length} of ${TREE_SLOTS.length} ornaments`], ["snowman", "Snowman Studio", s.snowmanCfg?.name ? `Named ${s.snowmanCfg.name}` : "Build your snowman"], ["catch", "Snow Catch", `${Math.max(0, 5 - s.plays)} rewarded plays left`], ["frostbound", "Frostbound", "9-act roguelike campaign"], ["arcade", "Arcade", "36 minigames"], ["workshop", "Santa's Workshop", "Build toys, fill orders"], ["pass", "Winter Pass", "180 free tiers"]];
+    const q = X.todaysQuests(), done = q.filter((x) => x.claimed).length, p = X.activePet(), tiles = [["advent", "Advent calendar", `Door ${Math.min(25, s.advent + (X.adventReady() ? 1 : 0))} of 25${X.adventReady() ? " is ready" : ""}`], ["newyear", "Twelfth Night", `Door ${Math.min(12, (s.nyDoors || 0) + (X.nyReady() ? 1 : 0))} of 12${X.nyReady() ? " is ready" : ""}`], ["quests", "Quests", `${done} of ${q.length} done today`], ["pets", "Pets", `${Object.keys(s.pets).length} of ${SPECIES.length} found${s.eggs.length ? `, ${s.eggs.length} in the nest` : ""}`], ["monitors", "Sunscale Reptile House", "63 reptiles, exact odds & walkable conservatory"], ["birds", "Dawn Aviary Bird House", `${BIRD_IDS.filter((id) => s.pets[id]).length} of ${BIRD_IDS.length} birds, Nest Pods & Dawn Chorus`], ["houses", "Pet Row", `${HOUSES.length} more pet shops: ${HOUSES.reduce((n, h) => n + h.ids.filter((id) => s.pets[id]).length, 0)} of ${HOUSES.reduce((n, h) => n + h.ids.length, 0)} friends found`], ["well", "Wishing Well", `${s.wishes} wishes made`], ["shop", "Shop", "Themes, cursors, eggs, treats"], ["tree", "Your tree", `${Object.keys(s.tree).length} of ${TREE_SLOTS.length} ornaments`], ["snowman", "Snowman Studio", s.snowmanCfg?.name ? `Named ${s.snowmanCfg.name}` : "Build your snowman"], ["post", "Post Office", X.postReady() ? "Ready to send a postcard" : `${(s.postcards || []).length} sent`], ["carols", "Carol Jukebox", X.carolReady() ? "Daily carol reward ready" : "4 carols & bell choir"], ["globes", "Snowglobes", `${(s.globes || ["hollowpine"]).length} of 10 collected`], ["bakery", "Cookie Kitchen", X.bakeReady() ? "Oven is warm today" : `${s.baked || 0} batches baked`], ["rink", "Ice Rink", X.rinkReady() ? "Fresh ice ready" : `${s.skates || 0} routines skated`], ["aurora", "Observatory", `${(s.stars || []).length} of 8 constellations`], ["exchange", "Gift Exchange", X.exchangeReady() ? "Mystery swap ready" : `${s.exchanges || 0} gifts traded`], ["parade", "Pet Parade", X.paradeReady() ? "Parade ready today" : `${s.parades || 0} parades marched`], ["bingo", "Winterfest Bingo", "4×4 card with Snowbell lines"], ["chronicle", "Winterfest Chronicle", `${Object.keys(s.chClaimed || {}).length} of 10 chapters read`], ["almanac", "Winterfest Almanac", "Your season progress & records"], ["catch", "Snow Catch", `${Math.max(0, 5 - s.plays)} rewarded plays left`], ["frostbound", "Frostbound", "16-act roguelike campaign"], ["arcade", "Arcade", "68 minigames"], ["workshop", "Santa's Workshop", "Build toys, fill orders"], ["pass", "Winter Pass", "600 free tiers"]];
     const yest = new Date(); yest.setDate(yest.getDate() - 1);
     const nextDay = s.lastGift === today(yest) ? s.streak + 1 : 1;
     b.innerHTML = `${X.isSeason() && s.opts.on ? `<article class="xm-card xm-villagecard"><div><h2>Winterfest Village</h2><p class="muted">The arcade, workshop, well, shop, advent house and pet lodge are real places on the east side of Hollow Pine. Bracken the reindeer is waiting there too.</p><a class="btn btn-accent" href="#world/village">Walk to the village</a></div></article>` : ""}<div class="xm-hubtop"><article class="xm-card xm-gift"><div class="xm-giftart">${giftSvg()}</div><div><h2>Daily gift</h2><p class="muted">${X.giftReady() ? `Day ${nextDay}. Come back every day and it grows.` : `Collected. Your streak is ${s.streak} ${s.streak === 1 ? "day" : "days"}.`}</p><button class="btn btn-accent" type="button" id="xm-gift" ${X.giftReady() && X.isSeason() ? "" : "disabled"}>${X.giftReady() ? "Open today's gift" : "Back tomorrow"}</button></div></article>
@@ -150,6 +150,202 @@ export async function render(view, _n, params = [], opts = {}) {
     $$("[data-smb]", b).forEach((x) => (x.onclick = () => { cfg.bg = x.dataset.smb; X.save(); ping("choice"); snowman(); }));
     $("#sm-cheer", b).onclick = async () => { if (X.admireSnowman()) { const M = await import("../xmas/more.js"); M.addMats("frost", 2); toast(`${cfg.name} cheered! +15 Snowbells & +2 Frost shards`); ping("done"); confetti(); snowman(); } };
   }
+  function post() {
+    const PALS = [["Bracken", "Thank you for the warm note! The sleigh bells sound extra bright tonight."], ["Juniper the elf", "Got your postcard at the workshop! Sending back a handful of pine shavings and stardust."], ["Pip", "I pinned your card right above the cocoa kettle. Stay cozy!"], ["Tansy", "What a lovely Winterfest letter! Here's a little something for your craft bench."], ["Nutmeg", "The snowdrifts are deep, but your postcard arrived right on time!"]];
+    const log = s.postcards || [];
+    b.innerHTML = `<div class="xm-card" style="display:grid;gap:10px"><div><h2 style="margin-top:0">Winterfest Post Office</h2><p class="muted">Send one Winterfest postcard a day to a Hollow Pine friend for <b>+15 Snowbells</b> and <b>+2 Workshop materials</b>.</p></div><form id="xp-form" style="display:grid;gap:8px;max-width:460px"><label>To <select class="field" id="xp-to">${PALS.map(([n]) => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select></label><label>Message <input class="field" id="xp-msg" maxlength="140" placeholder="Happy Winterfest from Hollow Pine!"></label><div><button class="btn btn-accent" type="submit" ${X.postReady() ? "" : "disabled"}>${X.postReady() ? "Send postcard (+15 Snowbells, +2 mats)" : "Sent today — back tomorrow"}</button></div></form><p id="xp-res" class="xm-res" aria-live="polite"></p></div>${log.length ? `<h3 class="h3" style="margin-top:16px">Sent postcards (${log.length})</h3><ul class="xm-jar">${log.map((c) => `<li><strong>To ${esc(c.to)}:</strong> ${esc(c.msg)} <small class="muted">${esc(c.at)}</small></li>`).join("")}</ul>` : ""}`;
+    $("#xp-form", b).onsubmit = async (e) => {
+      e.preventDefault();
+      const to = $("#xp-to", b).value, msg = $("#xp-msg", b).value;
+      if (!X.sendPostcard(to, msg)) return;
+      const M = await import("../xmas/more.js");
+      const mats = Object.keys(M.MATS), mk = mats[Math.floor(Math.random() * mats.length)];
+      M.addMats(mk, 2);
+      const reply = PALS.find(([n]) => n === to)?.[1] || "Happy Winterfest!";
+      ping("done"); confetti(); post();
+      const res = $("#xp-res", b); if (res) res.textContent = `${to} replied: "${reply}" (+15 Snowbells, +2 ${M.MATS[mk][0]})`;
+    };
+  }
+  function carols() {
+    const SONGS = [
+      ["jingle", "Jingle Bells", [[659, .2], [659, .2], [659, .4], [659, .2], [659, .2], [659, .4], [659, .2], [784, .2], [523, .2], [587, .2], [659, .6]]],
+      ["deck", "Deck the Halls", [[784, .3], [698, .15], [659, .25], [587, .25], [523, .25], [587, .25], [659, .25], [523, .25], [587, .15], [659, .15], [698, .15], [587, .15], [659, .3], [587, .15], [523, .3]]],
+      ["silent", "Silent Night", [[392, .4], [440, .2], [392, .3], [330, .6], [392, .4], [440, .2], [392, .3], [330, .6]]],
+      ["wish", "We Wish You a Merry Christmas", [[392, .25], [523, .25], [523, .15], [587, .15], [523, .15], [494, .15], [440, .25], [440, .25], [440, .25], [587, .25], [587, .15], [659, .15], [587, .15], [523, .15], [494, .25], [392, .25]]],
+    ];
+    const BELLS = [["C5", 523], ["D5", 587], ["E5", 659], ["G5", 784], ["A5", 880]];
+    let timers = [], ctx = null;
+    const stopAll = () => { timers.forEach(clearTimeout); timers = []; };
+    off.push(stopAll);
+    const note = (f, d = .25) => { try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.07, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + d + .08); o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d + .1); } catch {} };
+    b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">Carol Jukebox &amp; Bell Choir</h2><p class="muted">Play a festive tune or ring the sleigh bells yourself. Playing a carol once a day grants <b>+15 Snowbells</b> and <b>+10 pet joy</b>.</p></div><div class="chips">${SONGS.map(([id, name]) => `<button type="button" class="btn btn-sm btn-accent" data-song="${id}">♪ ${esc(name)}</button>`).join("")}<button type="button" class="btn btn-sm" id="xc-stop">Stop</button></div><div><p class="hint" style="margin:0 0 6px">Bell Choir</p><div class="chips">${BELLS.map(([lbl, f]) => `<button type="button" class="chip" data-bell="${f}">🔔 ${lbl}</button>`).join("")}</div></div><p id="xc-res" class="xm-res" aria-live="polite">${X.carolReady() ? "Daily carol reward is ready!" : "Played today's carol — ring freely for fun."}</p></div>`;
+    $$("[data-song]", b).forEach((btn) => (btn.onclick = () => {
+      stopAll();
+      const sng = SONGS.find(([id]) => id === btn.dataset.song);
+      if (!sng) return;
+      let t = 0;
+      for (const [f, d] of sng[2]) { timers.push(setTimeout(() => note(f, d), t * 1000)); t += d + .05; }
+      const got = X.playCarolReward();
+      const res = $("#xc-res", b);
+      if (got) { ping("done"); confetti(); if (res) res.textContent = `Playing ${sng[1]}! +15 Snowbells & +10 pet joy.`; }
+      else if (res) res.textContent = `Playing ${sng[1]}…`;
+    }));
+    $("#xc-stop", b).onclick = () => { stopAll(); const res = $("#xc-res", b); if (res) res.textContent = "Stopped."; };
+    $$("[data-bell]", b).forEach((btn) => (btn.onclick = () => note(+btn.dataset.bell, .35)));
+  }
+  function globes() {
+    const LIST = [
+      ["hollowpine", "Hollow Pine", "#162b54", "#3fae6a", "Cozy pine village under quiet snow."],
+      ["aurora", "Northern Lights", "#0a1632", "#5cf0c0", "Emerald and violet ribbons above the ridge."],
+      ["workshop", "Santa's Workshop", "#3a1a24", "#ffd84d", "Warm lantern light and clockwork toys."],
+      ["spire", "Frostbound Spire", "#10122c", "#9fe8ff", "Crystal tower at the edge of winter."],
+      ["kitsune", "Midwinter Fox", "#201438", "#ff9a3a", "Nine tails curled around a golden star."],
+      ["express", "Starlight Express", "#0e2240", "#e0343e", "A scarlet train crossing a snowy bridge."],
+      ["twelvebell", "Twelve-Bell Harbor", "#08121f", "#ffb54a", "Twelve bronze bells chiming above lanternboats."],
+      ["sugarplumcar", "Sugarplum Express", "#1b0b1c", "#ff7eb6", "Plush velvet dining car climbing through frosted pines."],
+      ["polararchive", "Polar Archive", "#0a101d", "#b58cff", "Wax-sealed ledgers stacked beside blue glaciers."],
+      ["solsticehall", "Solstice Crown Hall", "#140e06", "#ffd84d", "The ninth-star crown floating beneath the northern lights."],
+    ];
+    const owned = (s.globes ||= ["hollowpine"]), curId = owned.includes(s.activeGlobe) ? s.activeGlobe : owned[0];
+    const g = LIST.find((x) => x[0] === curId) || LIST[0];
+    const svg = `<svg viewBox="0 0 220 240" role="img" aria-label="${esc(g[1])} snowglobe" style="width:100%;max-width:240px"><circle cx="110" cy="100" r="88" fill="${g[2]}" stroke="#9fe8ff" stroke-width="5"/><path d="M54 150Q110 132 166 150A88 88 0 0 1 54 150Z" fill="#eef4fa"/><polygon points="110,48 144,126 76,126" fill="${g[3]}"/><circle cx="80" cy="64" r="3" fill="#fff"/><circle cx="138" cy="54" r="2.5" fill="#fff"/><circle cx="64" cy="100" r="2" fill="#fff"/><circle cx="152" cy="94" r="3" fill="#fff"/><circle cx="110" cy="38" r="4" fill="#ffd84d"/><rect x="56" y="182" width="108" height="32" rx="8" fill="#6a4528" stroke="#3a2415" stroke-width="3"/><text x="110" y="203" text-anchor="middle" fill="#ffe9b0" font-size="12" font-weight="800" font-family="system-ui">${esc(g[1])}</text></svg>`;
+    b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center">${svg}</div><div><h2 class="h3" style="margin-top:0">Snowglobe Archive</h2><p class="muted">${esc(g[4])} Shake your active snowglobe once a day for <b>+15 Snowbells</b> and <b>+1 Stardust</b>.</p><div style="margin-bottom:14px"><button class="btn btn-accent" type="button" id="xg-shake" ${X.globeReady() ? "" : "disabled"}>${X.globeReady() ? "Shake Snowglobe (+15 Snowbells, +1 Stardust)" : "Shaken today — back tomorrow"}</button></div><div class="xm-goods">${LIST.map(([id, name, bg, acc]) => { const has = owned.includes(id), on = id === curId; return `<article><div class="xm-art" style="border-radius:50%;background:${bg};border:3px solid ${acc}"></div><strong>${esc(name)}</strong>${has ? (on ? `<span class="pill">Displayed</span>` : `<button class="btn btn-sm" type="button" data-guse="${id}">Display</button>`) : `<button class="btn btn-sm btn-accent" type="button" data-gbuy="${id}" ${s.bells < 80 || !X.isSeason() ? "disabled" : ""}>${bellIcon(13)} 80</button>`}</article>`; }).join("")}</div></div></div>`;
+    $("#xg-shake", b).onclick = async () => { if (X.shakeGlobe()) { const M = await import("../xmas/more.js"); M.addMats("star", 1); toast("Shook the snowglobe! +15 Snowbells & +1 Stardust"); ping("done"); confetti(); globes(); } };
+    $$("[data-guse]", b).forEach((x) => (x.onclick = () => { s.activeGlobe = x.dataset.guse; X.save(); ping("choice"); globes(); }));
+    $$("[data-gbuy]", b).forEach((x) => (x.onclick = () => { if (X.buyGlobe(x.dataset.gbuy)) { toast("Snowglobe unlocked!"); ping("done"); confetti(); globes(); } }));
+  }
+  function bakery() {
+    const RECIPES = [
+      ["cookie", "Gingerbread Foxes", "#e8c078", "Bakes 2 × Sugar cookies + 15 Snowbells + 5 pet XP."],
+      ["cane", "Peppermint Swirls", "#e0343e", "Bakes 1 × Candy cane + 15 Snowbells + 5 pet XP."],
+      ["cocoa", "Midnight Cocoa", "#6a3f25", "Brews 1 × Hot cocoa + 15 Snowbells + 5 pet XP."],
+      ["cider", "Spiced Apple Tart", "#d97a28", "Bakes 1 × Spiced apple cider + 15 Snowbells + 5 pet XP."],
+      ["eggnog", "Nutmeg Eggnog Cup", "#f4deb4", "Brews 1 × Spiced eggnog + 15 Snowbells + 5 pet XP."],
+      ["startart", "Starlight Custard Tart", "#ffd84d", "Bakes 1 × Starlight tart + 15 Snowbells + 5 pet XP."],
+      ["aurorabun", "Aurora Cinnamon Roll", "#5cf0c0", "Bakes 1 × Aurora cinnamon bun + 15 Snowbells + 5 pet XP."],
+      ["solsticecake", "Solstice Yule Log", "#6a3a24", "Bakes 1 × Solstice yule log + 15 Snowbells + 5 pet XP."],
+    ];
+    b.innerHTML = `<div class="xm-card" style="display:grid;gap:10px"><div><h2 style="margin-top:0">Winterfest Cookie Kitchen</h2><p class="muted">Bake one warm batch a day for your pets. Total batches baked: <strong>${s.baked || 0}</strong>.</p></div><div class="xm-goods">${RECIPES.map(([k, name, col, desc]) => `<article><div class="xm-art xm-treat" style="background:${col}"></div><strong>${esc(name)}</strong><small class="muted">${esc(desc)}</small><button class="btn btn-sm btn-accent" type="button" data-bake="${k}" ${X.bakeReady() ? "" : "disabled"}>${X.bakeReady() ? "Bake batch" : "Baked today"}</button></article>`).join("")}</div><p id="xb-res" class="xm-res" aria-live="polite"></p></div>`;
+    $$("[data-bake]", b).forEach((btn) => (btn.onclick = () => {
+      const k = btn.dataset.bake, rec = RECIPES.find((r) => r[0] === k);
+      if (X.bakeBatch(k)) { ping("done"); confetti(); bakery(); const res = $("#xb-res", b); if (res) res.textContent = `Fresh out of the oven: ${rec?.[1] || k}!`; }
+    }));
+  }
+  function rink() {
+    const MOVES = [
+      ["spin", "Snowflake Spin", "#9fe8ff", "Graceful pirouette leaving a ring of frost."],
+      ["spiral", "Aurora Spiral", "#5cf0c0", "Sweeping figure-eight across the moonlit ice."],
+      ["axel", "Solstice Axel", "#ffd84d", "Crisp mid-air leap sparkling with stardust."],
+      ["leap", "Foxfire Leap", "#ff9a3a", "Playful dash with your companion beside you."],
+      ["twelvebellspin", "Twelve-Bell Twirl", "#ffb54a", "Syncopated footwork timed to the harbor clock."],
+      ["glacierwaltz", "Glacier Waltz", "#7fe8ff", "Wide sweeping arcs under crystal rafters."],
+      ["polararabesque", "Polar Arabesque", "#b58cff", "Poised balance held steady across fresh ice."],
+      ["midwinterfinale", "Midnight Solstice Finale", "#ffd84d", "Ninefold ribbon spiral beneath the northern lights."],
+    ];
+    const svg = `<svg viewBox="0 0 260 180" role="img" aria-label="Winterfest Ice Rink" style="width:100%;max-width:280px;border-radius:14px;background:linear-gradient(#12244a,#2b4e86)"><ellipse cx="130" cy="118" rx="112" ry="44" fill="#cfefff" stroke="#fff" stroke-width="4"/><path d="M56 116Q130 88 204 116Q130 144 56 116Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".75"/><circle cx="130" cy="108" r="10" fill="#e0343e"/><circle cx="130" cy="94" r="7" fill="#fff"/><circle cx="60" cy="34" r="2" fill="#fff"/><circle cx="200" cy="28" r="2.5" fill="#fff"/><circle cx="150" cy="48" r="1.5" fill="#fff"/></svg>`;
+    b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center">${svg}</div><div><h2 class="h3" style="margin-top:0">Winterfest Ice Rink</h2><p class="muted">Perform one figure-skating routine a day for <b>+20 Snowbells</b> and <b>+15 pet joy</b>. Routines skated: <strong>${s.skates || 0}</strong>.</p><div class="xm-goods">${MOVES.map(([id, name, col, desc]) => `<article><div class="xm-art" style="border-radius:50%;border:3px solid ${col};background:#12244a"></div><strong>${esc(name)}</strong><small class="muted">${esc(desc)}</small><button class="btn btn-sm btn-accent" type="button" data-skate="${id}" ${X.rinkReady() ? "" : "disabled"}>${X.rinkReady() ? "Perform routine" : "Skated today"}</button></article>`).join("")}</div><p id="xr-res" class="xm-res" aria-live="polite"></p></div></div>`;
+    $$("[data-skate]", b).forEach((btn) => (btn.onclick = () => {
+      const m = MOVES.find((x) => x[0] === btn.dataset.skate);
+      if (X.performSkate()) { ping("done"); confetti(); rink(); const res = $("#xr-res", b); if (res) res.textContent = `Performed ${m?.[1] || "routine"}! +20 Snowbells & +15 pet joy.`; }
+    }));
+  }
+  function aurora() {
+    const STARS = [
+      ["fox", "The Nine-Tailed Fox", "#ff9a3a", "Nine bright stars curving above Hollow Pine."],
+      ["sleigh", "The Silver Sleigh", "#9fe8ff", "Seven stars gliding across the northern horizon."],
+      ["crown", "The Evergreen Crown", "#ffd84d", "A golden circlet directly above the Wishing Well."],
+      ["dragon", "The Ice Dragon", "#5cf0c0", "Twin emerald stars shimmering inside the aurora."],
+      ["bell", "The Twelve Bells", "#ffb54a", "Twelve lantern-bright stars rung above the eastern bay."],
+      ["owl", "The Snow Owl", "#eef8ff", "Silent white wings arcing directly over the lodge chimney."],
+      ["stag", "The Crystal Stag", "#7fe8ff", "Antlers of pale blue fire crossing the zenith ridge."],
+      ["phoenix", "The Solstice Phoenix", "#ff7e67", "Warm ember tail feathers rising before dawn."],
+    ];
+    const seen = s.stars || [];
+    const svg = `<svg viewBox="0 0 260 180" role="img" aria-label="Aurora Observatory sky" style="width:100%;max-width:280px;border-radius:14px;background:linear-gradient(#060a1e,#162a58)"><path d="M0 90Q70 40 130 85T260 65L260 120Q190 140 130 110T0 125Z" fill="#5cf0c0" opacity=".22"/><polyline points="46,120 76,82 118,96 146,56 196,68 220,42" fill="none" stroke="#ffd84d" stroke-width="2" opacity=".75"/>${[[46, 120], [76, 82], [118, 96], [146, 56], [196, 68], [220, 42]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="4" fill="#fff"/>`).join("")}<circle cx="90" cy="34" r="2" fill="#fff"/><circle cx="170" cy="30" r="2" fill="#fff"/><circle cx="30" cy="54" r="1.5" fill="#fff"/></svg>`;
+    b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center">${svg}</div><div><h2 class="h3" style="margin-top:0">Aurora Observatory</h2><p class="muted">Spot one winter constellation a day through the brass telescope for <b>+20 Snowbells</b> and <b>+1 Stardust</b>.</p><div class="xm-goods">${STARS.map(([id, name, col, desc]) => `<article><div class="xm-art" style="border-radius:50%;background:#0a122a;border:3px solid ${col}"></div><strong>${esc(name)}${seen.includes(id) ? " ★" : ""}</strong><small class="muted">${esc(desc)}</small><button class="btn btn-sm btn-accent" type="button" data-star="${id}" ${X.auroraReady() ? "" : "disabled"}>${X.auroraReady() ? "Spot constellation" : "Logged today"}</button></article>`).join("")}</div><p id="xa-res" class="xm-res" aria-live="polite"></p></div></div>`;
+    $$("[data-star]", b).forEach((btn) => (btn.onclick = async () => {
+      if (X.logConstellation(btn.dataset.star)) {
+        const M = await import("../xmas/more.js"); M.addMats("star", 1);
+        ping("done"); confetti(); aurora();
+        const res = $("#xa-res", b); if (res) res.textContent = "Constellation logged! +20 Snowbells & +1 Stardust.";
+      }
+    }));
+  }
+  function exchange() {
+    const PALS = ["Bracken", "Pip", "Tansy", "Juniper the elf", "Nutmeg"];
+    b.innerHTML = `<div class="xm-card" style="display:grid;gap:10px"><div><h2 style="margin-top:0">Winterfest Gift Exchange</h2><p class="muted">Wrap a mystery parcel for <b>25 Snowbells</b> once a day and trade with a Hollow Pine friend for an egg, ornament, feast, or Snowbell pouch. Exchanges completed: <strong>${s.exchanges || 0}</strong>.</p></div><div class="chips">${PALS.map((n) => `<button type="button" class="btn btn-sm btn-accent" data-ex="${esc(n)}" ${X.exchangeReady() && s.bells >= 25 ? "" : "disabled"}>Trade with ${esc(n)} (25 Snowbells)</button>`).join("")}</div><p id="xe-res" class="xm-res" aria-live="polite">${X.exchangeReady() ? (s.bells < 25 ? "Need 25 Snowbells to wrap a parcel." : "Pick a friend to trade with today!") : "Exchanged today — back tomorrow!"}</p></div>`;
+    $$("[data-ex]", b).forEach((btn) => (btn.onclick = () => {
+      const got = X.wrapExchange();
+      if (got) { ping("done"); confetti(); exchange(); const res = $("#xe-res", b); if (res) res.textContent = `${btn.dataset.ex} gave you: ${got}!`; }
+    }));
+  }
+  function almanac() {
+    later(async () => {
+      const [{ more, passTier, PASS_MAX }, { GAMES }, { ACTS }] = await Promise.all([import("../xmas/more.js"), import("../xmas/games.js"), import("../xmas/frostcore.js")]);
+      if (!b.isConnected) return;
+      const m = more(), fb = m.fb || {}, bests = Object.entries(m.best || {}).sort((a, c) => c[1] - a[1]).slice(0, 6);
+      const rows = [
+        ["Snowbells Earned", (s.earned || 0).toLocaleString()],
+        ["Winter Pass Tier", `${passTier()} / ${PASS_MAX}`],
+        ["Pets Collected", `${Object.keys(s.pets).length} / ${SPECIES.length}`],
+        ["Advent Doors", `${s.advent} / 25`],
+        ["Tree Ornaments", `${Object.keys(s.tree).length} / ${TREE_SLOTS.length}`],
+        ["Snowglobes", `${(s.globes || ["hollowpine"]).length} / 10`],
+        ["Constellations", `${(s.stars || []).length} / 8`],
+        ["Frostbound", `${fb.wins || 0} wins · Best Act ${fb.bestAct || 0}/${ACTS.length}`],
+        ["Daily Streak", `${s.streak || 0} days`],
+        ["Batches Baked", `${s.baked || 0}`],
+        ["Routines Skated", `${s.skates || 0}`],
+        ["Gifts Exchanged", `${s.exchanges || 0}`],
+      ];
+      b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">Winterfest Almanac</h2><p class="muted">A snapshot of your entire Winterfest season across Hollow Pine.</p></div><div class="xm-tiles">${rows.map(([k, v]) => `<div class="xm-tile"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>`).join("")}</div>${bests.length ? `<h3 class="h3" style="margin:6px 0 0">Top Arcade High Scores</h3><ul class="xm-jar">${bests.map(([id, sc]) => `<li><strong>${esc(GAMES.find((g) => g.id === id)?.name || id)}:</strong> ${sc}</li>`).join("")}</ul>` : ""}</div>`;
+    });
+  }
+  function newyear() {
+    const opened = s.nyDoors || 0, wishes = s.nyWishes || [];
+    b.innerHTML = `<p class="muted">Twelve bonus winter doors leading up to January 6, plus a space for your New Year reading wishes.</p><div class="xm-advent">${Array.from({ length: 12 }, (_, i) => { const open = i < opened, next = i === opened && X.nyReady(); return `<button type="button" class="${open ? "open" : next ? "next" : ""}" ${next ? `id="xm-nydoor"` : "disabled"} aria-label="Twelfth Night Door ${i + 1}"><b>${i + 1}</b>${open ? `<small>Opened</small>` : ""}</button>`; }).join("")}</div><p id="xm-nyres" class="xm-res" aria-live="polite"></p><div class="xm-card" style="display:grid;gap:10px;margin-top:14px"><div><h3 class="h3" style="margin:0">New Year Reading Wishes</h3><p class="muted">Write a reading goal or wish for the new year (stored locally).</p></div><form id="xm-nyform" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xm-nyin" maxlength="120" placeholder="Finish 12 books this year..." style="flex:1;min-width:200px"><button class="btn btn-accent" type="submit">Add wish</button></form>${wishes.length ? `<ul class="xm-jar">${wishes.map((w) => `<li>${esc(w.t)} <small class="muted">${esc(w.at)}</small></li>`).join("")}</ul>` : ""}</div>`;
+    const d = $("#xm-nydoor", b); if (d) d.onclick = () => { const t = X.openNewYearDoor(); if (!t) return; ping("done"); confetti(); newyear(); $("#xm-nyres", b).textContent = `Inside Door ${opened + 1}: ${t}`; };
+    $("#xm-nyform", b).onsubmit = (e) => { e.preventDefault(); if (X.addNyWish($("#xm-nyin", b).value)) { ping("choice"); newyear(); } };
+  }
+  function parade() {
+    const marchers = Object.values(s.pets).slice(0, 5);
+    b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">Winterfest Pet Parade</h2><p class="muted">March up to 5 of your Winterfest companions across Hollow Pine once a day for <b>+20 Snowbells</b>, <b>+10 joy</b>, and <b>+5 XP</b> each. Parades marched: <strong>${s.parades || 0}</strong>.</p></div>${marchers.length ? `<div class="xm-goods">${marchers.map((p) => `<article><div class="xm-art">${petSvg(p.sp, X.petStage(X.petLevel(p).level), "love", { variant: p.variant })}</div><strong>${esc(p.name)}</strong><small class="muted">Lv ${X.petLevel(p).level}</small></article>`).join("")}</div>` : `<p class="muted">Hatch a Winterfest pet first to lead the parade!</p>`}<div><button class="btn btn-accent" type="button" id="xp-parade" ${X.paradeReady() ? "" : "disabled"}>${X.paradeReady() ? "Start Parade Float (+20 Snowbells, +5 XP)" : "Marched today — back tomorrow"}</button></div><p id="xp-pres" class="xm-res" aria-live="polite"></p></div>`;
+    $("#xp-parade", b).onclick = () => { if (X.runParade()) { ping("done"); confetti(); parade(); const res = $("#xp-pres", b); if (res) res.textContent = "The parade marched through Hollow Pine! +20 Snowbells & +5 XP to your marchers."; } };
+  }
+  function bingo() {
+    const SQ = [
+      ["Daily Gift", !X.giftReady()], ["Festival Cocoa", !X.cocoaReady()], ["Advent Door", s.advent > 0], ["Wishing Well", s.wishes > 0],
+      ["Decorate Tree", Object.keys(s.tree).length > 0], ["Snowman", !X.snowmanReady()], ["Post Office", (s.postcards || []).length > 0], ["Carol Jukebox", !X.carolReady()],
+      ["Snowglobe", !X.globeReady()], ["Cookie Kitchen", (s.baked || 0) > 0], ["Ice Rink", (s.skates || 0) > 0], ["Observatory", (s.stars || []).length > 0],
+      ["Gift Exchange", (s.exchanges || 0) > 0], ["Pet Parade", (s.parades || 0) > 0], ["Snow Catch", (s.tot.play || 0) > 0], ["Arcade", (s.tot.arcade || 0) > 0],
+    ];
+    const LINES = [
+      ["r0", "Row 1", [0, 1, 2, 3]], ["r1", "Row 2", [4, 5, 6, 7]], ["r2", "Row 3", [8, 9, 10, 11]], ["r3", "Row 4", [12, 13, 14, 15]],
+      ["c0", "Col 1", [0, 4, 8, 12]], ["c1", "Col 2", [1, 5, 9, 13]], ["c2", "Col 3", [2, 6, 10, 14]], ["c3", "Col 4", [3, 7, 11, 15]],
+      ["d0", "Diagonal ↘", [0, 5, 10, 15]], ["d1", "Diagonal ↙", [3, 6, 9, 12]],
+    ];
+    const claimed = s.bingoClaimed || {};
+    const ready = LINES.filter(([, , idx]) => idx.every((i) => SQ[i][1])).filter(([id]) => !claimed[id]);
+    b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">Winterfest 4×4 Bingo</h2><p class="muted">Complete Winterfest activities to check off squares. Claim <b>+100 Snowbells</b> for each completed row, column, or diagonal!</p></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px">${SQ.map(([lbl, ok]) => `<div class="xm-tile" style="text-align:center;${ok ? "border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))" : ""}"><strong>${ok ? "✓ " : ""}${esc(lbl)}</strong></div>`).join("")}</div><div class="chips">${ready.map(([id, name]) => `<button type="button" class="btn btn-sm btn-accent" data-bl="${id}">Claim ${esc(name)} (+100)</button>`).join("") || `<span class="hint">Complete any 4-in-a-row to claim +100 Snowbells.</span>`}</div></div>`;
+    $$("[data-bl]", b).forEach((btn) => (btn.onclick = () => { if (X.claimBingoLine(btn.dataset.bl, 100)) { toast("+100 Snowbells for Bingo!"); ping("done"); confetti(); bingo(); } }));
+  }
+  function chronicle() {
+    const CH = [
+      ["c1", "I. The First Flake", 0, "On November 15, the first flake settles on the roof of Hollow Pine's Wishing Well, and the lanterns along Pet Row flicker awake."],
+      ["c2", "II. Bracken's Sleigh", 50, "Bracken trots into the east plaza with a sleigh full of brass bells, inviting readers to warm their eggs by turning pages."],
+      ["c3", "III. The Hundredth Bell", 1000, "When the hundredth bell rings across the village, a golden starlight fox appears above the Grand Yule Tree."],
+      ["c4", "IV. The Frozen Lake", 3000, "Skaters carve figure-eights across the moonlit ice while the elves stack fresh pine wood beside Santa's Workshop."],
+      ["c5", "V. The Starlight Citadel", 6000, "Far beyond Aurora Peak, brave companions climb the crystal stairs of the Starlight Citadel."],
+      ["c6", "VI. The Eternal Aurora", 10000, "At the summit of winter, nine tails of aurora gold weave the northern lights until spring returns."],
+      ["c7", "VII. The Twelve-Bell Harbor", 16000, "Out beyond the seawall, twelve bronze buoys thaw their bells together and light every boat back to pier."],
+      ["c8", "VIII. The Sugarplum Express", 24000, "Steam whistles echo along the high viaduct as midnight letters arrive warm beside every teapot."],
+      ["c9", "IX. The Polar Archive", 36000, "Inside cedar-lined vaults beneath the ice, every reader's finished chapter glows in gilt ink."],
+      ["c10", "X. The Midnight Solstice Crown", 50000, "Where sixteen peaks meet the stars, the Solstice Sovereign lowers the lantern so spring can begin."],
+    ];
+    const earned = s.earned || 0, got = s.chClaimed || {};
+    b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">The Winterfest Chronicle</h2><p class="muted">Unlock chapters as you earn Snowbells this season. Each chapter rewards <b>+25 Snowbells</b>.</p></div><div class="xm-goods">${CH.map(([id, title, req, text]) => { const open = earned >= req, done = !!got[id]; return `<article><strong>${esc(title)}</strong><p class="muted" style="font-size:12.5px;margin:0">${open ? esc(text) : `Unlocks at ${req.toLocaleString()} Snowbells earned.`}</p>${done ? `<span class="pill">Read (+25)</span>` : open ? `<button type="button" class="btn btn-sm btn-accent" data-ch="${id}">Claim +25</button>` : `<span class="hint">Locked</span>`}</article>`; }).join("")}</div></div>`;
+    $$("[data-ch]", b).forEach((btn) => (btn.onclick = () => { if (X.claimChapter(btn.dataset.ch)) { toast("+25 Snowbells!"); ping("done"); confetti(); chronicle(); } }));
+  }
   function snowCatch() {
     const p = X.activePet();
     b.innerHTML = `<div class="xm-game"><canvas id="xm-can" width="720" height="420" aria-label="Snow Catch game"></canvas><div class="xm-gover" id="xm-go"><h2>Snow Catch</h2><p>Catch the gifts and snowflakes with ${p ? esc(p.name) : "your sled"}. Dodge the coal. Move with the mouse, a finger, or the arrow keys.</p><p class="muted">${Math.max(0, 5 - s.plays)} rewarded plays left today.</p><button class="btn btn-accent" type="button" id="xm-start">Play</button></div></div>`;
@@ -171,6 +367,6 @@ export async function render(view, _n, params = [], opts = {}) {
     if (house) return later(async () => { const M = await import("../xmas/petshop.js"); if (!b.isConnected) return; const stop = await M.mountShop(house, b, ui); if (b.isConnected) off.push(stop); else stop?.(); });
     b.innerHTML = `<p class="muted">Every shop on Pet Row has its own residents, exact odds, a mini-game and a walkable interior.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><a class="btn btn-accent" href="#world/petrow">Walk down Pet Row</a></div><div class="xm-tiles">${HOUSES.map((h) => `<a class="xm-tile" href="#xmas/houses/${h.slug}"><strong>${h.icon} ${esc(h.name)}</strong><span>${h.ids.filter((id) => s.pets[id]).length} of ${h.ids.length} ${esc(h.noun)}</span></a>`).join("")}<a class="xm-tile" href="#xmas/birds"><strong>🐦 Dawn Aviary Bird House</strong><span>${BIRD_IDS.filter((id) => s.pets[id]).length} of ${BIRD_IDS.length} birds</span></a><a class="xm-tile" href="#xmas/monitors"><strong>🦎 Sunscale Reptile House</strong><span>63 reptiles</span></a></div>`;
   };
-  ({ hub, advent, quests, pets: () => pets(), monitors, birds, houses, well: () => well(), shop: () => shop(), tree: () => tree(), snowman, catch: snowCatch, frostbound, arcade, workshop: workshopTab, pass: passTab })[tab]();
+  ({ hub, advent, newyear, quests, pets: () => pets(), monitors, birds, houses, well: () => well(), shop: () => shop(), tree: () => tree(), snowman, post, carols, globes, bakery, rink, aurora, exchange, parade, bingo, chronicle, almanac, catch: snowCatch, frostbound, arcade, workshop: workshopTab, pass: passTab })[tab]();
   return () => off.splice(0).forEach((f) => f());
 }

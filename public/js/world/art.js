@@ -235,6 +235,18 @@ export function drawHat(g, id) {
     p(-15, -31, -16, -48, -6, -38, 0, -54, 6, -38, 16, -48, 15, -31);
     s("#ffd84d"); g.beginPath(); g.arc(0, -36, 3.5, 0, 7); g.fill();
   }
+  if (/^(chaincrown|saltlantern_crown|moonrepair_circlet|solsticesov_crown)$/.test(id)) {
+    const c = id === "chaincrown" ? "#d8b4ff" : id === "saltlantern_crown" ? "#ffe8b0" : id === "moonrepair_circlet" ? "#dfefff" : "#ffd84d";
+    s(c); p(-15, -30, -16, -47, -7, -37, 0, -53, 7, -37, 16, -47, 15, -30);
+    s(id === "solsticesov_crown" ? "#5cf0c0" : "#ffd84d"); g.beginPath(); g.arc(0, -36, 3.5, 0, 7); g.fill();
+  }
+  if (/^(tealine_cap|sugarplum_hat|twelvebell_helm|polararchive_visor|sevenwindow_cap|orchard_gearhat|redthread_fedora|tomorrow_monocle|sashavelvette_crest)$/.test(id)) {
+    const c = id === "tealine_cap" ? "#385446" : id === "sugarplum_hat" ? "#8a2848" : id === "twelvebell_helm" ? "#1c4a6e" : id === "polararchive_visor" ? "#2b355e" : id === "sevenwindow_cap" ? "#344468" : id === "orchard_gearhat" ? "#b88a3a" : id === "redthread_fedora" ? "#6a222c" : id === "sashavelvette_crest" ? "#542230" : "#2b4e68";
+    s(c); g.beginPath(); g.ellipse(0, -30, 18, 4.5, 0, 0, 7); g.fill(); g.stroke();
+    p(-10, -31, -8, -45, 8, -45, 10, -31);
+    s(id === "redthread_fedora" ? "#ff687a" : id === "tomorrow_monocle" ? "#9fe8ff" : "#ffd84d");
+    g.fillRect(-9, -35, 18, 3);
+  }
 }
 
 export function drawFox(g, x, y, dir, step, fur, tails, hat, now, moving) {

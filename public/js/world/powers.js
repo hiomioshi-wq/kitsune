@@ -59,9 +59,39 @@ export const STUDENT_POWERS = {
   ena_tokyo: { id: "frenzy", name: "Gold Thread", dur: 6, color: "#ff3a48", say: "Ena's gold thread whips across the alley! (+30% speed)" },
   madison_nomad: { id: "compel", name: "Ramen Cupcake", dur: 3, color: "#ff5a9a", say: "Madison offers you half a cup of desert ramen. Still weirdly persuasive!" },
   fourarm_bartender: { id: "burn", name: "Four-Handed Pour", dur: 6, color: "#ff7a2a", say: "The bartender lights four bourbon shots at once! (+35% panic speed)" },
+  bw_choir_alto: { id: "chill", name: "Unfinished Fourth", dur: 5, color: "#d8b4ff", say: "The Alto hums half a measure in C-sharp minor. A sudden choir chill settles into your boots! (-30% speed)" },
+  bw_sub_teacher: { id: "clause", name: "Three-Century Tardy", dur: 6, color: "#9aa8d4", say: "The Substitute marks you LATE IN 1742! (-20% speed)" },
+  bw_tour_armor: { id: "frenzy", name: "Open House Whistle", dur: 6, color: "#ff8a3a", say: "The Tour Armor blasts its brass whistle twice! (+30% tour pace)" },
+  bw_vane_clock: { id: "rewind", name: "Louder Second", dur: 1.5, color: "#9fd6ff", say: "Professor Vane taps the stopped watch! Three seconds snap back!" },
+  bw_bake_judge: { id: "hunger", name: "Tasting Spoon", dur: 6, color: "#a8c25a", say: "Wait—you judged fourteen tarts on an empty stomach. (-20% speed)" },
+  bw_dinner_suspect: { id: "shadow", name: "Aubergine Finale", dur: 5, color: "#5a2468", say: "Lord Aubergine sweeps his velvet cape across the lights! (-45% speed)" },
+  bw_sasha_cake: { id: "clause", name: "Three-Tier Rider", dur: 7, color: "#9aa8d4", say: "Sasha cites Addendum C on three-tier frosting transport! (-20% speed)" },
+  bw_velvette_rules: { id: "bleed", name: "Guest List Edit", dur: 6, color: "#e0345e", say: "Velvette draws a red line right past your ankles! (+22% speed)" },
+  bw_lux_soup: { id: "glare", name: "Endowment Ladle", dur: 6, color: "#ffd84d", say: "Lux ladles out thirty gallons of soup spotlight! (-20% speed)" },
+  bw_appeal_clerk: { id: "detention", name: "Slam-Sash Hold", dur: 2.2, color: "#d9302e", say: "APPEAL PENDING! The glass sash pins your paws!" },
+  bw_train_proctor: { id: "ticket", name: "Car Zero Punch", dur: 7, color: "#7fe8ff", say: "The Proctor punches your transfer stub! (+18% commuter hustle)" },
+  bw_zero_b_warden: { id: "tag", name: "1636 Lease Stamp", dur: 6, color: "#d8cbb8", say: "Leaseholder Zero-B stamps ROOMLESS across your collar! (-15% speed)" },
+  dbw_hydro_botanist: { id: "chill", name: "Zero-G Frost Mist", dur: 5, color: "#9fe8ff", say: "Hydroponics Bay 9 vents chilled apple-blossom mist! (-30% speed)" },
+  dbw_timeline_clerk: { id: "zeroG", name: "Probability Slip", dur: 7, color: "#7fe8ff", say: "Branch #47,019 momentarily drops your gravity!" },
+  bw_gift_cashier_npc: { id: "tag", name: "Return Policy Tag", dur: 6, color: "#ffd8e8", say: "No returns without a receipt! A souvenir barcode sticks to your ear! (-15% speed)" },
+  bw_shift_foreman: { id: "frenzy", name: "2 A.M. Mop Dash", dur: 6, color: "#7fe8ff", say: "Second Shift whistles across the slick tile! (+30% hall hustle)" },
+  bw_audition_director: { id: "glare", name: "Footlight Follow-Spot", dur: 6, color: "#ffd84d", say: "Lux hits the stage dimmer—five chandelier spotlights lock onto your coat! (-20% speed)" },
+  bw_backstage_stagehand: { id: "bleed", name: "Understudy Pin", dur: 6, color: "#e0345e", say: "Velvette flicks a dressmaker's pin past your collar! (+22% speed)" },
+  bw_chapel_verger: { id: "chill", name: "Pew Four Drizzle", dur: 5, color: "#9fd6ff", say: "An indoor chapel raincloud follows only your left boot! (-30% speed)" },
+  bw_dead_proctor: { id: "detention", name: "Posthumous Pencils Down", dur: 2.2, color: "#d9302e", say: "TIME EXPIRED IN 1842! The proctor locks the bluebook desk!" },
+  bw_bridge_watcher: { id: "ticket", name: "Two-Way Span", dur: 7, color: "#9fe8ff", say: "Both ends of the Two-Way Bridge hum under your paws! (+18% speed)" },
+  bw_wbrk_dj: { id: "rewind", name: "Dead Air Loop", dur: 1.5, color: "#9fd6ff", say: "Luna cues the tape deck backward ten seconds!" },
+  bw_dorm_borrower: { id: "hunger", name: "Midnight Toast Craving", dur: 6, color: "#ffd27a", say: "Saffron smells warm sourdough through three borrowed walls! (-20% speed)" },
+  bw_darwin_mc: { id: "compel", name: "Helium Hug", dur: 3, color: "#ff5a9a", say: "Madison adjusts your Darwin ribbon—you suddenly feel wildly popular!" },
+  bw_fire_violet: { id: "kiln", name: "Step 13½ Spark", dur: 6, color: "#ff9a3a", say: "Violet sparks a flare beside the fire-drill stairwell!" },
+  bw_parents_sasha: { id: "clause", name: "Guardian Forgery", dur: 7, color: "#9aa8d4", say: "Sasha cites Emergency Contact Clause B across sixteen field trips! (-20% speed)" },
+  bw_snow_greg: { id: "zeroG", name: "1882 Drift Squall", dur: 7, color: "#7fe8ff", say: "Greg Junior sneezes an 1882 snowdrift across your boots!" },
+  bw_market_broker: { id: "clause", name: "Pawned Wednesday", dur: 7, color: "#9aa8d4", say: "The Night Market Broker stamps an under-quad lien onto your tail! (-20% speed)" },
+  bw_hp_greeter: { id: "glare", name: "2.5-Inch Spotlight", dur: 6, color: "#ffd84d", say: "Lux measures your grass shadow under Hell's Peak floodlights! (-20% speed)" },
+  dbw_interstate_madison: { id: "compel", name: "Highway Memory", dur: 3, color: "#ff5a9a", say: "Madison waves from Mile Zero—you remember stopping at her diner years ago!" },
 };
 
-const CLEANSE_IDS = new Set(["marlowe", "marlowe_night", "saffron", "saffron_coffee", "saffron_dorm", "lunch", "okonkwo", "imani2"]);
+const CLEANSE_IDS = new Set(["marlowe", "marlowe_night", "saffron", "saffron_coffee", "saffron_dorm", "lunch", "okonkwo", "imani2", "bw_night_soup_chef"]);
 
 export function createPowers(st, api) {
   const active = {}; // powerId -> expiry timestamp (seconds)
@@ -112,6 +142,14 @@ export function createPowers(st, api) {
     else if (has("ticket") && has("clause")) api.toast("COMBO: Death Is Certain. So Is The Form!");
     else if (has("compel") && has("oneStar")) api.toast("COMBO: HOA Violation: Mandatory Friendship!");
     else if (has("frenzy") && has("bleed")) api.toast("COMBO: Gerald & Crowbar!");
+    else if (has("chill") && has("rewind")) api.toast("COMBO: Unfinished Rehearsal!");
+    else if (has("clause") && has("bleed")) api.toast("COMBO: Pre-Nuptial Footnote!");
+    else if (has("ticket") && has("frenzy")) api.toast("COMBO: Last Bell Express!");
+    else if (has("shadow") && has("hunger")) api.toast("COMBO: Dinner Theatre in the Dark!");
+    else if (has("tag") && has("clause")) api.toast("COMBO: No Exit Through The Gift Shop!");
+    else if (has("glare") && has("zeroG")) api.toast("COMBO: Dead Air at WBRK 13.5!");
+    else if (has("bleed") && has("kiln")) api.toast("COMBO: Hell's Peak Covenant Flame!");
+    else if (has("compel") && has("rewind")) api.toast("COMBO: Borrowed Bed Déjà Vu!");
     api.hud();
     return true;
   }

@@ -425,6 +425,54 @@ export const SIGNATURE_BEHAVIOURS = {
   pantherchameleon: CHAM_SIG,
   veiledchameleon: CHAM_SIG,
   parsonschameleon: CHAM_SIG,
+  tokaygecko: {
+    kind: "chromashift",
+    tag: "Blue-Spot Bark",
+    btn: "Bark Loudly!",
+    desc: "Curls into an arched posture with sky-blue slate bands and lets out its signature 'to-kay!' call!",
+  },
+  beardeddragon: {
+    kind: "hood",
+    tag: "Slow Arm Wave & Beard",
+    btn: "Wave & Puff Beard!",
+    desc: "Puffs a jet-black throat beard and gives a slow royal wave from its sandstone ledge!",
+  },
+  leopardgecko: {
+    kind: "wormlure",
+    tag: "Tail Wag",
+    btn: "Wag Fat Tail!",
+    desc: "Lashes its plump polka-dot tail tip in slow hypnotic waves before pouncing!",
+  },
+  crestedgecko: {
+    kind: "leafcamo",
+    tag: "Eyelash Leap",
+    btn: "Lick Eyeball!",
+    desc: "Wipes both lidless eyes clean with its pink tongue, then leaps cleanly between broad leaves!",
+  },
+  greentreepython: {
+    kind: "wormlure",
+    tag: "Saddle Coil",
+    btn: "Draped Perch!",
+    desc: "Folds symmetrical chartreuse loops symmetrically over a horizontal mossy branch!",
+  },
+  kingcobra: {
+    kind: "hood",
+    tag: "High Crown Hood",
+    btn: "Lift Sovereign Hood!",
+    desc: "Rears a third of its body off the heated moss and flares its narrow chevron-barred hood!",
+  },
+  reticpython: {
+    kind: "chromashift",
+    tag: "Iridescent Prism",
+    btn: "Shimmer Scales!",
+    desc: "Catches the conservatory skylight across geometric lavender-and-gold rainbow scales!",
+  },
+  tokay_golden: {
+    kind: "chromashift",
+    tag: "Sun-Gold Glimmer",
+    btn: "Glimmer!",
+    desc: "Pulses warm honey-gold beneath the UV basking lamps!",
+  },
 };
 
 export const BEHAVIOUR_SHOWCASE = [
@@ -437,4 +485,11 @@ export const BEHAVIOUR_SHOWCASE = [
   "alligatorsnapper",
   "matamata",
   "pantherchameleon",
+  "tokaygecko",
+  "beardeddragon",
+  "leopardgecko",
+  "crestedgecko",
+  "greentreepython",
+  "kingcobra",
+  "reticpython",
 ];

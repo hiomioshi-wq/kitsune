@@ -36,12 +36,13 @@ export function createPerfumery(o) {
   st.sold ??= 0;
   st.best ??= 0;
   st.done ||= {};
-  let last = "";
+  let last = "", draftIds = [];
 
   const commissionFor = (day) => COMMISSIONS[((dayNum(day) % COMMISSIONS.length) + COMMISSIONS.length) % COMMISSIONS.length];
 
   function blend(e, day) {
     const picked = NOTES.filter((n) => e.querySelector(`#pf-${n.id}`)?.checked);
+    draftIds = picked.map((note) => note.id);
     if (picked.length !== 3) return toast("Choose exactly three notes for the blend.");
     const cost = picked.reduce((a, n) => a + n.cost, 0);
     if (s.mon < cost) return toast(`That blend needs ${cost} mon of essences.`);
@@ -76,7 +77,8 @@ export function createPerfumery(o) {
     const day = today();
     const c = commissionFor(day);
     const first = !st.done[day];
-    const rows = NOTES.map((n) => `<label class="se-good" style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" id="pf-${n.id}"><span style="flex:1"><strong>${esc(n.name)}</strong> <small>${esc(n.cat)} · ${n.cost} mon</small></span></label>`).join("");
+    const selectedCost = NOTES.filter((note) => draftIds.includes(note.id)).reduce((total, note) => total + note.cost, 0);
+    const rows = NOTES.map((n) => `<label class="se-good" style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" id="pf-${n.id}" ${draftIds.includes(n.id) ? "checked" : ""}><span style="flex:1"><strong>${esc(n.name)}</strong> <small>${esc(n.cat)} · ${n.cost} mon</small></span></label>`).join("");
     const wants = c.wants.map((w) => `<span class="pill">${esc(w)}</span>`).join(" ");
 
     panel(`Foxhold Perfumery · ${st.blends} blends`, `
@@ -84,8 +86,10 @@ export function createPerfumery(o) {
       <h4>${esc(c.title)} ${first ? "" : "· complete"}</h4>
       <p class="muted">${esc(c.blurb)}</p>
       <p>Needs: ${wants}${c.must ? ` · signature: <strong>${esc(NOTES.find((n) => n.id === c.must)?.name || c.must)}</strong>` : ""}</p>
-      <div class="se-mkt" style="margin:10px 0;max-height:300px;overflow:auto">${rows}</div>
-      <div class="chips"><button type="button" class="btn btn-accent" id="pf-go">Blend & evaluate</button><span class="pill">Mon ${s.mon}</span></div>
+      <div id="pf-notes" role="group" aria-label="Choose up to three scent notes" aria-describedby="pf-help pf-selection" style="margin:10px 0;max-height:300px;overflow:auto">${rows}</div>
+      <p id="pf-help" class="muted">Select up to three notes. Each checkbox includes its scent family and ingredient cost. The blend button becomes available when three notes are selected and you have enough mon.</p>
+      <p id="pf-selection" role="status" aria-live="polite">${draftIds.length} of 3 notes selected. Ingredient cost ${selectedCost} mon.</p>
+      <div class="chips"><button type="button" class="btn btn-accent" id="pf-go" ${draftIds.length === 3 && s.mon >= selectedCost ? "" : "disabled"}>Blend & evaluate</button><span class="pill">Mon ${s.mon}</span></div>
       <p style="margin-top:10px"><strong>Blends:</strong> ${st.blends} · <strong>Best:</strong> ${st.best}% · <strong>Commissions sold:</strong> ${st.sold}</p>
       ${last ? `<div class="hint" style="margin-top:10px">${esc(last)}</div>` : ""}
     `, (e) => {
@@ -93,11 +97,15 @@ export function createPerfumery(o) {
         box.onchange = () => {
           const on = [...e.querySelectorAll("input[type=checkbox]")].filter((b) => b.checked);
           if (on.length > 3) { box.checked = false; toast("Three notes, no more — a perfume needs room to breathe."); }
+          draftIds = [...e.querySelectorAll("input[type=checkbox]")].filter((candidate) => candidate.checked).map((candidate) => candidate.id.slice(3));
+          const cost = NOTES.filter((note) => draftIds.includes(note.id)).reduce((total, note) => total + note.cost, 0);
+          e.querySelector("#pf-selection").textContent = `${draftIds.length} of 3 notes selected. Ingredient cost ${cost} mon.`;
+          e.querySelector("#pf-go").disabled = draftIds.length !== 3 || s.mon < cost;
         };
       });
       e.querySelector("#pf-go").onclick = () => blend(e, day);
     });
   }
 
-  return { open, state: st };
+  return { open: () => open(), state: st };
 }

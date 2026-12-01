@@ -88,7 +88,7 @@ export function createQuiz(o) {
 
   function startRound() {
     const pool = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5);
-    round = { q: pool, idx: 0, score: 0, picked: null };
+    round = { q: pool, idx: 0, score: 0, picked: null, focusTarget: "question" };
     open();
   }
 
@@ -128,10 +128,10 @@ export function createQuiz(o) {
       round = null;
 
       panel("Quiz Results", `
-        <h3 tabindex="-1" data-refocus>You scored ${finalScore} out of 5!</h3>
-        <p class="muted">Earned <strong>+${pay} mon</strong>${bonus ? " (includes +50 mon Perfect Bonus!)" : ""}.</p>
+        <h3 id="qz-results" tabindex="-1" data-refocus>You scored ${finalScore} out of 5!</h3>
+        <p class="muted" id="qz-earned">Earned <strong>+${pay} mon</strong>${bonus ? " (includes +50 mon Perfect Bonus!)" : ""}.</p><p>Correct answers: ${sc} of 5. ${sc === 5 ? "Perfect round." : ""}</p>
         <div class="px-row">
-          <button type="button" class="btn btn-accent" id="qz-again" ${st.quizN >= 5 ? "disabled" : ""}>${st.quizN >= 5 ? "Daily limit reached" : "Play Again"}</button>
+          <button type="button" class="btn btn-accent" id="qz-again" aria-describedby="qz-results qz-earned" ${st.quizN >= 5 ? "disabled" : ""}>${st.quizN >= 5 ? "Daily limit reached" : "Play Again"}</button>
         </div>
       `, (e) => {
         e.querySelector("#qz-again").onclick = () => { if (st.quizN < 5) startRound(); };
@@ -150,22 +150,23 @@ export function createQuiz(o) {
 
     panel(`Lantern Quiz · Question ${round.idx + 1}/5`, `
       <p class="muted" style="margin:0 0 8px">Current score: <strong>${round.score}</strong></p>
-      <h3 id="qz-question" tabindex="-1" ${round.picked === null ? "data-refocus" : ""} style="margin:0 0 12px">${esc(prompt)}</h3>
-      ${round.picked !== null ? `<p id="qz-feedback">${round.picked === ans ? "Correct." : `You chose ${esc(opts[round.picked])}. The correct answer is ${esc(opts[ans])}.`}</p>` : ""}
+      <h3 id="qz-question" tabindex="-1" ${round.focusTarget === "question" ? "data-refocus" : ""} style="margin:0 0 12px">${esc(prompt)}</h3>
+      ${round.picked !== null ? `<p id="qz-feedback" tabindex="-1" ${round.focusTarget === "feedback" ? "data-refocus" : ""}>${round.picked === ans ? "Correct." : `You chose ${esc(opts[round.picked])}. The correct answer is ${esc(opts[ans])}.`}</p>` : ""}
       <div role="group" aria-labelledby="qz-question" style="display:flex;flex-direction:column;gap:8px">${btns}</div>
-      ${round.picked !== null ? `<div class="px-row" style="margin-top:12px"><button type="button" class="btn btn-accent" id="qz-next" data-refocus aria-describedby="qz-feedback">${round.idx === 4 ? "Finish Quiz" : "Next Question"}</button></div>` : ""}
+      ${round.picked !== null ? `<div class="px-row" style="margin-top:12px"><button type="button" class="btn btn-accent" id="qz-next" ${round.focusTarget === "next" ? "data-refocus" : ""} aria-describedby="qz-feedback">${round.idx === 4 ? "Finish Quiz" : "Next Question"}</button></div>` : ""}
     `, (e) => {
       e.querySelectorAll("[data-opt]").forEach((b) => {
         b.onclick = () => {
           if (round.picked !== null) return;
           round.picked = +b.dataset.opt;
+          round.focusTarget = "next";
           if (round.picked === ans) { round.score++; ping("done"); }
           else ping("blip");
           open();
         };
       });
       const nx = e.querySelector("#qz-next");
-      if (nx) nx.onclick = () => { round.idx++; round.picked = null; open(); };
+      if (nx) nx.onclick = () => { round.idx++; round.picked = null; round.focusTarget = "question"; open(); };
     });
   }
 

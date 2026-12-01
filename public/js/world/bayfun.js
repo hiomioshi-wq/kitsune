@@ -6,7 +6,21 @@ import { FISHDEX } from "./bayfish.js";
 const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }, rngFor = (k) => { let h = hash(k); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
 const SHELL_NAMES = ["Sand Dollar", "Periwinkle", "Cockle", "Limpet", "Mussel", "Whelk", "Scallop", "Clam", "Auger", "Moon Snail", "Turban", "Cowrie", "Conch", "Abalone", "Nautilus", "Coral Fan", "Sea Glass", "Starfish", "Urchin", "Pearl Oyster", "Sunset Shell", "Ghost Shell", "Tide Crown", "Moonwake Pearl"];
 export const SHELLS = SHELL_NAMES.map((name, i) => ({ id: i, name, r: i < 10 ? 0 : i < 17 ? 1 : i < 21 ? 2 : i < 23 ? 3 : 4, c: ["#f3dfc0", "#f0b7a4", "#9fd8e8", "#c9a6ff", "#fff0a8"][i < 10 ? 0 : i < 17 ? 1 : i < 21 ? 2 : i < 23 ? 3 : 4] }));
-export function ensureFun(b) { b.tickets ||= 0; b.album ||= {}; b.arcade ||= {}; b.prizes ||= {}; const d = new Date().toDateString(); if (b.beach?.d !== d) b.beach = { d, got: {} }; if (b.board?.d !== d) b.board = { d, done: {} }; return b; }
+export function ensureFun(b) {
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const count = (v) => Number.isFinite(v) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(v))) : 0;
+  b.tickets = count(b.tickets);
+  b.album = record(b.album) ? b.album : {};
+  b.arcade = record(b.arcade) ? b.arcade : {};
+  for (const key of Object.keys(b.arcade)) b.arcade[key] = count(b.arcade[key]);
+  b.prizes = record(b.prizes) ? b.prizes : {};
+  const d = new Date().toDateString();
+  if (!record(b.beach) || b.beach.d !== d) b.beach = { d, got: {} };
+  else if (!record(b.beach.got)) b.beach.got = {};
+  if (!record(b.board) || b.board.d !== d) b.board = { d, done: {} };
+  else if (!record(b.board.done)) b.board.done = {};
+  return b;
+}
 export function beachShells(day, map) { const r = rngFor("beach" + day), sand = []; for (let i = 0; i < BW * BH; i++) if (map.g[i] === TILE.sand && !map.solid[i]) sand.push(i); return Array.from({ length: 12 }, (_, n) => { const i = sand[Math.floor(r() * sand.length)], q = r(), rar = q < .55 ? 0 : q < .82 ? 1 : q < .94 ? 2 : q < .99 ? 3 : 4, l = SHELLS.filter((s) => s.r === rar); return { n, x: (i % BW + .5) * 32, y: (Math.floor(i / BW) + .5) * 32, s: l[Math.floor(r() * l.length)] }; }); }
 export function collectBeach(b, list, px, py) { ensureFun(b); for (const q of list) if (!b.beach.got[q.n] && Math.hypot(q.x - px, q.y - py) < 34) { b.beach.got[q.n] = 1; const isNew = !b.album[q.s.id]; b.album[q.s.id] = (b.album[q.s.id] || 0) + 1; const tickets = isNew ? 5 + q.s.r * 5 : 1 + q.s.r; b.tickets += tickets; return { s: q.s, isNew, tickets }; } return null; }
 export function drawBeach(g, b, list, inView) { for (const q of list) if (!b.beach.got[q.n] && inView(q.x, q.y)) { g.fillStyle = q.s.c; g.strokeStyle = "#5a4630"; g.lineWidth = 1.5; g.beginPath(); g.arc(q.x, q.y + 3, 7, Math.PI, 0); g.lineTo(q.x + 2, q.y + 8); g.lineTo(q.x - 2, q.y + 8); g.closePath(); g.fill(); g.stroke(); for (const a of [-3, 0, 3]) { g.beginPath(); g.moveTo(q.x + a, q.y - 2); g.lineTo(q.x + a * .35, q.y + 7); g.stroke(); } } }

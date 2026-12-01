@@ -41,11 +41,67 @@ export const WEAPONS = {
   minutehand: ["Brass Minute-Hand", 8, 68, 1.5, 280, "bureau", "Lifted from Brask's Great Clock. Always strikes three seconds early."],
   doorstop: ["Brass Doorstop", 10, 74, 1.8, 420, "dreadco", "Keeps open doors open, even on the forty-first floor."],
   copperplug: ["Copper Patch-Cord", 8, 78, 1.7, 340, "midnight-switchboard", "Warm Board 4 copper that arcs across flooded cellars."],
+  brass_key_blade: ["Convergence Brass Key-Blade", 10, 76, 1.9, 280, "blackwood", "Cut in Sub-Floor B to unlock the first door between Blackwood and Platform Zero."],
+  choir_baton: ["Choir Loft Baton", 8, 80, 2.2, 230, "blackwood", "Hums on an unresolved fourth chord from Blackwood Auditorium."],
+  red_proof_pen: ["Proofreader's Red Pen", 8, 60, 1.7, 175, "blackwood", "Strikes out typos and reality edits across South Quad."],
+  armor_whistle: ["Tour Armor Whistle", 7, 74, 2.5, 290, "blackwood", "Echoes through secret societies and 1994 orientation corridors."],
+  house_rules_chain: ["Velvette's House-Rules Chain", 9, 86, 2.4, 310, "blackwood", "Braided silver chain kept behind the Penthouse portrait gallery."],
+  last_bell_clapper: ["Last-Bell Bronze Clapper", 9, 78, 2.1, 320, "blackwood", "Rings for every passenger boarding Classroom Train Zero."],
+  infirmary_shears: ["Ward Zero Surgical Shears", 9, 64, 1.8, 220, "blackwood", "Cuts through regrowing plaster and locked infirmary charters."],
+  meridian_ice_axe: ["Meridian Thermal Ice-Axe", 10, 70, 1.9, 290, "blackwood2", "Forged for Sector 0 radiator valves and frozen sixth-century ledgers."],
+  thimble_needle: ["Silver Tide-Needle", 9, 76, 1.7, 250, "thimble-moon", "Spun from harbor glass in Orin's Seven-Moon Observatory kiln."],
+  comet_ribbon: ["Star-Velvet Ribbon", 9, 84, 2.3, 270, "velvet-comet", "Woven beside the Comet-Tail Promenade; snaps across an entire deck."],
+  moss_lantern_staff: ["Moss-Lantern Staff", 9, 88, 2.0, 310, "mosslight-station", "Lit with Station Zero glow-spores; reaches across subterranean platforms."],
+  receipt_blade: ["Gift Shop Exit Blade", 9, 76, 1.8, 240, "blackwood", "Serrated register blade issued only when all exits convert into postcard racks."],
+  wbrk_mic_stand: ["WBRK 13.5 Boom Mic", 9, 86, 2.1, 290, "blackwood", "Swings dead-air complaints clear back across the auditorium acoustic dish."],
+  borrowed_bedpost: ["Borrowed Dorm Bedpost", 10, 78, 1.9, 300, "blackwood", "Brass poster borrowed evenly from freshmen of 1899, 1952, and next fall."],
+  hoa_shear_blade: ["Hell's Peak Hedge Shears", 10, 74, 2.0, 260, "blackwood", "Calibrated strictly to two and a half inches across the cul-de-sac grass."],
+  deed_stiletto: ["Signature Deed Stiletto", 10, 82, 1.6, 220, "blackwood", "Sharpened in marble parlor fire for signing covenants across three apocalypses."],
+  covenant_bell_mace: ["Alderman Charter Scale-Mace", 11, 78, 2.1, 310, "blackwood", "Heavy brass balance weighted with pawned Tuesdays from Under-Quad."],
+  nomad_crowbar: ["Route 99 Tire Iron", 10, 72, 1.8, 265, "blackwood2", "Kept behind the passenger seat of Dot's truck for locked rest-stop doors."],
+  pulse_compass_dirk: ["Pulse Map Compass-Dirk", 10, 78, 1.7, 235, "blackwood2", "Points cleanly past County of the Unclaimed toward open sky."],
+  baker_peel: ["Midnight Oven Ash-Peel", 9, 86, 2.2, 285, "midnight-bakery", "Broad cedar peel for turning 2:00 a.m. starlight sourdough."],
+  origami_edge: ["Crimson Vellum Edge", 9, 80, 1.9, 250, "paper-dragon-post", "Folded sixty times at the Origami Airway sealing press."],
+  joystick_scepter: ["Turbo Cabinet Scepter", 10, 76, 2.0, 245, "last-light-arcade", "Hums at 60 Hz whenever you carry an extra life into Cabinet Zero."],
+  stage_key_rapier: ["Stage Key Master-Rapier", 10, 82, 1.6, 225, "every-door-at-once", "Twelve theatre master keys brazed along one theatrical blade."],
+  second_hinge_blade: ["Second Hinge Edge", 10, 74, 1.5, 220, "incarnate", "Forged from an iron door pin that swings open toward both past and future."],
+  errata_scalpel: ["Red-Lead Errata Scalpel", 9, 64, 1.8, 200, "incarnate", "Lifts forged footnotes cleanly off vellum before an editor finishes the sentence."],
+  afterlight_glaive: ["Afterlight Wharf-Glaive", 10, 88, 1.6, 265, "incarnate", "Eri's fused aluminum-and-whistle polearm balanced for clean river crossings."],
+  tim_chalk_hammer: ["Timothy's Chalk Hammer", 11, 66, 2.0, 290, "incarnate", "Breaks painted quarry circles and collar locks in one stubborn swing."],
+  terms_fountain_rapier: ["Terms Clause-Rapier", 10, 82, 1.4, 215, "incarnate", "Silver notary fountain nib sharp enough to pierce nine thousand pages of fine print."],
+  nine_name_trident: ["Nine-Name Flood Trident", 11, 86, 1.8, 255, "incarnate", "Pulled from the Sunken Switchboard jetty after the hurricane washed the billboard clean."],
+  aurora_portal_rod: ["Aurora Grounding Rod", 10, 78, 1.7, 235, "incarnate", "Insulated rift-conductor bar that drains cold dimensional feedback into dry earth."],
+  pale_bridle_whip: ["Pale Stirrup Whip", 9, 92, 1.9, 240, "incarnate", "Unbuckled linen-and-iron lash whose snap scatters phantom riders."],
+  saltwind_skillet: ["Saltwind Cast-Iron Skillet", 10, 62, 2.0, 270, "saltwind-kitchen", "Seasoned by four low tides on Saltwind Quay; rings like a harbor buoy on parry."],
+  moonlit_scale_blade: ["Balanced Scale-Knife", 9, 72, 1.7, 220, "moonlit-market", "Weighs borrowed shadows to the milligram along nocturnal bazaar counters."],
+  rain_umbrella_pike: ["Storm-Cistern Umbrella Pike", 10, 84, 1.6, 240, "archive-of-rain", "Brass ferrule and oiled canvas ribs built to deflect indoor hailstones."],
+  brassbird_whistle_saber: ["Brassbird Whistle-Saber", 10, 78, 1.7, 230, "brassbird-express", "Strikes in clean harmonic thirds whenever Platform Seven steam clears."],
+  after_hours_badge_blade: ["Overtime Badge Edge", 9, 64, 1.6, 210, "backrooms", "Clipped janitor keycard honed to keep Floor 4.B fluorescent mimics back."],
+  copier_paper_cleaver: ["Guillotine Paper-Trimmer", 11, 78, 1.9, 275, "backrooms", "Detached copy-room steel shear still warm from printing endless hallways."],
+  pipe_steam_wrench: ["Pipe-Dreams Valve Wrench", 10, 70, 2.0, 265, "backrooms", "Insulated Level 2 wrench that breaks rusted clamps and bone-hulls cleanly."],
+  bntg_almond_halberd: ["B.N.T.G. Vault Halberd", 11, 90, 1.6, 260, "backrooms", "Long brass polearm traded from Base Gamma crate stocks to ward Wretches off."],
+  meg_riot_baton: ["Base Alpha Stun-Baton", 10, 74, 1.5, 220, "backrooms", "Standard M.E.G. explorer rod emitting clean arc sparks inside Level 6 dark."],
+  three_moons_carbine: ["Jalakåra Reality Rod", 12, 92, 1.8, 250, "backrooms", "Three Moons field transmitter calibrated against Level 404 memory erasure."],
+  almond_steam_spear: ["Bathysphere Pressure Spear", 11, 88, 1.7, 255, "backrooms", "Weighted deep-trench pike forged for ten miles down beneath Level 7."],
+  promised_glass_sabre: ["Promised Sky-Glass Sabre", 12, 84, 1.5, 225, "backrooms", "Pale translucent blade carried off the top landing of the Infinite Spiral Stair."],
+  foxglove_oar_pike: ["Foxglove Channel Oar-Pike", 10, 86, 1.6, 245, "foxglove-ferry", "Brass-ferruled ferry pole blooming faint lavender in river fog."],
+  hollow_chime_mallet: ["Felt Ridge Tuning Mallet", 11, 68, 2.0, 270, "hollow-chime", "Heavy rawhide bellhammer silencing dissonant bronze chimes in one swing."],
+  papermoon_harpoon: ["Waxed Crescent Harpoon", 10, 88, 1.6, 250, "paper-moon-divers", "Waterproof beeswax-strung pike used along the Paper Reef coral trenches."],
+  nightgarden_antenna_rod: ["89.3 FM Coax Tuning Rod", 10, 80, 1.7, 230, "night-garden-radio", "Braided mint-and-copper aerial draining runaway storm static softly."],
+  saltlantern_spotlight_staff: ["Salt-Stage Limelight Staff", 10, 86, 1.7, 240, "salt-lantern-theater", "Weighted brass cue-rod splitting flooded orchestra fog on center stage."],
+  tealine_kettle_spear: ["Mountain Tea Kettle-Spear", 10, 88, 1.6, 235, "mountain-tea-line", "Copper-banded steam pike brewed hot beside Switchback Flag Stop Four."],
+  moonrepair_needle_blade: ["Silver Moon-Needle Blade", 11, 76, 1.8, 220, "moon-repair-club", "Waxed darning stiletto cutting loose eclipse seams clean in one stroke."],
+  velvette_portrait_rapier: ["Velvette's Portrait Rapier", 11, 84, 1.5, 215, "sasha-velvette", "Gilt fencing foil tipped in rose-gold oil along the Missing Hour annex."],
+  twelvebell_ringer_pike: ["Twelve-Bell Foundry Pike", 11, 90, 1.6, 245, "delve", "Heavy winter harbor pike cast from thawed solstice buoy bronze."],
+  sugarplum_rake_blade: ["Sugarplum Coal Rake", 11, 82, 1.9, 250, "blackwood2", "Hot firebox iron pulled straight off the Midnight Express tender."],
+  polararchive_quill_sabre: ["Polar Archive Quill-Sabre", 12, 86, 1.6, 225, "incarnate", "Silver-nibbed glacier sabre annotating foes into settled margin notes."],
+  solsticesov_crown_glaive: ["Midwinter Sovereign Glaive", 12, 94, 1.8, 260, "backrooms", "Nine-starred aurora polearm forged atop Solstice Summit Act XVI."],
 };
 // name, what one rank does, max rank
 export const PERKS = {
   fur: ["Thick Fur", "+2 max health", 5], fangs: ["Sharp Fangs", "+1 damage", 5], paws: ["Quick Paws", "+6% move speed", 4], lungs: ["Big Lungs", "+20 stamina and faster recovery", 3],
   crit: ["Killer Instinct", "+8% critical hit chance", 4], leech: ["Bloodsucker", "12% chance to heal on a kill", 3], ghost: ["Ghost Step", "Longer dodge invincibility", 2], bolt: ["Foxfire Bolt", "Unlocks a ranged shot (V), then more damage", 3], scav: ["Scavenger", "+25% loot chance", 3],
+  almond: ["Almond Calm", "+12 Sanity restored & 22% slower Sanity drain", 3], ward: ["Iron Ward", "+15% Skill blast & Flare potency per rank", 3],
 };
 export const SKILLS = {
   blackwood: { name: "Please", key: "R", text: "Say the word. Every enemy near you freezes, and frozen enemies take double damage.", cost: 35 },
@@ -58,7 +114,23 @@ const need = (l) => Math.round(24 * l ** 1.45);
 const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 export function createRpg(store, realm, api) {
-  const r = Object.assign(store, { xp: 0, level: 1, points: 0, perks: {}, weapon: "claws", owned: ["claws"], flasks: 3, kills: 0, ...store });
+  const r = store && typeof store === "object" && !Array.isArray(store) ? store : {};
+  const whole = (value, fallback, max = Number.MAX_SAFE_INTEGER) => Number.isFinite(value) ? Math.max(0, Math.min(max, Math.floor(value))) : fallback;
+  r.level = Math.max(1, whole(r.level, 1, 1000000));
+  r.points = whole(r.points, 0);
+  r.kills = whole(r.kills, 0);
+  r.flasks = whole(r.flasks, 3);
+  r.perks = r.perks && typeof r.perks === "object" && !Array.isArray(r.perks) ? r.perks : {};
+  for (const [key, perk] of Object.entries(PERKS)) r.perks[key] = whole(r.perks[key], 0, perk[2]);
+  r.owned = Array.isArray(r.owned) ? [...new Set(r.owned.filter((key) => Object.hasOwn(WEAPONS, key)))] : [];
+  if (!r.owned.includes("claws")) r.owned.unshift("claws");
+  r.weapon = Object.hasOwn(WEAPONS, r.weapon) && r.owned.includes(r.weapon) ? r.weapon : "claws";
+  r.forged = r.forged && typeof r.forged === "object" && !Array.isArray(r.forged) ? r.forged : {};
+  for (const key of Object.keys(r.forged)) {
+    if (!Object.hasOwn(WEAPONS, key)) delete r.forged[key];
+    else r.forged[key] = whole(r.forged[key], 0, 5);
+  }
+  r.xp = whole(r.xp, 0, need(r.level) - 1);
   const bonus = { dmg: 0, spd: 0, hp: 0 }, rank = (k) => r.perks[k] || 0, maxHp = () => 8 + (r.level - 1) + rank("fur") * 2 + bonus.hp, maxSta = () => 100 + rank("lungs") * 20;
   const S = { hp: maxHp(), sta: maxSta(), corrupt: 0, sanity: 100, atkAt: 0, boltAt: 0, skillAt: 0, dashEnd: 0, dashAt: 0, dashX: 0, dashY: 0, iframes: 0, damageRemainder: 0, slash: null, bolts: [], fx: [], flare: 0, aim: Math.PI / 2 };
   const float = (x, y, t, c = "#fff") => { if (settings.world?.realmDamageNumbers !== false) S.fx.push({ x, y, t, c, life: 1 }); };
@@ -91,10 +163,10 @@ export function createRpg(store, realm, api) {
     const t = now(); if (t < S.skillAt) return; const near = enemies.filter((e) => !e.dead && Math.hypot(e.x - api.px(), e.y - api.py()) < 190);
     if (realm === "blackwood") { if (S.sta < 35) return api.toast("Not enough stamina."); S.sta -= 35; S.skillAt = t + 3500; near.forEach((e) => (e.stun = t + 2800)); float(api.px(), api.py() - 52, "PLEASE", "#ffe28a"); S.flare = t + 300; }
     else if (realm === "incarnate") { if (S.corrupt < 30) return api.toast("Not enough Corruption. Kill something."); const power = Math.ceil(S.corrupt / 10); S.corrupt = 0; S.skillAt = t + 2500; S.flare = t + 420; near.forEach((e) => strike(e, power + rank("fangs"), t)); float(api.px(), api.py() - 52, "RELAPSE", "#ff5a6a"); }
-    else { if (S.sta < 30) return api.toast("Not enough stamina."); S.sta -= 30; if (realm === "backrooms") S.sanity = Math.max(0, S.sanity - 4); S.skillAt = t + 3000; S.flare = t + 380; near.forEach((e) => { e.burn = t + 2600; e.stun = t + 900; strike(e, 2 + Math.floor(r.level / 2), t); }); float(api.px(), api.py() - 52, realm === "delve" ? "NOVA" : "FLARE", realm === "delve" ? "#7fd8ff" : "#ff9a3a"); }
+    else { if (S.sta < 30) return api.toast("Not enough stamina."); S.sta -= 30; if (realm === "backrooms") S.sanity = Math.max(0, S.sanity - 4); S.skillAt = t + 3000; S.flare = t + 380; near.forEach((e) => { e.burn = t + 2600; e.stun = t + 900; strike(e, 2 + rank("ward") + Math.floor(r.level / 2), t); }); float(api.px(), api.py() - 52, realm === "delve" ? "NOVA" : "FLARE", realm === "delve" ? "#7fd8ff" : "#ff9a3a"); }
     api.ping("done");
   }
-  function drink() { if (r.flasks <= 0) return api.toast("You're out of Almond Water."); if (S.hp >= maxHp() && S.sanity >= 100) return; r.flasks--; S.hp = Math.min(maxHp(), S.hp + 5); S.sanity = Math.min(100, S.sanity + 45); if (realm === "incarnate") S.corrupt = Math.max(0, S.corrupt - 25); float(api.px(), api.py() - 44, "+5", "#7dff8a"); api.ping("choice"); api.changed(); }
+  function drink() { if (r.flasks <= 0) return api.toast("You're out of Almond Water."); if (S.hp >= maxHp() && S.sanity >= 100) return; r.flasks--; S.hp = Math.min(maxHp(), S.hp + 5); S.sanity = Math.min(100, S.sanity + 45 + rank("almond") * 12); if (realm === "incarnate") S.corrupt = Math.max(0, S.corrupt - 25); float(api.px(), api.py() - 44, "+5", "#7dff8a"); api.ping("choice"); api.changed(); }
   function hurt(n) {
     const t = now();
     if (t < S.iframes) return false;
@@ -120,7 +192,7 @@ export function createRpg(store, realm, api) {
   const stats = (kind) => { const lv = r.level, t = { hound: 1, smiler: 1, follower: 2, clump: 3, partygoer: 2, mini: 1, vendbite: 2 }[kind] || 1; return { tier: t, max: 4 + t * 4 + lv * 2, hit: t > 2 ? 3 : t > 1 ? 2 : 1, speed: { clump: 118, partygoer: 150, smiler: 140, follower: 136, mini: 165 }[kind] || 148 }; };
   function update(dt, enemies) {
     const t = now(); S.sta = Math.min(maxSta(), S.sta + (22 + rank("lungs") * 7) * (settings.world?.realmStaminaRegen || 1) * dt); if (t > S.iframes + 5000 && S.hp < maxHp()) S.hp = Math.min(maxHp(), S.hp + dt * .25);
-    if (realm === "backrooms") { S.sanity = Math.max(0, S.sanity - dt * .55); if (S.sanity <= 0 && hurtTick(t)) return true; }
+    if (realm === "backrooms") { S.sanity = Math.max(0, S.sanity - dt * .55 * Math.max(.25, 1 - rank("almond") * .22)); if (S.sanity <= 0 && hurtTick(t)) return true; }
     if (realm === "incarnate" && S.corrupt >= 100 && hurtTick(t)) return true;
     for (const b of S.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; if (b.life <= 0 || api.blocked(b.x, b.y)) { b.life = 0; continue; } for (const e of enemies) if (!e.dead && Math.hypot(e.x - b.x, e.y - b.y) < 22) { strike(e, b.dmg + Math.floor(r.level / 4), t); b.life = 0; break; } } S.bolts = S.bolts.filter((b) => b.life > 0);
     for (const e of enemies) { if (e.dead) continue; if (e.burn > t && (e.burnT || 0) < t) { e.burnT = t + 450; strike(e, 1, t); } }
@@ -134,7 +206,7 @@ export function createRpg(store, realm, api) {
     g.textAlign = "center"; g.font = "900 15px system-ui"; for (const f of S.fx) { g.globalAlpha = Math.max(0, Math.min(1, f.life * 1.5)); g.lineWidth = 3; g.strokeStyle = "#111"; g.strokeText(f.t, f.x, f.y); g.fillStyle = f.c; g.fillText(f.t, f.x, f.y); } g.globalAlpha = 1;
   }
   const bars = () => { const sk = SKILLS[realm] || SKILLS.delve, third = realm === "incarnate" ? ["Corruption", S.corrupt, 100, S.corrupt >= 100 ? "#ff2a3c" : "#c9304a"] : realm === "backrooms" ? ["Sanity", S.sanity, 100, S.sanity < 30 ? "#ff7a3a" : "#e8d25a"] : null; const row = (l, v, m, c) => `<label><span>${l}</span><i><b style="width:${Math.max(0, Math.min(100, v / m * 100))}%;background:${c}"></b></i><em>${Math.floor(v)}</em></label>`; return `${row("Health", S.hp, maxHp(), "#ff5a7a")}${row("Stamina", S.sta, maxSta(), "#6cd0ff")}${third ? row(...third) : ""}<div class="rm-xp"><span>Lv ${r.level}</span><i><b style="width:${r.xp / need(r.level) * 100}%"></b></i>${r.points ? `<strong>${r.points} perk</strong>` : ""}</div><small>${esc(weapon()[0])} · ${r.flasks} Almond Water · ${esc(sk.name)} ${Date.now() && now() < S.skillAt ? `${Math.ceil((S.skillAt - now()) / 1000)}s` : "ready"}</small>`; };
-  const sheet = () => `<div class="rx-top"><div><strong>Level ${r.level}</strong><small>${r.xp}/${need(r.level)} XP · ${r.kills} kills</small></div><div><strong>${maxHp()}</strong><small>Health</small></div><div><strong>${damage()}</strong><small>Damage</small></div><div><strong>${r.points}</strong><small>Perk points</small></div></div><h3 class="h3">${esc((SKILLS[realm] || SKILLS.delve).name)}</h3><p class="muted">${esc((SKILLS[realm] || SKILLS.delve).text)}</p><h3 class="h3">Weapons</h3><div class="wx-grid">${Object.entries(WEAPONS).map(([k, w]) => r.owned.includes(k) ? `<article class="${r.weapon === k ? "known" : ""}"><strong>${esc(w[0])}${r.forged?.[k] ? ` +${r.forged[k]}` : ""}</strong><small>${w[1] + (r.forged?.[k] || 0)} damage · ${(1000 / w[4]).toFixed(1)} hits/s · reach ${w[2]}</small><small class="muted">${esc(w[6])}</small><button class="btn btn-sm" type="button" data-w="${k}" ${r.weapon === k ? "disabled" : ""}>${r.weapon === k ? "Equipped" : "Equip"}</button></article>` : `<article><strong>???</strong><small>${w[5] ? `Drops in ${esc({ blackwood: "Blackwood", incarnate: "the Corruption Saga", backrooms: "the Backrooms", delve: "the Delves", express: "the Spirit Express", citadel: "the Starlight Citadel", undermarket: "the Jade Undermarket", clockworks: "the Brask Clockworks", emeraldvault: "the Emerald Vault", cinderbell: "Cinderbell Academy", bureau: "the Bureau of Small Delays", dreadco: "DreadCo Tower", "midnight-switchboard": "the Midnight Switchboard" }[w[5]] || w[5])}` : ""}</small></article>`).join("")}</div><h3 class="h3">Perks</h3><div class="wx-grid">${Object.entries(PERKS).map(([k, p]) => `<article class="${rank(k) ? "known" : ""}"><strong>${esc(p[0])} ${rank(k)}/${p[2]}</strong><small>${esc(p[1])}</small><button class="btn btn-sm${r.points && rank(k) < p[2] ? " btn-accent" : ""}" type="button" data-p="${k}" ${r.points && rank(k) < p[2] ? "" : "disabled"}>Learn</button></article>`).join("")}</div><p class="hint">F or click attack · Q dodge · R ${esc((SKILLS[realm] || SKILLS.delve).name)} · C drink · V bolt · K this page</p>`;
+  const sheet = () => `<div class="rx-top"><div><strong>Level ${r.level}</strong><small>${r.xp}/${need(r.level)} XP · ${r.kills} kills</small></div><div><strong>${maxHp()}</strong><small>Health</small></div><div><strong>${damage()}</strong><small>Damage</small></div><div><strong>${r.points}</strong><small>Perk points</small></div></div><h3 class="h3">${esc((SKILLS[realm] || SKILLS.delve).name)}</h3><p class="muted">${esc((SKILLS[realm] || SKILLS.delve).text)}</p><h3 class="h3">Weapons</h3><div class="wx-grid">${Object.entries(WEAPONS).map(([k, w]) => r.owned.includes(k) ? `<article class="${r.weapon === k ? "known" : ""}"><strong>${esc(w[0])}${r.forged?.[k] ? ` +${r.forged[k]}` : ""}</strong><small>${w[1] + (r.forged?.[k] || 0)} damage · ${(1000 / w[4]).toFixed(1)} hits/s · reach ${w[2]}</small><small class="muted">${esc(w[6])}</small><button class="btn btn-sm" type="button" data-w="${k}" ${r.weapon === k ? "disabled" : ""}>${r.weapon === k ? "Equipped" : "Equip"}</button></article>` : `<article><strong>???</strong><small>${w[5] ? `Drops in ${esc({ blackwood: "Blackwood", blackwood2: "Deep Blackwood", incarnate: "the Corruption Saga", backrooms: "the Backrooms", delve: "the Delves", express: "the Spirit Express", citadel: "the Starlight Citadel", undermarket: "the Jade Undermarket", clockworks: "the Brask Clockworks", emeraldvault: "the Emerald Vault", cinderbell: "Cinderbell Academy", bureau: "the Bureau of Small Delays", dreadco: "DreadCo Tower", "midnight-switchboard": "the Midnight Switchboard", "thimble-moon": "Thimble Moon", "velvet-comet": "Velvet Comet", "mosslight-station": "Mosslight Station", "midnight-bakery": "Midnight Bakery", "paper-dragon-post": "Paper Dragon Post", "last-light-arcade": "Last Light Arcade", "every-door-at-once": "Every Door at Once", "saltwind-kitchen": "Saltwind Kitchen", "moonlit-market": "Moonlit Market", "archive-of-rain": "Archive of Rain", "brassbird-express": "Brassbird Express", "foxglove-ferry": "Foxglove Ferry", "hollow-chime": "Hollow Chime", "paper-moon-divers": "Paper Moon Divers", "night-garden-radio": "Night Garden Radio", "salt-lantern-theater": "Salt Lantern Theater", "mountain-tea-line": "Mountain Tea Line", "moon-repair-club": "Moon Repair Club", "sasha-velvette": "Sasha & Velvette's Annex" }[w[5]] || w[5])}` : ""}</small></article>`).join("")}</div><h3 class="h3">Perks</h3><div class="wx-grid">${Object.entries(PERKS).map(([k, p]) => `<article class="${rank(k) ? "known" : ""}"><strong>${esc(p[0])} ${rank(k)}/${p[2]}</strong><small>${esc(p[1])}</small><button class="btn btn-sm${r.points && rank(k) < p[2] ? " btn-accent" : ""}" type="button" data-p="${k}" ${r.points && rank(k) < p[2] ? "" : "disabled"}>Learn</button></article>`).join("")}</div><p class="hint">F or click attack · Q dodge · R ${esc((SKILLS[realm] || SKILLS.delve).name)} · C drink · V bolt · K this page</p>`;
   const bindSheet = (el, again) => { el.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => { r.weapon = b.dataset.w; api.changed(); again(); })); el.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { const k = b.dataset.p; if (!r.points || rank(k) >= PERKS[k][2]) return; r.points--; r.perks[k] = rank(k) + 1; if (k === "fur") S.hp += 2; api.ping("done"); api.changed(); again(); })); };
   return { bonus, strike, float, S, r, attack, shoot, dash, skill, drink, hurt, update, draw, bars, sheet, bindSheet, stats, speedMul, maxHp, gain };
 }

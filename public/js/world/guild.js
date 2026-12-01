@@ -16,6 +16,16 @@ export const GUILD_RANKS = [
   [2600, "Sovereign of the Nine"],
   [3500, "Chronicler of Blackwood"],
   [4600, "Eternal Star-Bearer"],
+  [6000, "Keeper of the Convergence"],
+  [7800, "Architect of the Nine Realms"],
+  [9800, "Alderman of Under-Quad"],
+  [12000, "Grand Sovereign of Nine Realms"],
+  [15500, "Siren-Breaker Envoy"],
+  [20000, "Archivist of Every Horizon"],
+  [26000, "Pathfinder of Level Zero"],
+  [34000, "Sovereign Across Infinite Thresholds"],
+  [44000, "Admiral of the Twelve-Bell Harbor"],
+  [56000, "Sovereign of the Midnight Solstice Crown"],
 ];
 
 export const EXPEDITIONS = [
@@ -37,6 +47,44 @@ export const EXPEDITIONS = [
   { id: "deadletter", name: "Sort the Dead Letter Office", mins: 6, cost: 150, marks: 140, mon: 390, loot: ["page", "ink", "gold"], desc: "Help Inspector Yuki deliver the backlog before dawn." },
   { id: "hellspeak", name: "Inspect Hell's Peak Estates", mins: 4, cost: 90, marks: 85, mon: 230, loot: ["honey", "poppy", "silk"], desc: "Measure the grass to two and a half inches without saying please." },
   { id: "oceanislands", name: "Chart the Uncharted Atolls", mins: 7, cost: 175, marks: 165, mon: 460, loot: ["pearl", "coralbranch", "starice"], desc: "Sail past the 12 ocean islands and log every drift chest." },
+  { id: "southquad", name: "Inspect Blackwood South Quad", mins: 5, cost: 135, marks: 125, mon: 350, loot: ["ink", "page", "gold"], desc: "Survey the Ceremonial Gate, Choir Loft, and Old Infirmary on South Quad." },
+  { id: "undercampus", name: "Descend to Sub-Floor B", mins: 6, cost: 160, marks: 150, mon: 420, loot: ["gear", "spring", "gold"], desc: "Turn the Resident Floor brass locks toward the Last Bell Platform." },
+  { id: "bargain1642", name: "Audit the 1642 Charter Choir", mins: 8, cost: 230, marks: 220, mon: 600, loot: ["emerald", "ink", "obsidian"], req: 1300, desc: "Venture below the Convergence Vestibule to inspect the 1642 Vault." },
+  { id: "thimblemoon", name: "Survey Thimble Pier", mins: 4, cost: 110, marks: 105, mon: 295, loot: ["seaglass", "pearl", "quartz"], desc: "Chart the seven small silver moons orbiting above Thimble Pier." },
+  { id: "velvetcomet", name: "Chase the Velvet Comet", mins: 6, cost: 165, marks: 155, mon: 430, loot: ["starice", "meteor", "silk"], desc: "Ride the Perigee Switching Yard above The High Post." },
+  { id: "mosslight", name: "Patrol Mosslight Siding", mins: 5, cost: 120, marks: 112, mon: 315, loot: ["glowshroom", "lily", "ticket"], desc: "Clear Signal Box 0 on the unlisted subterranean rail line." },
+  { id: "eastcampus", name: "Patrol East Campus & WBRK", mins: 5, cost: 145, marks: 135, mon: 380, loot: ["ink", "quartz", "page"], desc: "Cross the Two-Way Bridge and log late broadcasts from 13.5 FM." },
+  { id: "nightmarket_bw", name: "Audit Under-Quad Night Market", mins: 7, cost: 195, marks: 185, mon: 520, loot: ["gold", "emerald", "obsidian"], req: 1300, desc: "Trade collateralized Wednesdays beneath the campus flagstones." },
+  { id: "nomadhighway", name: "Drive Interstate Zero", mins: 6, cost: 170, marks: 160, mon: 450, loot: ["amberresin", "crystal", "ticket"], desc: "Patrol Rest Stop Zero past Milepost 99 and the County of the Unclaimed." },
+  { id: "midnightbakery", name: "Help the 2:00 A.M. Bake", mins: 4, cost: 105, marks: 98, mon: 280, loot: ["honey", "goldwheat", "berry"], desc: "Keep the Midnight Bakery brick hearths glowing until first light." },
+  { id: "paperdragon", name: "Launch Origami Cranes", mins: 5, cost: 130, marks: 122, mon: 345, loot: ["page", "silk", "ink"], desc: "Release Address Unknown gliders from the high Paper Dragon loft." },
+  { id: "lastlightarcade", name: "Hold Cabinet Zero's Score", mins: 6, cost: 160, marks: 150, mon: 410, loot: ["quartz", "gear", "prismglass"], desc: "Protect 999,999 across Last Light Arcade on the final quarter." },
+  { id: "everydoorstage", name: "Cue Every Stage Door", mins: 6, cost: 155, marks: 145, mon: 400, loot: ["silk", "gold", "petal"], desc: "Keep all six backstage exits aligned before Opening Night curtain call." },
+  { id: "ellspeakmanor", name: "Inspect the Walking Manor", mins: 8, cost: 245, marks: 235, mon: 660, loot: ["emerald", "crystal", "starice"], req: 1900, desc: "Measure Lux and Velvette's cul-de-sac lawn before the manor walks off." },
+  { id: "afterlightseam", name: "Survey the West Afterlight Seam", mins: 5, cost: 165, marks: 155, mon: 430, loot: ["starice", "moonstone", "seal"], req: 1100, desc: "Walk seven miles past Halcyon's western collar line with Surveyor Maren." },
+  { id: "calypsopier", name: "Audit Pier Zero Boardwalk", mins: 6, cost: 185, marks: 175, mon: 495, loot: ["pearl", "emerald", "coral"], req: 1450, desc: "Void outstanding resort keycards and recover luggage tags on Calypso's Pier." },
+  { id: "undertidevault", name: "Dive Under-Tide City", mins: 7, cost: 220, marks: 205, mon: 580, loot: ["moonstone", "crystal", "pearl"], req: 1850, desc: "Recover bottled choruses beneath the floodglass dome below Pier Zero." },
+  { id: "saltwindharbor", name: "Supply Saltwind Bistro", mins: 4, cost: 130, marks: 120, mon: 330, loot: ["shell", "kelp", "pearl"], req: 750, desc: "Carry flaked harbor salt and bull kelp lanterns out to the Low-Tide Buoy." },
+  { id: "moonlitbazaar", name: "Patrol the 3:00 A.M. Bazaar", mins: 5, cost: 155, marks: 145, mon: 400, loot: ["amber", "crystal", "moonstone"], req: 950, desc: "Escort lost umbrellas and exact-change silver across Moonlit Plaza." },
+  { id: "rainstacks", name: "Cork the Archive of Rain", mins: 6, cost: 195, marks: 180, mon: 510, loot: ["starice", "coralbranch", "crystal"], req: 1600, desc: "Label drifting April drizzle cisterns inside Curators' Hall." },
+  { id: "brassviaduct", name: "Switch Brassbird Platform 7", mins: 7, cost: 215, marks: 200, mon: 560, loot: ["amber", "emerald", "starice"], req: 1750, desc: "Oil the clockwork wing-signals along the fog-bound viaduct." },
+  { id: "ninevoicesbay", name: "Chart the Nine-Name Trench", mins: 9, cost: 280, marks: 270, mon: 780, loot: ["crystal", "emerald", "starice"], req: 2400, desc: "Retrieve silent bronze clappers from every bell between Halcyon and the Seam." },
+  { id: "afterhours4b", name: "Sweep Floor 4.B Night Shift", mins: 6, cost: 190, marks: 185, mon: 520, loot: ["seal", "crystal", "moonstone"], req: 1500, desc: "Retrieve misfiled toner blueprints before the Floor 4.B punch clock strikes four." },
+  { id: "megalpha", name: "Supply M.E.G. Base Alpha", mins: 7, cost: 225, marks: 215, mon: 600, loot: ["amber", "starice", "emerald"], req: 1900, desc: "Escort sealed Almond Water cases past Level 52's school hall and Level 188." },
+  { id: "corbenic404", name: "Relay Level 404 to Corbenic", mins: 8, cost: 260, marks: 250, mon: 710, loot: ["starice", "crystal", "moonstone"], req: 2200, desc: "Synchronize Three Moons Hume beacons along the Causeway without feeding GAT." },
+  { id: "spiral922", name: "Climb the Infinite Spiral", mins: 10, cost: 310, marks: 300, mon: 860, loot: ["crystal", "emerald", "starice"], req: 2700, desc: "Carry sunrise rations past step four million toward the Promised Land Overlook." },
+  { id: "foxglovebay", name: "Row Foxglove Ferry Channel", mins: 5, cost: 160, marks: 150, mon: 420, loot: ["coralbranch", "pearl", "kelp"], req: 1050, desc: "Deliver dry river beeswax and paired lanterns across evening mist piers." },
+  { id: "hollowridge", name: "Tune Hollow Chime Belfry", mins: 6, cost: 180, marks: 170, mon: 480, loot: ["amber", "crystal", "seal"], req: 1350, desc: "Inspect cedar eaves and oil cast-iron clappers above Hollow Pine Ridge." },
+  { id: "papermoondiv", name: "Dive Paper Moon Reef", mins: 7, cost: 210, marks: 195, mon: 550, loot: ["pearl", "coral", "moonstone"], req: 1700, desc: "Gather waterproof rice-paper floats along Crescent Quay coral trenches." },
+  { id: "nightgarden89", name: "Broadcast Night Garden 89.3", mins: 8, cost: 245, marks: 235, mon: 660, loot: ["glowshroom", "amber", "emerald"], req: 2050, desc: "Replace glowing emerald valve tubes inside the Conservatory greenhouse booth." },
+  { id: "saltlantern_stage", name: "Light Salt Lantern Theater", mins: 6, cost: 185, marks: 175, mon: 490, loot: ["pearl", "seal", "gold"], req: 1300, desc: "Carry waterproof salt footlights down to the flooded marble orchestra pit." },
+  { id: "mountaintea_pass", name: "Steam Mountain Tea Switchback", mins: 7, cost: 215, marks: 205, mon: 575, loot: ["tea", "amber", "crystal"], req: 1650, desc: "Haul fresh oolong bricks up snowy switchbacks toward the Station of Mists." },
+  { id: "moonrepair_crater", name: "Stitch the Crater Postbox", mins: 8, cost: 250, marks: 240, mon: 680, loot: ["moonstone", "starice", "silk"], req: 2000, desc: "Deliver waxed crescent silk spools to the Thursday Moon Repair Club." },
+  { id: "sashavelvette_annex", name: "Audit the Velvet Missing Hour", mins: 8, cost: 270, marks: 260, mon: 740, loot: ["emerald", "obsidian", "ink"], req: 2250, desc: "Collect missing minutes past curfew beside Sasha & Velvette's portrait studio." },
+  { id: "twelvebell_harbor", name: "Ring Twelve-Bell Harbor", mins: 9, cost: 295, marks: 285, mon: 820, loot: ["pearl", "starice", "crystal"], req: 2600, desc: "Thaw bronze harbor bell buoys for Winterfest Frostbound Act XIII." },
+  { id: "sugarplum_express", name: "Stoke the Sugarplum Express", mins: 9, cost: 320, marks: 310, mon: 900, loot: ["gear", "amber", "gold"], req: 2900, desc: "Keep peppermint boilers steaming cleanly past Winterfest Act XIV." },
+  { id: "polar_archive", name: "Unseal Polar Archive Drawer IV", mins: 10, cost: 350, marks: 340, mon: 1000, loot: ["starice", "crystal", "emerald"], req: 3200, desc: "Catalog glacier-preserved editions across Winterfest Act XV." },
+  { id: "midwinter_crown", name: "Ascend the Midnight Crown Spire", mins: 11, cost: 390, marks: 380, mon: 1150, loot: ["emerald", "starice", "meteor"], req: 3500, desc: "Raise the ninth aurora lantern atop Winterfest Frostbound Act XVI." },
 ];
 
 export const GUILD_ARMORY = [
@@ -47,6 +95,16 @@ export const GUILD_ARMORY = [
   { id: "perk:charm", kind: "perk", key: "charm", name: "Foxfire Compass Charm", desc: "+15% extra mon from Expeditions.", marks: 130 },
   { id: "perk:carnival", kind: "perk", key: "carnival", name: "Carnival Pass", desc: "+10% mon from Guild Expeditions.", marks: 90 },
   { id: "perk:moth", kind: "perk", key: "moth", name: "Moth Charm", desc: "Drawn to the lantern: +1 bonus item from every Guild Expedition.", marks: 150 },
+  { id: "perk:blackwoodpass", kind: "perk", key: "blackwoodpass", name: "Blackwood Accredited Seal", desc: "+15% mon from Guild Expeditions.", marks: 160 },
+  { id: "perk:convergence", kind: "perk", key: "convergence", name: "Convergence Master Key", desc: "+20% Guild XP and Marks from Expeditions.", marks: 200 },
+  { id: "perk:nomadmap", kind: "perk", key: "nomadmap", name: "Pulse Highway Chart", desc: "+15% mon from Guild Expeditions.", marks: 175 },
+  { id: "perk:bakepass", kind: "perk", key: "bakepass", name: "Midnight Bakery Token", desc: "+1 bonus item and +10% Marks from Expeditions.", marks: 185 },
+  { id: "perk:saltwindpot", kind: "perk", key: "saltwindpot", name: "Saltwind Field Kettle", desc: "+20% mon & +1 bonus item from Guild Expeditions.", marks: 220 },
+  { id: "perk:afterlightcompass", kind: "perk", key: "afterlightcompass", name: "Afterlight Seam Compass", desc: "+15% faster Guild Expeditions across all regions.", marks: 260 },
+  { id: "perk:backroomsflask", kind: "perk", key: "backroomsflask", name: "Chilled Almond Case", desc: "+15% Marks & +1 bonus item from every Guild Expedition.", marks: 290 },
+  { id: "perk:moonscompass", kind: "perk", key: "moonscompass", name: "Three-Moons Relay Token", desc: "+25% mon & +15% faster Guild Expeditions across every realm.", marks: 340 },
+  { id: "perk:solsticebeacon", kind: "perk", key: "solsticebeacon", name: "Midwinter Solstice Seal", desc: "+20% mon & +15% Guild XP/Marks from every Expedition.", marks: 380 },
+  { id: "perk:twelvebellkey", kind: "perk", key: "twelvebellkey", name: "Twelve-Bell Harbor Key", desc: "+1 bonus item & +15% faster Expeditions across every realm.", marks: 420 },
   { id: "hat:guildhat", kind: "hat", key: "guildhat", name: "Guildmaster's Hat", desc: "Worn by Keepers of the Guild.", marks: 120 },
   { id: "furn:guildbanner", kind: "furn", key: "guildbanner", name: "Guild Banner", desc: "Crimson and gold banner for your house.", marks: 55 },
   { id: "furn:compass", kind: "furn", key: "compass", name: "Golden Compass", desc: "Always points toward Hollow Pine.", marks: 80 },
@@ -146,7 +204,7 @@ export function createGuild(o) {
         if (!ex || g.runs.length >= 3 || !freeNpc.length || s.mon < ex.cost || (ex.req && g.xp < ex.req)) return;
         const pick = freeNpc[Math.floor(Math.random() * freeNpc.length)];
         s.mon -= ex.cost;
-        g.runs.push({ id: ex.id, who: pick.id, end: Date.now() + ex.mins * 60000 });
+        g.runs.push({ id: ex.id, who: pick.id, end: Date.now() + Math.round(ex.mins * 60000 * (g.perks.afterlightcompass ? 0.85 : 1) * (g.perks.moonscompass ? 0.85 : 1) * (g.perks.twelvebellkey ? 0.85 : 1)) });
         ping("choice"); save(); hud(); toast(`${pick.n[2]} set out on ${ex.name}.`); board("exp");
       }));
       e.querySelectorAll("[data-claim]").forEach((b) => (b.onclick = () => {
@@ -154,9 +212,9 @@ export function createGuild(o) {
         if (!r || Date.now() < r.end) return;
         const ex = EXPEDITIONS.find((q) => q.id === r.id);
         g.runs.splice(i, 1);
-        const pay = Math.round(ex.mon * (g.perks.oil ? 1.2 : 1) * (g.perks.charm ? 1.15 : 1) * (g.perks.carnival ? 1.1 : 1));
-        const marks = Math.round(ex.marks * (g.perks.lantern ? 1.15 : 1));
-        const nLoot = 1 + (g.perks.luck ? 1 : 0) + (g.perks.moth ? 1 : 0);
+        const pay = Math.round(ex.mon * (g.perks.oil ? 1.2 : 1) * (g.perks.charm ? 1.15 : 1) * (g.perks.carnival ? 1.1 : 1) * (g.perks.blackwoodpass ? 1.15 : 1) * (g.perks.nomadmap ? 1.15 : 1) * (g.perks.saltwindpot ? 1.2 : 1) * (g.perks.moonscompass ? 1.25 : 1) * (g.perks.solsticebeacon ? 1.2 : 1));
+        const marks = Math.round(ex.marks * (g.perks.lantern ? 1.15 : 1) * (g.perks.convergence ? 1.2 : 1) * (g.perks.bakepass ? 1.1 : 1) * (g.perks.backroomsflask ? 1.15 : 1) * (g.perks.solsticebeacon ? 1.15 : 1));
+        const nLoot = 1 + (g.perks.luck ? 1 : 0) + (g.perks.moth ? 1 : 0) + (g.perks.bakepass ? 1 : 0) + (g.perks.saltwindpot ? 1 : 0) + (g.perks.backroomsflask ? 1 : 0) + (g.perks.twelvebellkey ? 1 : 0);
         const gotItems = [];
         for (let k = 0; k < nLoot; k++) {
           const it = ex.loot[Math.floor(Math.random() * ex.loot.length)];

@@ -18,7 +18,7 @@ const q = (w, params) => `${w.api}?${new URLSearchParams({ format: "json", origi
 export function apiFromInput(input) {
   let s = String(input || "").trim();
   if (!s) throw new Error("Type a wiki's address, like onepiece.fandom.com or mentalblock.miraheze.org.");
-  if (/^[a-z]{2,3}(-[a-z]+)?$/i.test(s)) return `https://${s.toLowerCase()}.wikipedia.org/w/api.php`; // a language code → that Wikipedia
+  if (/^(?:[a-z]{2,3}(-[a-z]+)?|simple)$/i.test(s)) return `https://${s.toLowerCase()}.wikipedia.org/w/api.php`; // a language code → that Wikipedia
   if (!/^https?:\/\//i.test(s)) s = "https://" + s;
   const u = new URL(s);
   if (/\/api\.php$/.test(u.pathname)) return u.origin + u.pathname;

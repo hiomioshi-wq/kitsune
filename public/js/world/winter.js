@@ -2,7 +2,7 @@
 // so saved foxfire, presents and positions from the normal map all stay valid.
 import { W, T, TILE, regionAt } from "./data.js";
 
-export const VILLAGE = { x0: 73, y0: 9, x1: 89, y1: 46, cx: 82, cy: 41 };
+export const VILLAGE = { x0: 73, y0: 7, x1: 89, y1: 58, cx: 82, cy: 41 };
 export const inVillage = (x, y) => x >= VILLAGE.x0 && x <= VILLAGE.x1 && y >= VILLAGE.y0 && y <= VILLAGE.y1;
 export const BRACKEN = { x: 82.5, y: 40.5 };
 export const SPOTS = [
@@ -55,6 +55,40 @@ export const SPOTS = [
   { id: "g-icesculpt", tab: "game/icesculpt", booth: "#9fe8ff", x: 77, y: 45, w: 2, h: 1, name: "Ice Sculptor", label: "Play Ice Sculptor" },
   { id: "g-auroraexpress", tab: "game/auroraexpress", booth: "#e0343e", x: 80, y: 45, w: 2, h: 1, name: "Aurora Express", label: "Play Aurora Express" },
   { id: "g-auroraweaver", tab: "game/auroraweaver", booth: "#5cf0c0", x: 84, y: 45, w: 2, h: 1, name: "Aurora Weaver", label: "Play Aurora Weaver" },
+  { id: "g-gingerbreadrun", tab: "game/gingerbreadrun", booth: "#b8743a", x: 75, y: 7, w: 2, h: 1, name: "Gingerbread Dash", label: "Play Gingerbread Dash" },
+  { id: "g-starlightcatch", tab: "game/starlightcatch", booth: "#b58cff", x: 81, y: 7, w: 2, h: 1, name: "Starlight Choir", label: "Play Starlight Choir" },
+  { id: "g-snowangel", tab: "game/snowangel", booth: "#7fe8ff", x: 84, y: 7, w: 2, h: 1, name: "Snowdrift Hopper", label: "Play Snowdrift Hopper" },
+  { id: "g-candysort", tab: "game/candysort", booth: "#e0343e", x: 87, y: 7, w: 2, h: 1, name: "Candy Cane Sort", label: "Play Candy Cane Sort" },
+  { id: "g-reindeerherd", tab: "game/reindeerherd", booth: "#9a6a42", x: 78, y: 7, w: 2, h: 1, name: "Reindeer Round-Up", label: "Play Reindeer Round-Up" },
+  { id: "g-icefishing", tab: "game/icefishing", booth: "#7fe8ff", x: 86, y: 45, w: 2, h: 1, name: "Solstice Ice Fishing", label: "Play Solstice Ice Fishing" },
+  { id: "g-snowfortsiege", tab: "game/snowfortsiege", booth: "#6a4528", x: 75, y: 47, w: 2, h: 1, name: "Snowball Catapult", label: "Play Snowball Catapult" },
+  { id: "g-giftwrap2", tab: "game/giftwrap2", booth: "#3f8fe0", x: 78, y: 47, w: 2, h: 1, name: "Parcel Express", label: "Play Parcel Express" },
+  { id: "g-auroraflight", tab: "game/auroraflight", booth: "#3fae6a", x: 81, y: 47, w: 2, h: 1, name: "Owl Night Flight", label: "Play Owl Night Flight" },
+  { id: "g-snowspark", tab: "game/snowspark", booth: "#5cf0c0", x: 84, y: 47, w: 2, h: 1, name: "Aurora Catch", label: "Play Aurora Catch" },
+  { id: "g-snowballdodge", tab: "game/snowballdodge", booth: "#7fe8ff", x: 87, y: 47, w: 2, h: 1, name: "Avalanche Dodge", label: "Play Avalanche Dodge" },
+  { id: "g-wreathmake", tab: "game/wreathmake", booth: "#3fae6a", x: 75, y: 49, w: 2, h: 1, name: "Wreath Weaver", label: "Play Wreath Weaver" },
+  { id: "g-belltower", tab: "game/belltower", booth: "#ffd84d", x: 78, y: 49, w: 2, h: 1, name: "Belltower Chime", label: "Play Belltower Chime" },
+  { id: "g-snowglider", tab: "game/snowglider", booth: "#5cf0c0", x: 81, y: 49, w: 2, h: 1, name: "Glacier Glider", label: "Play Glacier Glider" },
+  { id: "g-yulelanterns", tab: "game/yulelanterns", booth: "#ff9a3a", x: 84, y: 49, w: 2, h: 1, name: "Lantern Release", label: "Play Lantern Release" },
+  { id: "g-snowcrystals", tab: "game/snowcrystals", booth: "#9fe8ff", x: 87, y: 49, w: 2, h: 1, name: "Crystal Catch", label: "Play Crystal Catch" },
+  { id: "g-snowballtarget", tab: "game/snowballtarget", booth: "#e0343e", x: 75, y: 51, w: 2, h: 1, name: "Frosty Target Range", label: "Play Frosty Target Range" },
+  { id: "g-icebreaker", tab: "game/icebreaker", booth: "#5cf0c0", x: 78, y: 51, w: 2, h: 1, name: "Icebreaker Paddle", label: "Play Icebreaker Paddle" },
+  { id: "g-sleddelivery", tab: "game/sleddelivery", booth: "#b5432a", x: 81, y: 51, w: 2, h: 1, name: "Rooftop Sleigh", label: "Play Rooftop Sleigh" },
+  { id: "g-snowballspin", tab: "game/snowballspin", booth: "#b58cff", x: 84, y: 51, w: 2, h: 1, name: "Snowbell Roulette", label: "Play Snowbell Roulette" },
+  { id: "g-snowmaze2", tab: "game/snowmaze2", booth: "#ff9a3a", x: 87, y: 51, w: 2, h: 1, name: "Blizzard Labyrinth", label: "Play Blizzard Labyrinth" },
+  { id: "g-giftcatch2", tab: "game/giftcatch2", booth: "#d3312f", x: 75, y: 53, w: 2, h: 1, name: "Chimney Catch", label: "Play Chimney Catch" },
+  { id: "g-snowfallcatch", tab: "game/snowfallcatch", booth: "#ffd84d", x: 78, y: 53, w: 2, h: 1, name: "Starfall Basket", label: "Play Starfall Basket" },
+  { id: "g-frosthop", tab: "game/frosthop", booth: "#5cf0c0", x: 84, y: 53, w: 2, h: 1, name: "Glacier Leap", label: "Play Glacier Leap" },
+  { id: "g-snowballdash", tab: "game/snowballdash", booth: "#8a5a32", x: 87, y: 53, w: 2, h: 1, name: "Reindeer Sprint", label: "Play Reindeer Sprint" },
+  { id: "g-yulechimes", tab: "game/yulechimes", booth: "#ffd84d", x: 75, y: 55, w: 2, h: 1, name: "Solstice Chimes", label: "Play Solstice Chimes" },
+  { id: "g-cocoafloat", tab: "game/cocoafloat", booth: "#b5432a", x: 78, y: 55, w: 2, h: 1, name: "Cocoa Marshmallows", label: "Play Cocoa Marshmallows" },
+  { id: "auroraobs", tab: "aurora", booth: "#183e5e", x: 80, y: 55, w: 2, h: 1, name: "Aurora Observatory", label: "Visit Aurora Observatory" },
+  { id: "g-starbell", tab: "game/starbell", booth: "#ffb54a", x: 84, y: 55, w: 2, h: 1, name: "Twelve-Bell Foundry", label: "Play Twelve-Bell Foundry" },
+  { id: "g-tinselwrap", tab: "game/tinselwrap", booth: "#3fae6a", x: 87, y: 55, w: 2, h: 1, name: "Tinsel Garland", label: "Play Tinsel Garland" },
+  { id: "g-reindeerglide", tab: "game/reindeerglide", booth: "#7fe8ff", x: 75, y: 57, w: 2, h: 1, name: "Glacier Wind Glide", label: "Play Glacier Wind Glide" },
+  { id: "g-gingerhouse", tab: "game/gingerhouse", booth: "#ff7eb6", x: 78, y: 57, w: 2, h: 1, name: "Sugarplum Express", label: "Play Sugarplum Express" },
+  { id: "g-auroraweave", tab: "game/auroraweave", booth: "#5cf0c0", x: 84, y: 57, w: 2, h: 1, name: "Midnight Crown Catch", label: "Play Midnight Crown Catch" },
+  { id: "cookiekitchen", tab: "bakery", booth: "#d49a5a", x: 87, y: 57, w: 2, h: 1, name: "Cookie Kitchen", label: "Visit Cookie Kitchen" },
 ];
 export const spotDoor = (p) => [(p.x + p.w / 2) * T, (p.y + p.h + .45) * T];
 
@@ -66,11 +100,12 @@ export function applyVillage(map) {
 }
 
 // One lost reindeer per region, on ground the player can always reach.
-const DEER = ["Dasher-by-the-Door", "Mistle", "Comet's Cousin", "Old Tinsel", "Nutmeg", "Sleet", "Juniper", "Little Thursday"];
+const DEER = ["Dasher-by-the-Door", "Mistle", "Comet's Cousin", "Old Tinsel", "Nutmeg", "Sleet", "Juniper", "Little Thursday", "Solstice Bell", "Frost-Ears", "Harbor Star", "Bramble"];
 export function deerSpots(map) {
   const out = [], seen = new Set();
   map.orbs.forEach((o, i) => { if (i % 3 !== 2 || inVillage(o.x, o.y) || o.x >= 120 || o.y >= 90) return; const r = regionAt(o.x, o.y); if (seen.has(r)) return; seen.add(r); out.push({ id: r, name: DEER[out.length], x: (o.x + .5) * T, y: (o.y + .5) * T }); });
   map.orbs.forEach((o) => { if (inVillage(o.x, o.y) || o.x >= 120 || o.y >= 90) return; const r = regionAt(o.x, o.y); if (seen.has(r)) return; seen.add(r); out.push({ id: r, name: DEER[out.length], x: (o.x + .5) * T, y: (o.y + .5) * T }); });
+  map.orbs.forEach((o, i) => { if (out.length >= DEER.length || i % 2 !== 0 || inVillage(o.x, o.y) || o.x >= 120 || o.y >= 90) return; const k = regionAt(o.x, o.y) + "_b"; if (seen.has(k) || out.some((d) => Math.hypot(d.x - (o.x + .5) * T, d.y - (o.y + .5) * T) < T * 10)) return; seen.add(k); out.push({ id: k, name: DEER[out.length], x: (o.x + .5) * T, y: (o.y + .5) * T }); });
   return out;
 }
 

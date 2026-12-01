@@ -3,14 +3,16 @@
 // so players can encounter and catch all species directly in the wild!
 import { SPECIES, RARITY } from "../xmas/data.js";
 import { petUrl } from "../xmas/art.js";
-import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
+import { EGG_ULTRA_CHASE_ID, xs, loadXmas, save as saveXmas } from "../xmas/core.js";
 import { PET_ROW_CHASE_IDS } from "../xmas/petrow-species.js";
 import { PET_TRAITS, petVariantName, rollPetVariant } from "../xmas/variants.js";
 import { today } from "../util.js";
 
 const chaseIds = new Set(PET_ROW_CHASE_IDS);
 const chasePool = SPECIES.filter(([id]) => chaseIds.has(id));
-const pools = Object.fromEntries(Object.keys(RARITY).map((rar) => [rar, SPECIES.filter(([id, , tier]) => tier === rar && !chaseIds.has(id))]));
+const pools = Object.fromEntries(Object.keys(RARITY).map((rar) => [
+  rar, SPECIES.filter(([id, , tier]) => tier === rar && id !== EGG_ULTRA_CHASE_ID && !chaseIds.has(id)),
+]));
 const wildName = ({ sp, variant }) => `${chaseIds.has(sp[0]) ? "Chase " : ""}${variant ? `${petVariantName(variant)} ` : ""}${sp[1]}`;
 
 const RAR_PAY = { c: [15, 10], r: [25, 16], e: [45, 25], l: [80, 45] };

@@ -30,7 +30,35 @@ export const isRipe = (b, t, now = Date.now()) => now - (b.trees[t.i] || 0) >= R
 const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }, rngFor = (k) => { let h = hash(k); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
 export function digSpots(day, map) { const r = rngFor("bay-dig" + day), sand = []; for (let i = 0; i < BW * BH; i++) if (map.g[i] === TILE.sand && !map.solid[i]) sand.push(i); return [0, 1, 2, 3, 4].map((n) => { const i = sand[Math.floor(r() * sand.length)]; return { n, x: i % BW, y: Math.floor(i / BW) }; }); }
 export function tradeOffers(day) { const r = rngFor("bay-swap" + day); return [0, 1, 2, 3].map((n) => { const want = Math.floor(r() * 4), up = r() < .28, l = SPECIES.filter((x) => x.r === Math.min(4, want + (up ? 1 : 0))); return { n, want, give: l[Math.floor(r() * l.length)].id, who: Math.floor(r() * 1000) }; }); }
-export function ensureBay(s) { const b = (s.bay ||= {}); if (b.shells === undefined) b.shells = 150; b.pets ||= []; b.dex ||= {}; b.trees ||= {}; b.fruit ||= {}; b.rides ||= []; b.furn ||= {}; b.room ||= {}; b.jobs ||= {}; b.goals ||= {}; b.t ||= {}; if (b.nid === undefined) b.nid = 1; const d = new Date().toDateString(); if (b.day?.d !== d) b.day = { d, digs: 0, found: {}, swaps: {}, swapMon: 0, rent: 0 }; return b; }
+export function ensureBay(s) {
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const b = record(s.bay) ? s.bay : (s.bay = {});
+  if (!Number.isFinite(b.shells)) b.shells = 150;
+  b.shells = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, b.shells));
+  b.pets = Array.isArray(b.pets) ? b.pets.filter((p) => record(p) && specie(p.sp)) : [];
+  let nextId = Number.isSafeInteger(b.nid) && b.nid > 0 ? b.nid : 1;
+  const ids = new Set();
+  for (const p of b.pets) {
+    if ((typeof p.id !== "number" && typeof p.id !== "string") || p.id === "" || ids.has(String(p.id))) p.id = nextId++;
+    ids.add(String(p.id));
+    if (!Number.isFinite(p.care) || p.care < 0) p.care = 0;
+    if (!Number.isFinite(p.xp) || p.xp < 0) p.xp = 0;
+  }
+  b.nid = Math.max(nextId, ...b.pets.map((p) => typeof p.id === "number" && Number.isSafeInteger(p.id) ? p.id + 1 : 1));
+  b.dex = record(b.dex) ? b.dex : {};
+  b.trees = record(b.trees) ? b.trees : {};
+  b.fruit = record(b.fruit) ? b.fruit : {};
+  b.rides = Array.isArray(b.rides) ? b.rides : [];
+  b.furn = record(b.furn) ? b.furn : {};
+  b.room = record(b.room) ? b.room : {};
+  b.jobs = record(b.jobs) ? b.jobs : {};
+  b.goals = record(b.goals) ? b.goals : {};
+  b.t = record(b.t) ? b.t : {};
+  if (!b.pets.some((p) => p.id === b.active)) b.active = b.pets[0]?.id ?? null;
+  const d = new Date().toDateString();
+  if (!record(b.day) || b.day.d !== d) b.day = { d, digs: 0, found: {}, swaps: {}, swapMon: 0, rent: 0 };
+  return b;
+}
 export const addPet = (b, sp) => { const p = { id: b.nid++, sp, xp: 0 }; b.pets.push(p); b.dex[sp] = 1; if (!b.active) b.active = p.id; return p; };
 export const activePet = (b) => b.pets.find((p) => p.id === b.active) || null;
 export function mergeMoon(b, sp) { const l = b.pets.filter((p) => p.sp === sp && !p.moon); if (l.length < 3) return null; const keep = l.sort((x, y) => (y.xp || 0) - (x.xp || 0))[0], gone = l.filter((p) => p !== keep).slice(0, 2); keep.moon = true; keep.xp = (keep.xp || 0) + gone.reduce((a, p) => a + (p.xp || 0), 0); b.pets = b.pets.filter((p) => !gone.includes(p)); if (gone.some((p) => p.id === b.active)) b.active = keep.id; return keep; }

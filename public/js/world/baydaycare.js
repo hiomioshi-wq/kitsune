@@ -11,7 +11,15 @@ const FISH_DREAMS = {
   minnow: { text: "Dreamed of chasing silver minnows through warm tidepools.", recipe: null },
 };
 const rndFor = (k) => { let h = 2166136261; for (let i = 0; i < k.length; i++) h = Math.imul(h ^ k.charCodeAt(i), 16777619); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
-export function ensureDaycare(b) { const d = (b.daycare ||= { slots: 1, board: [] }); d.board ||= []; d.slots ||= 1; d.dreams ||= []; d.recipes ||= []; return d; }
+export function ensureDaycare(b) {
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const d = record(b.daycare) ? b.daycare : (b.daycare = { slots: 1, board: [] });
+  d.slots = Number.isFinite(d.slots) ? Math.max(1, Math.min(SLOTS.length, Math.floor(d.slots))) : 1;
+  d.board = Array.isArray(d.board) ? d.board.filter((x) => record(x) && b.pets.some((p) => p.id === x.id)).slice(0, d.slots).map((x) => ({ id: x.id, at: Number.isFinite(x.at) ? Math.max(0, x.at) : Date.now(), fish: typeof x.fish === "string" ? x.fish : null })) : [];
+  d.dreams = Array.isArray(d.dreams) ? d.dreams.filter(record).slice(0, 12) : [];
+  d.recipes = Array.isArray(d.recipes) ? [...new Set(d.recipes.filter((x) => typeof x === "string"))] : [];
+  return d;
+}
 export function boardPet(b, id) { const d = ensureDaycare(b); if (d.board.length >= d.slots || d.board.some((x) => x.id === id) || id === b.active) return false; d.board.push({ id, at: Date.now(), fish: null }); b.t.boarded = (b.t.boarded || 0) + 1; return true; }
 export function collectPet(b, id) { const d = ensureDaycare(b), e = d.board.find((x) => x.id === id); if (!e) return null; d.board = d.board.filter((x) => x !== e); const p = b.pets.find((q) => q.id === id); if (!p) return null; const mins = Math.max(0, Math.floor((Date.now() - e.at) / NAP_MS)), got = Math.min(NAP_CAP, mins), was = stageOf(p); p.care = (p.care || 0) + got; p.xp = (p.xp || 0) + got * 6; const fd = e.fish && FISH_DREAMS[e.fish] ? FISH_DREAMS[e.fish] : { text: e.fish ? `Dreamed of swimming alongside a ${e.fish}.` : "Dreamed of drifting on a warm sea-star blanket.", recipe: null }; let newRecipe = null; if (fd.recipe && !d.recipes.includes(fd.recipe)) { d.recipes.push(fd.recipe); newRecipe = fd.recipe; } d.dreams.unshift({ name: p.name || specie(p.sp).name, text: fd.text, fish: e.fish || null, recipe: fd.recipe || null, at: Date.now() }); if (d.dreams.length > 12) d.dreams.length = 12; return { p, got, mins, grew: stageOf(p) > was ? STAGES[stageOf(p)] : null, dream: fd.text, newRecipe }; }
 const SOOTHE = [["hungry", "🍚", "Snack"], ["muddy", "🫧", "Bath"], ["bored", "🪁", "Play"], ["sleepy", "🌙", "Nap"], ["sick", "🩹", "Cuddle"]];

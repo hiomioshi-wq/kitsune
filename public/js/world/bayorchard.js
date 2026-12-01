@@ -27,7 +27,7 @@ export const REEF_FINDS = [
 ];
 
 export function ensureOrchard(b) {
-  const o = (b.ov2 ||= {
+  const defaults = {
     plots: Array.from({ length: 6 }, () => null),
     crops: {},
     harvested: 0,
@@ -38,16 +38,33 @@ export function ensureOrchard(b) {
     pots: Array.from({ length: 4 }, () => null),
     aquarium: {},
     pearlsSold: 0,
+  };
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const count = (v) => Number.isFinite(v) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(v))) : 0;
+  const saved = record(b.ov2) ? b.ov2 : {};
+  const o = b.ov2 = { ...defaults, ...saved };
+  o.plots = Array.from({ length: 6 }, (_, i) => {
+    const p = Array.isArray(o.plots) ? o.plots[i] : null;
+    return record(p) && SEEDS.some((s) => s[0] === p.id) && Number.isFinite(p.ready) ? { id: p.id, ready: Math.max(0, p.ready) } : null;
   });
-  if (!Array.isArray(o.plots) || o.plots.length < 6) o.plots = Array.from({ length: 6 }, (_, i) => o.plots?.[i] || null);
-  if (!Array.isArray(o.pots) || o.pots.length < 4) o.pots = Array.from({ length: 4 }, (_, i) => o.pots?.[i] || null);
-  o.crops ||= {};
-  o.aquarium ||= {};
+  o.pots = Array.from({ length: 4 }, (_, i) => {
+    const p = Array.isArray(o.pots) ? o.pots[i] : null;
+    return record(p) && Number.isFinite(p.ready) ? { ready: Math.max(0, p.ready) } : null;
+  });
+  o.crops = record(o.crops) ? o.crops : {};
+  for (const [id] of SEEDS) o.crops[id] = count(o.crops[id]);
+  o.aquarium = record(o.aquarium) ? o.aquarium : {};
+  o.harvested = count(o.harvested);
+  o.spins = count(o.spins);
+  o.streak = count(o.streak);
+  o.pearlsSold = count(o.pearlsSold);
+  o.lastStreakDay = typeof o.lastStreakDay === "string" ? o.lastStreakDay : "";
   const d = new Date().toDateString();
   if (o.wheelDay !== d) {
     o.wheelDay = d;
     o.freeSpin = 1;
   }
+  o.freeSpin = o.freeSpin === 1 ? 1 : 0;
   return o;
 }
 

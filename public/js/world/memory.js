@@ -54,21 +54,22 @@ export function createMemory(o) {
       const grid = game.cards.map((c, i) => {
         const show = c.open || c.matched;
         const label = `${position(i, cols)}: ${show ? c.name + (c.matched ? ", matched" : ", revealed") : "face down"}`;
-        return `<button type="button" data-mm="${i}" aria-label="${label}" aria-disabled="${show || game.locked}" style="height:64px;border-radius:10px;border:2px solid ${c.matched ? "#7dff8a" : show ? "#ffd84d" : "#8a7ac8"};background:${c.matched ? "rgba(60,140,80,.28)" : show ? "rgba(255,216,77,.16)" : "rgba(90,70,130,.3)"};font-size:26px;cursor:pointer"><span aria-hidden="true">${show ? c.sym : "❓"}${c.matched ? " ✓" : ""}</span></button>`;
+        return `<button type="button" data-mm="${i}" aria-label="${label}" ${show || game.locked ? "disabled" : ""} style="height:64px;border-radius:10px;border:2px solid ${c.matched ? "#7dff8a" : show ? "#ffd84d" : "#8a7ac8"};background:${c.matched ? "rgba(60,140,80,.28)" : show ? "rgba(255,216,77,.16)" : "rgba(90,70,130,.3)"};font-size:26px;cursor:pointer"><span aria-hidden="true">${show ? c.sym : "❓"}${c.matched ? " ✓" : ""}</span></button>`;
       }).join("");
 
       body = `
         <p class="muted">Reveal two cards. If they differ, review them before turning them face down again.</p>
         <p class="muted">Moves: <strong>${game.moves}</strong> · Matched: <strong>${game.cards.filter((c) => c.matched).length / 2}/${game.pairs}</strong></p>
         <div id="mm-board" role="group" aria-label="Memory cards" style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;max-width:${game.hard ? 420 : 340}px;margin:10px 0">${grid}</div>
-        ${game.message ? `<p class="hint" id="mm-result">${game.message}</p>` : ""}
+        ${game.message ? `<p class="hint" id="mm-result" role="status" aria-live="polite">${game.message}</p>` : ""}
         ${game.locked ? '<button type="button" class="btn btn-accent" id="mm-hide" data-refocus aria-describedby="mm-result">Turn unmatched cards back over</button>' : ""}
+        ${!game.over ? '<button type="button" class="btn" id="mm-reset">Restart this match</button>' : ""}
         ${game.over ? `<div class="px-row"><button type="button" class="btn btn-accent" id="mm-go" ${!canFree && s.mon < 10 ? "disabled" : ""}>${canFree ? "Daily Free Match" : "4×4 Classic (10 mon)"}</button><button type="button" class="btn btn-accent" id="mm-hard" ${s.mon < 20 ? "disabled" : ""}>5×4 Blackwood Hard (20 mon)</button></div>` : ""}`;
     }
 
     panel(`Foxfire Memory Match · ${s.mon} mon`, body, (e) => {
       const board = e.querySelector("#mm-board");
-      if (board) boardArrows(board, "[data-mm]", game.hard ? 5 : 4);
+      if (board && game) boardArrows(board, "[data-mm]", game.hard ? 5 : 4);
       const hide = e.querySelector("#mm-hide");
       if (hide) hide.onclick = () => {
         const [first, second] = game.flipped;
@@ -78,6 +79,8 @@ export function createMemory(o) {
         game.message = "The unmatched cards are face down again.";
         open(`[data-mm="${second}"]`);
       };
+      const reset = e.querySelector("#mm-reset");
+      if (reset) reset.onclick = () => startGame(game.hard ? 20 : st.freeDay === today() ? 10 : 0, game.hard);
       if (focus) e.querySelector(focus)?.setAttribute("data-refocus", "");
       const go = e.querySelector("#mm-go");
       if (go) go.onclick = () => startGame(st.freeDay !== today() ? 0 : 10, false);
@@ -129,7 +132,7 @@ export function createMemory(o) {
             } else {
               game.message = `${ca.name} and ${cb.name} do not match.`;
               game.locked = true;
-              open();
+              open("#mm-hide");
             }
             return;
           }

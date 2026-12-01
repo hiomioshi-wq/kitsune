@@ -1215,6 +1215,8 @@ export const CROSS_LINKS = [
   { title: "Madison & Dot on the Road", note: "Madison and Dot's desert-diner arc from Blackwood continues into the nine-episode Madison, Nomad series.", refs: ["blackwood:madison", "blackwood:dot", "madison-nomad:madison-nomad", "madison-nomad:dot"] },
   { title: "Undertone & Every Door at Once", note: "An Undertone showcase spills directly into Blackwood's Mortality Services alongside Madison and the audit crew.", refs: ["undertone:nari", "undertone:jiwon", "blackwood:yuki", "blackwood:madison"] },
   { title: "Hollow Pine Post & Lake Library", note: "Kitsu, Pell, Mina, and Sorrel from Kitsune Originals return in dedicated follow-up series.", refs: ["kitsune:kitsu", "hollow-pine-post:kitsu", "kitsune:pell", "hollow-pine-post:pell", "kitsune:mina", "lake-library:mina", "kitsune:sorrel", "lake-library:sorrel"] },
+  { title: "Lux & Velvette (Blackwood & Solo Series)", note: "Blackwood's penthouse power couple also star in their own 15-episode tower-claim series.", refs: ["blackwood:lux", "lux-velvette:lux", "blackwood:velvette", "lux-velvette:velvette"] },
+  { title: "The Hush & Convergence", note: "A cross-series convergence beneath Blackwood uniting Calypso, Nia, Mara, and Platform Zero against the Hush.", refs: ["calypso-after-the-storm:calypso", "backrooms-after-hours:nia", "incarnate-afterlight:mara", "kitsune:platform-zero"] },
 ];
 
 // ---------- v111: New Works (Ep 6, Midnight Switchboard 3-5, Bureau 7, Incarnate, Kitsune) + More Characters ----------
@@ -2002,5 +2004,414 @@ export const CROSS_LINKS = [
     "mn-ep07": { sections: [{ h: "Episode guide", b: "Madison's old lake memory starts texting people in her name, and one drives eighty miles to collect her." }] },
     "mn-ep08": { sections: [{ h: "Episode guide", b: "A pop-up sells trial friendships assembled from Madison's old memories, trapping [[madison-nomad:nell|Nell]] inside." }] },
     "mn-ep09": { sections: [{ h: "Episode guide", b: "Madison catches up with [[madison-nomad:other-madison|her double]] and is offered a childhood with [[madison-nomad:dot|Dot]] if she keeps the postcard." }] },
+  });
+}
+
+// ---------- v125: Deep Encyclopedia Character Bio Expansion + Lux & Velvette Series ----------
+{
+  SERIES_LORE["lux-velvette"] = {
+    tagline: "Lux and Velvette claim a trapped thirty-floor tower where the bylaws bite and the elevator has a knife.",
+    sections: [
+      { h: "Overview", b: "**Lux & Velvette** is a fifteen-episode spinoff following [[lux-velvette:lux|Lux]] and [[lux-velvette:velvette|Velvette]] as they claim a sold-out residential tower, navigate impossible occupancy deeds, and outmaneuver boards that try to invoice them for their own marriage." },
+    ],
+  };
+
+  Object.assign(CHARACTERS, {
+    "lux-velvette:lux": { title: "Lux (Lux & Velvette)", role: "Tower claimant & strategist", firstIn: "lv-hp-ep01", sections: [
+      { h: "Who she is", b: "[[blackwood:lux|Lux]] in her standalone fifteen-episode series with [[lux-velvette:velvette|Velvette]]: bringing bylaws, cold leverage, and theatrical poise to claim a thirty-floor tower whose board already sold it out from under its trapped residents." },
+    ] },
+    "lux-velvette:velvette": { title: "Velvette (Lux & Velvette)", role: "Tower claimant & enforcer", firstIn: "lv-hp-ep01", sections: [
+      { h: "Who she is", b: "[[blackwood:velvette|Velvette]] in her standalone series with [[lux-velvette:lux|Lux]]: bringing an axe to fire-safety walks, dismantling armed elevators, and refusing to let thirty floors of residents become collateral." },
+    ] },
+    "madison-nomad:yuki": { title: "Yuki Tanaka (Nomad)", role: "Mortality Services assessor", firstIn: "bw-madison-nomad", sections: [{ h: "In Madison, Nomad", b: "[[blackwood:yuki|Yuki]] drives into the desert to assess [[madison-nomad:madison-nomad|Madison]], writes *SUBJECT IS TRYING*, and reappears across the Nomad road arc." }] },
+    "madison-nomad:kevin": { title: "Kevin (Nomad)", role: "Ghost in reading glasses", firstIn: "bw-madison-nomad", sections: [{ h: "In Madison, Nomad", b: "[[blackwood:kevin|Kevin]] appears in the desert arc as a ghost in reading glasses who has never seen a desert." }] },
+    "calypso:mark": { title: "Mark (Calypso)", role: "Transfer follower", firstIn: "inc-main-character", sections: [{ h: "In Calypso", b: "[[incarnate:mark|Mark]]'s arc from Ohio to [[calypso:westfield-high|Westfield High]] as seen from [[calypso:calypso|Calypso]]'s side." }] },
+    "every-door-at-once:madison": { title: "Madison (Every Door at Once)", role: "Crossover lead", firstIn: "every-door-at-once-ep01", sections: [{ h: "In Every Door at Once", b: "[[blackwood:madison|Madison]] joins [[undertone:nari|Undertone]] and [[blackwood:mortality-services|Mortality Services]] when a showcase spills into a bottomless lake." }] },
+    "kitsune:pike": { title: "Mr. Pike", role: "Head Registrar, Quadling Land Registry", home: "Tickle Down", firstIn: "orig-migrating-meadow-oz", sections: [{ h: "Who he is", b: "Head registrar of the Quadling Country Land Registry in [[kitsune:tickle-down|Tickle Down]], who drew the country's map himself and believes with all his heart that *a map is a promise* — until a meadow starts walking south every full moon." }] },
+  });
+
+  if (CHARACTERS["blackwood:dean"]) {
+    CHARACTERS["blackwood:dean"].title = "Dean Sterling";
+    CHARACTERS["blackwood:dean"].sections.push({ h: "Welcome to Blackwood", b: "In **Welcome to Blackwood**, Dean Sterling leads the corporate-wellness *Mandatory Joy* march (*Today we gather / Side by side / To prove our campus / Has not died*), brushing off vanished dorms as \"rumors that hurt morale\" and addressing surviving family members watching remotely due to liability concerns." });
+  }
+
+  const add = (id, sections) => { if (CHARACTERS[id]) CHARACTERS[id].sections.push(...sections); };
+
+  add("blackwood:yuki", [
+    { h: "Personality & voice", b: "As the most-heard voice in **Blackwood University** (over 1,500 spoken lines), Yuki's comedy comes from radical competence colliding with cosmic absurdity. She drinks black coffee out of passive-aggressive mugs (*WORLD'S MOST TIRED*, *I DON'T EAT AT WORK*), swears like a reflex, and is the only person on campus who consistently reads the fine print before signing." },
+    { h: "Thematic role", b: "Yuki is Blackwood's moral spine. Where [[blackwood:lux|Lux]] treats suffering as theatre and the [[blackwood:ark-of-144|Ark of 144]] treats grief as fuel, Yuki refuses to forgive exploitation while still listening to every sleeper's answer — turning Death from an automated harvest into **office hours** and a choice." },
+  ]);
+  add("blackwood:lux", [
+    { h: "Personality & voice", b: "Lux speaks in velvet endearments (*darling*) wrapped around surgical threats. Raised in the sterile, untouchable nursery of [[blackwood:harrow-house|Harrow House]] by [[blackwood:celeste|Celeste Harrow]], she equates control with safety and asks one lifelong question: *if I make someone love me, does it count?*" },
+    { h: "Relationships & dynamics", b: "With [[blackwood:velvette|Velvette]], Lux drops the theatre — confessing in **Nine Courses** that she forged Velvette's first-year scholarship so Velvette would need her. With [[blackwood:sasha|Sasha]], she relies on legal brilliance while rarely saying thank you until the night before her wedding (**Sasha: Fine Print**). With [[blackwood:madison|Madison]], she sees a mirror of her own manufactured affection." },
+  ]);
+  add("blackwood:velvette", [
+    { h: "Personality & voice", b: "Blunt, tactile, and lethally practical, Velvette communicates in black leather, extended boot-stiletto blades, and weapons improvised from office stationery. She is the second most-heard voice in the series and the only person who calls [[blackwood:lux|Lux]] a monster to her face without flinching." },
+    { h: "Relationships & dynamics", b: "Velvette knew about Lux's scholarship forgery by week three and stayed anyway because *nobody had ever lied to me to keep me alive*. Her loyalty extends fiercely to [[blackwood:gerald|Gerald]] (her confiscated third-grade plastic ruler turned engagement ring) and grudgingly to [[blackwood:sasha|Sasha]], who treats Gerald as a legal person in Clause 14." },
+  ]);
+  add("blackwood:kevin", [
+    { h: "Personality & voice", b: "Kevin's superpower is weapons-grade ordinariness: employee `0041-K`, allergic to walnuts, apologizing to the printer daily and the office plant on Fridays, and somehow answering every impossible competency question with *tea*. His earnest politeness (*please*) breaks curses that defeat ancient entities." },
+    { h: "Running gags & multiverse", b: "Whether trapped inside [[blackwood:vending-machine|a vending machine]], shelved beside an owl in [[blackwood:lost-and-found|Lost and Found]], falling into a tuba at [[blackwood:darwin-awards-ceremony|the Darwin Awards]], or sliding across worlds with [[blackwood:kevina|Kevina]], [[blackwood:smart-kevin|Smart Kevin]], and [[blackwood:stupid-kevin|Stupid Kevin]], Kevin survives by being too polite to stay dead." },
+  ]);
+  add("blackwood:grim-reaper", [
+    { h: "Personality & voice", b: "Behind twelve clipboards, black coffee (*milk is a commitment*), and seven centuries of dry commentary lies **Imogen Vale**, nineteen in 1987. She hides her grief behind bureaucracy, bickers with [[blackwood:saffron|Saffron]] over a 1682 serving spoon, and keeps [[blackwood:dot|Dot]] on the Do Not Collect list out of sheer respect." },
+    { h: "Thematic role", b: "Imogen built Blackwood behind [[blackwood:ring-road|the Ring Road]] as a lifeboat for people who died in pain, hiding the end of the world until [[blackwood:yuki|Yuki]] was ready to inherit [[blackwood:scythe|the Scythe]] — leaving behind the series' thesis in the handle: *Ask them. Even if they say fine. Ask again.*" },
+  ]);
+  add("blackwood:sasha", [
+    { h: "Personality & voice", b: "Sharp-ponetailed, ruthlessly literate, and armed with a rune-etched mason jar, Sasha is the only person at Blackwood who reads contracts to the footnotes. She treats bylaws as combat magic and [[blackwood:gerald|Gerald]] as a signatory." },
+    { h: "Thematic role", b: "In **Sasha: Fine Print**, she turns down [[blackwood:marguerite-ashdown|Dean Ashdown]]'s midnight job offer and faces [[blackwood:second-schedule|the Second Schedule]], proving she isn't merely Lux's fixer — she is the conscience of the paperwork." },
+  ]);
+  add("blackwood:madison", [
+    { h: "Personality & voice", b: "Pastel sweater vest, pink ribbon, and a smile stretched too wide since age nine, Madison weaponizes forced cheer (*Bestie!*) to hide a childhood spent invisible in a too-small raincoat." },
+    { h: "Thematic role", b: "Her tragedy in **The Outside** — that nine-year-old Madison died instantly touching [[blackwood:ena|Ena]]'s unstable luminous core and has been Ena's living vessel for eleven years — reframes every [[blackwood:friendship-cupcakes|friendship cupcake]] as a desperate echo of the first kindness she ever gave." },
+  ]);
+  add("incarnate:ena", [
+    { h: "Psychology & DID system", b: "In **Book Two: The Salt and the Seam**, Ena's survival is explored through realistic Dissociative Identity Disorder rather than possession: four alters (**Ena**, [[incarnate:harumi|Harumi]], [[incarnate:sunny|Sunny]], and [[incarnate:kio-soldier|Kio]]) share one body and communicate across dissociative amnesia via [[incarnate:hemp-ledger|the hemp-bound salt ledger]]." },
+    { h: "Thematic role", b: "Written into a prophecy she never asked for (*She will end everything. All of it.*), Ena's arc across both books is learning to stop carrying the mint tin of shards alone and to grieve [[incarnate:tim|Tim]] and [[incarnate:dov|Dov]] alongside [[incarnate:eri|Eri]]." },
+  ]);
+  add("incarnate:eri", [
+    { h: "Scars & atonement", b: "Carrying an empty left eye socket from **Experiment**, a scarred right eye from **Vessel**, and crooked whalebone-and-ironwood shin-splints from **Sorry**, Eri wears brine-stiffened leather gloves so her telepathic \"hook\" never violates another mind uninvited." },
+    { h: "Relationships", b: "Haunted by stripping [[incarnate:lute|Lute]]'s songs in Vasselgrave's cellar, she channels that tenderness into grounding each of [[incarnate:ena|Ena]]'s alters on [[incarnate:pelagia|Pelagia]] — singing Lute's bridge-song to [[incarnate:sunny|Sunny]], trading hard truths with [[incarnate:harumi|Harumi]], and counting knots with [[incarnate:kio-soldier|Kio]]." },
+  ]);
+  add("backrooms:mae", [
+    { h: "Survival & guilt", b: "Hardened by years in patchwork hound-skin and a gas mask, Mae carries twin guilts: losing [[backrooms:leo|Leo]] on Level 3 in 2018 and selling [[backrooms:jonah|Jonah]] to [[backrooms:duke|Duke]] for three flasks of Almond Water. In **Episode Two: The Three Moons Initiative**, she refuses to leave anyone at the bottom of the ladder again, ensuring both [[backrooms:kevin|Kevin]] and [[backrooms:kev|Kev]] make it home." },
+  ]);
+}
+
+// ---------- v126: Final 4 Series (28/28), Deep Supporting Character Bios & Convergence ----------
+{
+  Object.assign(SERIES_LORE, {
+    "kitsune-convergence": { tagline: "A living map, a night bus, a greenhouse seed, and the Hush meet on the Brass Station platform beneath Blackwood.", sections: [{ h: "Overview", b: "**Kitsune Convergence** opens beneath Blackwood at the Brass Station and crosses a mirror train into a town made from abandoned choices, where the Hush demands a name and a price." }] },
+    "incarnate-afterlight": { tagline: "Underground bells ring after the Seam, leaving a thread tied to Mara's family.", sections: [{ h: "Overview", b: "**Incarnate: Afterlight** follows [[incarnate-afterlight:mara|Mara]] as she answers underground bells and uncovers the thread the Hush left tied to her family." }] },
+    "backrooms-after-hours": { tagline: "Beneath the numbered floors, Nia stamps every trapped badge present.", sections: [{ h: "Overview", b: "**Backrooms: After Hours** follows [[backrooms-after-hours:nia|Nia]] from a break room with a Blackwood station ticket to a copy room hiding a folded Platform Zero, and finally to the night shift keeping the Backrooms lit." }] },
+    "calypso-after-the-storm": { tagline: "A submerged city, a nine-name choir, and Blackwood rising from the sea as an iron ship.", sections: [{ h: "Overview", b: "**Calypso: After the Storm** follows [[calypso-after-the-storm:calypso|Calypso]] and Ben into a drowned city of erased citizens, a black bottle, and Blackwood rising from the ocean as an iron ship." }] },
+  });
+
+  Object.assign(TIMELINES, {
+    "kitsune-convergence": [
+      ["Ep 1", "kitsune-convergence-ep01", "The Brass Station: a living map, a night bus, a greenhouse seed, and the Hush meet beneath Blackwood."],
+      ["Ep 2", "kitsune-convergence-ep02", "The Platform Without a Town: a mirror train crosses into a town of abandoned choices."],
+    ],
+    "incarnate-afterlight": [
+      ["Ep 1", "incarnate-afterlight-ep01", "The Seam Keeps Breathing: Mara answers underground bells and finds the Hush's thread."],
+    ],
+    "backrooms-after-hours": [
+      ["Ep 1", "backrooms-after-hours-ep01", "The Floor That Learns: Nia finds a Blackwood station ticket in a break room."],
+      ["Ep 2", "backrooms-after-hours-ep02", "The Break Room Below: Nia meets the building's memory of her old job."],
+      ["Ep 3", "backrooms-after-hours-ep03", "The Copy Room: a printer spawns competing Nias and a folded Platform Zero."],
+      ["Ep 4", "backrooms-after-hours-ep04", "The Night Shift: Nia stamps every trapped badge present."],
+    ],
+    "calypso-after-the-storm": [
+      ["Ep 1", "calypso-after-the-storm-ep01", "The City Under the Tide: Calypso and Ben find a Blackwood ticket beneath a submerged bell."],
+      ["Ep 2", "calypso-after-the-storm-ep02", "The Nine-Name Choir: the missing ninth name belongs to the witness the Hush cannot erase."],
+      ["Ep 3", "calypso-after-the-storm-ep03", "The Bottle City: Calypso finds the eighth choir voice hanging from a Blackwood hook."],
+      ["Ep 4", "calypso-after-the-storm-ep04", "The School Is a Ship: Blackwood rises from the sea as an iron ship."],
+    ],
+  });
+
+  Object.assign(CHARACTERS, {
+    "calypso-after-the-storm:calypso": { title: "Calypso (After the Storm)", role: "Witness & navigator", firstIn: "calypso-after-the-storm-ep01", sections: [
+      { h: "Who she is", b: "[[calypso:calypso|Calypso]] descending with Ben into a submerged city of erased citizens, entering the Nine-Name Choir, rescuing the eighth voice from a Blackwood hook inside the Bottle City, and sailing aboard Blackwood as an iron ship." },
+    ] },
+    "calypso:brad": { title: "Brad (Calypso)", role: "High-schooler", firstIn: "inc-main-character", sections: [{ h: "In Calypso", b: "[[incarnate:brad|Brad]]'s perspective in **Main Character**." }] },
+    "madison-nomad:grim-reaper": { title: "The Grim Reaper (Nomad)", role: "Head of Mortality Services", firstIn: "bw-madison-nomad", sections: [{ h: "In Madison, Nomad", b: "[[blackwood:grim-reaper|The Grim Reaper]] intersecting [[madison-nomad:madison-nomad|Madison]]'s road arc." }] },
+    "lux-velvette:craw": { title: "Craw", role: "Tower figure", firstIn: "lv-hp-ep05", sections: [{ h: "In Lux & Velvette", b: "A recurring presence in **Lux & Velvette** across the tower's open house and closing." }] },
+    "lux-velvette:rourke": { title: "Rourke", role: "Tower resident / official", firstIn: "lv-hp-ep03", sections: [{ h: "In Lux & Velvette", b: "Appears across four episodes of **Lux & Velvette**, beginning with **The Quiet Unit**." }] },
+    "blackwood:sophie": { title: "Sophie", role: "Student", firstIn: "bw-pilot", sections: [{ h: "In the Pilot", b: "Featured in **One Cupcake**, the alternate pilot of Blackwood University." }] },
+    "kitsune:oviatt": { title: "Mrs. Oviatt", role: "Customer", firstIn: "orig-the-button-shop-on-tuesdays", sections: [{ h: "In the stories", b: "Brings her blue button next door in **The Button Shop on Tuesdays**, triggering Etta's discovery behind the fitting-room wall." }] },
+    "backrooms-after-hours:nia": { title: "Nia", role: "Night-shift witness", firstIn: "backrooms-after-hours-ep01", sections: [
+      { h: "Who she is", b: "Discovers a Blackwood station ticket in a break room where vending machines dispense teeth, confronts the building's memory of her old job, finds a folded [[kitsune:platform-zero|Platform Zero]] inside a copy-room paper tray, and stamps every trapped worker's badge *present*." },
+    ] },
+    "incarnate-afterlight:mara": { title: "Mara (Afterlight)", role: "Bell-answerer", firstIn: "incarnate-afterlight-ep01", sections: [
+      { h: "Who she is", b: "Answers the underground bells after the Seam and discovers that the Hush left a thread tied directly to her family." },
+    ] },
+    "low-water-cinema:vale": { title: "Vale", role: "Cinema regular", firstIn: "orig-the-seat-with-the-wet-cushion", sections: [
+      { h: "In The Low Water Cinema", b: "A recurring figure across three stories of **The Low Water Cinema**, beginning with *The Seat With the Wet Cushion*." },
+    ] },
+  });
+
+  Object.assign(WORK_LORE, {
+    "kitsune-convergence-ep01": { sections: [{ h: "Episode guide", b: "The first convergence opens beneath Blackwood at the Brass Station, uniting a living map, a night bus, a greenhouse seed, and the Hush." }] },
+    "kitsune-convergence-ep02": { sections: [{ h: "Episode guide", b: "The new arrivals cross a mirror train into a town made from abandoned choices where the Hush demands a name and a price." }] },
+    "incarnate-afterlight-ep01": { sections: [{ h: "Episode guide", b: "[[incarnate-afterlight:mara|Mara]] answers the underground bells and discovers the Hush left a thread tied to her family." }] },
+    "backrooms-after-hours-ep01": { sections: [{ h: "Episode guide", b: "[[backrooms-after-hours:nia|Nia]] finds a Blackwood station ticket in a break room where vending machines dispense teeth." }] },
+    "backrooms-after-hours-ep02": { sections: [{ h: "Episode guide", b: "[[backrooms-after-hours:nia|Nia]] descends into a break room beneath the numbered floors and meets the building's memory of her old job." }] },
+    "backrooms-after-hours-ep03": { sections: [{ h: "Episode guide", b: "A printer creates competing versions of [[backrooms-after-hours:nia|Nia]] until a folded [[kitsune:platform-zero|Platform Zero]] appears inside its paper tray." }] },
+    "backrooms-after-hours-ep04": { sections: [{ h: "Episode guide", b: "[[backrooms-after-hours:nia|Nia]] finds the workers keeping the Backrooms lit and becomes a witness by stamping every trapped badge present." }] },
+    "calypso-after-the-storm-ep01": { sections: [{ h: "Episode guide", b: "[[calypso-after-the-storm:calypso|Calypso]] and Ben descend into a submerged city of erased citizens and find a Blackwood ticket beneath its bell." }] },
+    "calypso-after-the-storm-ep02": { sections: [{ h: "Episode guide", b: "[[calypso-after-the-storm:calypso|Calypso]] enters the drowned choir and learns the missing ninth name belongs to the witness the Hush cannot erase." }] },
+    "calypso-after-the-storm-ep03": { sections: [{ h: "Episode guide", b: "[[calypso-after-the-storm:calypso|Calypso]] enters a city suspended inside the black bottle and finds the eighth choir voice hanging from a Blackwood hook." }] },
+    "calypso-after-the-storm-ep04": { sections: [{ h: "Episode guide", b: "Blackwood rises from the sea as an iron ship, carrying [[calypso-after-the-storm:calypso|Calypso]] toward a door beneath the stage." }] },
+  });
+
+  // Deepen supporting character bios across Blackwood, Incarnate, and Dreadco
+  const add = (id, sections) => { if (CHARACTERS[id]) CHARACTERS[id].sections.push(...sections); };
+  add("blackwood:dr-halvorsen", [{ h: "Arc & redemption", b: "For 598 years Dr. Helen Halvorsen defended [[blackwood:the-lattice|the Lattice]]'s harvest because admitting it was wrong meant admitting what she did to her seven-year-old daughter [[blackwood:sofia-halvorsen|Sofia]]. Handing [[blackwood:yuki|Yuki]] Sofia's eight-legged dog drawing in **A Chair for You** breaks her silence, ending in her kneeling by the engine saying *I'm sorry*." }]);
+  add("blackwood:tobias", [{ h: "Voice of the Ark", b: "Born aboard the Ark and having never seen the sky, nineteen-year-old Tobias names the truth the elders hid — that Blackwood's warmth is literally burned grief — and states the simplest wish in the room: *to be warm, and for nobody else to be cold.*" }]);
+  add("blackwood:celeste", [{ h: "Impact on Lux", b: "Though appearing primarily in **Eleven Seconds**, Celeste Harrow's brisk, phone-glued indifference in [[blackwood:harrow-house|Harrow House]] explains everything [[blackwood:lux|Lux]] becomes: a girl who builds a school so everyone in it will have to look at her." }]);
+  add("blackwood:becca", [{ h: "The Cursed Typewriter", b: "In **Canon Event**, Becca's catastrophic spelling (*BECAC QUILL*, *walked downstairs upward*, *long muscular breasts*) turns [[blackwood:typewriter|a £4.99 thrift-store typewriter]] into a campus-wide reality hazard." }]);
+  add("blackwood:lorenzo", [{ h: "Four centuries in the lagoon", b: "Returned by [[blackwood:lost-and-found|Lost and Found]] in **Finders Keepers** after [[blackwood:grim-reaper|the Reaper]] distracted him with a non-existent koala in a 1631 Venetian gondola, Lorenzo remains cheerfully devoted to [[blackwood:saffron|Saffron]] while still looking for that koala." }]);
+  add("blackwood:nell", [{ h: "Coexistence with Vexa", b: "Conservation student Nell Mercer balances restoring damaged heirlooms with negotiating shared body-space and email privileges with [[blackwood:vexa|Vexa]], slowly earning quiet coffee dates with [[blackwood:juno|Juno]]." }]);
+  add("blackwood:greta", [{ h: "Three-term vampire", b: "Immune to standard cupcakes due to her liquid diet and armed with a four-hundred-slide manifesto, Greta only falls to [[blackwood:madison|Madison]]'s landslide in **Vote Bestie** when a cupcake is blended into a blood-orange smoothie." }]);
+  add("blackwood:lunch-lady", [{ h: "Cafeteria theology", b: "Joyful, gospel-voiced, and legally not an angel, the Lunch Lady commands the absolute devotion of [[blackwood:famine|Famine]] and effortlessly passes [[blackwood:dual-accreditation|Dual Accreditation]] by serving two inspectors different soups simultaneously across masking tape." }]);
+  add("dreadco:chairman", [{ h: "Theology of billing", b: "Running Dreadco from a chapel of management theory, the Chairman believes anything measurable can be billed and anything billed can be forgiven — until [[dreadco:colly|Colly Vetch]]'s zero-scream district and the fear of fear itself upend his org chart." }]);
+  add("dreadco:quill", [{ h: "Middle management", b: "Enforcing retreats on [[dreadco:forty-first-floor|the forty-first floor]], exit interviews under Form 44-B, and investor reviews on The Open Door Guarantee, Undermanager Quill eventually softens enough to accidentally laugh under mistletoe in **The Holiday Party**." }]);
+  add("dreadco:draft", [{ h: "Partnership with Colly", b: "After six years in storage as the fear of open doors at night, Draft bonds with [[dreadco:colly|Colly Vetch]] and helps transform Dreadco from a scream-harvesting tower into an open-door civic fixture." }]);
+}
+
+// ---------- v127: Deepening Short Character Bios Across Undertone, Vow Auditor, Madison Nomad, Blackwood & More ----------
+{
+  const setSec = (id, sections) => { if (CHARACTERS[id]) CHARACTERS[id].sections = sections; };
+
+  // Undertone
+  setSec("undertone:jiwon", [
+    { h: "Who she is", b: "Leader of the four-siren group **Undertone** alongside [[undertone:nari|Nari]], [[undertone:sol|Sol]], and [[undertone:miro|Miro]], leading the rehearsal count while their monitors feed the audience somebody else's reason to stay. When a voice in a rice cooker reaches her, she confronts the last day she saw her old bandmate [[undertone:haein|Haein]] and the label's offer." },
+  ]);
+  setSec("undertone:nari", [
+    { h: "Who she is", b: "Rapper of **Undertone**, practising into an unplugged mic during *Check, One, Two*. In *Walk In*, she holds five backstage passes: four stamped *PERFORMER*, and the fifth stamped *CONTENT*." },
+  ]);
+  setSec("undertone:sol", [
+    { h: "Who she is", b: "Vocalist of **Undertone** who pulls her in-ear monitors out because something inside them keeps asking to be let up (*Can we do the chorus without the undertone?*). In *Guide Vocal*, she puts a white wristband in a rice cooker on *KEEP WARM*, coaxing [[undertone:haein|Haein]]'s voice out through the steam." },
+  ]);
+  setSec("undertone:miro", [
+    { h: "Who she is", b: "Dancer and member of **Undertone**, famously running the last eight counts of rehearsal in one sock while the group tries to earn forty returning guests." },
+  ]);
+  setSec("undertone:haein", [
+    { h: "Who she is", b: "Former bandmate of **Undertone** whose voice returns through the steam of [[undertone:sol|Sol]]'s rice cooker (*You're a little flat on the end of that*) and whose four stolen seconds on a music show spark the group's live reclamation in *Walk In* — deadpanning *Cute. Does content get lunch?* when handed a *CONTENT* pass." },
+  ]);
+
+  // The Vow Auditor
+  setSec("the-vow-auditor:inez", [
+    { h: "Who she is", b: "A vow auditor who unfolds a wet marriage certificate charging a late fee of one living person (*The Witness Fee*), watches a courthouse machine take a man's wedding ring in exchange for his wife's headache, and receives a hospital invoice for twelve visitors when only a radiator repairman (who took her orange) and [[the-vow-auditor:cel|Cel]] came." },
+  ]);
+  setSec("the-vow-auditor:cel", [
+    { h: "Who she is", b: "[[the-vow-auditor:inez|Inez]]'s ex, arriving without her coat (revealing new grey hair behind one ear) when the courthouse comes to collect on their own marriage. Knowing flowers make Inez look for a knife, Cel brings six oranges to Inez's hospital washbasin and demands to know who signed the bedside contract dated next June." },
+  ]);
+
+  // Madison, Nomad
+  setSec("madison-nomad:danny", [
+    { h: "Who he is", b: "A miracle-package promoter in a white jacket with a sewn-on lightning bolt and a folding display rack of brochures, pitching *the second-chance package* and *complimentary upgrades* out of a motel in **No Vacancy for Miracles**." },
+  ]);
+  setSec("madison-nomad:nell", [
+    { h: "Who she is", b: "Runs a shoe repair shop two towns north (**Return to Sender**), confronts [[madison-nomad:madison-nomad|Madison]] by phone about the fake lake memory and her father, and later arrives through the laundry with Robin carrying tape and a sign reading *ASK BEFORE YOU OPEN* (**No Screenies**)." },
+  ]);
+  setSec("madison-nomad:imelda", [
+    { h: "Who she is", b: "A locksmith carrying an orange umbrella who steps straight out of a gas-station cooler in **The Spare Key**, buys a packet of crisps, and pays with a key (*You used to take that*)." },
+  ]);
+  setSec("madison-nomad:eli", [
+    { h: "Who he is", b: "Appears in **No Vacancy for Miracles** alongside [[madison-nomad:danny|Danny]]'s motel miracle trade." },
+  ]);
+
+  // Kitsune & Newer Series leads
+  setSec("the-night-bridge:lio", [
+    { h: "Who she is", b: "Keeper of the toll booth on **The Night Bridge**, guarding an archive of voices paid as crossing tolls and trying to open the bridge in daylight without spending them when the ferry goes out for repairs." },
+  ]);
+  setSec("low-water-cinema:iona", [
+    { h: "Who she is", b: "Runs **The Low Water Cinema**, a harbour picture house that only screens at low tide — leaving seat J7 empty until the interval and fighting to save a screen the harbour kept for them before a sea wall shuts out the shore." },
+  ]);
+  setSec("dead-letter-lease:mara", [
+    { h: "Who she is", b: "Featured in **The Dead Letter Lease**, navigating apartments that remember every previous tenant's undelivered mail and stolen years." },
+  ]);
+  setSec("borrowed-hours:fen", [
+    { h: "Who they are", b: "Keeper at **The Borrowed Hours Office**, cataloguing coats with forty-three minutes in the lining, quarter past six refusing to leave a shutter factory, and a cyclist's bell that carries across years." },
+  ]);
+  setSec("lake-library:mina", [
+    { h: "Who she is", b: "[[kitsune:mina|Mina]] returning with her granddaughter to [[kitsune:the-drowned-library|the library under the lake]] thirty-four years before its due date." },
+  ]);
+  setSec("lake-library:bea", [
+    { h: "Who she is", b: "Returns home from college with the knot book in **The Borrower's Knot** and finds the drowned library's return box drifting beyond reach." },
+  ]);
+
+  // Blackwood Ark & Supporting cast
+  setSec("blackwood:anselm", [
+    { h: "Who he is", b: "Priest of [[blackwood:ark-of-144|the Ark of 144]], sitting at the back of the chamber in a worn collar. Exhausted by six centuries of harvesting grief (*Let us be corpses*), his single wish when [[blackwood:yuki|Yuki]] asks is simply *to have said no*." },
+  ]);
+  setSec("blackwood:old-ruth", [
+    { h: "Who she is", b: "The oldest of [[blackwood:ark-of-144|the Ark of 144]], small as a walnut, delighted and terrible. She wishes to see a star and is the one who sits beside [[blackwood:dr-halvorsen|Dr. Halvorsen]] when the first green lamp lights [[blackwood:the-lattice|the Lattice]]." },
+  ]);
+  setSec("blackwood:marisol", [
+    { h: "Who she is", b: "Engineer of [[blackwood:ark-of-144|the Ark of 144]], holding [[blackwood:the-seam|the Seam]] together and tracking [[blackwood:the-lattice|the Lattice]]. Her wish is simply to stop being so tired." },
+  ]);
+  setSec("blackwood:peony", [
+    { h: "Who she is", b: "Of [[blackwood:ark-of-144|the Ark of 144]], wearing a pink cardigan and an unblinking smile while insisting everything is going very well — until she apologizes to a little girl she heard through the pipes and motions for a vote." },
+  ]);
+  setSec("blackwood:kwabena", [
+    { h: "Who he is", b: "Treasurer of [[blackwood:ark-of-144|the Ark of 144]], a courteous man in a dark suit who states the thermodynamics of [[blackwood:the-lattice|the Lattice]] plainly: the warmth of the dead is made by grief. His wish is to be forgiven." },
+  ]);
+}
+
+// ---------- v128: Expanding All Remaining <100-Char Character Bios to 0 Stubs ----------
+{
+  const add = (id, text) => { if (CHARACTERS[id]?.sections?.[0]) CHARACTERS[id].sections[0].b += " " + text; };
+
+  add("madison-nomad:madison-nomad", "Accompanied by [[madison-nomad:dot|Dot]], she crosses towns that forget names, confronts [[madison-nomad:danny|Danny]]'s miracle brochures, answers twenty-nine sacks of old mail from [[madison-nomad:nell|Nell]], and faces [[madison-nomad:other-madison|her memory double]] in **No Screenies**.");
+  add("incarnate:war", "On [[incarnate:pelagia|Pelagia]] in **Book Two: The Salt and the Seam**, the heavy salt-pitted iron cleaver he forged from Pia's swallowed arguments remains her weapon at [[incarnate:drift-weir|the Drift-Weir]], and in **The Second Hinge** his voice still lingers in a bedroom door's first hinge.");
+  add("blackwood:biscuit", "Kept waiting outside [[blackwood:the-first-room|the First Room]] for 598 years, he bounds across the field the moment [[blackwood:yuki|Yuki]] opens the wall with [[blackwood:scythe|the Scythe]] to reunite with [[blackwood:sofia-halvorsen|Sofia Halvorsen]].");
+  add("blackwood:kiko", "Part of the chaotic varsity lineup during the Blackwood vs. Lakewood match, dodging soul-stealing tackles and sideline poisonings.");
+  add("blackwood:sleeping-kevin", "Appears alongside [[blackwood:kevin|Kevin]] and [[blackwood:the-parcel|the Parcel]] during the opening multiverse slides before [[blackwood:kevina|Kevina]] joins as co-courier.");
+  add("blackwood:dodgeball-guy", "Throws with lethal campus-sport enthusiasm during Blackwood's orientation and early athletic sequences.");
+  add("blackwood:referee", "Attempts to enforce rules in a game where [[blackwood:simone|Simone]] serves arsenic sports drinks and players steal souls by touch.");
+  add("blackwood:groundskeeper", "Maintains the treacherous turf around Blackwood's quad and stadium while the campus itself shifts and bites.");
+  add("blackwood:dave", "One of the students caught in Blackwood's chaotic ID Picture Day alongside [[blackwood:kevin|Kevin]] and [[blackwood:vane|Professor Vane]].");
+  add("blackwood:ruth", "When the campus paper edits the moon right out of the night sky, Ruth's own byline vanishes in red ink as [[blackwood:becca|Becca]] and [[blackwood:luna|Luna]] investigate.");
+  add("blackwood:sophie", "Appears in the rainy-park / early Blackwood sequence alongside young [[blackwood:madison|Madison]] and [[blackwood:ena|Ena]].");
+  add("incarnate:doctor", "Delivers clinical diagnosis and unsettling calm amid the early outbreaks and hospital scenes of the Corruption Saga.");
+  add("incarnate:brenda", "Her sunset wedding aboard the cruise ship in front of forty-two guests in matching turquoise T-shirts becomes a prime feast for [[incarnate:calypso|Calypso]].");
+  add("incarnate:milo", "Crosses paths with [[incarnate:calypso|Calypso]] among the four thousand passengers trapped on the seven-day Caribbean cruise before Westfield.");
+  add("incarnate:cooper", "Also referenced in **Open Tab**, where the house opens an account in [[calypso:calypso|Calypso]]'s name and first charges her for Cooper's way home.");
+  add("calypso:tess", "Survives the ferry crossing in [[incarnate:pelagia|Pelagia]] while the vessel still holds every passenger's name and what they wanted when they came aboard.");
+  add("calypso:brad", "[[incarnate:mark|Mark]]'s blunt, loyal best friend who pushes him to ask [[calypso:calypso|Calypso]] out before the barn changes everything.");
+  add("hollow-pine-post:kitsu", "Delivers four letters surfacing in the spring thaw for vanished winter houses, one of which still has somebody trying to come home.");
+  add("the-rain-appeal:elin", "Navigates stubborn forecasts and local conditions in **Seventy Percent** and **Local Conditions** so a moving van can return what a perfect forecast left out.");
+  add("kitsune:burl-tumbletoe", "Taken completely by surprise when [[kitsune:madison|Madison Pryce]] drops out of Kansas straight into his strawberry patch.");
+  add("kitsune:amy", "Tends the forgotten things growing inside school furniture in **The Little Public Gardener**, carefully pruning the letter that sprouted in [[kitsune:clara|Clara]]'s desk.");
+  add("kitsune:clara", "Returns to school looking for her missing coat and discovers [[kitsune:amy|Amy]] pruning an old letter that grew inside her desk.");
+  add("dead-letter-lease:june", "Navigates a building whose leases trap stolen years, joining the locksmith and framer in **The Open House** to help tenants take their years back.");
+  add("breakwater-rooms:bess", "Shares breakfast with the tide for forty-eight minutes to learn where it found the bent spoon.");
+  add("lux-velvette:craw", "Moves through the sold-out thirty-floor tower alongside [[lux-velvette:lux|Lux]] and [[lux-velvette:velvette|Velvette]] as the building's residents refuse to be treated as collateral.");
+  add("lux-velvette:rourke", "Intersects [[lux-velvette:lux|Lux]] and [[lux-velvette:velvette|Velvette]]'s tower claim from **The Quiet Unit** onward as the board's occupancy deeds unravel.");
+}
+
+// ---------- v129: Complete 28/28 Timelines + All 51 Remaining Non-Manga WORK_LORE Guides ----------
+{
+  TIMELINES["lux-velvette"] = [
+    ["Ep 1", "lv-hp-ep01", "The Board Meeting: Lux and Velvette arrive to claim a sold-out thirty-floor tower."],
+    ["Ep 2", "lv-hp-ep02", "Fire Safety Walk: Velvette brings an axe; Lux brings the bylaws."],
+    ["Ep 3", "lv-hp-ep03", "The Quiet Unit: a door between bedroom closets reveals the tenant who signed the covenant."],
+    ["Ep 4", "lv-hp-ep04", "Assessment Due: the tower tries to bill Lux and Velvette for their marriage."],
+    ["Ep 5", "lv-hp-ep05", "Open House: the walls act poorly and the elevator carries a knife."],
+    ["Ep 6", "lv-hp-ep06", "Deed of Occupancy: thirty floors of residents refuse to be collateral."],
+    ["Ep 7–9", "lv-hp-ep09", "The Chain Clause, Resident Vote, and Lower Floor: the building was meant to move."],
+    ["Ep 10–12", "lv-hp-ep10", "Moving Day, Witness Floor (Dot testifies), and Covenant Fire."],
+    ["Ep 13–15", "lv-hp-ep15", "The Three Knocks, Building That Left, and Signature Party at Blackwood."],
+  ];
+
+  TIMELINES["every-door-at-once"]?.push(
+    ["Act 4", "every-door-at-once-ep04", "The House in the Margin: Calypso enters the projection booth."],
+    ["Act 5", "every-door-at-once-ep05", "The Names We Keep: Madison, Nessa, and Inez discover the audience list is a deed."],
+    ["Finale", "every-door-at-once-ep06", "Every Door at Once: the worlds open together to return every borrowed person."],
+  );
+  TIMELINES["calypso-after-the-storm"]?.push(
+    ["Ep 5", "calypso-after-the-storm-ep05", "The Last Voice: the ninth lantern reveals the missing voice is refusal itself."],
+  );
+  TIMELINES["madison-nomad"]?.push(
+    ["Ep 10–12", "mn-ep12", "Freeway That Remembers, Courtesy Call, and County Line."],
+    ["Ep 13–15", "mn-ep15", "Empty Diner, Milepost, and Last Postcard into a roadless town."],
+    ["Ep 16–18", "mn-ep18", "Rest Stop, Map With a Pulse, and County of the Unclaimed."],
+  );
+  TIMELINES.blackwood?.push(
+    ["Convergence", "bw-ep45", "The Resident Floor & Brass Key: Lux, Velvette, Madison, Dot, and Yuki reach the first door of the Convergence."],
+    ["Platform Zero", "bw-ep47", "The Substitute Teacher, Club Fair, Midterm, Campus Tour, and Last Bell map Blackwood to Platform Zero."],
+    ["Encore Arc", "bw-ep52", "The Night the Choir Quit, Little Murder on the Side, Campus Is a Cage, and Requiem for the Vending Machine."],
+    ["Reopening", "bw-ep71", "The Night the Campus Sang Itself Open, followed by Leaseholder Zero-B through Night Market Under the Quad (Ep 72–82)."],
+  );
+
+  Object.assign(WORK_LORE, {
+    // Every Door at Once 4-6
+    "every-door-at-once-ep04": { sections: [{ h: "Episode guide", b: "[[calypso:calypso|Calypso]] follows a passenger's lost breakfast into the projection booth as the room between scenes prints unconsented people." }] },
+    "every-door-at-once-ep05": { sections: [{ h: "Episode guide", b: "[[every-door-at-once:madison|Madison]], [[call-sheet-zero:nessa|Nessa]], and [[the-vow-auditor:inez|Inez]] discover the audience list is also a deed." }] },
+    "every-door-at-once-ep06": { sections: [{ h: "Episode guide", b: "The worlds open together as the cast performs to return every borrowed person and decide who keeps the doors." }] },
+    // Calypso After the Storm 5
+    "calypso-after-the-storm-ep05": { sections: [{ h: "Episode guide", b: "The ninth lantern reveals the missing voice is refusal itself, while the Hush warns the next Convergence will have a body." }] },
+    // Lux & Velvette 1-15
+    "lv-hp-ep01": { sections: [{ h: "Episode guide", b: "[[lux-velvette:lux|Lux]] and [[lux-velvette:velvette|Velvette]] arrive to claim a thirty-floor tower already sold out from under its trapped residents." }] },
+    "lv-hp-ep02": { sections: [{ h: "Episode guide", b: "The stairwell requires written permission to leave; [[lux-velvette:velvette|Velvette]] brings an axe and [[lux-velvette:lux|Lux]] brings the bylaws." }] },
+    "lv-hp-ep03": { sections: [{ h: "Episode guide", b: "A door between Lux and Velvette's bedroom closets reveals the tenant whose signature made the covenant binding (introducing [[lux-velvette:rourke|Rourke]])." }] },
+    "lv-hp-ep04": { sections: [{ h: "Episode guide", b: "The tower invoices residents for every kindness they ever received, then tries to bill Lux and Velvette for their marriage." }] },
+    "lv-hp-ep05": { sections: [{ h: "Episode guide", b: "Buyers tour the building while residents stage an ordinary afternoon; the walls act poorly and the elevator has a knife (introducing [[lux-velvette:craw|Craw]])." }] },
+    "lv-hp-ep06": { sections: [{ h: "Episode guide", b: "At closing, Lux and Velvette secure one signature, one witness, and thirty floors of residents refusing to be collateral." }] },
+    "lv-hp-ep07": { sections: [{ h: "Episode guide", b: "A Blackwood rehearsal chain binds the tower to its residents, and the elevator uncovers an unplanned floor." }] },
+    "lv-hp-ep08": { sections: [{ h: "Episode guide", b: "Hell's Peak holds an election while the ballot box trades memories for votes." }] },
+    "lv-hp-ep09": { sections: [{ h: "Episode guide", b: "Lux and Velvette fight through the welcome committee and learn the building was meant to move." }] },
+    "lv-hp-ep10": { sections: [{ h: "Episode guide", b: "Hell's Peak moves into Blackwood's courtyard and asks its residents to choose a destination." }] },
+    "lv-hp-ep11": { sections: [{ h: "Episode guide", b: "A hidden floor records conflicting accounts of the covenant and asks [[blackwood:dot|Dot]] to testify." }] },
+    "lv-hp-ep12": { sections: [{ h: "Episode guide", b: "Lux and Velvette rewrite the covenant while the tower burns without heat." }] },
+    "lv-hp-ep13": { sections: [{ h: "Episode guide", b: "The tower's basement opens onto every address its residents were told they could not keep." }] },
+    "lv-hp-ep14": { sections: [{ h: "Episode guide", b: "Hell's Peak disappears and waits in a field beyond Blackwood's south gate." }] },
+    "lv-hp-ep15": { sections: [{ h: "Episode guide", b: "A final signature party brings the covenant back to Blackwood University." }] },
+    // Madison Nomad 10-18
+    "mn-ep10": { sections: [{ h: "Episode guide", b: "A highway sign remembers [[madison-nomad:madison-nomad|Madison]] before she reaches the exit." }] },
+    "mn-ep11": { sections: [{ h: "Episode guide", b: "A version of Madison who never left calls the Buick asking for one clean memory." }] },
+    "mn-ep12": { sections: [{ h: "Episode guide", b: "A county clerk asks Madison to choose one official version of herself." }] },
+    "mn-ep13": { sections: [{ h: "Episode guide", b: "Madison finds an empty diner serving everyone's favorite meal with nobody behind the counter." }] },
+    "mn-ep14": { sections: [{ h: "Episode guide", b: "A desert milepost points Madison toward a roadside museum built from what she forgot." }] },
+    "mn-ep15": { sections: [{ h: "Episode guide", b: "[[madison-nomad:madison-nomad|Madison]] and [[madison-nomad:dot|Dot]] follow a postcard into a town with no road leading in." }] },
+    "mn-ep16": { sections: [{ h: "Episode guide", b: "A rest stop offers Madison the life she lost free with purchase, while [[madison-nomad:dot|Dot]] finds her own name on the receipt." }] },
+    "mn-ep17": { sections: [{ h: "Episode guide", b: "A paper map beats under the dashboard, marking stops Madison remembers and one she hid from Dot." }] },
+    "mn-ep18": { sections: [{ h: "Episode guide", b: "The county line fills with people erased from every record, and Madison recognizes the clerk's handwriting." }] },
+    // Blackwood Ep 45-55 & 71-82
+    "bw-ep45": { sections: [{ h: "Episode guide", b: "[[blackwood:lux|Lux]], [[blackwood:velvette|Velvette]], [[blackwood:madison|Madison]], [[blackwood:dot|Dot]], and [[blackwood:yuki|Yuki]] enter a hidden floor charging residents for every memory they carry." }] },
+    "bw-ep46": { sections: [{ h: "Episode guide", b: "The Resident Floor opens a station beneath Blackwood, leading to the first door of the Convergence." }] },
+    "bw-ep47": { sections: [{ h: "Episode guide", b: "A substitute teacher calls roll for three centuries of missing students, and [[blackwood:sasha|Sasha]] finds herself marked present at [[kitsune:platform-zero|Platform Zero]]." }] },
+    "bw-ep48": { sections: [{ h: "Episode guide", b: "Aggressive club recruitment reveals [[kitsune:platform-zero|Platform Zero]] listed as an official after-school activity." }] },
+    "bw-ep49": { sections: [{ h: "Episode guide", b: "Blackwood's midterm grades students on memories they promised to forget while the answer key maps [[kitsune:platform-zero|Platform Zero]]." }] },
+    "bw-ep50": { sections: [{ h: "Episode guide", b: "Open House visitors tour futures the school wants to keep until a child's impossible train sighting exposes the next route." }] },
+    "bw-ep51": { sections: [{ h: "Episode guide", b: "The last bell opens a classroom station beneath Blackwood, sending [[blackwood:sasha|Sasha]], [[blackwood:kevin|Kevin]], and [[blackwood:mina|Mina]] onto a train toward an unpassable class." }] },
+    "bw-ep52": { sections: [{ h: "Episode guide", b: "Blackwood's student choir resigns mid-song, and its unfinished harmony opens doors beneath the campus." }] },
+    "bw-ep53": { sections: [{ h: "Episode guide", b: "A dining-hall murder mystery turns real when the cast refuses to break character, leaving [[blackwood:imani|Imani]] and [[blackwood:kevin|Kevin]] one service to solve it." }] },
+    "bw-ep54": { sections: [{ h: "Episode guide", b: "A bright freshman welcome song traps the quad in a loop, forcing the cast to sing verses Blackwood keeps editing out." }] },
+    "bw-ep55": { sections: [{ h: "Episode guide", b: "When [[blackwood:vending-machine|Vending Machine Four]] finally dies, the campus holds a wake and discovers it kept everyone's last words." }] },
+    "bw-ep71": { sections: [{ h: "Episode guide", b: "Feature-length musical horror event: every song ever sung at Blackwood returns in the voices of the dead, exposing the original bargain beneath the university." }] },
+    "bw-ep72": { sections: [{ h: "Episode guide", b: "During post-closure inspection, [[blackwood:madison|Madison]] finds an occupied room with no door and a lease older than Blackwood." }] },
+    "bw-ep73": { sections: [{ h: "Episode guide", b: "Blackwood's old infirmary grows back around patients; [[blackwood:yuki|Yuki]] and [[blackwood:violet|Violet]] descend to stop it from making survival permanent." }] },
+    "bw-ep74": { sections: [{ h: "Episode guide", b: "A fundraising tour opens a gift shop on Blackwood's uncovered old street selling souvenirs containing unconsented memories." }] },
+    "bw-ep75": { sections: [{ h: "Episode guide", b: "A duplicate midnight staff appears to finish undone work, their union song exposing a bargain in the maintenance tunnels." }] },
+    "bw-ep76": { sections: [{ h: "Episode guide", b: "A reopening casting call assigns applicants roles from Blackwood's past, including victims who never left the stage." }] },
+    "bw-ep77": { sections: [{ h: "Episode guide", b: "A storm forms inside the closed chapel; [[blackwood:violet|Violet]] and [[blackwood:yuki|Yuki]] investigate without turning the storm into a spectacle." }] },
+    "bw-ep78": { sections: [{ h: "Episode guide", b: "The old examination hall reopens demanding proof the dead deserve to leave; [[blackwood:kevin|Kevin]] and [[blackwood:sasha|Sasha]] challenge a rigged grading system." }] },
+    "bw-ep79": { sections: [{ h: "Episode guide", b: "A bridge to the recovered street swaps memories on every crossing, forcing [[blackwood:madison|Madison]], [[blackwood:lux|Lux]], and [[blackwood:velvette|Velvette]] to intervene." }] },
+    "bw-ep80": { sections: [{ h: "Episode guide", b: "Blackwood's student radio station WBRK broadcasts a call-in show from unborn listeners who know how the repaired campus will fail." }] },
+    "bw-ep81": { sections: [{ h: "Episode guide", b: "A temporary residence hall's borrowed beds remember their last occupants and refuse to let new ones wake alone." }] },
+    "bw-ep82": { sections: [{ h: "Episode guide", b: "A midnight market opens beneath the damaged quad trading favors, where [[blackwood:madison|Madison]] and [[blackwood:sasha|Sasha]] find vendors selling undischarged university obligations." }] },
+  });
+}
+
+// ---------- v130: Concepts & Places for All 28 Series + Kitsune Manga Leads ----------
+{
+  CONCEPTS.push(
+    { id: "kitsune-convergence:the-brass-station", kind: "place", title: "The Brass Station", body: "The convergence platform beneath Blackwood where a living map, a night bus, a greenhouse seed, and [[kitsune-convergence:the-hush|the Hush]] meet." },
+    { id: "kitsune-convergence:the-hush", kind: "concept", title: "The Hush", body: "The erasing force at the centre of the Convergence, demanding a name and a price across **Kitsune Convergence**, **Incarnate: Afterlight**, and **Calypso: After the Storm**." },
+    { id: "incarnate-afterlight:underground-bells", kind: "concept", title: "The Underground Bells", body: "Bells ringing beneath the Seam after the end, revealing to [[incarnate-afterlight:mara|Mara]] the thread the Hush left tied to her family." },
+    { id: "backrooms-after-hours:the-break-room-below", kind: "place", title: "The Break Room Below", body: "A break room beneath the numbered floors where vending machines dispense teeth, a printer hides a folded [[kitsune:platform-zero|Platform Zero]], and [[backrooms-after-hours:nia|Nia]] stamps every trapped badge present." },
+    { id: "calypso-after-the-storm:the-nine-name-choir", kind: "concept", title: "The Nine-Name Choir", body: "A drowned choir in the submerged city beneath a Blackwood ticket, whose missing ninth name belongs to refusal itself — the witness [[kitsune-convergence:the-hush|the Hush]] cannot erase." },
+    { id: "calypso-after-the-storm:blackwood-ship", kind: "place", title: "Blackwood (The Iron Ship)", body: "Blackwood University rising from the sea as an iron ship in **The School Is a Ship**, carrying [[calypso-after-the-storm:calypso|Calypso]] toward a door beneath the stage." },
+    { id: "every-door-at-once:the-margin-booth", kind: "place", title: "The Projection Booth in the Margin", body: "A room between scenes that prints unconsented people and holds an audience list that is also a binding deed." },
+    { id: "the-rain-appeal:weather-office", kind: "place", title: "The Weather Office", body: "The stubborn forecast bureaucracy that [[the-rain-appeal:elin|Elin]] appeals while a moving van races to return what a perfect forecast left out." },
+    { id: "the-vow-auditor:the-vow-machine", kind: "concept", title: "The Vow Auditor's Ledger", body: "A courthouse system where marriage certificates charge living witnesses as late fees and machines accept returned promises in exchange for wedding rings." },
+    { id: "call-sheet-zero:the-phantom-studio", kind: "place", title: "The Phantom Studio", body: "A film lot where technicians wheel the moon away, collect cast voices after wrap, and screen films before dawn." },
+    { id: "dead-letter-lease:the-future-flat", kind: "place", title: "The Future Flat", body: "An apartment where [[dead-letter-lease:june|June]] finds her ex nine months ahead, and tenants must reclaim winters and years sold for twenty pounds." },
+    { id: "last-save-lunch:the-brass-token", kind: "concept", title: "The Brass Lunch Token", body: "A single brass token that forces [[last-save-lunch:emi|Emi]] to choose between saving her lunch shift and rescuing stranded passengers." },
+    { id: "undertone:the-rice-cooker", kind: "concept", title: "The Rice-Cooker Monitor", body: "[[undertone:sol|Sol]]'s makeshift receiver: placing a white wristband inside a rice cooker on *KEEP WARM* brings [[undertone:haein|Haein]]'s voice back through the steam." },
+    { id: "lux-velvette:hells-peak-tower", kind: "place", title: "Hell's Peak Tower", body: "A thirty-floor residential tower claimed by [[lux-velvette:lux|Lux]] and [[lux-velvette:velvette|Velvette]] whose walls act poorly, whose elevator carries a knife, and whose covenant eventually walks into Blackwood's courtyard." },
+    { id: "the-night-bridge:the-voice-archive", kind: "concept", title: "The Bridge Toll Archive", body: "Voices paid as tolls to cross [[the-night-bridge:lio|Lio]]'s fog-bound bridge, which Lio tries to preserve when opening the bridge by daylight." },
+    { id: "breakwater-rooms:the-breakwater-boardinghouse", kind: "place", title: "The Breakwater Boardinghouse", body: "[[breakwater-rooms:len|Len]]'s seaside boardinghouse built into the sea wall, where squalls check in and the tide sits down for breakfast." },
+    { id: "borrowed-hours:the-borrowed-hours-office", kind: "place", title: "The Borrowed Hours Office", body: "Where [[borrowed-hours:fen|Fen]] and [[borrowed-hours:bertie|Bertie]] store forty-three minutes in coat linings, factory strikes, and unused years tied to kitchen chairs." },
+    { id: "low-water-cinema:seat-j7", kind: "place", title: "Seat J7", body: "The wet-cushioned seat at [[low-water-cinema:iona|Iona]]'s low-tide cinema left empty until the interval, when someone speaks to it." },
+    { id: "hollow-pine-post:the-thaw-route", kind: "place", title: "The Thaw Route", body: "The spring-thaw mountain post route where [[hollow-pine-post:kitsu|Kitsu]] delivers letters to vanished winter houses and [[hollow-pine-post:pell|Pell]] rides a timetable missing Tuesday." },
+    { id: "lake-library:the-thunder-drawer", kind: "concept", title: "The Thunder Drawer", body: "A drawer in the drowned library that holds twenty-eight storms and a goat that remembers [[lake-library:sorrel|Sorrel]] as a child." },
+    { id: "madison-nomad:the-buick", kind: "concept", title: "The Road Buick", body: "The car carrying [[madison-nomad:madison-nomad|Madison]] and [[madison-nomad:dot|Dot]] across towns that forget names, rest stops with life receipts, and a paper map with a pulse." },
+  );
+
+  Object.assign(CHARACTERS, {
+    "kitsune:nori": { title: "Nori", role: "Arcade attendant", firstIn: "orig-last-light-arcade-1", sections: [{ h: "Who they are", b: "Attendant at **Last Light Arcade**, where a cabinet stays on after closing to ask Nori to deliver a long-lost prize and track down a retired custodian for an unfinished rematch." }] },
+    "kitsune:lio-moon": { title: "Lio (Moon Repair Club)", role: "Moon mender", firstIn: "orig-moon-repair-club", sections: [{ h: "Who they are", b: "Armed with a moonlit sewing kit in **Moon Repair Club**, Lio mends an unraveling silver thread above the rooftops and climbs toward the crater choir to find a missing note." }] },
+    "kitsune:tavi": { title: "Tavi", role: "Station lantern keeper", firstIn: "orig-mosslight-station-2", sections: [{ h: "Who they are", b: "Carries a firefly jar beneath the tracks in **Mosslight Station** to relight the village lantern before dawn." }] },
+    "kitsune:mei": { title: "Mei", role: "Paper dragon postmistress", firstIn: "orig-paper-dragon-post", sections: [{ h: "Who she is", b: "Hires a paper dragon courier in **Paper Dragon Post**, sending parcels addressed to the rain and following undeliverable mail beyond the clouds." }] },
+    "kitsune:rin": { title: "Rin", role: "Harbor cook", firstIn: "orig-saltwind-kitchen", sections: [{ h: "Who they are", b: "Runs **Saltwind Kitchen** by the quiet harbor, cooking recipes delivered in bottles washed ashore until a second chair appears at the table." }] },
+    "kitsune:aki": { title: "Aki", role: "Comet follower", firstIn: "orig-the-fox-and-the-comet", sections: [{ h: "Who they are", b: "Follows a blue spark from a fallen comet to a long-dark cottage in **The Fox and the Comet**." }] },
+    "kitsune:jun": { title: "Jun", role: "Tide gardener", firstIn: "orig-the-tide-garden", sections: [{ h: "Who they are", b: "After the tide takes his salt peas, Jun follows the last surviving vine under the pier in **The Tide Garden**." }] },
+  });
+
+  Object.assign(WORK_LORE, {
+    "orig-kitsu-4": { sections: [{ h: "Manga guide", b: "Fourth chapter of *Kitsu Delivers*: [[kitsune:kitsu|Kitsu]] carries a letter for a kitchen in a house that has grown legs and set out for the coast." }] },
+    "orig-cloud-laundromat": { sections: [{ h: "Manga guide", b: "[[kitsune:mina|Mina]] pulls a red sock from a thundercloud and follows the stitched address to an empty garden." }] },
+    "orig-last-light-arcade-1": { sections: [{ h: "Manga guide", b: "Opens *Last Light Arcade*: a cabinet stays on after closing and asks [[kitsune:nori|Nori]] to deliver a prize left behind years ago." }] },
+    "orig-moon-repair-club": { sections: [{ h: "Manga guide", b: "Opens *Moon Repair Club*: [[kitsune:lio-moon|Lio]] and a moonlit sewing kit mend a silver thread unraveling above the rooftops." }] },
+    "orig-mosslight-station": { sections: [{ h: "Manga guide", b: "A train stops at an unmapped platform where a tiny village beneath the tracks needs a lost seed (**Mosslight Station**)." }] },
+    "orig-paper-dragon-post": { sections: [{ h: "Manga guide", b: "Opens *Paper Dragon Post*: [[kitsune:mei|Mei]] hires a paper dragon courier whose first parcel is addressed to the rain." }] },
+    "orig-saltwind-kitchen": { sections: [{ h: "Manga guide", b: "When the harbor goes quiet, [[kitsune:rin|Rin]] cooks a recipe delivered in a bottle washed ashore (**Saltwind Kitchen**)." }] },
+    "orig-blackwood-sasha-velvette": { sections: [{ h: "Manga guide", b: "When Blackwood's clock strikes thirteen, [[blackwood:sasha|Sasha]] and [[blackwood:velvette|Velvette]] find an hour hidden inside [[blackwood:east-stairwell|the east stairwell]]." }] },
+    "orig-the-fox-and-the-comet": { sections: [{ h: "Manga guide", b: "[[kitsune:aki|Aki]] follows a blue spark from a fallen comet to a cottage that has been dark for years." }] },
+    "orig-the-tide-garden": { sections: [{ h: "Manga guide", b: "After the tide takes his salt peas, [[kitsune:jun|Jun]] follows the last surviving vine under the pier." }] },
   });
 }

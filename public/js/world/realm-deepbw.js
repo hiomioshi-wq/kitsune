@@ -34,7 +34,7 @@ export const DBW = {
         npc("simone2", "Simone", "Simone Adeyemi-Park", 14, 7, "bw-ep21", ["Nine hundred and sixty thousand people. Four hundred days of heat.", "I locked the door. I kept her coat."]),
         npc("kwabena2", null, "Kwabena", 8, 10, "bw-ep21", ["The thermal charts don't lie. Grief burns hotter than coal."], { look: { c: "#23232b", a: "#ddd", st: 5, sk: 6, h: "#1a1818", e: "#111", f: "smart" } }),
       ],
-      doors: [{ x: 14, y: 15, to: "cathedral", tx: 10, ty: 1, label: "Descend to the Cathedral Inside-Out" }, { x: 14, y: 0, to: "meridian_roof", tx: 11, ty: 10, label: "Up to the Observation Deck" }],
+      doors: [{ x: 14, y: 15, to: "cathedral", tx: 10, ty: 1, label: "Descend to the Cathedral Inside-Out" }, { x: 14, y: 0, to: "meridian_roof", tx: 11, ty: 10, label: "Up to the Observation Deck" }, { x: 0, y: 8, to: "dbw_meridian_greenhouse", tx: 16, ty: 5, label: "West into Hydroponics Bay 9" }],
     },
     airlock: {
       name: "Airlock 13 · The Drift", room: 1, w: 18, h: 10, base: "void", bg: "#020308", tint: "rgba(70,150,255,.08)",
@@ -110,7 +110,7 @@ export const DBW = {
         npc("biscuit8", null, "Biscuit", 12, 7, "bw-ep22", ["Eight legs, all of them moving at once. He drops a stick at your paws and waits."], { look: { c: "#c98a4a", a: "#fff4d6", st: 2, sk: 1, h: "#8a5a2a", e: "#111", f: "fur" } }),
         npc("madison2", "Madison", "Madison", 15, 5, "bw-ep22", ["Don't look at me like that. I came out to see the dog.", "Okay, fine, the sky looks better without a ceiling."]),
       ],
-      doors: [{ x: 12, y: 13, to: "first_wall", tx: 10, ty: 1, label: "Back to the Wall Yuki Opened" }, { x: 23, y: 7, to: "meadow_south", tx: 1, ty: 5, label: "Out to the Open Sky Overlook" }],
+      doors: [{ x: 12, y: 13, to: "first_wall", tx: 10, ty: 1, label: "Back to the Wall Yuki Opened" }, { x: 23, y: 7, to: "meadow_south", tx: 1, ty: 5, label: "Out to the Open Sky Overlook" }, { x: 0, y: 7, to: "dbw_biscuit_barn", tx: 15, ty: 5, label: "Into Biscuit's Eight-Legged Barn" }],
     },
     archivist_annex: {
       name: "The Unfiled Annex", room: 1, w: 20, h: 12, base: "stone", bg: "#0a0a10", tint: "rgba(160,140,220,.08)",

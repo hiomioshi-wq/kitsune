@@ -33,6 +33,10 @@ import { createMadisonRoad } from "./blackwood-madison-road.js";
 import { createMadisonGallery } from "./blackwood-madison-gallery.js";
 import { createMadisonMotel } from "./blackwood-madison-motel.js";
 import { createEnemyGauntlet } from "./blackwood-enemy-gauntlet.js";
+import { createSouthCampus } from "./blackwood-south-campus.js";
+import { createUnderCampus } from "./blackwood-under-campus.js";
+import { createEastCampus } from "./blackwood-east-campus.js";
+import { createHellsPeak } from "./blackwood-hells-peak.js";
 import { createPowers } from "./powers.js";
 import { speakAs, execVoiceCmds, askChatLine } from "./mindai.js";
 import { settings } from "../store.js";
@@ -60,12 +64,14 @@ export function openRealm(host, id, ctx) {
   // Every building gets a door out to the street, placed on the room's bottom wall.
   for (const sc of Object.values(scenes)) for (const b of sc.b || []) if (b.to && scenes[b.to]) { const dx = b.x + Math.floor(b.w / 2), dy = b.y + b.h, room = scenes[b.to], rx = Math.floor(room.w / 2); sc.doors.push({ x: dx, y: dy, to: b.to, tx: rx, ty: room.h - 2, label: `Enter ${b.name}`, need: b.need, lock: b.lock }); if (!room.doors.some((d) => d.to === sc.id && d.y === room.h - 1)) room.doors.push({ x: rx, y: room.h - 1, to: sc.id, tx: dx, ty: dy + 1, label: "Back outside" }); const i = (room.h - 1) * room.w + rx; room.grid[i] = "door"; room.solid[i] = 0; }
   for (const r of R.relics || []) { const sc = scenes[r.s]; sc.npcs = [...(sc.npcs || []), { id: "relic-" + r.id, relic: r, name: r.name, x: r.x, y: r.y, art: "relic", verb: "Pick up", story: r.story, lines: [r.text] }]; }
-  st.found ||= {};
-  st.visited ||= {};
-  st.defeated ||= {};
-  const relicTotal = (R.relics || []).length, hiddenNpc = (n) => (n.relic && st.found[n.relic.id]) || (n.patrolRescue && !st.beat?.[PATROL_BOSS]);
-  st.step ||= 0;
-  st.deaths ||= 0;
+  const record = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  for (const key of ["found", "visited", "defeated", "clear", "paidClear", "patrolCleared", "beat", "best"]) st[key] = record(st[key]);
+  const relics = R.relics || [];
+  const relicTotal = relics.length;
+  const relicsFound = () => relics.filter((relic) => st.found[relic.id]).length;
+  const hiddenNpc = (n) => (n.relic && st.found[n.relic.id]) || (n.patrolRescue && !st.beat[PATROL_BOSS]);
+  st.step = Number.isSafeInteger(st.step) && st.step >= 0 ? Math.min(st.step, R.quest.length) : 0;
+  st.deaths = Number.isSafeInteger(st.deaths) && st.deaths >= 0 ? st.deaths : 0;
   if (!Object.hasOwn(scenes, st.scene) || !Number.isFinite(st.x) || !Number.isFinite(st.y)) {
     st.scene = R.start[0];
     st.x = (R.start[1] + .5) * T;
@@ -90,7 +96,7 @@ export function openRealm(host, id, ctx) {
       $(".rm-stat").textContent = `${R.deathWord} · ${st.deaths}`;
       return;
     }
-    const q = quest(); if (R.endless) { const left = hounds.filter((h) => !h.dead).length, m = STAIR_MODS[st.mod || 0]; $(".rm-place").textContent = `The Bottomless Stair · Depth ${(st.depth || 0) + 1}`; $(".rm-goal").textContent = `${m[0] ? `${m[0]}: ${m[1]}. ` : ""}${left ? `${left} left on this floor` : "The stairs are open. Descend."}`; $(".rm-stat").textContent = `Best depth ${st.best || 0} · ${R.deathWord}: ${st.deaths}`; return; } if (R.bountyId) { const left = hounds.filter((h) => !h.dead).length; $(".rm-goal").textContent = st.clear?.[sc.id] ? "Bounty collected. Leave whenever you like." : st.wave >= sc.waves.length ? `Bring it down: ${left} left` : `Wave ${st.wave + 1} of ${sc.waves.length + 1}: ${left} left`; $(".rm-stat").textContent = `${R.deathWord}: ${st.deaths}${st.beat ? ` · Hunted ${st.beat} times` : ""}`; return; } if (R.delve) { const left = hounds.filter((h) => !h.dead).length, hasBoss = sc.npcs?.some((n) => n.boss); $(".rm-goal").textContent = hasBoss ? (st.beat ? "You beat it. Fight it again, or head back up." : "Face what lives at the bottom.") : left ? `Clear this floor: ${left} left` : "The stairs are open. Descend."; $(".rm-stat").textContent = `${R.deathWord}: ${st.deaths} · Caches ${Object.keys(st.found).length}/${relicTotal}${st.beat ? " · Beaten" : ""}`; return; } $(".rm-goal").textContent = (st.aiTask ? `Order (${st.aiTask.who}): ${st.aiTask.text} · ` : "") + (bestie?.goal() || song?.goal() || (q ? q.goal : R.doneGoal)); $(".rm-stat").textContent = `${R.deathWord}: ${st.deaths} · Chapter ${Math.min(st.step + 1, R.quest.length)} of ${R.quest.length} · Relics ${Object.keys(st.found).length}/${relicTotal} · Rooms ${Object.keys(st.visited).length}/${Object.keys(scenes).length}`; };
+    const q = quest(); if (R.endless) { const left = hounds.filter((h) => !h.dead).length, m = STAIR_MODS[st.mod || 0]; $(".rm-place").textContent = `The Bottomless Stair · Depth ${(st.depth || 0) + 1}`; $(".rm-goal").textContent = `${m[0] ? `${m[0]}: ${m[1]}. ` : ""}${left ? `${left} left on this floor` : "The stairs are open. Descend."}`; $(".rm-stat").textContent = `Best depth ${st.best || 0} · ${R.deathWord}: ${st.deaths}`; return; } if (R.bountyId) { const left = hounds.filter((h) => !h.dead).length; $(".rm-goal").textContent = st.clear?.[sc.id] ? "Bounty collected. Leave whenever you like." : st.wave >= sc.waves.length ? `Bring it down: ${left} left` : `Wave ${st.wave + 1} of ${sc.waves.length + 1}: ${left} left`; $(".rm-stat").textContent = `${R.deathWord}: ${st.deaths}${st.beat ? ` · Hunted ${st.beat} times` : ""}`; return; } if (R.delve) { const left = hounds.filter((h) => !h.dead).length, hasBoss = sc.npcs?.some((n) => n.boss); $(".rm-goal").textContent = hasBoss ? (st.beat ? "You beat it. Fight it again, or head back up." : "Face what lives at the bottom.") : left ? `Clear this floor: ${left} left` : "The stairs are open. Descend."; $(".rm-stat").textContent = `${R.deathWord}: ${st.deaths} · Caches ${relicsFound()}/${relicTotal}${st.beat ? " · Beaten" : ""}`; return; } $(".rm-goal").textContent = (st.aiTask ? `Order (${st.aiTask.who}): ${st.aiTask.text} · ` : "") + (bestie?.goal() || song?.goal() || (q ? q.goal : R.doneGoal)); $(".rm-stat").textContent = `${R.deathWord}: ${st.deaths} · Chapter ${Math.min(st.step + 1, R.quest.length)} of ${R.quest.length} · Relics ${relicsFound()}/${relicTotal} · Rooms ${Object.keys(st.visited).length}/${Object.keys(scenes).length}`; };
   const spawnHounds = (list) => { foeShots = []; if ((R.delve && st.clear?.[sc.id]) || st.patrolCleared?.[sc.id]) { hounds = []; return; } const mod = R.endless ? STAIR_MODS[st.mod || 0][0] : ""; let spawnList = list || sc.hounds || []; if (R.endless) { const n = Math.min(spawnList.length, 4 + Math.floor((st.depth || 0) / 2) + (mod === "Crowded" ? 3 : 0)); spawnList = spawnList.slice(0, n).map((q, i) => (i === 0 && (st.depth || 0) % 5 === 4 ? [q[0], q[1], q[2], 3] : q)); } hounds = spawnList.map(([x, y, ai, scale = 1], spawnIndex) => { const kind = R.delve || sc.patrol ? ai : sc.monster || "hound", f = rpg.stats(R.delve || sc.patrol ? ({ melee: "hound", shoot: "follower", charge: "clump" })[ai] : kind), power = R.endless ? (st.depth || 0) * .5 : sc.power || 0, pow = R.delve ? .8 * (1 + power * .24) * (mod === "Armoured" ? 1.4 : mod === "Brittle" ? .7 : 1) : 1, max = Math.round(f.max * pow * (scale > 1 ? scale : 1)); const persistentRoom = !R.delve && !R.endless && !R.bountyId && !sc.waves && !sc.patrol;
       const defeated = persistentRoom && settings.world?.realmRespawn === false && st.defeated[sc.id]?.includes(spawnIndex);
       return { spawnIndex, dead: !!defeated, size: scale, hx: (x + .5) * T, hy: (y + .5) * T, x: (x + .5) * T, y: (y + .5) * T, kind, ai: R.delve || sc.patrol ? ai : "", tier: f.tier + (R.delve ? 1 : 0), hp: max, max, hit: f.hit + (R.delve ? Math.floor(power / 3) : 0) + (scale > 1 ? 1 : 0) + (mod === "Frenzied" || mod === "Biting" ? 1 : 0), speed: f.speed * (mod === "Swift" ? 1.22 : 1), kx: 0, ky: 0, stun: 0, bite: 0, fire: 0, cd: 0 }; }); };
@@ -141,6 +147,10 @@ export function openRealm(host, id, ctx) {
   const madisonGallery = id === "blackwood" ? createMadisonGallery(st, { say, save, closeTalk, reward: ctx.reward, ping: ctx.ping }) : null;
   const madisonMotel = id === "blackwood" ? createMadisonMotel(st, { say, save, reward: ctx.reward, ping: ctx.ping }) : null;
   const enemyGauntlet = id === "blackwood" ? createEnemyGauntlet(st, { say, save, reward: ctx.reward, ping: ctx.ping }) : null;
+  const southCampus = id === "blackwood" ? createSouthCampus(st, { say, save, reward: ctx.reward, ping: ctx.ping }) : null;
+  const underCampus = id === "blackwood" ? createUnderCampus(st, { say, save, reward: ctx.reward, ping: ctx.ping }) : null;
+  const eastCampus = id === "blackwood" ? createEastCampus(st, { say, save, reward: ctx.reward, ping: ctx.ping }) : null;
+  const hellsPeak = id === "blackwood" ? createHellsPeak(st, { say, save, reward: ctx.reward, ping: ctx.ping }) : null;
   const readBtn = (sid) => { const t = sid && ctx.title(sid); return t ? [[`Read ${t}`, () => ctx.openStory(sid)]] : []; };
   const undertone = id === "incarnate" ? createUndertone(st, { say, save, reward: ctx.reward, ping: ctx.ping, read: readBtn }) : null;
   function advance(n, q) {
@@ -180,9 +190,9 @@ export function openRealm(host, id, ctx) {
     return btns;
   };
   function interact(e) {
-    if (undertone?.interact(e) || dispatch?.interact(e) || boilers?.interact(e, sc.boiler) || darkroom?.interact(e, sc.photoSite) || clubs?.interact(e) || radio?.interact(e) || archive?.interact(e) || weather?.interact(e) || election?.interact(e) || wellness?.interact(e) || canteen?.interact(e) || checkout?.interact(e) || theater?.interact(e) || stars?.interact(e) || grafting?.interact(e) || debate?.interact(e) || bus?.interact(e) || market?.interact(e) || clockwork?.interact(e) || cartography?.interact(e) || security?.interact(e) || madisonRoad?.interact(e) || madisonGallery?.interact(e) || madisonMotel?.interact(e) || enemyGauntlet?.interact(e)) return;
+    if (undertone?.interact(e) || dispatch?.interact(e) || boilers?.interact(e, sc.boiler) || darkroom?.interact(e, sc.photoSite) || clubs?.interact(e) || radio?.interact(e) || archive?.interact(e) || weather?.interact(e) || election?.interact(e) || wellness?.interact(e) || canteen?.interact(e) || checkout?.interact(e) || theater?.interact(e) || stars?.interact(e) || grafting?.interact(e) || debate?.interact(e) || bus?.interact(e) || market?.interact(e) || clockwork?.interact(e) || cartography?.interact(e) || security?.interact(e) || madisonRoad?.interact(e) || madisonGallery?.interact(e) || madisonMotel?.interact(e) || enemyGauntlet?.interact(e) || southCampus?.interact(e) || underCampus?.interact(e) || eastCampus?.interact(e) || hellsPeak?.interact(e)) return;
     if (e.giveWeapon && !rpg.r.owned.includes(e.giveWeapon)) { rpg.r.owned.push(e.giveWeapon); rpg.r.weapon = e.giveWeapon; save(); ctx.ping("done"); }
-    if (e.relic) { if (st.found[e.relic.id]) return say(null, `You already found ${e.relic.name}.`, [["Keep it", closeTalk, 1], ...readBtn(e.relic.story)]); st.found[e.relic.id] = 1; ctx.reward(25); hud(); save(); ctx.ping("done"); return say(null, `You found ${e.relic.name}. ${e.relic.text}${Object.keys(st.found).length === relicTotal ? " That was the last relic here. (+200 mon)" : ""}`, [["Keep it", closeTalk, 1], ...readBtn(e.relic.story)]), void (Object.keys(st.found).length === relicTotal && ctx.reward(200)); }
+    if (e.relic) { if (st.found[e.relic.id]) return say(null, `You already found ${e.relic.name}.`, [["Keep it", closeTalk, 1], ...readBtn(e.relic.story)]); st.found[e.relic.id] = 1; ctx.reward(25); hud(); save(); ctx.ping("done"); return say(null, `You found ${e.relic.name}. ${e.relic.text}${relicsFound() === relicTotal ? " That was the last relic here. (+200 mon)" : ""}`, [["Keep it", closeTalk, 1], ...readBtn(e.relic.story)]), void (relicsFound() === relicTotal && ctx.reward(200)); }
     const q = quest();
     if (bestie && !(q && q.who === e.id) && bestie.interact(e)) return;
     if (song && !(q && q.who === e.id) && song.interact(e)) return;
@@ -258,8 +268,21 @@ export function openRealm(host, id, ctx) {
     const dispatchHtml = report ? `<h3 class="h3">After-Hours Dispatch</h3><p>${esc(report.summary)}</p>
       <ul class="wd-list">${report.cases.map((job) => `<li class="${job.done ? "ok" : ""}"><strong>${esc(job.title)}</strong>
         ${job.done ? "<span>Delivered</span>" : job.notes.map((note) => `<span>${esc(note)}</span>`).join("")}</li>`).join("")}</ul>` : "";
+    const scSt = southCampus?.journal(), ucSt = underCampus?.journal(), ecSt = eastCampus?.journal(), hpSt = hellsPeak?.journal();
+    const wingHtml = (scSt || ucSt || ecSt || hpSt) ? `<h3 class="h3">South, East, Hell's Peak &amp; Convergence Wings</h3><ul class="wd-list">
+      <li class="${scSt?.rollCall ? "ok" : ""}"><strong>History Room 13 Roll Call</strong><span>${scSt?.rollCall ? "Certified" : "Pending"}</span></li>
+      <li class="${scSt?.dinnerSolved ? "ok" : ""}"><strong>Dining Hall Dinner Theatre</strong><span>${scSt?.dinnerSolved ? "Mystery solved" : `${scSt?.dinnerClues?.length || 0}/2 clues`}</span></li>
+      <li class="${scSt?.bakeWinner ? "ok" : ""}"><strong>Student Union Bake-Off</strong><span>${scSt?.bakeWinner ? `Winner: ${esc(scSt.bakeWinner)}` : "Unjudged"}</span></li>
+      <li class="${ucSt?.houseRules ? "ok" : ""}"><strong>Sasha &amp; Velvette House Rules</strong><span>${ucSt?.houseRules ? "Signed" : "Unsigned"}</span></li>
+      <li class="${(ucSt?.locks?.length || 0) >= 3 ? "ok" : ""}"><strong>Resident Floor Brass Locks</strong><span>${ucSt?.locks?.length || 0}/3 turned</span></li>
+      <li class="${ucSt?.trainQuiz ? "ok" : ""}"><strong>Classroom Train · Car Zero Quiz</strong><span>${ucSt?.trainQuiz ? "Passed" : "Pending"}</span></li>
+      <li class="${ecSt?.giftCode ? "ok" : ""}"><strong>East Quad Gift Shop Exit</strong><span>${ecSt?.giftCode ? "Receipt printed" : "Locked"}</span></li>
+      <li class="${ecSt?.wbrkTuned ? "ok" : ""}"><strong>WBRK 13.5 FM Carrier Lock</strong><span>${ecSt?.wbrkTuned ? "Tuned" : "Static"}</span></li>
+      <li class="${ecSt?.voucher ? "ok" : ""}"><strong>Under-Quad Night Market Stamp</strong><span>${ecSt?.voucher ? "Chartered" : "Unstamped"}</span></li>
+      <li class="${hpSt?.rulesChecked && hpSt?.voted ? "ok" : ""}"><strong>Hell's Peak HOA Bylaws &amp; Vote</strong><span>${hpSt?.rulesChecked ? "Signed" : "Unsigned"} · ${hpSt?.voted ? "Voted" : "Open"}</span></li>
+    </ul>` : "";
     const rows = R.quest.map((q, i) => `<li class="${i < st.step ? "ok" : ""}"><strong>${i <= st.step ? esc(q.title) : "???"}</strong><span>${i < st.step ? "Done" : i === st.step ? esc(q.goal) : ""}</span></li>`).join("");
-    panelEl.hidden = false; panelEl.innerHTML = `<header><h2>${esc(R.title)}</h2><button class="btn" type="button" id="rm-x">Close <kbd>Esc</kbd></button></header><div class="wd-pbody"><ol class="wd-list">${rows}</ol>${undertone ? `<h3 class="h3">Undertone</h3><p>Encore Stage, backstage at Halcyon High · ${undertone.completed()}/3 mixes complete.</p>` : ""}${dispatchHtml}${boilersHtml}${photoHtml}${patrolHtml}${clubsHtml}${bestie ? bestie.memHtml() : ""}${song ? song.memHtml() : ""}${relicTotal ? `<h3 class="h3">Relics ${Object.keys(st.found).length}/${relicTotal}</h3><ul class="wd-list">${R.relics.map((r) => `<li class="${st.found[r.id] ? "ok" : ""}"><strong>${st.found[r.id] ? esc(r.name) : "???"}</strong><span>${st.found[r.id] ? esc(r.text) : esc(scenes[r.s].name)}</span></li>`).join("")}</ul>` : ""}<p class="muted">${esc(R.deathWord)}: ${st.deaths}.</p></div>`; panelEl.querySelector("#rm-x").onclick = closeLog; panelEl.querySelector("#rm-x").focus({ preventScroll: true });
+    panelEl.hidden = false; panelEl.innerHTML = `<header><h2>${esc(R.title)}</h2><button class="btn" type="button" id="rm-x">Close <kbd>Esc</kbd></button></header><div class="wd-pbody"><ol class="wd-list">${rows}</ol>${undertone ? `<h3 class="h3">Undertone</h3><p>Encore Stage, backstage at Halcyon High · ${undertone.completed()}/3 mixes complete.</p>` : ""}${dispatchHtml}${wingHtml}${boilersHtml}${photoHtml}${patrolHtml}${clubsHtml}${bestie ? bestie.memHtml() : ""}${song ? song.memHtml() : ""}${relicTotal ? `<h3 class="h3">Relics ${relicsFound()}/${relicTotal}</h3><ul class="wd-list">${R.relics.map((r) => `<li class="${st.found[r.id] ? "ok" : ""}"><strong>${st.found[r.id] ? esc(r.name) : "???"}</strong><span>${st.found[r.id] ? esc(r.text) : esc(scenes[r.s].name)}</span></li>`).join("")}</ul>` : ""}<p class="muted">${esc(R.deathWord)}: ${st.deaths}.</p></div>`; panelEl.querySelector("#rm-x").onclick = closeLog; panelEl.querySelector("#rm-x").focus({ preventScroll: true });
   }
   function find() {
     const bt = bestie?.target() || song?.target(); if (bt) return bt;

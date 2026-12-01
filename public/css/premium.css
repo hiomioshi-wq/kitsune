@@ -2101,6 +2101,9 @@ ruby.b-ww { ruby-position: over; } ruby.b-ww rt { font: 600 .52em/1.1 var(--f-bo
 .lw-scenes li p { margin: 2px 0; font-size: 14px; color: var(--ink); }
 .lw-scenes small { color: var(--muted); font-size: 12.5px; }
 .lw-scene-h { font: 600 12.5px var(--f-mono); letter-spacing: .02em; }
+#lw-scene-speaker { min-width: 0; max-width: min(100%, 30rem); }
+#lw-scene-navigation { position: sticky; top: calc(56px + env(safe-area-inset-top, 0px)); z-index: 2; padding: 6px; margin-top: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.lw-scenes li[aria-current="location"] { box-shadow: inset 3px 0 var(--accent); padding-inline-start: 8px; }
 .lw-trivia li { margin: 4px 0; }
 .lw-boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .lw-board { border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); padding: 12px 16px; }
@@ -2685,3 +2688,43 @@ html.a11y-targets #a11y input[type="checkbox"] { width: 44px; height: 44px; }
 html[data-motion="reduce"] .canal-tank > span { transition: none !important; }
 .locksmith-pins { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-block: 10px; }
 .locksmith-pins label { display: grid; gap: 4px; }
+
+/* Originals wiki source excerpts */
+.lw-results mark, .lw-source mark { border-radius: .15em; padding: 0 .08em; }
+.lw-pager[hidden] { display: none; }
+#lw-line-form, .lw-source-search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lw-source-search { margin-block: 10px; }
+#lw-match-scope { min-width: 0; max-width: min(100%, 34rem); }
+#lw-line, #lw-match-number { width: 8ch; }
+.lw-source { list-style: none; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.lw-source li { display: grid; grid-template-columns: 6ch minmax(0, 1fr); gap: 8px; padding: 4px 10px; }
+.lw-source li > span { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.lw-source li > div { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lw-source .lw-source-current { background: var(--surface); box-shadow: inset 3px 0 var(--accent); }
+.lw-source-more { display: block; width: fit-content; }
+.lw-source-outline { padding: 0 14px 12px; }
+.lw-source-outline > label { display: block; margin-bottom: 4px; }
+.lw-source-outline ol { list-style: none; padding: 0; max-block-size: min(50vh, 28rem); overflow: auto; }
+.lw-source-outline li a { display: grid; gap: 2px; padding: 6px 8px; overflow-wrap: anywhere; }
+.lw-source-outline li small { color: var(--muted); }
+.lw-source-outline a[aria-current="location"] { background: var(--surface); box-shadow: inset 3px 0 var(--accent); }
+#lw-source-matches .lw-results a { overflow-wrap: anywhere; }
+#lw-source-matches .lw-pager { margin-top: 12px; }
+.lw-search-filters { display: flex; gap: 12px; flex-wrap: wrap; }
+.lw-search-filters label { display: grid; gap: 4px; min-width: 0; }
+.lw-search-filters select { max-width: min(100%, 28rem); }
+.lw-search-word-option { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
+.lw-passage-group { border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.lw-passage-group > a { border: 0; }
+.lw-passage-group ul { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0 12px 10px; }
+.lw-bookmark-list { display: grid; gap: 10px; }
+.lw-bookmark { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+.lw-bookmark .lw-results a { overflow-wrap: anywhere; }
+.lw-source-history > a { display: inline-block; margin-top: 8px; }
+.lw-bookmark-note, .lw-bookmark-preview { grid-column: 1 / -1; }
+.lw-bookmark-note summary { cursor: pointer; width: fit-content; }
+.lw-bookmark-note form { display: grid; gap: 6px; margin-top: 6px; }
+.lw-bookmark-note textarea { width: 100%; resize: vertical; }
+.lw-bookmark-preview { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#lw-passage-link:not([hidden]) { display: grid; gap: 4px; margin-top: 8px; }
+#lw-save-passage[aria-pressed="true"] { border-color: var(--accent); }

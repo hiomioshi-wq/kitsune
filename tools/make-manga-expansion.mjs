@@ -3906,6 +3906,527 @@ const stories = [
       [["notes", "The tree rang at sunset.", "This time, Mina knew who to call."], ["courier", "She dialed the whole town.", "Everyone brought a seed."]],
     ],
   },
+  {
+    slug: "the-night-courier-school", title: "The Night Courier School", subtitle: "01 / Package for the Moon", sky: "#303a52", ground: "#64738a", coat: "#d89a6c",
+    pages: [
+      [["house", "The courier school opened at midnight.", "A package waited on the roof."], ["courier", "Niko’s first route was uphill.", "The label said: MOON, ATTIC SIDE."]],
+      [["letter", "The package was too light to be empty.", "It hummed in Niko’s bag."], ["cloud", "The stairs ended at the clouds.", "The moon had moved closer."]],
+      [["bridge", "Niko crossed the cloud bridge.", "Every step stamped a receipt."], ["courier", "The moon opened a tiny window.", "A hand reached for the parcel."]],
+      [["house", "Inside was a missing eclipse.", "It had been folded like a scarf."], ["letter", "The moon said: RETURN BEFORE DAWN.", "Niko checked the school clock."]],
+      [["notes", "The eclipse unfolded perfectly.", "Niko earned a silver route badge."], ["courier", "The next package rattled.", "It was addressed to the sea."]],
+    ],
+  },
+  {
+    slug: "the-rationed-sun", title: "The Rationed Sun", subtitle: "01 / Two Hours of Light", sky: "#4b3c38", ground: "#896b59", coat: "#e1a265",
+    pages: [
+      [["cloud", "The sun was rationed after winter.", "Each street got two hours."], ["courier", "Lena ran the light office.", "The schedule had one extra minute."]],
+      [["letter", "The extra minute belonged to nobody.", "The town argued in warm coats."], ["house", "Lena found it inside a jar.", "The jar had a child’s name."]],
+      [["bridge", "She carried the jar to the dark block.", "Windows opened one by one."], ["courier", "The child had drawn a sun.", "The paper warmed her hands."]],
+      [["letter", "Lena broke the jar at noon.", "The extra minute became a dawn."], ["cloud", "The schedule changed itself.", "Every street received a little gold."]],
+      [["notes", "The sun stayed rationed.", "Nobody had to freeze alone."], ["courier", "Lena filed the new rule.", "LIGHT IS A SHARED RESOURCE."]],
+    ],
+  },
+  {
+    slug: "the-keyhole-mason", title: "The Keyhole Mason", subtitle: "01 / Doorway for a Stranger", sky: "#413b45", ground: "#786d78", coat: "#d69b6a",
+    pages: [
+      [["house", "A keyhole appeared in the seawall.", "No door stood behind it."], ["courier", "Ivo was called to measure it.", "The tape measure came back wet."]],
+      [["letter", "The keyhole’s note read: BUILD A WAY THROUGH.", "Ivo asked for the owner."], ["bridge", "The tide answered from the stones.", "Someone was waiting outside."]],
+      [["house", "Ivo carved a door from sea glass.", "The hinge fit the empty wall."], ["courier", "A stranger stepped through.", "Their pockets held dry sand."]],
+      [["letter", "The stranger had lost their shore.", "Ivo offered the town’s old pier."], ["bridge", "The keyhole widened at sunset.", "The pier appeared on the other side."]],
+      [["notes", "Ivo kept the first key.", "It opened nothing yet."], ["courier", "The stranger promised to return.", "They had brought a door frame."]],
+    ],
+  },
+  {
+    slug: "the-last-errand-office", title: "The Last Errand Office", subtitle: "01 / One More Thing", sky: "#443c40", ground: "#806e6d", coat: "#d79a6b",
+    pages: [
+      [["house", "The errand office served the departed.", "Most requests were small."], ["courier", "Mara received one final ticket.", "BUY MILK, THEN COME HOME."]],
+      [["letter", "The address was an empty house.", "The milk shop had closed years ago."], ["courier", "Mara asked the ticket clerk.", "He stamped it anyway."]],
+      [["bridge", "A milk bottle waited by the river.", "Its label carried a date."], ["house", "Mara followed the date upstream.", "A kitchen light turned on."]],
+      [["letter", "Someone inside asked for two cups.", "Mara set the bottle down."], ["notes", "The house filled with evening sounds.", "A chair scraped across the floor."]],
+      [["courier", "Mara returned to the office.", "The ticket said DELIVERED."], ["house", "Her next errand was already waiting.", "A scarf for someone on a train."]],
+    ],
+  },
+  {
+    slug: "the-town-clock-keeper", title: "The Town Clock Keeper", subtitle: "01 / Five Minutes Late", sky: "#39454a", ground: "#687773", coat: "#d79b69",
+    pages: [
+      [["house", "The town clock lost five minutes.", "Everyone blamed the keeper."], ["courier", "Eda opened the clock face.", "A tiny room was ticking inside."]],
+      [["letter", "The room held a tired minute.", "It had been running for years."], ["house", "Eda offered it a chair.", "The clock hands stopped arguing."]],
+      [["bridge", "The minute said it was owed.", "By every appointment missed."], ["courier", "Eda checked the town ledger.", "The debt filled three pages."]],
+      [["letter", "She returned one minute per person.", "The town grew quiet."], ["house", "The clock began to breathe.", "The tiny room opened a window."]],
+      [["notes", "The clock ran on time again.", "Eda kept one minute for lunch."], ["courier", "It tasted like warm tea.", "She marked it OFF DUTY."]],
+    ],
+  },
+  {
+    slug: "the-postcard-diver", title: "The Postcard Diver", subtitle: "01 / Message from the Deep", sky: "#294552", ground: "#587b84", coat: "#d59570",
+    pages: [
+      [["bridge", "Postcards washed up after storms.", "Lio dove for the ones with no stamp."], ["courier", "One card had a wet fingerprint.", "It pointed below the harbor."]],
+      [["letter", "The message read: WISH YOU WERE HERE.", "The ink was still moving."], ["house", "Lio found a mailbox underwater.", "It had a brass flag."]],
+      [["bridge", "The mailbox was full of postcards.", "Every one showed the same pier."], ["courier", "Lio recognized the pier.", "It had burned before she was born."]],
+      [["letter", "She wrote a reply on her glove.", "The water held it flat."], ["house", "A light came on under the sand.", "The old pier answered."]],
+      [["notes", "Lio surfaced with one card.", "It showed tomorrow’s harbor."], ["courier", "She left it by the post office.", "Someone would need the warning."]],
+    ],
+  },
+  {
+    slug: "the-soup-court", title: "The Soup Court", subtitle: "01 / The Missing Ladle", sky: "#4a3d3a", ground: "#806b61", coat: "#dca06b",
+    pages: [
+      [["house", "The soup court opened at dusk.", "The town’s ladle was missing."], ["courier", "Judge Anni called the witnesses.", "The kettle refused to speak."]],
+      [["letter", "A recipe card said: FIND THE HAND THAT STIRRED.", "Anni checked the pantry."], ["house", "Every jar had a fingerprint.", "One belonged to the river."]],
+      [["bridge", "Anni followed the riverbank.", "The missing ladle floated upstream."], ["courier", "A child had borrowed it.", "The soup was for someone cold."]],
+      [["letter", "The child offered testimony.", "The ladle had chosen her."], ["house", "Anni dismissed the case.", "The kettle began to hum."]],
+      [["notes", "The ladle returned for supper.", "The child became assistant judge."], ["courier", "The next case involved bread.", "Anni sharpened her pencil."]],
+    ],
+  },
+  {
+    slug: "the-archive-of-small-noises", title: "The Archive of Small Noises", subtitle: "01 / Key in a Lock", sky: "#3d4145", ground: "#717a78", coat: "#d89c6d",
+    pages: [
+      [["house", "The archive stored tiny noises.", "A key turning. A spoon dropped."], ["courier", "Pia catalogued each one.", "The labels were handwritten."]],
+      [["letter", "A new sound arrived unfiled.", "It was someone changing their mind."], ["notes", "Pia played it twice.", "The shelves leaned closer."]],
+      [["house", "The noise belonged to a locked house.", "Pia found its address in the echo."], ["courier", "She carried the recording outside.", "The door listened from far away."]],
+      [["bridge", "Pia played the sound at the keyhole.", "The lock turned itself."], ["letter", "Inside, a person stood waiting.", "They had changed their mind too late."]],
+      [["notes", "Pia filed the sound under RETURNED.", "The archive made room."], ["courier", "A spoon dropped somewhere upstairs.", "Pia reached for a fresh label."]],
+    ],
+  },
+  {
+    slug: "the-moon-repair-apprentice", title: "The Moon Repair Apprentice", subtitle: "01 / Scratch on the Crescent", sky: "#303957", ground: "#69718e", coat: "#d99b6b",
+    pages: [
+      [["cloud", "The crescent had a scratch.", "Toma was given a silver brush."], ["courier", "The repair shop floated above town.", "Its door opened at midnight."]],
+      [["letter", "The work order said: DO NOT POLISH.", "Toma asked why."], ["house", "The scratch was a road.", "Someone had walked across the moon."]],
+      [["bridge", "Toma followed the road in starlight.", "It ended at a dark crater."], ["courier", "A boot print filled the dust.", "It matched the shopkeeper’s."]],
+      [["letter", "The shopkeeper had left years ago.", "The moon kept the route open."], ["cloud", "Toma brushed around the scratch.", "The road began to glow."]],
+      [["notes", "The moon kept its mark.", "Toma kept the brush."], ["courier", "The next work order arrived.", "A comet needed stitching."]],
+    ],
+  },
+  {
+    slug: "the-public-dream-office", title: "The Public Dream Office", subtitle: "01 / Complaint About a Nightmare", sky: "#3e3650", ground: "#74677f", coat: "#d89d6c",
+    pages: [
+      [["house", "The dream office opened at nine.", "A nightmare had taken a number."], ["courier", "Mina handled the front desk.", "The nightmare filled out the form backward."]],
+      [["letter", "The complaint said: TOO MUCH RUNNING.", "Mina asked who was chasing it."], ["notes", "The nightmare pointed at itself.", "Its shoes were worn through."]],
+      [["bridge", "Mina offered a waiting room.", "The nightmare sat very carefully."], ["courier", "A dream arrived with tea.", "The nightmare stopped shaking."]],
+      [["letter", "The file needed one signature.", "Mina signed under WITNESS."], ["house", "The nightmare changed its route.", "It began walking home."]],
+      [["notes", "The office closed at five.", "Mina left the light on."], ["courier", "A new nightmare took a number.", "It had a question about doors."]],
+    ],
+  },
+  {
+    slug: "the-bridge-insurance-clerk", title: "The Bridge Insurance Clerk", subtitle: "01 / Coverage for a Fog", sky: "#37444b", ground: "#6b7e7d", coat: "#d49a6b",
+    pages: [
+      [["bridge", "The bridge filed a claim for fog.", "It said visibility was emotional."], ["courier", "Nara checked the policy.", "The bridge had never been insured."]],
+      [["letter", "The claim included one wet shoe.", "Nara asked for the second."], ["cloud", "The fog returned it from the river.", "The shoe was full of stars."]],
+      [["house", "Nara found a missing clause.", "BRIDGES MAY FEAR COLLAPSE."], ["courier", "She offered a confidence rider.", "The bridge shifted under her pen."]],
+      [["bridge", "The bridge admitted it was lonely.", "No one crossed after dark."], ["letter", "Nara changed the policy.", "ONE NIGHT CROSSING INCLUDED."],
+      ],
+      [["notes", "The claim was approved.", "The bridge stopped trembling."], ["courier", "Nara filed the wet shoe.", "It was listed as evidence."]],
+    ],
+  },
+  {
+    slug: "the-last-window-cleaner", title: "The Last Window Cleaner", subtitle: "01 / Glass on the Inside", sky: "#36454c", ground: "#72807e", coat: "#d79a69",
+    pages: [
+      [["house", "Rui cleaned windows after midnight.", "One pane was dirty inside the glass."], ["courier", "He climbed the old tower.", "The pane showed a room below."]],
+      [["letter", "A note was written in the grime.", "PLEASE CLEAN THE VIEW, NOT THE ROOM."], ["house", "Rui found a child at the window.", "She was watching the wrong year."]],
+      [["bridge", "He polished one corner gently.", "The child saw tomorrow’s garden."], ["courier", "She asked for a door.", "Rui carried his ladder down."]],
+      [["letter", "The door stood behind the glass.", "It opened onto an empty lot."], ["house", "The child planted a seed.", "The window cleared around her."]],
+      [["notes", "Rui left the pane half cloudy.", "Some views needed time."], ["courier", "His next job was a mirror.", "It had been lying about someone."]],
+    ],
+  },
+  {
+    slug: "the-elevator-botanist", title: "The Elevator Botanist", subtitle: "01 / Floor Thirteen Has Roots", sky: "#34434a", ground: "#718277", coat: "#d59b68",
+    pages: [
+      [["house", "Every elevator had one plant.", "On floor thirteen, it had a door."], ["courier", "Inez carried a watering can.", "The lift refused to descend."]],
+      [["letter", "The maintenance note said: KEEP IT ALIVE.", "No one had signed it."], ["garden", "Roots pressed through the buttons.", "The thirteenth button was warm."]],
+      [["bridge", "Inez opened the hidden door.", "A garden grew between floors."], ["cloud", "Its leaves held tiny windows.", "Every window showed a different tenant."]],
+      [["house", "One window showed Inez at home.", "The plant had been listening."], ["courier", "She watered the roots with rain.", "The elevator began to hum."]],
+      [["notes", "The doors opened at every floor.", "New plants appeared in the lobby."], ["garden", "Inez kept the thirteenth key.", "It smelled like wet earth."]],
+    ],
+  },
+  {
+    slug: "the-borrowed-shadow", title: "The Borrowed Shadow", subtitle: "01 / Return Before Sunset", sky: "#292c3f", ground: "#62647a", coat: "#d09a70",
+    pages: [
+      [["house", "Mara woke without a shadow.", "Someone had left a receipt."], ["courier", "It read: BORROWED UNTIL SUNDOWN.", "The ink was still wet."]],
+      [["letter", "The receipt listed three places.", "A bakery, a cinema, a closed pool."], ["notes", "At each place, a shadow waited.", "None of them belonged to her."]],
+      [["bridge", "The borrowed shadow followed at noon.", "It copied Mara half a second late."], ["house", "In the cinema, it pointed up.", "A black shape clung to the ceiling."]],
+      [["cloud", "The original shadow was hiding.", "It had grown tired of being stepped on."], ["courier", "Mara promised to walk beside it.", "The shadow came down slowly."]],
+      [["notes", "By sunset, two shadows joined.", "The receipt folded itself shut."], ["letter", "Tomorrow’s charge was already printed.", "ONE SHADOW, TWO NAMES."]],
+    ],
+  },
+  {
+    slug: "the-night-bus-librarian", title: "The Night-Bus Librarian", subtitle: "01 / Due at the Last Stop", sky: "#263b4b", ground: "#657586", coat: "#d89d6a",
+    pages: [
+      [["arcade", "The bus carried books, not passengers.", "Every seat had a due date."], ["courier", "June punched a ticket for midnight.", "The driver asked for a title."]],
+      [["letter", "She chose a book called HOME.", "It weighed more than the bus."], ["house", "The first stop was a dark apartment.", "Someone was waiting upstairs."]],
+      [["bridge", "At the river, the book began to read itself.", "The pages described the missing bridge."], ["cloud", "The bus crossed on a sentence.", "Rain fell between the words."]],
+      [["courier", "At the last stop, June found a child.", "She had returned every book except one."], ["letter", "The child handed over HOME.", "Its final page was blank."]],
+      [["notes", "June wrote the address herself.", "The bus finally had a passenger."], ["arcade", "The next ticket said: TOMORROW.", "The engine turned the page."]],
+    ],
+  },
+  {
+    slug: "the-weather-vending-machine", title: "The Weather Vending Machine", subtitle: "01 / Exact Change for Rain", sky: "#3b4c5d", ground: "#71808b", coat: "#d99e67",
+    pages: [
+      [["arcade", "The machine sold weather by the cup.", "Sunny was cheapest."], ["courier", "Nell wanted one hour of rain.", "The slot asked for a memory."]],
+      [["letter", "She fed it the smell of her old coat.", "The machine accepted it."], ["cloud", "Rain poured into a paper cup.", "A tiny thunderclap followed."]],
+      [["house", "Nell carried the rain home.", "Her grandmother’s garden opened."], ["garden", "Every seed remembered spring.", "The soil began to glow."]],
+      [["bridge", "The machine had one warning left.", "DO NOT PURCHASE DROUGHT."], ["courier", "A stranger pressed the button.", "Nell dropped her cup."]],
+      [["notes", "She traded the rain for a promise.", "The stranger left with sunshine."], ["cloud", "By morning, the town had weather.", "No one paid the machine again."]],
+    ],
+  },
+  {
+    slug: "the-department-of-lost-colors", title: "The Department of Lost Colors", subtitle: "01 / Blue Missing from Tuesday", sky: "#3c3948", ground: "#717083", coat: "#d49b69",
+    pages: [
+      [["house", "The city lost its blue on Tuesday.", "Aya filed the report in triplicate."], ["courier", "Her desk lamp turned gray.", "The missing color had an address."]],
+      [["letter", "The address was a laundromat.", "A blue sock waited in the dryer."], ["laundry", "Aya opened the door.", "The whole room exhaled sky."]],
+      [["bridge", "A blue line ran beneath the floor.", "It led toward the harbor."], ["cloud", "The clouds were holding their breath.", "Aya followed the line uphill."]],
+      [["house", "At the water tower, Tuesday stood waiting.", "It wore a blue coat."], ["courier", "Aya asked it to come home.", "Tuesday asked for a witness."]],
+      [["notes", "The city got its blue back.", "The lamp kept one shade for Aya."], ["letter", "Wednesday filed a complaint.", "It was missing a little gold."]],
+    ],
+  },
+  {
+    slug: "the-lighthouse-tailor", title: "The Lighthouse Tailor", subtitle: "01 / Hem the Fog", sky: "#30404d", ground: "#71818a", coat: "#d99d6a",
+    pages: [
+      [["house", "The lighthouse keeper needed a new coat.", "The old one was made of fog."], ["courier", "Sella measured the sleeves.", "The fog kept moving."]],
+      [["letter", "The pocket held a drowned map.", "Its islands were still warm."], ["cloud", "Sella pinned the coastline.", "The lighthouse beam bent toward it."]],
+      [["bridge", "A seam opened above the sea.", "Something on the far side knocked."], ["courier", "Sella stitched through the dark.", "The needle rang like a bell."]],
+      [["house", "The coat became a sail.", "The keeper stepped inside it."], ["cloud", "Together they crossed the fog.", "The map gained one new island."]],
+      [["notes", "Sella kept the broken needle.", "It pointed toward weather."], ["letter", "Her next customer arrived soaked.", "He carried a summer storm."]],
+    ],
+  },
+  {
+    slug: "the-orchard-on-platform-zero", title: "The Orchard on Platform Zero", subtitle: "01 / Apples for the Departed", sky: "#3b384b", ground: "#6d766d", coat: "#d49b68",
+    pages: [
+      [["arcade", "Platform zero had no train.", "It had twelve apple trees."], ["courier", "Milo checked the timetable.", "Every departure was yesterday."]],
+      [["garden", "The apples rang when touched.", "Each held a passenger’s name."], ["letter", "One apple had no name.", "It was marked RETURNING."]],
+      [["bridge", "Milo followed its roots below the rails.", "A tunnel opened under the station."], ["house", "The tunnel led to a waiting room.", "The chairs faced the dark."]],
+      [["courier", "A conductor asked for the apple.", "He had been waiting since winter."], ["notes", "Milo handed it over.", "The station clock moved once."]],
+      [["arcade", "A train arrived without sound.", "The orchard gave every tree a ticket."], ["garden", "Milo stayed to tend the roots.", "One apple began to glow."]],
+    ],
+  },
+  {
+    slug: "the-house-that-receives-calls", title: "The House That Receives Calls", subtitle: "01 / Please Leave a Message", sky: "#373946", ground: "#77717c", coat: "#d99c6c",
+    pages: [
+      [["house", "The house had one telephone.", "It rang only for the missing."], ["courier", "Omi answered on the third ring.", "A child asked for the kitchen."]],
+      [["letter", "The kitchen had been gone for years.", "Omi wrote down the directions."], ["notes", "The walls shifted politely.", "A kettle began to whistle."]],
+      [["bridge", "The call came from under the stairs.", "The staircase led into a field."], ["cloud", "The field was full of ringing phones.", "Each one showed a different sky."]],
+      [["courier", "Omi found the child by the fence.", "She had called the house by mistake."], ["house", "Omi walked her home.", "The telephone stayed warm."]],
+      [["notes", "The next call came at dawn.", "It was Omi’s own voice."], ["letter", "Please leave a message, it said.", "The house listened carefully."]],
+    ],
+  },
+  {
+    slug: "the-museum-of-unfinished-goodbyes", title: "The Museum of Unfinished Goodbyes", subtitle: "01 / Exhibit A: The Empty Platform", sky: "#3d3745", ground: "#746c7a", coat: "#d79a6b",
+    pages: [
+      [["house", "Every exhibit was a goodbye.", "None of them had reached the door."], ["courier", "Nia catalogued the empty cases.", "One had started to fog."]],
+      [["letter", "The label read: SEE YOU SOON.", "The date was forty years ago."], ["bridge", "A platform appeared behind the glass.", "A train waited without doors."]],
+      [["cloud", "Nia stepped into the exhibit.", "The air smelled like oranges."], ["courier", "Someone waved from the train.", "They were holding her coat."]],
+      [["house", "The goodbye had been hers.", "She had left it in a station as a child."], ["letter", "Nia finished the sentence.", "The train finally opened."]],
+      [["notes", "The museum gained an exit.", "Nia kept the old ticket."], ["courier", "A new exhibit arrived at closing.", "It was labeled THANK YOU."]],
+    ],
+  },
+  {
+    slug: "the-impossible-door-locksmith", title: "The Impossible-Door Locksmith", subtitle: "01 / Key for a Room That Wasn't Built", sky: "#343b45", ground: "#6f7980", coat: "#d49a69",
+    pages: [
+      [["house", "Every lock had a door somewhere.", "Sol kept keys in bread tins."], ["courier", "A stranger brought a key.", "It was warm from the other side."]],
+      [["letter", "The tag said: ROOM 0.", "The building had no ground floor."], ["bridge", "Sol found a seam in the wall.", "The key turned into a staircase."]],
+      [["house", "The room held one chair.", "It faced a window into winter."], ["cloud", "Snow fell upward outside.", "Someone had locked the weather in."]],
+      [["courier", "Sol picked the second lock.", "The window opened like a drawer."], ["letter", "A small summer stepped out.", "It asked for somewhere to grow."]],
+      [["notes", "Sol planted summer in the courtyard.", "Room 0 became a garden."], ["house", "The stranger returned with a door.", "This one opened onto home."]],
+    ],
+  },
+  {
+    slug: "the-under-river-radio", title: "The Under-River Radio", subtitle: "01 / Broadcast from the Silt", sky: "#283e48", ground: "#657f83", coat: "#d59b69",
+    pages: [
+      [["arcade", "The radio station sat below the river.", "Its antenna broke the surface at midnight."], ["courier", "Bo read the weather reports.", "The river kept interrupting."]],
+      [["letter", "A message arrived in bubbles.", "PLAY THE SONG FROM BEFORE."], ["cloud", "Bo found an old tape.", "It was damp but still warm."]],
+      [["bridge", "The tape played a bridge collapsing.", "Then it played the bridge rebuilt."], ["house", "Bo heard a voice in the static.", "It belonged to the river."]],
+      [["courier", "The river asked for a name.", "Bo gave it the station call sign."], ["notes", "The current changed direction.", "The city above began to hum."]],
+      [["arcade", "Bo signed off at dawn.", "The river read the credits."], ["letter", "Tomorrow’s broadcast was already recorded.", "It said: COME UPSTAIRS."]],
+    ],
+  },
+  {
+    slug: "the-memory-baker", title: "The Memory Baker", subtitle: "01 / Bread for Someone Missing", sky: "#4a3c3c", ground: "#827266", coat: "#dd9c62",
+    pages: [
+      [["house", "Every loaf remembered someone.", "Pella baked before sunrise."], ["courier", "A customer ordered one missing person.", "No name was provided."]],
+      [["letter", "The recipe called for rainwater.", "And one promise kept late."], ["cloud", "Pella kneaded the dough.", "It began to whisper directions."]],
+      [["bridge", "The loaf rolled out the back door.", "Pella followed it to the river."], ["courier", "A coat hung from the old bridge.", "It smelled like cinnamon."]],
+      [["house", "The missing person was waiting below.", "They had forgotten their own face."], ["letter", "Pella broke the loaf in half.", "The first bite brought back a window."]],
+      [["notes", "By noon, the face returned.", "Pella kept one warm slice."], ["courier", "The next order arrived.", "It asked for a childhood summer."]],
+    ],
+  },
+  {
+    slug: "the-vanished-street-cartographer", title: "The Vanished-Street Cartographer", subtitle: "01 / A Map with No Corners", sky: "#303c45", ground: "#6f7c7c", coat: "#d59c6a",
+    pages: [
+      [["letter", "A street disappeared between breakfast and lunch.", "Sae drew the gap in red."], ["courier", "The map kept folding itself.", "Something was trying to get out."]],
+      [["bridge", "The missing street began under the post office.", "Its lamps were still lit."], ["house", "Sae heard doors opening.", "None of them faced the same town."]],
+      [["cloud", "She crossed a corner that wasn't there.", "Rain fell from the pavement."], ["courier", "A baker waved from a window.", "He had been waiting on Tuesday."]],
+      [["notes", "The street had lost its name.", "Sae gave it the name of home."], ["letter", "The map stopped folding.", "The red line turned gold."]],
+      [["bridge", "By evening, the street returned.", "It had one extra doorway."], ["courier", "Sae marked it carefully.", "Some places needed a second route."]],
+    ],
+  },
+  {
+    slug: "the-hotel-of-borrowed-names", title: "The Hotel of Borrowed Names", subtitle: "01 / Check-In for Nobody", sky: "#42394b", ground: "#786e80", coat: "#d69a6b",
+    pages: [
+      [["house", "The hotel registered guests by borrowed names.", "No one used their own after dark."], ["courier", "Yuri checked in as Moth.", "The clerk handed her a brass key."]],
+      [["letter", "The room ledger listed tomorrow's guests.", "Yuri recognized one handwriting."], ["notes", "Her own name filled the margin.", "The ink was still moving."]],
+      [["bridge", "Room 404 opened onto a hallway outside.", "Every door wore a different face."], ["house", "Yuri found the name's owner.", "They had forgotten why they came."]],
+      [["courier", "She returned the brass key.", "The hotel asked for a memory instead."], ["letter", "Yuri gave it the first room she remembered.", "The walls stopped whispering."]],
+      [["notes", "At checkout, she used her own name.", "The hotel wrote it down gently."], ["house", "A new guest arrived at midnight.", "The clerk called them Yuri."]],
+    ],
+  },
+  {
+    slug: "the-dead-battery-repairer", title: "The Dead-Battery Repairer", subtitle: "01 / Charge for One More Day", sky: "#37433f", ground: "#747e72", coat: "#d99b67",
+    pages: [
+      [["arcade", "Niko repaired batteries that had stopped dreaming.", "The shop smelled like rain and copper."], ["courier", "A dead phone rang on the counter.", "The caller was tomorrow."]],
+      [["letter", "The message contained one photograph.", "A house stood where the shop was."], ["house", "Niko checked the charge.", "It was losing a year at a time."]],
+      [["bridge", "He followed the signal to the old bridge.", "Every streetlamp blinked in sequence."], ["cloud", "The battery warmed in his hand.", "A small sunrise appeared inside it."]],
+      [["courier", "Niko plugged it into the bridge.", "The missing house came back."], ["house", "Someone opened the front door.", "They carried the shop sign."]],
+      [["notes", "The phone went quiet.", "Niko kept one percent."], ["arcade", "The next battery arrived glowing.", "It had a long way to go."]],
+    ],
+  },
+  {
+    slug: "the-underground-choir", title: "The Underground Choir", subtitle: "01 / Rehearsal Beneath the River", sky: "#293f48", ground: "#637d83", coat: "#d59a68",
+    pages: [
+      [["notes", "The choir rehearsed beneath the river.", "Their audience was the water."], ["courier", "Mara joined on the last note.", "The tunnel lights came on."]],
+      [["letter", "The conductor had no face.", "Only a silver tuning fork."], ["cloud", "Every note became a bird.", "They nested in the ceiling."]],
+      [["bridge", "The choir sang the missing bridge.", "Above them, traffic slowed."], ["house", "A house appeared in the echo.", "Someone inside was humming back."]],
+      [["courier", "Mara sang the house open.", "The conductor handed her the fork."], ["notes", "The river changed its key.", "The birds flew upstream."]],
+      [["arcade", "At dawn, the rehearsal ended.", "The city woke in harmony."], ["letter", "Mara found a new score.", "It was written for the sky."]],
+    ],
+  },
+  {
+    slug: "the-impossible-florist", title: "The Impossible Florist", subtitle: "01 / Bouquet for a Place", sky: "#3c3b4c", ground: "#717a70", coat: "#d9956a",
+    pages: [
+      [["garden", "Lena arranged flowers for places.", "A bouquet needed a room."], ["courier", "The order named no address.", "Only: somewhere still waiting."]],
+      [["letter", "She chose three flowers and a key.", "The key was made of stem."], ["house", "A door appeared in the greenhouse.", "Its handle smelled like rain."]],
+      [["bridge", "The room beyond held no walls.", "Wind moved through empty chairs."], ["cloud", "Lena set the bouquet down.", "The ceiling began to bloom."]],
+      [["garden", "A forgotten garden returned.", "Every flower remembered a voice."], ["courier", "Lena heard someone say thank you.", "The room grew a window."]],
+      [["notes", "The bouquet never wilted.", "It changed with the address."], ["letter", "The next order read: FOR THE SEA.", "Lena packed saltwater."]],
+    ],
+  },
+  {
+    slug: "the-midnight-census", title: "The Midnight Census", subtitle: "01 / Count Everyone Who Is Missing", sky: "#303946", ground: "#6f7880", coat: "#d79b68",
+    pages: [
+      [["house", "At midnight, the census began.", "Miri counted every lit window."], ["courier", "One house had three shadows.", "None had a door."]],
+      [["letter", "The form asked: WHO IS HERE?", "Miri wrote: NOT SURE."], ["notes", "The pen counted by itself.", "It stopped at thirteen."]],
+      [["bridge", "Miri crossed the sleeping street.", "Footprints appeared behind her."], ["cloud", "The missing gathered under the bridge.", "They were holding umbrellas indoors."]],
+      [["courier", "Miri read every name aloud.", "The streetlights came back one by one."], ["house", "A final name answered from above.", "It belonged to the moon."]],
+      [["notes", "The census filed itself.", "The town gained one new resident."], ["letter", "Miri received a form at dawn.", "WHO WILL COUNT THE COUNT?"]],
+    ],
+  },
+  {
+    slug: "the-lighthouse-elevator", title: "The Lighthouse Elevator", subtitle: "01 / Down to the Deep Beam", sky: "#2f404c", ground: "#6f8188", coat: "#d59b68",
+    pages: [
+      [["house", "The lighthouse elevator went down.", "The tower had no basement."], ["courier", "Eli pressed the lowest button.", "It lit up like a star."]],
+      [["cloud", "The lift passed through seawater.", "Fish watched from the walls."], ["letter", "A brass sign read: BEAM BELOW.", "Eli held the rail."]],
+      [["bridge", "At the bottom, a second lighthouse waited.", "Its beam pointed into the earth."], ["house", "A keeper waved from inside.", "She had lost the surface."]],
+      [["courier", "Eli carried her a new wick.", "The elevator hummed behind them."], ["cloud", "The beam turned upward.", "The sea became transparent."]],
+      [["notes", "The lighthouse gained two lights.", "Ships found the harbor before dawn."], ["letter", "Eli kept the lowest button.", "It glowed whenever storms came."]],
+    ],
+  },
+  {
+    slug: "the-name-tailor", title: "The Name Tailor", subtitle: "01 / Hemmed at the Collar", sky: "#423943", ground: "#786d75", coat: "#d99b6a",
+    pages: [
+      [["house", "Names frayed like old cloth.", "Jo repaired them after closing."], ["courier", "A customer brought a blank tag.", "It belonged to someone asleep."]],
+      [["letter", "The tag had one loose letter.", "It kept trying to leave."], ["notes", "Jo caught it with silver thread.", "The shop windows shook."]],
+      [["bridge", "The missing letter led to a bridge.", "Names hung from the cables."], ["cloud", "One name was tangled in fog.", "Jo climbed after it."]],
+      [["courier", "The sleeper called from the far bank.", "Jo stitched the letter back."], ["house", "The bridge remembered its builder.", "The fog made room."]],
+      [["notes", "The customer woke with a name.", "Jo trimmed the thread."], ["letter", "A new tag arrived at midnight.", "It said: PLEASE MAKE ME MINE."]],
+    ],
+  },
+  {
+    slug: "the-future-lost-and-found", title: "The Future Lost-and-Found", subtitle: "01 / Ticket for a Life", sky: "#343c4a", ground: "#707988", coat: "#d79b68",
+    pages: [
+      [["house", "The lost-and-found held futures.", "Most were folded in umbrellas."], ["courier", "Pia found a ticket in her coat.", "It was stamped NEXT YEAR."]],
+      [["letter", "The ticket named a town.", "Pia had never heard of it."], ["bridge", "A platform appeared behind the counter.", "The clock ran backward."]],
+      [["cloud", "The train showed her three lives.", "In each, a door stayed closed."], ["house", "Pia chose the life with rain.", "It smelled like her childhood."]],
+      [["courier", "The clerk asked for the ticket back.", "Pia had already spent it."], ["notes", "A new ticket printed slowly.", "RETURN WHEN READY."]],
+      [["letter", "Pia kept the ticket blank.", "Some futures needed handwriting."], ["house", "The next customer arrived.", "They had lost yesterday."]],
+    ],
+  },
+  {
+    slug: "the-rain-archivist", title: "The Rain Archivist", subtitle: "01 / Storm Number Seven", sky: "#304550", ground: "#6c8088", coat: "#d49b6b",
+    pages: [
+      [["cloud", "Every rainstorm had a file.", "Sora kept them in glass jars."], ["courier", "Storm seven arrived unlabelled.", "It rained upward in the hall."]],
+      [["letter", "The jar contained a street sound.", "Someone laughing under an awning."], ["notes", "Sora played it twice.", "The shelves began to drip."]],
+      [["bridge", "The storm led to a bridge.", "Its river was made of old weather."], ["cloud", "A child waited in the rain.", "She was looking for thunder."]],
+      [["courier", "Sora opened the jar.", "Thunder stepped out quietly."], ["house", "The child recognized the sound.", "It had been her first word."]],
+      [["notes", "Storm seven received a name.", "The archive dried by morning."], ["letter", "A new jar arrived warm.", "It contained snow from June."]],
+    ],
+  },
+  {
+    slug: "the-pavement-theater", title: "The Pavement Theater", subtitle: "01 / Seats Beneath the Crossing", sky: "#3d3846", ground: "#736c78", coat: "#d99d69",
+    pages: [
+      [["arcade", "The theater opened beneath the crossing.", "Its marquee was painted on stone."], ["courier", "Ari sold tickets to shadows.", "One shadow paid in applause."]],
+      [["letter", "The program had no actors.", "Only a list of doors."], ["house", "Ari opened the first door.", "The audience became younger."]],
+      [["bridge", "The second door showed tomorrow.", "The third showed the river asleep."], ["cloud", "Ari found the missing actor.", "She was hiding in the spotlight."]],
+      [["courier", "They rehearsed without speaking.", "The pavement learned the lines."], ["notes", "At curtain, every shadow stood.", "The crossing lights dimmed."]],
+      [["arcade", "The show ended at sunrise.", "The marquee became a doorway."], ["letter", "Ari saved two tickets.", "One said: NEXT PERFORMANCE."]],
+    ],
+  },
+  {
+    slug: "the-sentence-courier", title: "The Sentence Courier", subtitle: "01 / Please Finish This Thought", sky: "#393d46", ground: "#737b7a", coat: "#d99b6b",
+    pages: [
+      [["letter", "Lio delivered unfinished sentences.", "They wriggled inside blue envelopes."], ["courier", "The first began: I WISH I HAD…", "It pulled him toward the harbor."]],
+      [["bridge", "The sentence stopped at the bridge.", "Its last word was missing."], ["cloud", "Lio searched the fog.", "A comma floated past his ear."]],
+      [["house", "A house held the missing word.", "It was sleeping in a drawer."], ["letter", "Lio woke it carefully.", "The word asked to be chosen."]],
+      [["courier", "He carried the word back.", "The sentence changed its address."], ["notes", "I WISH I HAD… HOME.", "The envelope grew warm."]],
+      [["house", "The delivery reached its reader.", "They opened the door."], ["letter", "Lio received a new sentence.", "PLEASE COME INSIDE."]],
+    ],
+  },
+  {
+    slug: "the-clockwork-ferry", title: "The Clockwork Ferry", subtitle: "01 / Crossing at 13:13", sky: "#33424a", ground: "#71817e", coat: "#d89c68",
+    pages: [
+      [["bridge", "The ferry ran on clockwork.", "It crossed a river without water."], ["courier", "Mara paid with a minute.", "The ferryman gave her two."]],
+      [["letter", "The timetable listed impossible tides.", "One arrived yesterday."], ["arcade", "A brass gull landed on deck.", "It carried a passenger bell."]],
+      [["cloud", "The river appeared below the hull.", "It was full of stopped clocks."], ["house", "Mara heard her own alarm.", "It was ringing underwater."]],
+      [["courier", "The ferryman wound the river.", "Every clock began to swim."], ["bridge", "Mara stepped onto the far bank.", "The minute came back older."]],
+      [["notes", "The ferry kept one quiet hour.", "It saved it for storms."], ["letter", "The next crossing was marked: HOME.", "Mara bought a ticket."]],
+    ],
+  },
+  {
+    slug: "the-recipe-keeper", title: "The Recipe Keeper", subtitle: "01 / Instructions for a Missing Supper", sky: "#4a3d3c", ground: "#827267", coat: "#dd9c63",
+    pages: [
+      [["house", "The recipe keeper stored abandoned meals.", "Each card still smelled warm."], ["courier", "Nell found a supper with no ending.", "The last line was torn away."]],
+      [["letter", "The ingredients named a closed house.", "And one spoonful of dusk."], ["notes", "Nell followed the scent.", "The cupboards opened by themselves."]],
+      [["bridge", "A table waited under the stairs.", "Two plates faced the wall."], ["cloud", "Steam formed a map.", "It pointed toward the attic."]],
+      [["house", "The missing ending was upstairs.", "Someone had saved it in a jar."], ["courier", "Nell poured it into the pot.", "The house remembered dinner."]],
+      [["notes", "The meal finished itself.", "Nell copied the recipe twice."], ["letter", "The next card arrived blank.", "It was hungry for a name."]],
+    ],
+  },
+  {
+    slug: "the-weather-motel", title: "The Weather Motel", subtitle: "01 / Room for a Thunderstorm", sky: "#36434b", ground: "#748187", coat: "#d69b69",
+    pages: [
+      [["house", "The motel rented rooms to weather.", "Thunder took the room with two beds."], ["courier", "Juno checked the reservation.", "The storm had no luggage."]],
+      [["cloud", "Rain dripped from the ceiling.", "A tiny lightning bolt hid in the sink."], ["letter", "The guest book asked for a forecast.", "Juno wrote: homesick."]],
+      [["bridge", "The storm escaped through the fire door.", "It rolled toward the old bridge."], ["courier", "Juno followed with an umbrella.", "The wind knew her name."]],
+      [["house", "The storm wanted a window.", "Juno opened the room upstairs."], ["cloud", "It settled over the town.", "Every roof began to shine."]],
+      [["notes", "Checkout was at sunrise.", "The storm left a tip of rain."], ["letter", "The next guest called ahead.", "A heatwave wanted the pool."]],
+    ],
+  },
+  {
+    slug: "the-echo-photographer", title: "The Echo Photographer", subtitle: "01 / Exposure for a Voice", sky: "#343944", ground: "#737b7d", coat: "#d89c69",
+    pages: [
+      [["arcade", "Tess photographed echoes.", "They appeared as silver shapes."], ["courier", "One echo refused the flash.", "It kept saying wait."]],
+      [["letter", "The camera printed a street address.", "Tess knew the building was gone."], ["house", "She developed the negative.", "A window appeared in the dark."]],
+      [["bridge", "The echo lived beneath a bridge.", "It had been waiting since spring."], ["cloud", "Tess heard a child singing.", "The song had no ending."]],
+      [["courier", "She took the echo’s picture.", "The silver shape became a door."], ["notes", "The child stepped through.", "She carried the missing verse."]],
+      [["arcade", "Tess framed the photograph.", "The street returned behind it."], ["letter", "Her next roll was already full.", "Every frame showed tomorrow."]],
+    ],
+  },
+  {
+    slug: "the-last-post-office", title: "The Last Post Office", subtitle: "01 / Addressed to the Departed", sky: "#39414a", ground: "#767d7e", coat: "#d79b68",
+    pages: [
+      [["house", "The post office opened after midnight.", "Its customers were already gone."], ["courier", "Nell sorted letters by goodbye.", "One envelope was breathing."]],
+      [["letter", "The address named a house underwater.", "The stamp was still warm."], ["cloud", "Nell followed the ink downstream.", "The river carried a bell."]],
+      [["bridge", "A mailbox waited below the bridge.", "It had no flag, only a hand."], ["courier", "Nell posted the letter.", "The water rose to read it."]],
+      [["house", "The reply arrived folded in foam.", "It said: I REMEMBER."], ["notes", "Nell put it in the outgoing tray.", "The tray became a boat."]],
+      [["letter", "At dawn, the office closed.", "A new key appeared in the lock."], ["courier", "Nell stayed for the next letter.", "It was addressed to her."]],
+    ],
+  },
+  {
+    slug: "the-direction-gardener", title: "The Direction Gardener", subtitle: "01 / Grow North from a Seed", sky: "#33433f", ground: "#71816e", coat: "#d59a68",
+    pages: [
+      [["garden", "Tao grew directions in rows.", "North needed the deepest soil."], ["courier", "A traveler bought one seed.", "She had forgotten her way home."]],
+      [["letter", "The seed came with instructions.", "Plant where the road ends."], ["bridge", "The road ended at a river.", "Tao unpacked the small shovel."]],
+      [["cloud", "A green arrow rose from the mud.", "It pointed into the rain."], ["garden", "The traveler followed its leaves.", "Every turn became warmer."]],
+      [["house", "The arrow grew beside a door.", "The door had been waiting outside."], ["courier", "Tao gave the traveler the last leaf.", "It pointed inward."]],
+      [["notes", "The garden gained a new path.", "It led to a house with no map."], ["letter", "Tao planted another seed.", "This one was labeled BACK."]],
+    ],
+  },
+  {
+    slug: "the-subway-of-forgotten-songs", title: "The Subway of Forgotten Songs", subtitle: "01 / The Verse Under Track Four", sky: "#293b48", ground: "#677d83", coat: "#d89d68",
+    pages: [
+      [["arcade", "The subway played forgotten songs.", "Track four had lost its verse."], ["courier", "Mika heard the melody.", "It followed her onto the platform."]],
+      [["letter", "A poster asked for the missing words.", "Reward: one return ticket."], ["notes", "Mika searched old turnstiles.", "The coins sang back."]],
+      [["bridge", "The verse lived under the tracks.", "It was humming with the rails."], ["cloud", "A train arrived without windows.", "Every seat held a note."]],
+      [["courier", "Mika sang the verse aloud.", "The train filled with light."], ["arcade", "The conductor gave her a ticket.", "It had no destination."]],
+      [["notes", "Track four found its ending.", "The station kept humming."], ["letter", "Mika used the ticket once.", "It took her somewhere familiar."]],
+    ],
+  },
+  {
+    slug: "the-weather-tailor", title: "The Weather Tailor", subtitle: "01 / A Jacket for the Wind", sky: "#344650", ground: "#71828a", coat: "#d89b68",
+    pages: [
+      [["house", "The wind arrived without a coat.", "It had torn both sleeves."], ["courier", "Uma measured the gusts.", "The tape flew out the window."]],
+      [["letter", "The pattern called for two clouds.", "And one button of thunder."], ["cloud", "Uma pinned the first sleeve.", "The room began to sway."]],
+      [["bridge", "The wind carried her to the bridge.", "Its pocket held a lost whistle."], ["courier", "Uma stitched around the sound.", "The whistle stopped crying."]],
+      [["house", "The finished coat opened like a sail.", "The wind stepped inside."], ["cloud", "It carried rain toward the dry fields.", "The sky thanked Uma."]],
+      [["notes", "Uma kept the thunder button.", "It clicked before storms."], ["letter", "Her next client knocked softly.", "A fog bank needed a hem."]],
+    ],
+  },
+  {
+    slug: "the-museum-of-never-was", title: "The Museum of Never Was", subtitle: "01 / Guarding an Empty Case", sky: "#3f3946", ground: "#74707a", coat: "#d79b69",
+    pages: [
+      [["house", "The museum displayed things that never happened.", "Oren guarded the empty cases."], ["courier", "A new exhibit arrived at midnight.", "It was a key without a door."]],
+      [["letter", "The label read: ALMOST.", "Oren heard footsteps inside the glass."], ["notes", "The case fogged from within.", "Someone was trying to remember."]],
+      [["bridge", "A doorway appeared behind the gallery.", "It opened onto a day that missed itself."], ["cloud", "Oren saw a birthday uncelebrated.", "The candles were still warm."]],
+      [["courier", "He carried the key through the day.", "The door accepted a future."], ["house", "A child stepped out laughing.", "The museum gained a witness."]],
+      [["notes", "The empty case held a shadow.", "Oren labeled it POSSIBLE."], ["letter", "The next exhibit knocked twice.", "It had no shape at all."]],
+    ],
+  },
+  {
+    slug: "the-unfinished-ferry", title: "The Unfinished Ferry", subtitle: "01 / Passage to the Other Sentence", sky: "#2f424b", ground: "#708286", coat: "#d59b69",
+    pages: [
+      [["bridge", "The ferry stopped halfway across.", "The river had misplaced its far bank."], ["courier", "Ira checked the engine.", "It was full of commas."]],
+      [["letter", "A sign promised: ARRIVAL SOON.", "The ink kept fading."], ["cloud", "Fog gathered around the deck.", "It spoke in unfinished words."]],
+      [["house", "A lighthouse appeared in the mist.", "Its door opened onto a sentence."], ["bridge", "Ira stepped inside.", "The ferry continued without him."]],
+      [["courier", "He found the missing bank.", "It was folded in a captain’s log."], ["letter", "Ira unfolded the page.", "The river remembered where to end."]],
+      [["notes", "The ferry arrived at dusk.", "Everyone had crossed twice."], ["courier", "Ira kept one comma.", "It was useful for long trips."]],
+    ],
+  },
+  {
+    slug: "the-dream-hive-keeper", title: "The Dream-Hive Keeper", subtitle: "01 / Honey for a Nightmare", sky: "#3d3b4a", ground: "#73766e", coat: "#d99b67",
+    pages: [
+      [["garden", "The hives made dreams instead of honey.", "Mina checked each frame at dusk."], ["courier", "One hive buzzed with a nightmare.", "Its wax was cold."]],
+      [["letter", "The nightmare had a queen.", "She wore a crown of small doors."], ["house", "Mina opened the gentlest door.", "A child’s room waited inside."]],
+      [["cloud", "The bees carried sleep across the ceiling.", "The nightmare began to shrink."], ["bridge", "Mina followed it to the garden wall.", "It hid beneath a stone."]],
+      [["courier", "She fed it a spoonful of dream honey.", "The nightmare changed its face."], ["garden", "It became a dark little bee.", "The hive made room."]],
+      [["notes", "The child slept until morning.", "Mina heard the hive sing."], ["letter", "A new order arrived.", "HONEY FOR SOMEONE WAKING."]],
+    ],
+  },
+  {
+    slug: "the-memory-elevator", title: "The Memory Elevator", subtitle: "01 / Stop at the Summer Floor", sky: "#363c48", ground: "#737b82", coat: "#d89c6a",
+    pages: [
+      [["house", "The elevator stopped at memories.", "Luz pressed the summer floor."], ["courier", "The doors opened on a beach.", "Her shoes were already wet."]],
+      [["cloud", "A gull carried her old key.", "It dropped it into the tide."], ["letter", "The key opened a beach hut.", "Inside, someone had waited."]],
+      [["bridge", "The someone was Luz at twelve.", "She had lost a red kite."], ["courier", "Luz returned the kite.", "The younger girl asked why."]],
+      [["house", "Luz said: because you kept looking.", "The beach began to fade."], ["cloud", "The elevator bell rang underwater.", "The hut packed itself away."]],
+      [["notes", "Back in the lobby, Luz had sand in her pocket.", "The elevator chose the next floor."], ["letter", "The button read: FORGIVENESS.", "She did not press it yet."]],
+    ],
+  },
+  {
+    slug: "the-season-train", title: "The Season Train", subtitle: "01 / Winter in Carriage Six", sky: "#30404a", ground: "#74808a", coat: "#d79c69",
+    pages: [
+      [["arcade", "The train carried misplaced seasons.", "Winter had missed its stop."], ["courier", "Nami found snow in carriage six.", "It melted into a map."]],
+      [["letter", "The map named a summer station.", "No train went there anymore."], ["cloud", "Nami opened the window.", "A warm wind climbed aboard."]],
+      [["bridge", "The tracks crossed a frozen river.", "Spring waited beneath the ice."], ["house", "A station house opened its door.", "Inside, autumn was asleep."]],
+      [["courier", "Nami rang the season bell.", "Every carriage changed color."], ["garden", "The train grew a small orchard.", "The apples tasted like rain."]],
+      [["notes", "Winter reached its stop.", "Nami kept one snowflake."], ["letter", "The next ticket read: MONSOON.", "Departure was immediate."]],
+    ],
+  },
+  {
+    slug: "the-promise-repair-shop", title: "The Promise Repair Shop", subtitle: "01 / Stitching a Maybe", sky: "#413b45", ground: "#766d76", coat: "#d99b69",
+    pages: [
+      [["house", "Promises came in torn envelopes.", "Bea repaired them after closing."], ["courier", "A child brought a promise.", "It had lost the word someday."]],
+      [["letter", "The promise was written on a receipt.", "Its ink kept turning pale."], ["notes", "Bea threaded a silver needle.", "The shop clock held its breath."]],
+      [["bridge", "The missing word waited under the bridge.", "It was tangled in a bicycle bell."], ["courier", "Bea untangled the sound.", "The bell rang for the future."]],
+      [["house", "The child read the promise aloud.", "The paper became warm."], ["letter", "Someday returned wearing a red coat.", "It asked for directions."]],
+      [["notes", "Bea filed the repaired promise.", "The drawer began to glow."], ["courier", "A new customer arrived.", "Their promise said: I WILL TRY."]],
+    ],
+  },
+  {
+    slug: "the-river-archivist", title: "The River Archivist", subtitle: "01 / Volume of the First Current", sky: "#2f4249", ground: "#6f8587", coat: "#d69c69",
+    pages: [
+      [["bridge", "The river kept an archive below its banks.", "Rin dried the pages with moonlight."], ["courier", "A new volume arrived upstream.", "It was still dripping."]],
+      [["letter", "The title read: BEFORE THE BRIDGE.", "Rin opened to a blank map."], ["cloud", "Water rose from the paper.", "A drowned street appeared."]],
+      [["house", "The street held one locked house.", "Its windows reflected the river."], ["bridge", "Rin followed the current inside.", "The shelves were full of names."]],
+      [["courier", "She found the first current.", "It was a child with a cup."], ["notes", "The child poured the river forward.", "The archive began to sing."]],
+      [["letter", "Rin closed the volume.", "The map now had a bridge."], ["courier", "The next book arrived at dawn.", "It was titled AFTER US."]],
+    ],
+  },
+  {
+    slug: "the-sleeping-city-gardener", title: "The Sleeping-City Gardener", subtitle: "01 / Water the Streetlights", sky: "#2e3946", ground: "#6f7d78", coat: "#d89d68",
+    pages: [
+      [["garden", "At midnight, the city fell asleep.", "Oda watered the streetlights."], ["courier", "One lamp had grown a leaf.", "It pointed toward the rooftops."]],
+      [["cloud", "Oda climbed the sleeping avenue.", "Traffic lights blinked in dreams."], ["house", "A rooftop garden whispered.", "The plants needed a name."]],
+      [["bridge", "The name was hidden under the bridge.", "It was written in moss."], ["garden", "Oda carried it upstairs.", "Every leaf opened at once."]],
+      [["courier", "The city dreamed of a forest.", "Oda planted the first tree."], ["cloud", "Its branches touched the moon.", "The streetlights began to bloom."]],
+      [["notes", "Morning found a greener city.", "Oda kept watering."], ["letter", "A new seed arrived in the mail.", "It was labeled WAKEFUL."]],
+    ],
+  },
 ];
 
 function scenery(w, h, story, scene, index) {

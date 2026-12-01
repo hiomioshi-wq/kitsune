@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="The Bottom Rung, Backrooms episode 3">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#242b2c"/><stop offset="1" stop-color="#090b0c"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<path d="M0 560h600v240H0z" fill="#111516"/>
+<path d="M80 570h440" stroke="#6f755c" stroke-width="4" opacity=".5"/>
+<path d="M302 110v430m-80-350h160m-160 90h160m-160 90h160m-160 90h160" stroke="#b4aa82" stroke-width="12" opacity=".13"/>
+<path d="M300 190v355m-52-280h104m-104 80h104m-104 80h104m-104 80h104" stroke="#c4b98b" stroke-width="5"/>
+<circle cx="300" cy="312" r="18" fill="#f5d889" opacity=".65" filter="url(#g)"/><circle cx="300" cy="312" r="7" fill="#fff1b5"/>
+<path d="M110 580h370l-28 83H130z" fill="#080a0b" stroke="#373d39" stroke-width="3"/>
+<path d="M176 583l42-90h160l44 90" fill="#151919" stroke="#565c53" stroke-width="3"/>
+<text x="300" y="95" text-anchor="middle" fill="#d8d1bb" font-family="system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="9">BACKROOMS</text>
+<text x="300" y="700" text-anchor="middle" fill="#e6dfcf" font-family="system-ui,sans-serif" font-size="39" font-weight="800" letter-spacing="3">THE BOTTOM RUNG</text>
+<text x="300" y="744" text-anchor="middle" fill="#c4b98b" font-family="system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="7">EPISODE 3 · SCHEDULED</text>
+</svg>

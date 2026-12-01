@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" width="1000" height="1500"><rect width="1000" height="1500" fill="#fff"/>
+  <rect width="1000" height="1500" fill="#212645"/>
+  <g transform="translate(500 1260) scale(1.6 1.6)">
+    <ellipse cx="0" cy="-80" rx="70" ry="80" fill="#7d7f86" stroke="#1b1d33" stroke-width="5"/>
+    <ellipse cx="10" cy="-170" rx="50" ry="42" fill="#efeee9" stroke="#1b1d33" stroke-width="5"/>
+    <path d="M -20 -205 Q 10 -190 -10 -140 M 40 -205 Q 10 -190 30 -140" stroke="#3b3c42" stroke-width="16" fill="none"/>
+    <path d="M -8 -170 q 6 -6 12 0 M 18 -170 q 6 -6 12 0" stroke="#fff" stroke-width="3.5" fill="none"/>
+    <circle cx="11" cy="-148" r="7" fill="#1b1d33"/>
+    <path d="M 40 -80 L 110 -230" stroke="#6b4a2b" stroke-width="6"/>
+    <path d="M 20 -230 Q 110 -320 200 -230 Z" fill="#c64b4b" stroke="#1b1d33" stroke-width="5"/>
+    <path d="M 110 -230 L 110 -290 M 65 -232 L 85 -284 M 155 -232 L 135 -284" stroke="#1b1d33" stroke-width="2" opacity=".5"/>
+  </g>
+  <rect x="140" y="180" width="720" height="320" rx="20" fill="#fff6e6" stroke="#1b1d33" stroke-width="8"/>
+  <text x="500" y="280" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33">END OF CHAPTER 1</text>
+  <text x="500" y="346" text-anchor="middle" font-size="28" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#c64b4b">Nine Umbrellas · The Umbrella That Knew the Way</text>
+  <text x="500" y="420" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#555">A Kitsune Original · Released under CC BY 4.0</text>
+  <text x="500" y="1482" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#888">3</text></svg>

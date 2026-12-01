@@ -50,14 +50,14 @@ export function grant(n) { S.bells += n; S.earned += n; }
 export function bump(k, n = 1) { if (!S || !isSeason() || settings.incognito) return; roll(); S.c[k] = (S.c[k] || 0) + n; S.tot[k] = (S.tot[k] || 0) + n; save(); }
 export const todaysQuests = () => { roll(); const r = hash(S.day), pool = DAILY.slice(2).map((q, i) => [hash(S.day + q[0]) + i, q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return [DAILY[r % 2], ...pool.slice(0, 4)].map(([k, label, need, reward]) => ({ k, label, need, reward, have: Math.min(need, Math.floor(S.c[k] || 0)), claimed: !!S.claimed[k] })); };
 export function claimQuest(k) { const q = todaysQuests().find((x) => x.k === k); if (!q || q.claimed || q.have < q.need) return false; S.claimed[k] = 1; grant(q.reward); S.tot.quests = (S.tot.quests || 0) + 1; save(); document.dispatchEvent(new Event("kitsune:done")); return true; }
-const GOAL_MAP = { wells100: "well", wells150: "well", crafts75: "crafted", snowball100: "snowball", toys50: "toy", toys75: "toy", fish50: "fish", snowman24: "snowman", quests60: "quests", fbkill200: "fbkill", arcade200: "arcade", arcade220: "arcade" };
+const GOAL_MAP = { wells100: "well", wells150: "well", wells200: "well", crafts75: "crafted", crafts120: "crafted", snowball100: "snowball", snowball200: "snowball", toys50: "toy", toys75: "toy", toys100: "toy", fish50: "fish", fish100: "fish", snowman24: "snowman", snowman36: "snowman", quests60: "quests", quests100: "quests", fbkill200: "fbkill", fbkill350: "fbkill", arcade200: "arcade", arcade220: "arcade", arcade250: "arcade", arcade300: "arcade", arcade350: "arcade", arcade400: "arcade", arcade500: "arcade" };
 const goalHave = (k) => {
   if (k === "hatched" || k === "hatchedAll") return Object.keys(S.pets).length;
   if (k === "petlv") return Math.max(0, ...Object.values(S.pets).map((p) => petLevel(p).level));
   if (k === "allpets18") return Object.values(S.pets).filter((p) => petLevel(p).level >= 5).length;
   if (k === "tree") return Object.keys(S.tree).length;
   if (k === "advent" || k === "adventAll") return S.advent;
-  if (["pass80", "pass100", "pass120", "pass140", "pass160", "pass180", "pass200"].includes(k)) return Math.min(200, Math.floor((S.earned || 0) / 150));
+  if (/^pass\d+$/.test(k)) return Math.min(600, Math.floor((S.earned || 0) / 150));
   return Math.floor(S.tot[GOAL_MAP[k] || k] || 0);
 };
 export const goalList = () => GOALS.map(([k, label, need, reward]) => ({ k, label, need, reward, have: Math.min(need, goalHave(k)), claimed: !!S.goals[k] }));
@@ -70,7 +70,27 @@ export function dailyCocoa() { if (!cocoaReady()) return null; S.cocoaDay = toda
 export const snowmanReady = () => isSeason() && S.snowmanDay !== today();
 export function admireSnowman() { if (!snowmanReady()) return false; S.snowmanDay = today(); grant(15); bump("snowman"); save(); return true; }
 export const postReady = () => isSeason() && S.postDay !== today();
-export function sendPostcard(to, msg) { if (!postReady()) return false; S.postDay = today(); S.postcards = [{ to: String(to || "Bracken").slice(0, 24), msg: String(msg || "Happy Winterfest!").trim().slice(0, 140) || "Happy Winterfest!", at: today() }, ...(S.postcards || [])].slice(0, 20); grant(15); save(); return true; }
+export function sendPostcard(to, msg) { if (!postReady()) return false; S.postDay = today(); S.postcards = [{ to: String(to || "Bracken").slice(0, 24), msg: String(msg || "Happy Winterfest!").trim().slice(0, 140) || "Happy Winterfest!", at: today() }, ...(S.postcards || [])].slice(0, 20); grant(15); bump("postcard"); save(); return true; }
+export const carolReady = () => isSeason() && S.carolDay !== today();
+export function playCarolReward() { if (!carolReady()) return false; S.carolDay = today(); grant(15); const p = activePet(); if (p) p.joy = Math.min(100, p.joy + 10); save(); return true; }
+export const globeReady = () => isSeason() && S.globeDay !== today();
+export function shakeGlobe() { if (!globeReady()) return false; S.globeDay = today(); grant(15); bump("globe"); save(); return true; }
+export function buyGlobe(id) { const owned = (S.globes ||= ["hollowpine"]); if (owned.includes(id) || S.bells < 80) return false; S.bells -= 80; owned.push(id); S.activeGlobe = id; save(); return true; }
+export const bakeReady = () => isSeason() && S.bakeDay !== today();
+export function bakeBatch(treatKey = "cookie") { if (!bakeReady() || !TREATS[treatKey]) return false; S.bakeDay = today(); S.baked = (S.baked || 0) + 1; S.treats[treatKey] = (S.treats[treatKey] || 0) + (treatKey === "cookie" ? 2 : 1); grant(15); const p = activePet(); if (p) p.xp += 5; bump("bake"); save(); return true; }
+export const rinkReady = () => isSeason() && S.rinkDay !== today();
+export function performSkate() { if (!rinkReady()) return false; S.rinkDay = today(); S.skates = (S.skates || 0) + 1; grant(20); const p = activePet(); if (p) p.joy = Math.min(100, p.joy + 15); bump("skate"); save(); return true; }
+export const auroraReady = () => isSeason() && S.auroraDay !== today();
+export function logConstellation(id) { if (!auroraReady()) return false; S.auroraDay = today(); S.stars = [...new Set([...(S.stars || []), id])]; grant(20); save(); return true; }
+export const exchangeReady = () => isSeason() && S.exDay !== today();
+export function wrapExchange() { if (!exchangeReady() || S.bells < 25) return null; S.bells -= 25; S.exDay = today(); S.exchanges = (S.exchanges || 0) + 1; const r = Math.random(); const prize = r < .25 ? { egg: "r", b: 20 } : r < .4 ? { egg: "e" } : r < .7 ? { orn: ORNAMENTS[Math.floor(Math.random() * ORNAMENTS.length)][0], b: 25 } : { treat: { feast: 1 }, b: 45 }; return award(prize); }
+export const nyReady = () => isSeason() && (S.nyDoors || 0) < 12 && S.nyDay !== today();
+export function openNewYearDoor() { if (!nyReady()) return null; const i = (S.nyDoors || 0) + 1; S.nyDoors = i; S.nyDay = today(); const r = i === 12 ? { egg: "l", b: 300 } : i === 8 ? { egg: "e", b: 80 } : i === 4 ? { egg: "r", b: 50 } : i % 2 === 0 ? { treat: { feast: 1 }, b: 35 } : { orn: ORNAMENTS[i % ORNAMENTS.length][0], b: 25 + i * 3 }; return award(r); }
+export function addNyWish(text) { const t = String(text || "").trim().slice(0, 120); if (!t) return false; S.nyWishes = [{ t, at: today() }, ...(S.nyWishes || [])].slice(0, 20); save(); return true; }
+export const paradeReady = () => isSeason() && S.paradeDay !== today();
+export function runParade() { if (!paradeReady()) return false; S.paradeDay = today(); S.parades = (S.parades || 0) + 1; grant(20); for (const p of Object.values(S.pets).slice(0, 5)) { p.joy = Math.min(100, p.joy + 10); p.xp += 5; } save(); return true; }
+export function claimBingoLine(lineId, bonus = 100) { S.bingoClaimed ||= {}; if (S.bingoClaimed[lineId]) return false; S.bingoClaimed[lineId] = 1; grant(bonus); save(); return true; }
+export function claimChapter(id) { S.chClaimed ||= {}; if (S.chClaimed[id]) return false; S.chClaimed[id] = 1; grant(25); save(); return true; }
 
 export const EGG_ULTRA_CHASE_ID = "egg_ultra_wishstar";
 export const EGG_ULTRA_CHASE_ODDS = 500_000;

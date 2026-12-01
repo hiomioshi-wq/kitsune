@@ -3,9 +3,12 @@ import { BOSSES, startBoss } from "./boss.js";
 import { drawFox } from "./art.js";
 import { esc } from "../util.js";
 
-export const ARENA_CHAMPS = ["paper_ronin", "tide_chimera", "meridian_mech", "nine_shadow", "glasswing", "kiln_wyrm", "tick_colossus"];
-export const BW_CHAMPS = ["gargoyleking", "quorumgoose", "firstwinter", "griefwarden", "thermalcore", "paperwork", "sugarrush", "threeseconds", "hrs_bailiff", "compliance_agent"];
-export const ALL_CHAMPS = [...ARENA_CHAMPS, ...BW_CHAMPS];
+export const ARENA_CHAMPS = ["paper_ronin", "tide_chimera", "meridian_mech", "nine_shadow", "glasswing", "kiln_wyrm", "tick_colossus", "thimble_sovereign", "velvet_comet_boss", "moss_clockman", "midnight_baker_boss", "dragon_post_boss", "arcade_cabinet_boss", "stage_manager_zero", "pulse_map_boss", "cal_cruise_admiral", "saltwind_tide_boss", "moonlit_broker_boss", "rain_curator_boss", "brassbird_conductor_boss", "foxglove_ferryman_boss", "hollow_chime_boss", "papermoon_kraken_boss", "nightgarden_broadcaster_boss", "saltlantern_phantom_boss", "tealine_conductor_boss", "moonrepair_crater_boss", "sashavelvette_warden_boss"];
+export const BW_CHAMPS = ["gargoyleking", "quorumgoose", "firstwinter", "griefwarden", "thermalcore", "paperwork", "sugarrush", "threeseconds", "hrs_bailiff", "compliance_agent", "choir_conductor", "growing_ward", "leaseholder_0b", "original_bargain", "rewrite_director", "giftshop_cashier", "wbrk_dead_air", "market_alderman", "hoa_covenant_warden", "moving_building_boss", "unclaimed_clerk_boss"];
+export const INC_CHAMPS = ["second_hinge_boss", "errata_architect_boss", "cal_terms_boss", "cal_last_voice_boss", "aurora_portal_boss", "pale_knight_boss"];
+export const BR_CHAMPS = ["br_night_shift_boss", "br_hotel_concierge_boss", "br_memory_keeper_boss", "br_corbenic_warden_boss", "br_thalasso_leviathan_boss", "br_spiral_custodian_boss"];
+export const WF_CHAMPS = ["twelvebell_leviathan_boss", "sugarplum_express_boss", "polar_sovereign_boss", "midwinter_sovereign_boss"];
+export const ALL_CHAMPS = [...ARENA_CHAMPS, ...BW_CHAMPS, ...INC_CHAMPS, ...BR_CHAMPS, ...WF_CHAMPS];
 
 export function createArena(o) {
   const { s, root, panel, closePanel, toast, ping, save, hud, trophy, addRenown, fur, tailsN } = o;
@@ -74,13 +77,16 @@ export function createArena(o) {
           if (gauntletIdx + 1 < list.length) {
             return fight(list[gauntletIdx + 1], gauntletIdx + 1, list);
           }
-          const isBw = list === BW_CHAMPS;
+          const isBw = list === BW_CHAMPS, isInc = list === INC_CHAMPS, isBr = list === BR_CHAMPS, isWf = list === WF_CHAMPS;
           st.gauntlet++;
           if (isBw) st.bwGauntlet = (st.bwGauntlet || 0) + 1;
-          s.mon += isBw ? 2000 : 1000;
-          addRenown(isBw ? 500 : 300);
+          if (isInc) st.incGauntlet = (st.incGauntlet || 0) + 1;
+          if (isBr) st.brGauntlet = (st.brGauntlet || 0) + 1;
+          if (isWf) st.wfGauntlet = (st.wfGauntlet || 0) + 1;
+          s.mon += (isInc || isBr || isWf) ? 2500 : isBw ? 2000 : 1000;
+          addRenown((isInc || isBr || isWf) ? 600 : isBw ? 500 : 300);
           save(); hud();
-          toast(isBw ? "BLACKWOOD GAUNTLET CLEARED! +2,000 mon and +500 Renown!" : "GRAND GAUNTLET CLEARED! +1,000 mon and +300 Renown!");
+          toast(isWf ? "WINTERFEST SOLSTICE GAUNTLET CLEARED! +2,500 mon and +600 Renown!" : isBr ? "BACKROOMS GAUNTLET CLEARED! +2,500 mon and +600 Renown!" : isInc ? "INCARNATE GAUNTLET CLEARED! +2,500 mon and +600 Renown!" : isBw ? "BLACKWOOD GAUNTLET CLEARED! +2,000 mon and +500 Renown!" : "GRAND GAUNTLET CLEARED! +1,000 mon and +300 Renown!");
         }
         board();
       },
@@ -116,7 +122,10 @@ export function createArena(o) {
     panel("Astral Arena", `<p class="muted">Challenge the Astral & Blackwood Champions individually or clear a Gauntlet in one run. Cleared: <strong>${done}/${ALL_CHAMPS.length}</strong> · Gauntlets won: <strong>${st.gauntlet}</strong></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         <button class="btn btn-accent" type="button" id="ar-gauntlet" style="white-space:normal;max-width:100%">Astral Gauntlet (${ARENA_CHAMPS.length} Champions · +1,000 mon)</button>
-        <button class="btn btn-accent" type="button" id="ar-bw-gauntlet" style="white-space:normal;max-width:100%">Blackwood Gauntlet (6 Champions · +2,000 mon)</button>
+        <button class="btn btn-accent" type="button" id="ar-bw-gauntlet" style="white-space:normal;max-width:100%">Blackwood Gauntlet (${BW_CHAMPS.length} Champions · +2,000 mon)</button>
+        <button class="btn btn-accent" type="button" id="ar-inc-gauntlet" style="white-space:normal;max-width:100%">Incarnate Gauntlet (${INC_CHAMPS.length} Champions · +2,500 mon)</button>
+        <button class="btn btn-accent" type="button" id="ar-br-gauntlet" style="white-space:normal;max-width:100%">Backrooms Gauntlet (${BR_CHAMPS.length} Champions · +2,500 mon)</button>
+        <button class="btn btn-accent" type="button" id="ar-wf-gauntlet" style="white-space:normal;max-width:100%">Winterfest Solstice Gauntlet (${WF_CHAMPS.length} Champions · +2,500 mon)</button>
       </div>
       <div class="se-mkt">${ALL_CHAMPS.map((id) => {
         const B = BOSSES[id], best = st.best[id];
@@ -124,6 +133,9 @@ export function createArena(o) {
       }).join("")}</div>`, (e) => {
       e.querySelector("#ar-gauntlet").onclick = () => fight(ARENA_CHAMPS[0], 0, ARENA_CHAMPS);
       e.querySelector("#ar-bw-gauntlet").onclick = () => fight(BW_CHAMPS[0], 0, BW_CHAMPS);
+      e.querySelector("#ar-inc-gauntlet").onclick = () => fight(INC_CHAMPS[0], 0, INC_CHAMPS);
+      e.querySelector("#ar-br-gauntlet").onclick = () => fight(BR_CHAMPS[0], 0, BR_CHAMPS);
+      e.querySelector("#ar-wf-gauntlet").onclick = () => fight(WF_CHAMPS[0], 0, WF_CHAMPS);
       e.querySelectorAll("[data-ar]").forEach((b) => (b.onclick = () => fight(b.dataset.ar)));
     });
   }

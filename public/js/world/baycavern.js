@@ -17,11 +17,18 @@ export const PICKS = [
 ];
 
 export function ensureCavern(b) {
-  b.mine ||= { pick: 0, gems: {}, total: 0 };
-  b.mine.gems ||= {};
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const count = (v) => Number.isFinite(v) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(v))) : 0;
+  b.mine = record(b.mine) ? b.mine : { pick: 0, gems: {}, total: 0 };
+  b.mine.pick = Number.isInteger(b.mine.pick) && b.mine.pick >= 0 && b.mine.pick < PICKS.length ? b.mine.pick : 0;
+  b.mine.gems = record(b.mine.gems) ? b.mine.gems : {};
+  for (const [id] of GEMS) b.mine.gems[id] = count(b.mine.gems[id]);
+  b.mine.total = count(b.mine.total);
   const d = new Date().toDateString();
-  if (b.well?.d !== d) b.well = { d, wishes: 0, blessed: 0 };
-  if (b.light?.d !== d) b.light = { d, lit: 0 };
+  if (!record(b.well) || b.well.d !== d) b.well = { d, wishes: 0, blessed: 0 };
+  else { b.well.wishes = count(b.well.wishes); b.well.blessed = count(b.well.blessed); }
+  if (!record(b.light) || b.light.d !== d) b.light = { d, lit: 0 };
+  else b.light.lit = count(b.light.lit);
   return b;
 }
 

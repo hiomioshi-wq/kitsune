@@ -1,5 +1,5 @@
 // The Sunken Deep: walkable underwater realm data, map builder, pearl-diving, vent-trial and abyssal goods.
-export const DW = 96, DH = 64, DT = 32;
+export const DW = 116, DH = 74, DT = 32;
 export const DTILE = { abyss: 0, sand: 1, kelp: 2, ruin: 3, bridge: 4, coral: 5, vent: 6, rock: 7 };
 
 export const DEEP_ZONES = [
@@ -10,6 +10,20 @@ export const DEEP_ZONES = [
   { id: "thermal", name: "The Hydrothermal Spire", cx: 24, cy: 52, rx: 12, ry: 9, base: DTILE.vent, accent: DTILE.coral },
   { id: "observatory", name: "The Abyssal Observatory", cx: 48, cy: 52, rx: 10, ry: 8, base: DTILE.ruin, accent: DTILE.vent },
   { id: "moonwell", name: "The Moonwell Cavern", cx: 85, cy: 50, rx: 9, ry: 9, base: DTILE.ruin, accent: DTILE.kelp },
+  { id: "sunkenquad", name: "The Flooded Cloister", cx: 12, cy: 11, rx: 9, ry: 7, base: DTILE.ruin, accent: DTILE.kelp },
+  { id: "coralvault", name: "The Abyssal Bell-Vault", cx: 83, cy: 10, rx: 9, ry: 7, base: DTILE.coral, accent: DTILE.vent },
+  { id: "moonvault", name: "The Midnight Reef Shelf", cx: 102, cy: 24, rx: 10, ry: 7, base: DTILE.coral, accent: DTILE.sand },
+  { id: "paperwreck", name: "The Origami Shipwreck", cx: 102, cy: 46, rx: 10, ry: 7, base: DTILE.kelp, accent: DTILE.ruin },
+  { id: "lanternabyss", name: "Cabinet Zero Trench", cx: 48, cy: 66, rx: 10, ry: 6, base: DTILE.vent, accent: DTILE.coral },
+  { id: "saltwindreef", name: "Saltwind Tide-Shelf", cx: 102, cy: 62, rx: 9, ry: 6, base: DTILE.coral, accent: DTILE.sand },
+  { id: "moonwellvault", name: "Moonlit Sunken Vault", cx: 21, cy: 64, rx: 9, ry: 6, base: DTILE.ruin, accent: DTILE.coral },
+  { id: "rainabyss", name: "Sub-Sea Rain Cistern", cx: 96, cy: 10, rx: 9, ry: 6, base: DTILE.kelp, accent: DTILE.vent },
+  { id: "foxglovethermal", name: "Foxglove Trench Bank", cx: 66, cy: 65, rx: 9, ry: 6, base: DTILE.kelp, accent: DTILE.coral },
+  { id: "hollowchimebasin", name: "Sunken Chime Basin", cx: 81, cy: 65, rx: 9, ry: 6, base: DTILE.ruin, accent: DTILE.sand },
+  { id: "papermoonatoll", name: "Paper Moon Coral Atoll", cx: 65, cy: 9, rx: 9, ry: 6, base: DTILE.coral, accent: DTILE.kelp },
+  { id: "saltlantern_deep", name: "Submerged Encore Pit", cx: 30, cy: 14, rx: 8, ry: 6, base: DTILE.ruin, accent: DTILE.coral },
+  { id: "tealine_deep", name: "Sunken Kettle Spring", cx: 60, cy: 24, rx: 8, ry: 6, base: DTILE.kelp, accent: DTILE.vent },
+  { id: "moonrepair_deep", name: "Crater Tide Basin", cx: 32, cy: 38, rx: 8, ry: 6, base: DTILE.coral, accent: DTILE.ruin },
 ];
 
 export const DEEP_SPAWN = [22, 34];
@@ -23,6 +37,20 @@ export const DEEP_BUILDINGS = [
   { id: "thermalspire", x: 21, y: 45, w: 6, h: 4, roof: "#b84a2a", name: "Thermal Spire" },
   { id: "abyssdome", x: 45, y: 45, w: 6, h: 4, roof: "#2a4a7a", name: "Abyssal Dome" },
   { id: "moonshrine", x: 82, y: 43, w: 6, h: 4, roof: "#5a5a8e", name: "Moonwell Shrine" },
+  { id: "cloisterhall", x: 9, y: 6, w: 6, h: 4, roof: "#3a4a6e", name: "Flooded Cloister" },
+  { id: "bellvault", x: 80, y: 5, w: 6, h: 4, roof: "#8a4a6a", name: "Abyssal Bell-Vault" },
+  { id: "reefshelf", x: 99, y: 18, w: 6, h: 4, roof: "#2f7fa8", name: "Midnight Reef Shelf" },
+  { id: "wreckgalley", x: 99, y: 40, w: 6, h: 4, roof: "#4fa868", name: "Origami Wreck Galley" },
+  { id: "cabinetvent", x: 45, y: 61, w: 6, h: 4, roof: "#5a2468", name: "Phosphor Trench Dome" },
+  { id: "deepbistro", x: 98, y: 57, w: 6, h: 4, roof: "#2f6874", name: "Sunken Saltwind Galley" },
+  { id: "deepmarketvault", x: 18, y: 59, w: 6, h: 4, roof: "#522866", name: "Sunken Bazaar Archive" },
+  { id: "deepraincistern", x: 93, y: 5, w: 6, h: 4, roof: "#2b4560", name: "Sub-Sea Cistern Dome" },
+  { id: "deepfoxglove", x: 63, y: 60, w: 6, h: 4, roof: "#4b305c", name: "Submerged Ferry House" },
+  { id: "deepchimehall", x: 78, y: 60, w: 6, h: 4, roof: "#664d24", name: "Abyssal Bell Foundry" },
+  { id: "deeppapermoon", x: 62, y: 4, w: 6, h: 4, roof: "#2c5070", name: "Sunken Moon Dive Lock" },
+  { id: "deepsaltstage", x: 27, y: 9, w: 6, h: 4, roof: "#5a2838", name: "Flooded Orchestra Pit" },
+  { id: "deepteahouse", x: 57, y: 19, w: 6, h: 4, roof: "#345646", name: "Thermal Kettle Cavern" },
+  { id: "deepmoonloft", x: 29, y: 33, w: 6, h: 4, roof: "#2f406a", name: "Sunken Crescent Vat" },
 ];
 
 const L = (c, a, st, sk, h, f) => ({ c, a, st, sk, h, e: "#222", f });
@@ -86,6 +114,118 @@ export const DEEP_NPCS = [
       "Bring thirty Sea Pearls and the Moonwell Lantern will wake for you.",
     ],
   },
+  {
+    id: "cloister_diver", key: "Cloister Diver", name: "Sister Marlowe (Cloister)", x: 12, y: 12,
+    look: L("#3a4a6e", "#b8ffcb", 5, 1, "#2a1820", "robe"),
+    lines: [
+      "Every drowned library book from Blackwood's pond drifts down here sooner or later.",
+      "Catch 5 Abyssal Fish to relight the Cloister Lantern above the arch.",
+    ],
+  },
+  {
+    id: "vault_keeper", key: "Vault Keeper", name: "Bell-Keeper Cal", x: 83, y: 11,
+    look: L("#8a4a6a", "#ffe8b0", 6, 2, "#8a867c", "uniform"),
+    lines: [
+      "The Seventh Bell echoes louder underwater than on dry roofs.",
+      "Gather 35 Sea Pearls across the seabed to awaken the Bell-Vault Lantern.",
+    ],
+  },
+  {
+    id: "reef_siren", key: "Reef Keeper", name: "Keeper Nerine", x: 102, y: 25,
+    look: L("#2f7fa8", "#ffd8e8", 4, 1, "#2a1820", "robe"),
+    lines: [
+      "Silver tide-pearls roll off the eastern reef shelf whenever Thimble Moon shifts orbit upstairs.",
+      "Catch 7 Abyssal Fish to awaken the Reef Shelf Lantern!",
+    ],
+  },
+  {
+    id: "wreck_diver", key: "Wreck Diver", name: "Diver Soren", x: 102, y: 47,
+    look: L("#4fa868", "#fff0d0", 5, 2, "#8a6a42", "coat"),
+    lines: [
+      "A ship folded out of waxed vellum drifted all the way down from Paper Dragon Post.",
+      "Gather 40 Sea Pearls to relight the Origami Wreck Lantern!",
+    ],
+  },
+  {
+    id: "phosphor_tech", key: "Phosphor Diver", name: "Phosphor Diver Lin", x: 48, y: 66,
+    look: L("#5a2468", "#5ee6ff", 3, 1, "#1c1828", "uniform"),
+    lines: [
+      "Southern geothermal vents flicker neon violet whenever Last Light Arcade hits 999,999 upstairs.",
+      "Catch 9 Abyssal Fish to relight the Phosphor Trench Lantern!",
+    ],
+  },
+  {
+    id: "deep_linnet", key: "Linnet-Deep", name: "Reef-Chef Linnet", x: 101, y: 63,
+    look: L("#2f6874", "#7fe8d0", 4, 2, "#2a1e18", "apron"),
+    lines: [
+      "Low-tide broth tastes brightest down where thermal vents warm the reef shelf.",
+      "Collect 45 Sea Pearls to relight the Saltwind Tide-Shelf Lantern!",
+    ],
+  },
+  {
+    id: "deep_yael", key: "Yael-Deep", name: "Vault-Peddler Yael", x: 21, y: 65,
+    look: L("#522866", "#d8b4ff", 5, 2, "#1d1824", "robe"),
+    lines: [
+      "Even sunken ship-bells get catalogued on midnight ledger scales down here.",
+      "Catch 11 Abyssal Fish to awaken the Moonlit Sunken Vault Lantern!",
+    ],
+  },
+  {
+    id: "deep_vera_rain", key: "Vera-Deep", name: "Abyss-Curator Vera", x: 96, y: 11,
+    look: L("#284a68", "#92c8ff", 4, 1, "#1f2a38", "coat"),
+    lines: [
+      "Some forgotten storms sink clear down to the Kelp Cistern before evaporating back into clouds.",
+      "Collect 55 Sea Pearls across the Sunken Deep to light the Cistern Lantern!",
+    ],
+  },
+  {
+    id: "deep_soren_fox", key: "Soren-Deep", name: "Reef-Ferryman Soren", x: 66, y: 66,
+    look: L("#4a2d5e", "#f4b8ff", 4, 2, "#262030", "coat"),
+    lines: [
+      "Channel foxgloves glow faintly beneath kelp fronds along Foxglove Trench Bank.",
+      "Collect 65 Sea Pearls to light the Submerged Ferry Lantern!",
+    ],
+  },
+  {
+    id: "deep_orin_chime", key: "Orin-Deep", name: "Basin-Tuner Orin", x: 81, y: 66,
+    look: L("#6b4e22", "#ffe59c", 5, 2, "#2a241e", "robe"),
+    lines: [
+      "Water carries bronze resonance three times farther than clear mountain air.",
+      "Catch 13 Abyssal Fish to awaken the Sunken Chime Basin Lantern!",
+    ],
+  },
+  {
+    id: "deep_lio_moon", key: "Lio-Deep", name: "Atoll-Diver Lio", x: 65, y: 10,
+    look: L("#285074", "#bfe8ff", 4, 2, "#182436", "coat"),
+    lines: [
+      "Every beeswax suit helmet down here came straight from Paper Moon Crescent Quay.",
+      "Collect 75 Sea Pearls across the deep trenches to light the Moon Atoll Lantern!",
+    ],
+  },
+  {
+    id: "deep_mae_slt", key: "Mae-Deep", name: "Pit Usher Mae", x: 30, y: 15,
+    look: L("#364666", "#ffe8b0", 4, 2, "#1d2638", "coat"),
+    lines: [
+      "Our velvet orchestra stalls sit quietly beneath ten fathoms of salt tide.",
+      "Catch 15 Abyssal Fish to light the Submerged Encore Pit Lantern!",
+    ],
+  },
+  {
+    id: "deep_hana_mtl", key: "Hana-Deep", name: "Spring Tender Hana", x: 60, y: 25,
+    look: L("#385446", "#f4ffe8", 4, 2, "#2a2016", "coat"),
+    lines: [
+      "Warm volcanic vents keep oolong spring kettles simmering along the reef.",
+      "Collect 85 Sea Pearls to light the Sunken Kettle Spring Lantern!",
+    ],
+  },
+  {
+    id: "deep_maren_mrc", key: "Maren-Deep", name: "Basin Seamster Maren", x: 32, y: 39,
+    look: L("#2f3e66", "#dfefff", 4, 2, "#1d2238", "robe"),
+    lines: [
+      "Every borrowed tide returned from the Moon Repair Club settles gently here.",
+      "Collect 95 Sea Pearls to light the Crater Tide Basin Lantern!",
+    ],
+  },
 ];
 
 export const DEEP_LANTERNS = [
@@ -96,6 +236,20 @@ export const DEEP_LANTERNS = [
   { id: "thermal", name: "Spire Lantern", x: 29, y: 50, need: "12 Sea Pearls", check: (d) => (d.pearls || 0) >= 12, desc: "Collect 12 Sea Pearls across the Sunken Deep." },
   { id: "observatory", name: "Observatory Lantern", x: 53, y: 50, need: "20 Sea Pearls", check: (d) => (d.pearls || 0) >= 20, desc: "Collect 20 Sea Pearls across the Sunken Deep." },
   { id: "moonwell", name: "Moonwell Lantern", x: 90, y: 48, need: "30 Sea Pearls", check: (d) => (d.pearls || 0) >= 30, desc: "Collect 30 Sea Pearls across the Sunken Deep." },
+  { id: "sunkenquad", name: "Cloister Lantern", x: 16, y: 11, need: "5 Abyssal Fish", check: (d) => (d.caught || 0) >= 5, desc: "Catch 5 Abyssal Fish from any deep-sea trench." },
+  { id: "coralvault", name: "Bell-Vault Lantern", x: 87, y: 10, need: "35 Sea Pearls", check: (d) => (d.pearls || 0) >= 35, desc: "Collect 35 Sea Pearls across the Sunken Deep." },
+  { id: "moonvault", name: "Reef Shelf Lantern", x: 106, y: 24, need: "7 Abyssal Fish", check: (d) => (d.caught || 0) >= 7, desc: "Catch 7 Abyssal Fish from any deep-sea trench." },
+  { id: "paperwreck", name: "Origami Wreck Lantern", x: 106, y: 46, need: "40 Sea Pearls", check: (d) => (d.pearls || 0) >= 40, desc: "Collect 40 Sea Pearls across the Sunken Deep." },
+  { id: "lanternabyss", name: "Phosphor Trench Lantern", x: 52, y: 66, need: "9 Abyssal Fish", check: (d) => (d.caught || 0) >= 9, desc: "Catch 9 Abyssal Fish from any deep-sea trench." },
+  { id: "saltwindreef", name: "Saltwind Shelf Lantern", x: 107, y: 62, need: "45 Sea Pearls", check: (d) => (d.pearls || 0) >= 45, desc: "Collect 45 Sea Pearls across the Sunken Deep." },
+  { id: "moonwellvault", name: "Sunken Bazaar Lantern", x: 26, y: 64, need: "11 Abyssal Fish", check: (d) => (d.caught || 0) >= 11, desc: "Catch 11 Abyssal Fish from any deep-sea trench." },
+  { id: "rainabyss", name: "Sub-Sea Cistern Lantern", x: 101, y: 10, need: "55 Sea Pearls", check: (d) => (d.pearls || 0) >= 55, desc: "Collect 55 Sea Pearls across the Sunken Deep." },
+  { id: "foxglovethermal", name: "Submerged Ferry Lantern", x: 61, y: 65, need: "65 Sea Pearls", check: (d) => (d.pearls || 0) >= 65, desc: "Collect 65 Sea Pearls across the Sunken Deep." },
+  { id: "hollowchimebasin", name: "Sunken Chime Lantern", x: 86, y: 65, need: "13 Abyssal Fish", check: (d) => (d.caught || 0) >= 13, desc: "Catch 13 Abyssal Fish from any deep-sea trench." },
+  { id: "papermoonatoll", name: "Paper Moon Atoll Lantern", x: 60, y: 9, need: "75 Sea Pearls", check: (d) => (d.pearls || 0) >= 75, desc: "Collect 75 Sea Pearls across the Sunken Deep." },
+  { id: "saltlantern_deep", name: "Submerged Encore Lantern", x: 34, y: 14, need: "15 Abyssal Fish", check: (d) => (d.caught || 0) >= 15, desc: "Catch 15 Abyssal Fish from any deep-sea trench." },
+  { id: "tealine_deep", name: "Kettle Spring Lantern", x: 64, y: 24, need: "85 Sea Pearls", check: (d) => (d.pearls || 0) >= 85, desc: "Collect 85 Sea Pearls across the Sunken Deep." },
+  { id: "moonrepair_deep", name: "Crater Basin Lantern", x: 36, y: 38, need: "95 Sea Pearls", check: (d) => (d.pearls || 0) >= 95, desc: "Collect 95 Sea Pearls across the Sunken Deep." },
 ];
 
 export const DEEP_FISH = [
@@ -117,6 +271,34 @@ export const DEEP_FISH = [
   ["chimera_eel", "Chimera Ribbon-Eel", 78, 0.04],
   ["bell_jelly", "Seventh-Bell Jelly", 88, 0.03],
   ["abyssal_crown", "Crowned Coelacanth", 105, 0.02],
+  ["cloister_carp", "Cloister Library Carp", 76, 0.05],
+  ["bell_nautilus", "Bell-Vault Nautilus", 96, 0.03],
+  ["thimble_jelly", "Thimble-Moon Jelly", 70, 0.06],
+  ["moss_angler", "Moss-Lit Angler", 84, 0.04],
+  ["oven_crab", "2 A.M. Thermal Crab", 74, 0.05],
+  ["vellum_squid", "Vellum Origami Squid", 82, 0.04],
+  ["crt_angler", "Scanline Anglerfish", 94, 0.03],
+  ["curtain_manta", "Velvet-Stage Manta", 102, 0.03],
+  ["nomad_nautilus", "County-Line Nautilus", 110, 0.02],
+  ["hoa_urchin", "Cul-de-Sac Crown Urchin", 86, 0.04],
+  ["saltwind_crab", "Thermal Kettle Crab", 64, 0.07],
+  ["moonlit_angler", "Bazaar Brass Angler", 78, 0.05],
+  ["cistern_coelacanth", "Rain-Archive Coelacanth", 94, 0.03],
+  ["hinge_ray", "Second-Hinge Trench Ray", 108, 0.02],
+  ["undertide_eel", "Floodglass Ribbon-Eel", 98, 0.03],
+  ["brassbird_nautilus", "Gear-Shell Nautilus", 115, 0.02],
+  ["foxglove_seadragon", "Lavender-Fin Seadragon", 82, 0.04],
+  ["chime_trenchcarp", "Bronze-Scale Trench Carp", 92, 0.03],
+  ["papermoon_jelly", "Beeswax Crescent Jelly", 105, 0.03],
+  ["thalasso_whale_pup", "Level 7 Abyssal Skate", 122, 0.02],
+  ["poolroom_koi", "Warm-Tile Pool Koi", 76, 0.05],
+  ["corbenic_eelfish", "Three-Moons Ribbon Eel", 130, 0.02],
+  ["saltstage_skates", "Velvet Stage Skate", 88, 0.04],
+  ["teaspring_loach", "Thermal Kettle Loach", 96, 0.03],
+  ["moonstitch_nautilus", "Silver Seam Nautilus", 112, 0.03],
+  ["velvette_ribbonfish", "Curfew Portrait Eel", 118, 0.02],
+  ["twelvebell_seadragon", "Twelve-Bell Trench Dragon", 126, 0.02],
+  ["solstice_leviathan", "Midnight Solstice Whale", 145, 0.02],
 ];
 
 export const DEEP_GOODS = [
@@ -197,6 +379,24 @@ export function buildDeepMap() {
   bridge([22, 40], [24, 45]);
   bridge([34, 52], [50, 50]);
   bridge([72, 48], [85, 50]);
+  bridge([16, 23], [13, 17]);
+  bridge([74, 16], [76, 13]);
+  bridge([85, 24], [94, 24]);
+  bridge([92, 48], [94, 46]);
+  bridge([41, 56], [41, 65]);
+  bridge([105, 48], [105, 62]);
+  bridge([22, 52], [22, 58]);
+  bridge([29, 65], [39, 65]);
+  bridge([85, 10], [90, 10]);
+  bridge([98, 15], [98, 18]);
+  bridge([55, 65], [60, 65]);
+  bridge([72, 65], [76, 65]);
+  bridge([81, 55], [81, 59]);
+  bridge([72, 9], [77, 9]);
+  bridge([54, 13], [59, 11]);
+  bridge([26, 24], [28, 17]);
+  bridge([54, 17], [58, 22]);
+  bridge([28, 34], [32, 36]);
 
   for (let x = DEEP_BELL[0] - 2; x <= DEEP_BELL[0] + 4; x++) {
     for (let y = DEEP_BELL[1] - 1; y <= DEEP_BELL[1] + 1; y++) put(x, y, DTILE.bridge);

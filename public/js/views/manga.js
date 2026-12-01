@@ -1377,21 +1377,28 @@ async function renderOriginals(view) {
         </article>`).join("")}</div>
     </section>` : "";
 
+  const seriesNames = [...new Set(originalManga.map((o) => o.series).filter(Boolean))];
+  let activeSeries = "";
+  const renderOrigRows = (list) => list.map((o) => `
+    <div class="row" style="grid-template-columns:64px minmax(0,1fr) auto;cursor:default">
+      ${coverHtml(o.cover, o.title)}
+      <div class="row-main">
+        <strong>${esc(o.title)}</strong>
+        <span class="sub">${o.series ? `${esc(o.series)} · ` : ""}${o.pages} pages · ${o.minutes} min read · ${o.volume ? `Chapter ${o.volume}` : "One-shot"} · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></span>
+        <span class="sub" style="white-space:normal">${esc(o.blurb)}</span>
+        ${itemOut(o) ? "" : `<span class="sub manga-release">🔒 Chapter ${o.volume} unlocks ${itemOutWhen(o).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span>`}
+      </div>
+      <button class="btn btn-accent" type="button" data-read-orig="${esc(o.id)}" ${itemOut(o) ? "" : "disabled"}>${itemOut(o) ? `${icon("book")}Read now` : "Coming soon"}</button>
+    </div>`).join("");
+
   view.innerHTML = headHtml("originals") + scheduleHtml + `
     <section class="section">
       <div class="section-head"><div><h2 class="h2">Original manga</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Original illustrated manga made for Kitsune (CC BY 4.0). Opens directly in the Manga Reader.</p></div></div>
-      <div class="list">${originalManga.map((o) => `
-        <div class="row" style="grid-template-columns:64px minmax(0,1fr) auto;cursor:default">
-          ${coverHtml(o.cover, o.title)}
-          <div class="row-main">
-            <strong>${esc(o.title)}</strong>
-            <span class="sub">${o.pages} pages · ${o.minutes} min read · ${o.volume ? `Chapter ${o.volume}` : "One-shot"} · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></span>
-            <span class="sub" style="white-space:normal">${esc(o.blurb)}</span>
-            ${itemOut(o) ? "" : `<span class="sub manga-release">🔒 Chapter ${o.volume} unlocks ${itemOutWhen(o).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span>`}
-          </div>
-          <button class="btn btn-accent" type="button" data-read-orig="${esc(o.id)}" ${itemOut(o) ? "" : "disabled"}>${itemOut(o) ? `${icon("book")}Read now` : "Coming soon"}</button>
-        </div>`).join("")}
-      </div>
+      ${seriesNames.length > 1 ? `<div class="chips chips-scroll" id="mg-orig-series" style="margin-bottom:14px">
+        <button class="chip" type="button" data-orig-series="" aria-pressed="true">All (${originalManga.length})</button>
+        ${seriesNames.map((s) => `<button class="chip" type="button" data-orig-series="${esc(s)}" aria-pressed="false">${esc(s)} (${originalManga.filter((o) => o.series === s).length})</button>`).join("")}
+      </div>` : ""}
+      <div class="list" id="mg-orig-list">${renderOrigRows(originalManga)}</div>
     </section>
 
     <section class="section">
@@ -1405,11 +1412,22 @@ async function renderOriginals(view) {
     </section>`;
 
   wireTabs(view);
-  $$("[data-read-orig]", view).forEach((b) => (b.onclick = async () => {
-    const o = originalManga.find((x) => x.id === b.dataset.readOrig);
-    if (!o) return;
-    const item = await addOriginal(o);
-    openItem(item);
+  const wireReadOrig = () => {
+    $$("[data-read-orig]", view).forEach((b) => (b.onclick = async () => {
+      const o = originalManga.find((x) => x.id === b.dataset.readOrig);
+      if (!o) return;
+      const item = await addOriginal(o);
+      openItem(item);
+    }));
+  };
+  wireReadOrig();
+  $$("[data-orig-series]", view).forEach((b) => (b.onclick = () => {
+    activeSeries = b.dataset.origSeries || "";
+    $$("[data-orig-series]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const filtered = activeSeries ? originalManga.filter((o) => o.series === activeSeries) : originalManga;
+    const listEl = $("#mg-orig-list", view);
+    if (listEl) listEl.innerHTML = renderOrigRows(filtered);
+    wireReadOrig();
   }));
   $("#mg-bw-read", view)?.addEventListener("click", async () => {
     const item = await addSeriesItem(bwSeries, bwManga);

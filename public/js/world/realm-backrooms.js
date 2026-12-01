@@ -1,4 +1,7 @@
 // Backrooms: No Wind Resistance as a walkable realm. Levels, people and events come from the scripts and spinoffs.
+import { addBackroomsAfterHours } from "./backrooms-after-hours.js";
+import { addBackroomsMegCorbenic } from "./backrooms-meg-corbenic.js";
+import { addBackroomsDeepLevels } from "./backrooms-deep-levels.js";
 const T = 32;
 const npc = (id, cast, name, x, y, story, lines, o = {}) => ({ id, cast, name, x, y, story, lines, ...o });
 const hum = (g, x, y, now, still, a, b) => { if (a % 4 === 1 && b % 4 === 1) { g.fillStyle = still || Math.sin(now / 90 + a * b) > -.92 ? "#fff6c2" : "#8a8050"; g.fillRect(x + 4, y + 13, 24, 6); } };
@@ -168,3 +171,7 @@ export const BR = {
     { id: "exit_form", s: "exitinterview", x: 11, y: 7, name: "a laminated exit form", text: "REASON FOR LEAVING: ______. Someone wrote 'I want to go home', crossed it out, and wrote it again.", story: "br-base-beta" },
   ],
 };
+
+addBackroomsAfterHours(BR);
+addBackroomsMegCorbenic(BR);
+addBackroomsDeepLevels(BR);

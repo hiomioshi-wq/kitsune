@@ -78,6 +78,14 @@ const CSS = `<style id="vn-css">
 .vnl-resume .vnl-b { grid-column:1/-1; }
 .vnl-filters { display:grid; gap:10px; }
 .vnl-filters input { width:min(100%,380px); }
+#vnl-g .chip { display:inline-flex; align-items:center; gap:7px; }
+.vnl-filter-mark { width:22px; height:22px; flex:0 0 22px; object-fit:cover; border-radius:4px; background:var(--surface-2); }
+.vnl-series-panel { display:grid; grid-template-columns:minmax(120px,190px) minmax(0,1fr); align-items:center; gap:clamp(14px,3vw,28px); margin-top:16px; padding:clamp(14px,3vw,24px); border:1px solid var(--line); border-radius:16px; background:linear-gradient(125deg,var(--surface-2),var(--surface)); }
+.vnl-series-panel[hidden] { display:none; }
+.vnl-series-panel img { display:block; width:100%; max-height:150px; object-fit:contain; border-radius:10px; }
+.vnl-series-panel h3 { margin:0 0 6px; font:400 clamp(22px,3vw,34px)/1.12 var(--vn-serif); }
+.vnl-series-panel p { margin:0; max-width:68ch; color:var(--muted); line-height:1.55; }
+.vnl-series-count { margin-top:8px !important; font-size:12px; }
 .vnl-empty { grid-column:1/-1; padding:20px; border:1px dashed var(--line); border-radius:12px; }
 #vn { --vn-gold:#ffd48d; --vn-serif:Georgia, "Times New Roman", serif; --vn-inset:clamp(12px,3vw,32px);
   position:fixed; inset:0; z-index:65; background:#101220; color:#fff5e9; overflow:hidden; user-select:none;
@@ -177,6 +185,8 @@ const CSS = `<style id="vn-css">
 @media (prefers-reduced-motion:reduce) { .vnl-c { transition:none; } }
 @media (max-width:640px) {
   .vnl-grid { grid-template-columns:repeat(auto-fill,minmax(min(124px,100%),1fr)); }
+  .vnl-series-panel { grid-template-columns:88px minmax(0,1fr); }
+  .vnl-series-panel img { max-height:96px; }
   .vn-cast { height:62%; bottom:105px; }
   .vn-ch { max-width:64vw; }
   .vn-foot { flex-wrap:wrap; }
@@ -195,6 +205,8 @@ export async function render(view, _n, params = []) {
   const id = params[0], item = id && vnCatalog().find((x) => x.id === id);
   if (id && item) return play(view, item);
   const branched = await branchSpecs(), all = await saves(), cat = vnCatalog(), groups = [...new Set(cat.map((x) => x.group))]; let group = "All";
+  const groupMarks = new Map();
+  for (const item of cat) if (item.seriesLogo && !groupMarks.has(item.group)) groupMarks.set(item.group, item.seriesLogo);
   view.innerHTML = `${CSS}<div class="vnl">
     <header class="vnl-hero">
       <div class="vnl-hero-art" aria-hidden="true">${sceneBackdrop("forest:night")}</div>
@@ -206,8 +218,9 @@ export async function render(view, _n, params = []) {
       <div class="vnl-filters">
         <input class="field" type="search" id="vnl-q" placeholder="Search stories" aria-label="Search visual novels">
         <div class="chips" id="vnl-g" aria-label="Story series">${["All", ...groups].map((g) =>
-          `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g === "All"}">${esc(g)}</button>`).join("")}</div>
+          `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g === "All"}">${groupMarks.has(g) ? `<img class="vnl-filter-mark" src="${esc(groupMarks.get(g))}" alt="" loading="lazy" onerror="this.hidden=true">` : ""}<span>${esc(g)}</span></button>`).join("")}</div>
       </div>
+      <div class="vnl-series-panel" id="vnl-series-panel" hidden aria-live="polite"></div>
       <div class="vnl-grid" id="vnl-l"></div>
     </section>
   </div>`;
@@ -234,10 +247,19 @@ export async function render(view, _n, params = []) {
   </section>`;
   const search = $("#vnl-q", view);
   const list = $("#vnl-l", view);
+  const seriesPanel = $("#vnl-series-panel", view);
   const draw = () => {
     const query = search.value.toLowerCase().trim();
     const matches = cat.filter((item) => (group === "All" || item.group === group) &&
       (!query || `${item.title} ${item.group} ${item.blurb || ""}`.toLowerCase().includes(query)));
+    if (group === "All") seriesPanel.hidden = true;
+    else {
+      const logo = groupMarks.get(group);
+      const series = SERIES.find((entry) => entry.title === group);
+      const description = series?.blurb || matches.find((entry) => entry.blurb)?.blurb || `Explore stories from ${group}.`;
+      seriesPanel.innerHTML = `${logo ? `<img src="${esc(logo)}" alt="${esc(group)} logo" loading="lazy" onerror="this.hidden=true">` : ""}<div><h3>${esc(group)}</h3><p>${esc(description)}</p><p class="vnl-series-count">${matches.length} ${matches.length === 1 ? "story" : "stories"}${query ? " matching your search" : " in this series"}</p></div>`;
+      seriesPanel.hidden = false;
+    }
     list.innerHTML = matches.map((item) => card(item)).join("") || '<p class="muted vnl-empty">No matching stories.</p>';
   };
   search.oninput = draw;

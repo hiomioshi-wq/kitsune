@@ -13,6 +13,12 @@ const WANTS = [
   "Your paws feel lighter when you stop fighting the song.",
   "Four hundred doorbuster shoppers humming in C-sharp—so polite, bestie.",
   "Why argue when there's a 24-hour diner at the edge of the blank page?",
+  "Suite 444 already poured your sparkling water, darling—don't check the bill until season nine.",
+  "Every clause past paragraph eighty is just a very polite love letter from the siren.",
+  "Even under the floodglass in Under-Tide City, the bassline waits at 4:45 a.m.",
+  "Nobody gets lost in Terminal C when the boarding pass plays in three-part harmony.",
+  "Drop the suitcase at the boardwalk turnstile—it's complimentary for the next forty thousand years.",
+  "One hum at the diner counter and every locked stairwell opens by itself.",
 ];
 const ECHOES = [[14, 24], [30, 20], [48, 28], [52, 38], [22, 12], [40, 14], [16, 40], [44, 42]];
 const TARGETS = {
@@ -20,6 +26,11 @@ const TARGETS = {
   noor: "the Broken World", pia: "the Quarry", lastcook: "Last Slice Pizzeria", encorelead: "Encore Stage",
   cafe_kid: "Halcyon High Cafeteria", marks_dad: "Hospital Cafeteria", vince_adored: "Encore Stage",
   devon_krause: "Halcyon High", tyler_brandt: "Halcyon High",
+  inc_al_timothy: "the Afterlight Seam", inc_hinge_keeper: "Second Hinge Gatehouse",
+  inc_bowl_cook: "Empty Bowl Kitchen", inc_aftermath_teller: "Aftermath Wake Hall",
+  inc_quay_piper: "Salt Soundings Pier", cal_lounge_flyer: "Terminal C Lounge",
+  cal_terms_counsel: "Terms Pavilion", cal_manifest_purser: "Siren Passenger Desk",
+  inc_trophy_curator: "Halcyon Trophy Hall", inc_sub_nurse: "Nursery Sub-Level Zero",
 };
 const HUMMING = [
   "Hmm-hmm-hmm. Isn't it easier not to argue, bestie?",
@@ -40,7 +51,7 @@ export function createSong(st, api) {
   if (s.day !== today) { s.day = today; s.picked = {}; }
 
   let pulseT = 10, pullT = 0;
-  const calypso = () => api.scene().npcs?.find((n) => n.id === "calypso" || n.id === "lab_calypso" || n.id === "calypso_afterparty");
+  const calypso = () => api.scene().npcs?.find((n) => n.id === "calypso" || n.id === "lab_calypso" || n.id === "calypso_afterparty" || n.id === "cal_lounge_attendant" || n.id === "cal_last_voice_guide" || n.id === "inc_al_echo");
   const remember = () => { const left = WANTS.filter((w) => !s.wants.includes(w)); if (left.length) s.wants.push(left[Math.floor(Math.random() * left.length)]); };
   const total = Object.keys(TARGETS).length, count = () => Object.keys(s.enthralled).length;
   const free = () => { s.on = false; s.v = 0; s.errand = ""; pullT = 0; api.hud(); };
@@ -62,7 +73,9 @@ export function createSong(st, api) {
     const n = count();
     if (n === 3) { api.reward(100); return " Three souls humming! (+100 mon)"; }
     if (n === 6) { api.reward(220); return " Six souls humming across Halcyon! (+220 mon)"; }
-    if (n === total) { api.reward(500); return " Everybody in Halcyon is humming now, bestie. (+500 mon)"; }
+    if (n === 10) { api.reward(350); return " Ten souls swaying on the boardwalk pier! (+350 mon)"; }
+    if (n === 16) { api.reward(650); return " Sixteen verses humming from Halcyon to Under-Tide City! (+650 mon)"; }
+    if (n === total) { api.reward(900); return " Everybody across the Seam and Boardwalk is humming now, bestie. (+900 mon)"; }
     return "";
   }
 

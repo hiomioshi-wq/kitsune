@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" width="1000" height="1500"><rect width="1000" height="1500" fill="#fff"/>
+  <rect width="1000" height="1500" fill="#f6d9b0"/><rect y="1080" width="1000" height="420" fill="#3b658c"/>
+  <g transform="translate(500 1260) scale(1.6 1.6)">
+    <path d="M -30 -55 C -105 -50 -125 -115 -88 -145 C -76 -110 -50 -90 -24 -85 Z" fill="#8b694e" stroke="#1b1d33" stroke-width="5"/>
+    <ellipse cx="0" cy="-108" rx="58" ry="66" fill="#9c785c" stroke="#1b1d33" stroke-width="5"/>
+    <path d="M -38 -144 L 38 -144 L 44 -48 Q 0 -38 -44 -48 Z" fill="#6da36d" stroke="#1b1d33" stroke-width="4"/>
+    <circle cx="-36" cy="-224" r="14" fill="#8b694e" stroke="#1b1d33" stroke-width="4"/><circle cx="38" cy="-224" r="14" fill="#8b694e" stroke="#1b1d33" stroke-width="4"/>
+    <ellipse cx="2" cy="-188" rx="46" ry="38" fill="#d9c6b0" stroke="#1b1d33" stroke-width="5"/>
+    <ellipse cx="-14" cy="-192" rx="16" ry="13" fill="#594333"/><ellipse cx="18" cy="-192" rx="16" ry="13" fill="#594333"/>
+    <path d="M -22 -192 q 8 -8 16 0 M 10 -192 q 8 -8 16 0" stroke="#1b1d33" stroke-width="4" fill="none"/>
+    <circle cx="2" cy="-178" r="6" fill="#1b1d33"/>
+  </g>
+  <rect x="140" y="180" width="720" height="320" rx="20" fill="#fff6e6" stroke="#1b1d33" stroke-width="8"/>
+  <text x="500" y="280" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33">END OF CHAPTER 1</text>
+  <text x="500" y="346" text-anchor="middle" font-size="26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#6da36d">The Tea Shop at the End of the Line · One Green Button</text>
+  <text x="500" y="420" text-anchor="middle" font-size="22" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#555">A Kitsune Original · Released under CC BY 4.0</text>
+  <text x="500" y="1482" text-anchor="middle" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#888">3</text></svg>

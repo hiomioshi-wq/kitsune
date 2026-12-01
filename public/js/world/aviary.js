@@ -40,6 +40,7 @@ export function createAviary(o) {
   st.results ||= {};
   st.feederDay ||= "";
   st.streak ??= 0;
+  let focusSighting = -1;
 
   function rollDay(day) {
     if (st.day === day) return;
@@ -69,6 +70,7 @@ export function createAviary(o) {
     const tries = st.results[day] || (st.results[day] = [null, null, null]);
     if (tries[i]) return;
     const item = list[i];
+    focusSighting = i;
     const ok = id === item.sp.id;
     tries[i] = ok ? "correct" : "wrong";
     if (ok) {
@@ -145,18 +147,19 @@ export function createAviary(o) {
       const buttons = item.options.map((opt) => {
         let cls = "btn";
         if (done) cls = opt.id === item.sp.id ? "btn btn-accent" : "btn";
-        return `<button type="button" class="${cls}" data-bird="${i}:${opt.id}" ${done ? "disabled" : ""} style="justify-content:flex-start;text-align:left">${esc(opt.name)}${done && opt.id === item.sp.id ? " ✓" : done ? " ✗" : ""}</button>`;
+        return `<button type="button" class="${cls}" data-bird="${i}:${opt.id}" ${done ? "disabled" : ""} style="justify-content:flex-start;text-align:left">${esc(opt.name)}</button>`;
       }).join("");
       return `<div class="se-good" style="display:block">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Sighting ${i + 1}</strong><span class="pill" style="color:${RARITY_TONE[item.sp.rarity]}">${done ? (done === "correct" ? "Logged" : "Missed") : "Unidentified"}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>Sighting ${i + 1}</strong><span class="pill">${done ? (done === "correct" ? "Correct, logged" : "Incorrect") : "Unidentified"}</span></div>
         <p class="muted" style="margin:6px 0">“${esc(item.sp.call)}”</p>
+        ${done ? `<p class="hint" role="status" aria-live="polite" tabindex="-1" ${focusSighting === i ? "data-refocus" : ""}>${done === "correct" ? `Correct. ${esc(item.sp.name)}, ${esc(item.sp.rarity)}.` : `That was ${esc(item.sp.name)}, ${esc(item.sp.rarity)}.`}</p>` : ""}
         <div class="chips">${buttons}</div>
       </div>`;
     }).join("");
     const life = SPECIES.map((sp) => `<span class="pill" style="opacity:${st.seen[sp.id] ? 1 : .42}">${st.seen[sp.id] ? "✓" : "·"} ${esc(sp.name)}</span>`).join(" ");
 
     panel(`Foxhold Aviary · ${seenN}/${SPECIES.length} species`, `
-      <canvas id="av-canvas" width="560" height="120" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.15);display:block;margin-bottom:10px"></canvas>
+      <canvas id="av-canvas" aria-hidden="true" width="560" height="120" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.15);display:block;margin-bottom:10px"></canvas>
       <p class="muted">Three birds call each day. Match each call to the right species from the field guide. A feeder stocked today pays out tomorrow.</p>
       <div class="se-mkt" style="margin:10px 0">${rows}</div>
       <div class="chips" style="margin-bottom:12px">
@@ -164,8 +167,9 @@ export function createAviary(o) {
         <span class="pill">${st.feederDay === day ? "Feeder stocked today" : "Feeder empty"}</span>
       </div>
       <h4>Life list</h4>
-      <div class="chips">${life}</div>
+      <div class="chips" role="list" aria-label="Bird species life list">${life}</div>
     `, (e) => {
+      focusSighting = -1;
       startAviaryCanvas(e.querySelector("#av-canvas"));
       e.querySelectorAll("[data-bird]").forEach((b) => {
         b.onclick = () => { const [i, id] = b.dataset.bird.split(":"); answer(+i, id, day, list); };

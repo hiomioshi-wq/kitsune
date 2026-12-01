@@ -1,4 +1,5 @@
-// Deep Blackwood Expansion: Retrospect Express, Kevin Slides (Beige Void, HRS, Dead Letter Office, Hell's Peak Estates), Horsemen's Tokyo & Architect's Tower, and Aftermath.
+// Deep Blackwood Expansion: Retrospect Express, Kevin Slides, Horsemen's Tokyo, Aftermath, and Madison, Nomad Interstate Corridor.
+import { DBW_NOMAD_SCENES, DBW_NOMAD_QUESTS, DBW_NOMAD_RELICS } from "./realm-deepbw-nomad.js";
 const npc = (id, cast, name, x, y, story, lines, o = {}) => ({ id, cast, name, x, y, story, lines, ...o });
 
 export const DBW_EXTRA_SCENES = {
@@ -74,7 +75,7 @@ export const DBW_EXTRA_SCENES = {
       npc("obs_watcher", "Yuki", "Yuki (Tail Balcony)", 9, 5, "bw-ep14", ["Watch the mileposts peel away behind us. Every rewrite leaves a platform behind."]),
       npc("brink_train", null, "Brink", 13, 5, "bw-ep15", ["Reflection passenger. Don't look too long in the observation glass—sometimes it waves back a beat late."], { look: { c: "#1c2434", a: "#9fe8ff", st: 4, sk: 1, h: "#2a2e38", e: "#9fe8ff", f: "coat" } }),
     ],
-    doors: [{ x: 17, y: 5, to: "express_sleeper", tx: 1, ty: 4, label: "Back to Luxury Sleeper Suite" }],
+    doors: [{ x: 17, y: 5, to: "express_sleeper", tx: 1, ty: 4, label: "Back to Luxury Sleeper Suite" }, { x: 0, y: 5, to: "dbw_rewrite_engine", tx: 16, ty: 5, label: "Forward into The Third-Act Engine Car" }],
   },
 
   // --- KEVIN SLIDES · BEIGE VOID, GRAVEYARD, CATHEDRAL, MOTEL, GAS STATION ---
@@ -97,7 +98,7 @@ export const DBW_EXTRA_SCENES = {
       npc("madison_nomad", "Madison", "Madison (Nomad)", 11, 5, "bw-madison-nomad", ["I re-formed out of a cup of instant ramen at three in the morning. My cupcakes don't work anymore, and honestly? It's quieter."]),
       npc("dot_keeper", null, "Dot", 14, 4, "bw-madison-nomad", ["Gas is four-ninety-nine, ramen's a dollar, and don't feed the stray moths behind the dumpster."], { look: { c: "#6a4528", a: "#ffe8b0", st: 6, sk: 2, h: "#b9b6b0", e: "#222", f: "apron" } }),
     ],
-    doors: [{ x: 0, y: 5, to: "last_stop_motel", tx: 16, ty: 5, label: "Back to The Last Stop Motel" }],
+    doors: [{ x: 0, y: 5, to: "last_stop_motel", tx: 16, ty: 5, label: "Back to The Last Stop Motel" }, { x: 18, y: 5, to: "dbw_desert_diner_back", tx: 1, ty: 5, label: "East up to Highway 99 Overpass" }],
   },
   beige_void: {
     name: "The Beige Void · No Time", room: 1, w: 20, h: 11, base: "plain", bg: "#d9d4c6", tint: "rgba(180,165,130,.12)",
@@ -173,7 +174,7 @@ export const DBW_EXTRA_SCENES = {
       npc("inspector_yuki", "Yuki", "Inspector Yuki (Two Bailiff Bells)", 11, 5, "bw-kevin-slides-2", ["One million, two hundred and nine thousand undelivered letters. The Revenue Service burns the backlog at dawn for a tax write-off.", "Grab a stack. We're delivering all of them before sunrise."]),
       npc("postmaster_dlo", null, "The Postmaster", 6, 7, "bw-kevin-slides-2", ["Even the Printer is helping tonight, squeaking on three castors."], { look: { c: "#3a3244", a: "#ffd27a", st: 6, sk: 2, h: "#8a867c", e: "#222", f: "coat" } }),
     ],
-    doors: [{ x: 21, y: 6, to: "hrs_tubes", tx: 1, ty: 4, label: "Back up to the Corridor of Tubes" }],
+    doors: [{ x: 21, y: 6, to: "hrs_tubes", tx: 1, ty: 4, label: "Back up to the Corridor of Tubes" }, { x: 0, y: 6, to: "dbw_dawn_sorting", tx: 16, ty: 5, label: "Out to the Dawn Sorting Roof" }],
   },
 
   // --- HELL'S PEAK ESTATES (kevin-slides-ep3) ---
@@ -262,6 +263,7 @@ export const DBW_EXTRA_SCENES = {
       { x: 8, y: 0, to: "archivist_annex", tx: 10, ty: 10, label: "Back to the Unfiled Annex" },
       { x: 17, y: 5, to: "harrow_nursery", tx: 1, ty: 4, label: "Through to Harrow House · Nursery" },
       { x: 0, y: 5, to: "continuity_campus", tx: 17, ty: 5, label: "Step onto Continuity Campus" },
+      { x: 9, y: 9, to: "dbw_imogen_porch", tx: 8, ty: 1, label: "Step out to the Open Sky Porch" },
     ],
   },
   harrow_nursery: {
@@ -277,8 +279,103 @@ export const DBW_EXTRA_SCENES = {
       npc("smart_kevin", "Kevin", "Smart Kevin", 6, 5, "bw-kevin-slides-4", ["I calculated the exact probability of a happy ending across forty-seven thousand timelines. It rounded up to one."]),
       npc("kevina_corner", "Kevin", "Kevina's Interview Corner", 12, 5, "bw-kevin-slides-4", ["Tell the camera: how does it feel to finally finish the filing?"]),
     ],
-    doors: [{ x: 17, y: 5, to: "reaper_office", tx: 1, ty: 5, label: "Back to The Reaper's Office" }],
+    doors: [
+      { x: 17, y: 5, to: "reaper_office", tx: 1, ty: 5, label: "Back to The Reaper's Office" },
+      { x: 0, y: 5, to: "dbw_timeline_hub", tx: 16, ty: 5, label: "West into Timeline Switchyard" },
+    ],
   },
+  dbw_timeline_hub: {
+    name: "Continuity Campus · Timeline Switchyard", room: 1, w: 18, h: 10, base: "glass", bg: "#08101c", tint: "rgba(120,200,255,.1)",
+    props: [["screen", 4, 2], ["screen", 13, 2], ["desk", 9, 3], ["bench", 4, 7]],
+    npcs: [
+      npc("dbw_timeline_clerk", null, "Timeline Switchyard Clerk", 9, 5, "bw-kevin-slides-4", ["Branch #47,019 has open grass, no biting stairwells, and two functional coffee machines."], { look: { c: "#28344a", a: "#9fe8ff", st: 5, sk: 2, h: "#d8dde8", e: "#222", f: "uniform" } }),
+    ],
+    doors: [
+      { x: 17, y: 5, to: "continuity_campus", tx: 1, ty: 5, label: "East to Continuity Control Core" },
+      { x: 0, y: 5, to: "dbw_kevin_47019", tx: 16, ty: 5, label: "Step into Timeline #47,019" },
+      { x: 9, y: 0, to: "dbw_unredacted_vault", tx: 8, ty: 8, label: "Open the Unredacted Sixth-Century Archive" },
+    ],
+  },
+  dbw_kevin_47019: {
+    name: "Timeline #47,019 · The Quiet Quad", room: 1, w: 18, h: 10, base: "lawn", bg: "#182838", tint: "rgba(180,240,210,.08)",
+    props: [["tree", 4, 2], ["tree", 13, 2], ["bench", 6, 7], ["lampost", 13, 7]],
+    npcs: [
+      npc("dbw_peace_kevin", "Kevin", "Kevin (Timeline #47,019)", 9, 5, "bw-kevin-slides-4", ["Welcome to timeline forty-seven thousand nineteen! Gravity works normally, nobody is trapped inside a vending machine, and the ice cream machine isn't even broken."]),
+    ],
+    doors: [{ x: 17, y: 5, to: "dbw_timeline_hub", tx: 1, ty: 5, label: "Back to Timeline Switchyard" }],
+  },
+  dbw_unredacted_vault: {
+    name: "The Unredacted Sixth-Century Archive", room: 1, w: 17, h: 10, base: "stone", bg: "#090a12", tint: "rgba(120,160,255,.09)",
+    props: [["shelf", 3, 1], ["shelf", 13, 1], ["cabinet", 8, 1], ["desk", 8, 6]],
+    npcs: [
+      npc("dbw_unredacted_ledger", null, "Archivist One-Forty-Four", 8, 4, "bw-noncanon-want", ["Take the Meridian Thermal Ice-Axe. Every unredacted ledger from Sector 0 belongs in open air now."], { giveWeapon: "meridian_ice_axe", look: { c: "#28344a", a: "#ffd27a", st: 6, sk: 2, h: "#e8e8e8", e: "#222", f: "robe" } }),
+    ],
+    doors: [{ x: 8, y: 9, to: "dbw_timeline_hub", tx: 9, ty: 1, label: "Back down to Switchyard" }],
+  },
+  dbw_rewrite_engine: {
+    name: "The Third-Act Engine Car", room: 1, w: 18, h: 10, base: "kiln", bg: "#120a10", tint: "rgba(255,140,80,.1)",
+    props: [["stove", 3, 2], ["stove", 14, 2], ["lampost", 3, 7], ["lampost", 14, 7]],
+    npcs: [
+      npc("dbw_director_boss", null, "The Third-Act Director", 9, 5, "bw-ep14", [], { art: "armor", verb: "Face", boss: "rewrite_director" }),
+    ],
+    doors: [{ x: 17, y: 5, to: "express_observation", tx: 1, ty: 5, label: "Back to Observation Car" }],
+  },
+  dbw_desert_diner_back: {
+    name: "Highway 99 · Starlight Overpass", room: 1, w: 18, h: 10, base: "ash", bg: "#0c0a14", tint: "rgba(255,180,120,.08)",
+    props: [["fire", 9, 4], ["bench", 5, 4], ["bench", 13, 4], ["car", 4, 7]],
+    npcs: [
+      npc("dbw_dot_overpass", null, "Dot & Madison (Overpass Fire)", 9, 6, "bw-madison-nomad", ["The stars past Nevada look bigger when nobody's writing an episode recap underneath them."], { look: { c: "#6a4528", a: "#ff8fb8", st: 6, sk: 2, h: "#b9b6b0", e: "#222", f: "apron" } }),
+    ],
+    doors: [
+      { x: 0, y: 5, to: "dots_gas_station", tx: 17, ty: 5, label: "Back to Dot's Gas Station" },
+      { x: 17, y: 5, to: "dbw_interstate_zero", tx: 2, ty: 12, label: "East onto Interstate Zero (Madison, Nomad)" },
+    ],
+  },
+  dbw_dawn_sorting: {
+    name: "Dead Letter Office · Dawn Sorting Roof", room: 1, w: 18, h: 10, base: "wood", bg: "#1a1822", tint: "rgba(255,210,160,.1)",
+    props: [["cabinet", 3, 2], ["cabinet", 14, 2], ["bench", 6, 7], ["bench", 12, 7]],
+    npcs: [
+      npc("dbw_dawn_carrier", null, "Dawn Shift Courier", 9, 5, "bw-kevin-slides-2", ["All 1,209,000 letters sorted before sunrise. Kevin carried twelve satchels uphill without dropping a stamp."], { look: { c: "#3a4452", a: "#ffe8b0", st: 4, sk: 2, h: "#5a3c22", e: "#222", f: "uniform" } }),
+    ],
+    doors: [{ x: 17, y: 5, to: "dead_letter_office", tx: 1, ty: 6, label: "Down to Dead Letter Office" }],
+  },
+  dbw_meridian_greenhouse: {
+    name: "Meridian Station · Hydroponics Bay 9", room: 1, w: 18, h: 10, base: "lawn", bg: "#081414", tint: "rgba(90,220,170,.09)",
+    r: [[2, 2, 14, 6, "glass"]],
+    props: [["plant", 4, 2], ["plant", 13, 2], ["tree", 5, 7], ["tank", 13, 7]],
+    npcs: [
+      npc("dbw_hydro_botanist", null, "Hydroponics Engineer Sato", 9, 4, "bw-ep21", ["We kept apple saplings alive through four hundred days of frost using radiator runoff."], { look: { c: "#2f6b44", a: "#9fe8ff", st: 5, sk: 2, h: "#1a1818", e: "#222", f: "apron" } }),
+    ],
+    doors: [
+      { x: 17, y: 5, to: "station", tx: 1, ty: 8, label: "East back to Meridian Sector 4" },
+      { x: 0, y: 5, to: "dbw_meridian_radiators", tx: 16, ty: 5, label: "West into Main Thermal Manifold" },
+    ],
+  },
+  dbw_meridian_radiators: {
+    name: "Meridian Station · Main Thermal Manifold", room: 1, w: 18, h: 10, base: "kiln", bg: "#0a0e1a", tint: "rgba(90,170,255,.12)",
+    monster: "mini",
+    hounds: [[6, 4], [13, 7]],
+    houndLine: "A frosted radiator valve vented zero-G coolant over your boots.",
+    props: [["tank", 4, 2], ["tank", 13, 2], ["kilnring", 9, 4]],
+    doors: [{ x: 17, y: 5, to: "dbw_meridian_greenhouse", tx: 1, ty: 5, label: "Back to Hydroponics Bay 9" }],
+  },
+  dbw_imogen_porch: {
+    name: "The Open Sky Porch · After 144", room: 1, w: 18, h: 10, base: "wood", bg: "#182432", tint: "rgba(255,220,170,.09)",
+    props: [["table", 9, 4], ["bench", 5, 4], ["bench", 13, 4], ["tree", 3, 7], ["tree", 14, 7]],
+    npcs: [
+      npc("dbw_simone_tea", "Simone", "Simone & Imogen (Porch Tea)", 9, 5, "bw-noncanon-want", ["No scythes on the porch. Just biscuits, rain, and all the time we used to think we owed the Ark."]),
+    ],
+    doors: [{ x: 8, y: 0, to: "reaper_office", tx: 9, ty: 8, label: "Back inside to The Reaper's Office" }],
+  },
+  dbw_biscuit_barn: {
+    name: "Biscuit's Eight-Legged Barn", room: 1, w: 17, h: 10, base: "wood", bg: "#18242e", tint: "rgba(255,210,140,.08)",
+    props: [["tree", 3, 2], ["tree", 13, 2], ["bench", 8, 6]],
+    npcs: [
+      npc("dbw_biscuit_pack", null, "Biscuit's Stick Collection", 8, 4, "bw-ep22", ["Forty-two prized sticks piled beside an eight-loop leash nobody ever clipped on."], { art: "bench", verb: "Inspect" }),
+    ],
+    doors: [{ x: 16, y: 5, to: "biscuit_meadow", tx: 1, ty: 7, label: "Back out to Biscuit's Meadow" }],
+  },
+  ...DBW_NOMAD_SCENES,
 };
 
 export const DBW_EXTRA_QUESTS = [
@@ -290,6 +387,11 @@ export const DBW_EXTRA_QUESTS = [
   { id: "conquest_tokyo", title: "Kabukicho Rain", who: "conquest_tokyo", goal: "Step east from the Fifth Horseman's Room into Kabukicho.", say: "Four monks, one rainy fast-food joint, and the Architect's Tower just down the street.", btn: "Walk to the tower", story: "bw-horsemen-1" },
   { id: "death_nine", title: "Not a Floor", who: "death_nine", goal: "Take the lift in Architect's Tower up to the Seventh Floor.", say: "I was scheduled in 1347. Face the Compliance Agent if you want your memories back.", btn: "Face Compliance", story: "bw-horsemen-3" },
   { id: "imogen_off", title: "Forwarding Address", who: "imogen_off", goal: "Visit the Reaper's Office & Kitchen south of the Unfiled Annex.", say: "The kettle's boiled, the parcel's open, and Smart Kevin is waiting at Continuity Campus.", btn: "Have some tea", story: "bw-kevin-slides-4" },
+  { id: "dbw_timeline_clerk", title: "Probability #47,019", who: "dbw_timeline_clerk", goal: "Walk west from Continuity Campus into the Timeline Switchyard.", say: "Step into Timeline #47,019 or inspect the Unredacted Sixth-Century Archive north.", btn: "Check Timeline #47,019", story: "bw-kevin-slides-4" },
+  { id: "dbw_unredacted_ledger", title: "Unredacted Thermal Core", who: "dbw_unredacted_ledger", goal: "Enter the Unredacted Sixth-Century Archive north of Timeline Switchyard.", say: "Take this thermal ice-axe—and carry open sky news back down the Third-Act Engine Car.", btn: "Take Ice-Axe", story: "bw-noncanon-want" },
+  { id: "dbw_hydro_botanist", title: "Hydroponics Bay 9", who: "dbw_hydro_botanist", goal: "Check Hydroponics Bay 9 west of Meridian Station Sector 4.", say: "Apples stayed blooming through four hundred days of frost. Clear the thermal manifold west when you're ready.", btn: "Inspect Bay 9", story: "bw-ep21" },
+  { id: "dbw_simone_tea", title: "No Ceiling Tea", who: "dbw_simone_tea", goal: "Step onto the Open Sky Porch south of The Reaper's Office.", say: "Tea on the open porch, two hundred years after the Ark finally cooled down.", btn: "Sit awhile", story: "bw-noncanon-want" },
+  ...DBW_NOMAD_QUESTS,
 ];
 
 export const DBW_EXTRA_RELICS = [
@@ -309,4 +411,15 @@ export const DBW_EXTRA_RELICS = [
   { id: "dbw_lanterndrop", s: "hell_high_water", x: 14, y: 6, name: "a Basement Song Sheet", text: "Sung softly so Compliance can't hear.", story: "bw-horsemen-4" },
   { id: "dbw_parceltag", s: "reaper_office", x: 6, y: 7, name: "Simone's Parcel Tag", text: "Addressed to Imogen Vale. Postage paid in full.", story: "bw-kevin-slides-4" },
   { id: "dbw_violetpen", s: "harrow_nursery", x: 10, y: 3, name: "a Nine-Year-Old's Violet Pen", text: "Still has ink left from the day Lux drew her first school.", story: "bw-ep01" },
+  { id: "dbw_ex_switchtag", s: "dbw_timeline_hub", x: 14, y: 7, name: "Timeline Tag #47,019", text: "Stamped NO BITING STAIRWELLS.", story: "bw-kevin-slides-4" },
+  { id: "dbw_ex_quietmug", s: "dbw_kevin_47019", x: 14, y: 7, name: "a Non-Apologetic Coffee Mug", text: "Kevin didn't even spill it.", story: "bw-kevin-slides-4" },
+  { id: "dbw_ex_unredacted", s: "dbw_unredacted_vault", x: 13, y: 7, name: "the Unredacted Heat Chart", text: "Sixth-century thermal balance brought cleanly back to zero.", story: "bw-noncanon-want" },
+  { id: "dbw_ex_slate", s: "dbw_rewrite_engine", x: 13, y: 7, name: "Director's Brass Clapperboard", text: "ACT THREE — NO REWRITES NEEDED.", story: "bw-ep14" },
+  { id: "dbw_ex_campfire", s: "dbw_desert_diner_back", x: 14, y: 7, name: "a Starlight Overpass Spoon", text: "Stirred Dot's roadside ramen under open Nevada stars.", story: "bw-madison-nomad" },
+  { id: "dbw_ex_dawnbell", s: "dbw_dawn_sorting", x: 13, y: 7, name: "Dawn Carrier's Whistle", text: "Blown at 5:59 a.m. when the last undelivered letter found its mailbox.", story: "bw-kevin-slides-2" },
+  { id: "dbw_ex_applegraft", s: "dbw_meridian_greenhouse", x: 14, y: 7, name: "a Hydroponic Orchard Scion", text: "Grafted in zero-G and planted past the cathedral wall.", story: "bw-ep21" },
+  { id: "dbw_ex_manifold", s: "dbw_meridian_radiators", x: 13, y: 7, name: "a Cool Radiator Gasket", text: "Room temperature at last.", story: "bw-ep21" },
+  { id: "dbw_ex_porchtea", s: "dbw_imogen_porch", x: 13, y: 7, name: "Two Warm Porch Teacups", text: "Shared quietly between Simone and Imogen.", story: "bw-noncanon-want" },
+  { id: "dbw_ex_biscuitstick", s: "dbw_biscuit_barn", x: 12, y: 7, name: "Biscuit's Champion Stick", text: "Eight teeth marks, one very happy dog.", story: "bw-ep22" },
+  ...DBW_NOMAD_RELICS,
 ];

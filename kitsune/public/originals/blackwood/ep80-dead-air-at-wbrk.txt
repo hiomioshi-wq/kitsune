@@ -1,0 +1,520 @@
+EPISODE 80 — “DEAD AIR AT WBRK”
+
+Rated R. Content notes: strong language, analog horror, injury, violence, adult themes.
+
+COLD OPEN
+
+INT. WBRK RADIO BOOTH — NIGHT
+
+The student radio station is closed for repairs. A red ON AIR light flickers despite the breaker being off.
+
+A voice comes through the dusty microphone.
+
+CALLER (V.O.)
+Is the south stair still open?
+
+No one answers.
+
+CALLER (V.O.)
+Don’t let them put the new brace on the third landing.
+
+A metallic crack echoes from outside. The south stairwell’s temporary brace snaps.
+
+The radio light goes dark.
+
+CUT TO TITLE.
+
+ACT ONE
+
+INT. WBRK BOOTH — DAY
+
+MINA checks the radio equipment. IMANI has been asked to help document the repair updates for residents. The station has no transmitter, no power, and no antenna. It is still receiving calls.
+
+MINA
+The signal isn’t coming from the air.
+
+IMANI
+Where’s it coming from?
+
+MINA
+The future, apparently.
+
+The call log shows hundreds of incoming calls, all dated between next week and a hundred years from now. Most contain static. Some contain music. Several contain the same phrase: “Tell them the stair isn’t safe.”
+
+SASHA
+We need to know whether the calls are warnings, memories, or fabricated audio.
+
+YUKI
+We need to listen without obeying them blindly.
+
+A call arrives. Mina puts it on speaker.
+
+CALLER (V.O.)
+This is Rhea. I’m in the old library. The new floor is gone. There’s blood in the stacks.
+
+IMANI
+When is this call from?
+
+CALLER (V.O.)
+I don’t know. The calendar says Monday.
+
+The date on the call log reads: 2034.
+
+MUSICAL NUMBER: “YOU’RE ON THE AIR”
+
+A scratchy radio jingle starts, built from tuning static and a drum kit in the next room.
+
+ANNOUNCER
+You’re on the air, the line is clear,
+Tell us what you’re scared to hear.
+We’ll take your call, we’ll take your name,
+We’ll send it back across the frame.
+
+Imani grabs the mic.
+
+IMANI
+We are not broadcasting private callers. We are not taking names without permission. If you want to leave a warning, say what you need us to know.
+
+The incoming calls stop for three seconds. Then every phone in the booth rings at once.
+
+ACT TWO
+
+INT. WBRK ARCHIVE — NIGHT
+
+The station’s old recording reels are stored in a locked cabinet. Mina finds one labeled “BLACKWOOD CLOSES — FINAL TRANSMISSION.” It has no date.
+
+Kevin threads it through a reel-to-reel player. The recording begins with a woman reporting on a campus evacuation. Then a sound like metal splitting. Then screaming. Then a caller says, “Don’t let the repairs cover the crack.”
+
+YUKI
+That recording hasn’t happened yet.
+
+SASHA
+Or it happened in a different timeline.
+
+MINA
+The tape is physically old. The sound is not.
+
+A caller breaks through.
+
+CALLER (V.O.)
+My name is Rhea. I’m the one who called before. I’m at the library. I hear someone under the floor.
+
+IMANI
+Are you injured?
+
+CALLER (V.O.)
+I’m not there yet.
+
+IMANI
+Then how are you calling?
+
+CALLER (V.O.)
+I don’t know.
+
+The signal distorts. Beneath Rhea’s voice is a second voice, speaking backward.
+
+KEVIN
+There’s something else on the line.
+
+YUKI
+It’s not another caller. It’s the station.
+
+The radio begins broadcasting a song from the future, a dirge for the library. The verses describe a structural failure, then repeat the line “the floor is gone.”
+
+INT. LIBRARY — NIGHT
+
+The group goes to inspect the repair site. The new floor brace is missing. A deep crack runs beneath the stacks. No one is inside. The building is empty except for the old card catalog.
+
+A card slides out of the drawer by itself. It reads: “RHEA — NOT YET.”
+
+MUSICAL NUMBER: “STATIC BETWEEN US”
+
+Mina tunes the shortwave receiver while Imani speaks directly into the dead mic. The song is a duet across time.
+
+IMANI
+If you can hear me, you can answer.
+If you can’t, I’ll say it still.
+We don’t know where the line is going.
+We can choose to hold it still.
+
+RHEA (V.O.)
+I hear the floor. I hear the crack.
+I hear your voice, but not the track.
+Don’t send a crew. Don’t send a crowd.
+Just keep the warning clear and loud.
+
+SASHA
+The warning is not that the library will fall. It is that we are going to cover the crack without telling anyone.
+
+IMANI
+Then we don’t.
+
+ACT THREE
+
+INT. WBRK BOOTH — NIGHT
+
+The group broadcasts a repair update to campus residents. They state what is known: the floor is unsafe, the crack is real, and the source of the warning is unknown. They do not mention Rhea’s private details or play the call without her consent.
+
+The call line lights up.
+
+CALLER (V.O.)
+You’re going to make them panic.
+
+IMANI
+They deserve accurate information.
+
+CALLER (V.O.)
+What if you’re wrong?
+
+IMANI
+Then we’ll correct it.
+
+The caller hangs up.
+
+The university’s contractor arrives and confirms the floor must be rebuilt. The repair plan is changed. The library stays closed. No one is injured.
+
+A final call comes in.
+
+CALLER (V.O.)
+This is Rhea. I’m calling from the future again.
+
+IMANI
+Are you safe?
+
+CALLER (V.O.)
+Yes. The floor held.
+
+IMANI
+Do you want to tell us anything else?
+
+CALLER (V.O.)
+No.
+
+IMANI
+Okay.
+
+The line clicks off.
+
+TAG
+
+INT. WBRK BOOTH — DAWN
+
+Mina removes the radio’s power cord. The ON AIR light remains dark. A handwritten sign is taped to the microphone: “CALLERS CONTROL THEIR OWN STORIES.”
+
+The tape machine turns one final inch, then stops.
+
+CUT TO BLACK.
+
+ACT FOUR: THE STATION ID
+
+INT. WBRK BOOTH — NEXT NIGHT
+
+The radio is off. The call line still blinks. Imani has drafted a broadcast protocol: no caller is recorded unless they opt in; no call is replayed without permission; no prediction is treated as fact; anyone can hang up at any point.
+
+SASHA
+Add what happens if the caller is a minor.
+
+IMANI
+We don’t know who the callers are.
+
+SASHA
+Then we assume privacy matters.
+
+MINA
+There is another signal coming in.
+
+The receiver plays a station identification: “WBRK, Blackwood Radio, reporting from the year 2041.” The voice is Imani’s, older and hoarse.
+
+FUTURE IMANI (V.O.)
+This is not a warning. We are still here. We are still fixing the library. Do not let the trustees call the repairs complete.
+
+The transmission breaks into static.
+
+KEVIN
+That sounds like a warning.
+
+YUKI
+It also sounds like an update.
+
+SASHA
+We cannot verify it.
+
+IMANI
+We can say that. We can say we received a message we cannot verify and that we are not using it to make decisions.
+
+Mina checks the receiver. The frequency matches no known band. The signal strength changes whenever anyone stands near the old library.
+
+INT. LIBRARY EXTERIOR — NIGHT
+
+The team sets up outside the closed library. The structural engineers have installed sensors around the floor. All readings are stable. Imani brings the radio but keeps the transmitter off.
+
+A call comes through. The voice is a young woman’s.
+
+CALLER (V.O.)
+You have the right brace now.
+
+SASHA
+Can you tell us your name?
+
+CALLER (V.O.)
+I don’t want to.
+
+SASHA
+Understood.
+
+CALLER (V.O.)
+The floor holds. I’m in the room with the green lamp.
+
+YUKI
+What would you like us to do with that information?
+
+CALLER (V.O.)
+Nothing. I just wanted to say it.
+
+YUKI
+Okay.
+
+The call ends. The library sensors stay steady. No one goes inside.
+
+Imani wants to tell the residents that a caller says the floor held. Sasha points out that repeating the message could create false confidence. They decide to report only the verified engineering results.
+
+IMANI
+We can believe the caller is real without treating the call as proof.
+
+YUKI
+Yes.
+
+They leave the receiver outside the library, powered down.
+
+ACT FIVE: NO DEDICATION
+
+INT. WBRK BOOTH — DAWN
+
+Mina removes the mysterious reel from the archive. She seals it in an evidence canister with a note explaining that it is of unknown origin. The radio station will reopen only after the wiring and privacy procedures are reviewed.
+
+The temporary assembly asks Imani whether she wants to host a regular update program. She says she might, but she does not want every broadcast to become a crisis hotline.
+
+IMANI
+We can have news, music, interviews, boring campus announcements. The station can be a station.
+
+KEVIN
+Can we have a segment about lost lanyards?
+
+IMANI
+If you can keep it under five minutes.
+
+KEVIN
+That’s censorship.
+
+SASHA
+That is a time limit.
+
+They record a station ID with no predictions and no mysterious callers.
+
+IMANI (ON TAPE)
+You’re listening to WBRK. We are testing the equipment. This is a test. No one needs to respond.
+
+The playback sounds normal. The ON AIR light remains off.
+
+TAG
+
+INT. WBRK BOOTH — NIGHT
+
+The booth is dark. A small speaker clicks on by itself.
+
+A voice says, “Good evening.”
+
+No one answers.
+
+The speaker clicks off.
+
+CUT TO BLACK.
+
+ACT SIX: THE CALLER WHO ISN’T THERE
+
+INT. WBRK BOOTH — EVENING
+
+Imani receives a call from a listener who says they are hearing their own voice on the station, dated eight months in the future. The caller is a current student, NORA, but she will not give her surname. She is frightened that the broadcast is predicting her death.
+
+IMANI
+The message is not proof that anything will happen. You do not have to tell us your name or stay on the line.
+
+NORA
+It says I’m going to be in the library when the floor drops.
+
+IMANI
+The library is closed, and the repair team has checked the structure.
+
+NORA
+It says that too. It says I go in anyway.
+
+YUKI
+Do you plan to go in?
+
+NORA
+No.
+
+YUKI
+Then you don’t have to.
+
+NORA
+What if the message makes me do it?
+
+IMANI
+A recording can’t make your choice for you.
+
+NORA
+It sounds like me.
+
+IMANI
+That can make it feel close. It still isn’t an order.
+
+Nora asks to meet in a public room with a support person. The group arranges it. They do not play the recording. Nora says she has been receiving calls from numbers that do not exist, but none have told her to hurt herself or anyone else. She wants the calls stopped.
+
+Mina disconnects the booth’s incoming line. The calls continue on the campus emergency network. Sasha files a notice requiring the university to stop routing unknown calls to residents’ personal devices.
+
+Nora leaves with a friend. No one asks her to return for more evidence.
+
+ACT SEVEN: A STATION, NOT AN ORACLE
+
+INT. WBRK BOOTH — NIGHT
+
+The radio station reopens under its new protocol. Imani hosts a short program about campus repairs. She reads confirmed updates and plays a song chosen by a student band. Between songs, she says that the library remains closed and that no future caller has verified information about the building.
+
+The call line stays dark.
+
+At the end of the show, the ON AIR light turns red by itself. A caller speaks through the broadcast feed.
+
+CALLER (V.O.)
+You’re doing fine.
+
+Imani looks at Mina. Mina reaches for the power switch but waits for Imani’s signal.
+
+IMANI
+Do you want to say who you are?
+
+CALLER (V.O.)
+No.
+
+IMANI
+Do you want us to keep broadcasting?
+
+CALLER (V.O.)
+Yes.
+
+IMANI
+Do you want to say anything else?
+
+CALLER (V.O.)
+No.
+
+IMANI
+Okay. We’ll end the call now.
+
+She clicks the switch. The light goes dark. The song continues playing from the regular playlist.
+
+TAG
+
+INT. WBRK BOOTH — LATE NIGHT
+
+Imani locks the door. On the glass, someone has written with a finger: “GOOD NIGHT.”
+
+She does not answer. She turns off the room light and leaves.
+
+CUT TO BLACK.
+
+ACT EIGHT: THE INTERVIEW
+
+INT. WBRK BOOTH — DAY
+
+The station holds its first live interview since reopening. The guest is Dr. Park, the engineer supervising library repairs. Imani asks what the engineering team knows and what it does not.
+
+DR. PARK
+The old floor had three undocumented supports. One failed. The replacement plan includes a redundant brace and a monitoring system.
+
+IMANI
+Can you guarantee the floor will never fail?
+
+DR. PARK
+No.
+
+IMANI
+Can you explain what residents should do if they hear cracking?
+
+DR. PARK
+Leave the area and report it. Do not go back for belongings.
+
+A caller gets through.
+
+CALLER (V.O.)
+Ask him about the basement.
+
+The line is not on the approved call board. Mina reaches for the switch, but Imani pauses.
+
+IMANI
+Do you want us to ask the question?
+
+CALLER (V.O.)
+Yes.
+
+IMANI
+Dr. Park, the caller is asking about the basement under the library.
+
+DR. PARK
+We found an old storage room, not a basement. It is sealed while we assess it.
+
+CALLER (V.O.)
+There’s a door inside.
+
+DR. PARK
+We have not opened it.
+
+CALLER (V.O.)
+Good.
+
+The call ends.
+
+SASHA
+We have no independent confirmation of the caller’s identity.
+
+IMANI
+We have the engineer’s answer. The sealed room is real. We can report that.
+
+DR. PARK
+I can add it to the work notice.
+
+The station continues the interview. The callers ask about noise, access, and the repair schedule. No one asks for prophecy. The conversation is boring, useful, and verifiable.
+
+After the broadcast, Mina updates the repair map. The newly identified room is marked “sealed, inspection pending.” No one goes to open it.
+
+ACT NINE: THE DEAD FREQUENCY
+
+INT. WBRK BOOTH — NIGHT
+
+The receiver turns itself on after closing. It plays a burst of static, then a brief fragment of a campus song. The fragment is from no known archive and no known future call. It contains only four notes.
+
+Imani listens from the doorway.
+
+MINA
+Want me to shut it off?
+
+IMANI
+Yes.
+
+Mina pulls the plug. The receiver stops.
+
+IMANI
+I don’t want to know what comes next tonight.
+
+MINA
+We don’t have to.
+
+They lock the booth and leave the signal alone.
+
+TAG
+
+INT. WBRK BOOTH — MORNING
+
+The station’s first regular playlist begins at the scheduled time. A local band plays a song about missing the bus. The transmitter works. The call lines remain closed.
+
+CUT TO BLACK.

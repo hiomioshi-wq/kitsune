@@ -67,7 +67,7 @@ export function createStainedGlass(o) {
   const { panel, ping, save } = o;
   const fresh = (day) => { const w = windowFor(day); return { colour: w.near.map((_, p) => w.fixed[p] ?? -1), brush: 0, done: false }; };
   const house = dailyHouse(o, { key: "stainedglass", hat: "glazierhat", furn: "suncatcher", fresh });
-  let note = "", listView = false;
+  let note = "", listView = false, focusKey = "";
 
   function open() {
     const run = house.run();
@@ -86,34 +86,40 @@ export function createStainedGlass(o) {
       const color = GLASS[run.colour[pane]]?.name || "Clear";
       const neighborsText = [...neighbors].sort((a, b) => a - b)
         .map((neighbor) => `${neighbor + 1} (${GLASS[run.colour[neighbor]]?.name || "clear"})`).join(", ");
-      return `<li><button class="btn" type="button" data-key="pane${pane}" data-pane="${pane}" aria-describedby="glass-neighbors-${pane}" aria-disabled="${run.done || pane in fixed}">Pane ${pane + 1} · ${color}${pane in fixed ? " · Fixed" : ""}${bad[pane] ? " · Color conflict" : ""}</button>
+      return `<li><button class="btn" type="button" data-key="pane${pane}" data-pane="${pane}" aria-describedby="glass-neighbors-${pane}" aria-disabled="${run.done || pane in fixed}" ${focusKey === `pane${pane}` ? "data-refocus" : ""}>Pane ${pane + 1} · ${color}${pane in fixed ? " · Fixed" : ""}${bad[pane] ? " · Color conflict" : ""}</button>
         <span id="glass-neighbors-${pane}">Touches panes ${neighborsText}.</span></li>`;
     }).join("");
-    const brushes = GLASS.map((g, i) => `<button type="button" class="btn${run.brush === i ? " btn-accent" : ""}" data-key="g${i}" data-glass="${i}" aria-pressed="${run.brush === i}"><span style="color:${g.hex}">${g.mark}</span> ${g.name}</button>`).join("");
+    const brushes = GLASS.map((g, i) => `<button type="button" class="btn${run.brush === i ? " btn-accent" : ""}" data-key="g${i}" data-glass="${i}" aria-pressed="${run.brush === i}" ${focusKey === `g${i}` ? "data-refocus" : ""}><span aria-hidden="true" style="color:${g.hex}">${g.mark}</span> ${g.name}</button>`).join("");
 
     panel(`Stained Glass Studio · ${house.st.solves} window${house.st.solves === 1 ? "" : "s"}`, `
-      <p class="muted">Pick a glass, then tap panes to fit it. Panes that share an edge must be different colours. Tap a pane again to clear it. Panes marked 📌 are already set.</p>
+      <p class="muted">Choose a glass color, then choose a pane. Neighboring panes must have different colors. Choose a pane again to clear it. Panes marked as fixed were set by the glazier.</p>
       <div class="chips" style="justify-content:center">${brushes}</div>
-      <button class="btn" type="button" data-key="pane-view" aria-pressed="${listView}">Text view</button>
+      <button class="btn" type="button" data-key="pane-view" aria-pressed="${listView}" ${focusKey === "pane-view" ? "data-refocus" : ""}>Text view</button>
       ${listView ? `<ol class="wd-list" aria-label="Panes and their neighbors">${paneList}</ol>` : `<div><div style="display:grid;grid-template-columns:repeat(${SIDE},1fr);grid-template-rows:repeat(${SIDE},minmax(0,1fr));aspect-ratio:1;flex:none;box-sizing:border-box;width:100%;max-width:330px;margin:10px auto;border:5px solid #1c1826;border-radius:10px;overflow:hidden">${cells}</div></div>`}
-      <p style="text-align:center;margin:8px 0"><strong>Panes fitted:</strong> ${run.colour.filter((c) => c >= 0).length}/${PANES} · <strong>Clashing:</strong> ${bad.filter(Boolean).length}${house.paid() ? " · <strong>Fee paid today</strong>" : ""}</p>
+      <p id="glass-progress" role="status" aria-live="polite" style="text-align:center;margin:8px 0"><strong>Panes fitted:</strong> ${run.colour.filter((c) => c >= 0).length}/${PANES} · <strong>Clashing:</strong> ${bad.filter(Boolean).length}${house.paid() ? " · <strong>Fee paid today</strong>" : ""}</p>
       <div class="chips" style="justify-content:center"><button type="button" class="btn" data-key="reset">Take the glass out</button></div>
       ${note ? `<p class="hint" aria-live="polite">${note}</p>` : ""}
     `, (e) => {
-      e.querySelector('[data-key="pane-view"]').onclick = () => { listView = !listView; open(); };
-      e.querySelectorAll("[data-glass]").forEach((b) => (b.onclick = () => { run.brush = +b.dataset.glass; save(); open(); }));
+      focusKey = "";
+      e.querySelector('[data-key="pane-view"]').onclick = () => { focusKey = "pane-view"; listView = !listView; open(); };
+      e.querySelectorAll("[data-glass]").forEach((b) => (b.onclick = () => { focusKey = `g${b.dataset.glass}`; run.brush = +b.dataset.glass; save(); open(); }));
       e.querySelectorAll("[data-pane]").forEach((b) => (b.onclick = () => {
         const p = +b.dataset.pane;
         if (run.done || p in fixed) return;
+        focusKey = listView ? `pane${p}` : "";
         run.colour[p] = run.colour[p] === run.brush ? -1 : run.brush;
         if (finished(near, run.colour)) {
           run.done = true;
           note = house.reward(85, 20, "The window catches the light.");
-        } else ping("blip");
+        } else {
+          note = `${run.colour[p] < 0 ? "Cleared" : GLASS[run.colour[p]].name + " fitted"} in pane ${p + 1}. ${bad.filter(Boolean).length} color conflicts remain.`;
+          ping("blip");
+        }
         save();
         open();
       }));
       e.querySelector('[data-key="reset"]').onclick = () => {
+        focusKey = "";
         Object.assign(run, fresh(house.st.day), { brush: run.brush });
         note = "";
         save();

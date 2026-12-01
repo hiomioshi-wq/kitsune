@@ -6,7 +6,24 @@ export const NEEDS = { hungry: ["Hungry", "cafe", "🍙", "Harbour Café"], thir
 export const EGGS = [["cove", "Cove Egg", 90, 4, [60, 30, 9, 1, 0], "#e8d9b0"], ["reef", "Reef Egg", 240, 6, [35, 38, 20, 6, 1], "#7fd6c8"], ["star", "Star Egg", 620, 8, [10, 32, 35, 18, 5], "#8f8cf0"], ["eclipse", "Eclipse Egg", 1500, 12, [0, 15, 40, 33, 12], "#3a2c68"]];
 export const TONICS = { ride: ["Ride Tonic", 300, "Your critter grows strong enough to ride"], glide: ["Glide Tonic", 650, "Your critter can glide over water and rooftops"] };
 export const WEAR = [["bow", "Ribbon bow", 40], ["cap", "Sailor cap", 60], ["shades", "Beach shades", 70], ["scarf", "Knit scarf", 55], ["flower", "Island flower", 45], ["crown", "Tiny crown", 220], ["halo", "Moon halo", 320], ["wings", "Paper wings", 260], ["party", "Party hat", 80], ["pirate", "Pirate hat", 130], ["headphones", "Headphones", 110], ["cape", "Hero cape", 180]];
-export function ensureCare(b) { const c = (b.care ||= {}); c.tasks ||= []; c.next ??= 5; c.done ||= 0; c.uid ||= 1; b.eggs ||= []; b.wear ||= {}; b.streak ||= { n: 0, last: "" }; b.trades ||= {}; return c; }
+export function ensureCare(b) {
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const count = (v, fallback, max = Number.MAX_SAFE_INTEGER) => Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : fallback;
+  const c = record(b.care) ? b.care : (b.care = {});
+  c.tasks = Array.isArray(c.tasks) ? c.tasks.filter((t) => record(t) && Object.hasOwn(NEEDS, t.need)).slice(0, 2).map((t) => ({ id: count(t.id, 1), need: t.need, p: Number.isFinite(t.p) ? Math.max(0, Math.min(1, t.p)) : 0 })) : [];
+  c.next = Number.isFinite(c.next) ? Math.max(0, Math.min(60, c.next)) : 5;
+  c.done = count(c.done, 0);
+  c.uid = Math.max(1, count(c.uid, 1));
+  b.eggs = Array.isArray(b.eggs) ? b.eggs.filter((e) => record(e) && EGGS.some((d) => d[0] === e.t) && (typeof e.id === "string" || Number.isFinite(e.id))).map((e) => ({ ...e, have: count(e.have, 0, EGGS.find((d) => d[0] === e.t)[3]) })) : [];
+  if (!b.eggs.some((e) => e.id === b.egg)) b.egg = b.eggs[0]?.id || null;
+  b.wear = record(b.wear) ? b.wear : {};
+  b.streak = record(b.streak) ? b.streak : { n: 0, last: "" };
+  b.streak.n = count(b.streak.n, 0);
+  b.streak.last = typeof b.streak.last === "string" ? b.streak.last : "";
+  b.trades = record(b.trades) ? b.trades : {};
+  if (!record(b.trades.done)) b.trades.done = {};
+  return c;
+}
 export const growth = (p) => { const i = stageOf(p), a = STAGE_AT[i], z = STAGE_AT[i + 1]; return { stage: i, name: STAGES[i], pct: z === undefined ? 100 : Math.round(((p.care || 0) - a) / (z - a) * 100), left: z === undefined ? 0 : z - (p.care || 0) }; };
 export function stepCare(b, dt, here, rnd = Math.random) { const c = ensureCare(b), ev = []; if (b.pets.length || b.eggs.length) { c.next -= dt; if (c.next <= 0 && c.tasks.length < 2) { c.next = 26 + rnd() * 18; const used = new Set(c.tasks.map((t) => t.need)), pool = Object.keys(NEEDS).filter((k) => !used.has(k)), need = pool[Math.floor(rnd() * pool.length)]; c.tasks.push({ id: c.uid++, need, p: 0 }); ev.push({ kind: "new", need }); } } for (const t of [...c.tasks]) { const at = NEEDS[t.need][1]; if (here.has(at) || (t.need === "sleepy" && here.has("home"))) { t.p += dt / 3.6; if (t.p >= 1) { c.tasks = c.tasks.filter((x) => x !== t); c.done++; const p = activePet(b), was = p ? stageOf(p) : 0; if (p) p.care = (p.care || 0) + 1; const egg = b.eggs.find((e) => e.id === b.egg); if (egg) egg.have = Math.min(EGGS.find((x) => x[0] === egg.t)[3], egg.have + 1); const v = pay(b, 12 + (p ? stageOf(p) * 3 : 0)); ev.push({ kind: "done", need: t.need, v, grew: p && stageOf(p) > was ? STAGES[stageOf(p)] : null, egg: egg && egg.have >= EGGS.find((x) => x[0] === egg.t)[3] }); } } } return ev; }
 export function hatch(b, id) { const e = b.eggs.find((x) => x.id === id), d = e && EGGS.find((x) => x[0] === e.t); if (!e || e.have < d[3]) return null; b.eggs = b.eggs.filter((x) => x !== e); if (b.egg === id) b.egg = b.eggs[0]?.id || null; b.t.hatched = (b.t.hatched || 0) + 1; return addPet(b, rollCrate(["egg", d[1], 0, d[4]])); }

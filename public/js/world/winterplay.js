@@ -1,10 +1,10 @@
 // Things you can just do in the snow: throw snowballs at the residents and build snowmen that stay where you put them.
 import { W, T, TILE } from "./data.js";
 
-const REPLY = ["Oi!", "Right. That's war.", "Who threw that?!", "I felt that in my soul.", "Very mature.", "You'll pay for that.", "My good scarf!", "Do it again, I dare you.", "Ha! Terrible aim. Oh, wait.", "That went down my neck.", "I'm telling Kitsu.", "Snow in the ear. Lovely."];
-const HITBACK = ["Take that!", "Got you back!", "Fair's fair!"];
+const REPLY = ["Oi!", "Right. That's war.", "Who threw that?!", "I felt that in my soul.", "Very mature.", "You'll pay for that.", "My good scarf!", "Do it again, I dare you.", "Ha! Terrible aim. Oh, wait.", "That went down my neck.", "I'm telling Kitsu.", "Snow in the ear. Lovely.", "Wait till I pack a fresh one!", "Straight from the Wishing Well roof!", "My turn once my cocoa cools!", "Careful, the reindeer saw that!", "Two can throw in this drift!", "Caught me right on the mitten!", "Twelve-Bell Harbor sends its regards!", "Fresh powder — duck!"];
+const HITBACK = ["Take that!", "Got you back!", "Fair's fair!", "Fresh snow from the pine!", "Returns from Twelve-Bell Harbor!", "Bullseye from across the rink!", "Frosty delivery!"];
 const FACE = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-const MAX = 12;
+const MAX = 24;
 
 export function createWinterPlay(api) {
   const { s, map, people, ping, toast, dir, burst, calm, award } = api; s.snowmen ||= [];

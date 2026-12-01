@@ -19,10 +19,12 @@ export function createStargaze(o) {
 
   let curIdx = 0;
   let step = 0;
+  let draftFor = "";
 
   async function open(idx = curIdx, focus = "") {
     curIdx = (idx + CONSTELLATIONS.length) % CONSTELLATIONS.length;
     const c = CONSTELLATIONS[curIdx];
+    if (draftFor !== c.id) { draftFor = c.id; step = 0; }
     const aligned = !!st.done[c.id];
     const count = CONSTELLATIONS.filter((x) => st.done[x.id]).length;
     const monthKey = new Date().toISOString().slice(0, 7);
@@ -133,6 +135,7 @@ export function createStargaze(o) {
           toast(`Aligned ${c.name}! +${c.mon} mon & +${c.motes} Astral Motes!`);
           save(); hud();
           step = 0;
+          draftFor = "";
           open(curIdx, "heading");
           return;
         }
@@ -154,8 +157,8 @@ export function createStargaze(o) {
         else ping("blip");
       };
 
-      e.querySelector("#sg-pv").onclick = () => { step = 0; open(curIdx - 1, "heading"); };
-      e.querySelector("#sg-nx").onclick = () => { step = 0; open(curIdx + 1, "heading"); };
+      e.querySelector("#sg-pv").onclick = () => open(curIdx - 1, "heading");
+      e.querySelector("#sg-nx").onclick = () => open(curIdx + 1, "heading");
     });
   }
 

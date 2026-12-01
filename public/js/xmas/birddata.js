@@ -110,10 +110,10 @@ export const BIRD_META = Object.fromEntries(BIRD_LIST.map((r) => [r.id, r]));
 export const BIRD_IDS = BIRD_LIST.map((r) => r.id);
 export const CHASE_BIRDS = BIRD_LIST.filter((r) => r.tier === "chase").map((r) => r.id);
 
-export const DAILY_NEST_CAP = 15;
-export const DAILY_CHORUS_CAP = 3;
+export const DAILY_NEST_CAP = 20;
+export const DAILY_CHORUS_CAP = 5;
 export const NEST_PRICE = { bells: 50, mon: 75 };
-export const CHORUS_FREE_AT = 6;
+export const CHORUS_FREE_AT = 5;
 
 export function ensureDawnAviary(s) {
   const a = (s.dawnAviary ||= { day: "", adopts: 0, plays: 0, freeDay: "", best: 0 });
@@ -178,6 +178,15 @@ export const BIRD_BEHAVIOURS = {
   peacock: FAN,
   whitepeacock: FAN,
   aurorapeacock: FAN,
+  sparrow: sig("hang", "Window Hop", "Hop!", "Hops sideways along icy sills collecting spilled seeds for its flock."),
+  cardinal: sig("hover", "Snow Crest", "Raise Crest!", "Puffs its scarlet feathers bright against fresh white snowdrifts."),
+  snowyowl: sig("swivel", "Tundra Stare", "Turn Head!", "Rotates smoothly across 270 degrees while listening beneath deep snow."),
+  raven: sig("spread", "Winter Croak", "Call!", "Drops a rolled snowball from the eaves and catches it mid-flight."),
+  muteswan: sig("dive", "Mirror Glide", "Glide!", "Raises arched wings into a snowy sail across the frozen basin."),
+  toucan: sig("clatter", "Bill Tap", "Tap Bill!", "Clicks its rainbow bill like warm wooden castanets above the rafter vines."),
+  quetzal: sig("plumes", "Cloud Streamer", "Flutter Plumes!", "Trails twin emerald tail ribbons like northern lights in motion."),
+  lyrebird: sig("mimic", "Chime Mimic", "Echo Chime!", "Echoes sleigh bells, teapot whistles, and Distant Harbor buoys in one bar."),
+  dawnphoenix: sig("plumes", "Ember Ashrise", "Scatter Embers!", "Shakes warm golden sparks into the frost until every perch glows."),
 };
 
-export const BIRD_SHOWCASE = ["peacock", "barnowl", "kingfisher", "hummingbird", "cockatoo", "kookaburra", "flamingo", "woodpecker", "shoebill", "birdofparadise", "crownedcrane", "kakapo", "bluetit", "africangrey", "baldeagle", "harpyeagle"];
+export const BIRD_SHOWCASE = ["peacock", "barnowl", "kingfisher", "hummingbird", "cockatoo", "kookaburra", "flamingo", "woodpecker", "shoebill", "birdofparadise", "crownedcrane", "kakapo", "bluetit", "africangrey", "baldeagle", "harpyeagle", "snowyowl", "raven", "muteswan", "toucan", "quetzal", "lyrebird", "dawnphoenix", "sparrow"];
