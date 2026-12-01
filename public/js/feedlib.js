@@ -23,7 +23,7 @@ export const getNotes = async () => (await kvGet("feedNotes", {})) || {};
 export const setNotes = (n) => kvSet("feedNotes", n);
 export const getMediaPos = async () => (await kvGet("feedMediaPos", {})) || {};
 export const setMediaPos = (m) => kvSet("feedMediaPos", m);
-export const getReaderPrefs = async () => ({ font: "serif", size: 17, width: "medium", density: "comfortable", sort: "newest", theme: "auto", hideEmptyFeeds: false, refreshMinutes: 30, ...((await kvGet("feedReaderPrefs", {})) || {}) });
+export const getReaderPrefs = async () => ({ font: "serif", size: 17, width: "medium", lineHeight: 1.7, density: "comfortable", sort: "newest", theme: "auto", hideEmptyFeeds: false, refreshMinutes: 30, markOnOpen: true, markOnScroll: false, ...((await kvGet("feedReaderPrefs", {})) || {}) });
 export const setReaderPrefs = (p) => kvSet("feedReaderPrefs", p);
 
 // ---------- reading a feed ----------
@@ -88,6 +88,12 @@ async function fetchText(url) {
   }
 }
 export async function loadFeed(url) { return parseFeed(await fetchText(url), url); }
+export function mergeFeedItems(existing = [], fresh = [], max = 120) {
+  const map = new Map();
+  for (const it of existing) if (it?.id) map.set(it.id, it);
+  for (const it of fresh) if (it?.id) map.set(it.id, it);
+  return [...map.values()].sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, max);
+}
 
 // Find a feed from a site's address: smart platform shortcuts, links in the page's head, then the usual places.
 export async function discover(input) {

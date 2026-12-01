@@ -21,6 +21,13 @@ export const SPACE_PRESETS = [
   { name: "Podcasts & Media", icon: "🎧", description: "Audio and video episodes across your feeds.", include: [], exclude: [], mediaOnly: true, unreadOnly: false, minMins: 0, maxMins: 0 },
 ];
 
+export const ALERT_PRESETS = [
+  { label: "✦ Release / Chapter", kind: "feed-topic", name: "Release & Chapter Radar", include: ["release", "chapter", "volume", "/vol\\.?\\s*\\d+/i"], exclude: ["spoiler"] },
+  { label: "🏷 Price Drop", kind: "page-watch", name: "Price Drop Watcher", condition: "below", value: "20" },
+  { label: "🔔 Restock", kind: "page-watch", name: "Restock Watcher", condition: "contains", value: "In Stock" },
+  { label: "📚 Unread Cap", kind: "digest-threshold", name: "Unread Stack Alert", minUnread: 20 },
+];
+
 const stripHtml = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 /** Match plain keywords or /regex/flags against text; returns the matched token or "". */
@@ -55,6 +62,19 @@ export function hashStr(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return (h >>> 0).toString(36);
+}
+
+/** Return a short snippet centered around the first difference between prev and next text. */
+export function diffSnippet(prev, next, maxLen = 160) {
+  const a = String(prev || ""), b = String(next || "");
+  if (!a) return b.slice(0, maxLen);
+  let i = 0;
+  const min = Math.min(a.length, b.length);
+  while (i < min && a[i] === b[i]) i++;
+  if (i === a.length && i === b.length) return b.slice(0, maxLen);
+  const start = Math.max(0, i - 30);
+  const prefix = start > 0 ? "…" : "";
+  return prefix + b.slice(start, start + maxLen);
 }
 
 export function inQuietHours(priv, nowDate = new Date()) {

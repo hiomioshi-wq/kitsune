@@ -5,7 +5,7 @@ import { kvGet, kvSet, lib } from "./store.js";
 import { isIncognito } from "./privacy.js";
 import * as F from "./feedlib.js";
 import {
-  DEFAULT_PRIVACY, SPACE_PRESETS, matchToken, extractNumber, hashStr,
+  DEFAULT_PRIVACY, SPACE_PRESETS, ALERT_PRESETS, matchToken, extractNumber, hashStr, diffSnippet,
   inQuietHours, itemHaystack, filterItemsForSpace, buildLocalBriefing,
   parseNaturalAlert, parseNaturalSpace, discoverLocalTrends,
   detectNoisyRules, detectStaleFeeds, planAgentGoal,
@@ -65,7 +65,10 @@ function pushNotification(entry, priv) {
     });
   }
   if (priv.notifyOs && "Notification" in window && Notification.permission === "granted" && document.hidden) {
-    try { new Notification(entry.ruleName, { body: `${entry.title} — ${entry.evidence}`, icon: "/icon.svg" }); } catch {}
+    try {
+      const n = new Notification(entry.ruleName, { body: `${entry.title} — ${entry.evidence}`, icon: "/icon.svg", tag: entry.ruleId || "kitsune-alert" });
+      n.onclick = () => { try { window.focus(); } catch {} location.hash = "feeds/alerts"; n.close(); };
+    } catch {}
   }
 }
 
@@ -189,7 +192,7 @@ export async function evaluatePageWatch(r) {
     if (r.lastHash && r.lastHash !== h) {
       triggered = {
         title: `${r.name} updated`,
-        summary: text.slice(0, 140),
+        summary: diffSnippet(r.lastText || "", text, 160),
         evidence: r.selector ? `Selector "${r.selector}" changed` : "Page text changed",
       };
     }
@@ -219,6 +222,7 @@ export async function evaluatePageWatch(r) {
   }
 
   r.lastHash = h;
+  r.lastText = text.slice(0, 2000);
   r.lastRun = now;
   r.lastLog = triggered ? `Triggered · ${triggered.evidence}` : `Quiet · checked (${text.length} chars)`;
 
@@ -420,7 +424,7 @@ export async function openAlertDialog({ prefill = {}, onSaved = () => {} } = {})
     title: existing ? "Edit quiet alert" : "New quiet alert",
     wide: true,
     body: `<p class="muted" style="margin-top:0">Runs 100% on this device. Stays silent unless your condition matches or changes.</p>
-      ${!existing ? `<div style="display:flex;gap:6px;margin-bottom:10px"><input class="field" id="al-nl" placeholder="Describe what to watch (e.g. alert me when chapter or release appears, or https://… below 20)" style="flex:1"><button class="btn btn-sm" type="button" id="al-nl-go">Fill</button></div>` : ""}
+      ${!existing ? `<div style="display:flex;gap:6px;margin-bottom:8px"><input class="field" id="al-nl" placeholder="Describe what to watch (e.g. alert me when chapter or release appears, or https://… below 20)" style="flex:1"><button class="btn btn-sm" type="button" id="al-nl-go">Fill</button></div><div class="chips" id="al-presets" style="margin-bottom:10px">${ALERT_PRESETS.map((p, idx) => `<button type="button" class="chip" data-alpreset="${idx}">${esc(p.label)}</button>`).join("")}</div>` : ""}
       <form class="form" id="al-form">
         <label class="lbl">Alert type</label>
         <select class="field" id="al-kind">
@@ -487,6 +491,18 @@ export async function openAlertDialog({ prefill = {}, onSaved = () => {} } = {})
     if (parsed.minUnread) $("#al-min", m.root).value = parsed.minUnread;
   });
   $("#al-nl", m.root)?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#al-nl-go", m.root)?.click(); } });
+  $("#al-presets", m.root)?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-alpreset]"); if (!b) return;
+    const p = ALERT_PRESETS[Number(b.dataset.alpreset)]; if (!p) return;
+    $("#al-kind", m.root).value = p.kind;
+    syncKind();
+    $("#al-name", m.root).value = p.name;
+    if (p.include) $("#al-inc", m.root).value = p.include.join(", ");
+    if (p.exclude) $("#al-exc", m.root).value = p.exclude.join(", ");
+    if (p.condition) $("#al-cond", m.root).value = p.condition;
+    if (p.value !== undefined) $("#al-val", m.root).value = p.value;
+    if (p.minUnread) $("#al-min", m.root).value = p.minUnread;
+  });
 
   const splitCsv = (v) => v.split(",").map((x) => x.trim()).filter(Boolean);
   $("#al-test", m.root)?.addEventListener("click", async () => {
@@ -498,21 +514,23 @@ export async function openAlertDialog({ prefill = {}, onSaved = () => {} } = {})
       out.textContent = "Testing page…";
       try {
         const res = await api("browse?url=" + encodeURIComponent(u));
-        let text = res.text || "";
+        let text = res.text || "", hasFeed = false;
         if (res.html) {
           const doc = new DOMParser().parseFromString(res.html, "text/html");
+          hasFeed = !!doc.querySelector('link[rel~="alternate"][type*="rss" i], link[rel~="alternate"][type*="atom" i], link[rel~="alternate"][type*="feed+json" i]');
           doc.querySelectorAll("script,style,noscript").forEach((n) => n.remove());
           text = ((sel && doc.querySelector(sel)) || doc.body)?.textContent.replace(/\s+/g, " ").trim() || "";
         }
+        const feedTip = hasFeed ? " (Tip: this site also publishes an RSS/Atom feed!)" : "";
         if (cond === "below" || cond === "above") {
           const num = extractNumber(text), target = Number(val);
           const hit = Number.isFinite(num) && Number.isFinite(target) && (cond === "below" ? num <= target : num >= target);
-          out.textContent = Number.isFinite(num) ? `Live check: extracted ${num} — ${hit ? "would trigger right now." : "would stay quiet."}` : `Live check: ${text.length} chars, no number found.`;
+          out.textContent = (Number.isFinite(num) ? `Live check: extracted ${num} — ${hit ? "would trigger right now." : "would stay quiet."}` : `Live check: ${text.length} chars, no number found.`) + feedTip;
         } else if (cond === "contains") {
           const tok = matchToken(text, [val]);
-          out.textContent = tok ? `Live check: matched "${tok}" — would trigger.` : `Live check: ${text.length} chars, "${val}" not found.`;
+          out.textContent = (tok ? `Live check: matched "${tok}" — would trigger.` : `Live check: ${text.length} chars, "${val}" not found.`) + feedTip;
         } else {
-          out.textContent = `Live check: ${text.length} chars${sel ? ` in ${sel}` : ""}. Alerts when text changes.`;
+          out.textContent = `Live check: ${text.length} chars${sel ? ` in ${sel}` : ""}. Alerts when text changes.` + feedTip;
         }
       } catch (err) { out.textContent = "Test failed: " + err.message; }
       return;
@@ -787,15 +805,16 @@ export async function openBriefingModal(subs, itemsMap, readSet, minsOfFn, onJum
 
 // ---------- local export / import & shelf radar ----------
 export async function exportAlertsBundle() {
-  const [alerts, spaces] = await Promise.all([getAlerts(), getSpaces()]);
+  const [alerts, spaces, missions] = await Promise.all([getAlerts(), getSpaces(), getMissions()]);
   const cleanAlerts = alerts.map(({ seenIds, lastRun, lastTriggered, lastHash, lastValue, lastLog, ...rest }) => rest);
-  const payload = { kitsuneAlerts: 1, exportedAt: new Date().toISOString(), alerts: cleanAlerts, spaces };
+  const cleanMissions = missions.map(({ lastRun, lastLog, ...rest }) => rest);
+  const payload = { kitsuneAlerts: 1, exportedAt: new Date().toISOString(), alerts: cleanAlerts, spaces, missions: cleanMissions };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
   a.download = "kitsune-alerts-spaces.json";
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  toast(`Exported ${plural(cleanAlerts.length, "alert")} and ${plural(spaces.length, "space")}.`);
+  toast(`Exported ${plural(cleanAlerts.length, "alert")}, ${plural(spaces.length, "space")}, and ${plural(cleanMissions.length, "mission")}.`);
 }
 
 export function importAlertsBundle(onDone = () => {}) {
@@ -805,12 +824,13 @@ export function importAlertsBundle(onDone = () => {}) {
     try {
       const j = JSON.parse(await inp.files[0].text());
       if (!j || !j.kitsuneAlerts) throw new Error("Not a Kitsune alerts & spaces file.");
-      const [curA, curS] = await Promise.all([getAlerts(), getSpaces()]);
-      const haveA = new Set(curA.map((x) => x.id)), haveS = new Set(curS.map((x) => x.id));
+      const [curA, curS, curM] = await Promise.all([getAlerts(), getSpaces(), getMissions()]);
+      const haveA = new Set(curA.map((x) => x.id)), haveS = new Set(curS.map((x) => x.id)), haveM = new Set(curM.map((x) => x.id));
       const addA = (j.alerts || []).filter((x) => x.kind && !haveA.has(x.id));
       const addS = (j.spaces || []).filter((x) => x.name && !haveS.has(x.id));
-      await Promise.all([setAlerts([...curA, ...addA]), setSpaces([...curS, ...addS])]);
-      toast(`Imported ${plural(addA.length, "alert")} and ${plural(addS.length, "space")}.`);
+      const addM = (j.missions || []).filter((x) => x.goal && !haveM.has(x.id));
+      await Promise.all([setAlerts([...curA, ...addA]), setSpaces([...curS, ...addS]), setMissions([...curM, ...addM])]);
+      toast(`Imported ${plural(addA.length, "alert")}, ${plural(addS.length, "space")}, and ${plural(addM.length, "mission")}.`);
       onDone();
     } catch (e) { toast(e.message || "Couldn't read that file."); }
   };

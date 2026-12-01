@@ -60,7 +60,7 @@ const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)))
 export function createRpg(store, realm, api) {
   const r = Object.assign(store, { xp: 0, level: 1, points: 0, perks: {}, weapon: "claws", owned: ["claws"], flasks: 3, kills: 0, ...store });
   const bonus = { dmg: 0, spd: 0, hp: 0 }, rank = (k) => r.perks[k] || 0, maxHp = () => 8 + (r.level - 1) + rank("fur") * 2 + bonus.hp, maxSta = () => 100 + rank("lungs") * 20;
-  const S = { hp: maxHp(), sta: maxSta(), corrupt: 0, sanity: 100, atkAt: 0, boltAt: 0, skillAt: 0, dashEnd: 0, dashAt: 0, dashX: 0, dashY: 0, iframes: 0, slash: null, bolts: [], fx: [], flare: 0, aim: Math.PI / 2 };
+  const S = { hp: maxHp(), sta: maxSta(), corrupt: 0, sanity: 100, atkAt: 0, boltAt: 0, skillAt: 0, dashEnd: 0, dashAt: 0, dashX: 0, dashY: 0, iframes: 0, damageRemainder: 0, slash: null, bolts: [], fx: [], flare: 0, aim: Math.PI / 2 };
   const float = (x, y, t, c = "#fff") => { if (settings.world?.realmDamageNumbers !== false) S.fx.push({ x, y, t, c, life: 1 }); };
   const weapon = () => WEAPONS[r.weapon] || WEAPONS.claws;
   const damage = () => { const base = weapon()[1] + bonus.dmg + (r.forged?.[r.weapon] || 0) + rank("fangs") + Math.floor((r.level - 1) / 3); return realm === "incarnate" ? base + Math.floor(S.corrupt / 25) : realm === "backrooms" && S.sanity < 30 ? Math.max(1, base - 1) : base; };
@@ -95,7 +95,28 @@ export function createRpg(store, realm, api) {
     api.ping("done");
   }
   function drink() { if (r.flasks <= 0) return api.toast("You're out of Almond Water."); if (S.hp >= maxHp() && S.sanity >= 100) return; r.flasks--; S.hp = Math.min(maxHp(), S.hp + 5); S.sanity = Math.min(100, S.sanity + 45); if (realm === "incarnate") S.corrupt = Math.max(0, S.corrupt - 25); float(api.px(), api.py() - 44, "+5", "#7dff8a"); api.ping("choice"); api.changed(); }
-  function hurt(n) { const t = now(); if (t < S.iframes) return false; if (realm === "backrooms" && S.sanity < 30) n += 1; n = Math.max(1, Math.round(n * (settings.world?.realmDamageTaken || 1))); S.hp = Math.floor(S.hp) - n; S.iframes = t + 750; float(api.px(), api.py() - 40, `-${n}`, "#ff6a7a"); api.ping("blip"); if (S.hp <= 0) { S.hp = maxHp(); S.sta = maxSta(); S.corrupt = 0; S.sanity = Math.max(S.sanity, 70); return true; } return false; }
+  function hurt(n) {
+    const t = now();
+    if (t < S.iframes) return false;
+    if (realm === "backrooms" && S.sanity < 30) n += 1;
+    const adjustedDamage = Math.max(0, n * (settings.world?.realmDamageTaken || 1) + S.damageRemainder);
+    const appliedDamage = Math.floor(adjustedDamage);
+    S.damageRemainder = adjustedDamage - appliedDamage;
+    if (!appliedDamage) return false;
+    S.iframes = t + 750;
+    S.hp = Math.floor(S.hp) - appliedDamage;
+    float(api.px(), api.py() - 40, `-${appliedDamage}`, "#ff6a7a");
+    api.ping("blip");
+    if (S.hp <= 0) {
+      S.hp = maxHp();
+      S.sta = maxSta();
+      S.corrupt = 0;
+      S.sanity = Math.max(S.sanity, 70);
+      S.damageRemainder = 0;
+      return true;
+    }
+    return false;
+  }
   const stats = (kind) => { const lv = r.level, t = { hound: 1, smiler: 1, follower: 2, clump: 3, partygoer: 2, mini: 1, vendbite: 2 }[kind] || 1; return { tier: t, max: 4 + t * 4 + lv * 2, hit: t > 2 ? 3 : t > 1 ? 2 : 1, speed: { clump: 118, partygoer: 150, smiler: 140, follower: 136, mini: 165 }[kind] || 148 }; };
   function update(dt, enemies) {
     const t = now(); S.sta = Math.min(maxSta(), S.sta + (22 + rank("lungs") * 7) * (settings.world?.realmStaminaRegen || 1) * dt); if (t > S.iframes + 5000 && S.hp < maxHp()) S.hp = Math.min(maxHp(), S.hp + dt * .25);

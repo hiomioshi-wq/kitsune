@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Undertone · Cover</title>
+      <rect width="1000" height="1500" fill="#fff4da"/><rect width="1000" height="1500" fill="#28334c"/><circle cx="235" cy="420.00000000000006" r="44" fill="#f2d7a3" opacity=".75"/>
+    <path d="M0 1080Q250 555 500 1155T1000 900V1500H0Z" fill="#586d85"/>
+    <g transform="translate(550 854.9999999999999) scale(1.23)" fill="#20213a" stroke="#20213a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-280 85Q0-114 280 45" fill="none" stroke="#a8dbf1" stroke-width="5"/><path d="M-116 17v-71l42-11m98 43v-78l43 11m74 72v-68l42 13" fill="none" stroke="#ffdc89"/><ellipse cx="-132" cy="20" rx="20" ry="10" fill="#ffdc89"/><ellipse cx="8" cy="-20" rx="20" ry="10" fill="#ffdc89"/><ellipse cx="126" cy="-15" rx="20" ry="10" fill="#ffdc89"/></g>
+    <rect x="55" y="60" width="890" height="270" fill="#20213a"/>
+    <text x="92" y="124" fill="#f6cb78" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">KITSUNE ORIGINALS</text>
+    <text x="88" y="224" fill="#fff4da" font-size="80" font-family="Trebuchet MS, sans-serif" font-weight="bold">Undertone</text>
+    <text x="92" y="287" fill="#fff4da" font-size="37" font-family="Trebuchet MS, sans-serif" font-weight="bold">02 / The Borrowed Harmony</text>
+    </svg>

@@ -67,6 +67,7 @@ export function enterPetRow(o) {
         </div>
         <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-accent" data-kiosk="passport">🛂 Passport</button>
+          <button type="button" class="btn btn-sm" data-kiosk="journal">📖 Collection Journal</button>
           <a class="btn btn-sm" href="#xmas/pets">Variant coats</a>
           <button type="button" class="btn btn-sm" data-kiosk="flock">💖 My Flock</button>
           <button type="button" class="btn btn-sm" data-kiosk="fountain">⛲ Fountain</button>
@@ -91,6 +92,7 @@ export function enterPetRow(o) {
       <nav class="chips" data-hall-nav aria-label="Pet Row buildings" style="justify-content:center;margin-top:6px">
         ${PET_HALLS.map((h) => `<button type="button" class="chip" data-hall="${h.id}">${h.icon} ${h.name}</button>`).join("")}
       </nav>
+      <div data-collection-summary aria-live="polite" style="margin-top:5px;color:#fff;font-size:11.5px;text-align:center"></div>
       <div data-filters style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:6px"></div>
       <nav class="chips" aria-label="Pet shops" style="margin-top:5px;justify-content:center;max-width:860px;max-height:92px;overflow:auto;flex:none"></nav>
       <div data-prompt style="margin-top:4px;min-height:32px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none"></div>
@@ -147,7 +149,7 @@ export function enterPetRow(o) {
   const start = plots.find((h) => h.slug === from);
   let px = start ? start.door.x : 380, py = start ? start.door.y + 14 : 250, dir = "down", step = 0;
   let petX = px - 26, petY = py + 8, activeIm = null, activeKey = "";
-  let alive = true, raf = 0, last = performance.now(), walkTarget = null, camX = 0, camY = 0, hall = null, streetReturn = null, skyMode = 0, filterCat = "all", searchQ = "";
+  let alive = true, raf = 0, last = performance.now(), walkTarget = null, camX = 0, camY = 0, hall = null, streetReturn = null, skyMode = 0, filterCat = "all", searchQ = "", shopSort = "default";
   const SKY_LABELS = ["🌙 Dusk", "✨ Night", "☀️ Sunny"];
   const keys = new Set();
   const streetHearts = [];
@@ -201,6 +203,10 @@ export function enterPetRow(o) {
 
   function renderShops() {
     const x = xs();
+    const { have, total } = totalProgress();
+    const started = plots.filter((h) => h.ids.some((id) => !!x?.pets?.[id]) && h.ids.some((id) => !x?.pets?.[id])).length;
+    const mastered = plots.filter((h) => h.ids.length > 0 && h.ids.every((id) => !!x?.pets?.[id])).length;
+    $(`[data-collection-summary]`).textContent = `Collection: ${have}/${total} pets · ${started} shops in progress · ${mastered} mastered`;
     const cats = [
       ["all", `All (${shops.length})`],
       ["furry", "🐾 Furry"],
@@ -214,8 +220,11 @@ export function enterPetRow(o) {
     ];
     filtersEl.innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip${filterCat === k ? " on" : ""}" data-cat="${k}" style="font-size:11.5px;padding:3px 9px">${lbl}</button>`).join("")
       + `<button type="button" class="chip" data-hop style="font-size:11.5px;padding:3px 9px;border-color:rgba(255,210,122,.55);color:#ffd27a">🎲 Surprise Shop</button>`
+      + `<label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#fff">Sort <select data-shop-sort aria-label="Sort Pet Row shops" style="padding:4px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:#211c35;color:#fff;font-size:11.5px"><option value="default"${shopSort === "default" ? " selected" : ""}>Row order</option><option value="progress"${shopSort === "progress" ? " selected" : ""}>Most collected</option><option value="name"${shopSort === "name" ? " selected" : ""}>Name</option><option value="size"${shopSort === "size" ? " selected" : ""}>Most species</option></select></label>`
       + `<input type="search" data-search value="${esc(searchQ)}" placeholder="Search shops or pets…" aria-label="Search Pet Row shops or pets" style="padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:11.5px;width:155px;outline:none">`;
     filtersEl.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { filterCat = b.dataset.cat; renderShops(); }));
+    const sortSelect = filtersEl.querySelector("[data-shop-sort]");
+    if (sortSelect) sortSelect.onchange = () => { shopSort = sortSelect.value; renderChipsOnly(); };
     const hopBtn = filtersEl.querySelector("[data-hop]");
     if (hopBtn) hopBtn.onclick = () => {
       const todo = plots.filter((h) => !x?.pets || h.ids.some((id) => !x.pets[id]));
@@ -250,14 +259,26 @@ export function enterPetRow(o) {
       }
       return h.cat === filterCat;
     });
+    const ownedCount = (shop) => shop.ids.reduce((count, id) => count + (x?.pets?.[id] ? 1 : 0), 0);
+    if (shopSort === "progress") list.sort((a, b) => (ownedCount(b) / Math.max(1, b.ids.length)) - (ownedCount(a) / Math.max(1, a.ids.length)) || a.name.localeCompare(b.name));
+    else if (shopSort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+    else if (shopSort === "size") list.sort((a, b) => b.ids.length - a.ids.length || a.name.localeCompare(b.name));
+    const emptyMessage = q
+      ? `No shops or pets match “${esc(searchQ)}”.`
+      : filterCat === "started" ? "No shops in progress yet. Collect a pet from any shop to start its set."
+        : filterCat === "mastered" ? "No shops mastered yet. Collect every pet in a shop to complete its set."
+          : filterCat === "todo" ? "Every shop collection is complete. Use All to browse the full row."
+            : "No shops match this filter.";
     chipsEl.innerHTML = list.length
       ? list.map((h) => {
           const have = x?.pets ? h.ids.filter((id) => !!x.pets[id]).length : 0;
           const idx = plots.indexOf(h);
           return `<button type="button" class="chip" data-shop="${idx}">${h.icon} ${esc(h.name)} <small style="opacity:.75">${have >= h.ids.length ? "👑 " : ""}${have}/${h.ids.length}</small></button>`;
         }).join("")
-      : `<span class="muted" style="font-size:12px">No shops or pets match “${esc(searchQ)}”.</span>`;
+      : `<span class="muted" style="font-size:12px">${emptyMessage}</span>${q || filterCat !== "all" ? ` <button type="button" class="chip" data-clear-shops>Show all shops</button>` : ""}`;
     chipsEl.querySelectorAll("[data-shop]").forEach((b) => (b.onclick = () => visit(plots[+b.dataset.shop])));
+    const clear = chipsEl.querySelector("[data-clear-shops]");
+    if (clear) clear.onclick = () => { filterCat = "all"; searchQ = ""; renderShops(); };
   }
 
   let modalTrigger = null;
@@ -352,6 +373,49 @@ export function enterPetRow(o) {
         openPassport();
       }));
       el.querySelectorAll("[data-jump]").forEach((b) => (b.onclick = () => visit({ slug: b.dataset.jump })));
+    });
+  }
+
+  function openCollectionJournal() {
+    const x = xs();
+    if (!x) return toast?.("Loading Pet Row data...");
+    const { have, total } = totalProgress();
+    const incomplete = plots.filter((shop) => shop.ids.some((id) => !x.pets?.[id]));
+    openModal("📖 Pet Row Collection Journal", `${have}/${total} species collected · ${incomplete.length} shop sets still in progress`, `
+      ${incomplete.length ? `<label style="display:block;margin-bottom:10px">Find a missing species or shop
+        <input type="search" data-journal-filter class="field" placeholder="Search missing pets or shops…" aria-label="Search missing Pet Row species or shops">
+      </label><p data-journal-results class="muted" aria-live="polite" style="font-size:12px;margin:0 0 8px">Showing ${incomplete.length} incomplete shops</p><div style="display:grid;gap:8px">
+        ${incomplete.map((shop) => {
+          const owned = shop.ids.filter((id) => !!x.pets?.[id]).length;
+          const missing = shop.ids.filter((id) => !x.pets?.[id]);
+          const searchable = `${shop.name} ${missing.map((id) => species(id)?.[1] || id).join(" ")}`.toLowerCase();
+          const pct = Math.round((owned / Math.max(1, shop.ids.length)) * 100);
+          return `<article data-journal-entry data-searchable="${esc(searchable)}" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong>${shop.icon} ${esc(shop.name)}</strong><span>${owned}/${shop.ids.length}</span>
+              <button type="button" class="btn btn-sm btn-accent" data-journal-shop="${esc(shop.slug)}">Visit shop</button>
+            </div>
+            <div role="progressbar" aria-label="${esc(shop.name)} collection progress" aria-valuemin="0" aria-valuemax="${shop.ids.length}" aria-valuenow="${owned}" style="height:6px;margin:8px 0;border-radius:99px;background:#ffffff25;overflow:hidden"><div style="width:${pct}%;height:100%;background:#ffd27a"></div></div>
+            <details><summary style="cursor:pointer">${missing.length} species to find</summary><p class="muted" style="margin:6px 0 0;font-size:12px">${missing.map((id) => esc(species(id)?.[1] || id)).join(" · ")}</p></details>
+          </article>`;
+        }).join("")}
+      </div><p data-journal-empty hidden class="muted" style="text-align:center">No missing pets or shops match that search.</p>` : `<div style="text-align:center;padding:22px"><div style="font-size:48px">👑✨</div><h3>Every Pet Row set is complete!</h3><p class="muted">Your journal is fully filled. Keep exploring variants and the district halls.</p></div>`}`, (el) => {
+      el.querySelectorAll("[data-journal-shop]").forEach((button) => (button.onclick = () => {
+        const shop = plots.find((entry) => entry.slug === button.dataset.journalShop);
+        if (shop) visit(shop);
+      }));
+      const filter = el.querySelector("[data-journal-filter]");
+      if (filter) filter.oninput = () => {
+        const query = filter.value.trim().toLowerCase();
+        const entries = [...el.querySelectorAll("[data-journal-entry]")];
+        let visible = 0;
+        for (const entry of entries) {
+          entry.hidden = !entry.dataset.searchable.includes(query);
+          if (!entry.hidden) visible++;
+        }
+        el.querySelector("[data-journal-results]").textContent = `Showing ${visible} of ${entries.length} incomplete shops`;
+        el.querySelector("[data-journal-empty]").hidden = visible > 0;
+      };
     });
   }
 
@@ -830,7 +894,7 @@ export function enterPetRow(o) {
     });
   }
 
-  const KIOSK_OPEN = { passport: openPassport, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, parade: openParade, badges: openBadges, photo: openPhoto, gift: openGiftBox, overview: openOverview };
+  const KIOSK_OPEN = { passport: openPassport, journal: openCollectionJournal, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, parade: openParade, badges: openBadges, photo: openPhoto, gift: openGiftBox, overview: openOverview };
 
   const habitatGroups = new Map([
     ...["kit", "bunny", "ermine", "fawn", "cub", "cat", "arcticfox", "snowleopard", "snowhare", "caribou"].map((id) => [id, "furry"]),

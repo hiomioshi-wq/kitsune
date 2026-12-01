@@ -1,7 +1,7 @@
 // Manga Hub: Spotlight, Browse & Filter, Charts & Rankings, Tracker & Bingo, Kitsu Originals, Classic Public Domain, Your Shelf, Official & Free, and rich Series Detail.
 import { $, $$, esc, icon, coverHtml, api, plural, toast, ls, modal } from "../util.js";
 import { lib, coverSrc, allProgress, progressPct, seriesGroups, kvGet, kvSet, saveItem } from "../store.js";
-import { itemCard, wireItems, openItem, getCopies, editCopy, copiesHtml, emptyState, skeletonGrid, STATUS as LIB_STATUS } from "./common.js";
+import { itemCard, wireItems, openItem, getCopies, editCopy, copiesHtml, emptyState, skeletonGrid } from "./common.js";
 import { ORIGINALS, SERIES, addOriginal, addSeriesItem, itemOut, itemOutWhen } from "../originals.js";
 import { setCrumbs } from "../main.js";
 import { isKids } from "../profiles.js";
@@ -57,7 +57,7 @@ export async function render(view, name, params) {
   const first = params[0] || "";
   if (name === "manga" && /^\d+$/.test(first)) return renderDetail(view, first);
   const tab = first || "spotlight";
-  if (isKids() && ["spotlight", "sources", "md", "browse", "charts", "creators", "creator", "releases", "lists", "tracker"].includes(tab)) return renderOriginals(view);
+  if (isKids() && ["spotlight", "sources", "md", "browse", "charts", "creators", "creator", "character", "releases", "lists", "tracker"].includes(tab)) return renderOriginals(view);
   if (tab === "sources") return renderSources(view, params[1] || "");
   if (tab === "md" && params[1]) return renderMangadexDetail(view, params[1]);
   if (tab === "browse") return renderBrowse(view, { q: params[1] || "" });
@@ -66,6 +66,7 @@ export async function render(view, name, params) {
   if (tab === "charts") return renderCharts(view, params[1] || "topRated");
   if (tab === "creators") return renderCreators(view, params[1] || "");
   if (tab === "creator" && /^\d+$/.test(params[1] || "")) return renderCreatorDetail(view, params[1]);
+  if (tab === "character" && /^\d+$/.test(params[1] || "")) return renderCharacterDetail(view, params[1]);
   if (tab === "releases") return renderReleases(view);
   if (tab === "lists") return renderLists(view);
   if (tab === "tracker") return renderTracker(view);
@@ -125,6 +126,66 @@ function openMoodPicker(owned) {
   };
 }
 
+// ---------- Manga Trivia Mini-Game ----------
+async function openMangaQuiz() {
+  let streak = 0, best = await kvGet("mangaQuizBest", 0), pool = [];
+  const m = modal({
+    title: "Guess the Manga",
+    body: `<div id="qz-body"><p class="status">Loading trivia…</p></div>`,
+    actions: `<button class="btn" type="button" data-close>Close</button><button class="btn btn-accent" type="button" id="qz-next" hidden>Next question</button>`,
+  });
+  const body = $("#qz-body", m.root), nextBtn = $("#qz-next", m.root);
+  const maskTitle = (desc, title) => {
+    let out = String(desc || "").slice(0, 320);
+    for (const w of String(title || "").split(/\s+/).filter((x) => x.length > 3)) {
+      out = out.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "████");
+    }
+    return out + (desc?.length > 320 ? "…" : "");
+  };
+  const round = async () => {
+    nextBtn.hidden = true;
+    if (pool.length < 4) {
+      const d = await api(`manga?sort=popular&perPage=30&page=${1 + Math.floor(Math.random() * 4)}`);
+      pool = (d.results || []).filter((x) => x.description && x.title);
+    }
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const choices = shuffled.slice(0, 4), ans = choices[0];
+    const opts = [...choices].sort(() => Math.random() - 0.5);
+    body.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px">
+        <span>Streak: <strong>${streak}</strong></span>
+        <span class="muted">Best: <strong>${best}</strong></span>
+      </div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="tagrow" style="margin-bottom:8px">${(ans.genres || []).slice(0, 4).map((g) => `<span>${esc(g)}</span>`).join("")}${ans.year ? `<span>${ans.year}</span>` : ""}</div>
+        <p class="prose" style="margin:0;font-size:14px">${esc(maskTitle(ans.description, ans.title))}</p>
+      </div>
+      <div id="qz-opts" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${opts.map((o) => `<button type="button" class="row" data-ans="${o.id}" style="grid-template-columns:40px 1fr;padding:8px">${coverHtml(o.cover, o.title, { color: o.color })}<strong style="font-size:13px;text-align:left">${esc(o.title)}</strong></button>`).join("")}
+      </div>
+      <p id="qz-msg" class="status" style="margin:10px 0 0"></p>`;
+    let answered = false;
+    $("#qz-opts", body).onclick = async (e) => {
+      const b = e.target.closest("[data-ans]"); if (!b || answered) return;
+      answered = true;
+      const ok = +b.dataset.ans === ans.id;
+      if (ok) { streak++; if (streak > best) { best = streak; await kvSet("mangaQuizBest", best); } }
+      else streak = 0;
+      $$("[data-ans]", body).forEach((x) => {
+        if (+x.dataset.ans === ans.id) x.style.borderColor = "var(--good, #38b87c)";
+        else if (x === b) x.style.borderColor = "var(--bad, #e05252)";
+      });
+      $("#qz-msg", body).innerHTML = ok
+        ? `✓ Correct! <a href="#manga/${ans.id}" data-qz-go>Open ${esc(ans.title)}</a>`
+        : `✗ It was <strong>${esc(ans.title)}</strong>. <a href="#manga/${ans.id}" data-qz-go>Open series</a>`;
+      $("[data-qz-go]", body)?.addEventListener("click", () => m.close());
+      nextBtn.hidden = false;
+    };
+  };
+  nextBtn.onclick = round;
+  try { await round(); } catch (err) { body.innerHTML = `<p class="status err">${esc(err.message)}</p>`; }
+}
+
 // ---------- 1. Spotlight & For You ----------
 async function renderSpotlight(view) {
   setCrumbs([["Manga", "manga"]]);
@@ -137,7 +198,7 @@ async function renderSpotlight(view) {
     .sort((a, b) => (prog[b.id]?.updated || 0) - (prog[a.id]?.updated || 0))
     .slice(0, 10);
 
-  view.innerHTML = headHtml("spotlight", `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="mg-pick">${icon("spark")}Pick for me</button><form class="search" id="mg-qform" role="search">${icon("search")}<input class="field" id="mg-q" type="search" placeholder="Search manga, manhwa, manhua" aria-label="Search manga"><button class="btn btn-accent">Search</button></form></div>`) + `
+  view.innerHTML = headHtml("spotlight", `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="mg-pick">${icon("spark")}Pick for me</button><button class="btn" type="button" id="mg-quiz">${icon("star")}Trivia</button><form class="search" id="mg-qform" role="search">${icon("search")}<input class="field" id="mg-q" type="search" placeholder="Search manga, manhwa, manhua" aria-label="Search manga"><button class="btn btn-accent">Search</button></form></div>`) + `
     <div id="mg-hero" class="panel" style="margin-bottom:20px;padding:0;overflow:hidden"><div class="skeleton" style="height:220px"></div></div>
     ${(mangaItems.length || Object.keys(localProg || {}).length || scrapbook.length) ? `<div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px;padding:12px 16px">
       <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px">
@@ -161,6 +222,7 @@ async function renderSpotlight(view) {
     if (q) location.hash = "manga/browse/" + encodeURIComponent(q);
   };
   $("#mg-pick", view).onclick = () => openMoodPicker(owned);
+  $("#mg-quiz", view).onclick = () => openMangaQuiz();
 
   // Personalized "Because you read …"
   const recentLinked = lib.items.filter((i) => i.type === "manga" && i.link?.anilistId && prog[i.id]).sort((a, b) => (prog[b.id]?.updated || 0) - (prog[a.id]?.updated || 0))[0];
@@ -215,10 +277,18 @@ async function renderSpotlight(view) {
 }
 
 // ---------- 1b. Read Now (Multi-Source Reader Hub) ----------
+async function recordStream(entry) {
+  const list = (await kvGet("mangaStreamHistory", [])).filter((x) => x.id !== entry.id);
+  list.unshift({ ...entry, at: Date.now() });
+  await kvSet("mangaStreamHistory", list.slice(0, 12));
+}
+
 async function renderSources(view, q0 = "") {
   setCrumbs([["Manga", "manga"], ["Read Now", ""]]);
   let q = decodeURIComponent(q0 || ""), lang = "", page = 1;
+  const recentStreams = await kvGet("mangaStreamHistory", []);
   view.innerHTML = headHtml("sources", `<form class="search" id="rs-form" role="search">${icon("search")}<input class="field" id="rs-q" type="search" placeholder="Search MangaDex…" value="${esc(q)}" aria-label="Search MangaDex"><button class="btn btn-accent">Search</button></form>`) + `
+    ${recentStreams.length ? `<section class="section" id="rs-hist-sec" style="margin-bottom:22px"><div class="section-head"><h2 class="h2">Recently streamed</h2><button class="btn btn-sm btn-ghost" type="button" id="rs-clear-hist">Clear</button></div><div class="rail">${recentStreams.map((x) => `<a class="card" href="${esc(x.href)}">${coverHtml(x.cover, x.title, { badge: x.origin || "" })}<span class="card-t">${esc(x.title)}</span><span class="card-m">${esc(x.sub || "")}</span></a>`).join("")}</div></section>` : ""}
     <div class="panel panel-accent" style="margin-bottom:24px">
       <h3 class="h3" style="margin:0 0 8px">Open any link in the Manga Reader</h3>
       <form id="rs-open" style="display:flex;gap:8px;flex-wrap:wrap">
@@ -267,6 +337,7 @@ async function renderSources(view, q0 = "") {
     </section>`;
 
   wireTabs(view);
+  $("#rs-clear-hist", view)?.addEventListener("click", async () => { await kvSet("mangaStreamHistory", []); $("#rs-hist-sec", view)?.remove(); });
   $("#rs-open", view).onsubmit = async (e) => {
     e.preventDefault();
     const url = $("#rs-url", view).value.trim(), st = $("#rs-open-st", view);
@@ -388,6 +459,7 @@ async function renderSources(view, q0 = "") {
         const openEp = async (num) => {
           toast(`Loading Pepper&Carrot Ep. ${num} (${pcLang})…`);
           const ep = await api(`comics/peppercarrot/${num}?lang=${encodeURIComponent(pcLang)}`);
+          recordStream({ id: "pc-" + num, title: `Pepper&Carrot · Ep. ${num}`, cover: eps.find((e) => e.n === num)?.cover || "", href: "#manga/sources", origin: "Pepper&Carrot", sub: `${ep.title} (${pcLang})` });
           const { openManga } = await import("../readers/manga.js");
           openManga({
             id: `pc-${num}-${ep.lang}`, type: "manga", title: `Pepper&Carrot · Ep. ${num}: ${ep.title}`, series: "Pepper&Carrot",
@@ -542,6 +614,7 @@ async function renderMangadexDetail(view, id, lang = ls.get("mdLang", "en")) {
     toast("Loading chapter pages…");
     try {
       const d = await api("mangadex/chapter/" + encodeURIComponent(c.id));
+      recordStream({ id: "md-" + m.id, title: m.title, cover: m.cover, href: "#manga/md/" + encodeURIComponent(m.id), origin: "MangaDex", sub: c.chapter ? `Ch. ${c.chapter}` : "Oneshot" });
       const { openManga } = await import("../readers/manga.js");
       const nextIdx = chs.findIndex((x, k) => k > idx && !x.externalUrl);
       let prevIdx = -1;
@@ -600,6 +673,7 @@ async function renderBrowse(view, init = {}) {
       <select class="field" id="mg-status" style="width:auto" aria-label="Status"><option value="">Any status</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
       <select class="field" id="mg-decade" style="width:auto" aria-label="Era">${DECADES.map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
       <span class="spacer"></span>
+      <button class="btn btn-ghost" type="button" id="mg-reset" hidden>Clear filters</button>
       <button class="btn" type="button" id="mg-surprise">${icon("star")}Surprise me</button>
     </div>
     <div class="chips chips-scroll" id="mg-genres" style="margin-bottom:8px">
@@ -620,6 +694,7 @@ async function renderBrowse(view, init = {}) {
   let seq = 0;
   const run = async (more = false) => {
     const my = ++seq;
+    $("#mg-reset", view).hidden = !(f.q || f.genre || f.tag || f.country || f.status || f.format || f.decade);
     if (!more) { f.page = 1; out.innerHTML = skeletonGrid(18); }
     status.className = "status";
     status.textContent = f.q ? `Searching for “${f.q}”…` : f.tag ? `Loading ${f.tag} series…` : "Loading…";
@@ -666,6 +741,14 @@ async function renderBrowse(view, init = {}) {
     run();
   };
   $("#mg-more", view).onclick = () => { f.page++; run(true); };
+  $("#mg-reset", view).onclick = () => {
+    f.q = ""; f.genre = ""; f.tag = ""; f.country = ""; f.status = ""; f.format = ""; f.decade = ""; f.sort = "trending";
+    $("#mg-bq", view).value = ""; $("#mg-country", view).value = ""; $("#mg-format", view).value = ""; $("#mg-status", view).value = ""; $("#mg-decade", view).value = "";
+    $$("#mg-genres .chip", view).forEach((x) => x.setAttribute("aria-pressed", String(!x.dataset.g)));
+    $$("#mg-themes .chip", view).forEach((x) => x.setAttribute("aria-pressed", String(!x.dataset.tag)));
+    $$("[data-sort]", view).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.sort === "trending")));
+    run();
+  };
   $("#mg-surprise", view).onclick = async () => {
     try {
       const p = new URLSearchParams({ page: 1 + Math.floor(Math.random() * 5), sort: f.sort === "match" ? "score" : f.sort });
@@ -742,11 +825,12 @@ async function renderCharts(view, boardKey = "topRated") {
   load();
 }
 
-// ---------- 3a. Creators / Mangaka ----------
+// ---------- 3a. Creators / Mangaka & Characters ----------
 async function renderCreators(view, q0 = "") {
   setCrumbs([["Manga", "manga"], ["Creators", ""]]);
-  let q = q0, page = 1;
-  view.innerHTML = headHtml("creators", `<form class="search" id="cr-form" role="search">${icon("search")}<input class="field" id="cr-q" type="search" placeholder="Search mangaka, authors, artists…" value="${esc(q)}" aria-label="Search creators"><button class="btn btn-accent">Search</button></form>`) + `
+  let q = q0, page = 1, kind = "staff";
+  view.innerHTML = headHtml("creators", `<form class="search" id="cr-form" role="search">${icon("search")}<input class="field" id="cr-q" type="search" placeholder="Search mangaka, authors, characters…" value="${esc(q)}" aria-label="Search creators or characters"><button class="btn btn-accent">Search</button></form>`) + `
+    <div class="toolbar"><div class="seg" id="cr-mode" role="group" aria-label="Search mode"><button type="button" data-cmode="staff" aria-pressed="true">Creators &amp; Mangaka</button><button type="button" data-cmode="character" aria-pressed="false">Characters</button></div><span class="spacer"></span><button class="btn" type="button" id="cr-rand">${icon("star")}Surprise me</button></div>
     <p class="status" id="cr-status"></p>
     <div id="cr-out">${skeletonGrid(18)}</div>
     <div class="more"><button class="btn" type="button" id="cr-more" hidden>Load more</button></div>`;
@@ -755,23 +839,34 @@ async function renderCreators(view, q0 = "") {
   const load = async (append = false) => {
     if (!append) { page = 1; out.innerHTML = skeletonGrid(18); }
     status.className = "status";
-    status.textContent = q ? `Searching for “${q}”…` : "Loading popular creators…";
+    status.textContent = q ? `Searching for “${q}”…` : kind === "staff" ? "Loading popular creators…" : "Loading popular characters…";
     moreBtn.hidden = true;
     try {
       const p = new URLSearchParams({ page });
       if (q) p.set("q", q);
-      const d = await api("manga-staff?" + p);
-      const html = d.results.map((s) => `<a class="card" href="#manga/creator/${s.id}">
-        ${coverHtml(s.image, s.name)}
-        <span class="card-t">${esc(s.name)}</span>
-        <span class="card-m">${esc([s.native, (s.occupations || []).slice(0, 2).join(", ")].filter(Boolean).join(" · "))}</span>
-      </a>`).join("");
+      const d = await api((kind === "staff" ? "manga-staff?" : "manga-character?") + p);
+      const html = d.results.map((s) => kind === "staff"
+        ? `<a class="card" href="#manga/creator/${s.id}">${coverHtml(s.image, s.name)}<span class="card-t">${esc(s.name)}</span><span class="card-m">${esc([s.native, (s.occupations || []).slice(0, 2).join(", ")].filter(Boolean).join(" · "))}</span></a>`
+        : `<a class="card" href="#manga/character/${s.id}">${coverHtml(s.image, s.name)}<span class="card-t">${esc(s.name)}</span><span class="card-m">${esc([s.native, s.favourites ? `♥ ${s.favourites.toLocaleString()}` : ""].filter(Boolean).join(" · "))}</span></a>`).join("");
       if (append) $(".grid", out).insertAdjacentHTML("beforeend", html); else out.innerHTML = `<div class="grid">${html}</div>`;
-      status.textContent = d.results.length ? (q ? `Creators matching “${q}”` : "Most favourited creators") : "No creators found.";
+      status.textContent = d.results.length ? (q ? `Matches for “${q}”` : kind === "staff" ? "Most favourited creators" : "Most favourited characters") : "Nothing found.";
       moreBtn.hidden = !d.hasNext;
     } catch (e) { status.className = "status err"; status.textContent = e.message; out.innerHTML = ""; }
   };
+  $("#cr-mode", view).onclick = (e) => {
+    const b = e.target.closest("[data-cmode]"); if (!b) return;
+    kind = b.dataset.cmode;
+    $$("[data-cmode]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    load();
+  };
   $("#cr-form", view).onsubmit = (e) => { e.preventDefault(); q = $("#cr-q", view).value.trim(); load(); };
+  $("#cr-rand", view).onclick = async () => {
+    try {
+      const d = await api(`${kind === "staff" ? "manga-staff" : "manga-character"}?page=${1 + Math.floor(Math.random() * 5)}`);
+      const pick = (d.results || [])[Math.floor(Math.random() * (d.results?.length || 1))];
+      if (pick) location.hash = `manga/${kind === "staff" ? "creator" : "character"}/${pick.id}`;
+    } catch (e) { toast(e.message); }
+  };
   moreBtn.onclick = () => { page++; load(true); };
   load();
 }
@@ -816,6 +911,42 @@ async function renderCreatorDetail(view, id) {
   </div>`;
 }
 
+async function renderCharacterDetail(view, id) {
+  setCrumbs([["Manga", "manga"], ["Character", ""]]);
+  view.innerHTML = `<div class="detail"><div class="detail-side"><div class="cover skeleton"></div></div><div><div class="skeleton" style="height:40px;width:60%"></div><div class="skeleton" style="height:200px;margin-top:20px"></div></div></div>`;
+  let c;
+  try { c = await api("manga-character/" + encodeURIComponent(id)); }
+  catch (e) { view.innerHTML = emptyState("Couldn't load character.", e.message, `<a class="btn" href="#manga">Back to Manga</a>`); return; }
+
+  setCrumbs([["Manga", "manga"], [c.name, ""]]);
+  const owned = ownedIds(), wish = await wishIds();
+  view.innerHTML = `<div class="detail">
+    <div class="detail-side">
+      ${coverHtml(c.image, c.name)}
+      <div style="display:grid;gap:8px">
+        <a class="btn" href="#manga/creators">${icon("back")}Creators &amp; Characters</a>
+        <a class="btn" href="#manga">${icon("spark")}Manga Hub</a>
+        ${c.source ? `<a class="btn btn-ghost" href="${esc(c.source)}" target="_blank" rel="noopener">View on AniList ↗</a>` : ""}
+      </div>
+    </div>
+    <div style="min-width:0">
+      <p class="eyebrow">Character</p>
+      <h1>${esc(c.name)}</h1>
+      ${c.native || c.alt?.length ? `<p class="alt">${esc([c.native, ...(c.alt || []).slice(0, 3)].filter(Boolean).join(" · "))}</p>` : ""}
+      ${c.favourites ? `<dl class="facts"><div><dt>Favourites</dt><dd>${c.favourites.toLocaleString()}</dd></div></dl>` : ""}
+      ${c.description ? `<div class="section" style="margin-top:18px"><h3 class="h3" style="margin-bottom:8px">About</h3><p class="prose">${esc(c.description)}</p></div>` : ""}
+      <div class="section" style="margin-top:26px">
+        <h3 class="h3" style="margin-bottom:12px">Manga appearances</h3>
+        <div class="grid">${(c.appearances || []).map((a) => `<a class="card" href="#manga/${a.id}">
+          ${coverHtml(a.cover, a.title, { color: a.color, badge: a.role === "MAIN" ? "Main" : "", own: owned.has(a.id) })}
+          <span class="card-t">${esc(a.title)}</span>
+          <span class="card-m">${esc([a.role?.toLowerCase(), a.year, a.score ? a.score + "%" : "", wish.has(a.id) ? "★" : ""].filter(Boolean).join(" · "))}</span>
+        </a>`).join("") || `<p class="muted">No manga appearances listed.</p>`}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
 // ---------- 3b. New & Upcoming Releases ----------
 async function renderReleases(view) {
   setCrumbs([["Manga", "manga"], ["New & Upcoming", ""]]);
@@ -849,13 +980,15 @@ async function renderReleases(view) {
 
 // ---------- 3c. Lists & Curated Reading Guides ----------
 const GUIDES = [
-  { title: "Gateway manga", blurb: "Accessible, universally loved series to start with.", q: "sort=popular&perPage=12" },
-  { title: "Cozy slice of life & iyashikei", blurb: "Gentle, restorative stories with low stakes and warm art.", q: "tag=Iyashikei&sort=score&perPage=12" },
-  { title: "Mind-bending psychological thrillers", blurb: "Cats-and-mouse games, unreliable memories and suspense.", q: "genre=Psychological&sort=score&perPage=12" },
-  { title: "Epic fantasy worlds", blurb: "Deep worldbuilding, magic systems and long journeys.", q: "genre=Fantasy&sort=score&perPage=12" },
-  { title: "Historical & samurai", blurb: "Period dramas, swordplay and meticulous historical research.", q: "tag=Historical&sort=score&perPage=12" },
-  { title: "Sci-fi & cyberpunk", blurb: "Near-future cities, AI and spacefaring epics.", q: "tag=Cyberpunk&sort=score&perPage=12" },
-  { title: "Short & complete one-shots", blurb: "Self-contained stories you can finish in one sitting.", q: "format=ONE_SHOT&sort=score&perPage=12" },
+  { title: "Gateway manga", blurb: "Accessible, universally loved series to start with.", q: "sort=popular&perPage=12", href: "#manga/charts/popular" },
+  { title: "Cozy slice of life & iyashikei", blurb: "Gentle, restorative stories with low stakes and warm art.", q: "tag=Iyashikei&sort=score&perPage=12", href: "#manga/tag/Iyashikei" },
+  { title: "Mind-bending psychological thrillers", blurb: "Cats-and-mouse games, unreliable memories and suspense.", q: "genre=Psychological&sort=score&perPage=12", href: "#manga/genre/Psychological" },
+  { title: "Epic fantasy worlds", blurb: "Deep worldbuilding, magic systems and long journeys.", q: "genre=Fantasy&sort=score&perPage=12", href: "#manga/genre/Fantasy" },
+  { title: "Historical & samurai", blurb: "Period dramas, swordplay and meticulous historical research.", q: "tag=Historical&sort=score&perPage=12", href: "#manga/tag/Historical" },
+  { title: "Sci-fi & cyberpunk", blurb: "Near-future cities, AI and spacefaring epics.", q: "tag=Cyberpunk&sort=score&perPage=12", href: "#manga/tag/Cyberpunk" },
+  { title: "Sports & teamwork", blurb: "High-stakes matches, training arcs and rivalries.", q: "genre=Sports&sort=score&perPage=12", href: "#manga/genre/Sports" },
+  { title: "90s golden classics", blurb: "Iconic 1990s serializations that shaped modern manga.", q: "decade=1990&sort=score&perPage=12", href: "#manga/charts/topRated" },
+  { title: "Short & complete one-shots", blurb: "Self-contained stories you can finish in one sitting.", q: "format=ONE_SHOT&sort=score&perPage=12", href: "#manga/charts/oneshots" },
 ];
 
 async function renderLists(view) {
@@ -868,7 +1001,7 @@ async function renderLists(view) {
         <div class="panel">
           <div class="section-head" style="margin-bottom:10px">
             <div><h3 class="h3" style="margin:0">${esc(l.name)}</h3><span class="muted" style="font-size:12.5px">${plural(l.items.length, "series")}</span></div>
-            <button class="btn btn-sm btn-ghost" type="button" data-del-list="${idx}" style="color:var(--bad)">${icon("trash")}Delete list</button>
+            <div style="display:flex;gap:6px"><button class="btn btn-sm btn-ghost" type="button" data-ren-list="${idx}">${icon("edit")}Rename</button><button class="btn btn-sm btn-ghost" type="button" data-del-list="${idx}" style="color:var(--bad)">${icon("trash")}Delete</button></div>
           </div>
           ${l.items.length ? `<div class="rail">${l.items.map((m) => `<div style="position:relative">${mangaCard(m, owned, wish)}<button type="button" class="btn btn-sm" data-rm-item="${idx}:${m.id}" aria-label="Remove from list" style="position:absolute;top:6px;right:6px;z-index:3;padding:2px 6px">×</button></div>`).join("")}</div>` : `<p class="muted" style="margin:0">Empty list. Open any series and click “Add to list”.</p>`}
         </div>`).join("")}</div>` : `<div class="panel panel-accent"><p class="muted" style="margin:0 0 12px">You haven't created any custom manga lists yet. Make one for your weekend reads, gift ideas or all-time favourites.</p><button class="btn btn-accent" type="button" id="ml-new2">${icon("plus")}Create your first list</button></div>`}
@@ -877,7 +1010,7 @@ async function renderLists(view) {
     <section class="section" style="margin-top:32px">
       <div class="section-head"><div><h2 class="h2">Curated reading guides</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Themed pathways drawn live from AniList.</p></div></div>
       ${GUIDES.map((g, i) => `<div class="section" style="margin-top:22px" data-guide="${i}">
-        <div class="section-head"><div><h3 class="h3" style="margin:0">${esc(g.title)}</h3><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(g.blurb)}</p></div></div>
+        <div class="section-head"><div><h3 class="h3" style="margin:0">${esc(g.title)}</h3><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(g.blurb)}</p></div><a class="link-btn" href="${g.href}">Browse more ${icon("next")}</a></div>
         <div class="rail gd-row">${skeletonGrid(6).replace(/^<div class="grid">|<\/div>$/g, "")}</div>
       </div>`).join("")}
     </section>`;
@@ -907,6 +1040,13 @@ async function renderLists(view) {
   view.addEventListener("click", async (e) => {
     const dl = e.target.closest("[data-del-list]");
     if (dl) { lists.splice(+dl.dataset.delList, 1); await kvSet("mangaLists", lists); renderLists(view); return; }
+    const rl = e.target.closest("[data-ren-list]");
+    if (rl) {
+      const l = lists[+rl.dataset.renList];
+      const next = prompt("Rename list:", l.name)?.trim();
+      if (next && next !== l.name) { l.name = next; await kvSet("mangaLists", lists); renderLists(view); }
+      return;
+    }
     const rm = e.target.closest("[data-rm-item]");
     if (rm) {
       e.preventDefault();
@@ -1055,9 +1195,11 @@ async function renderTracker(view) {
     </section>
 
     <section class="section">
-      <div class="section-head"><div><h2 class="h2">Panel Scrapbook</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Favourite panels you clipped in the Manga Reader (press <strong>C</strong> while reading).</p></div></div>
+      <div class="section-head"><div><h2 class="h2">Panel Scrapbook</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Favourite panels you clipped in the Manga Reader (press <strong>C</strong> while reading).</p></div>
+        ${scrapbook.length ? `<input class="field" id="mg-scrap-q" type="search" placeholder="Filter clips…" aria-label="Filter scrapbook" style="width:190px">` : ""}
+      </div>
       ${scrapbook.length ? `<div id="mg-scrap" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">${scrapbook.map((s, i) => `
-        <div class="panel" style="padding:10px;display:grid;gap:8px">
+        <div class="panel" data-sc="${esc([s.title, s.creator, s.license].filter(Boolean).join(" ").toLowerCase())}" style="padding:10px;display:grid;gap:8px">
           <img src="${s.img}" alt="${esc(s.title)} p.${s.page}" style="width:100%;aspect-ratio:4/3;object-fit:contain;background:#111;border-radius:6px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <div style="min-width:0"><strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.title)}</strong>
@@ -1140,6 +1282,10 @@ async function renderTracker(view) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast("Exported kitsune-manga-log.md");
   };
+  $("#mg-scrap-q", view)?.addEventListener("input", (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    $$("#mg-scrap [data-sc]", view).forEach((el) => { el.hidden = !!q && !el.dataset.sc.includes(q); });
+  });
   $("#mg-scrap", view)?.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-del-scrap]"); if (!b) return;
     scrapbook.splice(+b.dataset.delScrap, 1);
@@ -1211,7 +1357,7 @@ async function renderTracker(view) {
 // ---------- 5. Kitsune Originals Manga ----------
 async function renderOriginals(view) {
   setCrumbs([["Manga", "manga"], ["Kitsune Originals", ""]]);
-  const originalManga = ORIGINALS.filter((o) => o.type === "manga");
+  const originalManga = ORIGINALS.filter((o) => o.type === "manga" && (!o.mature || !isKids()));
   const bwSeries = SERIES.find((s) => s.id === "blackwood");
   const bwManga = bwSeries?.items.find((e) => e.id === "bw-oneshot");
   const pageZero = ORIGINALS.find((o) => o.id === "orig-page-zero");
@@ -1504,7 +1650,7 @@ export async function renderDetail(view, id) {
     <div style="min-width:0">
       <p class="eyebrow">${esc([ORIGIN[m.country] || FORMAT_LABEL[m.format] || m.format, STATUS[m.status], m.licensed ? "Licensed" : ""].filter(Boolean).join(" · "))}</p>
       <h1>${esc(m.title)}</h1>
-      ${m.altTitle || m.native ? `<p class="alt">${esc([m.altTitle, m.native !== m.altTitle ? m.native : ""].filter(Boolean).join(" · "))}</p>` : ""}
+      ${m.altTitle || m.native || m.synonyms?.length ? `<p class="alt">${esc([...new Set([m.altTitle, m.native, ...(m.synonyms || [])].filter((x) => x && x !== m.title))].slice(0, 4).join(" · "))}</p>` : ""}
       ${m.rankings?.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${m.rankings.map((r) => `<span class="pill completed">#${r.rank} ${esc(r.context)}${r.year ? " (" + r.year + ")" : ""}</span>`).join("")}</div>` : ""}
       <div class="tagrow">${m.genres.map((g) => `<a href="#manga/genre/${encodeURIComponent(g)}" style="text-decoration:none"><span>${esc(g)}</span></a>`).join("")}</div>
       <dl class="facts">
@@ -1563,7 +1709,7 @@ export async function renderDetail(view, id) {
       <div class="panel" style="margin-top:14px"><div class="section-head" style="margin-bottom:10px"><h3 class="h3" style="margin:0">Copies you own elsewhere</h3></div><div id="m-copies">${copiesHtml(copies)}</div></div>
 
       ${m.characters?.length ? `<div class="section" style="margin-top:28px"><h3 class="h3" style="margin-bottom:12px">Characters</h3>
-        <div class="rail">${m.characters.map((c) => `<div class="card" style="cursor:default">${coverHtml(c.image, c.name, { badge: c.role === "MAIN" ? "Main" : "" })}<span class="card-t">${esc(c.name)}</span><span class="card-m">${esc(c.native || c.role.toLowerCase())}</span></div>`).join("")}</div></div>` : ""}
+        <div class="rail">${m.characters.map((c) => `<a class="card" href="#manga/character/${c.id}">${coverHtml(c.image, c.name, { badge: c.role === "MAIN" ? "Main" : "" })}<span class="card-t">${esc(c.name)}</span><span class="card-m">${esc(c.native || c.role.toLowerCase())}</span></a>`).join("")}</div></div>` : ""}
 
       ${m.relations?.length ? `<div class="section" style="margin-top:28px"><h3 class="h3" style="margin-bottom:12px">Related series &amp; adaptations</h3>
         <div class="rail">${m.relations.map((r) => r.type === "MANGA"

@@ -47,28 +47,34 @@ export function createCanalLock(o) {
   function open() {
     const run = house.run();
     const { sizes, target, par } = puzzleFor(house.st.day);
-    const tanks = sizes.map((size, i) => `<button type="button" data-key="b${i}" data-basin="${i}" ${run.done ? "disabled" : ""} aria-pressed="${run.from === i}" aria-label="${NAMES[i]}: ${run.water[i]} of ${size} measures${run.from === i ? ", chosen to pour from" : ""}" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:2px ${run.from === i ? "solid #ffd84d" : "solid transparent"};border-radius:12px;padding:8px;cursor:pointer;color:inherit;font:inherit">
-        <span style="position:relative;display:block;width:68px;height:${40 + size * 9}px;border:3px solid #8a6a48;border-top-width:0;border-radius:0 0 14px 14px;overflow:hidden;background:rgba(120,140,170,.15)"><span style="position:absolute;left:0;right:0;bottom:0;height:${(run.water[i] / size) * 100}%;background:linear-gradient(#7fd8f0,#2f7ab0);transition:height .3s"></span></span>
+    const tanks = sizes.map((size, i) => `<button type="button" data-key="b${i}" data-basin="${i}" ${run.done ? "disabled" : ""} aria-pressed="${run.from === i}" aria-label="${NAMES[i]}: ${run.water[i]} of ${size} measures" aria-describedby="canal-status" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:2px ${run.from === i ? "solid #ffd84d" : "solid transparent"};border-radius:12px;padding:8px;cursor:pointer;color:inherit;font:inherit">
+        <span class="canal-tank" aria-hidden="true" style="position:relative;display:block;width:68px;height:${40 + size * 9}px;border:3px solid #8a6a48;border-top-width:0;border-radius:0 0 14px 14px;overflow:hidden;background:rgba(120,140,170,.15)"><span style="position:absolute;left:0;right:0;bottom:0;height:${(run.water[i] / size) * 100}%;background:linear-gradient(#7fd8f0,#2f7ab0);transition:height .3s"></span></span>
         <strong style="font-size:18px">${run.water[i]} / ${size}</strong><small>${NAMES[i]}</small></button>`).join("");
 
     panel(`Canal Lock House · ${house.st.solves} lock${house.st.solves === 1 ? "" : "s"} set`, `
       <p class="muted">The lock-keeper needs exactly <strong>${target} ${target === 1 ? "measure" : "measures"}</strong> in any basin. Tap a basin to pour from, then the basin to pour into. Water pours until one is empty or the other is full.</p>
-      <div style="display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:12px 0">${tanks}</div>
+      <div class="canal-basins" role="group" aria-label="Basins">${tanks}</div>
+      <p id="canal-status" class="hint">${note || (run.from < 0 ? "Choose a basin to pour from." : `${NAMES[run.from]} selected. Choose a destination, or select the same basin to cancel.`)}</p>
       <p style="text-align:center;margin:8px 0"><strong>Target:</strong> ${target} · <strong>Pours:</strong> ${run.moves} · <strong>Best possible:</strong> ${par}${house.paid() ? " · <strong>Fee paid today</strong>" : ""}</p>
-      <div class="chips" style="justify-content:center"><button type="button" class="btn" data-key="reset">Refill and start over</button></div>
-      ${note ? `<p class="hint" aria-live="polite">${note}</p>` : ""}
+      <div class="chips" style="justify-content:center"><button type="button" class="btn" data-key="reset" ${run.done ? 'data-refocus aria-describedby="canal-status"' : ""}>Refill and start over</button></div>
     `, (e) => {
       e.querySelectorAll("[data-basin]").forEach((b) => (b.onclick = () => {
         const i = +b.dataset.basin;
+        if (run.done) return;
+        note = "";
         if (run.from < 0) {
           if (!run.water[i]) return toast("That basin is empty.");
           run.from = i;
         } else if (run.from === i) run.from = -1;
         else {
-          const next = pour(sizes, run.water, run.from, i);
+          const source = run.from;
+          const next = pour(sizes, run.water, source, i);
           run.from = -1;
-          if (next.join() === run.water.join()) { toast("That basin is already full."); }
+          if (next.join() === run.water.join()) { note = `${NAMES[i]} is already full. Choose a basin to pour from.`; toast(note); }
           else {
+            const amount = next[i] - run.water[i];
+            const levels = next.map((value, basin) => `${NAMES[basin]} ${value} of ${sizes[basin]}`).join(", ");
+            note = `Poured ${amount} from ${NAMES[source]} into ${NAMES[i]}. ${levels}. Choose a basin to pour from.`;
             run.water = next;
             run.moves++;
             if (next.includes(target)) {

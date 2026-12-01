@@ -22,6 +22,7 @@ const CARD_NPC = Object.fromEntries(Object.entries(NPC_CARD).map(([n, c]) => [c,
 const TIERS = ["Neighbour", "Regular", "Sharp", "Veteran", "Legend"];
 const ANTE_COST = 20;
 const BOUNTY_BONUS = 40;
+const FOIL_COST = 80;
 
 export const tierOf = (id) => {
   const i = SIGNATURES.findIndex((c) => c.id === NPC_CARD[id]);
@@ -53,6 +54,10 @@ export function ensureCards(s) {
   c.activeDeck ??= 0;
   c.decks[c.activeDeck].cards = [...c.deck];
   c.wins ||= {};
+  c.foil ||= {};
+  c.puzzles ||= {};
+  c.milestones ||= {};
+  c.usedCounts ||= {};
   c.played ||= 0;
   c.won ||= 0;
   c.streak ||= 0;
@@ -70,12 +75,17 @@ export function mountCards(host, api, startFoe) {
   let msg = "";
   let alive = true;
   let lastFoe = startFoe || null;
+  let lastShare = "";
   let gauntlet = null; // { stage: 0..2, foes: [id1,id2,id3], boon: "", boonChoices: [...] }
+  let draft = null; // { picks: [], choices: [d1,d2,d3], foe: id }
 
   // Hub UI filters
   let hubSearch = "";
   let hubFilter = "all";
+  let hubSort = "tier";
   let showGuide = false;
+  let codexTab = "cards";
+  let codexFilter = "all";
 
   // Deck UI filters
   let deckSearch = "";
@@ -86,7 +96,9 @@ export function mountCards(host, api, startFoe) {
   const delay = calm ? 150 : 480;
   const art = (d) => {
     const n = CARD_NPC[d.id];
-    return n ? api.face(n) : `<em>${ICON[d.id] || "🏮"}</em>`;
+    if (n) return api.face(n);
+    const ring = d.kind === "beast" ? "#58d56f" : d.kind === "thing" ? "#4895ef" : "#ffd27a";
+    return `<svg class="lc-crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="${ring}18" stroke="${ring}55" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="17" fill="${ring}14"/></svg><em>${ICON[d.id] || "🏮"}</em>`;
   };
   const nameOf = (id) => api.people.find((p) => p.id === id)?.n[2] || id;
   const isDeckValid = (list = c.deck) =>
@@ -98,7 +110,8 @@ export function mountCards(host, api, startFoe) {
     const powCls = pow > d.power ? " up" : pow < d.power ? " down" : "";
     const tagHtml = opts.noTag ? "" : `<span class="lc-tag lc-t-${meta.tone}">${meta.tag}</span>`;
     const keyHtml = opts.key ? `<kbd>${opts.key}</kbd>` : "";
-    return `<button type="button" class="lc-card lc-${d.kind} lc-r-${rar} ${cls}" ${attrs} title="${esc(d.name)}${d.text ? ": " + esc(d.text) : ""}">
+    const foilCls = c.foil?.[d.id] ? " lc-foil" : "";
+    return `<button type="button" class="lc-card lc-${d.kind} lc-r-${rar}${foilCls} ${cls}" ${attrs} title="${esc(d.name)}${d.text ? ": " + esc(d.text) : ""}">
       <i class="lc-cost">${d.cost}</i>
       <b class="lc-pow${powCls}">${pow}</b>
       ${keyHtml}
@@ -156,8 +169,12 @@ export function mountCards(host, api, startFoe) {
             <p class="lc-sub">Light 2 of 3 lanterns across 6 rounds. Whoever leads controls Reveal Priority. Beat residents to win their signature cards.</p>
           </div>
           <div class="lc-acts">
+            <button class="btn btn-accent" type="button" data-a="quickDuel" ${isDeckValid() ? "" : "disabled"}>⚡ Quick Duel</button>
+            <button class="btn" type="button" data-a="draftOpen">🎲 Draft</button>
+            <button class="btn" type="button" data-a="puzzles">🧩 Puzzles</button>
             <button class="btn" type="button" data-a="deck">🃏 Deck (${c.deck.length}/${DECK})</button>
             <button class="btn" type="button" data-a="gauntletOpen" ${isDeckValid() ? "" : "disabled"}>⚔️ Gauntlet</button>
+            <button class="btn" type="button" data-a="codex">📖 Compendium</button>
             <button class="btn btn-accent" type="button" data-a="packs">🏮 Packs</button>
           </div>
         </section>
@@ -189,14 +206,14 @@ export function mountCards(host, api, startFoe) {
             ${[["all", "All"], ["unbeaten", "Unbeaten"], ["bonus", "Bonus Ready"], ["mastered", "Mastered"]].map(([k, l]) =>
               `<button type="button" class="lc-chip${hubFilter === k ? " on" : ""}" data-a="hfilter" data-v="${k}">${l}</button>`
             ).join("")}
+            <button type="button" class="lc-chip${hubSort === "az" ? " on" : ""}" data-a="hsort" title="Toggle sort order">${hubSort === "az" ? "A–Z" : "By Tier"}</button>
           </div>
         </div>
 
-        ${TIERS.map((t, n) => {
-          const list = filtered.filter((id) => tierOf(id) === n);
+        ${(hubSort === "az" ? [{ label: "All Residents (A–Z)", list: [...filtered].sort((a, b) => nameOf(a).localeCompare(nameOf(b))) }] : TIERS.map((t, n) => ({ label: t, list: filtered.filter((id) => tierOf(id) === n) }))).map(({ label, list }) => {
           if (!list.length) return "";
           return `
-            <h3 class="lc-tier-hd"><span>${t}</span><small>${list.filter((id) => c.wins[id]).length}/${list.length} beaten</small></h3>
+            <h3 class="lc-tier-hd"><span>${label}</span><small>${list.filter((id) => c.wins[id]).length}/${list.length} beaten</small></h3>
             <div class="lc-foes">
               ${list.map((id) => {
                 const sig = card(NPC_CARD[id]);
@@ -210,7 +227,7 @@ export function mountCards(host, api, startFoe) {
                 </button>`;
               }).join("")}
             </div>`;
-        }).join("") || `<p class="lc-empty">No residents match your filter.</p>`}
+        }).join("") || `<div class="lc-empty"><p>No residents match your filter.</p><button type="button" class="btn lc-sm" data-a="resetHub">Reset Filters</button></div>`}
       </div>`;
     msg = "";
     const sq = host.querySelector("#lc-hub-q");
@@ -237,6 +254,7 @@ export function mountCards(host, api, startFoe) {
       .filter((d) => {
         const inDeck = c.deck.includes(d.id);
         if (deckFilter === "in" && !inDeck) return false;
+        if (deckFilter === "fx" && !d.fx) return false;
         if (["folk", "beast", "thing"].includes(deckFilter) && d.kind !== deckFilter) return false;
         if (deckCost !== "all") {
           const ct = +deckCost;
@@ -257,11 +275,14 @@ export function mountCards(host, api, startFoe) {
     const earlyCount = curve[0] + curve[1];
 
     host.innerHTML = `
-      ${top(`Deck Builder (${c.deck.length}/${DECK})`)}
+      ${top(`Deck Builder (${c.deck.length}/${DECK})`, true, `<button class="btn btn-accent lc-sm" type="button" data-a="testDeck" ${isDeckValid() ? "" : "disabled"}>🧪 Test Deck</button>`)}
       <div class="lc-scroll">
         <div class="lc-deck-slots">
           ${c.decks.map((sl, idx) => `<button type="button" class="lc-chip${c.activeDeck === idx ? " on" : ""}" data-a="slot" data-v="${idx}">${esc(sl.name)} (${sl.cards.length}/${DECK})</button>`).join("")}
+          <button class="btn lc-sm lc-ghost" type="button" data-a="renameDeck" title="Rename active deck">✏️</button>
           <span class="lc-spacer"></span>
+          ${c.deck.length < DECK ? `<button class="btn lc-sm" type="button" data-a="fillDeck">Fill (${DECK - c.deck.length})</button>` : ""}
+          <button class="btn lc-sm lc-ghost" type="button" data-a="cloneDeck" ${c.deck.length ? "" : "disabled"} title="Copy to next deck slot">Clone</button>
           <button class="btn lc-sm lc-ghost" type="button" data-a="expDeck" ${c.deck.length ? "" : "disabled"}>Export</button>
           <button class="btn lc-sm lc-ghost" type="button" data-a="impDeck">Import</button>
           <button class="btn lc-sm lc-ghost" type="button" data-a="clearDeck" ${c.deck.length ? "" : "disabled"}>Clear</button>
@@ -284,6 +305,7 @@ export function mountCards(host, api, startFoe) {
             <div class="lc-presets">
               <small>Auto-build:</small>
               ${Object.entries(DECK_PRESETS).map(([k, v]) => `<button type="button" class="btn lc-sm" data-a="auto" data-v="${k}">${esc(v.label)}</button>`).join("")}
+              <button type="button" class="btn lc-sm lc-ghost" data-a="randDeck">🎲 Random</button>
             </div>
             <div class="lc-deck-strip">
               ${c.deck.map((id, idx) => {
@@ -297,7 +319,7 @@ export function mountCards(host, api, startFoe) {
         <div class="lc-toolbar">
           <input type="search" class="lc-search" id="lc-deck-q" placeholder="Search cards or effects…" value="${esc(deckSearch)}" aria-label="Search cards">
           <div class="lc-chips">
-            ${[["all", "All"], ["in", "In Deck"], ["folk", "Folk"], ["beast", "Beast"], ["thing", "Thing"]].map(([k, l]) =>
+            ${[["all", "All"], ["in", "In Deck"], ["fx", "Has Effect"], ["folk", "Folk"], ["beast", "Beast"], ["thing", "Thing"]].map(([k, l]) =>
               `<button type="button" class="lc-chip${deckFilter === k ? " on" : ""}" data-a="dfilter" data-v="${k}">${l}</button>`
             ).join("")}
           </div>
@@ -314,7 +336,7 @@ export function mountCards(host, api, startFoe) {
             const max = Math.min(2, c.own[d.id]);
             const meta = fxMeta(d);
             return `<div class="lc-dcard${n ? " in" : ""}">
-              ${face(d, d.power, 'tabindex="-1"', "mini")}
+              ${face(d, d.power, n < max && c.deck.length < DECK ? `data-a="add" data-v="${d.id}"` : n ? `data-a="rem" data-v="${d.id}"` : 'tabindex="-1"', "mini")}
               <div class="lc-dcard-body">
                 <div class="lc-dcard-hd"><strong>${esc(d.name)}</strong><span class="lc-tag lc-t-${meta.tone}">${meta.tag}</span></div>
                 <small>${esc(d.text || "Pure power, no special effect.")}</small>
@@ -343,10 +365,16 @@ export function mountCards(host, api, startFoe) {
 
   function packs() {
     const allFlipped = pack && pack.every((p) => p.flipped);
+    const ownedCommons = COMMONS.filter((d) => (c.own[d.id] || 0) > 0).length;
+    const poolSigs = SIGNATURES.filter((d) => c.wins[CARD_NPC[d.id]]).length;
     host.innerHTML = `
       ${top("Card Packs")}
       <div class="lc-scroll lc-packs">
         <p class="lc-sub">Collect extra copies (up to 2 per deck) or discover rare cards. A 3rd copy automatically converts into <strong>+12 mon</strong>.</p>
+        <div class="lc-hero-stats" style="justify-content:center;margin-top:8px">
+          <span class="lc-pill">Commons Owned: ${ownedCommons}/${COMMONS.length}</span>
+          <span class="lc-pill">Unlocked Signatures in Pool: ${poolSigs}/${SIGNATURES.length}</span>
+        </div>
         <div class="lc-pack-shop">
           <button class="lc-pack" type="button" data-a="buy" data-v="std" ${api.mon() >= PACK_COST ? "" : "disabled"}>
             <span>🏮</span>
@@ -470,23 +498,218 @@ export function mountCards(host, api, startFoe) {
       </div>`;
   }
 
-  function start(id, opts = {}) {
-    if (!isDeckValid()) return;
-    const tier = tierOf(id);
-    const seed = (Math.random() * 2147483647) | 1;
+  function rollDraftChoices(picks) {
+    const pool = [...COMMONS, ...SIGNATURES].filter((d) => picks.filter((x) => x === d.id).length < 2);
+    return [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+  }
+
+  function startDraft() {
+    const ppl = SIGNATURES.map((d) => CARD_NPC[d.id]);
+    const foe = ppl[Math.floor(Math.random() * ppl.length)];
+    draft = { picks: [], choices: rollDraftChoices([]), foe };
+    view = "draft";
+    draftScreen();
+  }
+
+  function draftScreen() {
+    if (!draft) return go("hub");
+    const done = draft.picks.length >= DECK;
+    host.innerHTML = `
+      ${top(`Lantern Draft (${draft.picks.length}/${DECK})`)}
+      <div class="lc-scroll lc-draft">
+        <section class="lc-hero">
+          <div class="lc-hero-main">
+            <h3>${done ? "Draft Complete!" : `Pick Card ${draft.picks.length + 1} of ${DECK}`}</h3>
+            <p class="lc-sub">Draft a 12-card deck from any card in the realm—even cards you don't own yet! Win your match for <strong>+90 mon</strong> and a bonus card.</p>
+          </div>
+          <div class="lc-bounty-info" style="flex:0 0 auto;text-align:right">
+            <small>DRAFT OPPONENT</small>
+            <strong>${esc(nameOf(draft.foe))} (${TIERS[tierOf(draft.foe)]})</strong>
+          </div>
+        </section>
+
+        ${done ? `
+          <div class="lc-acts" style="justify-content:center;margin:18px 0">
+            <button type="button" class="btn btn-accent" data-a="draftFight">⚔️ Start Draft Match</button>
+            <button type="button" class="btn" data-a="draftOpen">Re-roll Draft</button>
+          </div>` : `
+          <div class="lc-draft-choices">
+            ${draft.choices.map((d) => {
+              const meta = fxMeta(d);
+              return `<button type="button" class="lc-draft-opt" data-a="draftPick" data-v="${d.id}">
+                ${face(d, d.power, 'tabindex="-1"', "big")}
+                <strong>${esc(d.name)}</strong>
+                <span class="lc-tag lc-t-${meta.tone}">${meta.tag}</span>
+                <small>${esc(d.text || "Pure power, no special effect.")}</small>
+              </button>`;
+            }).join("")}
+          </div>`}
+
+        <h3 class="lc-tier-hd"><span>Drafted Deck (${draft.picks.length}/${DECK})</span></h3>
+        <div class="lc-deck-strip">
+          ${draft.picks.map((id) => {
+            const d = card(id);
+            return d ? `<span class="lc-strip-chip lc-${d.kind}"><i>${d.cost}</i><span>${esc(d.name)}</span><b>${d.power}</b></span>` : "";
+          }).join("") || `<span class="muted">Choose your first card above.</span>`}
+        </div>
+      </div>`;
+  }
+
+  const PUZZLES = [
+    {
+      id: "p1", title: "The Double Rally", foe: "kitsu", energy: 4,
+      hint: "Velvet Stage doubles Reveal effects.",
+      lanes: [
+        { type: "velvet", me: ["cub"], foe: ["badger"] },
+        { type: "fox", me: ["heron"], foe: ["stag", "cub"] },
+        { type: "tiny", me: [], foe: ["thief"] },
+      ],
+      hand: ["bonfire", "lamplighter", "frog"],
+    },
+    {
+      id: "p2", title: "Curse the Bridge", foe: "librarian", energy: 5,
+      hint: "Steal and Curse swing tight lanes.",
+      lanes: [
+        { type: "narrow", me: ["stag"], foe: ["bear", "moth"] },
+        { type: "plain", me: ["badger"], foe: ["stag", "heron"] },
+        { type: "plain", me: [], foe: ["bear"] },
+      ],
+      hand: ["snowfall", "cupcake_c"],
+    },
+    {
+      id: "p3", title: "Midnight Finale", foe: "wren", energy: 5,
+      hint: "Round 6 activates Finale bonuses!",
+      lanes: [
+        { type: "high", me: ["stag"], foe: ["dragon"] },
+        { type: "plain", me: ["cub"], foe: ["badger", "moth"] },
+        { type: "plain", me: ["cub"], foe: ["heron", "cub"] },
+      ],
+      hand: ["lastbus", "c-wren"],
+    },
+    {
+      id: "p4", title: "Paper Twins", foe: "tamba", energy: 3,
+      hint: "One card can swing two Foxfire Lanterns.",
+      lanes: [
+        { type: "fox", me: ["cub"], foe: ["heron"] },
+        { type: "plain", me: ["heron"], foe: ["badger"] },
+        { type: "fox", me: ["cub"], foe: ["heron"] },
+      ],
+      hand: ["twins", "pebble"],
+    },
+    {
+      id: "p5", title: "The Deep Anchor", foe: "iona_fenn", energy: 6,
+      hint: "Avalanche weakens every enemy lane at once.",
+      lanes: [
+        { type: "void", me: [], foe: ["badger"] },
+        { type: "plain", me: ["badger"], foe: ["stag", "heron"] },
+        { type: "plain", me: ["stag"], foe: ["bear"] },
+      ],
+      hand: ["leviathan_c", "avalanche", "cub"],
+    },
+  ];
+
+  function puzzlesScreen() {
+    const solved = PUZZLES.filter((p) => c.puzzles[p.id]).length;
+    host.innerHTML = `
+      ${top(`Lantern Puzzles (${solved}/${PUZZLES.length})`)}
+      <div class="lc-scroll">
+        <section class="lc-hero">
+          <div class="lc-hero-main">
+            <h3>1-Turn Tactical Puzzles</h3>
+            <p class="lc-sub">Each puzzle starts in Round 6 with a fixed hand and energy. Find the winning play to light 2 of 3 lanterns! First solve awards <strong>+50 mon</strong>.</p>
+          </div>
+        </section>
+        <div class="lc-puzzle-list">
+          ${PUZZLES.map((p, idx) => `
+            <div class="lc-dcard${c.puzzles[p.id] ? " in" : ""}">
+              <span class="lc-face">${api.face(p.foe)}</span>
+              <div class="lc-dcard-body">
+                <div class="lc-dcard-hd">
+                  <strong>${idx + 1}. ${esc(p.title)}</strong>
+                  <span class="lc-tag ${c.puzzles[p.id] ? "lc-t-jade" : "lc-t-gold"}">${c.puzzles[p.id] ? "✓ Solved" : "+50 mon"}</span>
+                </div>
+                <small>vs ${esc(nameOf(p.foe))} · ${p.energy}⚡ — ${esc(p.hint)}</small>
+                <button type="button" class="btn btn-accent lc-sm" data-a="puzzlePlay" data-v="${idx}">Play Puzzle</button>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function startPuzzle(idx) {
+    const pz = PUZZLES[idx];
+    if (!pz) return;
+    let pu = 9000 + idx * 100;
+    const mk = (id) => ({ u: pu++, id, bonus: 0, pow: 0, round: 6 });
+    const m = {
+      seed: 1,
+      skill: 1,
+      round: 6,
+      phase: "plan",
+      pvp: true,
+      lanes: pz.lanes.map((l) => ({ type: l.type, shown: true, me: l.me.map(mk), foe: l.foe.map(mk) })),
+      me: { deck: [], hand: pz.hand.map(mk), energy: pz.energy, extra: 0, used: 0 },
+      foe: { deck: [], hand: [], energy: 0, extra: 0, used: 0 },
+      queue: [],
+      pending: [],
+      log: [],
+      winner: null,
+      mulliganed: true,
+      stakes: 1,
+      boon: "",
+      first: "me",
+    };
     match = {
-      id,
-      tier,
-      m: newMatch(c.deck, buildDeck(id, tier, seed), seed, skillFor(tier), opts),
+      id: pz.foe,
+      tier: tierOf(pz.foe),
+      puzzleId: pz.id,
+      puzzleIdx: idx,
+      m,
       sel: null,
       inspect: null,
       modalCard: null,
       popups: null,
-      note: "Select a card in your hand, then click a lantern (or drag it).",
+      quip: pz.hint,
+      note: `Puzzle: ${pz.title} — Find the winning play!`,
       flash: 0,
       forfeit: false,
       showLog: false,
       log: [],
+      dragU: 0,
+    };
+    view = "match";
+    api.ping("open");
+    board();
+  }
+
+  const QUIPS = {
+    start: ["Let's see your hand!", "The lanterns are lit.", "Don't hold back!"],
+    raise: ["Raising the stakes? Bold!", "You're confident, I see!", "Double or nothing!"],
+    big: ["Whoa, look at that power!", "That's a heavy hitter!", "Bright lantern!"],
+  };
+  const pickQuip = (k) => QUIPS[k][Math.floor(Math.random() * QUIPS[k].length)];
+
+  function start(id, opts = {}) {
+    const useDeck = opts.customDeck || c.deck;
+    if (!opts.customDeck && !isDeckValid()) return;
+    const tier = tierOf(id);
+    const seed = (Math.random() * 2147483647) | 1;
+    const sigCard = card(NPC_CARD[id]);
+    match = {
+      id,
+      tier,
+      isDraft: !!opts.customDeck,
+      m: newMatch(useDeck, buildDeck(id, tier, seed), seed, skillFor(tier), opts),
+      sel: null,
+      inspect: null,
+      modalCard: null,
+      popups: null,
+      quip: pickQuip("start"),
+      note: "Select a card in your hand, then click a lantern (or drag it).",
+      flash: 0,
+      forfeit: false,
+      showLog: false,
+      log: sigCard ? [`Intel: ${nameOf(id)}'s signature is ${sigCard.name} (${sigCard.cost}⚡/${sigCard.power}⚔).`] : [],
       dragU: 0,
     };
     view = "match";
@@ -530,6 +753,10 @@ export function mountCards(host, api, startFoe) {
       const meEmpty = Array(Math.max(0, cap - L.me.length - qMine.filter((q) => q.lane === i).length)).fill(`<span class="lc-slot-empty"></span>`).join("");
 
       const stateCls = projMePow > foePow ? " mine" : foePow > projMePow ? " theirs" : "";
+      const selDelta = open ? projectedCardPower(m, M.sel, i, "me") - (card(M.sel.id).power + M.sel.bonus) : 0;
+      const fitHtml = open && selDelta !== 0
+        ? `<span class="lc-fit ${selDelta > 0 ? "up" : "down"}">${selDelta > 0 ? `★ +${selDelta}` : `⚠ ${selDelta}`} here</span>`
+        : "";
       const popHtml = M.popups && M.popups.lane === i && M.popups.list?.length
         ? `<div class="lc-popups">${M.popups.list.map((p) => `<span>${esc(p)}</span>`).join("")}</div>`
         : "";
@@ -544,7 +771,7 @@ export function mountCards(host, api, startFoe) {
               <b class="me">${hasQ && projMePow !== curMePow ? `<small class="lc-proj">${curMePow}→</small>${projMePow}` : projMePow}</b>
             </div>
             <div class="lc-lamp-info">
-              <strong>${L.shown ? `🏮 ${esc(def[1])}` : "🌑 Unlit Lantern"}</strong>
+              <strong>${L.shown ? `${projMePow > foePow ? "👑" : "🏮"} ${esc(def[1])}` : "🌑 Unlit Lantern"} ${fitHtml}</strong>
               <small>${L.shown ? esc(def[2]) : `Reveals in Round ${i + 1}`}</small>
             </div>
           </div>
@@ -571,6 +798,12 @@ export function mountCards(host, api, startFoe) {
     const roundPips = [1, 2, 3, 4, 5, 6].map((r) =>
       `<i class="${r < m.round ? "done" : r === m.round ? "cur" : ""}">${r}</i>`
     ).join("");
+    let meL = 0, foeL = 0;
+    for (let i = 0; i < 3; i++) {
+      const a = projectedLaneTotal(m, i, "me"), b = laneTotal(m, i, "foe");
+      if (a > b) meL++; else if (b > a) foeL++;
+    }
+    const leadTone = meL > foeL ? "jade" : foeL > meL ? "rose" : "gold";
 
     host.innerHTML = `
       <header class="lc-top lc-mtop">
@@ -578,12 +811,14 @@ export function mountCards(host, api, startFoe) {
         <div class="lc-foe-hud">
           <span class="lc-mini-face">${api.face(M.id)}</span>
           <div>
-            <strong>${esc(nameOf(M.id))} <small>${TIERS[M.tier]}</small></strong>
-            <small class="lc-init ${lead}">${lead === "me" ? "⚡ You reveal first" : "⚡ Opponent reveals first"}</small>
+            <strong>${esc(nameOf(M.id))} <small>${TIERS[M.tier]} · 🃏 ${m.foe.hand.length} hand / ${m.foe.deck.length} deck</small>${M.quip ? ` <span class="lc-quip">“${esc(M.quip)}”</span>` : ""}</strong>
+            <small class="lc-init ${lead}">${lead === "me" ? "⚡ You reveal first" : "⚡ Opponent reveals first"}${m.boon ? ` · <span class="lc-tag lc-t-gold">✨ ${esc(BOONS.find((b) => b.id === m.boon)?.name || "")}</span>` : ""}${m.round === 6 ? ` · <span class="lc-tag lc-t-rose">FINAL ROUND</span>` : ""}</small>
           </div>
         </div>
+        <span class="lc-tag lc-t-${leadTone}" title="Projected lanterns won">${meL}–${foeL}</span>
         <div class="lc-pips" title="Round ${m.round} of 6">${roundPips}</div>
         <div class="lc-mtop-acts">
+          <button class="btn lc-sm lc-ghost" type="button" data-a="speed" title="Toggle reveal animation speed">${c.fastReveal ? "2×" : "1×"}</button>
           <button class="btn lc-sm lc-raise${m.stakes > 1 ? " on" : ""}" type="button" data-a="raise" ${canRaise ? "" : "disabled"} title="Ante ${ANTE_COST} mon to double win payout">${m.stakes > 1 ? "🔥 ×2 Stakes" : `🔥 Raise (${ANTE_COST})`}</button>
           <button class="btn lc-sm lc-ghost" type="button" data-a="log">${M.showLog ? "Hide Log" : "Log"}</button>
         </div>
@@ -601,13 +836,15 @@ export function mountCards(host, api, startFoe) {
           <b>${enLeft}</b>
           <small>${m.me.extra ? `+${m.me.extra} next` : "energy"}</small>
         </div>
+        <button class="btn lc-sm lc-ghost lc-deck-peek" type="button" data-a="peekDeck" title="View remaining cards in your deck">🃏 ${m.me.deck.length}</button>
         <div class="lc-hand">
           ${m.me.hand.map((x, n) => {
             const d = card(x.id);
             const tooExp = d.cost > enLeft;
+            const handPow = d.power + x.bonus + (d.fx?.[0] === "late" && m.round >= 5 ? d.fx[1] : 0) + (m.boon && m.boon === d.kind ? 1 : 0);
             return face(
               d,
-              d.power + x.bonus,
+              handPow,
               `data-a="hand" data-v="${x.u}" draggable="${!busy && !tooExp}" aria-label="${esc(d.name)}, cost ${d.cost}" ${busy ? "disabled" : ""}`,
               `${M.sel === x ? "sel " : ""}${tooExp ? "dear" : ""}`,
               { key: n + 1 }
@@ -617,12 +854,25 @@ export function mountCards(host, api, startFoe) {
         <div class="lc-bar-acts">
           ${M.sel ? `<button class="btn lc-sm lc-ghost" type="button" data-a="zoomSel" title="Inspect selected card (Q)">🔍</button>` : ""}
           ${canMull ? `<button class="btn lc-sm" type="button" data-a="mulligan" title="Redraw your opening hand once (M)">🔄 Mulligan</button>` : ""}
-          ${qMine.length && !busy ? `<button class="btn lc-sm" type="button" data-a="unqAll" title="Clear queued cards">↩ Clear</button>` : ""}
-          <button class="btn btn-accent lc-end" type="button" data-a="end" ${busy ? "disabled" : ""}>
+          ${qMine.length && !busy ? `<button class="btn lc-sm" type="button" data-a="unqLast" title="Undo last queued card (Z)">↩ Undo</button><button class="btn lc-sm lc-ghost" type="button" data-a="unqAll" title="Clear queued cards">Clear</button>` : ""}
+          <button class="btn btn-accent lc-end${!busy && !m.me.hand.some((x) => [0, 1, 2].some((i) => canPlay(m, "me", x, i))) ? " lc-end-ready" : ""}" type="button" data-a="end" ${busy ? "disabled" : ""}>
             ${busy ? "Revealing…" : m.round === 6 ? "Final Turn" : "End Turn"} <kbd>Space</kbd>
           </button>
         </div>
       </div>
+      ${M.showDeck ? `
+        <div class="lc-modal-bg" data-a="closeDeck">
+          <div class="lc-modal" style="flex-direction:column;align-items:stretch" onclick="event.stopPropagation()">
+            <div class="lc-dcard-hd"><strong>Remaining in Deck (${m.me.deck.length})</strong><button class="btn lc-sm" type="button" data-a="closeDeck">Close</button></div>
+            <small class="muted">Sorted by cost (draw order is shuffled).</small>
+            <div class="lc-deck-strip" style="margin-top:8px">
+              ${[...m.me.deck].sort((a, b) => card(a.id).cost - card(b.id).cost).map((x) => {
+                const d = card(x.id);
+                return `<span class="lc-strip-chip lc-${d.kind}"><i>${d.cost}</i><span>${esc(d.name)}</span><b>${d.power + x.bonus}</b></span>`;
+              }).join("") || `<span class="muted">Deck is empty!</span>`}
+            </div>
+          </div>
+        </div>` : ""}
       ${M.modalCard ? (() => {
         const { c: mc, lane: ml, side: ms } = M.modalCard;
         const md = card(mc.id);
@@ -634,7 +884,7 @@ export function mountCards(host, api, startFoe) {
             ${face(md, tot, 'tabindex="-1"', "big")}
             <div class="lc-modal-info">
               <div class="lc-dcard-hd"><strong>${esc(md.name)}</strong><span class="lc-tag lc-t-${meta.tone}">${meta.tag}</span></div>
-              <small class="muted">${md.kind.toUpperCase()} · ${cardRarity(md).toUpperCase()}</small>
+              <small class="muted">${md.kind.toUpperCase()} · ${cardRarity(md).toUpperCase()}${c.usedCounts[md.id] ? ` · Played ${c.usedCounts[md.id]}×` : ""}</small>
               <p>${esc(md.text || "Pure power, no special effect.")}</p>
               <div class="lc-modal-bd">${bd.map((b) => `<span>${esc(b.label)}: <b>${b.delta >= 0 ? "+" : ""}${b.delta}</b></span>`).join("")}</div>
               <button class="btn lc-sm" type="button" data-a="closeZoom">Close</button>
@@ -667,6 +917,22 @@ export function mountCards(host, api, startFoe) {
         if (M.sel) pickLane(laneIdx);
       };
     });
+
+    // Zero-flicker hover preview on hand cards
+    const noteEl = host.querySelector(".lc-note");
+    if (noteEl && !M.sel && !M.inspect && m.phase === "plan") {
+      const baseNote = noteEl.innerHTML;
+      host.querySelectorAll(".lc-hand .lc-card").forEach((el) => {
+        el.onmouseenter = () => {
+          const hc = m.me.hand.find((h) => h.u === +el.dataset.v);
+          if (!hc) return;
+          const d = card(hc.id);
+          const meta = fxMeta(d);
+          noteEl.innerHTML = `<span class="lc-tag lc-t-${meta.tone}">${meta.tag}</span> <strong>${esc(d.name)}</strong> (${d.cost}⚡ / ${d.power + hc.bonus}⚔) — ${esc(d.text || "Pure power, no special effect.")}`;
+        };
+        el.onmouseleave = () => { noteEl.innerHTML = baseNote; };
+      });
+    }
   }
 
   function reveal() {
@@ -681,8 +947,12 @@ export function mountCards(host, api, startFoe) {
       if (r.done) {
         match.flash = 0;
         match.popups = null;
+        if (r.ticks?.length) {
+          for (const tk of r.ticks) match.log.push(`End R${m.round - (m.phase === "over" ? 0 : 1)}: ${tk.label}`);
+        }
         if (m.phase === "over") return finish();
-        match.note = m.round <= 3 ? `Round ${m.round}. A new lantern is lit!` : `Round ${m.round}. Plan your plays.`;
+        const tickTxt = r.ticks?.length ? ` (${r.ticks.slice(0, 2).map((t) => t.label).join(", ")}${r.ticks.length > 2 ? "…" : ""})` : "";
+        match.note = (m.round <= 3 ? `Round ${m.round}. A new lantern is lit!` : `Round ${m.round}. Plan your plays.`) + tickTxt;
         api.ping("choice");
         return board();
       }
@@ -690,6 +960,8 @@ export function mountCards(host, api, startFoe) {
       match.popups = r.popups?.length ? { lane: r.lane, list: r.popups } : null;
       const who = r.s === "me" ? "You" : nameOf(match.id);
       const d = card(r.c.id);
+      if (r.s === "me" && !r.fizzled) c.usedCounts[d.id] = (c.usedCounts[d.id] || 0) + 1;
+      if (d.power >= 7) match.quip = pickQuip("big");
       const lanternName = LANTERNS.find((l) => l[0] === m.lanes[r.lane].type)?.[1] || "Lantern";
       const line = r.fizzled
         ? `${who}: ${d.name} had no room at ${lanternName} and fizzled.`
@@ -698,7 +970,7 @@ export function mountCards(host, api, startFoe) {
       match.log.push(`R${m.round}: ${line}`);
       api.ping("blip");
       board();
-      timer = setTimeout(step, delay);
+      timer = setTimeout(step, c.fastReveal ? 160 : delay);
     };
     step();
   }
@@ -713,6 +985,46 @@ export function mountCards(host, api, startFoe) {
     c.played++;
     let lines = [];
     let pay = 0;
+
+    if (M.puzzleId) {
+      if (r.winner === "me") {
+        if (!c.puzzles[M.puzzleId]) {
+          c.puzzles[M.puzzleId] = 1;
+          api.addMon(50);
+          lines.push("🧩 Puzzle Solved! (+50 mon)");
+        } else {
+          lines.push("🧩 Puzzle Solved!");
+        }
+        api.ping("done");
+      } else {
+        lines.push("Not quite! Try a different lantern or card order.");
+      }
+      api.save();
+      view = "result";
+      const title = r.winner === "me" ? "Puzzle Solved!" : "Try Again";
+      host.innerHTML = `
+        ${top(title)}
+        <div class="lc-scroll lc-result">
+          <span class="lc-face big">${api.face(id)}</span>
+          <h3>Lanterns: ${r.me} to ${r.foe}</h3>
+          <div class="lc-scores">
+            ${r.lanes.map((w, i) => {
+              const L = M.m.lanes[i];
+              const d = LANTERNS.find((l) => l[0] === L.type);
+              return `<div class="${w}"><strong>${esc(d[1])}</strong><span>${laneTotal(M.m, i, "me")} vs ${laneTotal(M.m, i, "foe")}</span></div>`;
+            }).join("")}
+          </div>
+          <ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+        ${(() => { const beatN = ppl.filter((pid) => c.wins[pid]).length; return `<div style="max-width:340px;margin:8px auto"><div class="lc-prog"><i style="width:${Math.round((beatN / ppl.length) * 100)}%"></i></div><small class="muted">Lantern Master Progress: ${beatN}/${ppl.length} residents</small></div>`; })()}
+          <div class="lc-acts">
+            <button class="btn btn-accent" type="button" data-a="puzzlePlay" data-v="${M.puzzleIdx}">Retry Puzzle</button>
+            <button class="btn" type="button" data-a="puzzles">All Puzzles</button>
+            <button class="btn" type="button" data-a="hub">Hub</button>
+          </div>
+        </div>`;
+      match = null;
+      return;
+    }
 
     if (r.winner === "me") {
       c.won++;
@@ -760,6 +1072,19 @@ export function mountCards(host, api, startFoe) {
         api.giveHat("lanternmaster");
         lines.push(`👑 All ${SIGNATURES.length} residents beaten! Lantern Master's Hat + 500 mon!`);
       }
+      if (M.isDraft) {
+        const dp = 90;
+        const bonusId = randomCommon();
+        api.addMon(dp);
+        if ((c.own[bonusId] || 0) < 2) {
+          c.own[bonusId] = (c.own[bonusId] || 0) + 1;
+          lines.push(`🎲 Draft Victory! +${dp} mon & Bonus Card: ${card(bonusId).name}!`);
+        } else {
+          api.addMon(12);
+          lines.push(`🎲 Draft Victory! +${dp + 12} mon!`);
+        }
+        draft = null;
+      }
       if (gauntlet) {
         gauntlet.stage++;
         if (gauntlet.stage >= 3) {
@@ -787,6 +1112,10 @@ export function mountCards(host, api, startFoe) {
       }
     } else {
       c.streak = 0;
+      if (M.isDraft) {
+        lines.push("Draft run ended.");
+        draft = null;
+      }
       if (gauntlet) {
         lines.push("Gauntlet run ended.");
         gauntlet = null;
@@ -794,16 +1123,49 @@ export function mountCards(host, api, startFoe) {
       lines.push("They keep their card. Adjust your deck or lantern plan and try again.");
       if (M.m.stakes > 1) lines.push(`Lost ${ANTE_COST} mon ante from Raised Stakes.`);
     }
+    const checkMilestones = (out) => {
+      const ownedUnique = [...COMMONS, ...SIGNATURES, ...EXTRA_CARDS].filter((d) => c.own[d.id] > 0).length;
+      const rules = [
+        ["first_win", c.won >= 1, 25, "First Victory"],
+        ["streak_5", c.bestStreak >= 5, 60, "5-Win Streak"],
+        ["gild_1", Object.keys(c.foil).length >= 1, 30, "First Gilded Card"],
+        ["puzzle_all", PUZZLES.every((p) => c.puzzles[p.id]), 100, "Puzzle Master"],
+        ["collect_30", ownedUnique >= 30, 75, "30 Unique Cards"],
+      ];
+      for (const [k, ok, mon, label] of rules) {
+        if (ok && !c.milestones[k]) {
+          c.milestones[k] = 1;
+          api.addMon(mon);
+          out.push(`🏅 Milestone: ${label} (+${mon} mon)`);
+        }
+      }
+    };
+    checkMilestones(lines);
+
+    // Find Match MVP
+    let mvp = null;
+    for (let i = 0; i < 3; i++) {
+      for (const x of M.m.lanes[i].me) {
+        const p = basePower(M.m, x, i, "me");
+        if (!mvp || p > mvp.pow) mvp = { c: x, pow: p };
+      }
+    }
+
     api.save();
     view = "result";
 
     const title = r.winner === "me" ? "You Lit the Night!" : r.winner === "draw" ? "Dead Even" : `${nameOf(id)} Wins`;
+    const laneEmojis = r.lanes.map((w) => (w === "me" ? "🟩" : w === "foe" ? "🟥" : "🟨")).join("");
+    lastShare = `🏮 Lantern Cards vs ${nameOf(id)} — ${r.winner === "me" ? "Win" : r.winner === "draw" ? "Draw" : "Loss"} (${r.me}-${r.foe}, ${r.ta} vs ${r.tb}) ${laneEmojis}`;
     host.innerHTML = `
       ${top(title)}
       <div class="lc-scroll lc-result">
-        <span class="lc-face big">${api.face(id)}</span>
+        <div class="lc-res-top">
+          <span class="lc-face big">${api.face(id)}</span>
+          ${mvp ? `<div class="lc-mvp"><small>⭐ MATCH MVP</small>${face(card(mvp.c.id), mvp.pow, 'tabindex="-1"', "mini")}<span>${esc(card(mvp.c.id).name)} (${mvp.pow}⚔)</span></div>` : ""}
+        </div>
         <h3>Lanterns: ${r.me} to ${r.foe}${r.me === r.foe && r.winner !== "draw" ? " (decided on total power)" : ""}</h3>
-        <p class="muted">Total Power: ${r.ta} vs ${r.tb}</p>
+        <p class="muted">Total Power: ${r.ta} vs ${r.tb} · Cards Played: ${M.m.lanes.reduce((a, l) => a + l.me.length, 0)} · Peak Lane: ${Math.max(0, ...[0, 1, 2].map((i) => laneTotal(M.m, i, "me")))}⚔</p>
         <div class="lc-scores">
           ${r.lanes.map((w, i) => {
             const L = M.m.lanes[i];
@@ -812,8 +1174,11 @@ export function mountCards(host, api, startFoe) {
           }).join("")}
         </div>
         <ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+        ${(() => { const beatN = ppl.filter((pid) => c.wins[pid]).length; return `<div style="max-width:340px;margin:8px auto"><div class="lc-prog"><i style="width:${Math.round((beatN / ppl.length) * 100)}%"></i></div><small class="muted">Lantern Master Progress: ${beatN}/${ppl.length} residents</small></div>`; })()}
         <div class="lc-acts">
           ${gauntlet ? `<button class="btn btn-accent" type="button" data-a="gauntletNext">Next Gauntlet Stage (${gauntlet.stage + 1}/3) →</button>` : `<button class="btn btn-accent" type="button" data-a="again">Rematch</button>`}
+          ${!gauntlet && r.winner === "me" && ppl.some((pid) => !c.wins[pid]) ? `<button class="btn" type="button" data-a="nextFoe">Next Challenger →</button>` : ""}
+          <button class="btn" type="button" data-a="copyRes">📋 Copy Result</button>
           <button class="btn" type="button" data-a="deck">Edit Deck</button>
           <button class="btn" type="button" data-a="hub">All Residents</button>
         </div>
@@ -822,12 +1187,89 @@ export function mountCards(host, api, startFoe) {
     lastFoe = id;
   }
 
+  function codex() {
+    const all = [...COMMONS, ...SIGNATURES, ...EXTRA_CARDS];
+    const ownedCount = all.filter((d) => c.own[d.id] > 0).length;
+    host.innerHTML = `
+      ${top(`Compendium (${ownedCount}/${all.length} Cards)`)}
+      <div class="lc-scroll">
+        <div class="lc-chips" style="margin-bottom:12px">
+          <button type="button" class="lc-chip${codexTab === "cards" ? " on" : ""}" data-a="codexTab" data-v="cards">🃏 All Cards (${all.length})</button>
+          <button type="button" class="lc-chip${codexTab === "lanterns" ? " on" : ""}" data-a="codexTab" data-v="lanterns">🏮 All Lanterns (${LANTERNS.length - 1})</button>
+          <button type="button" class="lc-chip${codexTab === "milestones" ? " on" : ""}" data-a="codexTab" data-v="milestones">🏅 Milestones</button>
+        </div>
+        ${codexTab === "cards" ? `
+          <div class="lc-chips" style="margin-bottom:10px">
+            ${[["all", "All"], ["owned", "Owned"], ["missing", "Missing"], ["foil", "Gilded"]].map(([k, l]) =>
+              `<button type="button" class="lc-chip${codexFilter === k ? " on" : ""}" data-a="codexF" data-v="${k}">${l}</button>`
+            ).join("")}
+          </div>
+          <div class="lc-deck-grid">
+            ${all.filter((d) => {
+              const have = c.own[d.id] || 0;
+              if (codexFilter === "owned" && !have) return false;
+              if (codexFilter === "missing" && have) return false;
+              if (codexFilter === "foil" && !c.foil[d.id]) return false;
+              return true;
+            }).map((d) => {
+              const have = c.own[d.id] || 0;
+              const npcId = CARD_NPC[d.id];
+              const meta = fxMeta(d);
+              return `<div class="lc-dcard${have ? " in" : " locked"}">
+                ${have ? face(d, d.power, 'tabindex="-1"', "mini") : `<div class="lc-card mini lc-locked-card"><span class="lc-art"><em>?</em></span></div>`}
+                <div class="lc-dcard-body">
+                  <div class="lc-dcard-hd"><strong>${have ? esc(d.name) : "???"}</strong><span class="lc-tag lc-t-${meta.tone}">${meta.tag}</span></div>
+                  <small>${have ? esc(d.text || "Pure power, no special effect.") : npcId ? `Beat ${esc(nameOf(npcId))} to unlock` : "Found in Lantern Packs"}</small>
+                  <div class="lc-dcard-foot">
+                    <small class="muted">${have ? `Owned: ${have}/2 · ${d.cost}⚡ / ${d.power}⚔${c.usedCounts[d.id] ? ` · ${c.usedCounts[d.id]}×` : ""}` : `Cost ${d.cost}⚡ · ${d.kind}`}</small>
+                    ${have && (c.usedCounts[d.id] || 0) >= 10 ? `<span class="lc-tag lc-t-gold">⭐ Veteran</span>` : ""}
+                    ${have ? (c.foil[d.id] ? `<span class="lc-foil-badge">✨ Gilded</span>` : `<button type="button" class="btn lc-sm" data-a="gild" data-v="${d.id}" ${api.mon() >= FOIL_COST ? "" : "disabled"}>✨ Gild (${FOIL_COST})</button>`) : ""}
+                  </div>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>` : codexTab === "lanterns" ? `
+          <div class="lc-deck-grid">
+            ${LANTERNS.slice(1).map((l) => `<div class="lc-dcard in">
+              <div class="lc-card mini"><span class="lc-art"><em>🏮</em></span></div>
+              <div class="lc-dcard-body">
+                <strong>${esc(l[1])}</strong>
+                <small>${esc(l[2])}</small>
+              </div>
+            </div>`).join("")}
+          </div>` : `
+          <section class="lc-hero" style="margin-bottom:12px">
+            <div class="lc-hero-stats" style="margin:0">
+              <span class="lc-pill">🔥 Best Streak: ${c.bestStreak || 0}</span>
+              <span class="lc-pill">✨ Gilded: ${Object.keys(c.foil).length}</span>
+              <span class="lc-pill">🧩 Puzzles: ${PUZZLES.filter((p) => c.puzzles[p.id]).length}/${PUZZLES.length}</span>
+              <span class="lc-pill">⚔️ Matches: ${c.won}/${c.played}</span>
+            </div>
+          </section>
+          <div class="lc-deck-grid">
+            ${[
+              ["first_win", "First Victory", "Win your first match", "+25 mon"],
+              ["streak_5", "5-Win Streak", "Reach a 5-win streak", "+60 mon"],
+              ["gild_1", "First Gilded Card", "Gild any owned card", "+30 mon"],
+              ["collect_30", "30 Unique Cards", "Collect 30 different cards", "+75 mon"],
+              ["puzzle_all", "Puzzle Master", "Solve all 5 Lantern Puzzles", "+100 mon"],
+            ].map(([k, title, desc, rew]) => `<div class="lc-dcard${c.milestones[k] ? " in" : ""}">
+              <div class="lc-card mini"><span class="lc-art"><em>${c.milestones[k] ? "🏅" : "🔒"}</em></span></div>
+              <div class="lc-dcard-body">
+                <div class="lc-dcard-hd"><strong>${title}</strong><span class="lc-tag ${c.milestones[k] ? "lc-t-jade" : "lc-t-gold"}">${c.milestones[k] ? "Done" : rew}</span></div>
+                <small>${desc}</small>
+              </div>
+            </div>`).join("")}
+          </div>`}
+      </div>`;
+  }
+
   const go = (v) => {
     clearTimeout(timer);
     match = null;
     view = v;
     pack = v === "packs" ? pack : null;
-    ({ hub, deck, packs }[v])();
+    ({ hub, deck, packs, codex }[v])();
     host.scrollTop = 0;
   };
 
@@ -862,9 +1304,28 @@ export function mountCards(host, api, startFoe) {
     const a = b.dataset.a;
     const v = b.dataset.v;
     if (a === "leave") return api.leave();
-    if (a === "hub" || a === "deck" || a === "packs") return go(a);
+    if (a === "hub" || a === "deck" || a === "packs" || a === "codex") return go(a);
+    if (a === "puzzles") { clearTimeout(timer); match = null; view = "puzzles"; return puzzlesScreen(); }
+    if (a === "puzzlePlay") return startPuzzle(+v);
+    if (a === "codexTab") { codexTab = v; return codex(); }
+    if (a === "codexF") { codexFilter = v; return codex(); }
+    if (a === "quickDuel") {
+      const ppl = SIGNATURES.map((d) => CARD_NPC[d.id]);
+      const pool = ppl.filter((id) => !c.wins[id]);
+      const bonusPool = ppl.filter((id) => !c.day.ids[id]);
+      const pickFrom = pool.length ? pool : bonusPool.length ? bonusPool : ppl;
+      gauntlet = null;
+      return start(pickFrom[Math.floor(Math.random() * pickFrom.length)]);
+    }
+    if (a === "renameDeck") {
+      const nm = prompt("Rename deck slot:", c.decks[c.activeDeck].name);
+      if (nm && nm.trim()) { c.decks[c.activeDeck].name = nm.trim().slice(0, 20); api.save(); deck(); }
+      return;
+    }
     if (a === "guide") { showGuide = !showGuide; return hub(); }
     if (a === "hfilter") { hubFilter = v; return hub(); }
+    if (a === "resetHub") { hubSearch = ""; hubFilter = "all"; return hub(); }
+    if (a === "hsort") { hubSort = hubSort === "tier" ? "az" : "tier"; return hub(); }
     if (a === "dfilter") { deckFilter = v; return deck(); }
     if (a === "dcost") { deckCost = v; return deck(); }
     if (a === "slot") {
@@ -874,6 +1335,27 @@ export function mountCards(host, api, startFoe) {
       return deck();
     }
     if (a === "clearDeck") { c.deck = []; syncActiveDeck(); return deck(); }
+    if (a === "cloneDeck") {
+      const nextSlot = (c.activeDeck + 1) % c.decks.length;
+      c.decks[nextSlot].cards = [...c.deck];
+      c.activeDeck = nextSlot;
+      c.deck = [...c.decks[nextSlot].cards];
+      api.save();
+      api.ping("choice");
+      return deck();
+    }
+    if (a === "fillDeck") {
+      const owned = [...COMMONS, ...SIGNATURES, ...EXTRA_CARDS].flatMap((d) => Array(Math.min(2, c.own[d.id] || 0)).fill(d));
+      const suggested = autoDeck(owned, "balanced");
+      for (const id of suggested) {
+        if (c.deck.length >= DECK) break;
+        const max = Math.min(2, c.own[id] || 0);
+        if (c.deck.filter((x) => x === id).length < max) c.deck.push(id);
+      }
+      syncActiveDeck();
+      api.ping("choice");
+      return deck();
+    }
     if (a === "expDeck") {
       const code = "LC1:" + btoa(JSON.stringify(c.deck));
       navigator.clipboard?.writeText(code).catch(() => {});
@@ -905,12 +1387,69 @@ export function mountCards(host, api, startFoe) {
     if (a === "pickBoon") { if (gauntlet) { gauntlet.boon = v; api.ping("choice"); gauntletScreen(); } return; }
     if (a === "gauntletFight") { if (gauntlet) return start(gauntlet.foes[gauntlet.stage], { boon: gauntlet.boon }); return; }
     if (a === "gauntletNext") return gauntletScreen();
+    if (a === "draftOpen") return startDraft();
+    if (a === "draftPick") {
+      if (draft && draft.picks.length < DECK) {
+        draft.picks.push(v);
+        draft.choices = rollDraftChoices(draft.picks);
+        api.ping("blip");
+        draftScreen();
+      }
+      return;
+    }
+    if (a === "draftFight") {
+      if (draft && draft.picks.length === DECK) {
+        gauntlet = null;
+        return start(draft.foe, { customDeck: draft.picks });
+      }
+      return;
+    }
+    if (a === "gild") {
+      if ((c.own[v] || 0) > 0 && !c.foil[v] && api.mon() >= FOIL_COST) {
+        api.addMon(-FOIL_COST);
+        c.foil[v] = 1;
+        api.save();
+        api.ping("done");
+        codex();
+      }
+      return;
+    }
+    if (a === "speed") { c.fastReveal = !c.fastReveal; api.save(); return board(); }
+    if (a === "testDeck") {
+      if (!isDeckValid()) return;
+      const ppl = SIGNATURES.map((d) => CARD_NPC[d.id]);
+      gauntlet = null;
+      return start(ppl[Math.floor(Math.random() * ppl.length)]);
+    }
+    if (a === "peekDeck") { if (match) { match.showDeck = !match.showDeck; board(); } return; }
+    if (a === "closeDeck") { if (match) { match.showDeck = false; board(); } return; }
     if (a === "duel") { gauntlet = null; return start(v); }
     if (a === "again") { gauntlet = null; return lastFoe && start(lastFoe); }
+    if (a === "nextFoe") {
+      const ppl = SIGNATURES.map((d) => CARD_NPC[d.id]);
+      const next = ppl.find((pid) => !c.wins[pid]);
+      if (next) { gauntlet = null; return start(next); }
+      return go("hub");
+    }
+    if (a === "copyRes") {
+      if (lastShare) {
+        navigator.clipboard?.writeText(lastShare).catch(() => {});
+        b.textContent = "✓ Copied!";
+        api.ping("blip");
+      }
+      return;
+    }
     if (a === "buy") return buy(v);
     if (a === "flip") { if (pack?.[+v]) { pack[+v].flipped = true; api.ping("blip"); packs(); } return; }
     if (a === "flipAll") { if (pack) { pack.forEach((p) => (p.flipped = true)); api.ping("choice"); packs(); } return; }
     if (a === "auto") return auto(v);
+    if (a === "randDeck") {
+      const pool = [...COMMONS, ...SIGNATURES, ...EXTRA_CARDS].flatMap((d) => Array(Math.min(2, c.own[d.id] || 0)).fill(d.id));
+      c.deck = pool.sort(() => Math.random() - 0.5).slice(0, DECK);
+      syncActiveDeck();
+      api.ping("choice");
+      return deck();
+    }
     if (a === "add") { if (c.deck.length < DECK) c.deck.push(v); syncActiveDeck(); return deck(); }
     if (a === "rem") { const i = c.deck.indexOf(v); if (i >= 0) c.deck.splice(i, 1); syncActiveDeck(); return deck(); }
     if (a === "remIdx") { c.deck.splice(+v, 1); syncActiveDeck(); return deck(); }
@@ -922,6 +1461,11 @@ export function mountCards(host, api, startFoe) {
       e.stopPropagation();
       const q = match.m.queue.find((x) => x.c.u === +v);
       if (q) { unqueue(match.m, q.c); api.ping("blip"); board(); }
+      return;
+    }
+    if (a === "unqLast") {
+      const last = match.m.queue.filter((x) => x.s === "me").pop();
+      if (last) { unqueue(match.m, last.c); api.ping("blip"); board(); }
       return;
     }
     if (a === "unqAll") {
@@ -942,6 +1486,7 @@ export function mountCards(host, api, startFoe) {
       if (match.m.stakes === 1 && api.mon() >= ANTE_COST) {
         api.addMon(-ANTE_COST);
         match.m.stakes = 2;
+        match.quip = pickQuip("raise");
         match.note = `Stakes raised ×2! (${ANTE_COST} mon ante placed)`;
         match.log.push(`R${match.m.round}: You raised the stakes to ×2.`);
         api.ping("done");
@@ -1019,6 +1564,18 @@ export function mountCards(host, api, startFoe) {
     } else if (k === "l") {
       e.preventDefault();
       match.showLog = !match.showLog;
+      board();
+    } else if (k === "m" && match.m.round === 1 && !match.m.mulliganed && !match.m.queue.some((q) => q.s === "me")) {
+      e.preventDefault();
+      if (mulligan(match.m)) { match.sel = null; match.note = "Opening hand redrawn!"; api.ping("choice"); board(); }
+    } else if (k === "r" && match.m.stakes === 1 && api.mon() >= ANTE_COST) {
+      e.preventDefault();
+      api.addMon(-ANTE_COST);
+      match.m.stakes = 2;
+      match.quip = pickQuip("raise");
+      match.note = `Stakes raised ×2! (${ANTE_COST} mon ante placed)`;
+      match.log.push(`R${match.m.round}: You raised the stakes to ×2.`);
+      api.ping("done");
       board();
     } else if (k === " " || k === "enter") {
       if (e.target.closest?.("[data-a]:not([data-a=end])")) return;

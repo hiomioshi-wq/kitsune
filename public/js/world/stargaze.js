@@ -20,7 +20,7 @@ export function createStargaze(o) {
   let curIdx = 0;
   let step = 0;
 
-  async function open(idx = curIdx) {
+  async function open(idx = curIdx, focus = "") {
     curIdx = (idx + CONSTELLATIONS.length) % CONSTELLATIONS.length;
     const c = CONSTELLATIONS[curIdx];
     const aligned = !!st.done[c.id];
@@ -35,17 +35,21 @@ export function createStargaze(o) {
     const foxLit = coop.total >= 50;
 
     panel(`Starlight Observatory · ${count}/${CONSTELLATIONS.length}`, `
-      <p class="muted">Click the numbered stars in order (1 → ${c.pts.length}) to align <strong>${esc(c.name)}</strong>. Earns <strong>+${c.mon} mon</strong>, <strong>+${c.motes} Astral Motes</strong>, and <strong>+25 Renown</strong>!</p>
+      <p class="muted">Select the numbered stars in order (1 → ${c.pts.length}) to align <strong>${esc(c.name)}</strong>. Earns <strong>+${c.mon} mon</strong>, <strong>+${c.motes} Astral Motes</strong>, and <strong>+25 Renown</strong>!</p>
       <div class="se-good" style="margin-bottom:10px">
         <span><strong>🦊 Giant Fox Constellation (Lantern Night Co-op${isLanternNight ? " · TONIGHT!" : ""})</strong><small>Shared Lanterns this month: <b>${coop.total}/50</b> ${foxLit ? "· Giant Fox Lit! ✨" : ""}</small></span>
         <button type="button" class="btn btn-sm btn-accent" id="sg-coop" ${s.mon < 15 ? "disabled" : ""}>Light Lantern (15)</button>
       </div>
-      <canvas id="sg-cv" width="500" height="270" style="width:100%;max-width:520px;border-radius:12px;border:2px solid #7fd0ff;background:#070b20;cursor:pointer"></canvas>
+      <canvas id="sg-cv" aria-hidden="true" width="500" height="270" style="width:100%;max-width:520px;border-radius:12px;border:2px solid #7fd0ff;background:#070b20;cursor:pointer"></canvas>
       <div class="px-row" style="margin-top:10px">
-        <button type="button" class="btn" id="sg-pv">◀ Prev</button>
-        <strong>${esc(c.name)} ${aligned ? "✓" : `(${step}/${c.pts.length})`}</strong>
-        <button type="button" class="btn" id="sg-nx">Next ▶</button>
+        <button type="button" class="btn" id="sg-pv">Previous constellation</button>
+        <strong id="sg-heading" tabindex="-1" ${focus === "heading" ? "data-refocus" : ""}>${esc(c.name)}${aligned ? ", aligned" : ""}</strong>
+        <button type="button" class="btn" id="sg-nx">Next constellation</button>
       </div>
+      <p id="sg-progress" role="status" aria-atomic="true">${aligned ? "All stars connected." : `${step} of ${c.pts.length} stars connected. Select star ${step + 1}.`}</p>
+      ${aligned ? "" : `<div class="chips" role="group" aria-label="Connect stars">
+        ${c.pts.map((_, i) => `<button type="button" class="btn" data-star="${i}" aria-disabled="${i < step}">Star ${i + 1}</button>`).join("")}
+      </div>`}
     `, (e) => {
       const coopBtn = e.querySelector("#sg-coop");
       if (coopBtn) coopBtn.onclick = async () => {
@@ -67,8 +71,11 @@ export function createStargaze(o) {
       };
       const cv = e.querySelector("#sg-cv");
       const g = cv.getContext("2d");
+      const progress = e.querySelector("#sg-progress");
+      const stars = [...e.querySelectorAll("[data-star]")];
 
       const draw = () => {
+        if (!g) return;
         g.fillStyle = "#070b20";
         g.fillRect(0, 0, 500, 270);
         g.fillStyle = "#fff";
@@ -107,38 +114,50 @@ export function createStargaze(o) {
 
       draw();
 
-      cv.onclick = (ev) => {
-        if (aligned) return;
-        const r = cv.getBoundingClientRect();
-        const mx = ((ev.clientX - r.left) * 500) / r.width;
-        const my = ((ev.clientY - r.top) * 270) / r.height;
-        const [tx, ty] = c.pts[step];
-        if (Math.hypot(mx - tx, my - ty) < 26) {
-          step++;
-          ping("choice");
-          if (step >= c.pts.length) {
-            st.done[c.id] = today();
-            s.mon += c.mon;
-            s.nexus ||= {};
-            s.nexus.motes = (s.nexus.motes || 0) + c.motes;
-            addRenown?.(25);
-            ping("done");
-            toast(`Aligned ${c.name}! +${c.mon} mon & +${c.motes} Astral Motes!`);
-            save(); hud();
-            step = 0;
-            open(curIdx);
-            return;
-          }
-          draw();
-        } else {
+      const connect = (index, keyboard = false) => {
+        if (st.done[c.id]) return;
+        if (index !== step) {
+          progress.textContent = `Select star ${step + 1} next. ${step} of ${c.pts.length} connected.`;
           ping("blip");
+          return;
         }
+        step++;
+        ping("choice");
+        if (step === c.pts.length) {
+          st.done[c.id] = today();
+          s.mon += c.mon;
+          s.nexus ||= {};
+          s.nexus.motes = (s.nexus.motes || 0) + c.motes;
+          addRenown?.(25);
+          ping("done");
+          toast(`Aligned ${c.name}! +${c.mon} mon & +${c.motes} Astral Motes!`);
+          save(); hud();
+          step = 0;
+          open(curIdx, "heading");
+          return;
+        }
+        stars[index]?.setAttribute("aria-disabled", "true");
+        progress.textContent = `${step} of ${c.pts.length} stars connected. Select star ${step + 1}.`;
+        if (keyboard) stars[step]?.focus({ preventScroll: true });
+        draw();
+      };
+      stars.forEach((button, index) => {
+        button.onclick = () => { if (index >= step) connect(index, true); };
+      });
+      cv.onclick = (event) => {
+        if (st.done[c.id]) return;
+        const bounds = cv.getBoundingClientRect();
+        const x = ((event.clientX - bounds.left) * 500) / bounds.width;
+        const y = ((event.clientY - bounds.top) * 270) / bounds.height;
+        const [targetX, targetY] = c.pts[step];
+        if (Math.hypot(x - targetX, y - targetY) < 26) connect(step);
+        else ping("blip");
       };
 
-      e.querySelector("#sg-pv").onclick = () => { step = 0; open(curIdx - 1); };
-      e.querySelector("#sg-nx").onclick = () => { step = 0; open(curIdx + 1); };
+      e.querySelector("#sg-pv").onclick = () => { step = 0; open(curIdx - 1, "heading"); };
+      e.querySelector("#sg-nx").onclick = () => { step = 0; open(curIdx + 1, "heading"); };
     });
   }
 
-  return { open, state: st };
+  return { open: () => open(), state: st };
 }

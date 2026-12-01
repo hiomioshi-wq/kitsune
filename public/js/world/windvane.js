@@ -1,7 +1,8 @@
 // Skyward Windvane Loft: align 3 windmill sails to incoming gusts + daily breeze check.
 import { esc, today } from "../util.js";
+import { settings } from "../store.js";
 
-const DIRS = ["N", "E", "S", "W"];
+const DIRS = ["North", "East", "South", "West"];
 const TRIMS = ["Low", "Mid", "High"];
 
 function makeDuetBeats(seed) {
@@ -47,33 +48,34 @@ export function createWindvane(o) {
       const matched = !duet.over && duet.p1 === beat.dir && duet.p2 === beat.trim;
       const shareUrl = `${location.origin}${location.pathname}#world?duet=${encodeURIComponent(duet.seed)}`;
       body = `
+        <div id="wv-duet-board" data-local-shortcuts>
         <p class="muted"><strong>Lantern Weather Vane Duet</strong> · Seed: <b>${esc(duet.seed)}</b> · Beat <b>${Math.min(duet.step + 1, duet.beats.length)}/${duet.beats.length}</b></p>
-        <p class="muted">P1 steers Heading (<b>A / D</b> or buttons) · P2 trims Sails (<b>J / L</b> or buttons). Match both to the wind rhythm!</p>
+        <p class="muted">Match the heading and sail trim to the target. ${settings.a11y.shortcuts === false ? "" : "Use A and D to steer and J and L to trim while a duet control has focus."}</p>
         <div class="se-mkt" style="margin:10px 0">
           <div class="se-good">
-            <span><strong>Target Wind Rhythm</strong><small>Heading: <b>${DIRS[beat.dir]}</b> · Sail Trim: <b>${TRIMS[beat.trim]}</b></small></span>
+            <span id="wv-target"><strong>Target Wind Rhythm</strong><small>Heading: <b>${DIRS[beat.dir]}</b> · Sail Trim: <b>${TRIMS[beat.trim]}</b></small></span>
             <span class="pill ${matched ? "pill-done" : ""}">${duet.over ? "Duet Complete ✓" : matched ? "In Sync!" : "Adjusting..."}</span>
           </div>
           <div class="se-good">
-            <span><strong>Player 1 (Pilot)</strong><small>Steering: <b>${DIRS[duet.p1]}</b></small></span>
+            <span><strong>Player 1 (Pilot)</strong><small id="wv-heading">Steering: <b>${DIRS[duet.p1]}</b></small></span>
             <div class="px-row">
-              <button type="button" class="btn btn-sm" id="wv-p1l">◀ A</button>
-              <button type="button" class="btn btn-sm" id="wv-p1r">D ▶</button>
+              <button type="button" class="btn btn-sm" id="wv-p1l" aria-label="Previous heading" aria-describedby="wv-heading wv-target" ${duet.over ? "disabled" : ""}>◀ A</button>
+              <button type="button" class="btn btn-sm" id="wv-p1r" aria-label="Next heading" aria-describedby="wv-heading wv-target" ${duet.over ? "disabled" : ""}>D ▶</button>
             </div>
           </div>
           <div class="se-good">
-            <span><strong>Player 2 (Sail Trimmer)</strong><small>Trim: <b>${TRIMS[duet.p2]}</b></small></span>
+            <span><strong>Player 2 (Sail Trimmer)</strong><small id="wv-trim">Trim: <b>${TRIMS[duet.p2]}</b></small></span>
             <div class="px-row">
-              <button type="button" class="btn btn-sm" id="wv-p2l">◀ J</button>
-              <button type="button" class="btn btn-sm" id="wv-p2r">L ▶</button>
+              <button type="button" class="btn btn-sm" id="wv-p2l" aria-label="Lower sail trim" aria-describedby="wv-trim wv-target" ${duet.over ? "disabled" : ""}>◀ J</button>
+              <button type="button" class="btn btn-sm" id="wv-p2r" aria-label="Raise sail trim" aria-describedby="wv-trim wv-target" ${duet.over ? "disabled" : ""}>L ▶</button>
             </div>
           </div>
         </div>
         <div class="px-row">
           <button type="button" class="btn btn-sm" id="wv-copy">Copy Duet Link</button>
-          <button type="button" class="btn btn-sm" id="wv-back">Solo Rig</button>
+          <button type="button" class="btn btn-sm" id="wv-back" ${duet.over ? "data-refocus" : ""}>Solo Rig</button>
         </div>
-        <small class="muted" style="display:block;margin-top:6px;word-break:break-all">${esc(shareUrl)}</small>`;
+        <small class="muted" style="display:block;margin-top:6px;word-break:break-all">${esc(shareUrl)}</small></div>`;
     } else if (!rig) {
       body = `
         <p class="muted">Turn the three canvas windmill sails (N, E, S, W) to catch the mountain gusts. Aligning all three pays <strong>55 mon</strong> &amp; <strong>+25 Renown</strong>.</p>
@@ -84,20 +86,20 @@ export function createWindvane(o) {
           <button type="button" class="btn" id="wv-day" ${canCheck ? "" : "disabled"}>${canCheck ? "Daily Breeze Check (+20 mon)" : "Checked Today ✓"}</button>
         </div>
         <div class="px-row">
-          <input type="text" id="wv-seed-in" placeholder="Duet Seed (e.g. K7M2)" maxlength="8" style="max-width:160px">
+          <label for="wv-seed-in">Duet seed</label><input type="text" id="wv-seed-in" placeholder="Duet Seed (e.g. K7M2)" maxlength="8" style="max-width:160px">
           <button type="button" class="btn btn-sm" id="wv-join">Join Seed</button>
         </div>`;
     } else {
       const rows = [0, 1, 2].map((i) => `
         <div class="se-good">
-          <span><strong>🌬️ Sail ${i + 1}: ${DIRS[rig.vanes[i]]}</strong> <small>(Gust: ${DIRS[rig.target[i]]})</small></span>
-          <button type="button" class="btn btn-sm btn-accent" data-wv="${i}" ${rig.over ? "disabled" : ""}>Rotate ↻</button>
+          <span id="wv-sail-${i}"><strong>Sail ${i + 1} faces ${DIRS[rig.vanes[i]]}</strong><small>Target: ${DIRS[rig.target[i]]}. ${rig.vanes[i] === rig.target[i] ? "Aligned." : "Needs rotation."}</small></span>
+          <button type="button" class="btn btn-sm btn-accent" data-wv="${i}" aria-label="Rotate sail ${i + 1}" aria-describedby="wv-sail-${i}" ${rig.over ? "disabled" : ""}>Rotate ↻</button>
         </div>`).join("");
 
       body = `
         <p class="muted">Rotations: <strong>${rig.turns}/10</strong></p>
         <div class="se-mkt" style="margin:10px 0">${rows}</div>
-        ${rig.over ? `<button type="button" class="btn btn-accent" id="wv-go">Catch Next Gust</button>` : ""}`;
+        ${rig.over ? `<button type="button" class="btn btn-accent" id="wv-go" data-refocus>Catch Next Gust</button>` : ""}`;
     }
 
     panel("Skyward Windvane Loft", body, (e) => {
@@ -147,15 +149,18 @@ export function createWindvane(o) {
           toast(`Copied duet link (Seed ${duet.seed})!`);
         };
         e.querySelector("#wv-back").onclick = () => { duet = null; open(); };
-        const onKey = (ev) => {
-          const k = ev.key.toLowerCase();
-          if (k === "a") p1(-1);
-          else if (k === "d") p1(1);
-          else if (k === "j") p2(-1);
-          else if (k === "l") p2(1);
+        e.querySelector("#wv-duet-board").onkeydown = (event) => {
+          if (settings.a11y.shortcuts === false || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+          const action = {
+            a: () => p1(-1), d: () => p1(1),
+            j: () => p2(-1), l: () => p2(1),
+          }[event.key.toLowerCase()];
+          if (!action) return;
+          event.preventDefault();
+          event.stopPropagation();
+          action();
         };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
+        return;
       }
 
       const dayBtn = e.querySelector("#wv-day");

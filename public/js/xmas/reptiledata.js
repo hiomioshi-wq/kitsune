@@ -181,8 +181,13 @@ export function rollReptileId(u = Math.random() * 100) {
 }
 
 export function rollReptilePod(X) {
+  const { id } = rollReptileId();
+  return adoptReptile(X, id);
+}
+
+function adoptReptile(X, id) {
   const s = X.xs();
-  const { id, tier } = rollReptileId();
+  const tier = REPTILE_META[id][2];
   const sp = species(id);
   const meta = REPTILE_META[id];
   if (s.pets[id]) {
@@ -203,6 +208,154 @@ export function rollReptilePod(X) {
   if (!s.active) s.active = id;
   X.save();
   return { dupe: false, id, sp, tier, meta };
+}
+
+export const MORPH_STUDY_COST = 3;
+const studyCatalog = REPTILE_ARRIVALS.filter(({ morph, tier }) => morph && tier !== "chase");
+
+export function morphFieldwork(s, zone, day = today()) {
+  const sc = ensureSanctuary(s);
+  const progress = sc.morphFieldwork?.[zone];
+  const missing = studyCatalog.filter((record) => record.zone === zone && !s.pets[record.row[0]]);
+  const care = sc.habCare?.[zone];
+  const canCollect = !!HABITATS[zone] && care?.day === day && care.mask === 7 && progress?.day !== day;
+  return { notes: progress?.notes || 0, collected: progress?.day === day, canCollect, missing };
+}
+
+export function collectMorphNote(s, zone, day = today()) {
+  const status = morphFieldwork(s, zone, day);
+  if (!status.canCollect) return false;
+  const fieldwork = (s.sanctuary.morphFieldwork ||= {});
+  fieldwork[zone] = { ...fieldwork[zone], day, notes: status.notes + 1 };
+  return true;
+}
+
+export function canEarnMorphSurveyNote(s, zone, id, day = today()) {
+  return MORPH_LAB_IDS.has(id) && !!s.pets[id] && REPTILE_META[id][4] === zone &&
+    s.sanctuary?.morphFieldwork?.[zone]?.surveyDay !== day;
+}
+
+export function recordMorphSurvey(s, zone, id, day = today()) {
+  if (!canEarnMorphSurveyNote(s, zone, id, day)) return false;
+  const fieldwork = (ensureSanctuary(s).morphFieldwork ||= {});
+  const progress = (fieldwork[zone] ||= {});
+  progress.surveyDay = day;
+  progress.notes = (progress.notes || 0) + 1;
+  return true;
+}
+
+export function redeemMorphStudy(X, zone, id) {
+  const s = X.xs();
+  const status = morphFieldwork(s, zone);
+  if (status.notes < MORPH_STUDY_COST || !status.missing.some(({ row }) => row[0] === id)) return null;
+  s.sanctuary.morphFieldwork[zone].notes -= MORPH_STUDY_COST;
+  return adoptReptile(X, id);
+}
+
+export const MORPH_EXHIBITS = [
+  { id: "family", name: "Family resemblance", rule: "Two morphs that share a reptile family.", mon: 30, bells: 12,
+    matches: (a, b) => species(a)[6] === species(b)[6] },
+  { id: "habitats", name: "Across habitats", rule: "Two morphs from different habitats.", mon: 35, bells: 15,
+    matches: (a, b) => REPTILE_META[a][4] !== REPTILE_META[b][4] },
+  { id: "coats", name: "Coat contrast", rule: "Two morphs wearing different variant coats. Both must have a coat equipped.", mon: 55, bells: 22,
+    matches: (a, b, pets) => !!pets[a].variant && !!pets[b].variant && pets[a].variant !== pets[b].variant },
+  { id: "chase", name: "Chase spotlight", rule: "Two morphs, including at least one Chase.", mon: 65, bells: 28,
+    matches: (a, b) => [a, b].some((id) => REPTILE_META[id][2] === "chase") },
+];
+
+const EXHIBIT_AWARDS = [
+  { id: "briefs", name: "Complete every brief", need: MORPH_EXHIBITS.length, mon: 120, bells: 50 },
+  { id: "specimens", name: "Exhibit ten different morphs", need: 10, mon: 170, bells: 65 },
+  { id: "habitats", name: "Exhibit morphs from all four habitats", need: Object.keys(HABITATS).length, mon: 100, bells: 40 },
+];
+
+export function morphExhibitPortfolio(s) {
+  const exhibit = s.sanctuary?.morphExhibit;
+  const briefs = [...new Set([...(exhibit?.briefs || []), exhibit?.brief].filter((id) => MORPH_EXHIBITS.some((brief) => brief.id === id)))];
+  const specimens = [...new Set([...(exhibit?.specimens || []), ...(exhibit?.pair || [])].filter((id) => MORPH_LAB_IDS.has(id)))];
+  const habitats = new Set(specimens.map((id) => REPTILE_META[id][4])).size;
+  const counts = { briefs: briefs.length, specimens: specimens.length, habitats };
+  const awards = EXHIBIT_AWARDS.map((award) => ({ ...award, count: counts[award.id], claimed: !!exhibit?.awards?.[award.id] }));
+  return { briefs, specimens, awards };
+}
+
+export function claimMorphExhibitAward(s, id) {
+  const award = morphExhibitPortfolio(s).awards.find((entry) => entry.id === id);
+  if (!award || award.claimed || award.count < award.need) return null;
+  const exhibit = s.sanctuary.morphExhibit;
+  (exhibit.awards ||= {})[id] = true;
+  s.bells = (s.bells || 0) + award.bells;
+  return award;
+}
+
+export function completeMorphExhibit(s, briefId, pair, day = today()) {
+  const sc = ensureSanctuary(s);
+  if (sc.morphExhibit?.day === day) return null;
+  const brief = MORPH_EXHIBITS.find(({ id }) => id === briefId);
+  const [a, b] = pair;
+  if (!brief || a === b || ![a, b].every((id) => MORPH_LAB_IDS.has(id) && s.pets[id]) ||
+      !brief.matches(a, b, s.pets)) return null;
+
+  const history = morphExhibitPortfolio(s);
+  sc.morphExhibit = {
+    ...sc.morphExhibit, day, brief: brief.id, pair: [a, b], total: (sc.morphExhibit?.total || 0) + 1,
+    briefs: [...new Set([...history.briefs, brief.id])],
+    specimens: [...new Set([...history.specimens, a, b])],
+  };
+  s.bells = (s.bells || 0) + brief.bells;
+  for (const id of [a, b]) s.pets[id].xp = (s.pets[id].xp || 0) + 20;
+  return brief;
+}
+
+export const MORPH_LAB_CATALOG = [
+  ["fwc_hypo", "Hypomelanistic FWC", "Reduced black pigment; warm caramel saddles."],
+  ["fwc_superhypo", "Super Hypo FWC", "Homozygous hypo; bright amber & cream bands."],
+  ["fwc_truehypo", "True Hypo FWC", "Clean translucent scales & ruby-amber eyes."],
+  ["fwc_lavender", "Lavender FWC", "Cool lilac-grey ground with soft violet markings."],
+  ["fwc_patternless", "Patternless Lavender FWC", "Ultra-rare solid lavender shimmer with zero pattern."],
+  ["blackdragon", "Black Dragon (Water Monitor)", "Melanistic obsidian scales across every crest."],
+  ["bluepitviper", "Blue Island Pit Viper", "Cyan-blue Komodo island morph with gold iris."],
+  ["pr_chase_violet_viper", "Violet Glass Viper", "Violet scales with a pale lilac belly."],
+  ...REPTILE_ARRIVALS.filter(({ morph }) => morph).map(({ row: [id, name, , , , , , , note] }) => [id, name, note]),
+  ["eyelashviper", "Golden Eyelash Viper", "Oropel sunlit yellow phase with horned scales."],
+];
+const MORPH_LAB_IDS = new Set(MORPH_LAB_CATALOG.map(([id]) => id));
+
+export function dailyMorphQuiz(day = today()) {
+  let seed = 2166136261;
+  for (const char of day) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+  const shuffle = (items) => {
+    const order = items.slice();
+    for (let i = order.length - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const j = seed % (i + 1);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  };
+  return shuffle(MORPH_LAB_CATALOG).slice(0, 3).map(([id, , note]) => {
+    const zone = REPTILE_META[id][4];
+    const peers = MORPH_LAB_CATALOG.filter(([candidate]) => candidate !== id && REPTILE_META[candidate][4] === zone);
+    const others = MORPH_LAB_CATALOG.filter(([candidate]) => REPTILE_META[candidate][4] !== zone);
+    const decoys = [...shuffle(peers), ...shuffle(others)].slice(0, 3);
+    return { id, zone, note, choices: shuffle([[id], ...decoys]).map(([candidate]) => candidate) };
+  });
+}
+
+export function finishMorphQuiz(s, answers, day = today()) {
+  const sc = ensureSanctuary(s);
+  if (sc.morphQuiz?.day === day) return null;
+  const quiz = dailyMorphQuiz(day);
+  if (answers.length !== quiz.length || !quiz.every((q, i) => q.choices.includes(answers[i]))) return null;
+  const score = quiz.filter((q, i) => q.id === answers[i]).length;
+  const mon = [0, 12, 25, 45][score], bells = [0, 5, 10, 20][score];
+  sc.morphQuiz = {
+    day, score, answers: [...answers],
+    attempts: (sc.morphQuiz?.attempts || 0) + 1,
+    perfect: (sc.morphQuiz?.perfect || 0) + Number(score === quiz.length),
+  };
+  s.bells = (s.bells || 0) + bells;
+  return { score, mon, bells };
 }
 
 const FWC_SIG = {

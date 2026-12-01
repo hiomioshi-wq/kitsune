@@ -365,7 +365,7 @@ export async function render(view, _n, params = []) {
     panelEl.innerHTML = `<header><h2 id="wd-panel-title">${esc(title)}</h2><button class="btn" type="button" id="wd-x">Close <kbd>Esc</kbd></button></header><div class="wd-pbody">${html}</div>`;
     $("#wd-x", panelEl).onclick = closePanel; bind?.(panelEl);
     // An activity can mark where the next move is with data-refocus.
-    const back = (again && $(".wd-pbody [data-refocus]:not(:disabled)", panelEl)) || (mark ? $(`.wd-pbody ${mark}`, panelEl) : null);
+    const back = $(".wd-pbody [data-refocus]:not(:disabled)", panelEl) || (mark ? $(`.wd-pbody ${mark}`, panelEl) : null);
     (back && !back.disabled ? back : $("#wd-x", panelEl)).focus({ preventScroll: true });
     if (top) $(".wd-pbody", panelEl).scrollTop = top;
   }
@@ -882,6 +882,9 @@ export async function render(view, _n, params = []) {
       }
       return;
     }
+    // Let focused puzzle controls receive arrows and their own optional shortcuts.
+    if (!panelEl.hidden && panelEl.contains(e.target) &&
+      (k.startsWith("Arrow") || ["a", "d", "j", "l"].includes(k) && e.target.closest("[data-local-shortcuts]"))) return;
     if (e.target.closest?.("input,textarea,select,[contenteditable]")) return;
     if ((k === " " || k === "Enter") && e.target.closest?.("button, a[href], summary")) return;
     if (k !== " " && k.length === 1 && settings.a11y.shortcuts === false) return;
@@ -959,9 +962,24 @@ export async function render(view, _n, params = []) {
       const label = [REGS[rk]?.[0] || rk, target?.label].filter(Boolean).join(". ");
       if (worldStatus.textContent !== label) worldStatus.textContent = label;
     }
-    for (const p of sparks) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 110 * dt; p.life -= dt * 1.1; } sparks = sparks.filter((p) => p.life > 0);
-    if (fireworks > 0 && !calm() && settings.world?.worldEffects !== "off") { fireworks -= dt; if (Math.random() < dt * (settings.world?.worldEffects === "reduced" ? 1 : 3)) burst({ x: s.x + (Math.random() - .5) * cw / zoom, y: s.y - Math.random() * ch / zoom / 2 + 20 }, settings.world?.worldEffects === "reduced" ? 12 : 42); }
-    if (settings.world?.worldWeather === false) { if (weather.length) weather = []; } else if (!calm()) { const rw = realWeather(), kind = rw === "snow" ? "snow" : rw === "rain" ? "rain" : rw === "clear" || rw === "cloudy" || rw === "fog" ? "" : winter || reg === "peaks" || reg === "whiteback" ? "snow" : reg === "lake" || reg === "market" || reg === "mire" ? "rain" : ""; if (kind && weather.length < (settings.world?.worldEffects === "reduced" ? 24 : settings.world?.worldEffects === "off" ? 0 : 90)) weather.push({ x: Math.random() * cw, y: -10, s: kind === "snow" ? 40 + Math.random() * 50 : 480 + Math.random() * 200, k: kind, p: Math.random() * 6 }); for (const w of weather) { w.y += w.s * dt; if (w.k === "snow") w.x += Math.sin(now / 700 + w.p) * .5; else w.x -= 60 * dt; } weather = weather.filter((w) => w.y < ch + 10 && (w.k === (kind || "none") || w.y < ch)); }
+    const effects = settings.world?.worldEffects || "full";
+    if (effects === "off") {
+      sparks = [];
+      weather = [];
+      fireworks = 0;
+    } else {
+      for (const p of sparks) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 110 * dt; p.life -= dt * 1.1; }
+      sparks = sparks.filter((p) => p.life > 0);
+      if (fireworks > 0 && !calm()) {
+        fireworks -= dt;
+        const rate = effects === "reduced" ? 1 : 3;
+        const count = effects === "reduced" ? 12 : 42;
+        if (Math.random() < dt * rate) burst({ x: s.x + (Math.random() - .5) * cw / zoom, y: s.y - Math.random() * ch / zoom / 2 + 20 }, count);
+      }
+      if (settings.world?.worldWeather === false) {
+        weather = [];
+      } else if (!calm()) { const rw = realWeather(), kind = rw === "snow" ? "snow" : rw === "rain" ? "rain" : rw === "clear" || rw === "cloudy" || rw === "fog" ? "" : winter || reg === "peaks" || reg === "whiteback" ? "snow" : reg === "lake" || reg === "market" || reg === "mire" ? "rain" : ""; if (kind && weather.length < (effects === "reduced" ? 24 : 90)) weather.push({ x: Math.random() * cw, y: -10, s: kind === "snow" ? 40 + Math.random() * 50 : 480 + Math.random() * 200, k: kind, p: Math.random() * 6 }); for (const w of weather) { w.y += w.s * dt; if (w.k === "snow") w.x += Math.sin(now / 700 + w.p) * .5; else w.x -= 60 * dt; } weather = weather.filter((w) => w.y < ch + 10 && (w.k === (kind || "none") || w.y < ch)); }
+    }
     if ((saveT += dt) > 6) { saveT = 0; save(); }
   }
   const groundFor = (v, x, y) => { const far = x >= 120 || y >= 90; if (v === TILE.tree) return tiles[far && regionAt(x, y) === "mire" ? TILE.marsh : TILE.grass]; if (v === TILE.pine) return tiles[TILE.snow]; if (v === TILE.rock) { if (!far) return tiles[TILE.snow]; const r = regionAt(x, y); return tiles[r === "caldera" ? TILE.ash : r === "dunes" ? TILE.dune : TILE.snow]; } return tiles[v]; };

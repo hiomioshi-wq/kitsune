@@ -147,7 +147,7 @@ export async function render(view) {
               <div class="fd-alert-top"><strong>${esc(a.title)}</strong><small>${esc(a.ruleName)}</small></div>
               <span class="fd-evidence">${esc(a.evidence)}</span>
             </a>`).join("")}
-            ${spaces.length ? `<div class="chips">${spaces.map((sp) => `<a class="chip" href="#feeds">${esc(sp.icon || "✦")} ${esc(sp.name)}</a>`).join("")}<button type="button" class="chip" id="home-bf-btn">✦ Private Briefing</button></div>` : ""}
+            ${spaces.length ? `<div class="chips">${spaces.map((sp) => `<a class="chip" href="#feeds/sp/${encodeURIComponent(sp.id)}">${esc(sp.icon || "✦")} ${esc(sp.name)}</a>`).join("")}<button type="button" class="chip" id="home-bf-btn">✦ Private Briefing</button></div>` : ""}
           </div>`;
         $("#home-bf-btn", box)?.addEventListener("click", () => A.openBriefingModal(subs, items, read, null, () => { location.hash = "feeds"; }));
       }).catch(() => {});

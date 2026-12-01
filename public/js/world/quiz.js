@@ -97,7 +97,7 @@ export function createQuiz(o) {
     const canQuiz = (st.quizN || 0) < 5;
     if (!round) {
       panel("Lantern Quiz Hall", `
-        <p class="muted">Answer 5 rapid-fire questions about Kitsune World and Originals lore. Each correct answer pays <strong>15 mon</strong> and <strong>+8 Renown</strong> (up to 5 rounds/day).</p>
+        <p class="muted">Answer 5 questions at your own pace about Kitsune World and Originals lore. Each correct answer pays <strong>15 mon</strong> and <strong>+8 Renown</strong> (up to 5 rounds/day).</p>
         <p>Games played: <strong>${st.plays}</strong> · Best score: <strong>${st.best}/5</strong> · Perfect rounds: <strong>${st.perfects}</strong> · Today: <strong>${st.quizN}/5</strong></p>
         <button type="button" class="btn btn-accent" id="qz-start" ${canQuiz ? "" : "disabled"}>${canQuiz ? "Start 5-Question Quiz" : "Quiz Hall Closed Today"}</button>
       `, (e) => {
@@ -116,7 +116,7 @@ export function createQuiz(o) {
       if (sc === 5) st.perfects++;
       s.mon += pay;
       addRenown?.(sc * 8 + (sc === 5 ? 25 : 0));
-      if (sc === 5 && !s.hats.includes("scholarhat")) {
+      if (sc === 5 && !s.hats?.includes("scholarhat")) {
         giveHat?.("scholarhat");
         toast(`5/5 Perfect! +${pay} mon and the Scholar's Mortarboard!`);
       } else if (pay > 0) {
@@ -128,13 +128,13 @@ export function createQuiz(o) {
       round = null;
 
       panel("Quiz Results", `
-        <h3>You scored ${finalScore} out of 5!</h3>
+        <h3 tabindex="-1" data-refocus>You scored ${finalScore} out of 5!</h3>
         <p class="muted">Earned <strong>+${pay} mon</strong>${bonus ? " (includes +50 mon Perfect Bonus!)" : ""}.</p>
         <div class="px-row">
-          <button type="button" class="btn btn-accent" id="qz-again">Play Again</button>
+          <button type="button" class="btn btn-accent" id="qz-again" ${st.quizN >= 5 ? "disabled" : ""}>${st.quizN >= 5 ? "Daily limit reached" : "Play Again"}</button>
         </div>
       `, (e) => {
-        e.querySelector("#qz-again").onclick = startRound;
+        e.querySelector("#qz-again").onclick = () => { if (st.quizN < 5) startRound(); };
       });
       return;
     }
@@ -150,9 +150,10 @@ export function createQuiz(o) {
 
     panel(`Lantern Quiz · Question ${round.idx + 1}/5`, `
       <p class="muted" style="margin:0 0 8px">Current score: <strong>${round.score}</strong></p>
-      <h3 style="margin:0 0 12px">${esc(prompt)}</h3>
-      <div style="display:flex;flex-direction:column;gap:8px">${btns}</div>
-      ${round.picked !== null ? `<div class="px-row" style="margin-top:12px"><button type="button" class="btn btn-accent" id="qz-next">${round.idx === 4 ? "Finish Quiz" : "Next Question"}</button></div>` : ""}
+      <h3 id="qz-question" tabindex="-1" ${round.picked === null ? "data-refocus" : ""} style="margin:0 0 12px">${esc(prompt)}</h3>
+      ${round.picked !== null ? `<p id="qz-feedback">${round.picked === ans ? "Correct." : `You chose ${esc(opts[round.picked])}. The correct answer is ${esc(opts[ans])}.`}</p>` : ""}
+      <div role="group" aria-labelledby="qz-question" style="display:flex;flex-direction:column;gap:8px">${btns}</div>
+      ${round.picked !== null ? `<div class="px-row" style="margin-top:12px"><button type="button" class="btn btn-accent" id="qz-next" data-refocus aria-describedby="qz-feedback">${round.idx === 4 ? "Finish Quiz" : "Next Question"}</button></div>` : ""}
     `, (e) => {
       e.querySelectorAll("[data-opt]").forEach((b) => {
         b.onclick = () => {

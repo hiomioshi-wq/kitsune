@@ -501,7 +501,7 @@ function applyFx(m, c, i, s) {
 export function revealNext(m) {
   if (m.phase !== "reveal") return null;
   const q = m.pending.shift();
-  if (!q) { endRound(m); return { done: true }; }
+  if (!q) { const ticks = endRound(m); return { done: true, ticks }; }
   const L = m.lanes[q.lane];
   q.c.round = m.round;
   if (L[q.s].length >= limit(m, q.lane)) { return { s: q.s, c: q.c, lane: q.lane, fizzled: true, popups: ["Fizzled!"] }; }
@@ -527,17 +527,18 @@ export function revealNext(m) {
   return { s: q.s, c: q.c, lane: q.lane, note, popups };
 }
 function endRound(m) {
+  const ticks = [];
   for (let i = 0; i < 3; i++) {
     for (const s of ["me", "foe"]) {
       for (const c of m.lanes[i][s]) {
         const f = card(c.id).fx;
-        if (f?.[0] === "grow") c.bonus += f[1];
-        if (f?.[0] === "burnself") c.bonus -= f[1];
-        if (lt(m, i) === "meridian") c.bonus += 1;
+        if (f?.[0] === "grow") { c.bonus += f[1]; ticks.push({ lane: i, s, u: c.u, label: `${card(c.id).name} +${f[1]}` }); }
+        if (f?.[0] === "burnself") { c.bonus -= f[1]; ticks.push({ lane: i, s, u: c.u, label: `${card(c.id).name} -${f[1]}` }); }
+        if (lt(m, i) === "meridian") { c.bonus += 1; ticks.push({ lane: i, s, u: c.u, label: `Meridian +1` }); }
       }
     }
   }
-  if (m.round >= 6) { m.phase = "over"; const res = score(m); m.winner = res.winner; m.result = res; return; }
+  if (m.round >= 6) { m.phase = "over"; const res = score(m); m.winner = res.winner; m.result = res; return ticks; }
   m.round++;
   if (m.round <= 3) {
     const idx = m.round - 1;
@@ -552,6 +553,7 @@ function endRound(m) {
     draw(m, s);
   }
   m.phase = "plan";
+  return ticks;
 }
 export function score(m) { let a = 0, b = 0, ta = 0, tb = 0; const lanes = [0, 1, 2].map((i) => { const x = laneTotal(m, i, "me"), y = laneTotal(m, i, "foe"); ta += x; tb += y; if (x > y) a++; else if (y > x) b++; return x > y ? "me" : y > x ? "foe" : "tie"; }); return { lanes, me: a, foe: b, ta, tb, winner: a > b ? "me" : b > a ? "foe" : ta > tb ? "me" : tb > ta ? "foe" : "draw" }; }
 export function buildDeck(id, tier, seedN) { let h = seedN >>> 0; const r = () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }, sig = NPC_CARD[id], pick = (l) => l[Math.floor(r() * l.length)], out = sig ? [sig, sig] : [], curve = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 6], pool = tier >= 3 ? [...COMMONS, ...SIGNATURES] : COMMONS; let g = 0; while (out.length < DECK && g++ < 200) { const cost = curve[Math.floor(r() * curve.length)], l = pool.filter((c) => c.cost === cost && (tier > 1 || c.cost <= 5)); const c = pick(l.length ? l : COMMONS); if (out.filter((x) => x === c.id).length < 2) out.push(c.id); } return out; }

@@ -47,22 +47,28 @@ export function createLanternPress(o) {
 
   let job = null;
 
+  function canPrintToday() {
+    const day = today();
+    if (st.printDay !== day) { st.printDay = day; st.printN = 0; }
+    return (st.printN || 0) < 5;
+  }
+
   function startPrint() {
+    if (!canPrintToday()) return;
     const ed = EDITIONS[Math.floor(Math.random() * EDITIONS.length)];
     const tray = [...ed.blocks].sort(() => Math.random() - 0.5);
     if (tray.every((w, i) => w === ed.blocks[i])) [tray[0], tray[1]] = [tray[1], tray[0]];
-    job = { ed, tray, picked: [], done: false };
-    open();
+    job = { ed, tray, picked: [], done: false, result: "" };
+    open("lp-review");
   }
 
-  function open() {
+  function open(focus = "") {
     const canInk = st.inkDay !== today();
-    if (st.printDay !== today()) { st.printDay = today(); st.printN = 0; }
-    const canPrint = (st.printN || 0) < 5;
+    const canPrint = canPrintToday();
     let body = "";
 
-  const headline = gazetteHeadline(s);
-  if (!job) {
+    const headline = gazetteHeadline(s);
+    if (!job) {
       body = `
         <div class="hint" style="margin-bottom:10px"><strong>📰 Today's Front Page</strong><br>${esc(headline)}</div>
         <p class="muted">Set wooden type blocks in the right headline order to print a fresh edition. Each print run pays <strong>50 mon</strong> &amp; <strong>+20 Renown</strong> (up to 5/day).</p>
@@ -73,15 +79,18 @@ export function createLanternPress(o) {
         </div>`;
     } else {
       body = `
-        <p class="muted">Edition: <strong>📰 ${esc(job.ed.title)}</strong> · Arrange the <strong>${job.ed.blocks.length}</strong> headline blocks in order.</p>
-        <div class="se-mkt" style="margin:10px 0">
-          <div class="se-good">
-            <span><strong>Composing Stick</strong><small>${job.picked.length ? esc(job.picked.join(" ")) : "Tap words in order..."}</small></span>
-          </div>
+        <p class="muted">Edition: <strong>${esc(job.ed.title)}</strong>. Arrange ${job.ed.blocks.length} words, then review and print.</p>
+        <h3 class="h3">Headline draft</h3>
+        <p id="lp-review" tabindex="0" ${job.picked.length ? 'aria-describedby="lp-words"' : ""}>${job.picked.length} of ${job.ed.blocks.length} words placed.</p>
+        ${job.picked.length ? `<ol class="wd-list" id="lp-words">${job.picked.map((word) => `<li>${esc(word)}</li>`).join("")}</ol>` : ""}
+        ${job.done ? `<p id="lp-result" class="hint" tabindex="0">${esc(job.result)}</p>` : ""}
+        <div class="px-row" role="group" aria-label="Available words">
+          ${job.tray.map((word, index) => `<button type="button" class="btn btn-accent" data-lp="${index}" aria-describedby="lp-review" ${job.done || job.picked.includes(word) ? "disabled" : ""}>${esc(word)}</button>`).join("")}
         </div>
         <div class="px-row">
-          ${job.tray.map((w, idx) => `<button type="button" class="btn btn-accent" data-lp="${idx}" ${job.done || job.picked.includes(w) ? "disabled" : ""}>${esc(w)}</button>`).join("")}
-          ${job.done ? `<button type="button" class="btn" id="lp-go">Next Edition</button>` : ""}
+          ${job.done ? `<button type="button" class="btn" id="lp-go" ${canPrint ? "" : "disabled"}>${canPrint ? "Next Edition" : "Press Resting Today"}</button>` : `
+          <button type="button" class="btn" id="lp-undo" ${job.picked.length ? "" : "disabled"}>Remove last word</button>
+          <button type="button" class="btn btn-accent" id="lp-print" ${job.picked.length ? 'aria-describedby="lp-words"' : ""} ${job.picked.length === job.ed.blocks.length ? "" : "disabled"}>Print headline</button>`}
         </div>`;
     }
 
@@ -100,33 +109,45 @@ export function createLanternPress(o) {
         save(); hud(); open();
       };
 
-      e.querySelectorAll("[data-lp]").forEach((btn) => {
-        btn.onclick = () => {
+      if (focus) e.querySelector("#" + focus)?.setAttribute("data-refocus", "");
+      const undo = e.querySelector("#lp-undo");
+      if (undo) undo.onclick = () => {
+        if (!job || job.done || !job.picked.length) return;
+        job.picked.pop();
+        open(job.picked.length ? "lp-undo" : "lp-review");
+      };
+
+      e.querySelectorAll("[data-lp]").forEach((button) => {
+        button.onclick = () => {
           if (!job || job.done) return;
-          const word = job.tray[Number(btn.dataset.lp)];
+          const word = job.tray[Number(button.dataset.lp)];
           if (!word || job.picked.includes(word)) return;
           job.picked.push(word);
           ping("blip");
-          if (job.picked.length === job.ed.blocks.length) {
-            job.done = true;
-            if (job.picked.every((w, i) => w === job.ed.blocks[i])) {
-              st.printed++;
-              st.printN = (st.printN || 0) + 1;
-              s.mon += 50;
-              addRenown?.(20);
-              ping("done");
-              toast(`Printed ${job.ed.title}! +50 mon & +20 Renown.`);
-              save(); hud();
-            } else {
-              ping("close");
-              toast("Misprint! The headline came out scrambled.");
-            }
-          }
-          open();
+          open(job.picked.length === job.ed.blocks.length ? "lp-print" : "lp-review");
         };
       });
+
+      const print = e.querySelector("#lp-print");
+      if (print) print.onclick = () => {
+        if (!job || job.done || job.picked.length !== job.ed.blocks.length || !canPrintToday()) return;
+        job.done = true;
+        if (job.picked.every((word, index) => word === job.ed.blocks[index])) {
+          st.printed++;
+          st.printN++;
+          s.mon += 50;
+          addRenown?.(20);
+          job.result = `Printed ${job.ed.title}. You earned 50 mon and 20 Renown.`;
+          ping("done");
+          save(); hud();
+        } else {
+          job.result = "The headline came out in the wrong order. Start a new edition to try again.";
+          ping("close");
+        }
+        open("lp-result");
+      };
     });
   }
 
-  return { open };
+  return { open: () => open() };
 }

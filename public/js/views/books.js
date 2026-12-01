@@ -634,6 +634,29 @@ async function renderFree(view, target = "") {
   const creatorWorks = (await getCreatorOriginals()).filter((x) => !(kids && x.mature));
   const outDate = (e) => !e.release ? "" : new Date(e.release).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const series = SERIES.filter((x) => !(kids && x.mature));
+  const seriesLogo = (id) => ({
+    "the-vow-auditor": "vow-auditor",
+    "the-night-bridge": "night-bridge",
+    "madison-nomad": "madison-nomad",
+    blackwood: "blackwood-university",
+    "the-rain-appeal": "rain-appeal",
+    "dead-letter-lease": "dead-letter-lease",
+    "last-save-lunch": "last-save-lunch",
+    "borrowed-hours": "borrowed-hours",
+    "low-water-cinema": "low-water-cinema",
+    "hollow-pine-post": "hollow-pine-post",
+    "every-door-at-once": "every-door-at-once",
+    "lake-library": "lake-library",
+    backrooms: "backrooms",
+    cinderbell: "cinderbell",
+    bureau: "bureau",
+    dreadco: "dreadco",
+    "lux-velvette": "lux-velvette",
+    "moon-repair-club": "moon-repair-club",
+    "paper-dragon-post": "paper-dragon-post",
+    "saltwind-kitchen": "saltwind-kitchen",
+  }[id] || id);
+  const mangaLogo = (name) => ({ "Blackwood University": "blackwood-university", "Pell's Bindery": "pells-bindery" }[name] || String(name).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
   const total = CLASSICS.reduce((a, [, l]) => a + l.length, 0);
   // Where you are in each series: finished, part-read, or not started.
   const prog = await allProgress();
@@ -717,12 +740,12 @@ async function renderFree(view, target = "") {
       </form>
     </section>
     <section class="section"><div class="orig-grid">${ORIGINALS.map((o) => `<button class="orig-card" type="button" data-orig="${o.id}">
-      <img src="${o.cover}" alt="" loading="lazy"><span><span class="eyebrow">${o.type === "manga" ? "Manga" : esc(o.label || "Short story")} · ${o.minutes} min</span><strong>${esc(o.title)}</strong><span class="muted">${esc(o.blurb)}</span>
+      <img src="${o.cover}" alt="" loading="lazy"><span><span class="eyebrow">${o.type === "manga" ? "Manga" : esc(o.label || "Short story")} · ${o.minutes} min</span><strong>${esc(o.title)}</strong>${o.type === "manga" && o.series ? `<img class="orig-manga-series-logo" src="/originals/series-logos/${mangaLogo(o.series)}.png" alt="${esc(o.series)} series logo" loading="lazy" onerror="this.hidden=true">` : ""}<span class="muted">${esc(o.blurb)}</span>
       <span class="pill" data-have="${o.id}">${getItem(o.id) ? "In your library" : "Read free"}</span></span></button>`).join("")}</div></section>
     ${series.map((x) => { const items = x.items || [], sh = seriesHead(x), lead = items.find((i) => /^(Episode 1|Book One)/.test(i.label)) || items[0] || {}; return `<section class="section orig-series" data-series="${x.id}" id="series-${x.id}">
       <div class="series-banner" data-tint="${lead.cover || x.cover || ""}" style="--cover:url('${lead.cover || x.cover || ""}')">
         <img class="series-banner-cover" src="${lead.cover || x.cover || ""}" alt="">
-        <div class="series-banner-txt"><p class="eyebrow">Original series · ${items.length} ${items.length === 1 ? "entry" : "entries"}${x.mature ? ` · <span class="pill mature">Mature</span>` : ""}</p><h2 class="h1 series-title">${esc(x.title)}</h2><img class="series-wordmark" src="/originals/series-logos/${x.id}.png" alt="${esc(x.title)} logo" loading="lazy">
+        <div class="series-banner-txt"><p class="eyebrow">Original series · ${items.length} ${items.length === 1 ? "entry" : "entries"}${x.mature ? ` · <span class="pill mature">Mature</span>` : ""}</p><div class="series-brand"><h2 class="h1 series-title">${esc(x.title)}</h2><img class="series-wordmark" src="/originals/series-logos/${seriesLogo(x.id)}.png" alt="${esc(x.title)} logo" loading="lazy" onerror="this.hidden=true"></div>
           <p class="series-banner-blurb">${esc(x.blurb)}</p>${x.note ? `<p class="series-banner-note">${esc(x.note)}</p>` : ""}
           ${sh.started ? `<div class="series-prog" aria-label="Read ${sh.read} of ${items.length}"><span class="series-prog-bar"><i style="width:${Math.round((sh.read / (items.length || 1)) * 100)}%"></i></span><span>Read ${sh.read} of ${items.length}</span></div>` : ""}
           <div class="linkgrid" style="margin-top:14px"><button class="btn btn-accent" type="button" ${sh.go.id ? `data-sitem="${sh.go.id}"` : "disabled"}>${icon("book")}${esc(sh.go.label)}</button><button class="btn btn-on-dark" type="button" data-series-all="${x.id}" ${sh.locked ? `data-some="${sh.locked}"` : ""}>${icon("plus")}Add all${sh.locked ? " out now" : ""}</button><a class="btn btn-on-dark" href="#lore/s/${x.id}">${icon("list")}Wiki</a>${x.spinoff ? `<a class="btn btn-on-dark" href="#books/free/${esc(x.spinoff.id)}">${esc(x.spinoff.title)}</a>` : ""}</div></div>

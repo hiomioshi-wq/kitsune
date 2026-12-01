@@ -299,4 +299,10 @@ html.a11y-targets #wd .wd-btns :is(button, summary) { min-height: 44px; min-widt
 
 .px-page > header > p { display:flex; align-items:center; gap:8px; }
 
-.series-wordmark { display:block; width:min(100%,360px); max-height:128px; object-fit:contain; object-position:left center; margin:8px 0; }
+.series-brand { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:8px 0 12px; }
+.series-brand .series-title { margin:0; }
+.series-wordmark { display:block; flex:0 1 310px; width:min(48%,310px); max-height:112px; object-fit:contain; object-position:right center; margin:0; filter:drop-shadow(0 8px 18px rgb(0 0 0 / .34)); }
+.orig-manga-series-logo { display:block; width:min(100%,240px); height:48px; object-fit:contain; object-position:left center; margin:2px 0 5px; }
+.orig-card .orig-manga-series-logo { width:min(100%,240px); height:48px; aspect-ratio:auto; object-fit:contain; object-position:left center; border-radius:0; box-shadow:none; }
+.orig-card.is-done .orig-manga-series-logo { opacity:1; filter:none; }
+@media (max-width:720px) { .series-brand { align-items:flex-start; flex-direction:column; gap:8px; } .series-wordmark { width:min(100%,320px); max-height:96px; object-position:left center; } }

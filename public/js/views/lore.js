@@ -9,8 +9,8 @@ import { openItem } from "./common.js";
 import { SERIES_LORE, CHARACTERS, CONCEPTS, TIMELINES, WORK_LORE, CROSS_LINKS } from "../lore-curated.js";
 
 const NOISE = new Set(["MAGIC PICTURE", "MISTMOTH", "MISTMOTHS", "REMEMBERERS", "SEAM", "DOCTOR", "TENANT", "BACKROOMS", "FRONTROOMS", "PARTYGOERS", "COAT CHECK", "PRINCIPAL", "FRESHMAN", "STUDENT", "STUDENT 1", "STUDENT 2", "STUDENT 3", "PROFESSOR", "GHOST", "WOMAN", "MAN", "GIRL", "BOY", "CHILD", "WAITER", "WAITRESS", "SALES ASSOCIATE", "YOUNG MAN", "FRIEND", "A STUDENT", "ANOTHER ALUMNUS", "CRUNCH", "POP", "DENNY", "BIRD", "VOICE", "RADIO", "PHONE", "TV", "NURSE", "COP", "GUARD", "TWENTY", "HORSEMAN", "SOUND", "COURIER", "TITLE", "SCREEN"]);
-const NEWEST = ["every-door-at-once-ep01", "the-rain-appeal-ep01", "the-vow-auditor-ep03", "call-sheet-zero-ep03", "the-vow-auditor-ep01", "call-sheet-zero-ep01", "dead-letter-lease-ep01", "last-save-lunch-ep01", "undertone-ep03", "undertone-ep02", "undertone-ep01", "mn-ep09", "mn-ep08", "mn-ep07", "cal-dry-land", "cal-the-passenger-list", "cal-one-way-fare", "cal-the-print-room", "cal-terms-of-service", "cal-open-tab", "bw-ep44", "bw-ep43", "bw-ep42", "bw-ep41", "bw-ep40", "bw-ep39", "bw-ep38", "inc-soundings", "inc-second-hinge", "inc-errata", "inc-empty-bowl", "br-ep2", "inc-b2", "bw-noncanon-want", "bw-ep22", "bw-ep21", "bw-sasha", "bw-lux-velvette", "bw-ep20", "bw-kevin-slides-4", "bw-kevin-slides-3", "bw-kevin-slides-2", "bw-kevin-slides-1", "bw-ep19"];
-const SERIES_ORDER = ["kitsune", "every-door-at-once", "the-rain-appeal", "the-vow-auditor", "call-sheet-zero", "dead-letter-lease", "last-save-lunch", "undertone", "blackwood", "madison-nomad", "incarnate", "calypso", "backrooms", "cinderbell", "bureau", "dreadco", "midnight-switchboard", "borrowed-hours", "low-water-cinema", "hollow-pine-post", "lake-library", "the-night-bridge"];
+const NEWEST = ["every-door-at-once-ep04", "mn-ep16", "lv-hp-ep01", "every-door-at-once-ep01", "the-rain-appeal-ep01", "the-vow-auditor-ep03", "call-sheet-zero-ep03", "the-vow-auditor-ep01", "call-sheet-zero-ep01", "dead-letter-lease-ep01", "last-save-lunch-ep01", "undertone-ep03", "undertone-ep02", "undertone-ep01", "mn-ep09", "mn-ep08", "mn-ep07", "cal-dry-land", "cal-the-passenger-list", "cal-one-way-fare", "cal-the-print-room", "cal-terms-of-service", "cal-open-tab", "bw-ep44", "bw-ep43", "bw-ep42", "bw-ep41", "bw-ep40", "bw-ep39", "bw-ep38", "inc-soundings", "inc-second-hinge", "inc-errata", "inc-empty-bowl", "br-ep2", "inc-b2", "bw-noncanon-want", "bw-ep22", "bw-ep21", "bw-sasha", "bw-lux-velvette", "bw-ep20", "bw-kevin-slides-4", "bw-kevin-slides-3", "bw-kevin-slides-2", "bw-kevin-slides-1", "bw-ep19"];
+const SERIES_ORDER = ["kitsune", "every-door-at-once", "the-rain-appeal", "the-vow-auditor", "call-sheet-zero", "dead-letter-lease", "last-save-lunch", "undertone", "lux-velvette", "blackwood", "madison-nomad", "incarnate", "calypso", "backrooms", "cinderbell", "bureau", "dreadco", "midnight-switchboard", "borrowed-hours", "low-water-cinema", "hollow-pine-post", "lake-library", "the-night-bridge"];
 let DATA = null;
 const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 60);
 const pretty = (s) => s.toLowerCase().replace(/(^|[\s\-(])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bMeg\b/, "M.E.G.");
@@ -20,7 +20,10 @@ async function load() {
   if (DATA) return DATA;
   const r = await fetch("/originals/lore-data.json"); const d = await r.json();
   const kids = isKids();
-  d.series = d.series.filter((s) => !(kids && s.mature)).sort((a, b) => SERIES_ORDER.indexOf(a.id) - SERIES_ORDER.indexOf(b.id));
+  d.series = d.series.filter((s) => !(kids && s.mature)).sort((a, b) => {
+    const ia = SERIES_ORDER.indexOf(a.id), ib = SERIES_ORDER.indexOf(b.id);
+    return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a.title.localeCompare(b.title);
+  });
   const ok = new Set(d.series.map((s) => s.id));
   d.works = d.works.filter((w) => ok.has(w.series));
   d.work = Object.fromEntries(d.works.map((w) => [w.id, w]));
@@ -32,17 +35,27 @@ async function load() {
     const base = chars.get(key) || { series: sid, slug: sl, name: cur.title.toUpperCase(), lines: 0, works: [], quotes: [], songs: [], related: [], appearances: 0 };
     chars.set(key, { ...base, key, cur });
   }
+  for (const w of d.works) {
+    const curatedNames = new Set(Object.entries(CHARACTERS).filter(([key]) => key.startsWith(w.series + ":")).flatMap(([, c]) => [c.title, ...(c.aka || [])].map((n) => n.toLowerCase())));
+    for (const x of w.cast || []) if ((x.mentions || curatedNames.has(x.name.toLowerCase())) && !NOISE.has(x.name)) {
+      const sl = slug(x.name), key = w.series + ":" + sl;
+      if (!chars.has(key)) chars.set(key, { series: w.series, slug: sl, name: x.name, lines: 0, mentions: x.lines || 1, works: [{ id: w.id, mentions: x.lines || 1 }], quotes: [], songs: [], related: [], appearances: 1 });
+    }
+  }
   d.chars = chars;
-  d.charList = [...chars.values()].filter((c) => c.cur || c.lines >= 3 || (c.mentions || 0) >= 6).sort((a, b) => !!b.cur - !!a.cur || (b.lines + (b.mentions || 0)) - (a.lines + (a.mentions || 0)));
+  d.charList = [...chars.values()].sort((a, b) => !!b.cur - !!a.cur || (b.lines + (b.mentions || 0)) - (a.lines + (a.mentions || 0)));
   d.concepts = CONCEPTS.filter((c) => ok.has(c.id.split(":")[0])).map((c) => ({ ...c, series: c.id.split(":")[0], slug: c.id.split(":")[1] }));
   d.songList = d.songs.filter((s) => ok.has(s.series)).map((s, i) => ({ ...s, n: i, slug: slug(s.title) + "-" + i }));
   d.placeList = d.places.filter((p) => ok.has(p.series));
   DATA = d; return d;
 }
 const seriesOf = (d, id) => d.series.find((s) => s.id === id);
+const seriesLogo = (id) => ({ "the-rain-appeal": "rain-appeal", "the-vow-auditor": "vow-auditor", "the-night-bridge": "night-bridge", blackwood: "blackwood-university" }[id] || id);
+const seriesLogoTag = (id, title, cls = "") => `<img class="lw-series-logo ${cls}" src="/originals/series-logos/${seriesLogo(id)}.png" alt="${esc(title)} logo" loading="lazy" onerror="this.hidden=true">`;
 const charHref = (c) => `#lore/c/${c.series}/${c.slug}`;
 const charName = (c) => c.cur?.title || pretty(c.name);
 const workHref = (id) => `#lore/w/${encodeURIComponent(id)}`;
+const placeSlug = (d, sid, name) => d.placeList.find((p) => p.series === sid && p.name === name)?.slug || slug(name);
 
 const originalItem = (item) => item && (item.tags?.includes("kitsune originals") || /Kitsune Original/i.test(item.origin || "") || /^orig-/.test(item.id));
 const originalItems = () => lib.items.filter(originalItem);
@@ -117,7 +130,7 @@ function homePage(view, d) {
   const shelfHtml = shelf.length ? '<section class="lw-library"><h2 class="lw-h2">Your Originals shelf</h2><p class="muted">The wiki stays connected to the reader. Continue a chapter or open any built-in story directly from its canon archive.</p><div class="lw-grid">' + shelf.map((item) => '<div class="lw-card"><img src="' + esc(coverSrc(item) || "") + '" alt="" loading="lazy"><strong>' + esc(item.title) + '</strong><small>' + esc(item.series || "Kitsune Original") + '</small><button class="btn btn-sm lw-read" type="button" data-open-original="' + esc(item.id) + '">Read</button></div>').join("") + '</div></section>' : "";
   const body = `<header class="lw-hero"><h1 class="feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/wiki.png" alt="The Originals wiki"></h1><p class="lede">An in-depth fan wiki for every Kitsune Original: ${fmt(d.works.length)} works (${fmt(totalWords)} words), ${fmt(d.charList.length)} characters (${fmt(curated.length)} curated articles, ${fmt(guideCount)} episode &amp; story guides), ${fmt(d.songList.length)} songs and ${fmt(d.placeList.length + d.concepts.length)} places and ideas, measured from the texts themselves.</p>
       <div class="lw-tools"><a class="btn" href="#lore/random">${icon("star")}Random character</a><a class="btn" href="#lore/random-work">${icon("book")}Random episode/book</a><a class="btn" href="#lore/cat/all/songs">${icon("headphones")}All songs</a><a class="btn" href="#lore/crossovers">${icon("link")}Crossovers</a><a class="btn" href="#lore/stats">${icon("chart")}Statistics</a><a class="btn" href="#books/free">${icon("book")}Read the Originals</a></div></header>
-    <h2 class="lw-h2">Series</h2><div class="lw-portals">${d.series.map((s) => { const w = d.works.find((x) => x.series === s.id); return `<a class="lw-portal" href="#lore/s/${s.id}"><img src="${esc(w?.cover || "")}" alt="" loading="lazy"><span><strong>${esc(s.title)}</strong><small>${esc(SERIES_LORE[s.id]?.tagline || s.blurb || "")}</small><em>${fmt(s.works)} works · ${fmt(s.words)} words${s.mature ? " · mature" : ""}</em></span></a>`; }).join("")}</div>
+    <h2 class="lw-h2">Series</h2><div class="lw-portals">${d.series.map((s) => { const w = d.works.find((x) => x.series === s.id); return `<a class="lw-portal" href="#lore/s/${s.id}"><img src="${esc(w?.cover || "")}" alt="" loading="lazy"><span><strong>${esc(s.title)}</strong><small>${esc(SERIES_LORE[s.id]?.tagline || s.blurb || "")}</small>${seriesLogoTag(s.id, s.title)}<em>${fmt(s.works)} works · ${fmt(s.words)} words${s.mature ? " · mature" : ""}</em></span></a>`; }).join("")}</div>
     ${featured ? `<h2 class="lw-h2">Featured article</h2><div class="lw-featured"><a href="${charHref(featured)}"><strong>${esc(charName(featured))}</strong></a> · <span class="muted">${esc(seriesOf(d, featured.series)?.title || "")}</span>${md(d, (featured.cur.sections[0]?.b || "").split("\n\n")[0])}<a class="btn btn-sm" href="${charHref(featured)}">Read more</a></div>` : ""}
     <h2 class="lw-h2">Newest works</h2><div class="lw-grid">${NEWEST.map((id) => d.work[id]).filter(Boolean).map((w) => `<a class="lw-card" href="${workHref(w.id)}"><img src="${esc(w.cover || "")}" alt="" loading="lazy"><strong>${esc(w.title)}</strong><small>${esc(seriesOf(d, w.series)?.title || "")}</small></a>`).join("")}</div>
     <h2 class="lw-h2">Most-heard voices</h2>${chips(d.charList.filter((c) => c.lines).sort((a, b) => b.lines - a.lines).slice(0, 24).map((c) => charChip(d, c)))}
@@ -157,15 +170,15 @@ function seriesPage(view, d, sid) {
   const cast = d.charList.filter((c) => c.series === sid), songs = d.songList.filter((x) => x.series === sid), places = d.placeList.filter((p) => p.series === sid), concepts = d.concepts.filter((c) => c.series === sid);
   const tl = TIMELINES[sid];
   const toc = ["Overview", ...L.sections.slice(1).map((x) => x.h), "Episode guide", "Characters", songs.length ? "Songs" : null, "Places and ideas", tl ? "Timeline" : null].filter(Boolean);
-  const body = `<h1 class="lw-title">${esc(s.title)}</h1><p class="lw-sub">${esc(L.tagline || s.blurb || "")}</p>
+  const body = `<header class="lw-series-head"><div><h1 class="lw-title">${esc(s.title)}</h1><p class="lw-sub">${esc(L.tagline || s.blurb || "")}</p></div>${seriesLogoTag(sid, s.title)}</header>
     ${s.mature ? `<p class="lw-warn">Mature series. ${esc(s.rights || "")}</p>` : `<p class="lw-note">${esc(s.rights || "")}</p>`}
     <nav class="lw-toc"><strong>Contents</strong><ol>${toc.map((t) => `<li><a href="#" data-jump="${slug(t)}">${esc(t)}</a></li>`).join("")}</ol></nav>
     ${L.sections.map((x) => `<h2 class="lw-h2" id="lw-${slug(x.h)}">${esc(x.h)}</h2>${md(d, x.b)}`).join("") || `<h2 class="lw-h2" id="lw-overview">Overview</h2><p>${esc(s.blurb || "")}</p>`}
     ${s.note ? `<p class="lw-note">${esc(s.note)}</p>` : ""}
     <h2 class="lw-h2" id="lw-episode-guide">Episode guide</h2><p class="muted">★ has a wiki guide.</p><table class="lw-table"><thead><tr><th>#</th><th>Title</th><th>Summary</th><th>Length</th></tr></thead><tbody>${works.map((w, i) => `<tr><td>${esc(w.label || String(i + 1))}</td><td><a href="${workHref(w.id)}">${WORK_LORE?.[w.id] ? "★ " : ""}${esc(w.title)}</a></td><td>${esc((w.blurb || "").slice(0, 220))}${(w.blurb || "").length > 220 ? "…" : ""}</td><td>${fmt(w.words)} words</td></tr>`).join("")}</tbody></table>
-    <h2 class="lw-h2" id="lw-characters">Characters</h2><p class="muted">★ has a full article. ${fmt(cast.length)} characters in all: <a href="#lore/cat/${sid}/characters">see the full list</a>.</p>${chips(cast.slice(0, 48).map((c) => charChip(d, c)))}
+    <h2 class="lw-h2" id="lw-characters">Characters</h2><p class="muted">★ has a full article. ${fmt(cast.length)} characters in all: <a href="#lore/cat/${sid}/characters">browse and filter the complete character index</a>.</p>${chips(cast.slice(0, 48).map((c) => charChip(d, c)))}
     ${songs.length ? `<h2 class="lw-h2" id="lw-songs">Songs</h2><p class="muted">${fmt(songs.length)} songs.</p>${chips(songs.map((x) => `<a class="lw-chip" href="#lore/song/${x.slug}">♪ ${esc(x.title)}</a>`))}` : ""}
-    <h2 class="lw-h2" id="lw-places-and-ideas">Places and ideas</h2>${chips([...concepts.map((c) => `<a class="lw-chip" href="#lore/p/${sid}/${c.slug}">${c.kind === "place" ? "⌂" : "✦"} ${esc(c.title)}</a>`), ...places.slice(0, 30).map((p) => `<a class="lw-chip plain" href="#lore/p/${sid}/${slug(p.name)}" title="${fmt(p.scenes || p.mentions)} ${p.scenes ? "scenes" : "mentions"}">⌂ ${esc(p.name)}</a>`)])}
+    <h2 class="lw-h2" id="lw-places-and-ideas">Places and ideas</h2><p class="muted">${fmt(concepts.length + places.length)} indexed places and ideas: <a href="#lore/cat/${sid}/places">browse the complete location index</a>.</p>${chips([...concepts.map((c) => `<a class="lw-chip" href="#lore/p/${sid}/${c.slug}">${c.kind === "place" ? "⌂" : "✦"} ${esc(c.title)}</a>`), ...places.slice(0, 30).map((p) => `<a class="lw-chip plain" href="#lore/p/${sid}/${placeSlug(d, sid, p.name)}" title="${fmt(p.scenes || p.mentions)} ${p.scenes ? "scenes" : "mentions"}">⌂ ${esc(p.name)}</a>`)])}
     ${tl ? `<h2 class="lw-h2" id="lw-timeline">Timeline</h2><ol class="lw-timeline">${tl.map(([when, id, text]) => `<li><span>${esc(when)}</span><div><a href="${workHref(id)}">${esc(d.work[id]?.title || id)}</a><p>${esc(text)}</p></div></li>`).join("")}</ol>` : ""}`;
   const side = infobox(s.title, works[0]?.cover, [["Works", fmt(works.length)], ["Words", fmt(s.words)], ["Characters", fmt(cast.length)], ["Songs", songs.length ? fmt(songs.length) : ""], ["Rights", esc(s.rights || "")], ["Read", `<a href="#books/free/${sid === "kitsune" ? "" : sid}">Open in Originals &amp; free</a>`]]);
   shell(view, [[s.title, "lore/s/" + sid]], body, side);
@@ -218,12 +231,13 @@ function workPage(view, d, id) {
     ${w.trivia?.opening ? `<h2 class="lw-h2">Opening</h2><blockquote class="lw-quote">${esc(w.trivia.opening)}</blockquote>` : ""}
     ${sceneGuide(d, w)}
     ${triviaBox(d, w)}
-    ${cast.length ? `<h2 class="lw-h2">${w.cast[0]?.mentions ? "Characters" : "Cast"}</h2><table class="lw-table"><thead><tr><th>Character</th><th>${w.cast[0]?.mentions ? "Mentions" : "Lines"}</th></tr></thead><tbody>${cast.slice(0, 40).map((x) => `<tr><td><a href="${charHref(x.c)}">${x.c.cur ? "★ " : ""}${esc(charName(x.c))}</a></td><td><span class="lw-bar"><i style="width:${Math.min(100, (x.lines / cast[0].lines) * 100)}%"></i></span>${fmt(x.lines)}</td></tr>`).join("")}</tbody></table>` : ""}
+    ${cast.length ? `<h2 class="lw-h2">${w.cast[0]?.mentions ? "Characters" : "Cast"}</h2><p class="muted">${fmt(cast.length)} indexed names${cast.length > 40 ? ` · <a href="#lore/cat/${w.series}/characters">browse the full character index</a>` : ""}</p><table class="lw-table"><thead><tr><th>Character</th><th>${w.cast[0]?.mentions ? "Mentions" : "Lines"}</th></tr></thead><tbody>${cast.slice(0, 40).map((x) => `<tr><td><a href="${charHref(x.c)}">${x.c.cur ? "★ " : ""}${esc(charName(x.c))}</a></td><td><span class="lw-bar"><i style="width:${Math.min(100, (x.lines / (cast[0].lines || 1)) * 100)}%"></i></span>${fmt(x.lines)}</td></tr>`).join("")}</tbody></table>` : ""}
     ${w.songs?.length ? `<h2 class="lw-h2">Songs</h2><ol>${w.songs.map((x) => { const sg = d.songList.find((y) => y.title === x.title && y.work === w.id); return `<li><a href="#lore/song/${sg?.slug}">♪ ${esc(x.title)}</a>${x.singers.length ? ` <span class="muted">· ${x.singers.slice(0, 6).map((n) => { const c = d.chars.get(w.series + ":" + slug(n)); return c ? `<a href="${charHref(c)}">${esc(charName(c))}</a>` : esc(pretty(n)); }).join(", ")}</span>` : ""}</li>`; }).join("")}</ol>` : ""}
-    ${w.places?.length ? `<h2 class="lw-h2">Locations</h2>${chips(w.places.map((p) => `<a class="lw-chip plain" href="#lore/p/${w.series}/${slug(p.name)}">⌂ ${esc(p.name)} <small>${p.scenes}</small></a>`))}` : ""}
+    ${w.places?.length ? `<h2 class="lw-h2">Locations</h2>${chips(w.places.map((p) => `<a class="lw-chip plain" href="#lore/p/${w.series}/${placeSlug(d, w.series, p.name)}">⌂ ${esc(p.name)} <small>${p.scenes}</small></a>`))}` : ""}
     ${w.chapters?.length ? `<h2 class="lw-h2">Chapters</h2><ol>${w.chapters.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
     <div class="lw-pager">${i > 0 ? `<a class="btn" href="${workHref(siblings[i - 1].id)}">← ${esc(siblings[i - 1].title)}</a>` : "<span></span>"}${i < siblings.length - 1 ? `<a class="btn" href="${workHref(siblings[i + 1].id)}">${esc(siblings[i + 1].title)} →</a>` : ""}</div>`;
-  const side = infobox(w.title, w.cover, [["Series", `<a href="#lore/s/${w.series}">${esc(s.title)}</a>`], ["Format", esc(w.kind === "script" ? "Screenplay" : w.kind === "manga" ? "Illustrated manga" : "Prose")], ["Placement", esc(w.label || "")], ["Length", w.words ? `${fmt(w.words)} words` : ""], ["Reading time", w.minutes ? `About ${w.minutes} min` : ""], ["Scenes", w.scenes ? fmt(w.scenes) : ""], ["Songs", w.songs?.length ? fmt(w.songs.length) : ""], ["Speaking parts", w.cast?.length && !w.cast[0].mentions ? fmt(w.cast.filter((x) => !x.group).length) : ""], ["Read", `<a href="#books/free/${w.series === "kitsune" ? "" : w.series}">Open in Originals &amp; free</a>`]]);
+  const sourceNote = w.sourceStatus === "missing" ? "Text source missing" : w.sourceStatus === "empty" ? "Text source is empty" : w.sourceStatus === "no-text-file" && w.kind !== "manga" ? "No text source" : "";
+  const side = infobox(w.title, w.cover, [["Series", `<a href="#lore/s/${w.series}">${esc(s.title)}</a>`], ["Format", esc(w.kind === "script" ? "Screenplay" : w.kind === "manga" ? "Illustrated manga" : "Prose")], ["Placement", esc(w.label || "")], ["Length", w.words != null ? `${fmt(w.words)} words` : ""], ["Source", sourceNote], ["Reading time", w.minutes ? `About ${w.minutes} min` : ""], ["Scenes", w.scenes ? fmt(w.scenes) : ""], ["Songs", w.songs?.length ? fmt(w.songs.length) : ""], ["Speaking parts", w.cast?.length && !w.cast[0].mentions ? fmt(w.cast.filter((x) => !x.group).length) : ""], ["Read", `<a href="#books/free/${w.series === "kitsune" ? "" : w.series}">Open in Originals &amp; free</a>`]]);
   shell(view, [[s.title, "lore/s/" + w.series], [w.title, location.hash.slice(1)]], body, side);
   if (edition) {
     $(".lw-main", view)?.querySelector(".lw-sub")?.insertAdjacentHTML("afterend", '<div class="lw-tools">' + readerButton(edition) + '</div>');
@@ -234,7 +248,7 @@ function workPage(view, d, id) {
 // ---------- place / idea ----------
 function conceptPage(view, d, sid, sl) {
   const c = d.concepts.find((x) => x.series === sid && x.slug === sl);
-  const measured = d.placeList.find((p) => p.series === sid && slug(p.name) === sl);
+  const measured = d.placeList.find((p) => p.series === sid && (p.slug || slug(p.name)) === sl);
   if (!c && !measured) return seriesPage(view, d, sid);
   const s = seriesOf(d, sid), title = c?.title || measured.name, kind = c?.kind || "place";
   const intro = c ? md(d, c.body) : `<p><strong>${esc(title)}</strong> is a location in <a href="#lore/s/${sid}">${esc(s.title)}</a>${measured.scenes ? `, appearing across ${fmt(measured.scenes)} scene${measured.scenes === 1 ? "" : "s"}` : measured.mentions ? `, mentioned ${fmt(measured.mentions)} times` : ""} in ${fmt(measured.works.length)} work${measured.works.length === 1 ? "" : "s"}.</p>`;
@@ -269,7 +283,7 @@ function categoryPage(view, d, sid, what) {
   let body = `<h1 class="lw-title">${esc(title)}${s ? ` · ${esc(s.title)}` : ""}</h1>${tabs}`;
   if (what === "characters") body += `<input class="field" id="lw-filter" placeholder="Filter characters…"><div class="lw-grid" id="lw-list">${d.charList.filter(inS).map((c) => `<a class="lw-card" href="${charHref(c)}" data-n="${esc(charName(c).toLowerCase())}"><strong>${c.cur ? "★ " : ""}${esc(charName(c))}</strong><small>${esc(c.cur?.role || (c.lines ? fmt(c.lines) + " lines" : fmt(c.mentions) + " mentions"))} · ${fmt((c.works || []).length)} works</small></a>`).join("")}</div>`;
   if (what === "works") body += `<input class="field" id="lw-filter" placeholder="Filter episodes & books…"><div class="lw-grid" id="lw-list">${d.works.filter(inS).sort((a, b) => a.order - b.order).map((w) => `<a class="lw-card" href="${workHref(w.id)}" data-n="${esc((w.title + " " + w.label + " " + w.blurb).toLowerCase())}"><img src="${esc(w.cover || "")}" alt="" loading="lazy"><strong>${WORK_LORE?.[w.id] ? "★ " : ""}${esc(w.title)}</strong><small>${esc(w.label)} · ${fmt(w.words)} words</small></a>`).join("")}</div>`;
-  if (what === "places") body += `<input class="field" id="lw-filter" placeholder="Filter places & ideas…"><div id="lw-list">${chips(d.concepts.filter(inS).map((c) => `<a class="lw-chip" href="#lore/p/${c.series}/${c.slug}" data-n="${esc((c.title + " " + c.body).toLowerCase())}">${c.kind === "place" ? "⌂" : "✦"} ${esc(c.title)}</a>`))}<h2 class="lw-h2">Every location</h2><table class="lw-table"><thead><tr><th>Place</th><th>Scenes</th><th>Works</th></tr></thead><tbody>${d.placeList.filter(inS).map((p) => `<tr data-n="${esc(p.name.toLowerCase())}"><td><a href="#lore/p/${p.series}/${slug(p.name)}">${esc(p.name)}</a></td><td>${fmt(p.scenes || p.mentions)}</td><td>${p.works.slice(0, 6).map((id) => `<a href="${workHref(id)}">${esc(d.work[id]?.title || "")}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>`;
+  if (what === "places") body += `<input class="field" id="lw-filter" placeholder="Filter places & ideas…"><div id="lw-list">${chips(d.concepts.filter(inS).map((c) => `<a class="lw-chip" href="#lore/p/${c.series}/${c.slug}" data-n="${esc((c.title + " " + c.body).toLowerCase())}">${c.kind === "place" ? "⌂" : "✦"} ${esc(c.title)}</a>`))}<h2 class="lw-h2">Every location</h2><table class="lw-table"><thead><tr><th>Place</th><th>Scenes</th><th>Works</th></tr></thead><tbody>${d.placeList.filter(inS).map((p) => `<tr data-n="${esc(p.name.toLowerCase())}"><td><a href="#lore/p/${p.series}/${p.slug || slug(p.name)}">${esc(p.name)}</a></td><td>${fmt(p.scenes || p.mentions)}</td><td>${p.works.slice(0, 6).map((id) => `<a href="${workHref(id)}">${esc(d.work[id]?.title || "")}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>`;
   if (what === "songs") body += `<input class="field" id="lw-filter" placeholder="Filter songs or singers…"><table class="lw-table" id="lw-list"><thead><tr><th>Song</th><th>Episode</th><th>Sung by</th></tr></thead><tbody>${d.songList.filter(inS).map((x) => `<tr data-n="${esc((x.title + " " + x.singers.join(" ") + " " + (d.work[x.work]?.title || "")).toLowerCase())}"><td><a href="#lore/song/${x.slug}">♪ ${esc(x.title)}</a></td><td><a href="${workHref(x.work)}">${esc(d.work[x.work]?.title || "")}</a></td><td>${esc(x.singers.slice(0, 4).map(pretty).join(", ") || "Ensemble")}</td></tr>`).join("")}</tbody></table>`;
   shell(view, [...(s ? [[s.title, "lore/s/" + sid]] : []), [title, location.hash.slice(1)]], body);
   $("#lw-filter", view)?.addEventListener("input", (e) => { const q = e.target.value.toLowerCase(); $$("#lw-list [data-n]", view).forEach((x) => (x.hidden = !x.dataset.n.includes(q))); });
@@ -278,10 +292,10 @@ function searchPage(view, d, q) {
   const t = q.toLowerCase(), hit = (s) => (s || "").toLowerCase().includes(t);
   const res = [
     ...d.charList.filter((c) => hit(charName(c)) || (c.cur?.aka || []).some(hit) || (c.cur?.role && hit(c.cur.role)) || (c.cur?.sections || []).some((s) => hit(s.b))).map((c) => ({ href: charHref(c), title: charName(c), sub: "Character · " + seriesOf(d, c.series)?.title })),
-    ...d.works.filter((w) => hit(w.title) || hit(w.blurb) || (WORK_LORE?.[w.id]?.sections || []).some((s) => hit(s.b))).map((w) => ({ href: workHref(w.id), title: w.title, sub: (w.label || "Work") + " · " + seriesOf(d, w.series)?.title })),
+    ...d.works.filter((w) => hit(w.title) || hit(w.blurb) || (w.searchChunks || []).some(hit) || (WORK_LORE?.[w.id]?.sections || []).some((s) => hit(s.b))).map((w) => ({ href: workHref(w.id), title: w.title, sub: (w.label || "Work") + " · " + seriesOf(d, w.series)?.title })),
     ...d.songList.filter((x) => hit(x.title) || x.singers.some(hit)).map((x) => ({ href: "#lore/song/" + x.slug, title: "♪ " + x.title, sub: "Song · " + (d.work[x.work]?.title || "") })),
     ...d.concepts.filter((c) => hit(c.title) || hit(c.body)).map((c) => ({ href: `#lore/p/${c.series}/${c.slug}`, title: c.title, sub: (c.kind === "place" ? "Place" : "Concept") + " · " + seriesOf(d, c.series)?.title })),
-    ...d.placeList.filter((p) => hit(p.name) && !d.concepts.some((c) => c.series === p.series && c.slug === slug(p.name))).map((p) => ({ href: `#lore/p/${p.series}/${slug(p.name)}`, title: p.name, sub: "Location · " + seriesOf(d, p.series)?.title })),
+    ...d.placeList.filter((p) => hit(p.name) && !d.concepts.some((c) => c.series === p.series && c.slug === slug(p.name))).map((p) => ({ href: `#lore/p/${p.series}/${p.slug || slug(p.name)}`, title: p.name, sub: "Location · " + seriesOf(d, p.series)?.title })),
   ];
   res.push(...originalItems().filter((item) => hit(item.title) || hit(item.description) || hit(item.series)).map((item) => ({ href: "#lore", title: item.title, sub: "Library edition · " + (item.series || "Kitsune Original") })));
   const body = `<h1 class="lw-title">Search: ${esc(q)}</h1><p class="muted">${fmt(res.length)} result${res.length === 1 ? "" : "s"}.</p><div class="lw-results">${res.slice(0, 200).map((r) => `<a href="${r.href}"><strong>${esc(r.title)}</strong><small>${esc(r.sub)}</small></a>`).join("") || `<p>No articles match. Try a character's first name.</p>`}</div>`;
@@ -327,9 +341,31 @@ function charProfile(d, c, apps) {
 }
 function statsPage(view, d) {
   const board = (title, rows, unit) => `<div class="lw-board"><h3>${esc(title)}</h3><ol>${rows.map(([href, label, v, sub]) => `<li><a href="${href}">${esc(label)}</a>${sub ? ` <small class="muted">${esc(sub)}</small>` : ""}<span>${fmt(v)} ${esc(unit)}</span></li>`).join("")}</ol></div>`;
-  const ch = d.charList.filter((c) => c.lines);
+  const ch = d.charList.filter((c) => c.lines), textWorks = d.works.filter((w) => w.words > 0);
+  const totals = {
+    words: d.works.reduce((n, w) => n + (w.words || 0), 0),
+    lines: d.charList.reduce((n, c) => n + (c.lines || 0), 0),
+    mentions: d.charList.reduce((n, c) => n + (c.mentions || 0), 0),
+    scenes: d.works.reduce((n, w) => n + (w.scenes || 0), 0),
+    chunks: d.works.reduce((n, w) => n + (w.searchChunks?.length || 0), 0),
+    chapters: d.works.reduce((n, w) => n + (w.chapters?.length || 0), 0),
+  };
   const sname = (sid) => seriesOf(d, sid)?.title || "";
-  const body = `<h1 class="lw-title">Statistics</h1><p class="lw-sub">Measured from the texts of every Original.</p>
+  const cards = [
+    ["Works", d.works.length, "#lore/cat/all/works"], ["Words", totals.words, "#lore/cat/all/works"],
+    ["Characters", d.charList.length, "#lore/cat/all/characters"], ["Dialogue lines", totals.lines, "#lore/cat/all/characters"],
+    ["Places", d.placeList.length, "#lore/cat/all/places"], ["Scenes", totals.scenes, "#lore/cat/all/works"],
+    ["Songs", d.songList.length, "#lore/cat/all/songs"], ["Search chunks", totals.chunks, "#lore/cat/all/works"],
+  ];
+  const seriesRows = d.series.map((s) => {
+    const works = d.works.filter((w) => w.series === s.id), characters = d.charList.filter((c) => c.series === s.id);
+    return `<tr><td><a href="#lore/s/${s.id}">${esc(s.title)}</a></td><td>${fmt(works.length)}</td><td>${fmt(works.reduce((n, w) => n + (w.words || 0), 0))}</td><td>${fmt(characters.length)}</td><td>${fmt(characters.reduce((n, c) => n + (c.lines || 0), 0))}</td><td>${fmt(works.reduce((n, w) => n + (w.scenes || 0), 0))}</td></tr>`;
+  }).join("");
+  const missingSources = d.works.filter((w) => ["missing", "empty", "unreadable"].includes(w.sourceStatus));
+  const body = `<h1 class="lw-title">Statistics</h1><p class="lw-sub">Coverage and rankings measured from the complete text sources.</p>
+    <div class="lw-stat-grid">${cards.map(([label, value, href]) => `<a class="lw-stat" href="${href}"><span>${esc(label)}</span><strong>${fmt(value)}</strong></a>`).join("")}</div>
+    <section class="lw-stat-coverage"><h2 class="lw-h2">Index coverage</h2><p>${fmt(textWorks.length)} of ${fmt(d.works.length)} works have readable text sources (${d.works.length ? Math.round(textWorks.length / d.works.length * 100) : 0}%). ${fmt(totals.chunks)} overlapping search chunks cover every text-backed work, including scripts. The index includes ${fmt(totals.lines)} counted dialogue lines, ${fmt(totals.mentions)} prose character mentions, ${fmt(totals.scenes)} screenplay scenes and ${fmt(totals.chapters)} detected chapters.</p>${missingSources.length ? `<p class="lw-warn">${fmt(missingSources.length)} catalogue source${missingSources.length === 1 ? " is" : "s are"} missing or unreadable: ${missingSources.map((w) => `<a href="${workHref(w.id)}">${esc(w.title)}</a>${w.sourceStatus === "missing" ? " (missing file)" : ` (${esc(w.sourceStatus)})`}`).join(", ")}.</p>` : `<p class="lw-note">Every catalogue text source is readable.</p>`}</section>
+    <h2 class="lw-h2">By series</h2><div class="lw-table-wrap"><table class="lw-table"><thead><tr><th>Series</th><th>Works</th><th>Words</th><th>Characters</th><th>Dialogue lines</th><th>Scenes</th></tr></thead><tbody>${seriesRows}</tbody></table></div>
     <div class="lw-boards">
     ${board("Most lines", ch.slice().sort((a, b) => b.lines - a.lines).slice(0, 15).map((c) => [charHref(c), charName(c), c.lines, sname(c.series)]), "lines")}
     ${board("Most appearances", d.charList.slice().sort((a, b) => (b.works || []).length - (a.works || []).length).slice(0, 15).map((c) => [charHref(c), charName(c), (c.works || []).length, sname(c.series)]), "works")}
@@ -337,9 +373,11 @@ function statsPage(view, d) {
     ${board("Most profane", ch.filter((c) => c.swears).sort((a, b) => b.swears - a.swears).slice(0, 15).map((c) => [charHref(c), charName(c), c.swears, sname(c.series)]), "")}
     ${board("Longest works", d.works.slice().sort((a, b) => b.words - a.words).slice(0, 15).map((w) => [workHref(w.id), w.title, w.words, sname(w.series)]), "words")}
     ${board("Most scenes", d.works.filter((w) => w.scenes).sort((a, b) => b.scenes - a.scenes).slice(0, 15).map((w) => [workHref(w.id), w.title, w.scenes, sname(w.series)]), "scenes")}
-    ${board("Busiest locations", d.placeList.filter((p) => p.scenes).sort((a, b) => b.scenes - a.scenes).slice(0, 15).map((p) => ["#lore/p/" + p.series + "/" + slug(p.name), p.name, p.scenes, sname(p.series)]), "scenes")}
+    ${board("Busiest locations", d.placeList.filter((p) => p.scenes).sort((a, b) => b.scenes - a.scenes).slice(0, 15).map((p) => ["#lore/p/" + p.series + "/" + (p.slug || slug(p.name)), p.name, p.scenes, sname(p.series)]), "scenes")}
+    ${board("Most single-work locations", d.placeList.filter((p) => p.works?.length === 1).sort((a, b) => (b.scenes || b.mentions || 0) - (a.scenes || a.mentions || 0)).slice(0, 15).map((p) => ["#lore/p/" + p.series + "/" + (p.slug || slug(p.name)), p.name, p.scenes || p.mentions || 1, sname(p.series)]), "mentions")}
     ${board("Most mentioned in prose", d.charList.filter((c) => c.mentions).sort((a, b) => b.mentions - a.mentions).slice(0, 15).map((c) => [charHref(c), charName(c), c.mentions, sname(c.series)]), "mentions")}
     ${board("Most quoted", d.charList.filter((c) => c.quotes?.length).sort((a, b) => b.quotes.length - a.quotes.length).slice(0, 15).map((c) => [charHref(c), charName(c), c.quotes.length, sname(c.series)]), "quotes")}
+    ${board("Most dialogue", d.works.filter((w) => w.trivia?.dialogue).sort((a, b) => b.trivia.dialogue - a.trivia.dialogue).slice(0, 15).map((w) => [workHref(w.id), w.title, w.trivia.dialogue, sname(w.series)]), "quotes")}
     ${board("Series by length", d.series.map((x) => ["#lore/s/" + x.id, x.title, x.words, fmt(x.works) + " works"]), "words")}
     </div>`;
   shell(view, [["Statistics", "lore/stats"]], body);

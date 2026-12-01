@@ -143,8 +143,15 @@ The static app is in `public/`, and the API runs as one Vercel function (`api/ro
 | `GET /api/ia/:identifier/page/:n?w=` | One page image of a freely readable item (for offline saving) |
 | `GET /api/books/:id/epub` | Gutenberg's illustrated EPUB edition |
 | `GET /api/audio?q=`, `/api/audio/:id` | LibriVox search, audiobook with chapters |
-| `GET /api/manga?q=&sort=&genre=&country=&status=&page=` | AniList browse and search |
-| `GET /api/manga/:id` | Series details and recommendations |
+| `GET /api/manga?q=&sort=&genre=&tag=&country=&status=&format=&decade=&page=` | AniList browse and search |
+| `GET /api/manga-spotlight` | Curated AniList rails (trending, top rated, completed, hidden gems, one-shots, manhwa, manhua) |
+| `GET /api/manga/:id` | Series details, characters, relations, tags, rankings and recommendations |
+| `GET /api/manga-staff?q=&page=`, `/api/manga-staff/:id` | Creator/mangaka search and bibliography |
+| `GET /api/manga-character?q=&page=`, `/api/manga-character/:id` | Character search and manga appearances |
+| `GET /api/mangadex?q=&lang=&page=`, `/api/mangadex/:id?lang=`, `/api/mangadex/chapter/:id` | MangaDex series, multi-language chapter feeds, official publisher links and pages |
+| `GET /api/commons?q=` | Wikimedia Commons public-domain & CC ukiyo-e / ehon plates |
+| `GET /api/cleveland?q=` | Cleveland Museum of Art CC0 Open Access ukiyo-e & prints |
+| `GET /api/ol-public?q=` | Open Library public-domain scans |
 | `GET /api/anilist/user/:name` | Someone's public AniList manga list |
 | `GET /api/loc?q=&page=` | Library of Congress scanned books before 1931 |
 | `GET /api/loc/:id` | One LoC item with its page images |

@@ -15,12 +15,13 @@ export function createClocktower(o) {
       target: [0, 1, 2].map(() => Math.floor(Math.random() * 6)),
       moves: 0,
       over: false,
+      result: "",
     };
     if (puzzle.gears.every((v, i) => v === puzzle.target[i])) puzzle.gears[0] = (puzzle.gears[0] + 1) % 6;
-    open();
+    open(true);
   }
 
-  function open() {
+  function open(newPuzzle = false) {
     const canChime = st.chimeDay !== today();
     let body = "";
 
@@ -35,17 +36,20 @@ export function createClocktower(o) {
     } else {
       const rows = [0, 1, 2].map((i) =>
         `<div class="se-good">
-          <span><strong>⚙️ Gear ${i + 1}: ${puzzle.gears[i]}</strong> <small>(Target: ${puzzle.target[i]})</small></span>
+          <span><strong>Gear ${i + 1}</strong><small>Position ${puzzle.gears[i]}, target ${puzzle.target[i]}. ${puzzle.gears[i] === puzzle.target[i] ? "Aligned." : "Needs adjustment."}</small></span>
           <div style="display:flex;gap:6px">
-            <button type="button" class="btn btn-sm" data-rot="${i}:-1" ${puzzle.over ? "disabled" : ""}>−1</button>
-            <button type="button" class="btn btn-sm btn-accent" data-rot="${i}:1" ${puzzle.over ? "disabled" : ""}>+1</button>
+            <button type="button" class="btn btn-sm" data-rot="${i}:-1" aria-label="Turn gear ${i + 1} back" aria-describedby="ct-status" ${newPuzzle && i === 0 ? "data-refocus" : ""} ${puzzle.over ? "disabled" : ""}>−1</button>
+            <button type="button" class="btn btn-sm btn-accent" data-rot="${i}:1" aria-label="Turn gear ${i + 1} forward" aria-describedby="ct-status" ${puzzle.over ? "disabled" : ""}>+1</button>
           </div>
         </div>`
       ).join("");
 
       body = `
         <p class="muted">Moves: <strong>${puzzle.moves}/12</strong> · Rotating Gear 1 nudges Gear 2; rotating Gear 2 nudges Gear 3.</p>
-        <div class="se-mkt" style="margin:10px 0">${rows}</div>
+        <p id="ct-status" tabindex="0" ${puzzle.over ? "data-refocus" : ""}>
+          ${puzzle.result || puzzle.gears.map((position, i) => `Gear ${i + 1}: ${position} of target ${puzzle.target[i]}.`).join(" ")}
+        </p>
+        <div class="se-mkt" role="group" aria-label="Clock gears" style="margin:10px 0">${rows}</div>
         ${puzzle.over ? `<button type="button" class="btn btn-accent" id="ct-go">New Alignment</button>` : ""}`;
     }
 
@@ -80,11 +84,11 @@ export function createClocktower(o) {
             s.mon += 55;
             addRenown?.(25);
             ping("done");
-            toast(`Clocktower synchronized in ${puzzle.moves} moves! +55 mon & +25 Renown!`);
+            puzzle.result = `Clocktower synchronized in ${puzzle.moves} moves. You earned 55 mon and 25 Renown.`;
             save(); hud();
           } else if (puzzle.moves >= 12) {
             puzzle.over = true;
-            toast("Out of moves! The gears reset.");
+            puzzle.result = "Out of moves. Choose New Alignment to try again.";
           }
           open();
         };
@@ -92,5 +96,5 @@ export function createClocktower(o) {
     });
   }
 
-  return { open, state: st };
+  return { open: () => open(), state: st };
 }

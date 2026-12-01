@@ -130,12 +130,13 @@ export function openPalette() {
     }, 250);
   };
 
-  let webPages = [];
-  Promise.all([kvGet("webBookmarks", []), kvGet("webHistory", [])]).then(([b, h]) => { const seen = new Set(); webPages = [...(b || []).map((x) => ({ ...x, mark: true })), ...(h || [])].filter((x) => x?.url && !seen.has(x.url) && seen.add(x.url)); if (input.value.trim()) draw(); }).catch(() => {});
+  let webPages = [], feedSpaces = [];
+  Promise.all([kvGet("webBookmarks", []), kvGet("webHistory", []), kvGet("feedSpaces", [])]).then(([b, h, sp]) => { const seen = new Set(); webPages = [...(b || []).map((x) => ({ ...x, mark: true })), ...(h || [])].filter((x) => x?.url && !seen.has(x.url) && seen.add(x.url)); feedSpaces = sp || []; if (input.value.trim()) draw(); }).catch(() => {});
   const draw = () => {
     const q = input.value.trim().toLowerCase();
     const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
     const webHits = q.length > 1 ? webPages.filter((p) => ((p.title || "") + " " + p.url).toLowerCase().includes(q)).slice(0, 5).map((p) => ({ group: "From your browser", label: p.title || p.url, sub: (p.mark ? "Bookmark · " : "") + hostOf(p.url), icon: p.mark ? "bookmark" : "browser", href: "web/" + encodeURIComponent(p.url) })) : [];
+    const spaceHits = feedSpaces.filter((s) => !q || `${s.name} ${s.description || ""} ${(s.include || []).join(" ")}`.toLowerCase().includes(q)).slice(0, 4).map((s) => ({ group: "Feed Spaces", label: `${s.icon || "✦"} ${s.name}`, sub: s.description || (s.include || []).join(", "), icon: "list", href: "feeds/sp/" + encodeURIComponent(s.id) }));
     const items = lib.items.filter((i) => !q || [i.title, i.series, i.author, i.link?.title, ...(i.tags || [])].join(" ").toLowerCase().includes(q))
       .sort((a, b) => (b.lastRead || 0) - (a.lastRead || 0)).slice(0, 8)
       .map((i) => ({ group: "Your library", label: i.title, sub: [i.series || i.author, i.type].filter(Boolean).join(" · "), img: coverSrc(i), href: "item/" + encodeURIComponent(i.id) }));
@@ -151,7 +152,7 @@ export function openPalette() {
       { group: "", label: "Audiobooks on LibriVox", icon: "headphones", href: "books/audio/" + encodeURIComponent(input.value.trim()) },
     ] : [];
     const actions = ACTIONS.filter(([l]) => !q || l.toLowerCase().includes(q)).slice(0, q ? 4 : 6).map(([label, ic, run]) => ({ group: "Actions", label, icon: ic, run }));
-    results = [...items, ...(insideQ && insideQ.toLowerCase() === q ? inside : []), ...webHits, ...web, ...actions, ...pages];
+    results = [...items, ...(insideQ && insideQ.toLowerCase() === q ? inside : []), ...spaceHits, ...webHits, ...web, ...actions, ...pages];
     sel = Math.min(sel, Math.max(0, results.length - 1));
     let lastGroup = null;
     list.innerHTML = results.map((r, i) => {

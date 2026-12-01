@@ -13,6 +13,11 @@ Kitsune aims to be usable by everyone and to follow WCAG 2.2 AA where practical.
 - On the main World map, **Location** shows your region, coordinates, the action within reach, and directions to nearby visited places. Turn on **World location announcements** to hear region and nearby action changes while the map has focus.
 - The main World map offers **World step buttons** for single-tile movement. **Untimed fishing** keeps the bite available until you choose to reel in. Change either preference in Accessibility settings, or change fishing mode during a cast.
 - Foxfire Memory Match names each card and lets you review mismatches at your own pace. Mosaic Court uses visible Sun and Moon labels with a text hint, and the Bell Foundry spells out the temperature status. Use the arrow keys to move between cards or tiles.
+- Lantern Hedge Maze describes your position and available paths, with direction buttons and arrow-key movement. Stained Glass Studio has a text view that lists every pane, its color, and its neighbors.
+- Canal Lock House describes transfers and all basin levels after each pour. Foxhold Locksmith supports named controls for individual pins and spells out past guesses and feedback.
+- Windvane Loft names each sail, heading, and target. Lantern Loom keeps unfinished color selections when you cut practice cloth and moves focus to the result after checking a pattern.
+- Lantern Printing Press lets you review and undo headline choices before printing. Brask Clocktower describes every gear and its target, including changes caused by neighboring gears.
+- Starlight Observatory has numbered buttons for connecting stars and a text progress report. Lantern Quiz Hall spells out answer feedback and moves focus to each new question or the final score.
 - Visual novels offer instant dialogue and deliberate advance, which keeps the current line in place when you click or scroll the scene.
 
 ## Known gaps

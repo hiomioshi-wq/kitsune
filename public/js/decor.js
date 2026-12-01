@@ -13,6 +13,7 @@ export const WALLPAPERS = {
   xsnow: { name: "Snowflakes", xmas: 1, ...s(64, 64, [[16, 16], [48, 48]].map(([x, y]) => [0, 60, 120].map((r) => `<path transform='rotate(${r} ${x} ${y})' d='M${x} ${y - 11}V${y + 11}M${x - 3} ${y - 8}l3 3 3-3M${x - 3} ${y + 8}l3-3 3 3'/>`).join("")).join("")) },
   xholly: { name: "Holly", xmas: 1, ...s(72, 56, "<path d='M18 18C12 10 8 12 4 8C4 14 2 16 4 20C9 18 14 22 18 18C24 10 28 12 32 8C32 14 34 16 32 20C27 18 22 22 18 18Z'/><circle cx='18' cy='22' r='3' fill='#000'/><path transform='translate(36 28)' d='M18 18C12 10 8 12 4 8C4 14 2 16 4 20C9 18 14 22 18 18C24 10 28 12 32 8C32 14 34 16 32 20C27 18 22 22 18 18Z'/><circle cx='54' cy='50' r='3' fill='#000'/>") },
   xtrees: { name: "Pine forest", xmas: 1, ...s(60, 60, "<path d='M15 6L24 20H19L27 32H3L11 20H6Z'/><path d='M15 32V37'/><path d='M45 34L52 45H48L54 54H36L42 45H38Z'/><path d='M45 54V58'/>") },
+  xaurora: { name: "Northern lights", xmas: 1, ...s(80, 60, "<path d='M0 24Q20 8 40 24T80 24M0 38Q20 22 40 38T80 38'/>" + star(18, 12, 3) + star(60, 48, 3)) },
   seigaiha: { name: "Seigaiha waves", ...s(40, 20, arcs(0, 20) + arcs(40, 20) + arcs(20, 10).replace(/<circle/g, "<circle")) },
   asanoha: { name: "Asanoha hemp", ...s(40, 70, "<path d='M20 0L40 11.7V35L20 46.7L0 35V11.7ZM20 0V46.7M0 11.7L40 35M40 11.7L0 35M20 46.7V70M0 35V58.3L20 70L40 58.3V35'/>") },
   shippo: { name: "Shippo circles", ...s(40, 40, "<circle cx='20' cy='20' r='20'/><circle cx='0' cy='0' r='20'/><circle cx='40' cy='0' r='20'/><circle cx='0' cy='40' r='20'/><circle cx='40' cy='40' r='20'/>") },

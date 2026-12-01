@@ -1,6 +1,7 @@
 import { MIDNIGHT_REGISTRAR, PATROL_BOSS } from "./blackwood-midnight-patrol.js";
 // Boss fights for the book realms: dodge what the book throws at you and grab the one thing that hurts it.
 import { DELVE_BOSSES } from "./delve.js";
+import { CHAIN_CHOREOGRAPHER, LV_BOSS } from "./blackwood-enemy-gauntlet.js";
 const AW = 720, AH = 460;
 export const BOSSES = {
   [PATROL_BOSS]: MIDNIGHT_REGISTRAR,
@@ -117,6 +118,7 @@ export const BOSSES = {
 };
 
 Object.assign(BOSSES, DELVE_BOSSES);
+Object.assign(BOSSES, { [LV_BOSS]: CHAIN_CHOREOGRAPHER });
 
 export function startBoss(id, api) {
   const B = BOSSES[id], t0 = performance.now(); let px = AW / 2, py = AH - 70, dir = "up", step = 0, moving = false, hearts = 5, hp = B.hp, shots = [], zones = [], sweeps = [], token = null, nextAtk = t0 + 1300, atk = 0, hurtT = 0, hitT = 0, over = false, spin = 0;

@@ -67,7 +67,7 @@ export function createStainedGlass(o) {
   const { panel, ping, save } = o;
   const fresh = (day) => { const w = windowFor(day); return { colour: w.near.map((_, p) => w.fixed[p] ?? -1), brush: 0, done: false }; };
   const house = dailyHouse(o, { key: "stainedglass", hat: "glazierhat", furn: "suncatcher", fresh });
-  let note = "";
+  let note = "", listView = false;
 
   function open() {
     const run = house.run();
@@ -82,16 +82,25 @@ export function createStainedGlass(o) {
       const head = first.get(p) === i;
       return `<button type="button" data-key="c${i}" data-pane="${p}" ${head ? "" : 'tabindex="-1" aria-hidden="true"'} ${run.done || p in fixed ? 'aria-disabled="true"' : ""} ${head ? `aria-label="Pane ${p + 1}: ${c < 0 ? "clear" : GLASS[c].name}${p in fixed ? ", set by the glazier" : ""}${bad[p] ? ", clashes with a neighbour" : ""}"` : ""} style="width:100%;height:100%;min-height:0;padding:0;min-width:0;border-radius:0;cursor:${p in fixed ? "default" : "pointer"};font-size:15px;color:#fff;text-shadow:0 1px 2px #000;background:${c < 0 ? "rgba(220,235,255,.18)" : GLASS[c].hex};border-left:${lead(i - 1, x > 0)};border-right:${lead(i + 1, x < SIDE - 1)};border-top:${lead(i - SIDE, y > 0)};border-bottom:${lead(i + SIDE, y < SIDE - 1)}">${head ? (p in fixed ? "📌" : bad[p] ? "✕" : c < 0 ? "" : GLASS[c].mark) : ""}</button>`;
     }).join("");
+    const paneList = near.map((neighbors, pane) => {
+      const color = GLASS[run.colour[pane]]?.name || "Clear";
+      const neighborsText = [...neighbors].sort((a, b) => a - b)
+        .map((neighbor) => `${neighbor + 1} (${GLASS[run.colour[neighbor]]?.name || "clear"})`).join(", ");
+      return `<li><button class="btn" type="button" data-key="pane${pane}" data-pane="${pane}" aria-describedby="glass-neighbors-${pane}" aria-disabled="${run.done || pane in fixed}">Pane ${pane + 1} · ${color}${pane in fixed ? " · Fixed" : ""}${bad[pane] ? " · Color conflict" : ""}</button>
+        <span id="glass-neighbors-${pane}">Touches panes ${neighborsText}.</span></li>`;
+    }).join("");
     const brushes = GLASS.map((g, i) => `<button type="button" class="btn${run.brush === i ? " btn-accent" : ""}" data-key="g${i}" data-glass="${i}" aria-pressed="${run.brush === i}"><span style="color:${g.hex}">${g.mark}</span> ${g.name}</button>`).join("");
 
     panel(`Stained Glass Studio · ${house.st.solves} window${house.st.solves === 1 ? "" : "s"}`, `
       <p class="muted">Pick a glass, then tap panes to fit it. Panes that share an edge must be different colours. Tap a pane again to clear it. Panes marked 📌 are already set.</p>
       <div class="chips" style="justify-content:center">${brushes}</div>
-      <div><div style="display:grid;grid-template-columns:repeat(${SIDE},1fr);grid-template-rows:repeat(${SIDE},minmax(0,1fr));aspect-ratio:1;flex:none;box-sizing:border-box;width:100%;max-width:330px;margin:10px auto;border:5px solid #1c1826;border-radius:10px;overflow:hidden">${cells}</div></div>
+      <button class="btn" type="button" data-key="pane-view" aria-pressed="${listView}">Text view</button>
+      ${listView ? `<ol class="wd-list" aria-label="Panes and their neighbors">${paneList}</ol>` : `<div><div style="display:grid;grid-template-columns:repeat(${SIDE},1fr);grid-template-rows:repeat(${SIDE},minmax(0,1fr));aspect-ratio:1;flex:none;box-sizing:border-box;width:100%;max-width:330px;margin:10px auto;border:5px solid #1c1826;border-radius:10px;overflow:hidden">${cells}</div></div>`}
       <p style="text-align:center;margin:8px 0"><strong>Panes fitted:</strong> ${run.colour.filter((c) => c >= 0).length}/${PANES} · <strong>Clashing:</strong> ${bad.filter(Boolean).length}${house.paid() ? " · <strong>Fee paid today</strong>" : ""}</p>
       <div class="chips" style="justify-content:center"><button type="button" class="btn" data-key="reset">Take the glass out</button></div>
       ${note ? `<p class="hint" aria-live="polite">${note}</p>` : ""}
     `, (e) => {
+      e.querySelector('[data-key="pane-view"]').onclick = () => { listView = !listView; open(); };
       e.querySelectorAll("[data-glass]").forEach((b) => (b.onclick = () => { run.brush = +b.dataset.glass; save(); open(); }));
       e.querySelectorAll("[data-pane]").forEach((b) => (b.onclick = () => {
         const p = +b.dataset.pane;

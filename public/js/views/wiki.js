@@ -9,6 +9,7 @@ import {
   PRESET_WIKIS, WIKI_GROUPS, WIKI_PACKS,
 } from "../mediawiki.js";
 import { isKids } from "../profiles.js";
+import { ORIGINALS, SERIES, addOriginal, addSeriesItem, getCreatorOriginals } from "../originals.js";
 
 const WIKIPEDIA = {
   id: "en-wikipedia-org", name: "Wikipedia", api: "https://en.wikipedia.org/w/api.php",
@@ -32,20 +33,80 @@ async function getWikis() {
   return l;
 }
 const setWikis = (l) => kvSet("wikis", l);
+// Multiple imports can discover wikis in parallel. Serialize the read/modify/write
+// step so a slower discovery cannot overwrite a wiki added by another task.
+let wikiWriteQueue = Promise.resolve();
+function updateWikis(mutator) {
+  const update = wikiWriteQueue.then(async () => {
+    const current = await getWikis();
+    const next = mutator(current);
+    if (next !== current) await setWikis(next);
+    return next;
+  });
+  wikiWriteQueue = update.catch(() => {});
+  return update;
+}
 const kindOf = (w) => (/fandom\.com/.test(w.api) ? "Fandom" : /miraheze\.org/.test(w.api) ? "Miraheze" : /wiki(pedia|books|voyage|quote|news|versity|source|media)\.org|wiktionary/.test(w.api) ? "Wikimedia" : "MediaWiki");
 const enc = (s) => encodeURIComponent(s).replace(/%20/g, "_");
 const dec = (s) => { try { return decodeURIComponent(s || "").replace(/_/g, " "); } catch { return String(s || "").replace(/_/g, " "); } };
 const wpLink = (lang, t) => `#wiki/${lang}-wikipedia-org/${enc(t)}`;
 
+async function addDiscoveredWiki(w) {
+  let added = false;
+  const list = await updateWikis((list) => {
+    const have = list.find((x) => x.id === w.id);
+    if (have) return list;
+    if (isKids()) throw new Error("Ask a grown-up to add new wikis.");
+    added = true;
+    return [...list, w];
+  });
+  return { wiki: list.find((x) => x.id === w.id), added };
+}
+
 // Add a wiki by address (or reuse it if it's already in the list) and return it.
 export async function ensureWiki(input) {
-  const w = await discover(input);
-  const list = await getWikis();
-  const have = list.find((x) => x.id === w.id);
-  if (have) return have;
-  if (isKids()) throw new Error("Ask a grown-up to add new wikis.");
-  await setWikis([...list, w]);
-  return w;
+  return (await addDiscoveredWiki(await discover(input))).wiki;
+}
+
+function importAddresses(raw) {
+  const entries = [];
+  const add = (value) => {
+    let address = String(value || "").trim();
+    if (!address || address.startsWith("#")) return;
+    // Accept Markdown links, bullets, labels, and pasted paragraphs containing URLs.
+    address = address.replace(/^```(?:text|txt|url|urls)?\s*/i, "").replace(/```\s*$/, "")
+      .replace(/^(?:[-*+•]|\d+[.)])\s*/, "").trim();
+    const markdown = address.match(/^\[[^\]]+\]\((https?:\/\/[^\s)]+)\)$/i);
+    if (markdown) address = markdown[1];
+    const urls = address.match(/https?:\/\/[^\s<>\])},;]+/gi);
+    if (urls?.length) { urls.forEach((url) => entries.push(url.replace(/[.,!?]+$/, ""))); return; }
+    address = address.replace(/^(?:wiki|address|url)\s*[:=]\s*/i, "");
+    // A host or API path can be wrapped in Markdown punctuation or quotes.
+    address = address.replace(/^[<("'`]+|[>"'`]+$/g, "").trim();
+    if (/^(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s,;]*)?$/i.test(address)) entries.push(address);
+  };
+  for (const line of String(raw || "").split(/[\r\n]+/)) {
+    for (const part of line.split(/[,;]+/)) add(part);
+  }
+  return [...new Set(entries)];
+}
+
+async function importWikiAddresses(addresses, onProgress = () => {}) {
+  const failed = [];
+  let added = 0, alreadyHad = 0, cursor = 0, finished = 0;
+  const worker = async () => {
+    while (cursor < addresses.length) {
+      const address = addresses[cursor++];
+      try {
+        const result = await addDiscoveredWiki(await discover(address));
+        if (result.added) added++; else alreadyHad++;
+      }
+      catch (error) { failed.push({ address, error: error?.message || "Could not add this wiki." }); }
+      onProgress(++finished, addresses.length);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(3, addresses.length) }, worker));
+  return { added, alreadyHad, failed, total: addresses.length };
 }
 
 // Articles you've opened recently, newest first.
@@ -103,17 +164,50 @@ export async function render(view, _name, params) {
 // The local story index is generated from the same library that powers the reader.
 // That keeps new Originals, imported chapters, books, and future series visible here
 // without maintaining a second catalog by hand.
-function storyEntries() {
-  return lib.items.filter((item) => item.type === "manga" || item.series).map((item) => ({
+function storyEntries(creatorWorks = []) {
+  // Build the index from the complete Originals catalogue, then overlay saved
+  // library records. Previously only items a reader had already opened were
+  // indexed, so most Originals looked missing until added one at a time.
+  const entries = new Map();
+  for (const item of ORIGINALS) {
+    const record = { ...item, type: item.type || "book", description: item.blurb, storyId: item.id };
+    entries.set(item.id, record);
+  }
+  for (const series of SERIES) for (const item of series.items || []) {
+    entries.set(item.id, { ...item, type: "book", series: series.title, description: item.blurb || series.blurb, cover: item.cover || series.cover, storyId: item.id, seriesId: series.id });
+  }
+  for (const item of creatorWorks) if (item?.id && item.title) entries.set(item.id, {
+    ...item, type: "book", series: item.seriesTitle || "", description: item.blurb,
+    storyId: item.id, creatorOriginal: true,
+  });
+  for (const item of lib.items) if (item.type === "manga" || item.series || item.tags?.includes("kitsune originals") || /kitsune original/i.test(item.origin || "")) {
+    entries.set(item.id, { ...(entries.get(item.id) || {}), ...item, storyId: item.id });
+  }
+  return [...entries.values()].map((item) => ({
     ...item,
-    storyKey: seriesKey(item),
+    // Keep a catalog series URL stable when a saved chapter later gains an
+    // AniList link. External links enrich the record, they do not rename it.
+    storyKey: item.series ? `s-${String(item.series).toLowerCase().trim()}` : seriesKey(item),
     storyTitle: item.series || item.title,
   }));
 }
 
-function storyGroups() {
+async function openStoryEntry(id, creatorWorks = []) {
+  let item = getItem(id);
+  if (item) { openItem(item); return; }
+  const entry = storyEntries(creatorWorks).find((candidate) => candidate.id === id);
+  if (entry?.seriesId) {
+    const series = SERIES.find((candidate) => candidate.id === entry.seriesId);
+    const source = series?.items.find((candidate) => candidate.id === entry.id);
+    if (series && source) item = await addSeriesItem(series, source);
+  } else if (entry && !entry.creatorOriginal) item = await addOriginal(entry);
+  if (!item) throw new Error("This story is listed in the index, but its reader copy could not be found.");
+  openItem(item);
+}
+
+function storyGroups(creatorWorks = []) {
   const map = new Map();
-  for (const item of storyEntries()) {
+  for (const item of storyEntries(creatorWorks)) {
     if (!map.has(item.storyKey)) map.set(item.storyKey, { key: item.storyKey, title: item.storyTitle, items: [] });
     map.get(item.storyKey).items.push(item);
   }
@@ -131,22 +225,51 @@ function storyProgress(item, progress) {
 
 async function localWiki(view) {
   setCrumbs([["Wikis", "wiki"], ["Kitsune Story Wiki", ""]]);
-  const groups = storyGroups();
-  const progress = await allProgress();
+  const [creatorWorks, progress] = await Promise.all([getCreatorOriginals(), allProgress()]);
+  const groups = storyGroups(creatorWorks);
   const chapters = groups.reduce((n, g) => n + g.items.length, 0);
   const complete = groups.reduce((n, g) => n + g.items.filter((i) => storyProgress(i, progress) >= 100).length, 0);
+  // Cache searchable text once. Rebuilding it for every input event made the
+  // filter lag as the catalog grew into thousands of chapter records.
+  const searchableGroups = groups.map((group) => ({
+    group,
+    text: normalizeStorySearch([group.title, ...group.items.flatMap((item) => [item.title, item.description, item.blurb, item.author, item.label])]
+      .filter(Boolean).join(" ")),
+  }));
+  const searchableChapters = groups.flatMap((group) => group.items.map((item) => ({
+    group, item,
+    text: normalizeStorySearch([group.title, item.title, item.description, item.blurb, item.author, item.label].filter(Boolean).join(" ")),
+    // Saved Originals keep their complete prose in the library. Index the full
+    // text too, so a distinctive line or scene can find its chapter.
+    body: typeof item.source?.text === "string" ? normalizeStorySearch(item.source.text) : typeof item.source?.cachedText === "string" ? normalizeStorySearch(item.source.cachedText) : "",
+    lines: typeof item.source?.text === "string" ? item.source.text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean) : [],
+  })));
   view.innerHTML = `
     <div class="page-head"><div><p class="eyebrow">Kitsune Originals · Living index</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/wiki.png" alt="Kitsune Story Wiki"></h1>
       <p class="lede">Every series, chapter, one-shot, spinoff, and imported story in your library, collected in one browseable canon guide.</p>
       <div class="wk-stats muted">${groups.length} ${groups.length === 1 ? "series" : "series"} · ${chapters} ${chapters === 1 ? "chapter" : "chapters"} · ${complete} finished</div></div>
       <form class="search" id="ks-search" role="search">${icon("search")}<input class="field" type="search" placeholder="Search series or chapters"><button class="btn btn-accent">Search</button></form></div>
+    <section class="section" id="ks-match-section" hidden><div class="section-head"><h2 class="h2">Matching chapters</h2><span class="muted" id="ks-match-count"></span></div><div class="list" id="ks-matches"></div></section>
     <section class="section"><div class="section-head"><h2 class="h2">Story index</h2><span class="muted" id="ks-count">${groups.length} series</span></div>
       <div class="wk-picks" id="ks-groups"></div></section>
     ${!groups.length ? `<section class="section"><div class="panel"><p class="muted" style="margin:0">Add a chapter to your library and it will appear here automatically.</p></div></section>` : ""}`;
-  const draw = (query = "") => {
-    const q = query.trim().toLowerCase();
-    const list = groups.filter((g) => !q || g.title.toLowerCase().includes(q) || g.items.some((i) => i.title.toLowerCase().includes(q)));
-    $("#ks-count", view).textContent = `${list.length} ${list.length === 1 ? "series" : "series"}`;
+  const PAGE_SIZE = 48;
+  let currentList = groups;
+  let visibleCount = PAGE_SIZE;
+  const draw = (query = "", reset = true) => {
+    const terms = normalizeStorySearch(query).split(/\s+/).filter(Boolean);
+    currentList = searchableGroups.filter((entry) => terms.every((term) => entry.text.includes(term))).map((entry) => entry.group);
+    if (reset) visibleCount = PAGE_SIZE;
+    const matching = terms.length ? searchableChapters.filter((entry) => terms.every((term) => entry.text.includes(term) || entry.body.includes(term))).slice(0, 12) : [];
+    $("#ks-match-section", view).hidden = !matching.length;
+    $("#ks-match-count", view).textContent = matching.length === 12 ? "Top 12 matches" : `${matching.length} ${matching.length === 1 ? "match" : "matches"}`;
+    $("#ks-matches", view).innerHTML = matching.map(({ group, item, lines }) => {
+      const line = lines.find((candidate) => terms.some((term) => normalizeStorySearch(candidate).includes(term)));
+      const excerpt = line ? line.slice(0, 240) + (line.length > 240 ? "…" : "") : item.description || item.blurb || "";
+      return `<div class="row" style="grid-template-columns:minmax(0,1fr) auto;gap:12px"><div class="row-main"><strong>${esc(item.title)}</strong><span class="sub">${esc(group.title)} · ${esc(item.label || "Original")}${line ? " · text match" : ""}</span><span class="sub" style="white-space:normal">${esc(excerpt)}</span></div><button class="btn btn-sm btn-accent" type="button" data-open-story="${esc(item.id)}">Read</button></div>`;
+    }).join("");
+    const list = currentList.slice(0, visibleCount);
+    $("#ks-count", view).textContent = `${currentList.length} ${currentList.length === 1 ? "series" : "series"}`;
     $("#ks-groups", view).innerHTML = list.map((g) => {
       const done = g.items.filter((i) => storyProgress(i, progress) >= 100).length;
       const latest = g.items[g.items.length - 1];
@@ -155,26 +278,70 @@ async function localWiki(view) {
         <strong>${esc(g.title)}</strong><span class="muted">${plural(g.items.length, "chapter")} · ${done}/${g.items.length} finished</span>
         <span class="muted">${esc(g.items.slice(0, 3).map((i) => i.title).join(" · "))}${g.items.length > 3 ? " · …" : ""}</span></a>`;
     }).join("") || `<p class="muted">No stories match “${esc(query)}”.</p>`;
+    $("#ks-more", view).hidden = visibleCount >= currentList.length;
   };
   $("#ks-search", view).onsubmit = (e) => { e.preventDefault(); draw($("#ks-search input", view).value); };
   $("#ks-search input", view).oninput = (e) => draw(e.target.value);
+  $("#ks-groups", view).insertAdjacentHTML("afterend", `<div class="more"><button class="btn" type="button" id="ks-more" hidden>Load 48 more series</button></div>`);
+  $("#ks-more", view).addEventListener("click", () => { visibleCount += PAGE_SIZE; draw($("#ks-search input", view).value, false); });
+  view.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-open-story]");
+    if (!button) return;
+    button.disabled = true;
+    try { await openStoryEntry(button.dataset.openStory, creatorWorks); }
+    catch (error) { toast(error?.message || "This story could not be opened."); button.disabled = false; }
+  });
   draw();
 }
 
+function normalizeStorySearch(value) {
+  return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
+}
+
 async function localSeriesPage(view, key) {
-  const group = storyGroups().find((g) => g.key === key);
+  const creatorWorks = await getCreatorOriginals();
+  const group = storyGroups(creatorWorks).find((g) => g.key === key);
   if (!group) { view.innerHTML = emptyState("Story series not found.", "The library entry may have been removed.", `<a class="btn" href="#wiki/kitsune-world">Back to Story Wiki</a>`); return; }
   const progress = await allProgress();
   const first = group.items[0];
   setCrumbs([["Wikis", "wiki"], ["Kitsune Story Wiki", "wiki/kitsune-world"], [group.title, ""]]);
+  const PAGE_SIZE = 60;
+  let visibleCount = PAGE_SIZE;
+  let chapterQuery = "";
+  let visibleItems = group.items;
+  const renderChapters = () => visibleItems.slice(0, visibleCount).map((item) => {
+      const pct = storyProgress(item, progress);
+      return `<div class="row" style="grid-template-columns:64px minmax(0,1fr) auto;gap:12px"><img src="${esc(coverSrc(item) || item.cover || "")}" alt="" loading="lazy" style="width:64px;height:84px;object-fit:cover;border-radius:6px;background:var(--bg-2)" onerror="this.style.display='none'"><div class="row-main"><strong>${esc(item.title)}</strong><span class="sub">${item.volume != null ? `Chapter ${esc(String(item.volume))} · ` : ""}${item.pages ? `${plural(item.pages, "page")} · ` : ""}${pct >= 100 ? "Finished" : pct ? `${pct}% read` : getItem(item.id) ? "Unread" : "Ready to read"}</span><span class="sub" style="white-space:normal">${esc(item.description || item.blurb || "No chapter summary yet.")}</span></div><button class="btn btn-sm btn-accent" type="button" data-open-story="${esc(item.id)}" data-series-id="${esc(item.seriesId || "")}">${pct ? "Continue" : "Read"}</button></div>`;
+    }).join("");
   view.innerHTML = `<div class="page-head"><div><p class="eyebrow">Kitsune Story Wiki · Series</p><h1 class="h1">${esc(group.title)}</h1>
     <p class="lede">${esc(first.description || first.blurb || "A Kitsune library series with chapter notes and reading links.")}</p>
     <div class="linkgrid"><a class="btn btn-sm" href="#wiki/kitsune-world">← All stories</a><span class="muted" style="align-self:center">${plural(group.items.length, "chapter")}</span></div></div></div>
-    <section class="section"><div class="section-head"><h2 class="h2">Chapters and editions</h2></div><div class="list">${group.items.map((item, i) => {
-      const pct = storyProgress(item, progress);
-      return `<div class="row" style="grid-template-columns:64px minmax(0,1fr) auto;gap:12px"><img src="${esc(coverSrc(item) || "")}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:6px;background:var(--bg-2)" onerror="this.style.display='none'"><div class="row-main"><strong>${esc(item.title)}</strong><span class="sub">${item.volume != null ? `Chapter ${esc(String(item.volume))} · ` : ""}${plural(item.pages || 0, "page")} · ${pct >= 100 ? "Finished" : pct ? `${pct}% read` : "Unread"}</span><span class="sub" style="white-space:normal">${esc(item.description || item.blurb || "No chapter summary yet.")}</span></div><button class="btn btn-sm btn-accent" type="button" data-open-story="${esc(item.id)}">${pct ? "Continue" : "Read"}</button></div>`;
-    }).join("")}</div></section>`;
-  view.addEventListener("click", (e) => { const b = e.target.closest("[data-open-story]"); if (b) { const item = getItem(b.dataset.openStory); if (item) openItem(item); } });
+    <section class="section"><div class="section-head"><h2 class="h2">Chapters and editions</h2><span class="muted" id="ks-chapter-count">Showing ${Math.min(visibleCount, group.items.length)} of ${group.items.length}</span></div><form class="search" id="ks-chapter-search" role="search" style="margin:0 0 14px">${icon("search")}<input class="field" type="search" placeholder="Search chapters, descriptions, or episode labels"><button class="btn">Find</button></form><div class="list" id="ks-chapters">${renderChapters()}</div><div class="more"><button class="btn" type="button" id="ks-more" ${group.items.length <= visibleCount ? "hidden" : ""}>Load 60 more chapters</button></div></section>`;
+  const filterChapters = () => {
+    const terms = normalizeStorySearch(chapterQuery).split(/\s+/).filter(Boolean);
+    visibleItems = group.items.filter((item) => {
+      const text = normalizeStorySearch([item.title, item.label, item.description, item.blurb, item.author].filter(Boolean).join(" "));
+      return terms.every((term) => text.includes(term));
+    });
+    visibleCount = PAGE_SIZE;
+    $("#ks-chapters", view).innerHTML = renderChapters() || `<p class="muted">No chapters match “${esc(chapterQuery)}”.</p>`;
+    $("#ks-chapter-count", view).textContent = `Showing ${Math.min(visibleCount, visibleItems.length)} of ${visibleItems.length}`;
+    $("#ks-more", view).hidden = visibleCount >= visibleItems.length;
+  };
+  $("#ks-chapter-search", view).addEventListener("submit", (e) => { e.preventDefault(); chapterQuery = $("#ks-chapter-search input", view).value; filterChapters(); });
+  $("#ks-chapter-search input", view).addEventListener("input", (e) => { chapterQuery = e.target.value; filterChapters(); });
+  $("#ks-more", view)?.addEventListener("click", () => {
+    visibleCount += PAGE_SIZE;
+    $("#ks-chapters", view).innerHTML = renderChapters();
+    $("#ks-chapter-count", view).textContent = `Showing ${Math.min(visibleCount, visibleItems.length)} of ${visibleItems.length}`;
+    $("#ks-more", view).hidden = visibleCount >= visibleItems.length;
+  });
+  view.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-open-story]"); if (!b) return;
+    b.disabled = true;
+    try { await openStoryEntry(b.dataset.openStory, creatorWorks); }
+    catch (error) { toast(error?.message || "This story could not be opened."); b.disabled = false; }
+  });
 }
 
 async function hub(view, wikis) {
@@ -189,7 +356,7 @@ async function hub(view, wikis) {
   const notes = Object.values(notesMap || {}).filter((n) => n?.text?.trim()).sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 8);
   const recent = history.filter((x) => wikis.some((w) => w.id === x.wid)).slice(0, 10);
   const offline = lib.items.filter((i) => i.source?.kind === "wiki").slice(0, 12);
-  const localGroups = storyGroups();
+  const localGroups = storyGroups(await getCreatorOriginals());
   const localChapters = localGroups.reduce((n, g) => n + g.items.length, 0);
   const groups = Object.values(WIKI_GROUPS);
   view.innerHTML = `
@@ -271,8 +438,8 @@ async function hub(view, wikis) {
     const data = JSON.stringify({ wikis, bookmarks }, null, 2);
     const m = modal({
       title: "Export / Import wikis",
-      body: `<p class="muted" style="margin:0 0 10px;font-size:13px">Back up your wiki list and bookmarked articles, or paste an exported JSON backup (or a list of wiki addresses, one per line).</p>
-        <textarea class="field" id="wk-io-txt" rows="8" style="width:100%;font:12.5px/1.45 var(--f-mono)">${esc(data)}</textarea>`,
+      body: `<p class="muted" style="margin:0 0 10px;font-size:13px">Back up your wiki list and bookmarked articles, or paste a long list of wiki addresses, one per line. Imports accept plain addresses, wiki links, and bullet lists.</p>
+        <textarea class="field" id="wk-io-txt" rows="18" spellcheck="false" style="width:100%;font:12.5px/1.45 var(--f-mono)">${esc(data)}</textarea><p class="status" id="wk-io-status" aria-live="polite" style="white-space:pre-wrap;max-height:180px;overflow:auto"></p>`,
       actions: `<button class="btn" type="button" id="wk-io-copy">Copy JSON</button><button class="btn" type="button" id="wk-io-dl">Download .json</button><button class="btn btn-accent" type="button" id="wk-io-imp">Import</button>`,
     });
     $("#wk-io-copy", m.root).onclick = async () => { try { await navigator.clipboard.writeText($("#wk-io-txt", m.root).value); toast("Copied to clipboard."); } catch { toast("Copy failed."); } };
@@ -284,29 +451,74 @@ async function hub(view, wikis) {
     $("#wk-io-imp", m.root).onclick = async () => {
       const raw = $("#wk-io-txt", m.root).value.trim();
       if (!raw) return;
-      let added = 0;
+      const status = $("#wk-io-status", m.root);
+      const button = $("#wk-io-imp", m.root);
+      button.disabled = true;
+      let added = 0, alreadyHad = 0, failedItems = [], total = 0;
       try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.wikis)) {
-          const cur = await getWikis();
-          const ids = new Set(cur.map((x) => x.id));
-          const merged = [...cur];
-          for (const w of parsed.wikis) if (w?.id && w?.api && !ids.has(w.id)) { ids.add(w.id); merged.push(w); added++; }
-          await setWikis(merged);
+        let parsed = null;
+        try { parsed = JSON.parse(raw); } catch (error) {
+          if (/^[{[]/.test(raw)) throw new Error("This looks like JSON but could not be parsed. Check the brackets and quotes, then try again.");
         }
-        if (Array.isArray(parsed.bookmarks)) {
+        const asAddressList = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed?.wikis) && parsed.wikis.every((item) => typeof item === "string") && !Array.isArray(parsed.bookmarks)
+            ? parsed.wikis : null;
+        if (asAddressList) {
+          const addresses = importAddresses(asAddressList.join("\n"));
+          const result = await importWikiAddresses(addresses, (done, count) => { status.textContent = `Checking wiki ${done} of ${count}…`; });
+          added = result.added; alreadyHad = result.alreadyHad; failedItems = result.failed; total = result.total;
+          status.textContent = failedItems.length
+            ? `Finished ${total} wiki addresses. Added ${added}, already listed ${alreadyHad}, failed ${failedItems.length}.\n\n${failedItems.map((item) => `${item.address}: ${item.error}`).join("\n")}`
+            : `Finished ${total} wiki addresses. Added ${added}; ${alreadyHad} were already in your list.`;
+        } else if (parsed && typeof parsed === "object" && (Array.isArray(parsed.wikis) || Array.isArray(parsed.bookmarks))) {
+          const imported = (parsed.wikis || []).filter((w) => w?.id && w?.api);
+          await updateWikis((cur) => {
+            const ids = new Set(cur.map((x) => x.id));
+            const merged = [...cur];
+            for (const w of imported) if (!ids.has(w.id)) { ids.add(w.id); merged.push(w); added++; }
+            return merged;
+          });
+          total += (parsed.wikis || []).length;
+        }
+        if (Array.isArray(parsed?.bookmarks)) {
           const curB = await getBookmarks();
           const keys = new Set(curB.map((x) => `${x.wid}|${x.title}`));
           const mergedB = [...curB];
-          for (const b of parsed.bookmarks) if (b?.wid && b?.title && !keys.has(`${b.wid}|${b.title}`)) { keys.add(`${b.wid}|${b.title}`); mergedB.push(b); }
+          for (const b of parsed.bookmarks) if (b?.wid && b?.title && !keys.has(`${b.wid}|${b.title}`)) { keys.add(`${b.wid}|${b.title}`); mergedB.push(b); added++; }
           await kvSet("wikiBookmarks", mergedB.slice(0, 80));
+          total += parsed.bookmarks.length;
         }
-      } catch {
-        const lines = raw.split(/[\r\n,]+/).map((s) => s.trim()).filter(Boolean);
-        for (const line of lines) { try { await ensureWiki(line); added++; } catch {} }
+        else if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && !asAddressList) {
+          throw new Error("JSON backup must contain a wikis or bookmarks array.");
+        } else if (parsed !== null && !asAddressList) {
+          throw new Error("Paste a JSON backup or a list of wiki addresses.");
+        } else if (parsed === null) {
+          const result = await importWikiAddresses(importAddresses(raw), (done, count) => {
+            status.textContent = `Checking wiki ${done} of ${count}…`;
+          });
+          added = result.added;
+          alreadyHad = result.alreadyHad;
+          failedItems = result.failed;
+          total = result.total;
+          status.textContent = failedItems.length
+            ? `Finished ${total} wiki addresses. Added ${added}, already listed ${alreadyHad}, failed ${failedItems.length}.\n\n${failedItems.map((item) => `${item.address}: ${item.error}`).join("\n")}`
+            : `Finished ${total} wiki addresses. Added ${added}; ${alreadyHad} were already in your list.`;
+        }
+      } catch (error) {
+        status.textContent = error.message || "Import failed.";
+        button.disabled = false;
+        return;
+      }
+      if (failedItems.length) {
+        button.disabled = false;
+        button.textContent = "Retry failed addresses";
+        $("#wk-io-txt", m.root).value = failedItems.map((item) => item.address).join("\n");
+        toast(`Added ${added}; ${failedItems.length} wiki ${failedItems.length === 1 ? "address needs" : "addresses need"} attention. Retry targets only failed addresses.`);
+        return;
       }
       m.close();
-      toast(added ? `Imported ${plural(added, "wiki")}.` : "Updated bookmarks / nothing new to add.");
+      toast(added ? `Imported ${plural(added, "entry")}.` : total ? "Everything was already in your list." : "Nothing new to add.");
       render(view, "wiki", []);
     };
   });
@@ -349,22 +561,31 @@ async function hub(view, wikis) {
     if (r) { const w = wikis.find((x) => x.id === r.dataset.rm); if (await confirmBox(`Remove ${w.name}?`, "Saved articles stay in your library.", "Remove")) { await setWikis(wikis.filter((x) => x !== w)); render(view, "wiki", []); } }
   });
 
-  // Search every wiki in your list at once.
+  // Search every wiki in your list at once. Ignore responses from an older query
+  // or a result panel the user has already cleared.
+  let allSearchRun = 0;
   $("#wk-all", view).onsubmit = async (e) => {
     e.preventDefault();
     const text = $("#wk-all input", view).value.trim(); if (!text) return;
+    const run = ++allSearchRun;
     const out = $("#wk-allres", view);
     out.innerHTML = `<div class="section-head" style="margin-top:16px"><h2 class="h2">Results for “${esc(text)}”</h2><button class="link-btn" type="button" id="wk-all-clear">Clear</button></div>`
       + wikis.map((w) => `<section class="section" style="margin-top:16px" data-w="${esc(w.id)}"><div class="section-head"><h3 class="h3"><a href="#wiki/${esc(w.id)}" style="color:inherit;text-decoration:none">${esc(w.name)}</a></h3><span class="muted" style="font-size:13px">Searching…</span></div><div class="list"></div></section>`).join("");
-    $("#wk-all-clear", out).onclick = () => { out.innerHTML = ""; $("#wk-all input", view).value = ""; };
-    await Promise.allSettled(wikis.map(async (w) => {
+    $("#wk-all-clear", out).onclick = () => { allSearchRun++; out.innerHTML = ""; $("#wk-all input", view).value = ""; };
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < wikis.length) {
+      const w = wikis[cursor++];
       const sec = out.querySelector(`[data-w="${CSS.escape(w.id)}"]`);
       try {
         const d = await search(w, text);
+        if (run !== allSearchRun || !sec?.isConnected) return;
         sec.querySelector(".muted").textContent = d.results.length ? `${d.total != null ? d.total.toLocaleString() : d.results.length} results` : "Nothing found";
         sec.querySelector(".list").innerHTML = d.results.slice(0, 4).map((r) => resultRow(w, r)).join("");
-      } catch (err) { sec.querySelector(".muted").textContent = err.message; }
-    }));
+      } catch (err) { if (run === allSearchRun && sec?.isConnected) sec.querySelector(".muted").textContent = err.message; }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, wikis.length) }, worker));
   };
 
   // Wikipedia's daily feed: featured article, picture of the day, in the news, on this day, most read.
@@ -448,16 +669,30 @@ async function wikiHome(view, w) {
   // Search + live type-ahead suggestions.
   const sugEl = $("#wh-suggest", view);
   const inputEl = $("#wh-form input", view);
+  let searchRun = 0, searchBusy = false;
   const run = async (more = false) => {
-    if (!more) { st.offset = 0; $("#wh-out", view).innerHTML = ""; }
+    if (searchBusy || (more && st.offset == null)) return;
+    const runId = more ? searchRun : ++searchRun;
+    if (!more) { st.offset = 0; $("#wh-out", view).innerHTML = ""; $("#wh-more", view).hidden = true; }
+    searchBusy = true;
+    $("#wh-form button", view).disabled = true;
+    $("#wh-more", view).disabled = true;
     if (sugEl) sugEl.hidden = true;
     const s = $("#wh-s", view); s.className = "status"; s.textContent = "Searching…";
     try {
-      const d = await search(w, st.q, st.offset);
+      const d = await search(w, st.q, more ? st.offset : 0);
+      if (runId !== searchRun) return;
       $("#wh-out", view).insertAdjacentHTML("beforeend", d.results.map((r) => resultRow(w, r)).join(""));
       s.textContent = d.results.length || more ? (d.total != null ? `${d.total.toLocaleString()} results` : "") : `Nothing on ${w.name} for “${st.q}”.`;
       st.offset = d.next; $("#wh-more", view).hidden = d.next == null;
-    } catch (e) { s.className = "status err"; s.textContent = e.message; }
+    } catch (e) { if (runId === searchRun) { s.className = "status err"; s.textContent = e.message; } }
+    finally {
+      if (runId === searchRun) {
+        searchBusy = false;
+        $("#wh-form button", view).disabled = false;
+        $("#wh-more", view).disabled = false;
+      }
+    }
   };
   const fetchSug = debounce(async () => {
     const val = inputEl.value.trim();
@@ -516,6 +751,7 @@ async function wikiHome(view, w) {
   };
 
   const drawAZ = () => {
+    let azRun = 0, azBusy = false;
     panel.innerHTML = `
       <form style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="wh-az-form">
         <input class="field" id="wh-az-in" value="${esc(st.azPrefix)}" placeholder="Starts with… (e.g. A, Dragon, Chapter)" style="flex:1 1 240px">
@@ -524,14 +760,22 @@ async function wikiHome(view, w) {
       <div class="wk-cat" id="wh-az-out"></div>
       <div class="more"><button class="btn" type="button" id="wh-az-more" hidden>Load more</button></div>`;
     const loadAz = async (more = false) => {
+      if (more && (azBusy || !st.azNext)) return;
+      if (!more) azBusy = false;
+      const runId = more ? azRun : ++azRun;
+      azBusy = true;
+      $("#wh-az-more", panel).disabled = true;
       if (!more) { st.azNext = null; $("#wh-az-out", panel).innerHTML = `<p class="muted">Loading…</p>`; }
       try {
         const d = await allPages(w, st.azPrefix, more ? st.azNext : null, 45);
+        if (runId !== azRun) return;
         if (!more) $("#wh-az-out", panel).innerHTML = "";
-        $("#wh-az-out", panel).insertAdjacentHTML("beforeend", d.pages.map((t) => `<a href="#wiki/${esc(w.id)}/${esc(enc(t))}">${esc(t)}</a>`).join("") || `<p class="muted">No matching pages.</p>`);
+        if (d.pages.length) $("#wh-az-out", panel).insertAdjacentHTML("beforeend", d.pages.map((t) => `<a href="#wiki/${esc(w.id)}/${esc(enc(t))}">${esc(t)}</a>`).join(""));
+        else if (!more) $("#wh-az-out", panel).innerHTML = `<p class="muted">No matching pages.</p>`;
         st.azNext = d.next;
         $("#wh-az-more", panel).hidden = !d.next;
-      } catch (e) { $("#wh-az-out", panel).innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+      } catch (e) { if (runId === azRun) { if (!more) $("#wh-az-out", panel).innerHTML = ""; $("#wh-az-out", panel).insertAdjacentHTML("beforeend", `<p class="muted">${esc(e.message)}</p>`); } }
+      finally { if (runId === azRun) { azBusy = false; $("#wh-az-more", panel).disabled = false; } }
     };
     $("#wh-az-form", panel).onsubmit = (e) => { e.preventDefault(); st.azPrefix = $("#wh-az-in", panel).value.trim(); loadAz(false); };
     $("#wh-az-more", panel).onclick = () => loadAz(true);
@@ -539,7 +783,7 @@ async function wikiHome(view, w) {
   };
 
   const drawCats = () => {
-    let catPrefix = "", catNext = null;
+    let catPrefix = "", catNext = null, catRun = 0, catBusy = false;
     panel.innerHTML = `
       <form style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="wh-cat-form">
         <input class="field" id="wh-cat-in" placeholder="Category starts with… (e.g. Characters, Science)" style="flex:1 1 240px">
@@ -548,14 +792,22 @@ async function wikiHome(view, w) {
       <div class="wk-cat" id="wh-cat-out"></div>
       <div class="more"><button class="btn" type="button" id="wh-cat-more" hidden>Load more</button></div>`;
     const loadCats = async (more = false) => {
+      if (more && (catBusy || !catNext)) return;
+      if (!more) catBusy = false;
+      const runId = more ? catRun : ++catRun;
+      catBusy = true;
+      $("#wh-cat-more", panel).disabled = true;
       if (!more) { catNext = null; $("#wh-cat-out", panel).innerHTML = `<p class="muted">Loading…</p>`; }
       try {
         const d = await allCategories(w, catPrefix, more ? catNext : null, 45);
+        if (runId !== catRun) return;
         if (!more) $("#wh-cat-out", panel).innerHTML = "";
-        $("#wh-cat-out", panel).insertAdjacentHTML("beforeend", d.cats.map((c) => `<a href="#wiki/${esc(w.id)}/${esc(enc("Category:" + c.name))}">${esc(c.name)} <span class="wk-cat-count">(${c.pages})</span></a>`).join("") || `<p class="muted">No matching categories.</p>`);
+        if (d.cats.length) $("#wh-cat-out", panel).insertAdjacentHTML("beforeend", d.cats.map((c) => `<a href="#wiki/${esc(w.id)}/${esc(enc("Category:" + c.name))}">${esc(c.name)} <span class="wk-cat-count">(${c.pages})</span></a>`).join(""));
+        else if (!more) $("#wh-cat-out", panel).innerHTML = `<p class="muted">No matching categories.</p>`;
         catNext = d.next;
         $("#wh-cat-more", panel).hidden = !d.next;
-      } catch (e) { $("#wh-cat-out", panel).innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+      } catch (e) { if (runId === catRun) { if (!more) $("#wh-cat-out", panel).innerHTML = ""; $("#wh-cat-out", panel).insertAdjacentHTML("beforeend", `<p class="muted">${esc(e.message)}</p>`); } }
+      finally { if (runId === catRun) { catBusy = false; $("#wh-cat-more", panel).disabled = false; } }
     };
     $("#wh-cat-form", panel).onsubmit = (e) => { e.preventDefault(); catPrefix = $("#wh-cat-in", panel).value.trim(); loadCats(false); };
     $("#wh-cat-more", panel).onclick = () => loadCats(true);
@@ -583,22 +835,29 @@ async function categoryView(view, w, title) {
   view.innerHTML = `<div class="page-head"><div><p class="eyebrow">${esc(w.name)} · Category</p><h1 class="h1">${esc(name)}</h1></div>
     <input class="field" id="wc-filter" type="search" placeholder="Filter in this category…" style="flex:0 1 240px"></div>
     <p class="status" id="wc-s">Loading…</p><div class="chips" id="wc-subs" style="margin-bottom:16px"></div><div class="wk-cat" id="wc-out"></div><div class="more"><button class="btn" type="button" id="wc-more" hidden>Load more</button></div>`;
-  let next = null;
+  let next = null, loading = false, run = 0;
   const applyFilter = () => {
     const q = ($("#wc-filter", view)?.value || "").trim().toLowerCase();
     for (const el of $$("#wc-subs a, #wc-out a", view)) el.hidden = !!q && !el.textContent.toLowerCase().includes(q);
   };
   $("#wc-filter", view).addEventListener("input", applyFilter);
-  const load = async () => {
+  const load = async (reset = false) => {
+    if (loading) return;
+    loading = true;
+    const currentRun = reset ? ++run : run;
+    $("#wc-more", view).disabled = true;
+    if (reset) { next = null; $("#wc-subs", view).innerHTML = ""; $("#wc-out", view).innerHTML = ""; $("#wc-s", view).className = "status"; $("#wc-s", view).textContent = "Loading…"; }
     try {
       const d = await category(w, title, next);
+      if (currentRun !== run) return;
       $("#wc-subs", view).insertAdjacentHTML("beforeend", d.subcats.map((c) => `<a class="chip" href="#wiki/${esc(w.id)}/${esc(enc("Category:" + c))}">${icon("folder")}${esc(c)}</a>`).join(""));
       $("#wc-out", view).insertAdjacentHTML("beforeend", d.pages.map((t) => `<a href="#wiki/${esc(w.id)}/${esc(enc(t))}">${esc(t)}</a>`).join(""));
       const n = $$("#wc-out a", view).length;
       $("#wc-s", view).textContent = n || d.subcats.length ? `${plural(n, "article")}${d.next ? " so far" : ""}` : "This category is empty.";
       next = d.next; $("#wc-more", view).hidden = !next;
       applyFilter();
-    } catch (e) { $("#wc-s", view).className = "status err"; $("#wc-s", view).textContent = e.message; }
+    } catch (e) { if (currentRun === run) { $("#wc-s", view).className = "status err"; $("#wc-s", view).textContent = e.message; } }
+    finally { if (currentRun === run) { loading = false; $("#wc-more", view).disabled = false; } }
   };
   $("#wc-more", view).onclick = load;
   load();

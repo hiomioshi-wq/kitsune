@@ -128,13 +128,14 @@ export function privacyPanelHtml() {
     ${l ? `<div class="setting"><div><strong>Lock again after</strong><p>Time away from Kitsune before it asks again.</p></div>
       <div class="seg" id="pv-after">${[[0, "Right away"], [1, "1 min"], [5, "5 min"], [15, "15 min"], [60, "1 hour"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${(l.after ?? 5) === v}">${t}</button>`).join("")}</div></div>` : ""}
     <div class="setting"><div><strong>Feeds &amp; Quiet Alerts</strong><p>All feed matching, Spaces, and page watchers run 100% locally in your browser. Manage or pause them anytime.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="pv-alpause">Pause / Resume alerts</button><button class="btn" type="button" id="pv-alclear">Clear alert history</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="pv-alpause">Pause / Resume alerts</button><button class="btn" type="button" id="pv-alclear">Clear alert history</button><button class="btn" type="button" id="pv-sclear">Clear Scout log</button></div></div>
   </div>`;
 }
 export function wirePrivacyPanel(view, rerender) {
   $("#pv-incog", view)?.addEventListener("change", (e) => setIncognito(e.target.checked));
   $("#pv-alpause", view)?.addEventListener("click", async () => { const A = await import("./alerts.js"); const p = await A.getAlertsPrivacy(); const next = !p.paused; await A.setAlertsPrivacy({ ...p, paused: next }); toast(next ? "Quiet alerts paused." : "Quiet alerts resumed."); });
   $("#pv-alclear", view)?.addEventListener("click", async () => { const A = await import("./alerts.js"); await A.setInbox([]); toast("Alert history cleared."); });
+  $("#pv-sclear", view)?.addEventListener("click", async () => { const S = await import("./store.js"); await S.kvSet("scoutLog", []); toast("Scout log cleared."); });
   $("#pv-locknow", view)?.addEventListener("click", showLock);
   $("#pv-after", view)?.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; setLockAfter(Number(b.dataset.v)); rerender(); });
   $("#pv-setlock", view)?.addEventListener("click", () => pinDialog("Set a PIN", "4 to 12 digits. You'll need it every time Kitsune opens.", true, async (pin) => { await setLock(pin, 5); toast("App lock is on."); rerender(); return true; }));

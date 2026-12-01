@@ -120,13 +120,14 @@ Live build: kitsune-v292. Game content below is generated directly from the app'
 - **Guided view (G)**: panel by panel
 - **Navigation**: slider with preview, bookmark marks, all pages (T), all volumes (V), contact sheet (X), go to page (J), first/last (Home/End), previous/next volume ([ ]), next-volume handoff, random read page (R)
 - **Auto modes**: auto-scroll (A) with speed control, hands-free auto-turn, sleep timer (S), auto-hide controls (H)
-- **Saving**: bookmark (B), save page (D), save spread (Y), clip a panel (C) to save, copy or share
+- **Saving**: bookmark (B), save page (D), save spread (Y), clip a panel (C) to save, copy, share or save to the Panel Scrapbook
 - **Notes**: page notes (K), notes and bookmarks list (L), pages you lingered on (P), rating and short review
 - **Stats**: your pace (I), goal for this sitting (U)
 - **Page text (O)**: on-device Tesseract OCR reads bubbles and captions, overlays selectable text, translates in place, enables comic search and feeds vocabulary
 - **Touch**: swipe, tap, long-press menu
 - **Quick menu (/)** and welcome-back note
 - **Cast notebook (Q)**
+- **Source, license & attribution**: live per-plate/per-strip credit in the title bar, full attribution modal with copyable citation, direct original source links, and one-click Save to shelf for streamed volumes
 
 ## 4. Book reader
 
@@ -158,7 +159,9 @@ Live build: kitsune-v292. Game content below is generated directly from the app'
 
 ## 6. Discover, Books and free sources
 
-- **AniList Discover**: trending, popular, top rated, newest, filters for genre, origin and status, series pages and recommendations
+- **Manga Hub (`#manga`)**: dedicated 10-tab manga section with Spotlight (hero, quick stats, personalized recommendations, 7 live rails, Mood & Pace Picker, and Guess the Manga Trivia), Browse & Filter (genres, 16 themes/tags, origins, formats, decades, Clear filters, Surprise me), Ranked Charts, Creators & Characters search and profiles, New & Upcoming releases, Custom Lists & Curated Reading Guides, Tracker & Bingo (local + AniList/MAL progress, `+1 Ch.` quick log, Reading Insights, Shareable PNG Profile Card, Markdown log export, and Panel Scrapbook), Kitsune Originals (`Kitsu Delivers`), Classic & Public Domain (`ehon`, The Met, NDL, Wikimedia Commons), Your Shelf, and Official & Free
+- **Read Now (`#manga/sources`)**: multi-source Manga Reader hub with MangaDex search, multi-language chapter feeds, seamless next/previous chapter handoff, official publisher links, Recently Streamed history, and direct Manga Reader playback for Cleveland Museum of Art (CC0), Wikimedia Commons, Pepper&Carrot (70+ languages, CC BY 4.0), xkcd, Creator Webcomic RSS/Atom feeds, Open Library public scans, Library of Congress prints, Internet Archive (`comics`, `pulps`, `manga`, `japanese`), NDL, and The Met — each with license & attribution details and direct source links
+- **AniList Discover**: trending, popular, top rated, newest, filters for genre, origin and status, series pages (blurred banner, rankings, clickable tags, character cast, related series/adaptations, interactive volume ownership strip, series comparison, local progress logger, custom lists) and recommendations
 - **Project Gutenberg**: 14 languages, topics and author eras
 - **Standard Ebooks**: browse and search, downloads on their site
 - **Wikisource**: 11 languages with whole works assembled from chapters

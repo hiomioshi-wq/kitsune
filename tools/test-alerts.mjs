@@ -11,6 +11,7 @@ import {
   detectNoisyRules,
   detectStaleFeeds,
   planAgentGoal,
+  diffSnippet,
 } from "../public/js/alerts-core.js";
 
 // 1. matchToken: keywords & /regex/
@@ -117,5 +118,16 @@ assert.ok(plan1.some((s) => s.op === "eval_feeds"));
 const plan2 = planAgentGoal("Snooze noisy alerts and tidy old articles", { subs, itemsMap, inbox: noisyInbox });
 assert.ok(plan2.some((s) => s.op === "snooze_noisy"));
 assert.ok(plan2.some((s) => s.op === "mark_old_read"));
+
+const plan3 = planAgentGoal("watch https://example.com/book below 15", { subs, itemsMap });
+assert.ok(plan3.some((s) => s.op === "create_alert" && s.args.kind === "page-watch" && s.args.value === "15"));
+assert.ok(plan3.some((s) => s.op === "run_page_watches"));
+
+const plan4 = planAgentGoal("Watch my manga shelf for new releases", { subs, itemsMap, libItems: [{ type: "manga", series: "Dandadan" }] });
+assert.ok(plan4.some((s) => s.op === "create_alert" && s.args.include.includes("Dandadan")));
+
+// 10. diffSnippet
+const d = diffSnippet("Header Nav Home About Price: $25 Footer", "Header Nav Home About Price: $19 Footer", 40);
+assert.ok(d.includes("$19"));
 
 console.log("All alerts-core tests passed.");

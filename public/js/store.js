@@ -111,8 +111,22 @@ export async function finishedThisYear() {
 }
 export let settings = structuredClone(DEFAULT_SETTINGS);
 export async function loadSettings() {
-  const s = await kvGet("settings", {});
-  settings = { ...structuredClone(DEFAULT_SETTINGS), ...s, manga: { ...DEFAULT_SETTINGS.manga, ...s.manga }, book: { ...DEFAULT_SETTINGS.book, ...s.book }, audio: { ...DEFAULT_SETTINGS.audio, ...s.audio }, a11y: { ...DEFAULT_SETTINGS.a11y, ...s.a11y }, world: { ...DEFAULT_SETTINGS.world, ...s.world }, limits: { ...DEFAULT_SETTINGS.limits, ...s.limits } };
+  const saved = await kvGet("settings", {});
+  const s = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  const settingsGroup = (key) => {
+    const group = s[key];
+    return group && typeof group === "object" && !Array.isArray(group) ? group : {};
+  };
+  settings = {
+    ...structuredClone(DEFAULT_SETTINGS),
+    ...s,
+    manga: { ...DEFAULT_SETTINGS.manga, ...settingsGroup("manga") },
+    book: { ...DEFAULT_SETTINGS.book, ...settingsGroup("book") },
+    audio: { ...DEFAULT_SETTINGS.audio, ...settingsGroup("audio") },
+    a11y: { ...DEFAULT_SETTINGS.a11y, ...settingsGroup("a11y") },
+    world: { ...DEFAULT_SETTINGS.world, ...settingsGroup("world") },
+    limits: { ...DEFAULT_SETTINGS.limits, ...settingsGroup("limits") },
+  };
   applyTheme();
   return settings;
 }
@@ -149,6 +163,7 @@ export function loadDyslexicFont() {
 export function applyTheme() {
   const root = document.documentElement;
   applyA11y();
+  import("./wallpapers.js").then((W) => W.applyWallpaper(settings)).catch(() => {});
   if (settings.wallpaper || (settings.uiSound && settings.uiSound !== "off") || settings.sfxOn || document.getElementById("kt-decor")) import("./decor.js").then((D) => { D.applyDecor(settings); D.applySounds(settings); }).catch(() => {});
   // Custom and preset themes from the Theme studio ("preset:washi", "custom:<id>")
   if (/^(preset|custom):/.test(settings.theme)) {
@@ -186,7 +201,10 @@ const SAMPLE = {
 };
 
 export async function loadLibrary() {
-  let items = await idb.all("items");
+  const storedItems = await idb.all("items");
+  let items = Array.isArray(storedItems)
+    ? storedItems.filter((item) => item && typeof item === "object" && !Array.isArray(item) && typeof item.id === "string" && item.id)
+    : [];
   if (!ls.get("seeded", false)) {
     if (!items.some((i) => i.id === "sample")) { await idb.put("items", SAMPLE); items.push(SAMPLE); }
     ls.set("seeded", true);
@@ -207,7 +225,7 @@ export async function loadLibrary() {
   if (lib.features.libraryFolder) {
     try {
       const d = await api("library");
-      lib.folder = d.folder;
+      lib.folder = typeof d.folder === "string" ? d.folder : "";
       items = mergeServer(items, d.results);
     } catch {}
   }
@@ -219,7 +237,12 @@ export async function loadLibrary() {
 function mergeServer(items, serverVols) {
   const byId = new Map(items.map((i) => [i.id, i]));
   const live = new Set();
-  for (const v of serverVols) {
+  const volumes = Array.isArray(serverVols)
+    ? serverVols.filter((volume) => volume && typeof volume === "object" &&
+      (typeof volume.id === "string" || typeof volume.id === "number") &&
+      typeof volume.title === "string" && typeof volume.path === "string")
+    : [];
+  for (const v of volumes) {
     const id = "srv-" + v.id;
     live.add(id);
     const prev = byId.get(id);
@@ -236,11 +259,13 @@ function mergeServer(items, serverVols) {
 }
 
 export async function rescanFolder() {
-  const d = await api("library/rescan", { method: "POST" });
-  lib.folder = d.folder;
-  lib.items = mergeServer(lib.items, d.results);
+  const result = await api("library/rescan", { method: "POST" });
+  const d = result && typeof result === "object" ? result : {};
+  lib.folder = typeof d.folder === "string" ? d.folder : "";
+  const volumes = Array.isArray(d.results) ? d.results : [];
+  lib.items = mergeServer(lib.items, volumes);
   emit();
-  return d.results.length;
+  return volumes.length;
 }
 
 export const getItem = (id) => lib.items.find((i) => i.id === id);

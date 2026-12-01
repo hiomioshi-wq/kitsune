@@ -51,6 +51,10 @@ export const SPOTS = [
   { id: "arcade", tab: "arcade", x: 74, y: 31, w: 5, h: 3, name: "Winterfest Arcade", label: "Enter the Arcade", wall: "#3a2a6a", roof: "#e0343e" },
   { id: "workshop", tab: "workshop", x: 80, y: 31, w: 4, h: 3, name: "Santa's Workshop", label: "Enter the Workshop", wall: "#a5703a", roof: "#2f6b48" },
   { id: "pass", tab: "pass", x: 85, y: 31, w: 4, h: 3, name: "Winter Pass Lodge", label: "Check your Winter Pass", wall: "#d8e6f2", roof: "#3f6fb8" },
+  { id: "g-snowballroll", tab: "game/snowballroll", booth: "#8fd8f2", x: 74, y: 45, w: 2, h: 1, name: "Giant Snowball Roll", label: "Play Giant Snowball Roll" },
+  { id: "g-icesculpt", tab: "game/icesculpt", booth: "#9fe8ff", x: 77, y: 45, w: 2, h: 1, name: "Ice Sculptor", label: "Play Ice Sculptor" },
+  { id: "g-auroraexpress", tab: "game/auroraexpress", booth: "#e0343e", x: 80, y: 45, w: 2, h: 1, name: "Aurora Express", label: "Play Aurora Express" },
+  { id: "g-auroraweaver", tab: "game/auroraweaver", booth: "#5cf0c0", x: 84, y: 45, w: 2, h: 1, name: "Aurora Weaver", label: "Play Aurora Weaver" },
 ];
 export const spotDoor = (p) => [(p.x + p.w / 2) * T, (p.y + p.h + .45) * T];
 

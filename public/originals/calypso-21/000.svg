@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Calypso · Cover</title>
+      <rect width="1000" height="1500" fill="#fff4da"/><rect width="1000" height="1500" fill="#173f58"/><circle cx="235" cy="420.00000000000006" r="44" fill="#f2d7a3" opacity=".75"/>
+    <path d="M0 1080Q250 555 500 1155T1000 900V1500H0Z" fill="#397d83"/>
+    <g transform="translate(550 854.9999999999999) scale(1.12)" fill="#20213a" stroke="#20213a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-370 105h142L-92 230h-278m740-125H228L92 230h278" fill="#272a4e"/><path d="M-270 91Q0 165 270 91" fill="none" stroke="#f5c977" stroke-width="14" stroke-dasharray="20 10"/></g>
+    <rect x="55" y="60" width="890" height="270" fill="#20213a"/>
+    <text x="92" y="124" fill="#f6cb78" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">KITSUNE ORIGINALS</text>
+    <text x="88" y="224" fill="#fff4da" font-size="80" font-family="Trebuchet MS, sans-serif" font-weight="bold">Calypso</text>
+    <text x="92" y="287" fill="#fff4da" font-size="37" font-family="Trebuchet MS, sans-serif" font-weight="bold">21 / The Listening Current</text>
+    </svg>

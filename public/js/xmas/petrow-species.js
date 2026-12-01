@@ -242,6 +242,16 @@ export const REPTILE_ARRIVALS = [
   { zone: "outback", morph: true, row: ["pr_morph_slate_skink", "Slate Ember Blue-Tongue", "r", "#627588", "#e4c4a5", "#a16d52", "skink", "flat", "Blue-grey scales with copper-brown markings."] },
   { zone: "outback", morph: true, row: ["pr_morph_pearl_monitor", "Pearl Ash Ridge Monitor", "e", "#b7b8b6", "#eee9d5", "#857489", "monitor", "spiny", "Pale ash scales with a dusty violet tail pattern."] },
   { zone: "outback", morph: true, row: ["pr_morph_topaz_monitor", "Topaz Dune Monitor", "l", "#ac7848", "#f9dfa7", "#6e535c", "monitor", "heavy", "A warm topaz back and smoky bands along a heavy tail."] },
+  { zone: "mesa", morph: true, row: ["pr_morph_apricot_tortoise", "Apricot Star Tortoise", "e", "#c38c53", "#ffe3b0", "#88523c", "chelonian", "dome", "Apricot shell plates with dark spokes around the center."] },
+  { zone: "canopy", morph: true, row: ["pr_morph_rainfern_gecko", "Rainfern Crested Gecko", "r", "#799424", "#e1dda2", "#574a4e", "gecko", "thin", "Olive flecks over a pale fern-green crest."] },
+  { zone: "lagoon", morph: true, row: ["pr_morph_cream_reed_cobra", "Cream Reed False Water Cobra", "l", "#dcc391", "#fff3cb", "#a27359", "fwc", "hypo", "Ivory belly scales and sparse honey-colored saddles."] },
+  { zone: "outback", morph: true, row: ["pr_morph_rustglass_frill", "Rustglass Frilled Lizard", "e", "#9c4e3e", "#f7cc95", "#64969e", "agamid", "frill", "A rusty-orange fan with a muted blue edge."] },
+  { zone: "mesa", morph: true, row: ["pr_morph_copper_dune_gecko", "Copper Dune Gecko", "r", "#c87956", "#ffe0b3", "#773c36", "gecko", "fat", "Copper speckles with a pale stripe along the tail."] },
+  { zone: "canopy", morph: true, row: ["pr_morph_moonblush_cham", "Moonblush Veil Chameleon", "e", "#ce9db2", "#fae4c5", "#587486", "chameleon", "curl", "Dusky rose scales and a blue-grey crest."] },
+  { zone: "lagoon", morph: true, row: ["pr_morph_lavender_slider", "Lavender Reed Slider", "e", "#8d7dad", "#e5d7c7", "#4f5276", "chelonian", "pond", "Lavender shell plates with a warm ivory rim."] },
+  { zone: "outback", morph: true, row: ["pr_morph_brindle_monitor", "Golden Brindle Ridge Monitor", "l", "#96764c", "#f3da8c", "#594156", "monitor", "spiny", "Fine dark bands and gold flecks along the tail."] },
+  { zone: "mesa", morph: true, row: ["pr_morph_sunwash_skink", "Sunwash Dune Skink", "r", "#c99b70", "#fce7be", "#85534b", "skink", "flat", "A pale sunrise stripe along a sandy back."] },
+  { zone: "outback", morph: true, row: ["pr_morph_silverback_monitor", "Silverback Spinytail Monitor", "e", "#91a3a2", "#ebefd8", "#595267", "monitor", "spiny", "Silvery scales with charcoal bars along the spiny tail."] },
 ];
 
 export const PET_ROW_CHASE_IDS = [

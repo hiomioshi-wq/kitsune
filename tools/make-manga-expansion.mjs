@@ -1293,6 +1293,2121 @@ const stories = [
       [["notes", "They reached a quiet cove.", "The harbor dreamed of home.", "They reached a quiet cove. The harbor dreamed of home."], ["courier", "They reached a quiet cove.", "The harbor dreamed of home.", "The companions continue their journey."]],
     ],
   },
+  {
+    slug: "calypso-11", title: "Calypso", subtitle: "11 / The Path of Blue Glass",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["bridge", "The tide path hardened to glass.", "Mara saw stars beneath her feet.", "The tide path hardened to glass. Mara saw stars beneath her feet."], ["courier", "The tide path hardened to glass.", "Mara saw stars beneath her feet.", "The companions continue their journey."]],
+      [["courier", "She crossed with the lighthouse keeper.", "Their lanterns made twin reflections.", "She crossed with the lighthouse keeper. Their lanterns made twin reflections."], ["courier", "She crossed with the lighthouse keeper.", "Their lanterns made twin reflections.", "The companions continue their journey."]],
+      [["letter", "At midspan, a message appeared:", "THE SONG IS OLDER THAN THE ISLAND.", "At midspan, a message appeared: THE SONG IS OLDER THAN THE ISLAND."], ["courier", "At midspan, a message appeared:", "THE SONG IS OLDER THAN THE ISLAND.", "The companions continue their journey."]],
+      [["house", "A shell door opened in the reef.", "Inside, the first note still rang.", "A shell door opened in the reef. Inside, the first note still rang."], ["courier", "A shell door opened in the reef.", "Inside, the first note still rang.", "The companions continue their journey."]],
+      [["notes", "Mara carried it back to shore.", "The island answered in harmony.", "Mara carried it back to shore. The island answered in harmony."], ["courier", "Mara carried it back to shore.", "The island answered in harmony.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "calypso-12", title: "Calypso", subtitle: "12 / The First Singer",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["house", "The shell room held a portrait.", "The first keeper had Mara’s eyes.", "The shell room held a portrait. The first keeper had Mara’s eyes."], ["courier", "The shell room held a portrait.", "The first keeper had Mara’s eyes.", "The companions continue their journey."]],
+      [["courier", "The lighthouse keeper found a journal.", "Its pages were written in song.", "The lighthouse keeper found a journal. Its pages were written in song."], ["courier", "The lighthouse keeper found a journal.", "Its pages were written in song.", "The companions continue their journey."]],
+      [["letter", "The final line read:", "A SONG LIVES WHEN IT IS SHARED.", "The final line read: A SONG LIVES WHEN IT IS SHARED."], ["courier", "The final line read:", "A SONG LIVES WHEN IT IS SHARED.", "The companions continue their journey."]],
+      [["bridge", "Mara sang beside the old portrait.", "The two islands joined the chorus.", "Mara sang beside the old portrait. The two islands joined the chorus."], ["courier", "Mara sang beside the old portrait.", "The two islands joined the chorus.", "The companions continue their journey."]],
+      [["notes", "Across the sea, a new light woke.", "The song found another listener.", "Across the sea, a new light woke. The song found another listener."], ["courier", "Across the sea, a new light woke.", "The song found another listener.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "calypso-13", title: "Calypso", subtitle: "13 / The Third Light",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["cloud", "A third light blinked beyond the storm.", "Neither island knew its shore.", "A third light blinked beyond the storm. Neither island knew its shore."], ["courier", "A third light blinked beyond the storm.", "Neither island knew its shore.", "The companions continue their journey."]],
+      [["courier", "Mara packed the old tuning fork.", "The keeper brought the journal.", "Mara packed the old tuning fork. The keeper brought the journal."], ["courier", "Mara packed the old tuning fork.", "The keeper brought the journal.", "The companions continue their journey."]],
+      [["bridge", "The sea opened a narrow channel.", "A lantern bobbed toward them.", "The sea opened a narrow channel. A lantern bobbed toward them."], ["courier", "The sea opened a narrow channel.", "A lantern bobbed toward them.", "The companions continue their journey."]],
+      [["letter", "A stranger called from the boat:", "I FOLLOWED YOUR SONG.", "A stranger called from the boat: I FOLLOWED YOUR SONG."], ["courier", "A stranger called from the boat:", "I FOLLOWED YOUR SONG.", "The companions continue their journey."]],
+      [["notes", "Mara welcomed them ashore.", "Calypso made room for one more.", "Mara welcomed them ashore. Calypso made room for one more."], ["courier", "Mara welcomed them ashore.", "Calypso made room for one more.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "calypso-14", title: "Calypso", subtitle: "14 / The Shared Beacon",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["house", "The stranger carried a dark lantern.", "Its flame had gone missing.", "The stranger carried a dark lantern. Its flame had gone missing."], ["courier", "The stranger carried a dark lantern.", "Its flame had gone missing.", "The companions continue their journey."]],
+      [["courier", "Mara tuned the bell to its glass.", "The island hummed a steady note.", "Mara tuned the bell to its glass. The island hummed a steady note."], ["courier", "Mara tuned the bell to its glass.", "The island hummed a steady note.", "The companions continue their journey."]],
+      [["bridge", "Both keepers answered from across the sea.", "Three lights rose over the water.", "Both keepers answered from across the sea. Three lights rose over the water."], ["courier", "Both keepers answered from across the sea.", "Three lights rose over the water.", "The companions continue their journey."]],
+      [["letter", "The stranger’s map showed more shores.", "Each marked with a little star.", "The stranger’s map showed more shores. Each marked with a little star."], ["courier", "The stranger’s map showed more shores.", "Each marked with a little star.", "The companions continue their journey."]],
+      [["notes", "They set a course together.", "The beacon shone for every coast.", "They set a course together. The beacon shone for every coast."], ["courier", "They set a course together.", "The beacon shone for every coast.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "foxglove-ferry-3", title: "Foxglove Ferry", subtitle: "03 / The Ferry Bell",
+    sky: "#35473f", ground: "#72856b", coat: "#d58a60",
+    pages: [
+      [["bridge", "The ferry bell rang on its own.", "Toma checked the empty deck.", "The ferry bell rang on its own. Toma checked the empty deck."], ["courier", "The ferry bell rang on its own.", "Toma checked the empty deck.", "The companions continue their journey."]],
+      [["courier", "A foxglove petal clung to the rope.", "It pointed upriver.", "A foxglove petal clung to the rope. It pointed upriver."], ["courier", "A foxglove petal clung to the rope.", "It pointed upriver.", "The companions continue their journey."]],
+      [["letter", "The note tied beneath it said:", "THE LAST FERRY IS STILL COMING.", "The note tied beneath it said: THE LAST FERRY IS STILL COMING."], ["courier", "The note tied beneath it said:", "THE LAST FERRY IS STILL COMING.", "The companions continue their journey."]],
+      [["cloud", "A small boat emerged from the mist.", "Its lantern held a familiar glow.", "A small boat emerged from the mist. Its lantern held a familiar glow."], ["courier", "A small boat emerged from the mist.", "Its lantern held a familiar glow.", "The companions continue their journey."]],
+      [["notes", "Toma rang the bell once back.", "The river carried both boats home.", "Toma rang the bell once back. The river carried both boats home."], ["courier", "Toma rang the bell once back.", "The river carried both boats home.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "thimble-moon-3", title: "Thimble Moon", subtitle: "03 / The Attic Observatory",
+    sky: "#353958", ground: "#666b91", coat: "#e6ad6f",
+    pages: [
+      [["notes", "Pippa found a star map in a hem.", "It led to the roof’s old hatch.", "Pippa found a star map in a hem. It led to the roof’s old hatch."], ["courier", "Pippa found a star map in a hem.", "It led to the roof’s old hatch.", "The companions continue their journey."]],
+      [["courier", "The attic held a brass telescope.", "Its eyepiece fit her thimble.", "The attic held a brass telescope. Its eyepiece fit her thimble."], ["courier", "The attic held a brass telescope.", "Its eyepiece fit her thimble.", "The companions continue their journey."]],
+      [["letter", "A star had left a tiny note:", "LOOK FOR THE SPACE BETWEEN US.", "A star had left a tiny note: LOOK FOR THE SPACE BETWEEN US."], ["courier", "A star had left a tiny note:", "LOOK FOR THE SPACE BETWEEN US.", "The companions continue their journey."]],
+      [["bridge", "Pippa focused on the dark gap.", "A whole little moon appeared.", "Pippa focused on the dark gap. A whole little moon appeared."], ["courier", "Pippa focused on the dark gap.", "A whole little moon appeared.", "The companions continue their journey."]],
+      [["house", "She named it Button Moon.", "It shone through the attic glass.", "She named it Button Moon. It shone through the attic glass."], ["courier", "She named it Button Moon.", "It shone through the attic glass.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "little-weather-office-5", title: "Little Weather Office", subtitle: "05 / The Wind Archive",
+    sky: "#34455b", ground: "#6c8294", coat: "#e0b267",
+    pages: [
+      [["house", "A drawer in the office whispered.", "Every stored wind had a name.", "A drawer in the office whispered. Every stored wind had a name."], ["courier", "A drawer in the office whispered.", "Every stored wind had a name.", "The companions continue their journey."]],
+      [["courier", "Mira opened the oldest envelope.", "A breeze lifted dust from the ledger.", "Mira opened the oldest envelope. A breeze lifted dust from the ledger."], ["courier", "Mira opened the oldest envelope.", "A breeze lifted dust from the ledger.", "The companions continue their journey."]],
+      [["letter", "The wind had been saved for", "a town that no longer existed.", "The wind had been saved for a town that no longer existed."], ["courier", "The wind had been saved for", "a town that no longer existed.", "The companions continue their journey."]],
+      [["bridge", "Mira followed its direction west.", "Ruins bloomed with wildflowers.", "Mira followed its direction west. Ruins bloomed with wildflowers."], ["courier", "Mira followed its direction west.", "Ruins bloomed with wildflowers.", "The companions continue their journey."]],
+      [["notes", "She let the wind go free.", "The archive made room for spring.", "She let the wind go free. The archive made room for spring."], ["courier", "She let the wind go free.", "The archive made room for spring.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "lantern-postcats-4", title: "Lantern Postcats", subtitle: "04 / The Dawn Delivery",
+    sky: "#343650", ground: "#77708b", coat: "#d99569",
+    pages: [
+      [["courier", "Miso had a letter due at sunrise.", "The lantern tail was almost out.", "Miso had a letter due at sunrise. The lantern tail was almost out."], ["courier", "Miso had a letter due at sunrise.", "The lantern tail was almost out.", "The companions continue their journey."]],
+      [["letter", "The address was the first rooftop", "where the postcats ever gathered.", "The address was the first rooftop where the postcats ever gathered."], ["courier", "The address was the first rooftop", "where the postcats ever gathered.", "The companions continue their journey."]],
+      [["bridge", "Every cat lit a little spark.", "The old route shone bright again.", "Every cat lit a little spark. The old route shone bright again."], ["courier", "Every cat lit a little spark.", "The old route shone bright again.", "The companions continue their journey."]],
+      [["house", "An empty basket waited there.", "It was made for the next courier.", "An empty basket waited there. It was made for the next courier."], ["courier", "An empty basket waited there.", "It was made for the next courier.", "The companions continue their journey."]],
+      [["notes", "Miso left the letter inside.", "A new lantern flickered awake.", "Miso left the letter inside. A new lantern flickered awake."], ["courier", "Miso left the letter inside.", "A new lantern flickered awake.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "paper-dragon-post-8", title: "Paper Dragon Post", subtitle: "08 / The Unwritten Stamp",
+    sky: "#594451", ground: "#867180", coat: "#dd9e58",
+    pages: [
+      [["letter", "A letter arrived without a stamp.", "The dragon could not lift it.", "A letter arrived without a stamp. The dragon could not lift it."], ["courier", "A letter arrived without a stamp.", "The dragon could not lift it.", "The companions continue their journey."]],
+      [["courier", "Mei found a blank square", "where a picture should have been.", "Mei found a blank square where a picture should have been."], ["courier", "Mei found a blank square", "where a picture should have been.", "The companions continue their journey."]],
+      [["cloud", "They asked the mountain for ink.", "The peak offered a drop of rain.", "They asked the mountain for ink. The peak offered a drop of rain."], ["courier", "They asked the mountain for ink.", "The peak offered a drop of rain.", "The companions continue their journey."]],
+      [["bridge", "Mei drew a tiny open door.", "The letter grew light enough to fly.", "Mei drew a tiny open door. The letter grew light enough to fly."], ["courier", "Mei drew a tiny open door.", "The letter grew light enough to fly.", "The companions continue their journey."]],
+      [["notes", "The stamp showed their route.", "The dragon saved the first copy.", "The stamp showed their route. The dragon saved the first copy."], ["courier", "The stamp showed their route.", "The dragon saved the first copy.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "saltwind-kitchen-8", title: "Saltwind Kitchen", subtitle: "08 / The Kelp Lanterns",
+    sky: "#304c5a", ground: "#6c8790", coat: "#d68a63",
+    pages: [
+      [["cloud", "Green lights drifted below the pier.", "The harbor thought they were stars.", "Green lights drifted below the pier. The harbor thought they were stars."], ["courier", "Green lights drifted below the pier.", "The harbor thought they were stars.", "The companions continue their journey."]],
+      [["courier", "Rin took soup out in a skiff.", "The lights gathered at the bow.", "Rin took soup out in a skiff. The lights gathered at the bow."], ["courier", "Rin took soup out in a skiff.", "The lights gathered at the bow.", "The companions continue their journey."]],
+      [["letter", "A diver surfaced with a message:", "THE UNDERWATER GARDEN IS LOST.", "A diver surfaced with a message: THE UNDERWATER GARDEN IS LOST."], ["courier", "A diver surfaced with a message:", "THE UNDERWATER GARDEN IS LOST.", "The companions continue their journey."]],
+      [["bridge", "They followed the kelp glow downward.", "The garden’s gate was buried in sand.", "They followed the kelp glow downward. The garden’s gate was buried in sand."], ["courier", "They followed the kelp glow downward.", "The garden’s gate was buried in sand.", "The companions continue their journey."]],
+      [["notes", "The harbor lit the route home.", "Rin added sea greens to the menu.", "The harbor lit the route home. Rin added sea greens to the menu."], ["courier", "The harbor lit the route home.", "Rin added sea greens to the menu.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "midnight-bakery-7", title: "Midnight Bakery", subtitle: "07 / The Oven with Two Doors",
+    sky: "#50394a", ground: "#806173", coat: "#e3ae71",
+    pages: [
+      [["house", "The old oven grew a second door.", "Warm air smelled of cedar.", "The old oven grew a second door. Warm air smelled of cedar."], ["courier", "The old oven grew a second door.", "Warm air smelled of cedar.", "The companions continue their journey."]],
+      [["courier", "Ivo opened it just a little.", "A forest path waited inside.", "Ivo opened it just a little. A forest path waited inside."], ["courier", "Ivo opened it just a little.", "A forest path waited inside.", "The companions continue their journey."]],
+      [["letter", "A sign read: ONE LOAF, PLEASE.", "The trees were covered in frost.", "A sign read: ONE LOAF, PLEASE. The trees were covered in frost."], ["courier", "A sign read: ONE LOAF, PLEASE.", "The trees were covered in frost.", "The companions continue their journey."]],
+      [["bridge", "The bakery shared its starter.", "The forest gave them winter berries.", "The bakery shared its starter. The forest gave them winter berries."], ["courier", "The bakery shared its starter.", "The forest gave them winter berries.", "The companions continue their journey."]],
+      [["notes", "The oven closed before sunrise.", "A pine needle stayed on the sill.", "The oven closed before sunrise. A pine needle stayed on the sill."], ["courier", "The oven closed before sunrise.", "A pine needle stayed on the sill.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "moon-repair-club-7", title: "Moon Repair Club", subtitle: "07 / The Quiet Side",
+    sky: "#253751", ground: "#586b8b", coat: "#a3d9ce",
+    pages: [
+      [["cloud", "The moon had a side with no sound.", "Even the craters held their breath.", "The moon had a side with no sound. Even the craters held their breath."], ["courier", "The moon had a side with no sound.", "Even the craters held their breath.", "The companions continue their journey."]],
+      [["courier", "Lio brought the smallest bell.", "It made no noise on Earth either.", "Lio brought the smallest bell. It made no noise on Earth either."], ["courier", "Lio brought the smallest bell.", "It made no noise on Earth either.", "The companions continue their journey."]],
+      [["letter", "A note was etched inside it:", "SOME QUIET IS MEANT TO STAY.", "A note was etched inside it: SOME QUIET IS MEANT TO STAY."], ["courier", "A note was etched inside it:", "SOME QUIET IS MEANT TO STAY.", "The companions continue their journey."]],
+      [["bridge", "They hung it without ringing.", "The moon’s shadow softened.", "They hung it without ringing. The moon’s shadow softened."], ["courier", "They hung it without ringing.", "The moon’s shadow softened.", "The companions continue their journey."]],
+      [["notes", "The quiet side kept its peace.", "Lio watched from the rooftop.", "The quiet side kept its peace. Lio watched from the rooftop."], ["courier", "The quiet side kept its peace.", "Lio watched from the rooftop.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "stationery-sea-4", title: "Stationery Sea", subtitle: "04 / The Envelope Lighthouse",
+    sky: "#394553", ground: "#73808b", coat: "#d29b70",
+    pages: [
+      [["house", "A lighthouse appeared on an envelope.", "Its paper beam swept the shore.", "A lighthouse appeared on an envelope. Its paper beam swept the shore."], ["courier", "A lighthouse appeared on an envelope.", "Its paper beam swept the shore.", "The companions continue their journey."]],
+      [["courier", "Pip followed the folded coast.", "Waves turned each page.", "Pip followed the folded coast. Waves turned each page."], ["courier", "Pip followed the folded coast.", "Waves turned each page.", "The companions continue their journey."]],
+      [["letter", "The keeper had one request:", "SEND A LETTER TO THE MAINLAND.", "The keeper had one request: SEND A LETTER TO THE MAINLAND."], ["courier", "The keeper had one request:", "SEND A LETTER TO THE MAINLAND.", "The companions continue their journey."]],
+      [["bridge", "Pip wrote what the sea remembered.", "The lighthouse folded into a boat.", "Pip wrote what the sea remembered. The lighthouse folded into a boat."], ["courier", "Pip wrote what the sea remembered.", "The lighthouse folded into a boat.", "The companions continue their journey."]],
+      [["notes", "The message reached the harbor.", "A reply came back in blue ink.", "The message reached the harbor. A reply came back in blue ink."], ["courier", "The message reached the harbor.", "A reply came back in blue ink.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "mountain-tea-line-6", title: "Mountain Tea Line", subtitle: "06 / The Quiet Car",
+    sky: "#4b3d40", ground: "#826d62", coat: "#d6a566",
+    pages: [
+      [["house", "A new carriage joined the train.", "No wheels made a sound.", "A new carriage joined the train. No wheels made a sound."], ["courier", "A new carriage joined the train.", "No wheels made a sound.", "The companions continue their journey."]],
+      [["courier", "Hana served tea to its guests.", "Each passenger carried a small worry.", "Hana served tea to its guests. Each passenger carried a small worry."], ["courier", "Hana served tea to its guests.", "Each passenger carried a small worry.", "The companions continue their journey."]],
+      [["letter", "The menu offered just one thing:", "A PLACE TO SIT AND BREATHE.", "The menu offered just one thing: A PLACE TO SIT AND BREATHE."], ["courier", "The menu offered just one thing:", "A PLACE TO SIT AND BREATHE.", "The companions continue their journey."]],
+      [["bridge", "The train crossed the snowy pass.", "The worries grew lighter in the steam.", "The train crossed the snowy pass. The worries grew lighter in the steam."], ["courier", "The train crossed the snowy pass.", "The worries grew lighter in the steam.", "The companions continue their journey."]],
+      [["notes", "At the station, they stepped down.", "The quiet car kept rolling on.", "At the station, they stepped down. The quiet car kept rolling on."], ["courier", "At the station, they stepped down.", "The quiet car kept rolling on.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "blue-hour-observatory-5", title: "Blue Hour Observatory", subtitle: "05 / The Star Almanac",
+    sky: "#29334f", ground: "#5f6688", coat: "#d39a69",
+    pages: [
+      [["notes", "Ari found next year’s star almanac.", "One page was still moving.", "Ari found next year’s star almanac. One page was still moving."], ["courier", "Ari found next year’s star almanac.", "One page was still moving.", "The companions continue their journey."]],
+      [["courier", "A comet had drawn a route", "through dates not yet arrived.", "A comet had drawn a route through dates not yet arrived."], ["courier", "A comet had drawn a route", "through dates not yet arrived.", "The companions continue their journey."]],
+      [["letter", "At the end, a note appeared:", "SAVE A PLACE FOR THE UNSEEN.", "At the end, a note appeared: SAVE A PLACE FOR THE UNSEEN."], ["courier", "At the end, a note appeared:", "SAVE A PLACE FOR THE UNSEEN.", "The companions continue their journey."]],
+      [["bridge", "Ari left one space on the chart.", "The comet curved around it.", "Ari left one space on the chart. The comet curved around it."], ["courier", "Ari left one space on the chart.", "The comet curved around it.", "The companions continue their journey."]],
+      [["house", "The observatory clock struck blue.", "Ari began a fresh page.", "The observatory clock struck blue. Ari began a fresh page."], ["courier", "The observatory clock struck blue.", "Ari began a fresh page.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "foxglove-ferry-4", title: "Foxglove Ferry", subtitle: "04 / The River Promise",
+    sky: "#35473f", ground: "#72856b", coat: "#d58a60",
+    pages: [
+      [["letter", "A promise was carved on the dock.", "The river had worn it smooth.", "A promise was carved on the dock. The river had worn it smooth."], ["courier", "A promise was carved on the dock.", "The river had worn it smooth.", "The companions continue their journey."]],
+      [["courier", "Toma traced the letters gently.", "The ferry lamp grew brighter.", "Toma traced the letters gently. The ferry lamp grew brighter."], ["courier", "Toma traced the letters gently.", "The ferry lamp grew brighter.", "The companions continue their journey."]],
+      [["bridge", "The passenger from row four returned.", "They carried a small foxglove plant.", "The passenger from row four returned. They carried a small foxglove plant."], ["courier", "The passenger from row four returned.", "They carried a small foxglove plant.", "The companions continue their journey."]],
+      [["house", "They replanted it by the bank.", "The river slowed to listen.", "They replanted it by the bank. The river slowed to listen."], ["courier", "They replanted it by the bank.", "The river slowed to listen.", "The companions continue their journey."]],
+      [["notes", "The promise became a new sign.", "The ferry kept crossing at dusk.", "The promise became a new sign. The ferry kept crossing at dusk."], ["courier", "The promise became a new sign.", "The ferry kept crossing at dusk.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "calypso-15", title: "Calypso", subtitle: "15 / The Map of Returning Songs",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["letter", "The new map showed no roads.", "Only notes traveling across the sea.", "The new map showed no roads. Only notes traveling across the sea."], ["courier", "The new map showed no roads.", "Only notes traveling across the sea.", "The companions continue their journey."]],
+      [["courier", "Mara traced the melody west.", "The tuning fork warmed in her hand.", "Mara traced the melody west. The tuning fork warmed in her hand."], ["courier", "Mara traced the melody west.", "The tuning fork warmed in her hand.", "The companions continue their journey."]],
+      [["bridge", "Each island added a verse.", "The map unfolded beyond the horizon.", "Each island added a verse. The map unfolded beyond the horizon."], ["courier", "Each island added a verse.", "The map unfolded beyond the horizon.", "The companions continue their journey."]],
+      [["house", "One blank shore had no light.", "Its silence felt familiar.", "One blank shore had no light. Its silence felt familiar."], ["courier", "One blank shore had no light.", "Its silence felt familiar.", "The companions continue their journey."]],
+      [["notes", "Mara marked it with a star.", "The song had somewhere left to go.", "Mara marked it with a star. The song had somewhere left to go."], ["courier", "Mara marked it with a star.", "The song had somewhere left to go.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "calypso-16", title: "Calypso", subtitle: "16 / The Quiet Island",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["house", "The blank shore was an island.", "No bell or lantern answered.", "The blank shore was an island. No bell or lantern answered."], ["courier", "The blank shore was an island.", "No bell or lantern answered.", "The companions continue their journey."]],
+      [["courier", "Mara stepped onto the beach.", "The sand swallowed every sound.", "Mara stepped onto the beach. The sand swallowed every sound."], ["courier", "Mara stepped onto the beach.", "The sand swallowed every sound.", "The companions continue their journey."]],
+      [["letter", "A shell held a single line:", "WE FORGOT HOW TO LISTEN.", "A shell held a single line: WE FORGOT HOW TO LISTEN."], ["courier", "A shell held a single line:", "WE FORGOT HOW TO LISTEN.", "The companions continue their journey."]],
+      [["bridge", "Mara set down the tuning fork.", "She waited without singing.", "Mara set down the tuning fork. She waited without singing."], ["courier", "Mara set down the tuning fork.", "She waited without singing.", "The companions continue their journey."]],
+      [["notes", "A soft hum rose beneath her feet.", "The island had heard her stay.", "A soft hum rose beneath her feet. The island had heard her stay."], ["courier", "A soft hum rose beneath her feet.", "The island had heard her stay.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "calypso-17", title: "Calypso", subtitle: "17 / A Song for Silence",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["cloud", "The quiet island feared the storm.", "Its people had sealed every window.", "The quiet island feared the storm. Its people had sealed every window."], ["courier", "The quiet island feared the storm.", "Its people had sealed every window.", "The companions continue their journey."]],
+      [["courier", "Mara carried a lantern inland.", "The flame made no sound at all.", "Mara carried a lantern inland. The flame made no sound at all."], ["courier", "Mara carried a lantern inland.", "The flame made no sound at all.", "The companions continue their journey."]],
+      [["letter", "A child offered her a seashell.", "It held the island’s old lullaby.", "A child offered her a seashell. It held the island’s old lullaby."], ["courier", "A child offered her a seashell.", "It held the island’s old lullaby.", "The companions continue their journey."]],
+      [["bridge", "They hummed softly together.", "The shutters opened one by one.", "They hummed softly together. The shutters opened one by one."], ["courier", "They hummed softly together.", "The shutters opened one by one.", "The companions continue their journey."]],
+      [["notes", "The storm passed without thunder.", "The island sang at sunrise.", "The storm passed without thunder. The island sang at sunrise."], ["courier", "The storm passed without thunder.", "The island sang at sunrise.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "calypso-18", title: "Calypso", subtitle: "18 / Three Shores, One Tide",
+    sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+    pages: [
+      [["bridge", "The three islands shared a tide.", "Their shores rose and fell as one.", "The three islands shared a tide. Their shores rose and fell as one."], ["courier", "The three islands shared a tide.", "Their shores rose and fell as one.", "The companions continue their journey."]],
+      [["courier", "Mara gathered all the keepers.", "Each brought a different verse.", "Mara gathered all the keepers. Each brought a different verse."], ["courier", "Mara gathered all the keepers.", "Each brought a different verse.", "The companions continue their journey."]],
+      [["letter", "The old journal revealed its final page:", "THE BEACON NEEDS THREE FLAMES.", "The old journal revealed its final page: THE BEACON NEEDS THREE FLAMES."], ["courier", "The old journal revealed its final page:", "THE BEACON NEEDS THREE FLAMES.", "The companions continue their journey."]],
+      [["house", "They lit the towers together.", "A bright line crossed the sea.", "They lit the towers together. A bright line crossed the sea."], ["courier", "They lit the towers together.", "A bright line crossed the sea.", "The companions continue their journey."]],
+      [["notes", "No shore was left in darkness.", "The song carried farther still.", "No shore was left in darkness. The song carried farther still."], ["courier", "No shore was left in darkness.", "The song carried farther still.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "foxglove-ferry-5", title: "Foxglove Ferry", subtitle: "05 / The Far Bank Garden",
+    sky: "#35473f", ground: "#72856b", coat: "#d58a60",
+    pages: [
+      [["garden", "Foxgloves grew on the far bank.", "Toma had never stopped there.", "Foxgloves grew on the far bank. Toma had never stopped there."], ["courier", "Foxgloves grew on the far bank.", "Toma had never stopped there.", "The companions continue their journey."]],
+      [["courier", "A passenger carried a paper spade.", "The ferry crossed at first light.", "A passenger carried a paper spade. The ferry crossed at first light."], ["courier", "A passenger carried a paper spade.", "The ferry crossed at first light.", "The companions continue their journey."]],
+      [["letter", "A marker read: PLANT WHAT YOU CARRY.", "The passenger held an empty pot.", "A marker read: PLANT WHAT YOU CARRY. The passenger held an empty pot."], ["courier", "A marker read: PLANT WHAT YOU CARRY.", "The passenger held an empty pot.", "The companions continue their journey."]],
+      [["bridge", "Toma found seeds in the boat’s seam.", "They planted them beside the dock.", "Toma found seeds in the boat’s seam. They planted them beside the dock."], ["courier", "Toma found seeds in the boat’s seam.", "They planted them beside the dock.", "The companions continue their journey."]],
+      [["notes", "The garden faced both banks.", "The ferry stopped there each spring.", "The garden faced both banks. The ferry stopped there each spring."], ["courier", "The garden faced both banks.", "The ferry stopped there each spring.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "thimble-moon-4", title: "Thimble Moon", subtitle: "04 / The Needle Comet",
+    sky: "#353958", ground: "#666b91", coat: "#e6ad6f",
+    pages: [
+      [["cloud", "A comet stitched across the sky.", "Pippa saw a loose silver thread.", "A comet stitched across the sky. Pippa saw a loose silver thread."], ["courier", "A comet stitched across the sky.", "Pippa saw a loose silver thread.", "The companions continue their journey."]],
+      [["courier", "She packed the thimble and needle.", "The attic hatch opened by itself.", "She packed the thimble and needle. The attic hatch opened by itself."], ["courier", "She packed the thimble and needle.", "The attic hatch opened by itself.", "The companions continue their journey."]],
+      [["letter", "The thread led to a dark star.", "Its light was coming undone.", "The thread led to a dark star. Its light was coming undone."], ["courier", "The thread led to a dark star.", "Its light was coming undone.", "The companions continue their journey."]],
+      [["bridge", "Pippa made one careful stitch.", "The comet’s tail shimmered again.", "Pippa made one careful stitch. The comet’s tail shimmered again."], ["courier", "Pippa made one careful stitch.", "The comet’s tail shimmered again.", "The companions continue their journey."]],
+      [["notes", "The star map gained a path.", "The needle rested until next time.", "The star map gained a path. The needle rested until next time."], ["courier", "The star map gained a path.", "The needle rested until next time.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "little-weather-office-6", title: "Little Weather Office", subtitle: "06 / The Forecast Garden",
+    sky: "#34455b", ground: "#6c8294", coat: "#e0b267",
+    pages: [
+      [["garden", "The forecast called for one flower.", "Mira checked every garden bed.", "The forecast called for one flower. Mira checked every garden bed."], ["courier", "The forecast called for one flower.", "Mira checked every garden bed.", "The companions continue their journey."]],
+      [["courier", "A seed envelope arrived by wind.", "No return address was written.", "A seed envelope arrived by wind. No return address was written."], ["courier", "A seed envelope arrived by wind.", "No return address was written.", "The companions continue their journey."]],
+      [["letter", "Inside was a note:", "PLANT WHERE THE RAIN CHANGES ITS MIND.", "Inside was a note: PLANT WHERE THE RAIN CHANGES ITS MIND."], ["courier", "Inside was a note:", "PLANT WHERE THE RAIN CHANGES ITS MIND.", "The companions continue their journey."]],
+      [["bridge", "They planted it by the dry fountain.", "A small cloud hovered overhead.", "They planted it by the dry fountain. A small cloud hovered overhead."], ["courier", "They planted it by the dry fountain.", "A small cloud hovered overhead.", "The companions continue their journey."]],
+      [["notes", "A flower opened in the drizzle.", "The forecast left room for surprise.", "A flower opened in the drizzle. The forecast left room for surprise."], ["courier", "A flower opened in the drizzle.", "The forecast left room for surprise.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "lantern-postcats-5", title: "Lantern Postcats", subtitle: "05 / The Parcel of Purrs",
+    sky: "#343650", ground: "#77708b", coat: "#d99569",
+    pages: [
+      [["courier", "A parcel purred in Miso’s basket.", "No label, no return address.", "A parcel purred in Miso’s basket. No label, no return address."], ["courier", "A parcel purred in Miso’s basket.", "No label, no return address.", "The companions continue their journey."]],
+      [["house", "Every cat in town heard it.", "They followed the sound to the docks.", "Every cat in town heard it. They followed the sound to the docks."], ["courier", "Every cat in town heard it.", "They followed the sound to the docks.", "The companions continue their journey."]],
+      [["letter", "Inside was a scarf and a note:", "FOR WHOEVER NEEDS A WARMER NIGHT.", "Inside was a scarf and a note: FOR WHOEVER NEEDS A WARMER NIGHT."], ["courier", "Inside was a scarf and a note:", "FOR WHOEVER NEEDS A WARMER NIGHT.", "The companions continue their journey."]],
+      [["bridge", "The postcats passed it around.", "The purr grew louder at each stop.", "The postcats passed it around. The purr grew louder at each stop."], ["courier", "The postcats passed it around.", "The purr grew louder at each stop.", "The companions continue their journey."]],
+      [["notes", "At dawn it reached the lighthouse.", "The keeper wore it through winter.", "At dawn it reached the lighthouse. The keeper wore it through winter."], ["courier", "At dawn it reached the lighthouse.", "The keeper wore it through winter.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "paper-dragon-post-9", title: "Paper Dragon Post", subtitle: "09 / The Mountain of Replies",
+    sky: "#594451", ground: "#867180", coat: "#dd9e58",
+    pages: [
+      [["letter", "Replies began arriving in stacks.", "They formed a paper mountain.", "Replies began arriving in stacks. They formed a paper mountain."], ["courier", "Replies began arriving in stacks.", "They formed a paper mountain.", "The companions continue their journey."]],
+      [["courier", "Mei and the dragon climbed it.", "Each page fluttered like a wing.", "Mei and the dragon climbed it. Each page fluttered like a wing."], ["courier", "Mei and the dragon climbed it.", "Each page fluttered like a wing.", "The companions continue their journey."]],
+      [["bridge", "At the summit, one letter waited.", "It was addressed to the dragon.", "At the summit, one letter waited. It was addressed to the dragon."], ["courier", "At the summit, one letter waited.", "It was addressed to the dragon.", "The companions continue their journey."]],
+      [["house", "The message said: THANK YOU FOR FLYING.", "The dragon folded its ears.", "The message said: THANK YOU FOR FLYING. The dragon folded its ears."], ["courier", "The message said: THANK YOU FOR FLYING.", "The dragon folded its ears.", "The companions continue their journey."]],
+      [["notes", "They sorted every reply by hand.", "The mountain became a valley.", "They sorted every reply by hand. The mountain became a valley."], ["courier", "They sorted every reply by hand.", "The mountain became a valley.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "saltwind-kitchen-9", title: "Saltwind Kitchen", subtitle: "09 / The Sea Glass Table",
+    sky: "#304c5a", ground: "#6c8790", coat: "#d68a63",
+    pages: [
+      [["house", "Rin found a table of sea glass.", "It had washed up in the night.", "Rin found a table of sea glass. It had washed up in the night."], ["courier", "Rin found a table of sea glass.", "It had washed up in the night.", "The companions continue their journey."]],
+      [["courier", "Each pane held a harbor memory.", "The chairs were still missing.", "Each pane held a harbor memory. The chairs were still missing."], ["courier", "Each pane held a harbor memory.", "The chairs were still missing.", "The companions continue their journey."]],
+      [["letter", "A note was tucked in the sand:", "INVITE THE ONES WHO LEFT.", "A note was tucked in the sand: INVITE THE ONES WHO LEFT."], ["courier", "A note was tucked in the sand:", "INVITE THE ONES WHO LEFT.", "The companions continue their journey."]],
+      [["bridge", "Neighbors carried chairs downshore.", "The tide stayed gentle around them.", "Neighbors carried chairs downshore. The tide stayed gentle around them."], ["courier", "Neighbors carried chairs downshore.", "The tide stayed gentle around them.", "The companions continue their journey."]],
+      [["notes", "Stories filled the glass table.", "At dusk, it glowed from within.", "Stories filled the glass table. At dusk, it glowed from within."], ["courier", "Stories filled the glass table.", "At dusk, it glowed from within.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "midnight-bakery-8", title: "Midnight Bakery", subtitle: "08 / The Quiet Crust",
+    sky: "#50394a", ground: "#806173", coat: "#e3ae71",
+    pages: [
+      [["house", "The bakery made no sound at night.", "Even the oven had stopped humming.", "The bakery made no sound at night. Even the oven had stopped humming."], ["courier", "The bakery made no sound at night.", "Even the oven had stopped humming.", "The companions continue their journey."]],
+      [["courier", "Ivo found a note in the flour:", "THE DOUGH NEEDS A REST.", "Ivo found a note in the flour: THE DOUGH NEEDS A REST."], ["courier", "Ivo found a note in the flour:", "THE DOUGH NEEDS A REST.", "The companions continue their journey."]],
+      [["letter", "The starter had been working", "since the first winter.", "The starter had been working since the first winter."], ["courier", "The starter had been working", "since the first winter.", "The companions continue their journey."]],
+      [["bridge", "They covered it with a warm cloth.", "The kitchen grew quiet together.", "They covered it with a warm cloth. The kitchen grew quiet together."], ["courier", "They covered it with a warm cloth.", "The kitchen grew quiet together.", "The companions continue their journey."]],
+      [["notes", "At dawn the loaf rose slowly.", "Its crust crackled like applause.", "At dawn the loaf rose slowly. Its crust crackled like applause."], ["courier", "At dawn the loaf rose slowly.", "Its crust crackled like applause.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "moon-repair-club-8", title: "Moon Repair Club", subtitle: "08 / The Lunar Garden",
+    sky: "#253751", ground: "#586b8b", coat: "#a3d9ce",
+    pages: [
+      [["garden", "Tiny flowers grew in a crater.", "Lio had never seen their color.", "Tiny flowers grew in a crater. Lio had never seen their color."], ["courier", "Tiny flowers grew in a crater.", "Lio had never seen their color.", "The companions continue their journey."]],
+      [["courier", "They brought a jar of Earth soil.", "The moon smelled it like rain.", "They brought a jar of Earth soil. The moon smelled it like rain."], ["courier", "They brought a jar of Earth soil.", "The moon smelled it like rain.", "The companions continue their journey."]],
+      [["letter", "A flower folded its petals shut.", "Its tag read: NEEDS DARK.", "A flower folded its petals shut. Its tag read: NEEDS DARK."], ["courier", "A flower folded its petals shut.", "Its tag read: NEEDS DARK.", "The companions continue their journey."]],
+      [["bridge", "They dimmed the observatory lamps.", "The garden opened beneath the stars.", "They dimmed the observatory lamps. The garden opened beneath the stars."], ["courier", "They dimmed the observatory lamps.", "The garden opened beneath the stars.", "The companions continue their journey."]],
+      [["notes", "One seed came home with Lio.", "The windowsill became a moon garden.", "One seed came home with Lio. The windowsill became a moon garden."], ["courier", "One seed came home with Lio.", "The windowsill became a moon garden.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "mountain-tea-line-7", title: "Mountain Tea Line", subtitle: "07 / The Snowbound Letter",
+    sky: "#4b3d40", ground: "#826d62", coat: "#d6a566",
+    pages: [
+      [["letter", "A letter was buried in the snow.", "The ink stayed warm.", "A letter was buried in the snow. The ink stayed warm."], ["courier", "A letter was buried in the snow.", "The ink stayed warm.", "The companions continue their journey."]],
+      [["courier", "Hana placed it beside the kettle.", "The seal showed a tiny train.", "Hana placed it beside the kettle. The seal showed a tiny train."], ["courier", "Hana placed it beside the kettle.", "The seal showed a tiny train.", "The companions continue their journey."]],
+      [["bridge", "The route led past the old pass.", "A signal lamp blinked beneath the drifts.", "The route led past the old pass. A signal lamp blinked beneath the drifts."], ["courier", "The route led past the old pass.", "A signal lamp blinked beneath the drifts.", "The companions continue their journey."]],
+      [["house", "A station keeper emerged smiling.", "The letter was forty winters late.", "A station keeper emerged smiling. The letter was forty winters late."], ["courier", "A station keeper emerged smiling.", "The letter was forty winters late.", "The companions continue their journey."]],
+      [["notes", "They brewed tea until sunrise.", "The train carried a reply downhill.", "They brewed tea until sunrise. The train carried a reply downhill."], ["courier", "They brewed tea until sunrise.", "The train carried a reply downhill.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "blue-hour-observatory-6", title: "Blue Hour Observatory", subtitle: "06 / The Rooftop Meteor",
+    sky: "#29334f", ground: "#5f6688", coat: "#d39a69",
+    pages: [
+      [["notes", "A meteor landed on the observatory roof.", "It left a small warm crater.", "A meteor landed on the observatory roof. It left a small warm crater."], ["courier", "A meteor landed on the observatory roof.", "It left a small warm crater.", "The companions continue their journey."]],
+      [["courier", "Ari brought it inside a teacup.", "The telescope turned toward it.", "Ari brought it inside a teacup. The telescope turned toward it."], ["courier", "Ari brought it inside a teacup.", "The telescope turned toward it.", "The companions continue their journey."]],
+      [["letter", "A note glowed on the stone:", "I WAS LOOKING FOR A WINDOW.", "A note glowed on the stone: I WAS LOOKING FOR A WINDOW."], ["courier", "A note glowed on the stone:", "I WAS LOOKING FOR A WINDOW.", "The companions continue their journey."]],
+      [["bridge", "They opened the dome at blue hour.", "The meteor rose through the lens.", "They opened the dome at blue hour. The meteor rose through the lens."], ["courier", "They opened the dome at blue hour.", "The meteor rose through the lens.", "The companions continue their journey."]],
+      [["house", "A new point appeared in the chart.", "Ari left the window unlatched.", "A new point appeared in the chart. Ari left the window unlatched."], ["courier", "A new point appeared in the chart.", "Ari left the window unlatched.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "garden-of-small-doors-5", title: "Garden of Small Doors", subtitle: "05 / The Root Cellar",
+    sky: "#3f4938", ground: "#778264", coat: "#d99168",
+    pages: [
+      [["house", "A little door opened beneath the soil.", "Warm air smelled of apples.", "A little door opened beneath the soil. Warm air smelled of apples."], ["courier", "A little door opened beneath the soil.", "Warm air smelled of apples.", "The companions continue their journey."]],
+      [["courier", "Lena followed the root staircase.", "The gardener carried a lantern seed.", "Lena followed the root staircase. The gardener carried a lantern seed."], ["courier", "Lena followed the root staircase.", "The gardener carried a lantern seed.", "The companions continue their journey."]],
+      [["letter", "A sign read: KEEP WHAT YOU NEED.", "The shelves were nearly empty.", "A sign read: KEEP WHAT YOU NEED. The shelves were nearly empty."], ["courier", "A sign read: KEEP WHAT YOU NEED.", "The shelves were nearly empty.", "The companions continue their journey."]],
+      [["bridge", "They shared seeds with the neighbors.", "New jars filled the cellar.", "They shared seeds with the neighbors. New jars filled the cellar."], ["courier", "They shared seeds with the neighbors.", "New jars filled the cellar.", "The companions continue their journey."]],
+      [["notes", "The door stayed open all winter.", "Every visitor brought something.", "The door stayed open all winter. Every visitor brought something."], ["courier", "The door stayed open all winter.", "Every visitor brought something.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "seven-window-hotel-3", title: "Seven Window Hotel", subtitle: "03 / The Window That Waited",
+    sky: "#39354a", ground: "#706580", coat: "#d6ad73",
+    pages: [
+      [["house", "A window appeared at the end hall.", "It showed a room not yet built.", "A window appeared at the end hall. It showed a room not yet built."], ["courier", "A window appeared at the end hall.", "It showed a room not yet built.", "The companions continue their journey."]],
+      [["courier", "The bellhop brought a chair.", "Someone was expected at dusk.", "The bellhop brought a chair. Someone was expected at dusk."], ["courier", "The bellhop brought a chair.", "Someone was expected at dusk.", "The companions continue their journey."]],
+      [["letter", "A postcard slid beneath the frame:", "I WILL BE HOME SOON.", "A postcard slid beneath the frame: I WILL BE HOME SOON."], ["courier", "A postcard slid beneath the frame:", "I WILL BE HOME SOON.", "The companions continue their journey."]],
+      [["bridge", "They waited through changing seasons.", "The room slowly took shape.", "They waited through changing seasons. The room slowly took shape."], ["courier", "They waited through changing seasons.", "The room slowly took shape.", "The companions continue their journey."]],
+      [["notes", "At dusk, a traveler stepped inside.", "The window showed only evening.", "At dusk, a traveler stepped inside. The window showed only evening."], ["courier", "At dusk, a traveler stepped inside.", "The window showed only evening.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "river-of-small-lights-3", title: "River of Small Lights", subtitle: "03 / The Upstream Lantern",
+    sky: "#26374c", ground: "#557182", coat: "#e29b65",
+    pages: [
+      [["bridge", "One lantern drifted upstream alone.", "Bo followed along the muddy bank.", "One lantern drifted upstream alone. Bo followed along the muddy bank."], ["courier", "One lantern drifted upstream alone.", "Bo followed along the muddy bank.", "The companions continue their journey."]],
+      [["courier", "A child had drawn a little boat", "on the lantern’s paper shade.", "A child had drawn a little boat on the lantern’s paper shade."], ["courier", "A child had drawn a little boat", "on the lantern’s paper shade.", "The companions continue their journey."]],
+      [["letter", "The river carried a note:", "I WANT TO SEE WHERE I BEGIN.", "The river carried a note: I WANT TO SEE WHERE I BEGIN."], ["courier", "The river carried a note:", "I WANT TO SEE WHERE I BEGIN.", "The companions continue their journey."]],
+      [["house", "Bo took it to the mountain spring.", "The water glowed beneath the stones.", "Bo took it to the mountain spring. The water glowed beneath the stones."], ["courier", "Bo took it to the mountain spring.", "The water glowed beneath the stones.", "The companions continue their journey."]],
+      [["notes", "The lantern floated downstream again.", "It knew the whole way home.", "The lantern floated downstream again. It knew the whole way home."], ["courier", "The lantern floated downstream again.", "It knew the whole way home.", "The companions continue their journey."]],
+    ],
+  },
+  {
+    slug: "incarnate-echoes-of-the-seam", title: "Incarnate", subtitle: "Mara Venn / Echoes of the Seam",
+    sky: "#392f50", ground: "#765b72", coat: "#d89b62",
+    pages: [
+      [["bridge", "The Seam had no horizon.", "Only a line where the world forgot itself.", "A vast dark divide cuts across a violet sky."], ["courier", "Mara carried a lantern shard.", "It remembered the old war.", "A lone traveler approaches the glowing rift."]],
+      [["house", "Beyond the line, a watchtower stood.", "Its bell had never been rung.", "A ruined tower rests at the edge of the Seam."], ["letter", "The door bore a warning:", "DO NOT ANSWER THE SECOND VOICE.", "A hand reaches toward an ancient inscription."]],
+      [["courier", "Mara heard her sister calling.", "The voice came from beneath the stone.", "Mara turns as faint light rises from the ground."], ["notes", "She set the shard on the floor.", "The second voice fell silent.", "A small lantern shard shines on cracked stone."]],
+      [["bridge", "A name appeared in the Seam.", "Not a god’s. A village’s.", "Letters glow across the dark divide."], ["house", "Mara rang the tower bell once.", "Far below, one window lit.", "A distant window glows through the darkness."]],
+      [["courier", "At dawn, she left the tower open.", "Someone might need the way back.", "Mara walks toward the first light beyond the rift."], ["notes", "The Seam kept the echo.", "The village kept the name.", "The bell hangs still beneath a brightening sky."]]
+    ]
+  },
+  {
+    slug: "incarnate-echoes-of-the-seam-2", title: "Incarnate", subtitle: "Mara Venn / The Bell Beneath",
+    sky: "#392f50", ground: "#765b72", coat: "#d89b62",
+    pages: [
+      [["house", "The tower bell rang underground.", "Mara felt it in her teeth.", "A bell-shaped shadow appears below a cracked floor."], ["courier", "She followed the sound down.", "The lantern shard stayed dark.", "Mara descends a narrow stone stairwell."]],
+      [["bridge", "The stairwell ended at a river.", "It flowed upward into the Seam.", "An underground river rises toward a glowing rift."], ["letter", "A ferryman waited without a boat.", "His token bore her family name.", "A hooded ferryman shows a small metal token."]],
+      [["courier", "Mara: You knew my mother?", "Ferryman: I knew her choice.", "Mara faces the ferryman beside the water."], ["notes", "He gave her the missing bell clapper.", "It was warm as a living hand.", "A brass clapper rests in Mara’s palm."]],
+      [["house", "The tower stood above them.", "Its roots reached through the rock.", "Stone roots connect the tower to the river."], ["bridge", "Mara climbed with the clapper.", "The river lowered behind her.", "Mara climbs as the water settles below."]],
+      [["courier", "She rang the bell at first light.", "The sound traveled both ways.", "Mara rings the tower bell as dawn breaks."], ["notes", "Somewhere beneath the Seam,", "a second bell answered.", "A distant light answers beneath the rift."]]
+    ]
+  },
+  {
+    slug: "velvet-comet", title: "Velvet Comet", subtitle: "01 / The Last Seat",
+    sky: "#332d54", ground: "#73668c", coat: "#e7a1bd",
+    pages: [
+      [["house", "The night bus had one seat left.", "It faced the wrong direction.", "The night bus had one seat left. It faced the wrong direction."], ["courier", "The night bus had one seat left.", "It faced the wrong direction.", "The companions begin their journey."]],
+      [["courier", "Aya climbed aboard anyway.", "The driver wore a star map.", "Aya climbed aboard anyway. The driver wore a star map."], ["courier", "Aya climbed aboard anyway.", "The driver wore a star map.", "The companions begin their journey."]],
+      [["letter", "A ticket read: KEEP THIS WINDOW OPEN.", "The glass showed a second sky.", "A ticket read: KEEP THIS WINDOW OPEN. The glass showed a second sky."], ["courier", "A ticket read: KEEP THIS WINDOW OPEN.", "The glass showed a second sky.", "The companions begin their journey."]],
+      [["bridge", "The bus crossed a bridge of light.", "Aya saw her old street below.", "The bus crossed a bridge of light. Aya saw her old street below."], ["courier", "The bus crossed a bridge of light.", "Aya saw her old street below.", "The companions begin their journey."]],
+      [["notes", "At dawn, the comet slowed.", "A new stop appeared on the ticket.", "At dawn, the comet slowed. A new stop appeared on the ticket."], ["courier", "At dawn, the comet slowed.", "A new stop appeared on the ticket.", "The companions begin their journey."]],
+    ],
+  },
+  {
+    slug: "hollow-chime", title: "Hollow Chime", subtitle: "01 / The Bellmaker’s Apprentice",
+    sky: "#3e3445", ground: "#78606a", coat: "#d9a361",
+    pages: [
+      [["house", "The bell tower rang at noon.", "The town clock showed midnight.", "The bell tower rang at noon. The town clock showed midnight."], ["courier", "The bell tower rang at noon.", "The town clock showed midnight.", "The companions begin their journey."]],
+      [["courier", "Rook carried a hammer upstairs.", "Every step changed the hour.", "Rook carried a hammer upstairs. Every step changed the hour."], ["courier", "Rook carried a hammer upstairs.", "Every step changed the hour.", "The companions begin their journey."]],
+      [["letter", "The bellmaker left one instruction:", "LISTEN BEFORE YOU STRIKE.", "The bellmaker left one instruction: LISTEN BEFORE YOU STRIKE."], ["courier", "The bellmaker left one instruction:", "LISTEN BEFORE YOU STRIKE.", "The companions begin their journey."]],
+      [["bridge", "Rook heard a small crack inside.", "A moth was trapped in the bronze.", "Rook heard a small crack inside. A moth was trapped in the bronze."], ["courier", "Rook heard a small crack inside.", "A moth was trapped in the bronze.", "The companions begin their journey."]],
+      [["notes", "They opened the bell together.", "The town heard its own heartbeat.", "They opened the bell together. The town heard its own heartbeat."], ["courier", "They opened the bell together.", "The town heard its own heartbeat.", "The companions begin their journey."]],
+    ],
+  },
+  {
+    slug: "moonlit-market", title: "Moonlit Market", subtitle: "01 / A Stall for Lost Things",
+    sky: "#3c344e", ground: "#77708a", coat: "#e8bd71",
+    pages: [
+      [["house", "The market appeared after closing.", "Every stall sold something misplaced.", "The market appeared after closing. Every stall sold something misplaced."], ["courier", "The market appeared after closing.", "Every stall sold something misplaced.", "The companions begin their journey."]],
+      [["courier", "Jun found a glove from childhood.", "It still held a little warmth.", "Jun found a glove from childhood. It still held a little warmth."], ["courier", "Jun found a glove from childhood.", "It still held a little warmth.", "The companions begin their journey."]],
+      [["letter", "The seller asked for a memory.", "Jun offered the way home.", "The seller asked for a memory. Jun offered the way home."], ["courier", "The seller asked for a memory.", "Jun offered the way home.", "The companions begin their journey."]],
+      [["bridge", "Lanterns marked the familiar road.", "The market folded behind them.", "Lanterns marked the familiar road. The market folded behind them."], ["courier", "Lanterns marked the familiar road.", "The market folded behind them.", "The companions begin their journey."]],
+      [["notes", "The glove fit again.", "Jun kept the route in a notebook.", "The glove fit again. Jun kept the route in a notebook."], ["courier", "The glove fit again.", "Jun kept the route in a notebook.", "The companions begin their journey."]],
+    ],
+  },
+  {
+    slug: "archive-of-rain", title: "Archive of Rain", subtitle: "01 / The Unfiled Storm",
+    sky: "#2d4554", ground: "#64808a", coat: "#dca47c",
+    pages: [
+      [["cloud", "A storm arrived without a record.", "The archivist checked every drawer.", "A storm arrived without a record. The archivist checked every drawer."], ["courier", "A storm arrived without a record.", "The archivist checked every drawer.", "The companions begin their journey."]],
+      [["courier", "Nell carried the rain in a jar.", "It tapped a pattern on the glass.", "Nell carried the rain in a jar. It tapped a pattern on the glass."], ["courier", "Nell carried the rain in a jar.", "It tapped a pattern on the glass.", "The companions begin their journey."]],
+      [["letter", "The drops spelled one name.", "A village missing from all maps.", "The drops spelled one name. A village missing from all maps."], ["courier", "The drops spelled one name.", "A village missing from all maps.", "The companions begin their journey."]],
+      [["bridge", "Nell followed the storm inland.", "Grass grew along its path.", "Nell followed the storm inland. Grass grew along its path."], ["courier", "Nell followed the storm inland.", "Grass grew along its path.", "The companions begin their journey."]],
+      [["notes", "She filed the storm under HOME.", "The jar filled with quiet rain.", "She filed the storm under HOME. The jar filled with quiet rain."], ["courier", "She filed the storm under HOME.", "The jar filled with quiet rain.", "The companions begin their journey."]],
+    ],
+  },
+  {
+    slug: "paper-moon-divers", title: "Paper Moon Divers", subtitle: "01 / Beneath the Fold",
+    sky: "#393a60", ground: "#6c7297", coat: "#e5a36d",
+    pages: [
+      [["bridge", "The lake had a paper surface.", "Something moved beneath the fold.", "The lake had a paper surface. Something moved beneath the fold."], ["courier", "The lake had a paper surface.", "Something moved beneath the fold.", "The companions begin their journey."]],
+      [["courier", "Sora tied a string to the dock.", "The paper moon tugged twice.", "Sora tied a string to the dock. The paper moon tugged twice."], ["courier", "Sora tied a string to the dock.", "The paper moon tugged twice.", "The companions begin their journey."]],
+      [["letter", "A note surfaced in an envelope:", "WE FOUND YOUR REFLECTION.", "A note surfaced in an envelope: WE FOUND YOUR REFLECTION."], ["courier", "A note surfaced in an envelope:", "WE FOUND YOUR REFLECTION.", "The companions begin their journey."]],
+      [["cloud", "Sora dove through the crease.", "A silver fish led the way.", "Sora dove through the crease. A silver fish led the way."], ["courier", "Sora dove through the crease.", "A silver fish led the way.", "The companions begin their journey."]],
+      [["notes", "They returned with two reflections.", "The lake lay flat by morning.", "They returned with two reflections. The lake lay flat by morning."], ["courier", "They returned with two reflections.", "The lake lay flat by morning.", "The companions begin their journey."]],
+    ],
+  },
+  {
+    slug: "night-garden-radio", title: "Night Garden Radio", subtitle: "01 / The Frequency of Flowers",
+    sky: "#29443f", ground: "#67846d", coat: "#d78f68",
+    pages: [
+      [["garden", "Flowers opened at midnight.", "Their petals turned toward a radio.", "Flowers opened at midnight. Their petals turned toward a radio."], ["courier", "Flowers opened at midnight.", "Their petals turned toward a radio.", "The companions begin their journey."]],
+      [["courier", "Mina tuned between stations.", "A garden answered in static.", "Mina tuned between stations. A garden answered in static."], ["courier", "Mina tuned between stations.", "A garden answered in static.", "The companions begin their journey."]],
+      [["letter", "The broadcast was only a list", "of flowers that needed rain.", "The broadcast was only a list of flowers that needed rain."], ["courier", "The broadcast was only a list", "of flowers that needed rain.", "The companions begin their journey."]],
+      [["cloud", "Mina carried water by moonlight.", "The radio played a soft green song.", "Mina carried water by moonlight. The radio played a soft green song."], ["courier", "Mina carried water by moonlight.", "The radio played a soft green song.", "The companions begin their journey."]],
+      [["notes", "At dawn the flowers closed.", "The signal stayed on the dial.", "At dawn the flowers closed. The signal stayed on the dial."], ["courier", "At dawn the flowers closed.", "The signal stayed on the dial.", "The companions begin their journey."]],
+    ],
+  },
+  {
+    slug: "brassbird-express", title: "Brassbird Express", subtitle: "01 / The Engine’s Song",
+    sky: "#47404a", ground: "#887166", coat: "#dba761",
+    pages: [
+      [["house", "A brass bird lived in the engine.", "It sang only before departures.", "A brass bird lived in the engine. It sang only before departures."], ["courier", "A brass bird lived in the engine.", "It sang only before departures.", "The companions begin their journey."]],
+      [["courier", "Tavi heard the song change.", "The train was missing one car.", "Tavi heard the song change. The train was missing one car."], ["courier", "Tavi heard the song change.", "The train was missing one car.", "The companions begin their journey."]],
+      [["letter", "A blueprint showed a small carriage", "tucked behind the old depot.", "A blueprint showed a small carriage tucked behind the old depot."], ["courier", "A blueprint showed a small carriage", "tucked behind the old depot.", "The companions begin their journey."]],
+      [["bridge", "They rolled it onto the tracks.", "The brass bird sang a new verse.", "They rolled it onto the tracks. The brass bird sang a new verse."], ["courier", "They rolled it onto the tracks.", "The brass bird sang a new verse.", "The companions begin their journey."]],
+      [["notes", "The train left with one more seat.", "Someone waved from the window.", "The train left with one more seat. Someone waved from the window."], ["courier", "The train left with one more seat.", "Someone waved from the window.", "The companions begin their journey."]],
+    ],
+  },
+  {
+    slug: "salt-lantern-theater", title: "Salt Lantern Theater", subtitle: "01 / The Empty Balcony",
+    sky: "#33464f", ground: "#66818a", coat: "#df9a6b",
+    pages: [
+      [["house", "The theater’s balcony stayed empty.", "Even on opening night.", "The theater’s balcony stayed empty. Even on opening night."], ["courier", "The theater’s balcony stayed empty.", "Even on opening night.", "The companions begin their journey."]],
+      [["courier", "Luz found a lantern under a seat.", "It glowed when the curtain rose.", "Luz found a lantern under a seat. It glowed when the curtain rose."], ["courier", "Luz found a lantern under a seat.", "It glowed when the curtain rose.", "The companions begin their journey."]],
+      [["letter", "A ticket was tied to its handle:", "FOR THE PERSON WHO LEFT EARLY.", "A ticket was tied to its handle: FOR THE PERSON WHO LEFT EARLY."], ["courier", "A ticket was tied to its handle:", "FOR THE PERSON WHO LEFT EARLY.", "The companions begin their journey."]],
+      [["bridge", "Luz held the lantern toward the door.", "A shadow watched from the aisle.", "Luz held the lantern toward the door. A shadow watched from the aisle."], ["courier", "Luz held the lantern toward the door.", "A shadow watched from the aisle.", "The companions begin their journey."]],
+      [["notes", "The last row filled at once.", "The lantern dimmed after the bows.", "The last row filled at once. The lantern dimmed after the bows."], ["courier", "The last row filled at once.", "The lantern dimmed after the bows.", "The companions begin their journey."]],
+    ],
+  },
+  {
+ slug: "velvet-comet-2", title: "Velvet Comet", subtitle: "02 / The Stop Below", sky: "#332d54", ground: "#73668c", coat: "#e7a1bd",
+ pages: [
+      [["house", "The night bus stopped underground.", "Aya heard waves below the road.", "The night bus stopped underground. Aya heard waves below the road."], ["courier", "The night bus stopped underground.", "Aya heard waves below the road.", "The companions continue their journey."]],
+      [["courier", "The driver handed her a paper map.", "Its corners were still wet.", "The driver handed her a paper map. Its corners were still wet."], ["courier", "The driver handed her a paper map.", "Its corners were still wet.", "The companions continue their journey."]],
+      [["letter", "A station sign read: LOW TIDE.", "No train tracks crossed the bay.", "A station sign read: LOW TIDE. No train tracks crossed the bay."], ["courier", "A station sign read: LOW TIDE.", "No train tracks crossed the bay.", "The companions continue their journey."]],
+      [["bridge", "Aya followed the reflected stars.", "A staircase rose from the water.", "Aya followed the reflected stars. A staircase rose from the water."], ["courier", "Aya followed the reflected stars.", "A staircase rose from the water.", "The companions continue their journey."]],
+      [["notes", "The bus waited by the shore.", "A new seat faced the sea.", "The bus waited by the shore. A new seat faced the sea."], ["courier", "The bus waited by the shore.", "A new seat faced the sea.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "hollow-chime-2", title: "Hollow Chime", subtitle: "02 / The Noon That Went Missing", sky: "#3e3445", ground: "#78606a", coat: "#d9a361",
+ pages: [
+      [["house", "The town lost an hour at noon.", "The bell tower stayed perfectly still.", "The town lost an hour at noon. The bell tower stayed perfectly still."], ["courier", "The town lost an hour at noon.", "The bell tower stayed perfectly still.", "The companions continue their journey."]],
+      [["courier", "Rook climbed to check the clock.", "A tiny gear was missing.", "Rook climbed to check the clock. A tiny gear was missing."], ["courier", "Rook climbed to check the clock.", "A tiny gear was missing.", "The companions continue their journey."]],
+      [["letter", "A note sat inside the bell:", "I BORROWED IT TO FINISH A SONG.", "A note sat inside the bell: I BORROWED IT TO FINISH A SONG."], ["courier", "A note sat inside the bell:", "I BORROWED IT TO FINISH A SONG.", "The companions continue their journey."]],
+      [["bridge", "The moth from the bell returned.", "It carried the gear in its wings.", "The moth from the bell returned. It carried the gear in its wings."], ["courier", "The moth from the bell returned.", "It carried the gear in its wings.", "The companions continue their journey."]],
+      [["notes", "Rook set the hour back gently.", "The town kept the song.", "Rook set the hour back gently. The town kept the song."], ["courier", "Rook set the hour back gently.", "The town kept the song.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moonlit-market-2", title: "Moonlit Market", subtitle: "02 / The Borrowed Shadow", sky: "#3c344e", ground: "#77708a", coat: "#e8bd71",
+ pages: [
+      [["courier", "Jun returned to the market.", "A shadow followed from the wrong direction.", "Jun returned to the market. A shadow followed from the wrong direction."], ["courier", "Jun returned to the market.", "A shadow followed from the wrong direction.", "The companions continue their journey."]],
+      [["letter", "The glove stall held a message:", "THIS SHADOW IS LOOKING FOR ITS OWNER.", "The glove stall held a message: THIS SHADOW IS LOOKING FOR ITS OWNER."], ["courier", "The glove stall held a message:", "THIS SHADOW IS LOOKING FOR ITS OWNER.", "The companions continue their journey."]],
+      [["house", "A lamplighter recognized the shape.", "It belonged to the empty clock shop.", "A lamplighter recognized the shape. It belonged to the empty clock shop."], ["courier", "A lamplighter recognized the shape.", "It belonged to the empty clock shop.", "The companions continue their journey."]],
+      [["bridge", "Jun carried it through the stalls.", "The shadow stretched toward home.", "Jun carried it through the stalls. The shadow stretched toward home."], ["courier", "Jun carried it through the stalls.", "The shadow stretched toward home.", "The companions continue their journey."]],
+      [["notes", "The clock shop opened at dawn.", "The market left one lantern lit.", "The clock shop opened at dawn. The market left one lantern lit."], ["courier", "The clock shop opened at dawn.", "The market left one lantern lit.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "archive-of-rain-2", title: "Archive of Rain", subtitle: "02 / The Dry Page", sky: "#2d4554", ground: "#64808a", coat: "#dca47c",
+ pages: [
+      [["letter", "A page in the rain archive was dry.", "It had never recorded a storm.", "A page in the rain archive was dry. It had never recorded a storm."], ["courier", "A page in the rain archive was dry.", "It had never recorded a storm.", "The companions continue their journey."]],
+      [["courier", "Nell held it up to the window.", "A blank village appeared in the fibers.", "Nell held it up to the window. A blank village appeared in the fibers."], ["courier", "Nell held it up to the window.", "A blank village appeared in the fibers.", "The companions continue their journey."]],
+      [["bridge", "They carried it through the stacks.", "The ink smelled like warm earth.", "They carried it through the stacks. The ink smelled like warm earth."], ["courier", "They carried it through the stacks.", "The ink smelled like warm earth.", "The companions continue their journey."]],
+      [["house", "A tiny roof rose from the paper.", "Someone inside opened a blue door.", "A tiny roof rose from the paper. Someone inside opened a blue door."], ["courier", "A tiny roof rose from the paper.", "Someone inside opened a blue door.", "The companions continue their journey."]],
+      [["notes", "Nell filed the page under HOME.", "Outside, one soft rain began.", "Nell filed the page under HOME. Outside, one soft rain began."], ["courier", "Nell filed the page under HOME.", "Outside, one soft rain began.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-moon-divers-2", title: "Paper Moon Divers", subtitle: "02 / The Folded Bell", sky: "#393a60", ground: "#6c7297", coat: "#e5a36d",
+ pages: [
+      [["bridge", "The paper lake rang like a bell.", "Sora felt it through the dock.", "The paper lake rang like a bell. Sora felt it through the dock."], ["courier", "The paper lake rang like a bell.", "Sora felt it through the dock.", "The companions continue their journey."]],
+      [["courier", "She dove with her string tied fast.", "A silver crease opened below.", "She dove with her string tied fast. A silver crease opened below."], ["courier", "She dove with her string tied fast.", "A silver crease opened below.", "The companions continue their journey."]],
+      [["letter", "A little bell sat on the lakebed.", "Its clapper was a curled moonbeam.", "A little bell sat on the lakebed. Its clapper was a curled moonbeam."], ["courier", "A little bell sat on the lakebed.", "Its clapper was a curled moonbeam.", "The companions continue their journey."]],
+      [["house", "Sora rang it once underwater.", "A school of paper fish appeared.", "Sora rang it once underwater. A school of paper fish appeared."], ["courier", "Sora rang it once underwater.", "A school of paper fish appeared.", "The companions continue their journey."]],
+      [["notes", "They guided her safely upward.", "The lake kept the bell’s echo.", "They guided her safely upward. The lake kept the bell’s echo."], ["courier", "They guided her safely upward.", "The lake kept the bell’s echo.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "night-garden-radio-2", title: "Night Garden Radio", subtitle: "02 / The Seed Broadcast", sky: "#29443f", ground: "#67846d", coat: "#d78f68",
+ pages: [
+      [["garden", "A seed arrived in the mail.", "It hummed beside Mina’s radio.", "A seed arrived in the mail. It hummed beside Mina’s radio."], ["courier", "A seed arrived in the mail.", "It hummed beside Mina’s radio.", "The companions continue their journey."]],
+      [["courier", "She tuned to the garden station.", "The static turned into birdsong.", "She tuned to the garden station. The static turned into birdsong."], ["courier", "She tuned to the garden station.", "The static turned into birdsong.", "The companions continue their journey."]],
+      [["letter", "The broadcast gave one instruction:", "PLANT WHERE THE MUSIC ENDS.", "The broadcast gave one instruction: PLANT WHERE THE MUSIC ENDS."], ["courier", "The broadcast gave one instruction:", "PLANT WHERE THE MUSIC ENDS.", "The companions continue their journey."]],
+      [["bridge", "Mina followed the final note.", "It stopped beside a dry fountain.", "Mina followed the final note. It stopped beside a dry fountain."], ["courier", "Mina followed the final note.", "It stopped beside a dry fountain.", "The companions continue their journey."]],
+      [["notes", "The seed opened at midnight.", "A green signal blinked on the dial.", "The seed opened at midnight. A green signal blinked on the dial."], ["courier", "The seed opened at midnight.", "A green signal blinked on the dial.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "brassbird-express-2", title: "Brassbird Express", subtitle: "02 / The Carriage of Echoes", sky: "#47404a", ground: "#887166", coat: "#dba761",
+ pages: [
+      [["house", "The new carriage repeated whispers.", "The brassbird refused to enter.", "The new carriage repeated whispers. The brassbird refused to enter."], ["courier", "The new carriage repeated whispers.", "The brassbird refused to enter.", "The companions continue their journey."]],
+      [["courier", "Tavi heard a familiar station call.", "It came from the empty seats.", "Tavi heard a familiar station call. It came from the empty seats."], ["courier", "Tavi heard a familiar station call.", "It came from the empty seats.", "The companions continue their journey."]],
+      [["letter", "A ticket was wedged in the floor:", "RETURN THIS VOICE TO THE HILL.", "A ticket was wedged in the floor: RETURN THIS VOICE TO THE HILL."], ["courier", "A ticket was wedged in the floor:", "RETURN THIS VOICE TO THE HILL.", "The companions continue their journey."]],
+      [["bridge", "They stopped at the old depot.", "The hill answered with a whistle.", "They stopped at the old depot. The hill answered with a whistle."], ["courier", "They stopped at the old depot.", "The hill answered with a whistle.", "The companions continue their journey."]],
+      [["notes", "The carriage grew quiet again.", "The brassbird sang the route home.", "The carriage grew quiet again. The brassbird sang the route home."], ["courier", "The carriage grew quiet again.", "The brassbird sang the route home.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "salt-lantern-theater-2", title: "Salt Lantern Theater", subtitle: "02 / The Applause Upstairs", sky: "#33464f", ground: "#66818a", coat: "#df9a6b",
+ pages: [
+      [["house", "Applause came from upstairs.", "The balcony remained empty.", "Applause came from upstairs. The balcony remained empty."], ["courier", "Applause came from upstairs.", "The balcony remained empty.", "The companions continue their journey."]],
+      [["courier", "Luz carried the lantern up.", "Dust lifted like a curtain.", "Luz carried the lantern up. Dust lifted like a curtain."], ["courier", "Luz carried the lantern up.", "Dust lifted like a curtain.", "The companions continue their journey."]],
+      [["letter", "A ticket waited on the last seat.", "It was dated fifty years ahead.", "A ticket waited on the last seat. It was dated fifty years ahead."], ["courier", "A ticket waited on the last seat.", "It was dated fifty years ahead.", "The companions continue their journey."]],
+      [["bridge", "Luz bowed to the quiet room.", "The lantern brightened at once.", "Luz bowed to the quiet room. The lantern brightened at once."], ["courier", "Luz bowed to the quiet room.", "The lantern brightened at once.", "The companions continue their journey."]],
+      [["notes", "One soft clap answered.", "The theater saved the seat.", "One soft clap answered. The theater saved the seat."], ["courier", "One soft clap answered.", "The theater saved the seat.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "velvet-comet-3", title: "Velvet Comet", subtitle: "03 / The Window Seat", sky: "#332d54", ground: "#73668c", coat: "#e7a1bd",
+ pages: [
+      [["house", "Aya took the seat by the window.", "The glass showed tomorrow’s weather.", "Aya took the seat by the window. The glass showed tomorrow’s weather."], ["courier", "Aya took the seat by the window.", "The glass showed tomorrow’s weather.", "The companions continue their journey."]],
+      [["courier", "The driver asked where she’d go.", "Aya had never seen the map.", "The driver asked where she’d go. Aya had never seen the map."], ["courier", "The driver asked where she’d go.", "Aya had never seen the map.", "The companions continue their journey."]],
+      [["letter", "A route appeared in the condensation:", "FOLLOW THE BLUE STATION LIGHT.", "A route appeared in the condensation: FOLLOW THE BLUE STATION LIGHT."], ["courier", "A route appeared in the condensation:", "FOLLOW THE BLUE STATION LIGHT.", "The companions continue their journey."]],
+      [["bridge", "The bus crossed through morning.", "The stars faded behind them.", "The bus crossed through morning. The stars faded behind them."], ["courier", "The bus crossed through morning.", "The stars faded behind them.", "The companions continue their journey."]],
+      [["notes", "Aya stepped off at a familiar street.", "One window glowed blue.", "Aya stepped off at a familiar street. One window glowed blue."], ["courier", "Aya stepped off at a familiar street.", "One window glowed blue.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "hollow-chime-3", title: "Hollow Chime", subtitle: "03 / The Bell Without a Tower", sky: "#3e3445", ground: "#78606a", coat: "#d9a361",
+ pages: [
+      [["bridge", "A bell rang from the empty field.", "Rook followed the sound at dusk.", "A bell rang from the empty field. Rook followed the sound at dusk."], ["courier", "A bell rang from the empty field.", "Rook followed the sound at dusk.", "The companions continue their journey."]],
+      [["courier", "The moth landed on a stone.", "Its wings pointed toward the ground.", "The moth landed on a stone. Its wings pointed toward the ground."], ["courier", "The moth landed on a stone.", "Its wings pointed toward the ground.", "The companions continue their journey."]],
+      [["letter", "A name was carved underneath:", "THE BELLMAKER’S FIRST APPRENTICE.", "A name was carved underneath: THE BELLMAKER’S FIRST APPRENTICE."], ["courier", "A name was carved underneath:", "THE BELLMAKER’S FIRST APPRENTICE.", "The companions continue their journey."]],
+      [["house", "They found a bronze bell buried deep.", "It held the town’s oldest silence.", "They found a bronze bell buried deep. It held the town’s oldest silence."], ["courier", "They found a bronze bell buried deep.", "It held the town’s oldest silence.", "The companions continue their journey."]],
+      [["notes", "Rook rang it once at sunrise.", "The field answered with birdsong.", "Rook rang it once at sunrise. The field answered with birdsong."], ["courier", "Rook rang it once at sunrise.", "The field answered with birdsong.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moonlit-market-3", title: "Moonlit Market", subtitle: "03 / The Map Seller’s Lantern", sky: "#3c344e", ground: "#77708a", coat: "#e8bd71",
+ pages: [
+      [["house", "The map stall opened in a puddle.", "Every route led somewhere lost.", "The map stall opened in a puddle. Every route led somewhere lost."], ["courier", "The map stall opened in a puddle.", "Every route led somewhere lost.", "The companions continue their journey."]],
+      [["courier", "Jun brought the old glove back.", "The seller asked for a direction.", "Jun brought the old glove back. The seller asked for a direction."], ["courier", "Jun brought the old glove back.", "The seller asked for a direction.", "The companions continue their journey."]],
+      [["letter", "A map drew itself around Jun’s hand.", "One road led home, one ahead.", "A map drew itself around Jun’s hand. One road led home, one ahead."], ["courier", "A map drew itself around Jun’s hand.", "One road led home, one ahead.", "The companions continue their journey."]],
+      [["bridge", "They followed the lantern between stalls.", "The market shifted as they walked.", "They followed the lantern between stalls. The market shifted as they walked."], ["courier", "They followed the lantern between stalls.", "The market shifted as they walked.", "The companions continue their journey."]],
+      [["notes", "Jun chose the road not yet drawn.", "The lantern went with them.", "Jun chose the road not yet drawn. The lantern went with them."], ["courier", "Jun chose the road not yet drawn.", "The lantern went with them.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "archive-of-rain-3", title: "Archive of Rain", subtitle: "03 / The Borrowed Drizzle", sky: "#2d4554", ground: "#64808a", coat: "#dca47c",
+ pages: [
+      [["cloud", "A drought crossed the western stacks.", "The rain jars stood empty.", "A drought crossed the western stacks. The rain jars stood empty."], ["courier", "A drought crossed the western stacks.", "The rain jars stood empty.", "The companions continue their journey."]],
+      [["courier", "Nell found a drizzle in a bottle.", "It had been borrowed from spring.", "Nell found a drizzle in a bottle. It had been borrowed from spring."], ["courier", "Nell found a drizzle in a bottle.", "It had been borrowed from spring.", "The companions continue their journey."]],
+      [["letter", "The label said: RETURN BEFORE BLOOM.", "A pressed flower marked the date.", "The label said: RETURN BEFORE BLOOM. A pressed flower marked the date."], ["courier", "The label said: RETURN BEFORE BLOOM.", "A pressed flower marked the date.", "The companions continue their journey."]],
+      [["bridge", "They carried it to the dry village.", "The soil opened like a book.", "They carried it to the dry village. The soil opened like a book."], ["courier", "They carried it to the dry village.", "The soil opened like a book.", "The companions continue their journey."]],
+      [["notes", "Rain fell for just one minute.", "A green page turned in the field.", "Rain fell for just one minute. A green page turned in the field."], ["courier", "Rain fell for just one minute.", "A green page turned in the field.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-moon-divers-3", title: "Paper Moon Divers", subtitle: "03 / The Origami Current", sky: "#393a60", ground: "#6c7297", coat: "#e5a36d",
+ pages: [
+      [["bridge", "The lake folded into a current.", "Sora’s string ran out of slack.", "The lake folded into a current. Sora’s string ran out of slack."], ["courier", "The lake folded into a current.", "Sora’s string ran out of slack.", "The companions continue their journey."]],
+      [["courier", "A paper fish swam beside her.", "It carried a small compass.", "A paper fish swam beside her. It carried a small compass."], ["courier", "A paper fish swam beside her.", "It carried a small compass.", "The companions continue their journey."]],
+      [["letter", "The compass pointed downward.", "A second moon rested below.", "The compass pointed downward. A second moon rested below."], ["courier", "The compass pointed downward.", "A second moon rested below.", "The companions continue their journey."]],
+      [["house", "They unfolded the water gently.", "The moon rose without breaking.", "They unfolded the water gently. The moon rose without breaking."], ["courier", "They unfolded the water gently.", "The moon rose without breaking.", "The companions continue their journey."]],
+      [["notes", "The lake held two reflections.", "Sora tied a new knot.", "The lake held two reflections. Sora tied a new knot."], ["courier", "The lake held two reflections.", "Sora tied a new knot.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "night-garden-radio-3", title: "Night Garden Radio", subtitle: "03 / The Midnight Gardener", sky: "#29443f", ground: "#67846d", coat: "#d78f68",
+ pages: [
+      [["garden", "A voice called through the radio.", "It came from the greenhouse door.", "A voice called through the radio. It came from the greenhouse door."], ["courier", "A voice called through the radio.", "It came from the greenhouse door.", "The companions continue their journey."]],
+      [["courier", "Mina arrived just before midnight.", "The gardener wore a coat of leaves.", "Mina arrived just before midnight. The gardener wore a coat of leaves."], ["courier", "Mina arrived just before midnight.", "The gardener wore a coat of leaves.", "The companions continue their journey."]],
+      [["letter", "The garden had one rule:", "WATER ONLY WHAT ASKS.", "The garden had one rule: WATER ONLY WHAT ASKS."], ["courier", "The garden had one rule:", "WATER ONLY WHAT ASKS.", "The companions continue their journey."]],
+      [["bridge", "Mina listened to the sleeping seeds.", "One whispered through the soil.", "Mina listened to the sleeping seeds. One whispered through the soil."], ["courier", "Mina listened to the sleeping seeds.", "One whispered through the soil.", "The companions continue their journey."]],
+      [["notes", "A white flower opened at dawn.", "The radio played its quiet name.", "A white flower opened at dawn. The radio played its quiet name."], ["courier", "A white flower opened at dawn.", "The radio played its quiet name.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "brassbird-express-3", title: "Brassbird Express", subtitle: "03 / The Station in the Fog", sky: "#47404a", ground: "#887166", coat: "#dba761",
+ pages: [
+      [["cloud", "The train stopped in thick fog.", "No station appeared outside.", "The train stopped in thick fog. No station appeared outside."], ["courier", "The train stopped in thick fog.", "No station appeared outside.", "The companions continue their journey."]],
+      [["courier", "Tavi heard the brassbird singing.", "The notes came from below the tracks.", "Tavi heard the brassbird singing. The notes came from below the tracks."], ["courier", "Tavi heard the brassbird singing.", "The notes came from below the tracks.", "The companions continue their journey."]],
+      [["letter", "A platform sign emerged slowly:", "ALL TRAINS REMEMBER THIS PLACE.", "A platform sign emerged slowly: ALL TRAINS REMEMBER THIS PLACE."], ["courier", "A platform sign emerged slowly:", "ALL TRAINS REMEMBER THIS PLACE.", "The companions continue their journey."]],
+      [["house", "Old passengers waited with umbrellas.", "Each carried a ticket home.", "Old passengers waited with umbrellas. Each carried a ticket home."], ["courier", "Old passengers waited with umbrellas.", "Each carried a ticket home.", "The companions continue their journey."]],
+      [["notes", "The fog lifted at first light.", "The brassbird sang them aboard.", "The fog lifted at first light. The brassbird sang them aboard."], ["courier", "The fog lifted at first light.", "The brassbird sang them aboard.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "salt-lantern-theater-3", title: "Salt Lantern Theater", subtitle: "03 / The Costume Room Tide", sky: "#33464f", ground: "#66818a", coat: "#df9a6b",
+ pages: [
+      [["house", "Saltwater filled the costume room.", "A velvet coat floated past.", "Saltwater filled the costume room. A velvet coat floated past."], ["courier", "Saltwater filled the costume room.", "A velvet coat floated past.", "The companions continue their journey."]],
+      [["courier", "Luz found a tiny lantern crab.", "It was carrying a stage key.", "Luz found a tiny lantern crab. It was carrying a stage key."], ["courier", "Luz found a tiny lantern crab.", "It was carrying a stage key.", "The companions continue their journey."]],
+      [["letter", "The key tag read: LOWER CURTAIN.", "The tide climbed to the rafters.", "The key tag read: LOWER CURTAIN. The tide climbed to the rafters."], ["courier", "The key tag read: LOWER CURTAIN.", "The tide climbed to the rafters.", "The companions continue their journey."]],
+      [["bridge", "They opened the stage trapdoor.", "The sea slipped back underneath.", "They opened the stage trapdoor. The sea slipped back underneath."], ["courier", "They opened the stage trapdoor.", "The sea slipped back underneath.", "The companions continue their journey."]],
+      [["notes", "The crab kept the velvet button.", "The balcony lantern stayed lit.", "The crab kept the velvet button. The balcony lantern stayed lit."], ["courier", "The crab kept the velvet button.", "The balcony lantern stayed lit.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-19", title: "Calypso", subtitle: "19 / The Lighthouse Orchard", sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+ pages: [
+      [["garden", "Fruit grew around the beacon.", "Each one held a different note.", "Fruit grew around the beacon. Each one held a different note."], ["courier", "Fruit grew around the beacon.", "Each one held a different note.", "The companions continue their journey."]],
+      [["courier", "Mara picked the quietest fruit.", "The lighthouse door opened inward.", "Mara picked the quietest fruit. The lighthouse door opened inward."], ["courier", "Mara picked the quietest fruit.", "The lighthouse door opened inward.", "The companions continue their journey."]],
+      [["letter", "Its seed bore a message:", "PLANT THIS WHERE THE SONG BEGINS.", "Its seed bore a message: PLANT THIS WHERE THE SONG BEGINS."], ["courier", "Its seed bore a message:", "PLANT THIS WHERE THE SONG BEGINS.", "The companions continue their journey."]],
+      [["bridge", "They sailed to the first shore.", "The sand hummed beneath them.", "They sailed to the first shore. The sand hummed beneath them."], ["courier", "They sailed to the first shore.", "The sand hummed beneath them.", "The companions continue their journey."]],
+      [["notes", "A new tree took root by dawn.", "Its leaves rang in the sea wind.", "A new tree took root by dawn. Its leaves rang in the sea wind."], ["courier", "A new tree took root by dawn.", "Its leaves rang in the sea wind.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-20", title: "Calypso", subtitle: "20 / The Shoreline Choir", sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+ pages: [
+      [["cloud", "The islands gathered at low tide.", "Every shore brought its own verse.", "The islands gathered at low tide. Every shore brought its own verse."], ["courier", "The islands gathered at low tide.", "Every shore brought its own verse.", "The companions continue their journey."]],
+      [["courier", "Mara stood between the beacons.", "The old tuning fork trembled.", "Mara stood between the beacons. The old tuning fork trembled."], ["courier", "Mara stood between the beacons.", "The old tuning fork trembled.", "The companions continue their journey."]],
+      [["letter", "The quiet island asked to lead.", "Its first note was almost a whisper.", "The quiet island asked to lead. Its first note was almost a whisper."], ["courier", "The quiet island asked to lead.", "Its first note was almost a whisper.", "The companions continue their journey."]],
+      [["bridge", "All three shores answered softly.", "The sea became a singing path.", "All three shores answered softly. The sea became a singing path."], ["courier", "All three shores answered softly.", "The sea became a singing path.", "The companions continue their journey."]],
+      [["notes", "The chorus reached beyond the storm.", "Another light replied from afar.", "The chorus reached beyond the storm. Another light replied from afar."], ["courier", "The chorus reached beyond the storm.", "Another light replied from afar.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "foxglove-ferry-6", title: "Foxglove Ferry", subtitle: "06 / The Ferryman’s Coat", sky: "#35473f", ground: "#72856b", coat: "#d58a60",
+ pages: [
+      [["house", "Toma found a coat on the ferry.", "Its pockets were full of leaves.", "Toma found a coat on the ferry. Its pockets were full of leaves."], ["courier", "Toma found a coat on the ferry.", "Its pockets were full of leaves.", "The companions continue their journey."]],
+      [["courier", "Each leaf held a passenger’s name.", "One had never crossed before.", "Each leaf held a passenger’s name. One had never crossed before."], ["courier", "Each leaf held a passenger’s name.", "One had never crossed before.", "The companions continue their journey."]],
+      [["letter", "A note said: TAKE THEM WHEN READY.", "The river grew calm around them.", "A note said: TAKE THEM WHEN READY. The river grew calm around them."], ["courier", "A note said: TAKE THEM WHEN READY.", "The river grew calm around them.", "The companions continue their journey."]],
+      [["bridge", "The new passenger stepped aboard.", "The coat warmed in the lamplight.", "The new passenger stepped aboard. The coat warmed in the lamplight."], ["courier", "The new passenger stepped aboard.", "The coat warmed in the lamplight.", "The companions continue their journey."]],
+      [["notes", "At shore, a foxglove bloomed.", "Toma hung the coat by the bell.", "At shore, a foxglove bloomed. Toma hung the coat by the bell."], ["courier", "At shore, a foxglove bloomed.", "Toma hung the coat by the bell.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "thimble-moon-5", title: "Thimble Moon", subtitle: "05 / The Button Eclipse", sky: "#353958", ground: "#666b91", coat: "#e6ad6f",
+ pages: [
+      [["cloud", "The moon dimmed behind a button.", "Pippa found it in the sewing box.", "The moon dimmed behind a button. Pippa found it in the sewing box."], ["courier", "The moon dimmed behind a button.", "Pippa found it in the sewing box.", "The companions continue their journey."]],
+      [["courier", "The button was stitched with starlight.", "Its thread led across the roof.", "The button was stitched with starlight. Its thread led across the roof."], ["courier", "The button was stitched with starlight.", "Its thread led across the roof.", "The companions continue their journey."]],
+      [["letter", "A label read: FOR THE NIGHT SKY.", "The needle pointed upward.", "A label read: FOR THE NIGHT SKY. The needle pointed upward."], ["courier", "A label read: FOR THE NIGHT SKY.", "The needle pointed upward.", "The companions continue their journey."]],
+      [["bridge", "Pippa sewed the button in place.", "The stars gathered around it.", "Pippa sewed the button in place. The stars gathered around it."], ["courier", "Pippa sewed the button in place.", "The stars gathered around it.", "The companions continue their journey."]],
+      [["notes", "The eclipse passed like a wink.", "The button stayed in her pocket.", "The eclipse passed like a wink. The button stayed in her pocket."], ["courier", "The eclipse passed like a wink.", "The button stayed in her pocket.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "little-weather-office-7", title: "Little Weather Office", subtitle: "07 / The Forecast for Us", sky: "#34455b", ground: "#6c8294", coat: "#e0b267",
+ pages: [
+      [["letter", "The office received a blank forecast.", "Every box was waiting for someone.", "The office received a blank forecast. Every box was waiting for someone."], ["courier", "The office received a blank forecast.", "Every box was waiting for someone.", "The companions continue their journey."]],
+      [["courier", "Mira asked the clouds for help.", "They offered three kinds of sky.", "Mira asked the clouds for help. They offered three kinds of sky."], ["courier", "Mira asked the clouds for help.", "They offered three kinds of sky.", "The companions continue their journey."]],
+      [["cloud", "The town chose sun, mist, and rain.", "Each street picked a different one.", "The town chose sun, mist, and rain. Each street picked a different one."], ["courier", "The town chose sun, mist, and rain.", "Each street picked a different one.", "The companions continue their journey."]],
+      [["bridge", "Weather crossed the rooftops freely.", "Nobody needed the same day.", "Weather crossed the rooftops freely. Nobody needed the same day."], ["courier", "Weather crossed the rooftops freely.", "Nobody needed the same day.", "The companions continue their journey."]],
+      [["notes", "Mira left tomorrow’s page open.", "A tiny rainbow signed it.", "Mira left tomorrow’s page open. A tiny rainbow signed it."], ["courier", "Mira left tomorrow’s page open.", "A tiny rainbow signed it.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "lantern-postcats-6", title: "Lantern Postcats", subtitle: "06 / The Rooftop Garden", sky: "#343650", ground: "#77708b", coat: "#d99569",
+ pages: [
+      [["garden", "A roof was bare above the bakery.", "Miso carried a packet of seeds.", "A roof was bare above the bakery. Miso carried a packet of seeds."], ["courier", "A roof was bare above the bakery.", "Miso carried a packet of seeds.", "The companions continue their journey."]],
+      [["courier", "The postcats brought little pots.", "The keeper brought warm water.", "The postcats brought little pots. The keeper brought warm water."], ["courier", "The postcats brought little pots.", "The keeper brought warm water.", "The companions continue their journey."]],
+      [["letter", "One seed had no name.", "It glowed beside the lantern.", "One seed had no name. It glowed beside the lantern."], ["courier", "One seed had no name.", "It glowed beside the lantern.", "The companions continue their journey."]],
+      [["bridge", "They planted it at the chimney.", "The roof caught the evening light.", "They planted it at the chimney. The roof caught the evening light."], ["courier", "They planted it at the chimney.", "The roof caught the evening light.", "The companions continue their journey."]],
+      [["notes", "A flower opened after midnight.", "The postcats delivered its scent.", "A flower opened after midnight. The postcats delivered its scent."], ["courier", "A flower opened after midnight.", "The postcats delivered its scent.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-dragon-post-10", title: "Paper Dragon Post", subtitle: "10 / The Folded Nest", sky: "#594451", ground: "#867180", coat: "#dd9e58",
+ pages: [
+      [["house", "The dragon’s wings grew tired.", "It folded itself into a paper nest.", "The dragon’s wings grew tired. It folded itself into a paper nest."], ["courier", "The dragon’s wings grew tired.", "It folded itself into a paper nest.", "The companions continue their journey."]],
+      [["courier", "Mei stopped the post route.", "Every letter waited with them.", "Mei stopped the post route. Every letter waited with them."], ["courier", "Mei stopped the post route.", "Every letter waited with them.", "The companions continue their journey."]],
+      [["letter", "A postcard arrived from the orchard:", "REST IS PART OF THE JOURNEY.", "A postcard arrived from the orchard: REST IS PART OF THE JOURNEY."], ["courier", "A postcard arrived from the orchard:", "REST IS PART OF THE JOURNEY.", "The companions continue their journey."]],
+      [["bridge", "The dragon slept through the rain.", "Mei sorted letters by lantern light.", "The dragon slept through the rain. Mei sorted letters by lantern light."], ["courier", "The dragon slept through the rain.", "Mei sorted letters by lantern light.", "The companions continue their journey."]],
+      [["notes", "At dawn, new wings unfolded.", "The first delivery was a thank you.", "At dawn, new wings unfolded. The first delivery was a thank you."], ["courier", "At dawn, new wings unfolded.", "The first delivery was a thank you.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "saltwind-kitchen-10", title: "Saltwind Kitchen", subtitle: "10 / The Harbor Recipe Book", sky: "#304c5a", ground: "#6c8790", coat: "#d68a63",
+ pages: [
+      [["letter", "The harbor gave Rin a recipe book.", "Every page was blank.", "The harbor gave Rin a recipe book. Every page was blank."], ["courier", "The harbor gave Rin a recipe book.", "Every page was blank.", "The companions continue their journey."]],
+      [["courier", "Neighbors brought their best dishes.", "The ink appeared as they shared.", "Neighbors brought their best dishes. The ink appeared as they shared."], ["courier", "Neighbors brought their best dishes.", "The ink appeared as they shared.", "The companions continue their journey."]],
+      [["house", "A fisher wrote down seaweed broth.", "The keeper added lighthouse tea.", "A fisher wrote down seaweed broth. The keeper added lighthouse tea."], ["courier", "A fisher wrote down seaweed broth.", "The keeper added lighthouse tea.", "The companions continue their journey."]],
+      [["bridge", "The last page filled at sunset.", "Rin wrote the meal they made together.", "The last page filled at sunset. Rin wrote the meal they made together."], ["courier", "The last page filled at sunset.", "Rin wrote the meal they made together.", "The companions continue their journey."]],
+      [["notes", "The book stayed open by the stove.", "Its next page smelled of rain.", "The book stayed open by the stove. Its next page smelled of rain."], ["courier", "The book stayed open by the stove.", "Its next page smelled of rain.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "midnight-bakery-9", title: "Midnight Bakery", subtitle: "09 / The Moonrise Oven", sky: "#50394a", ground: "#806173", coat: "#e3ae71",
+ pages: [
+      [["cloud", "The oven warmed at moonrise.", "No one had lit the fire.", "The oven warmed at moonrise. No one had lit the fire."], ["courier", "The oven warmed at moonrise.", "No one had lit the fire.", "The companions continue their journey."]],
+      [["courier", "Ivo found a row of tiny footprints.", "They circled a flour sack.", "Ivo found a row of tiny footprints. They circled a flour sack."], ["courier", "Ivo found a row of tiny footprints.", "They circled a flour sack.", "The companions continue their journey."]],
+      [["letter", "A note said: PLEASE BAKE THE NIGHT.", "The dough shimmered blue.", "A note said: PLEASE BAKE THE NIGHT. The dough shimmered blue."], ["courier", "A note said: PLEASE BAKE THE NIGHT.", "The dough shimmered blue.", "The companions continue their journey."]],
+      [["bridge", "The whole town kneaded together.", "The moon climbed above the roof.", "The whole town kneaded together. The moon climbed above the roof."], ["courier", "The whole town kneaded together.", "The moon climbed above the roof.", "The companions continue their journey."]],
+      [["notes", "The loaf rose into a crescent.", "Everyone shared one warm slice.", "The loaf rose into a crescent. Everyone shared one warm slice."], ["courier", "The loaf rose into a crescent.", "Everyone shared one warm slice.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moon-repair-club-9", title: "Moon Repair Club", subtitle: "09 / The Crater Postbox", sky: "#253751", ground: "#586b8b", coat: "#a3d9ce",
+ pages: [
+      [["house", "A postbox appeared in the crater.", "It was painted bright red.", "A postbox appeared in the crater. It was painted bright red."], ["courier", "A postbox appeared in the crater.", "It was painted bright red.", "The companions continue their journey."]],
+      [["courier", "Lio found a letter inside.", "The stamp showed the Earth.", "Lio found a letter inside. The stamp showed the Earth."], ["courier", "Lio found a letter inside.", "The stamp showed the Earth.", "The companions continue their journey."]],
+      [["letter", "It read: WE MISS YOUR LIGHT.", "The ink was a shade of blue.", "It read: WE MISS YOUR LIGHT. The ink was a shade of blue."], ["courier", "It read: WE MISS YOUR LIGHT.", "The ink was a shade of blue.", "The companions continue their journey."]],
+      [["bridge", "They sent a moonbeam back.", "The postbox clicked shut gently.", "They sent a moonbeam back. The postbox clicked shut gently."], ["courier", "They sent a moonbeam back.", "The postbox clicked shut gently.", "The companions continue their journey."]],
+      [["notes", "An answer arrived next night.", "The Earth shone through the glass.", "An answer arrived next night. The Earth shone through the glass."], ["courier", "An answer arrived next night.", "The Earth shone through the glass.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "mountain-tea-line-8", title: "Mountain Tea Line", subtitle: "08 / The Teacup Passengers", sky: "#4b3d40", ground: "#826d62", coat: "#d6a566",
+ pages: [
+      [["house", "A row of teacups rode the train.", "Each held a tiny passenger.", "A row of teacups rode the train. Each held a tiny passenger."], ["courier", "A row of teacups rode the train.", "Each held a tiny passenger.", "The companions continue their journey."]],
+      [["courier", "Hana offered them warm steam.", "Their faces appeared on the porcelain.", "Hana offered them warm steam. Their faces appeared on the porcelain."], ["courier", "Hana offered them warm steam.", "Their faces appeared on the porcelain.", "The companions continue their journey."]],
+      [["letter", "A cup pointed toward the pass.", "Its handle looked like a bridge.", "A cup pointed toward the pass. Its handle looked like a bridge."], ["courier", "A cup pointed toward the pass.", "Its handle looked like a bridge.", "The companions continue their journey."]],
+      [["bridge", "They stopped beside a cloud bank.", "The passengers climbed aboard the mist.", "They stopped beside a cloud bank. The passengers climbed aboard the mist."], ["courier", "They stopped beside a cloud bank.", "The passengers climbed aboard the mist.", "The companions continue their journey."]],
+      [["notes", "The cups were empty at sunrise.", "Hana heard laughter in the kettle.", "The cups were empty at sunrise. Hana heard laughter in the kettle."], ["courier", "The cups were empty at sunrise.", "Hana heard laughter in the kettle.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "blue-hour-observatory-7", title: "Blue Hour Observatory", subtitle: "07 / The Borrowed Telescope", sky: "#29334f", ground: "#5f6688", coat: "#d39a69",
+ pages: [
+      [["notes", "The observatory lent out its telescope.", "Ari recorded every borrower.", "The observatory lent out its telescope. Ari recorded every borrower."], ["courier", "The observatory lent out its telescope.", "Ari recorded every borrower.", "The companions continue their journey."]],
+      [["courier", "A child returned it at dusk.", "A new star map was tucked inside.", "A child returned it at dusk. A new star map was tucked inside."], ["courier", "A child returned it at dusk.", "A new star map was tucked inside.", "The companions continue their journey."]],
+      [["letter", "The map showed a sky from home.", "One constellation was missing.", "The map showed a sky from home. One constellation was missing."], ["courier", "The map showed a sky from home.", "One constellation was missing.", "The companions continue their journey."]],
+      [["bridge", "Ari helped the child draw it.", "The stars rearranged themselves above.", "Ari helped the child draw it. The stars rearranged themselves above."], ["courier", "Ari helped the child draw it.", "The stars rearranged themselves above.", "The companions continue their journey."]],
+      [["house", "The telescope went back on its stand.", "The new map stayed on the wall.", "The telescope went back on its stand. The new map stayed on the wall."], ["courier", "The telescope went back on its stand.", "The new map stayed on the wall.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "garden-of-small-doors-6", title: "Garden of Small Doors", subtitle: "06 / The Seed Library", sky: "#3f4938", ground: "#778264", coat: "#d99168",
+ pages: [
+      [["garden", "A tiny door opened onto shelves.", "Every jar held a different seed.", "A tiny door opened onto shelves. Every jar held a different seed."], ["courier", "A tiny door opened onto shelves.", "Every jar held a different seed.", "The companions continue their journey."]],
+      [["courier", "Lena borrowed one marked BLUE.", "The gardener asked for a story in return.", "Lena borrowed one marked BLUE. The gardener asked for a story in return."], ["courier", "Lena borrowed one marked BLUE.", "The gardener asked for a story in return.", "The companions continue their journey."]],
+      [["letter", "Lena told them about the sea.", "The seed began to glow.", "Lena told them about the sea. The seed began to glow."], ["courier", "Lena told them about the sea.", "The seed began to glow.", "The companions continue their journey."]],
+      [["bridge", "They planted it beside the stream.", "A small blue flower appeared.", "They planted it beside the stream. A small blue flower appeared."], ["courier", "They planted it beside the stream.", "A small blue flower appeared.", "The companions continue their journey."]],
+      [["notes", "The library lent another seed.", "Lena left a story on the shelf.", "The library lent another seed. Lena left a story on the shelf."], ["courier", "The library lent another seed.", "Lena left a story on the shelf.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "river-of-small-lights-4", title: "River of Small Lights", subtitle: "04 / The Paper Bridge", sky: "#26374c", ground: "#557182", coat: "#e29b65",
+ pages: [
+      [["bridge", "The lanterns stopped at a wide bank.", "The old bridge was gone.", "The lanterns stopped at a wide bank. The old bridge was gone."], ["courier", "The lanterns stopped at a wide bank.", "The old bridge was gone.", "The companions continue their journey."]],
+      [["courier", "Bo folded the river map into a boat.", "The lights gathered around it.", "Bo folded the river map into a boat. The lights gathered around it."], ["courier", "Bo folded the river map into a boat.", "The lights gathered around it.", "The companions continue their journey."]],
+      [["letter", "A note appeared on the paper:", "A BRIDGE CAN BEGIN AS A BOAT.", "A note appeared on the paper: A BRIDGE CAN BEGIN AS A BOAT."], ["courier", "A note appeared on the paper:", "A BRIDGE CAN BEGIN AS A BOAT.", "The companions continue their journey."]],
+      [["house", "The lanterns formed a glowing path.", "Bo guided each one across.", "The lanterns formed a glowing path. Bo guided each one across."], ["courier", "The lanterns formed a glowing path.", "Bo guided each one across.", "The companions continue their journey."]],
+      [["notes", "By morning, a bridge remained.", "The river kept one light beneath it.", "By morning, a bridge remained. The river kept one light beneath it."], ["courier", "By morning, a bridge remained.", "The river kept one light beneath it.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "velvet-comet-4", title: "Velvet Comet", subtitle: "04 / The Blue Station", sky: "#332d54", ground: "#73668c", coat: "#e7a1bd",
+ pages: [
+      [["house", "The blue station had no clock.", "Aya arrived exactly on time.", "The blue station had no clock. Aya arrived exactly on time."], ["courier", "The blue station had no clock.", "Aya arrived exactly on time.", "The companions continue their journey."]],
+      [["courier", "The driver stayed on the bus.", "The stars watched from the windows.", "The driver stayed on the bus. The stars watched from the windows."], ["courier", "The driver stayed on the bus.", "The stars watched from the windows.", "The companions continue their journey."]],
+      [["letter", "A timetable listed one destination:", "THE PLACE YOU LEFT UNSAID.", "A timetable listed one destination: THE PLACE YOU LEFT UNSAID."], ["courier", "A timetable listed one destination:", "THE PLACE YOU LEFT UNSAID.", "The companions continue their journey."]],
+      [["bridge", "Aya stepped onto the quiet platform.", "A familiar voice called her name.", "Aya stepped onto the quiet platform. A familiar voice called her name."], ["courier", "Aya stepped onto the quiet platform.", "A familiar voice called her name.", "The companions continue their journey."]],
+      [["notes", "The bus waited in the pale dawn.", "Aya carried the ticket home.", "The bus waited in the pale dawn. Aya carried the ticket home."], ["courier", "The bus waited in the pale dawn.", "Aya carried the ticket home.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "hollow-chime-4", title: "Hollow Chime", subtitle: "04 / The Hourglass Moth", sky: "#3e3445", ground: "#78606a", coat: "#d9a361",
+ pages: [
+      [["house", "A moth slept inside an hourglass.", "The sand would not fall.", "A moth slept inside an hourglass. The sand would not fall."], ["courier", "A moth slept inside an hourglass.", "The sand would not fall.", "The companions continue their journey."]],
+      [["courier", "Rook warmed the glass carefully.", "One grain slipped toward the bottom.", "Rook warmed the glass carefully. One grain slipped toward the bottom."], ["courier", "Rook warmed the glass carefully.", "One grain slipped toward the bottom.", "The companions continue their journey."]],
+      [["letter", "A folded note appeared:", "TIME IS A SOUND YOU CAN SHARE.", "A folded note appeared: TIME IS A SOUND YOU CAN SHARE."], ["courier", "A folded note appeared:", "TIME IS A SOUND YOU CAN SHARE.", "The companions continue their journey."]],
+      [["bridge", "Rook rang the bell softly.", "The moth opened both wings.", "Rook rang the bell softly. The moth opened both wings."], ["courier", "Rook rang the bell softly.", "The moth opened both wings.", "The companions continue their journey."]],
+      [["notes", "The hourglass began to flow.", "The town heard the afternoon arrive.", "The hourglass began to flow. The town heard the afternoon arrive."], ["courier", "The hourglass began to flow.", "The town heard the afternoon arrive.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moonlit-market-4", title: "Moonlit Market", subtitle: "04 / The Lantern Auction", sky: "#3c344e", ground: "#77708a", coat: "#e8bd71",
+ pages: [
+      [["house", "A lantern went to auction.", "No one remembered owning it.", "A lantern went to auction. No one remembered owning it."], ["courier", "A lantern went to auction.", "No one remembered owning it.", "The companions continue their journey."]],
+      [["courier", "Jun bid a button and a promise.", "The seller asked for a story.", "Jun bid a button and a promise. The seller asked for a story."], ["courier", "Jun bid a button and a promise.", "The seller asked for a story.", "The companions continue their journey."]],
+      [["letter", "The lantern had guided someone", "through a winter with no moon.", "The lantern had guided someone through a winter with no moon."], ["courier", "The lantern had guided someone", "through a winter with no moon.", "The companions continue their journey."]],
+      [["bridge", "Jun told the story aloud.", "Every stall lowered its price.", "Jun told the story aloud. Every stall lowered its price."], ["courier", "Jun told the story aloud.", "Every stall lowered its price.", "The companions continue their journey."]],
+      [["notes", "The lantern chose Jun’s hand.", "It lit the way beyond the market.", "The lantern chose Jun’s hand. It lit the way beyond the market."], ["courier", "The lantern chose Jun’s hand.", "It lit the way beyond the market.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "archive-of-rain-4", title: "Archive of Rain", subtitle: "04 / The Rainmaker’s Index", sky: "#2d4554", ground: "#64808a", coat: "#dca47c",
+ pages: [
+      [["letter", "The index listed rains by color.", "One blue entry had no page.", "The index listed rains by color. One blue entry had no page."], ["courier", "The index listed rains by color.", "One blue entry had no page.", "The companions continue their journey."]],
+      [["courier", "Nell searched the flooded stacks.", "A droplet led to the roof.", "Nell searched the flooded stacks. A droplet led to the roof."], ["courier", "Nell searched the flooded stacks.", "A droplet led to the roof.", "The companions continue their journey."]],
+      [["cloud", "The blue rain waited in a cloud jar.", "It remembered a lost lake.", "The blue rain waited in a cloud jar. It remembered a lost lake."], ["courier", "The blue rain waited in a cloud jar.", "It remembered a lost lake.", "The companions continue their journey."]],
+      [["bridge", "They poured it over the hill.", "A lake returned between the stones.", "They poured it over the hill. A lake returned between the stones."], ["courier", "They poured it over the hill.", "A lake returned between the stones.", "The companions continue their journey."]],
+      [["notes", "Nell filed the page under FOUND.", "The jar reflected a clear sky.", "Nell filed the page under FOUND. The jar reflected a clear sky."], ["courier", "Nell filed the page under FOUND.", "The jar reflected a clear sky.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-moon-divers-4", title: "Paper Moon Divers", subtitle: "04 / The Tide Fold", sky: "#393a60", ground: "#6c7297", coat: "#e5a36d",
+ pages: [
+      [["bridge", "The paper tide folded twice.", "Sora’s compass spun in circles.", "The paper tide folded twice. Sora’s compass spun in circles."], ["courier", "The paper tide folded twice.", "Sora’s compass spun in circles.", "The companions continue their journey."]],
+      [["courier", "She anchored a ribbon to the dock.", "The moonlight held it taut.", "She anchored a ribbon to the dock. The moonlight held it taut."], ["courier", "She anchored a ribbon to the dock.", "The moonlight held it taut.", "The companions continue their journey."]],
+      [["letter", "A message surfaced in blue ink:", "FOLLOW THE CREASE THAT OPENS.", "A message surfaced in blue ink: FOLLOW THE CREASE THAT OPENS."], ["courier", "A message surfaced in blue ink:", "FOLLOW THE CREASE THAT OPENS.", "The companions continue their journey."]],
+      [["house", "The crease led beneath the pier.", "A paper garden grew there.", "The crease led beneath the pier. A paper garden grew there."], ["courier", "The crease led beneath the pier.", "A paper garden grew there.", "The companions continue their journey."]],
+      [["notes", "The tide unfolded at sunrise.", "Sora brought home one paper bloom.", "The tide unfolded at sunrise. Sora brought home one paper bloom."], ["courier", "The tide unfolded at sunrise.", "Sora brought home one paper bloom.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "night-garden-radio-4", title: "Night Garden Radio", subtitle: "04 / The Quiet Frequency", sky: "#29443f", ground: "#67846d", coat: "#d78f68",
+ pages: [
+      [["garden", "The radio stopped receiving flowers.", "Mina checked every wire.", "The radio stopped receiving flowers. Mina checked every wire."], ["courier", "The radio stopped receiving flowers.", "Mina checked every wire.", "The companions continue their journey."]],
+      [["courier", "A leaf covered the antenna.", "Its veins made a little map.", "A leaf covered the antenna. Its veins made a little map."], ["courier", "A leaf covered the antenna.", "Its veins made a little map.", "The companions continue their journey."]],
+      [["letter", "The map led to a dark greenhouse.", "The flowers had lost their song.", "The map led to a dark greenhouse. The flowers had lost their song."], ["courier", "The map led to a dark greenhouse.", "The flowers had lost their song.", "The companions continue their journey."]],
+      [["bridge", "Mina played the garden’s old tune.", "One petal tapped the rhythm.", "Mina played the garden’s old tune. One petal tapped the rhythm."], ["courier", "Mina played the garden’s old tune.", "One petal tapped the rhythm.", "The companions continue their journey."]],
+      [["notes", "The broadcast returned at midnight.", "The dial glowed green again.", "The broadcast returned at midnight. The dial glowed green again."], ["courier", "The broadcast returned at midnight.", "The dial glowed green again.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "brassbird-express-4", title: "Brassbird Express", subtitle: "04 / The Ticket Collector", sky: "#47404a", ground: "#887166", coat: "#dba761",
+ pages: [
+      [["house", "The train’s ticket collector vanished.", "Only a brass feather remained.", "The train’s ticket collector vanished. Only a brass feather remained."], ["courier", "The train’s ticket collector vanished.", "Only a brass feather remained.", "The companions continue their journey."]],
+      [["courier", "Tavi checked the empty seats.", "Every ticket had a new stop.", "Tavi checked the empty seats. Every ticket had a new stop."], ["courier", "Tavi checked the empty seats.", "Every ticket had a new stop.", "The companions continue their journey."]],
+      [["letter", "A note said: TRUST THE NEXT ARRIVAL.", "The platform clock moved backward.", "A note said: TRUST THE NEXT ARRIVAL. The platform clock moved backward."], ["courier", "A note said: TRUST THE NEXT ARRIVAL.", "The platform clock moved backward.", "The companions continue their journey."]],
+      [["bridge", "A little train rolled in alone.", "The brassbird flew to meet it.", "A little train rolled in alone. The brassbird flew to meet it."], ["courier", "A little train rolled in alone.", "The brassbird flew to meet it.", "The companions continue their journey."]],
+      [["notes", "The collector stepped off smiling.", "The new stop stayed on the route.", "The collector stepped off smiling. The new stop stayed on the route."], ["courier", "The collector stepped off smiling.", "The new stop stayed on the route.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "salt-lantern-theater-4", title: "Salt Lantern Theater", subtitle: "04 / The Understudy’s Song", sky: "#33464f", ground: "#66818a", coat: "#df9a6b",
+ pages: [
+      [["house", "The lead actor lost their voice.", "The opening curtain was near.", "The lead actor lost their voice. The opening curtain was near."], ["courier", "The lead actor lost their voice.", "The opening curtain was near.", "The companions continue their journey."]],
+      [["courier", "Luz found a song in the lantern.", "It sounded like the empty balcony.", "Luz found a song in the lantern. It sounded like the empty balcony."], ["courier", "Luz found a song in the lantern.", "It sounded like the empty balcony.", "The companions continue their journey."]],
+      [["letter", "A note inside read:", "LET THE STORY FIND ITS VOICE.", "A note inside read: LET THE STORY FIND ITS VOICE."], ["courier", "A note inside read:", "LET THE STORY FIND ITS VOICE.", "The companions continue their journey."]],
+      [["bridge", "The understudy sang the first line.", "The theater answered in harmony.", "The understudy sang the first line. The theater answered in harmony."], ["courier", "The understudy sang the first line.", "The theater answered in harmony.", "The companions continue their journey."]],
+      [["notes", "The play began with a new song.", "The lantern glowed through the finale.", "The play began with a new song. The lantern glowed through the finale."], ["courier", "The play began with a new song.", "The lantern glowed through the finale.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-21", title: "Calypso", subtitle: "21 / The Listening Current", sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+ pages: [
+      [["bridge", "A current moved against the tide.", "Mara heard a faraway rhythm.", "A current moved against the tide. Mara heard a faraway rhythm."], ["courier", "A current moved against the tide.", "Mara heard a faraway rhythm.", "The companions continue their journey."]],
+      [["courier", "She followed it past the beacons.", "The tuning fork pointed north.", "She followed it past the beacons. The tuning fork pointed north."], ["courier", "She followed it past the beacons.", "The tuning fork pointed north.", "The companions continue their journey."]],
+      [["letter", "A bottle held a folded chart:", "THE SONG HAS A DEEPER VERSE.", "A bottle held a folded chart: THE SONG HAS A DEEPER VERSE."], ["courier", "A bottle held a folded chart:", "THE SONG HAS A DEEPER VERSE.", "The companions continue their journey."]],
+      [["house", "The chart marked a blue trench.", "Lights flickered beneath the waves.", "The chart marked a blue trench. Lights flickered beneath the waves."], ["courier", "The chart marked a blue trench.", "Lights flickered beneath the waves.", "The companions continue their journey."]],
+      [["notes", "Mara lowered the lantern.", "The current hummed her reply.", "Mara lowered the lantern. The current hummed her reply."], ["courier", "Mara lowered the lantern.", "The current hummed her reply.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-22", title: "Calypso", subtitle: "22 / The Trench of Bells", sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+ pages: [
+      [["cloud", "The trench held bells of shell.", "Each rang with a different shore.", "The trench held bells of shell. Each rang with a different shore."], ["courier", "The trench held bells of shell.", "Each rang with a different shore.", "The companions continue their journey."]],
+      [["courier", "Mara heard one bell fall quiet.", "Its rope vanished into darkness.", "Mara heard one bell fall quiet. Its rope vanished into darkness."], ["courier", "Mara heard one bell fall quiet.", "Its rope vanished into darkness.", "The companions continue their journey."]],
+      [["letter", "A keeper’s mark was carved nearby:", "RING TOGETHER, NEVER ALONE.", "A keeper’s mark was carved nearby: RING TOGETHER, NEVER ALONE."], ["courier", "A keeper’s mark was carved nearby:", "RING TOGETHER, NEVER ALONE.", "The companions continue their journey."]],
+      [["bridge", "Mara called the three islands.", "Their beacons answered in turn.", "Mara called the three islands. Their beacons answered in turn."], ["courier", "Mara called the three islands.", "Their beacons answered in turn.", "The companions continue their journey."]],
+      [["notes", "The shell bell rang again.", "A path opened beneath the sea.", "The shell bell rang again. A path opened beneath the sea."], ["courier", "The shell bell rang again.", "A path opened beneath the sea.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "foxglove-ferry-7", title: "Foxglove Ferry", subtitle: "07 / The Uncrossed Passenger", sky: "#35473f", ground: "#72856b", coat: "#d58a60",
+ pages: [
+      [["bridge", "One passenger never boarded.", "Toma kept the ferry waiting.", "One passenger never boarded. Toma kept the ferry waiting."], ["courier", "One passenger never boarded.", "Toma kept the ferry waiting.", "The companions continue their journey."]],
+      [["courier", "A foxglove grew by the dock.", "Its stem leaned toward the hill.", "A foxglove grew by the dock. Its stem leaned toward the hill."], ["courier", "A foxglove grew by the dock.", "Its stem leaned toward the hill.", "The companions continue their journey."]],
+      [["letter", "A child brought a paper ticket.", "It was folded into a small boat.", "A child brought a paper ticket. It was folded into a small boat."], ["courier", "A child brought a paper ticket.", "It was folded into a small boat.", "The companions continue their journey."]],
+      [["house", "They left it on the riverbank.", "A lantern appeared across the water.", "They left it on the riverbank. A lantern appeared across the water."], ["courier", "They left it on the riverbank.", "A lantern appeared across the water.", "The companions continue their journey."]],
+      [["notes", "The passenger waved from shore.", "The ferry would return tomorrow.", "The passenger waved from shore. The ferry would return tomorrow."], ["courier", "The passenger waved from shore.", "The ferry would return tomorrow.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "thimble-moon-6", title: "Thimble Moon", subtitle: "06 / The Threadbare Constellation", sky: "#353958", ground: "#666b91", coat: "#e6ad6f",
+ pages: [
+      [["notes", "A constellation began to fade.", "Pippa found a loose thread in the sky.", "A constellation began to fade. Pippa found a loose thread in the sky."], ["courier", "A constellation began to fade.", "Pippa found a loose thread in the sky.", "The companions continue their journey."]],
+      [["courier", "She threaded her silver needle.", "The stars gathered around it.", "She threaded her silver needle. The stars gathered around it."], ["courier", "She threaded her silver needle.", "The stars gathered around it.", "The companions continue their journey."]],
+      [["letter", "A note shimmered in the dark:", "MEND ONLY WHAT WANTS TO SHINE.", "A note shimmered in the dark: MEND ONLY WHAT WANTS TO SHINE."], ["courier", "A note shimmered in the dark:", "MEND ONLY WHAT WANTS TO SHINE.", "The companions continue their journey."]],
+      [["bridge", "Pippa stitched the brightest points.", "The pattern became a little boat.", "Pippa stitched the brightest points. The pattern became a little boat."], ["courier", "Pippa stitched the brightest points.", "The pattern became a little boat.", "The companions continue their journey."]],
+      [["house", "The stars kept their soft edges.", "The sky did not need to be perfect.", "The stars kept their soft edges. The sky did not need to be perfect."], ["courier", "The stars kept their soft edges.", "The sky did not need to be perfect.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "little-weather-office-8", title: "Little Weather Office", subtitle: "08 / The Snow Globe Forecast", sky: "#34455b", ground: "#6c8294", coat: "#e0b267",
+ pages: [
+      [["cloud", "A snow globe showed tomorrow’s town.", "Snow fell only over one house.", "A snow globe showed tomorrow’s town. Snow fell only over one house."], ["courier", "A snow globe showed tomorrow’s town.", "Snow fell only over one house.", "The companions continue their journey."]],
+      [["courier", "Mira shook it once gently.", "The flakes settled on the office roof.", "Mira shook it once gently. The flakes settled on the office roof."], ["courier", "Mira shook it once gently.", "The flakes settled on the office roof.", "The companions continue their journey."]],
+      [["letter", "The forecast carried a note:", "SOMEONE MISSES A WHITE WINTER.", "The forecast carried a note: SOMEONE MISSES A WHITE WINTER."], ["courier", "The forecast carried a note:", "SOMEONE MISSES A WHITE WINTER.", "The companions continue their journey."]],
+      [["house", "Mira sent a cloud to the hillside.", "The house opened its windows wide.", "Mira sent a cloud to the hillside. The house opened its windows wide."], ["courier", "Mira sent a cloud to the hillside.", "The house opened its windows wide.", "The companions continue their journey."]],
+      [["notes", "Snow dusted the roof at dawn.", "The globe showed a sunny day.", "Snow dusted the roof at dawn. The globe showed a sunny day."], ["courier", "Snow dusted the roof at dawn.", "The globe showed a sunny day.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "lantern-postcats-7", title: "Lantern Postcats", subtitle: "07 / The Night Route Map", sky: "#343650", ground: "#77708b", coat: "#d99569",
+ pages: [
+      [["courier", "Miso found a map in the bell tower.", "The route changed every night.", "Miso found a map in the bell tower. The route changed every night."], ["courier", "Miso found a map in the bell tower.", "The route changed every night.", "The companions continue their journey."]],
+      [["letter", "A pawprint marked the blank corner.", "Someone had never received a letter.", "A pawprint marked the blank corner. Someone had never received a letter."], ["courier", "A pawprint marked the blank corner.", "Someone had never received a letter.", "The companions continue their journey."]],
+      [["bridge", "The postcats crossed the old rooftops.", "Their lanterns linked the alleys.", "The postcats crossed the old rooftops. Their lanterns linked the alleys."], ["courier", "The postcats crossed the old rooftops.", "Their lanterns linked the alleys.", "The companions continue their journey."]],
+      [["house", "A small window opened at last.", "A letter waited on the sill.", "A small window opened at last. A letter waited on the sill."], ["courier", "A small window opened at last.", "A letter waited on the sill.", "The companions continue their journey."]],
+      [["notes", "The map kept the new route.", "Miso drew one pawprint beside it.", "The map kept the new route. Miso drew one pawprint beside it."], ["courier", "The map kept the new route.", "Miso drew one pawprint beside it.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-dragon-post-11", title: "Paper Dragon Post", subtitle: "11 / The Rainproof Letter", sky: "#594451", ground: "#867180", coat: "#dd9e58",
+ pages: [
+      [["letter", "A letter dissolved in every rain.", "The dragon tried folding it tighter.", "A letter dissolved in every rain. The dragon tried folding it tighter."], ["courier", "A letter dissolved in every rain.", "The dragon tried folding it tighter.", "The companions continue their journey."]],
+      [["courier", "Mei found wax beneath the stamp.", "It held a pressed flower.", "Mei found wax beneath the stamp. It held a pressed flower."], ["courier", "Mei found wax beneath the stamp.", "It held a pressed flower.", "The companions continue their journey."]],
+      [["cloud", "The sender lived above the clouds.", "Their garden had never seen rain.", "The sender lived above the clouds. Their garden had never seen rain."], ["courier", "The sender lived above the clouds.", "Their garden had never seen rain.", "The companions continue their journey."]],
+      [["bridge", "They traded wax for a rain song.", "The letter flew safely through the storm.", "They traded wax for a rain song. The letter flew safely through the storm."], ["courier", "They traded wax for a rain song.", "The letter flew safely through the storm.", "The companions continue their journey."]],
+      [["notes", "The flower arrived still bright.", "The dragon kept one drop of rain.", "The flower arrived still bright. The dragon kept one drop of rain."], ["courier", "The flower arrived still bright.", "The dragon kept one drop of rain.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "saltwind-kitchen-11", title: "Saltwind Kitchen", subtitle: "11 / The Table at Sea", sky: "#304c5a", ground: "#6c8790", coat: "#d68a63",
+ pages: [
+      [["bridge", "A table floated beyond the harbor.", "Four bowls sat neatly in place.", "A table floated beyond the harbor. Four bowls sat neatly in place."], ["courier", "A table floated beyond the harbor.", "Four bowls sat neatly in place.", "The companions continue their journey."]],
+      [["courier", "Rin rowed out with warm bread.", "The current carried her gently.", "Rin rowed out with warm bread. The current carried her gently."], ["courier", "Rin rowed out with warm bread.", "The current carried her gently.", "The companions continue their journey."]],
+      [["letter", "A card read: FOR THE RETURNING.", "The lighthouse beam swept the waves.", "A card read: FOR THE RETURNING. The lighthouse beam swept the waves."], ["courier", "A card read: FOR THE RETURNING.", "The lighthouse beam swept the waves.", "The companions continue their journey."]],
+      [["house", "Three boats appeared from the fog.", "Their crews took the open chairs.", "Three boats appeared from the fog. Their crews took the open chairs."], ["courier", "Three boats appeared from the fog.", "Their crews took the open chairs.", "The companions continue their journey."]],
+      [["notes", "They ate as the sun rose.", "The table drifted back to shore.", "They ate as the sun rose. The table drifted back to shore."], ["courier", "They ate as the sun rose.", "The table drifted back to shore.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "midnight-bakery-10", title: "Midnight Bakery", subtitle: "10 / The Baker’s Shadow", sky: "#50394a", ground: "#806173", coat: "#e3ae71",
+ pages: [
+      [["house", "Ivo’s shadow baked after closing.", "It shaped dough with silent hands.", "Ivo’s shadow baked after closing. It shaped dough with silent hands."], ["courier", "Ivo’s shadow baked after closing.", "It shaped dough with silent hands.", "The companions continue their journey."]],
+      [["courier", "He left a bowl of flour out.", "The shadow paused beside it.", "He left a bowl of flour out. The shadow paused beside it."], ["courier", "He left a bowl of flour out.", "The shadow paused beside it.", "The companions continue their journey."]],
+      [["letter", "A note appeared in the dust:", "I WANT TO MAKE SOMETHING NEW.", "A note appeared in the dust: I WANT TO MAKE SOMETHING NEW."], ["courier", "A note appeared in the dust:", "I WANT TO MAKE SOMETHING NEW.", "The companions continue their journey."]],
+      [["bridge", "Ivo handed over the rolling pin.", "Together they made crescent rolls.", "Ivo handed over the rolling pin. Together they made crescent rolls."], ["courier", "Ivo handed over the rolling pin.", "Together they made crescent rolls.", "The companions continue their journey."]],
+      [["notes", "The shadow slept by sunrise.", "One roll stayed warm for it.", "The shadow slept by sunrise. One roll stayed warm for it."], ["courier", "The shadow slept by sunrise.", "One roll stayed warm for it.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moon-repair-club-10", title: "Moon Repair Club", subtitle: "10 / The Crater’s Name", sky: "#253751", ground: "#586b8b", coat: "#a3d9ce",
+ pages: [
+      [["house", "A new crater appeared overnight.", "It had no name on the chart.", "A new crater appeared overnight. It had no name on the chart."], ["courier", "A new crater appeared overnight.", "It had no name on the chart.", "The companions continue their journey."]],
+      [["courier", "Lio asked the lunar garden.", "The flowers leaned toward Earth.", "Lio asked the lunar garden. The flowers leaned toward Earth."], ["courier", "Lio asked the lunar garden.", "The flowers leaned toward Earth.", "The companions continue their journey."]],
+      [["letter", "A message formed in moon dust:", "CALL IT AFTER SOMEONE WHO STAYED.", "A message formed in moon dust: CALL IT AFTER SOMEONE WHO STAYED."], ["courier", "A message formed in moon dust:", "CALL IT AFTER SOMEONE WHO STAYED.", "The companions continue their journey."]],
+      [["bridge", "Lio wrote the name carefully.", "The crater rim glowed silver.", "Lio wrote the name carefully. The crater rim glowed silver."], ["courier", "Lio wrote the name carefully.", "The crater rim glowed silver.", "The companions continue their journey."]],
+      [["notes", "The chart gained a new star.", "The moon kept the name safe.", "The chart gained a new star. The moon kept the name safe."], ["courier", "The chart gained a new star.", "The moon kept the name safe.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "mountain-tea-line-9", title: "Mountain Tea Line", subtitle: "09 / The Station of Mists", sky: "#4b3d40", ground: "#826d62", coat: "#d6a566",
+ pages: [
+      [["cloud", "Mist covered every station sign.", "Hana slowed the train to a crawl.", "Mist covered every station sign. Hana slowed the train to a crawl."], ["courier", "Mist covered every station sign.", "Hana slowed the train to a crawl.", "The companions continue their journey."]],
+      [["courier", "A kettle whistled from the hillside.", "The steam curled into an arrow.", "A kettle whistled from the hillside. The steam curled into an arrow."], ["courier", "A kettle whistled from the hillside.", "The steam curled into an arrow.", "The companions continue their journey."]],
+      [["letter", "A wooden marker appeared:", "STOP HERE FOR ANYONE LOST.", "A wooden marker appeared: STOP HERE FOR ANYONE LOST."], ["courier", "A wooden marker appeared:", "STOP HERE FOR ANYONE LOST.", "The companions continue their journey."]],
+      [["bridge", "Passengers stepped out with lanterns.", "They guided one another through.", "Passengers stepped out with lanterns. They guided one another through."], ["courier", "Passengers stepped out with lanterns.", "They guided one another through.", "The companions continue their journey."]],
+      [["notes", "The mist lifted by morning.", "The marker stayed for the next train.", "The mist lifted by morning. The marker stayed for the next train."], ["courier", "The mist lifted by morning.", "The marker stayed for the next train.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "blue-hour-observatory-8", title: "Blue Hour Observatory", subtitle: "08 / The Moon Dial", sky: "#29334f", ground: "#5f6688", coat: "#d39a69",
+ pages: [
+      [["notes", "The observatory dial skipped a day.", "Ari watched the moon twice rise.", "The observatory dial skipped a day. Ari watched the moon twice rise."], ["courier", "The observatory dial skipped a day.", "Ari watched the moon twice rise.", "The companions continue their journey."]],
+      [["courier", "They turned the brass ring slowly.", "The stars moved like clock hands.", "They turned the brass ring slowly. The stars moved like clock hands."], ["courier", "They turned the brass ring slowly.", "The stars moved like clock hands.", "The companions continue their journey."]],
+      [["letter", "A hidden mark read:", "TIME HAS A QUIET SIDE TOO.", "A hidden mark read: TIME HAS A QUIET SIDE TOO."], ["courier", "A hidden mark read:", "TIME HAS A QUIET SIDE TOO.", "The companions continue their journey."]],
+      [["bridge", "Ari paused the dial at blue hour.", "The sky held still for a breath.", "Ari paused the dial at blue hour. The sky held still for a breath."], ["courier", "Ari paused the dial at blue hour.", "The sky held still for a breath.", "The companions continue their journey."]],
+      [["house", "The missing day returned gently.", "Ari wrote down what it heard.", "The missing day returned gently. Ari wrote down what it heard."], ["courier", "The missing day returned gently.", "Ari wrote down what it heard.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "garden-of-small-doors-7", title: "Garden of Small Doors", subtitle: "07 / The Door Beneath the Fountain", sky: "#3f4938", ground: "#778264", coat: "#d99168",
+ pages: [
+      [["garden", "A small door appeared in the fountain.", "Water flowed upward around it.", "A small door appeared in the fountain. Water flowed upward around it."], ["courier", "A small door appeared in the fountain.", "Water flowed upward around it.", "The companions continue their journey."]],
+      [["courier", "Lena brought a dry thimble.", "The gardener carried a tiny key.", "Lena brought a dry thimble. The gardener carried a tiny key."], ["courier", "Lena brought a dry thimble.", "The gardener carried a tiny key.", "The companions continue their journey."]],
+      [["letter", "The key had one instruction:", "KNOCK WHEN THE WATER SINGS.", "The key had one instruction: KNOCK WHEN THE WATER SINGS."], ["courier", "The key had one instruction:", "KNOCK WHEN THE WATER SINGS.", "The companions continue their journey."]],
+      [["bridge", "They tapped the stone together.", "The fountain opened like a flower.", "They tapped the stone together. The fountain opened like a flower."], ["courier", "They tapped the stone together.", "The fountain opened like a flower.", "The companions continue their journey."]],
+      [["notes", "A warm room waited below.", "The garden kept the door secret.", "A warm room waited below. The garden kept the door secret."], ["courier", "A warm room waited below.", "The garden kept the door secret.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "river-of-small-lights-5", title: "River of Small Lights", subtitle: "05 / The Lantern Ferryman", sky: "#26374c", ground: "#557182", coat: "#e29b65",
+ pages: [
+      [["bridge", "A lantern ferryman came at dusk.", "Bo recognized the paper boat.", "A lantern ferryman came at dusk. Bo recognized the paper boat."], ["courier", "A lantern ferryman came at dusk.", "Bo recognized the paper boat.", "The companions continue their journey."]],
+      [["courier", "The ferryman asked for a fare.", "Bo offered a story of the spring.", "The ferryman asked for a fare. Bo offered a story of the spring."], ["courier", "The ferryman asked for a fare.", "Bo offered a story of the spring.", "The companions continue their journey."]],
+      [["letter", "The ticket was a glowing reed.", "It pointed toward the far bank.", "The ticket was a glowing reed. It pointed toward the far bank."], ["courier", "The ticket was a glowing reed.", "It pointed toward the far bank.", "The companions continue their journey."]],
+      [["house", "Bo crossed with one quiet light.", "The river held its breath.", "Bo crossed with one quiet light. The river held its breath."], ["courier", "Bo crossed with one quiet light.", "The river held its breath.", "The companions continue their journey."]],
+      [["notes", "The ferryman turned downstream.", "The lanterns knew the way.", "The ferryman turned downstream. The lanterns knew the way."], ["courier", "The ferryman turned downstream.", "The lanterns knew the way.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-23", title: "Calypso", subtitle: "23 / The Bellmaker’s Shore", sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+ pages: [
+      [["house", "The bell’s path reached a new shore.", "A tower leaned toward the sea.", "The bell’s path reached a new shore. A tower leaned toward the sea."], ["courier", "The bell’s path reached a new shore.", "A tower leaned toward the sea.", "The companions continue their journey."]],
+      [["courier", "Mara found a bellmaker’s workshop.", "Every mold held a different island.", "Mara found a bellmaker’s workshop. Every mold held a different island."], ["courier", "Mara found a bellmaker’s workshop.", "Every mold held a different island.", "The companions continue their journey."]],
+      [["letter", "A sketch showed the first beacon:", "BUILT TO ANSWER, NEVER TO COMMAND.", "A sketch showed the first beacon: BUILT TO ANSWER, NEVER TO COMMAND."], ["courier", "A sketch showed the first beacon:", "BUILT TO ANSWER, NEVER TO COMMAND.", "The companions continue their journey."]],
+      [["bridge", "They repaired the shore bell together.", "The island hummed without being asked.", "They repaired the shore bell together. The island hummed without being asked."], ["courier", "They repaired the shore bell together.", "The island hummed without being asked.", "The companions continue their journey."]],
+      [["notes", "The bellmaker opened the shutters.", "A new coast appeared beyond the mist.", "The bellmaker opened the shutters. A new coast appeared beyond the mist."], ["courier", "The bellmaker opened the shutters.", "A new coast appeared beyond the mist.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-24", title: "Calypso", subtitle: "24 / The Unfinished Verse", sky: "#173f58", ground: "#397d83", coat: "#ee9b62",
+ pages: [
+      [["letter", "The old journal ended mid-line.", "Mara could hear the missing note.", "The old journal ended mid-line. Mara could hear the missing note."], ["courier", "The old journal ended mid-line.", "Mara could hear the missing note.", "The companions continue their journey."]],
+      [["courier", "She asked each keeper to listen.", "No one tried to fill the silence.", "She asked each keeper to listen. No one tried to fill the silence."], ["courier", "She asked each keeper to listen.", "No one tried to fill the silence.", "The companions continue their journey."]],
+      [["bridge", "The quiet island offered a breath.", "The far shore answered with waves.", "The quiet island offered a breath. The far shore answered with waves."], ["courier", "The quiet island offered a breath.", "The far shore answered with waves.", "The companions continue their journey."]],
+      [["house", "The final verse came from all three.", "No single voice led the song.", "The final verse came from all three. No single voice led the song."], ["courier", "The final verse came from all three.", "No single voice led the song.", "The companions continue their journey."]],
+      [["notes", "The journal closed by itself.", "The sea carried the chorus onward.", "The journal closed by itself. The sea carried the chorus onward."], ["courier", "The journal closed by itself.", "The sea carried the chorus onward.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "velvet-comet-5", title: "Velvet Comet", subtitle: "05 / The Comet’s Return", sky: "#332d54", ground: "#73668c", coat: "#e7a1bd",
+ pages: [
+      [["cloud", "A comet came back to the bus route.", "Aya recognized the bright tail.", "A comet came back to the bus route. Aya recognized the bright tail."], ["courier", "A comet came back to the bus route.", "Aya recognized the bright tail.", "The companions continue their journey."]],
+      [["courier", "The driver saved the window seat.", "The ticket had no date this time.", "The driver saved the window seat. The ticket had no date this time."], ["courier", "The driver saved the window seat.", "The ticket had no date this time.", "The companions continue their journey."]],
+      [["letter", "A message shimmered on the glass:", "I FOUND THE WAY BACK.", "A message shimmered on the glass: I FOUND THE WAY BACK."], ["courier", "A message shimmered on the glass:", "I FOUND THE WAY BACK.", "The companions continue their journey."]],
+      [["bridge", "Aya followed the comet beyond town.", "The road became a ribbon of stars.", "Aya followed the comet beyond town. The road became a ribbon of stars."], ["courier", "Aya followed the comet beyond town.", "The road became a ribbon of stars.", "The companions continue their journey."]],
+      [["notes", "The bus waited beneath the sky.", "Aya left one light on at home.", "The bus waited beneath the sky. Aya left one light on at home."], ["courier", "The bus waited beneath the sky.", "Aya left one light on at home.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "hollow-chime-5", title: "Hollow Chime", subtitle: "05 / The Town of Soft Bells", sky: "#3e3445", ground: "#78606a", coat: "#d9a361",
+ pages: [
+      [["house", "A new bell appeared on every door.", "None of them made a sound.", "A new bell appeared on every door. None of them made a sound."], ["courier", "A new bell appeared on every door.", "None of them made a sound.", "The companions continue their journey."]],
+      [["courier", "Rook asked the neighbors to listen.", "Each bell held a different pause.", "Rook asked the neighbors to listen. Each bell held a different pause."], ["courier", "Rook asked the neighbors to listen.", "Each bell held a different pause.", "The companions continue their journey."]],
+      [["letter", "One small note read:", "SOME WELCOMES ARE QUIET.", "One small note read: SOME WELCOMES ARE QUIET."], ["courier", "One small note read:", "SOME WELCOMES ARE QUIET.", "The companions continue their journey."]],
+      [["bridge", "They opened the doors together.", "The town rang with footsteps.", "They opened the doors together. The town rang with footsteps."], ["courier", "They opened the doors together.", "The town rang with footsteps.", "The companions continue their journey."]],
+      [["notes", "Rook kept the silent bell.", "It chimed whenever someone came home.", "Rook kept the silent bell. It chimed whenever someone came home."], ["courier", "Rook kept the silent bell.", "It chimed whenever someone came home.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moonlit-market-5", title: "Moonlit Market", subtitle: "05 / The Borrowed Dawn", sky: "#3c344e", ground: "#77708a", coat: "#e8bd71",
+ pages: [
+      [["cloud", "The market opened before moonrise.", "A stall was selling little dawns.", "The market opened before moonrise. A stall was selling little dawns."], ["courier", "The market opened before moonrise.", "A stall was selling little dawns.", "The companions continue their journey."]],
+      [["courier", "Jun traded the lantern’s shadow.", "The seller wrapped a sunrise in silk.", "Jun traded the lantern’s shadow. The seller wrapped a sunrise in silk."], ["courier", "Jun traded the lantern’s shadow.", "The seller wrapped a sunrise in silk.", "The companions continue their journey."]],
+      [["letter", "Its tag said: USE WHEN READY.", "The market lamps grew dim.", "Its tag said: USE WHEN READY. The market lamps grew dim."], ["courier", "Its tag said: USE WHEN READY.", "The market lamps grew dim.", "The companions continue their journey."]],
+      [["bridge", "Jun carried dawn to the hilltop.", "The horizon opened like a door.", "Jun carried dawn to the hilltop. The horizon opened like a door."], ["courier", "Jun carried dawn to the hilltop.", "The horizon opened like a door.", "The companions continue their journey."]],
+      [["notes", "The market returned at night.", "One stall kept a morning glow.", "The market returned at night. One stall kept a morning glow."], ["courier", "The market returned at night.", "One stall kept a morning glow.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "archive-of-rain-5", title: "Archive of Rain", subtitle: "05 / The First Drop", sky: "#2d4554", ground: "#64808a", coat: "#dca47c",
+ pages: [
+      [["cloud", "Every jar in the archive was dry.", "Nell heard one drop in the cellar.", "Every jar in the archive was dry. Nell heard one drop in the cellar."], ["courier", "Every jar in the archive was dry.", "Nell heard one drop in the cellar.", "The companions continue their journey."]],
+      [["courier", "She followed the sound below.", "The shelves ended at packed earth.", "She followed the sound below. The shelves ended at packed earth."], ["courier", "She followed the sound below.", "The shelves ended at packed earth.", "The companions continue their journey."]],
+      [["letter", "A label was scratched in stone:", "THE FIRST RAIN BELONGS TO THE SOIL.", "A label was scratched in stone: THE FIRST RAIN BELONGS TO THE SOIL."], ["courier", "A label was scratched in stone:", "THE FIRST RAIN BELONGS TO THE SOIL.", "The companions continue their journey."]],
+      [["bridge", "Nell opened the cellar window.", "The drop fell onto a seed.", "Nell opened the cellar window. The drop fell onto a seed."], ["courier", "Nell opened the cellar window.", "The drop fell onto a seed.", "The companions continue their journey."]],
+      [["notes", "A tiny green shoot appeared.", "The archive began to fill again.", "A tiny green shoot appeared. The archive began to fill again."], ["courier", "A tiny green shoot appeared.", "The archive began to fill again.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-moon-divers-5", title: "Paper Moon Divers", subtitle: "05 / The Deepest Fold", sky: "#393a60", ground: "#6c7297", coat: "#e5a36d",
+ pages: [
+      [["bridge", "The deepest fold would not open.", "Sora tied her ribbon to the moon.", "The deepest fold would not open. Sora tied her ribbon to the moon."], ["courier", "The deepest fold would not open.", "Sora tied her ribbon to the moon.", "The companions continue their journey."]],
+      [["courier", "She followed the silver crease.", "The paper sea grew perfectly still.", "She followed the silver crease. The paper sea grew perfectly still."], ["courier", "She followed the silver crease.", "The paper sea grew perfectly still.", "The companions continue their journey."]],
+      [["letter", "A tiny note waited below:", "FOLD ME BACK INTO THE SKY.", "A tiny note waited below: FOLD ME BACK INTO THE SKY."], ["courier", "A tiny note waited below:", "FOLD ME BACK INTO THE SKY.", "The companions continue their journey."]],
+      [["house", "Sora unfolded the lake slowly.", "The moon rose through the paper waves.", "Sora unfolded the lake slowly. The moon rose through the paper waves."], ["courier", "Sora unfolded the lake slowly.", "The moon rose through the paper waves.", "The companions continue their journey."]],
+      [["notes", "The crease remained as a path.", "The divers marked it on their map.", "The crease remained as a path. The divers marked it on their map."], ["courier", "The crease remained as a path.", "The divers marked it on their map.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "night-garden-radio-5", title: "Night Garden Radio", subtitle: "05 / The Garden at Daybreak", sky: "#29443f", ground: "#67846d", coat: "#d78f68",
+ pages: [
+      [["garden", "The garden stayed awake at dawn.", "Mina’s radio picked up birdsong.", "The garden stayed awake at dawn. Mina’s radio picked up birdsong."], ["courier", "The garden stayed awake at dawn.", "Mina’s radio picked up birdsong.", "The companions continue their journey."]],
+      [["courier", "The midnight gardener brought tea.", "The flowers turned toward the sun.", "The midnight gardener brought tea. The flowers turned toward the sun."], ["courier", "The midnight gardener brought tea.", "The flowers turned toward the sun.", "The companions continue their journey."]],
+      [["letter", "A note was tucked in the dial:", "LET THE NIGHT REST TOO.", "A note was tucked in the dial: LET THE NIGHT REST TOO."], ["courier", "A note was tucked in the dial:", "LET THE NIGHT REST TOO.", "The companions continue their journey."]],
+      [["bridge", "Mina switched off the broadcast.", "The garden listened to morning.", "Mina switched off the broadcast. The garden listened to morning."], ["courier", "Mina switched off the broadcast.", "The garden listened to morning.", "The companions continue their journey."]],
+      [["notes", "At night the signal returned.", "The flowers had learned a new song.", "At night the signal returned. The flowers had learned a new song."], ["courier", "At night the signal returned.", "The flowers had learned a new song.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "brassbird-express-5", title: "Brassbird Express", subtitle: "05 / The Brassbird’s Nest", sky: "#47404a", ground: "#887166", coat: "#dba761",
+ pages: [
+      [["house", "The brassbird began carrying twigs.", "Tavi followed it above the depot.", "The brassbird began carrying twigs. Tavi followed it above the depot."], ["courier", "The brassbird began carrying twigs.", "Tavi followed it above the depot.", "The companions continue their journey."]],
+      [["courier", "A nest sat in the station clock.", "Three tiny gears rested inside.", "A nest sat in the station clock. Three tiny gears rested inside."], ["courier", "A nest sat in the station clock.", "Three tiny gears rested inside.", "The companions continue their journey."]],
+      [["letter", "A tag read: HANDLE WITH CARE.", "The clock ticked in a softer rhythm.", "A tag read: HANDLE WITH CARE. The clock ticked in a softer rhythm."], ["courier", "A tag read: HANDLE WITH CARE.", "The clock ticked in a softer rhythm.", "The companions continue their journey."]],
+      [["bridge", "Tavi built a sheltered ledge.", "The brassbird nested beside the tracks.", "Tavi built a sheltered ledge. The brassbird nested beside the tracks."], ["courier", "Tavi built a sheltered ledge.", "The brassbird nested beside the tracks.", "The companions continue their journey."]],
+      [["notes", "The train left at first light.", "A tiny gear turned in the clock.", "The train left at first light. A tiny gear turned in the clock."], ["courier", "The train left at first light.", "A tiny gear turned in the clock.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "salt-lantern-theater-5", title: "Salt Lantern Theater", subtitle: "05 / The Lantern’s Dark", sky: "#33464f", ground: "#66818a", coat: "#df9a6b",
+ pages: [
+      [["house", "The lantern went dark mid-show.", "The actors held their places.", "The lantern went dark mid-show. The actors held their places."], ["courier", "The lantern went dark mid-show.", "The actors held their places.", "The companions continue their journey."]],
+      [["courier", "Luz carried it to the shore.", "The flame was drifting inside the glass.", "Luz carried it to the shore. The flame was drifting inside the glass."], ["courier", "Luz carried it to the shore.", "The flame was drifting inside the glass.", "The companions continue their journey."]],
+      [["letter", "A note appeared in the soot:", "I NEED A NIGHT WITHOUT A STAGE.", "A note appeared in the soot: I NEED A NIGHT WITHOUT A STAGE."], ["courier", "A note appeared in the soot:", "I NEED A NIGHT WITHOUT A STAGE.", "The companions continue their journey."]],
+      [["bridge", "They set the lantern by the sea.", "The waves dimmed the whole beach.", "They set the lantern by the sea. The waves dimmed the whole beach."], ["courier", "They set the lantern by the sea.", "The waves dimmed the whole beach.", "The companions continue their journey."]],
+      [["notes", "The flame returned at sunrise.", "The theater kept one evening quiet.", "The flame returned at sunrise. The theater kept one evening quiet."], ["courier", "The flame returned at sunrise.", "The theater kept one evening quiet.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "foxglove-ferry-8", title: "Foxglove Ferry", subtitle: "08 / The Boat of First Names", sky: "#35473f", ground: "#72856b", coat: "#d58a60",
+ pages: [
+      [["bridge", "A little boat arrived without a name.", "Toma found names carved beneath it.", "A little boat arrived without a name. Toma found names carved beneath it."], ["courier", "A little boat arrived without a name.", "Toma found names carved beneath it.", "The companions continue their journey."]],
+      [["courier", "Each name belonged to a traveler", "who had crossed the river once.", "Each name belonged to a traveler who had crossed the river once."], ["courier", "Each name belonged to a traveler", "who had crossed the river once.", "The companions continue their journey."]],
+      [["letter", "One space remained unfinished.", "The wood waited beside the bell.", "One space remained unfinished. The wood waited beside the bell."], ["courier", "One space remained unfinished.", "The wood waited beside the bell.", "The companions continue their journey."]],
+      [["house", "Toma asked the quiet passenger.", "They chose a name together.", "Toma asked the quiet passenger. They chose a name together."], ["courier", "Toma asked the quiet passenger.", "They chose a name together.", "The companions continue their journey."]],
+      [["notes", "The boat joined the ferry route.", "Foxgloves grew along its wake.", "The boat joined the ferry route. Foxgloves grew along its wake."], ["courier", "The boat joined the ferry route.", "Foxgloves grew along its wake.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "thimble-moon-7", title: "Thimble Moon", subtitle: "07 / The Hem of the Sky", sky: "#353958", ground: "#666b91", coat: "#e6ad6f",
+ pages: [
+      [["cloud", "The sky’s hem came loose at dusk.", "Pippa found blue thread in her coat.", "The sky’s hem came loose at dusk. Pippa found blue thread in her coat."], ["courier", "The sky’s hem came loose at dusk.", "Pippa found blue thread in her coat.", "The companions continue their journey."]],
+      [["courier", "She climbed the attic ladder.", "The loose edge fluttered above.", "She climbed the attic ladder. The loose edge fluttered above."], ["courier", "She climbed the attic ladder.", "The loose edge fluttered above.", "The companions continue their journey."]],
+      [["letter", "A label on the spool read:", "FOR MENDING, NOT FOR TIGHTENING.", "A label on the spool read: FOR MENDING, NOT FOR TIGHTENING."], ["courier", "A label on the spool read:", "FOR MENDING, NOT FOR TIGHTENING.", "The companions continue their journey."]],
+      [["bridge", "Pippa stitched a wide soft seam.", "The clouds still drifted freely.", "Pippa stitched a wide soft seam. The clouds still drifted freely."], ["courier", "Pippa stitched a wide soft seam.", "The clouds still drifted freely.", "The companions continue their journey."]],
+      [["notes", "The sky held through the night.", "The spool kept one strand for later.", "The sky held through the night. The spool kept one strand for later."], ["courier", "The sky held through the night.", "The spool kept one strand for later.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "little-weather-office-9", title: "Little Weather Office", subtitle: "09 / The Unforecast Rainbow", sky: "#34455b", ground: "#6c8294", coat: "#e0b267",
+ pages: [
+      [["cloud", "A rainbow appeared before the rain.", "Mira could not find it in the chart.", "A rainbow appeared before the rain. Mira could not find it in the chart."], ["courier", "A rainbow appeared before the rain.", "Mira could not find it in the chart.", "The companions continue their journey."]],
+      [["courier", "The clouds shrugged politely.", "The color moved with the breeze.", "The clouds shrugged politely. The color moved with the breeze."], ["courier", "The clouds shrugged politely.", "The color moved with the breeze.", "The companions continue their journey."]],
+      [["letter", "A note slipped from the ledger:", "SOME THINGS ARRIVE WITHOUT ASKING.", "A note slipped from the ledger: SOME THINGS ARRIVE WITHOUT ASKING."], ["courier", "A note slipped from the ledger:", "SOME THINGS ARRIVE WITHOUT ASKING.", "The companions continue their journey."]],
+      [["bridge", "Mira left the forecast page blank.", "The rainbow crossed the office roof.", "Mira left the forecast page blank. The rainbow crossed the office roof."], ["courier", "Mira left the forecast page blank.", "The rainbow crossed the office roof.", "The companions continue their journey."]],
+      [["notes", "It faded in its own time.", "Mira saved the empty chart.", "It faded in its own time. Mira saved the empty chart."], ["courier", "It faded in its own time.", "Mira saved the empty chart.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "lantern-postcats-8", title: "Lantern Postcats", subtitle: "08 / The Cat Who Missed a Stop", sky: "#343650", ground: "#77708b", coat: "#d99569",
+ pages: [
+      [["courier", "Pip missed the rooftop turn.", "The lanterns were hidden by fog.", "Pip missed the rooftop turn. The lanterns were hidden by fog."], ["courier", "Pip missed the rooftop turn.", "The lanterns were hidden by fog.", "The companions continue their journey."]],
+      [["house", "A bakery cat offered a warm scarf.", "It smelled like cinnamon.", "A bakery cat offered a warm scarf. It smelled like cinnamon."], ["courier", "A bakery cat offered a warm scarf.", "It smelled like cinnamon.", "The companions continue their journey."]],
+      [["letter", "A chalk arrow showed the way.", "Someone had drawn tiny pawprints.", "A chalk arrow showed the way. Someone had drawn tiny pawprints."], ["courier", "A chalk arrow showed the way.", "Someone had drawn tiny pawprints.", "The companions continue their journey."]],
+      [["bridge", "Pip followed the rooftops home.", "Every window held a watching face.", "Pip followed the rooftops home. Every window held a watching face."], ["courier", "Pip followed the rooftops home.", "Every window held a watching face.", "The companions continue their journey."]],
+      [["notes", "The postcats added a new stop.", "The bakery left milk on the sill.", "The postcats added a new stop. The bakery left milk on the sill."], ["courier", "The postcats added a new stop.", "The bakery left milk on the sill.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-dragon-post-12", title: "Paper Dragon Post", subtitle: "12 / The Letter in the Rain", sky: "#594451", ground: "#867180", coat: "#dd9e58",
+ pages: [
+      [["cloud", "The rain blurred every address.", "The dragon tucked letters under its wings.", "The rain blurred every address. The dragon tucked letters under its wings."], ["courier", "The rain blurred every address.", "The dragon tucked letters under its wings.", "The companions continue their journey."]],
+      [["courier", "Mei found one envelope still dry.", "It was addressed to the rain.", "Mei found one envelope still dry. It was addressed to the rain."], ["courier", "Mei found one envelope still dry.", "It was addressed to the rain.", "The companions continue their journey."]],
+      [["letter", "Inside, a child had written:", "THANK YOU FOR THE GARDEN.", "Inside, a child had written: THANK YOU FOR THE GARDEN."], ["courier", "Inside, a child had written:", "THANK YOU FOR THE GARDEN.", "The companions continue their journey."]],
+      [["bridge", "The rain eased over the rooftops.", "The dragon opened both wings.", "The rain eased over the rooftops. The dragon opened both wings."], ["courier", "The rain eased over the rooftops.", "The dragon opened both wings.", "The companions continue their journey."]],
+      [["notes", "Mei mailed a reply in blue ink.", "The clouds carried it onward.", "Mei mailed a reply in blue ink. The clouds carried it onward."], ["courier", "Mei mailed a reply in blue ink.", "The clouds carried it onward.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "saltwind-kitchen-12", title: "Saltwind Kitchen", subtitle: "12 / The Tide’s Recipe", sky: "#304c5a", ground: "#6c8790", coat: "#d68a63",
+ pages: [
+      [["bridge", "The tide left a recipe in seaweed.", "Rin copied it before sunrise.", "The tide left a recipe in seaweed. Rin copied it before sunrise."], ["courier", "The tide left a recipe in seaweed.", "Rin copied it before sunrise.", "The companions continue their journey."]],
+      [["courier", "Each ingredient came from a neighbor.", "The pot filled one bowl at a time.", "Each ingredient came from a neighbor. The pot filled one bowl at a time."], ["courier", "Each ingredient came from a neighbor.", "The pot filled one bowl at a time.", "The companions continue their journey."]],
+      [["letter", "The last line was hard to read:", "SERVE WHILE THE HARBOR IS LISTENING.", "The last line was hard to read: SERVE WHILE THE HARBOR IS LISTENING."], ["courier", "The last line was hard to read:", "SERVE WHILE THE HARBOR IS LISTENING.", "The companions continue their journey."]],
+      [["house", "They set the soup on the pier.", "Boats gathered quietly around.", "They set the soup on the pier. Boats gathered quietly around."], ["courier", "They set the soup on the pier.", "Boats gathered quietly around.", "The companions continue their journey."]],
+      [["notes", "The tide returned with empty bowls.", "Rin saved the recipe in ink.", "The tide returned with empty bowls. Rin saved the recipe in ink."], ["courier", "The tide returned with empty bowls.", "Rin saved the recipe in ink.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "midnight-bakery-11", title: "Midnight Bakery", subtitle: "11 / The Crumb Moon", sky: "#50394a", ground: "#806173", coat: "#e3ae71",
+ pages: [
+      [["cloud", "A crescent moon shed crumbs.", "Ivo swept them into a paper cone.", "A crescent moon shed crumbs. Ivo swept them into a paper cone."], ["courier", "A crescent moon shed crumbs.", "Ivo swept them into a paper cone.", "The companions continue their journey."]],
+      [["courier", "The crumbs spelled a recipe.", "It needed a pinch of starlight.", "The crumbs spelled a recipe. It needed a pinch of starlight."], ["courier", "The crumbs spelled a recipe.", "It needed a pinch of starlight.", "The companions continue their journey."]],
+      [["letter", "A note fell from the chimney:", "THE MOON IS SHARING ITS LAST BITE.", "A note fell from the chimney: THE MOON IS SHARING ITS LAST BITE."], ["courier", "A note fell from the chimney:", "THE MOON IS SHARING ITS LAST BITE.", "The companions continue their journey."]],
+      [["bridge", "Ivo baked a small round loaf.", "The moon grew whole as it cooled.", "Ivo baked a small round loaf. The moon grew whole as it cooled."], ["courier", "Ivo baked a small round loaf.", "The moon grew whole as it cooled.", "The companions continue their journey."]],
+      [["notes", "The town split the loaf evenly.", "One crumb stayed on the windowsill.", "The town split the loaf evenly. One crumb stayed on the windowsill."], ["courier", "The town split the loaf evenly.", "One crumb stayed on the windowsill.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moon-repair-club-11", title: "Moon Repair Club", subtitle: "11 / The Moonseed Post", sky: "#253751", ground: "#586b8b", coat: "#a3d9ce",
+ pages: [
+      [["garden", "The moonseed grew a silver mailbox.", "Its door opened at midnight.", "The moonseed grew a silver mailbox. Its door opened at midnight."], ["courier", "The moonseed grew a silver mailbox.", "Its door opened at midnight.", "The companions continue their journey."]],
+      [["courier", "Lio found a packet of Earth soil.", "A seed inside had begun to glow.", "Lio found a packet of Earth soil. A seed inside had begun to glow."], ["courier", "Lio found a packet of Earth soil.", "A seed inside had begun to glow.", "The companions continue their journey."]],
+      [["letter", "The return note read:", "PLANT THIS WHERE YOU CAN SEE US.", "The return note read: PLANT THIS WHERE YOU CAN SEE US."], ["courier", "The return note read:", "PLANT THIS WHERE YOU CAN SEE US.", "The companions continue their journey."]],
+      [["bridge", "They planted it by the observatory.", "The moonlight warmed the small bed.", "They planted it by the observatory. The moonlight warmed the small bed."], ["courier", "They planted it by the observatory.", "The moonlight warmed the small bed.", "The companions continue their journey."]],
+      [["notes", "A flower opened before dawn.", "The mailbox kept the first petal.", "A flower opened before dawn. The mailbox kept the first petal."], ["courier", "A flower opened before dawn.", "The mailbox kept the first petal.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "mountain-tea-line-10", title: "Mountain Tea Line", subtitle: "10 / The Last Whistle", sky: "#4b3d40", ground: "#826d62", coat: "#d6a566",
+ pages: [
+      [["house", "The tea train’s whistle went quiet.", "Hana checked every valve.", "The tea train’s whistle went quiet. Hana checked every valve."], ["courier", "The tea train’s whistle went quiet.", "Hana checked every valve.", "The companions continue their journey."]],
+      [["courier", "A passenger held a shell to it.", "The shell carried a distant echo.", "A passenger held a shell to it. The shell carried a distant echo."], ["courier", "A passenger held a shell to it.", "The shell carried a distant echo.", "The companions continue their journey."]],
+      [["letter", "The note inside said:", "THE MOUNTAIN IS LISTENING.", "The note inside said: THE MOUNTAIN IS LISTENING."], ["courier", "The note inside said:", "THE MOUNTAIN IS LISTENING.", "The companions continue their journey."]],
+      [["bridge", "Hana played the echo on a kettle.", "The peaks answered in steam.", "Hana played the echo on a kettle. The peaks answered in steam."], ["courier", "Hana played the echo on a kettle.", "The peaks answered in steam.", "The companions continue their journey."]],
+      [["notes", "The train left without a whistle.", "The mountains kept the melody.", "The train left without a whistle. The mountains kept the melody."], ["courier", "The train left without a whistle.", "The mountains kept the melody.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "blue-hour-observatory-9", title: "Blue Hour Observatory", subtitle: "09 / The Unnamed Star", sky: "#29334f", ground: "#5f6688", coat: "#d39a69",
+ pages: [
+      [["notes", "A new star appeared over the dome.", "Ari could not find its name.", "A new star appeared over the dome. Ari could not find its name."], ["courier", "A new star appeared over the dome.", "Ari could not find its name.", "The companions continue their journey."]],
+      [["courier", "They waited through blue hour.", "The star moved nearer the horizon.", "They waited through blue hour. The star moved nearer the horizon."], ["courier", "They waited through blue hour.", "The star moved nearer the horizon.", "The companions continue their journey."]],
+      [["letter", "A message glimmered in the lens:", "I AM STILL DECIDING.", "A message glimmered in the lens: I AM STILL DECIDING."], ["courier", "A message glimmered in the lens:", "I AM STILL DECIDING.", "The companions continue their journey."]],
+      [["bridge", "Ari left a blank space on the chart.", "The star rested above it.", "Ari left a blank space on the chart. The star rested above it."], ["courier", "Ari left a blank space on the chart.", "The star rested above it.", "The companions continue their journey."]],
+      [["house", "By morning, the space felt right.", "The name could wait another night.", "By morning, the space felt right. The name could wait another night."], ["courier", "By morning, the space felt right.", "The name could wait another night.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "garden-of-small-doors-8", title: "Garden of Small Doors", subtitle: "08 / The Rain Barrel Room", sky: "#3f4938", ground: "#778264", coat: "#d99168",
+ pages: [
+      [["garden", "The rain barrel held a tiny room.", "A ladder ran down its center.", "The rain barrel held a tiny room. A ladder ran down its center."], ["courier", "The rain barrel held a tiny room.", "A ladder ran down its center.", "The companions continue their journey."]],
+      [["courier", "Lena brought a thimble lantern.", "The little gardener carried a map.", "Lena brought a thimble lantern. The little gardener carried a map."], ["courier", "Lena brought a thimble lantern.", "The little gardener carried a map.", "The companions continue their journey."]],
+      [["letter", "A sign read: SAVE THE RAIN.", "The shelves held empty jars.", "A sign read: SAVE THE RAIN. The shelves held empty jars."], ["courier", "A sign read: SAVE THE RAIN.", "The shelves held empty jars.", "The companions continue their journey."]],
+      [["bridge", "They collected drops from the leaves.", "Each jar filled with a soft glow.", "They collected drops from the leaves. Each jar filled with a soft glow."], ["courier", "They collected drops from the leaves.", "Each jar filled with a soft glow.", "The companions continue their journey."]],
+      [["notes", "The garden stayed green all winter.", "The barrel door opened for neighbors.", "The garden stayed green all winter. The barrel door opened for neighbors."], ["courier", "The garden stayed green all winter.", "The barrel door opened for neighbors.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "river-of-small-lights-6", title: "River of Small Lights", subtitle: "06 / The Quiet Bank", sky: "#26374c", ground: "#557182", coat: "#e29b65",
+ pages: [
+      [["bridge", "The lanterns stopped at a quiet bank.", "No one wanted to cross first.", "The lanterns stopped at a quiet bank. No one wanted to cross first."], ["courier", "The lanterns stopped at a quiet bank.", "No one wanted to cross first.", "The companions continue their journey."]],
+      [["courier", "Bo set down the paper boat.", "Its little sail turned toward shore.", "Bo set down the paper boat. Its little sail turned toward shore."], ["courier", "Bo set down the paper boat.", "Its little sail turned toward shore.", "The companions continue their journey."]],
+      [["letter", "A message appeared on the bank:", "YOU CAN WAIT HERE TOGETHER.", "A message appeared on the bank: YOU CAN WAIT HERE TOGETHER."], ["courier", "A message appeared on the bank:", "YOU CAN WAIT HERE TOGETHER.", "The companions continue their journey."]],
+      [["house", "The lights gathered in a gentle row.", "The river slowed around them.", "The lights gathered in a gentle row. The river slowed around them."], ["courier", "The lights gathered in a gentle row.", "The river slowed around them.", "The companions continue their journey."]],
+      [["notes", "By dawn, they crossed as a group.", "One lantern stayed to welcome others.", "By dawn, they crossed as a group. One lantern stayed to welcome others."], ["courier", "By dawn, they crossed as a group.", "One lantern stayed to welcome others.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-25", title: "Calypso", subtitle: "25 / The Black Tide", sky: "#160f29", ground: "#342744", coat: "#d85d57",
+ pages: [
+      [["cloud", "At noon, the tide turned black.", "Every beacon went out at once.", "At noon, the tide turned black. Every beacon went out at once."], ["courier", "At noon, the tide turned black.", "Every beacon went out at once.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "Mara rang the island bell.", "The sound came back underwater.", "Mara rang the island bell. The sound came back underwater."], ["courier", "Mara rang the island bell.", "The sound came back underwater.", "A dark nightmare presses closer around Mara."]],
+      [["bridge", "The sea climbed the lighthouse stairs.", "Wet footprints led down, not up.", "The sea climbed the lighthouse stairs. Wet footprints led down, not up."], ["courier", "The sea climbed the lighthouse stairs.", "Wet footprints led down, not up.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "The keeper’s journal opened by itself.", "TONIGHT, THE SEA SINGS OUR NAMES.", "The keeper’s journal opened by itself. TONIGHT, THE SEA SINGS OUR NAMES."], ["courier", "The keeper’s journal opened by itself.", "TONIGHT, THE SEA SINGS OUR NAMES.", "A dark nightmare presses closer around Mara."]],
+      [["house", "By dusk, every shore was gone.", "Calypso drifted in a soundless dark.", "By dusk, every shore was gone. Calypso drifted in a soundless dark."], ["courier", "By dusk, every shore was gone.", "Calypso drifted in a soundless dark.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-26", title: "Calypso", subtitle: "26 / The Drowned Choir", sky: "#120d20", ground: "#3e2539", coat: "#c94d68",
+ pages: [
+      [["bridge", "Voices rose from the drowned streets.", "They sang the keepers’ lullaby.", "Voices rose from the drowned streets. They sang the keepers’ lullaby."], ["courier", "Voices rose from the drowned streets.", "They sang the keepers’ lullaby.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "Mara covered the bell with both hands.", "The song spoke through the metal.", "Mara covered the bell with both hands. The song spoke through the metal."], ["courier", "Mara covered the bell with both hands.", "The song spoke through the metal.", "A dark nightmare presses closer around Mara."]],
+      [["house", "The lighthouse windows filled with seawater.", "Something watched from each pane.", "The lighthouse windows filled with seawater. Something watched from each pane."], ["courier", "The lighthouse windows filled with seawater.", "Something watched from each pane.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "The quiet island sent one broken note:", "DO NOT ANSWER YOUR OWN VOICE.", "The quiet island sent one broken note: DO NOT ANSWER YOUR OWN VOICE."], ["courier", "The quiet island sent one broken note:", "DO NOT ANSWER YOUR OWN VOICE.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "Mara bit her tongue and stayed silent.", "The choir began to climb the stairs.", "Mara bit her tongue and stayed silent. The choir began to climb the stairs."], ["courier", "Mara bit her tongue and stayed silent.", "The choir began to climb the stairs.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-27", title: "Calypso", subtitle: "27 / The House Under the Water", sky: "#120d20", ground: "#3e2539", coat: "#c94d68",
+ pages: [
+      [["house", "The tide revealed a house below.", "Its windows glowed like open eyes.", "The tide revealed a house below. Its windows glowed like open eyes."], ["courier", "The tide revealed a house below.", "Its windows glowed like open eyes.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "Mara descended the flooded steps.", "Her lantern showed rooms above her.", "Mara descended the flooded steps. Her lantern showed rooms above her."], ["courier", "Mara descended the flooded steps.", "Her lantern showed rooms above her.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "A name was carved in the front door.", "It was the name she had not told anyone.", "A name was carved in the front door. It was the name she had not told anyone."], ["courier", "A name was carved in the front door.", "It was the name she had not told anyone.", "A dark nightmare presses closer around Mara."]],
+      [["bridge", "The house opened without a hand.", "A dry corridor waited beneath the sea.", "The house opened without a hand. A dry corridor waited beneath the sea."], ["courier", "The house opened without a hand.", "A dry corridor waited beneath the sea.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "Behind her, the tide erased the stairs.", "The door shut on the last light.", "Behind her, the tide erased the stairs. The door shut on the last light."], ["courier", "Behind her, the tide erased the stairs.", "The door shut on the last light.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-28", title: "Calypso", subtitle: "28 / The Keeper’s Mouth", sky: "#120d20", ground: "#3e2539", coat: "#c94d68",
+ pages: [
+      [["house", "The corridor ended at a bell tower.", "The bell hung inside a giant throat.", "The corridor ended at a bell tower. The bell hung inside a giant throat."], ["courier", "The corridor ended at a bell tower.", "The bell hung inside a giant throat.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "The old keeper followed Mara down.", "His mouth moved without sound.", "The old keeper followed Mara down. His mouth moved without sound."], ["courier", "The old keeper followed Mara down.", "His mouth moved without sound.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "His journal fell open to one line:", "THE FIRST SONG WAS A WARNING.", "His journal fell open to one line: THE FIRST SONG WAS A WARNING."], ["courier", "His journal fell open to one line:", "THE FIRST SONG WAS A WARNING.", "A dark nightmare presses closer around Mara."]],
+      [["bridge", "The tower pulsed with the deep.", "Every island bell began to ring.", "The tower pulsed with the deep. Every island bell began to ring."], ["courier", "The tower pulsed with the deep.", "Every island bell began to ring.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "Mara pulled the clapper free.", "The ocean inhaled around them.", "Mara pulled the clapper free. The ocean inhaled around them."], ["courier", "Mara pulled the clapper free.", "The ocean inhaled around them.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-29", title: "Calypso", subtitle: "29 / No Shore at Dawn", sky: "#100b1d", ground: "#302138", coat: "#bd4b59",
+ pages: [
+      [["cloud", "Dawn came without a horizon.", "Only the sea and its black reflection.", "Dawn came without a horizon. Only the sea and its black reflection."], ["courier", "Dawn came without a horizon.", "Only the sea and its black reflection.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "The beacons flickered under the water.", "Mara could hear each one drowning.", "The beacons flickered under the water. Mara could hear each one drowning."], ["courier", "The beacons flickered under the water.", "Mara could hear each one drowning.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "The tuning fork split in her hand.", "A second Mara stood in the glass.", "The tuning fork split in her hand. A second Mara stood in the glass."], ["courier", "The tuning fork split in her hand.", "A second Mara stood in the glass.", "A dark nightmare presses closer around Mara."]],
+      [["bridge", "The double pointed below the waves.", "Mara followed, carrying no light.", "The double pointed below the waves. Mara followed, carrying no light."], ["courier", "The double pointed below the waves.", "Mara followed, carrying no light.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "A bell rang from the ocean floor.", "The sound opened a wound in the dark.", "A bell rang from the ocean floor. The sound opened a wound in the dark."], ["courier", "A bell rang from the ocean floor.", "The sound opened a wound in the dark.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-30", title: "Calypso", subtitle: "30 / The Deep Opens", sky: "#100b1d", ground: "#302138", coat: "#bd4b59",
+ pages: [
+      [["bridge", "The wound widened into a trench.", "The drowned choir poured through.", "The wound widened into a trench. The drowned choir poured through."], ["courier", "The wound widened into a trench.", "The drowned choir poured through.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "Mara saw the islands beneath the sea.", "Their lights were burning backward.", "Mara saw the islands beneath the sea. Their lights were burning backward."], ["courier", "Mara saw the islands beneath the sea.", "Their lights were burning backward.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "A voice spoke from the trench:", "GIVE ME THE SONG YOU STOLE.", "A voice spoke from the trench: GIVE ME THE SONG YOU STOLE."], ["courier", "A voice spoke from the trench:", "GIVE ME THE SONG YOU STOLE.", "A dark nightmare presses closer around Mara."]],
+      [["house", "The keeper chained the bell shut.", "The chain began to sing.", "The keeper chained the bell shut. The chain began to sing."], ["courier", "The keeper chained the bell shut.", "The chain began to sing.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "Mara stepped between the voice and the bell.", "The trench learned her name.", "Mara stepped between the voice and the bell. The trench learned her name."], ["courier", "Mara stepped between the voice and the bell.", "The trench learned her name.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-31", title: "Calypso", subtitle: "31 / The Island That Screamed", sky: "#160d21", ground: "#482438", coat: "#ec514e",
+ pages: [
+      [["house", "Calypso screamed through every stone.", "The cliffs split along old seams.", "Calypso screamed through every stone. The cliffs split along old seams."], ["courier", "Calypso screamed through every stone.", "The cliffs split along old seams.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "Mara ran toward the lighthouse.", "The stairs led somewhere else each time.", "Mara ran toward the lighthouse. The stairs led somewhere else each time."], ["courier", "Mara ran toward the lighthouse.", "The stairs led somewhere else each time.", "A dark nightmare presses closer around Mara."]],
+      [["bridge", "The other keepers arrived by boat.", "The sea lifted their hulls like hands.", "The other keepers arrived by boat. The sea lifted their hulls like hands."], ["courier", "The other keepers arrived by boat.", "The sea lifted their hulls like hands.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "The journal’s last page burned blue.", "DO NOT LET THE ISLAND REMEMBER.", "The journal’s last page burned blue. DO NOT LET THE ISLAND REMEMBER."], ["courier", "The journal’s last page burned blue.", "DO NOT LET THE ISLAND REMEMBER.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "Mara rang the bell with her bare palm.", "The scream stopped. The silence did not.", "Mara rang the bell with her bare palm. The scream stopped. The silence did not."], ["courier", "Mara rang the bell with her bare palm.", "The scream stopped. The silence did not.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-32", title: "Calypso", subtitle: "32 / Teeth in the Lighthouse", sky: "#110c1a", ground: "#3a2531", coat: "#db4d61",
+ pages: [
+      [["house", "The lighthouse door had grown teeth.", "The beam swept across the shore.", "The lighthouse door had grown teeth. The beam swept across the shore."], ["courier", "The lighthouse door had grown teeth.", "The beam swept across the shore.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "Mara crawled through the broken lens.", "The tower swallowed the lantern whole.", "Mara crawled through the broken lens. The tower swallowed the lantern whole."], ["courier", "Mara crawled through the broken lens.", "The tower swallowed the lantern whole.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "Inside the glass, a small voice begged:", "PLEASE LET THE DARK OUT.", "Inside the glass, a small voice begged: PLEASE LET THE DARK OUT."], ["courier", "Inside the glass, a small voice begged:", "PLEASE LET THE DARK OUT.", "A dark nightmare presses closer around Mara."]],
+      [["bridge", "She found chains around the flame.", "Each link held a drowned name.", "She found chains around the flame. Each link held a drowned name."], ["courier", "She found chains around the flame.", "Each link held a drowned name.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "Mara broke the first chain.", "Every dead light opened at once.", "Mara broke the first chain. Every dead light opened at once."], ["courier", "Mara broke the first chain.", "Every dead light opened at once.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-33", title: "Calypso", subtitle: "33 / The Voice in Her Throat", sky: "#100b19", ground: "#3b263b", coat: "#e6636d",
+ pages: [
+      [["courier", "Mara woke with seawater in her lungs.", "Her own voice answered before she spoke.", "Mara woke with seawater in her lungs. Her own voice answered before she spoke."], ["courier", "Mara woke with seawater in her lungs.", "Her own voice answered before she spoke.", "A dark nightmare presses closer around Mara."]],
+      [["house", "The keeper tied a bell cord around her wrist.", "It tightened whenever she sang.", "The keeper tied a bell cord around her wrist. It tightened whenever she sang."], ["courier", "The keeper tied a bell cord around her wrist.", "It tightened whenever she sang.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "A message appeared on her palm:", "I AM THE SONG YOU LEFT BELOW.", "A message appeared on her palm: I AM THE SONG YOU LEFT BELOW."], ["courier", "A message appeared on her palm:", "I AM THE SONG YOU LEFT BELOW.", "A dark nightmare presses closer around Mara."]],
+      [["bridge", "Mara tried to call the islands.", "The words came out in another voice.", "Mara tried to call the islands. The words came out in another voice."], ["courier", "Mara tried to call the islands.", "The words came out in another voice.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "She cut the cord with shell glass.", "The voice laughed from inside her.", "She cut the cord with shell glass. The voice laughed from inside her."], ["courier", "She cut the cord with shell glass.", "The voice laughed from inside her.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "calypso-34", title: "Calypso", subtitle: "34 / The Last Safe Island", sky: "#130e23", ground: "#3c314e", coat: "#d07a63",
+ pages: [
+      [["bridge", "The islands sank one by one.", "Only the quiet shore remained.", "The islands sank one by one. Only the quiet shore remained."], ["courier", "The islands sank one by one.", "Only the quiet shore remained.", "A dark nightmare presses closer around Mara."]],
+      [["courier", "Mara ferried everyone to its hill.", "The tide stopped beneath the last stair.", "Mara ferried everyone to its hill. The tide stopped beneath the last stair."], ["courier", "Mara ferried everyone to its hill.", "The tide stopped beneath the last stair.", "A dark nightmare presses closer around Mara."]],
+      [["letter", "The quiet island had a hidden bell.", "Its clapper was made of bone-white coral.", "The quiet island had a hidden bell. Its clapper was made of bone-white coral."], ["courier", "The quiet island had a hidden bell.", "Its clapper was made of bone-white coral.", "A dark nightmare presses closer around Mara."]],
+      [["house", "The other voice followed them ashore.", "The keeper barred the lighthouse door.", "The other voice followed them ashore. The keeper barred the lighthouse door."], ["courier", "The other voice followed them ashore.", "The keeper barred the lighthouse door.", "A dark nightmare presses closer around Mara."]],
+      [["notes", "At midnight the shore began to hum.", "The nightmare had found them.", "At midnight the shore began to hum. The nightmare had found them."], ["courier", "At midnight the shore began to hum.", "The nightmare had found them.", "A dark nightmare presses closer around Mara."]],
+ ],
+ },
+  {
+ slug: "velvet-comet-6", title: "Velvet Comet", subtitle: "06 / The Route Home", sky: "#332d54", ground: "#73668c", coat: "#e7a1bd",
+ pages: [
+      [["house", "The bus map finally showed home.", "Aya had never seen that stop.", "The bus map finally showed home. Aya had never seen that stop."], ["courier", "The bus map finally showed home.", "Aya had never seen that stop.", "The companions continue their journey."]],
+      [["courier", "The driver handed her the wheel.", "The stars watched from the glass.", "The driver handed her the wheel. The stars watched from the glass."], ["courier", "The driver handed her the wheel.", "The stars watched from the glass.", "The companions continue their journey."]],
+      [["letter", "A ticket slipped from the dash:", "YOU CAN STAY, OR YOU CAN GO.", "A ticket slipped from the dash: YOU CAN STAY, OR YOU CAN GO."], ["courier", "A ticket slipped from the dash:", "YOU CAN STAY, OR YOU CAN GO.", "The companions continue their journey."]],
+      [["bridge", "Aya chose the familiar street.", "The comet waited above the roof.", "Aya chose the familiar street. The comet waited above the roof."], ["courier", "Aya chose the familiar street.", "The comet waited above the roof.", "The companions continue their journey."]],
+      [["notes", "The bus left before sunrise.", "Aya kept the window seat warm.", "The bus left before sunrise. Aya kept the window seat warm."], ["courier", "The bus left before sunrise.", "Aya kept the window seat warm.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "hollow-chime-6", title: "Hollow Chime", subtitle: "06 / The Bellmaker’s Name", sky: "#3e3445", ground: "#78606a", coat: "#d9a361",
+ pages: [
+      [["house", "The tower clock shed its face.", "One name showed beneath it.", "The tower clock shed its face. One name showed beneath it."], ["courier", "The tower clock shed its face.", "One name showed beneath it.", "The companions continue their journey."]],
+      [["courier", "Rook recognized the handwriting.", "It matched the old bellmaker’s notes.", "Rook recognized the handwriting. It matched the old bellmaker’s notes."], ["courier", "Rook recognized the handwriting.", "It matched the old bellmaker’s notes.", "The companions continue their journey."]],
+      [["letter", "A final instruction read:", "SAY MY NAME WHEN YOU ARE READY.", "A final instruction read: SAY MY NAME WHEN YOU ARE READY."], ["courier", "A final instruction read:", "SAY MY NAME WHEN YOU ARE READY.", "The companions continue their journey."]],
+      [["bridge", "Rook rang the bell once.", "The name traveled through the valley.", "Rook rang the bell once. The name traveled through the valley."], ["courier", "Rook rang the bell once.", "The name traveled through the valley.", "The companions continue their journey."]],
+      [["notes", "The tower grew quiet again.", "The town remembered who built it.", "The tower grew quiet again. The town remembered who built it."], ["courier", "The tower grew quiet again.", "The town remembered who built it.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moonlit-market-6", title: "Moonlit Market", subtitle: "06 / The Closed Stall", sky: "#3c344e", ground: "#77708a", coat: "#e8bd71",
+ pages: [
+      [["house", "One stall stayed shuttered at moonrise.", "Jun heard a lantern inside.", "One stall stayed shuttered at moonrise. Jun heard a lantern inside."], ["courier", "One stall stayed shuttered at moonrise.", "Jun heard a lantern inside.", "The companions continue their journey."]],
+      [["courier", "The seller had left no key.", "Only a button and a map.", "The seller had left no key. Only a button and a map."], ["courier", "The seller had left no key.", "Only a button and a map.", "The companions continue their journey."]],
+      [["letter", "The map showed the stall’s first owner.", "It led beyond the market lights.", "The map showed the stall’s first owner. It led beyond the market lights."], ["courier", "The map showed the stall’s first owner.", "It led beyond the market lights.", "The companions continue their journey."]],
+      [["bridge", "Jun followed the old route.", "The market waited without moving.", "Jun followed the old route. The market waited without moving."], ["courier", "Jun followed the old route.", "The market waited without moving.", "The companions continue their journey."]],
+      [["notes", "The stall opened at dawn.", "A new name hung above it.", "The stall opened at dawn. A new name hung above it."], ["courier", "The stall opened at dawn.", "A new name hung above it.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "archive-of-rain-6", title: "Archive of Rain", subtitle: "06 / The Last Empty Jar", sky: "#2d4554", ground: "#64808a", coat: "#dca47c",
+ pages: [
+      [["house", "One empty jar remained in the archive.", "Nell heard a storm inside it.", "One empty jar remained in the archive. Nell heard a storm inside it."], ["courier", "One empty jar remained in the archive.", "Nell heard a storm inside it.", "The companions continue their journey."]],
+      [["courier", "She opened the lid outdoors.", "The clouds gathered above the stacks.", "She opened the lid outdoors. The clouds gathered above the stacks."], ["courier", "She opened the lid outdoors.", "The clouds gathered above the stacks.", "The companions continue their journey."]],
+      [["letter", "A label appeared on the glass:", "RAIN FOR THE PLACE THAT FORGOT SPRING.", "A label appeared on the glass: RAIN FOR THE PLACE THAT FORGOT SPRING."], ["courier", "A label appeared on the glass:", "RAIN FOR THE PLACE THAT FORGOT SPRING.", "The companions continue their journey."]],
+      [["bridge", "Nell carried the jar to the hill.", "A single green shoot bent toward it.", "Nell carried the jar to the hill. A single green shoot bent toward it."], ["courier", "Nell carried the jar to the hill.", "A single green shoot bent toward it.", "The companions continue their journey."]],
+      [["notes", "The rain fell gently all evening.", "The jar kept a tiny echo.", "The rain fell gently all evening. The jar kept a tiny echo."], ["courier", "The rain fell gently all evening.", "The jar kept a tiny echo.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "night-garden-radio-6", title: "Night Garden Radio", subtitle: "06 / The Garden’s Answer", sky: "#29443f", ground: "#67846d", coat: "#d78f68",
+ pages: [
+      [["garden", "Mina asked the garden a question.", "The radio only gave static.", "Mina asked the garden a question. The radio only gave static."], ["courier", "Mina asked the garden a question.", "The radio only gave static.", "The companions continue their journey."]],
+      [["courier", "She waited through the whole night.", "The flowers stayed turned away.", "She waited through the whole night. The flowers stayed turned away."], ["courier", "She waited through the whole night.", "The flowers stayed turned away.", "The companions continue their journey."]],
+      [["letter", "At dawn, one leaf held a note:", "ASK US AGAIN WHEN WE ARE READY.", "At dawn, one leaf held a note: ASK US AGAIN WHEN WE ARE READY."], ["courier", "At dawn, one leaf held a note:", "ASK US AGAIN WHEN WE ARE READY.", "The companions continue their journey."]],
+      [["bridge", "Mina left the radio unplugged.", "Sunlight crossed the greenhouse floor.", "Mina left the radio unplugged. Sunlight crossed the greenhouse floor."], ["courier", "Mina left the radio unplugged.", "Sunlight crossed the greenhouse floor.", "The companions continue their journey."]],
+      [["notes", "That night, a blossom opened.", "The answer arrived as birdsong.", "That night, a blossom opened. The answer arrived as birdsong."], ["courier", "That night, a blossom opened.", "The answer arrived as birdsong.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "brassbird-express-6", title: "Brassbird Express", subtitle: "06 / The Last Carriage", sky: "#47404a", ground: "#887166", coat: "#dba761",
+ pages: [
+      [["house", "The brassbird found one more carriage.", "It stood beyond the old depot.", "The brassbird found one more carriage. It stood beyond the old depot."], ["courier", "The brassbird found one more carriage.", "It stood beyond the old depot.", "The companions continue their journey."]],
+      [["courier", "Tavi checked its empty seats.", "A single feather rested inside.", "Tavi checked its empty seats. A single feather rested inside."], ["courier", "Tavi checked its empty seats.", "A single feather rested inside.", "The companions continue their journey."]],
+      [["letter", "A timetable read:", "NO DESTINATION. JUST KEEP GOING.", "A timetable read: NO DESTINATION. JUST KEEP GOING."], ["courier", "A timetable read:", "NO DESTINATION. JUST KEEP GOING.", "The companions continue their journey."]],
+      [["bridge", "The train followed the mountain line.", "The brassbird flew beside it.", "The train followed the mountain line. The brassbird flew beside it."], ["courier", "The train followed the mountain line.", "The brassbird flew beside it.", "The companions continue their journey."]],
+      [["notes", "At dawn, the tracks continued.", "Tavi left the map unfinished.", "At dawn, the tracks continued. Tavi left the map unfinished."], ["courier", "At dawn, the tracks continued.", "Tavi left the map unfinished.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "salt-lantern-theater-6", title: "Salt Lantern Theater", subtitle: "06 / The Final Bow", sky: "#33464f", ground: "#66818a", coat: "#df9a6b",
+ pages: [
+      [["house", "The theater planned its final show.", "Luz found the lantern in the balcony.", "The theater planned its final show. Luz found the lantern in the balcony."], ["courier", "The theater planned its final show.", "Luz found the lantern in the balcony.", "The companions continue their journey."]],
+      [["courier", "The empty seats filled with salt light.", "Every shadow took a place.", "The empty seats filled with salt light. Every shadow took a place."], ["courier", "The empty seats filled with salt light.", "Every shadow took a place.", "The companions continue their journey."]],
+      [["letter", "A note read:", "BOW TO THOSE WHO CAME BEFORE.", "A note read: BOW TO THOSE WHO CAME BEFORE."], ["courier", "A note read:", "BOW TO THOSE WHO CAME BEFORE.", "The companions continue their journey."]],
+      [["bridge", "Luz bowed toward the quiet rows.", "The stage answered with a tide.", "Luz bowed toward the quiet rows. The stage answered with a tide."], ["courier", "Luz bowed toward the quiet rows.", "The stage answered with a tide.", "The companions continue their journey."]],
+      [["notes", "The theater stayed open.", "The lantern watched the next curtain rise.", "The theater stayed open. The lantern watched the next curtain rise."], ["courier", "The theater stayed open.", "The lantern watched the next curtain rise.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-35", title: "Calypso", subtitle: "35 / The Choir Below", sky: "#100a19", ground: "#382235", coat: "#df555c",
+ pages: [
+      [["cloud", "The drowned choir sang from the trench.", "Every island heard its own name.", "The drowned choir sang from the trench. Every island heard its own name."], ["courier", "The drowned choir sang from the trench.", "Every island heard its own name.", "The companions continue their journey."]],
+      [["courier", "Mara climbed the last beacon.", "Her shadow arrived before her.", "Mara climbed the last beacon. Her shadow arrived before her."], ["courier", "Mara climbed the last beacon.", "Her shadow arrived before her.", "The companions continue their journey."]],
+      [["letter", "The bell carried a warning:", "THE DEEP IS LEARNING YOUR VOICE.", "The bell carried a warning: THE DEEP IS LEARNING YOUR VOICE."], ["courier", "The bell carried a warning:", "THE DEEP IS LEARNING YOUR VOICE.", "The companions continue their journey."]],
+      [["bridge", "She rang the clapper against stone.", "The choir stopped on one breath.", "She rang the clapper against stone. The choir stopped on one breath."], ["courier", "She rang the clapper against stone.", "The choir stopped on one breath.", "The companions continue their journey."]],
+      [["notes", "A second Mara stepped from the dark.", "The nightmare had learned her face.", "A second Mara stepped from the dark. The nightmare had learned her face."], ["courier", "A second Mara stepped from the dark.", "The nightmare had learned her face.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-36", title: "Calypso", subtitle: "36 / The Face in the Flood", sky: "#100a19", ground: "#382235", coat: "#df555c",
+ pages: [
+      [["house", "The lighthouse filled with black water.", "Mara’s double stood on the ceiling.", "The lighthouse filled with black water. Mara’s double stood on the ceiling."], ["courier", "The lighthouse filled with black water.", "Mara’s double stood on the ceiling.", "The companions continue their journey."]],
+      [["courier", "The keeper held the stairwell door.", "The bell rope tightened by itself.", "The keeper held the stairwell door. The bell rope tightened by itself."], ["courier", "The keeper held the stairwell door.", "The bell rope tightened by itself.", "The companions continue their journey."]],
+      [["letter", "Her double mouthed one sentence:", "I WAS HERE BEFORE THE SONG.", "Her double mouthed one sentence: I WAS HERE BEFORE THE SONG."], ["courier", "Her double mouthed one sentence:", "I WAS HERE BEFORE THE SONG.", "The companions continue their journey."]],
+      [["bridge", "Mara let the water rise around her.", "The false face began to blur.", "Mara let the water rise around her. The false face began to blur."], ["courier", "Mara let the water rise around her.", "The false face began to blur.", "The companions continue their journey."]],
+      [["notes", "The bell rang without moving.", "Something answered from inside Mara.", "The bell rang without moving. Something answered from inside Mara."], ["courier", "The bell rang without moving.", "Something answered from inside Mara.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-37", title: "Calypso", subtitle: "37 / The First Silence", sky: "#100a19", ground: "#382235", coat: "#df555c",
+ pages: [
+      [["letter", "The oldest journal had no words.", "Its pages were pressed with salt.", "The oldest journal had no words. Its pages were pressed with salt."], ["courier", "The oldest journal had no words.", "Its pages were pressed with salt.", "The companions continue their journey."]],
+      [["courier", "Mara held it against the bell.", "A memory surfaced in the metal.", "Mara held it against the bell. A memory surfaced in the metal."], ["courier", "Mara held it against the bell.", "A memory surfaced in the metal.", "The companions continue their journey."]],
+      [["house", "Before the song, the sea was still.", "The first keeper opened a door.", "Before the song, the sea was still. The first keeper opened a door."], ["courier", "Before the song, the sea was still.", "The first keeper opened a door.", "The companions continue their journey."]],
+      [["bridge", "A dark shape crossed the threshold.", "The islands began to hum in fear.", "A dark shape crossed the threshold. The islands began to hum in fear."], ["courier", "A dark shape crossed the threshold.", "The islands began to hum in fear.", "The companions continue their journey."]],
+      [["notes", "Mara understood the warning.", "The song had sealed something away.", "Mara understood the warning. The song had sealed something away."], ["courier", "Mara understood the warning.", "The song had sealed something away.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "calypso-38", title: "Calypso", subtitle: "38 / The Door Beneath Calypso", sky: "#0e0816", ground: "#342039", coat: "#cc4c58",
+ pages: [
+      [["bridge", "The sea floor split below the island.", "A door rose through the trench.", "The sea floor split below the island. A door rose through the trench."], ["courier", "The sea floor split below the island.", "A door rose through the trench.", "The companions continue their journey."]],
+      [["courier", "Mara carried the bell clapper.", "The keeper carried the old journal.", "Mara carried the bell clapper. The keeper carried the old journal."], ["courier", "Mara carried the bell clapper.", "The keeper carried the old journal.", "The companions continue their journey."]],
+      [["letter", "Salt letters formed across the door:", "OPEN ONLY FOR THE LAST SONG.", "Salt letters formed across the door: OPEN ONLY FOR THE LAST SONG."], ["courier", "Salt letters formed across the door:", "OPEN ONLY FOR THE LAST SONG.", "The companions continue their journey."]],
+      [["house", "The hinges moved without a hand.", "The choir whispered from the other side.", "The hinges moved without a hand. The choir whispered from the other side."], ["courier", "The hinges moved without a hand.", "The choir whispered from the other side.", "The companions continue their journey."]],
+      [["notes", "Mara placed the clapper in the lock.", "The door began to sing.", "Mara placed the clapper in the lock. The door began to sing."], ["courier", "Mara placed the clapper in the lock.", "The door began to sing.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "clockwork-orchard", title: "Clockwork Orchard", subtitle: "01 / The Apple That Ticked", sky: "#494044", ground: "#7c7166", coat: "#d89c68",
+ pages: [
+      [["garden", "An apple ticked inside the tree.", "Niko heard it through the fence.", "An apple ticked inside the tree. Niko heard it through the fence."], ["courier", "An apple ticked inside the tree.", "Niko heard it through the fence.", "The companions continue their journey."]],
+      [["courier", "The orchard keeper handed him gloves.", "The gears were warm as fruit.", "The orchard keeper handed him gloves. The gears were warm as fruit."], ["courier", "The orchard keeper handed him gloves.", "The gears were warm as fruit.", "The companions continue their journey."]],
+      [["letter", "A tag read: PICK WHEN READY.", "The branch bent toward the clocktower.", "A tag read: PICK WHEN READY. The branch bent toward the clocktower."], ["courier", "A tag read: PICK WHEN READY.", "The branch bent toward the clocktower.", "The companions continue their journey."]],
+      [["bridge", "Niko waited through one season.", "The apple stopped ticking at dawn.", "Niko waited through one season. The apple stopped ticking at dawn."], ["courier", "Niko waited through one season.", "The apple stopped ticking at dawn.", "The companions continue their journey."]],
+      [["notes", "Inside was a tiny brass seed.", "The orchard gave it a place to grow.", "Inside was a tiny brass seed. The orchard gave it a place to grow."], ["courier", "Inside was a tiny brass seed.", "The orchard gave it a place to grow.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "bluebell-apartment", title: "Bluebell Apartment", subtitle: "01 / The Neighbor in 4B", sky: "#354354", ground: "#718496", coat: "#d9a27b",
+ pages: [
+      [["house", "The apartment had one extra door.", "It appeared beside the laundry room.", "The apartment had one extra door. It appeared beside the laundry room."], ["courier", "The apartment had one extra door.", "It appeared beside the laundry room.", "The companions continue their journey."]],
+      [["courier", "Inez knocked on 4B.", "Someone knocked back from the wall.", "Inez knocked on 4B. Someone knocked back from the wall."], ["courier", "Inez knocked on 4B.", "Someone knocked back from the wall.", "The companions continue their journey."]],
+      [["letter", "A note slid underneath:", "SORRY, I AM STILL MOVING IN.", "A note slid underneath: SORRY, I AM STILL MOVING IN."], ["courier", "A note slid underneath:", "SORRY, I AM STILL MOVING IN.", "The companions continue their journey."]],
+      [["bridge", "Inez left a welcome mat.", "The wall made room for a mailbox.", "Inez left a welcome mat. The wall made room for a mailbox."], ["courier", "Inez left a welcome mat.", "The wall made room for a mailbox.", "The companions continue their journey."]],
+      [["notes", "The neighbor sent bluebells.", "The extra door stayed where it was.", "The neighbor sent bluebells. The extra door stayed where it was."], ["courier", "The neighbor sent bluebells.", "The extra door stayed where it was.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "lanterns-of-the-last-stop", title: "Lanterns of the Last Stop", subtitle: "01 / The Station Keeper", sky: "#293d4b", ground: "#66818a", coat: "#dda26b",
+ pages: [
+      [["house", "The last station had no timetable.", "Lanterns marked every platform.", "The last station had no timetable. Lanterns marked every platform."], ["courier", "The last station had no timetable.", "Lanterns marked every platform.", "The companions continue their journey."]],
+      [["courier", "Omi arrived with a broken watch.", "The keeper recognized the hands.", "Omi arrived with a broken watch. The keeper recognized the hands."], ["courier", "Omi arrived with a broken watch.", "The keeper recognized the hands.", "The companions continue their journey."]],
+      [["letter", "A ticket read:", "TAKE THE TRAIN THAT NEVER CAME.", "A ticket read: TAKE THE TRAIN THAT NEVER CAME."], ["courier", "A ticket read:", "TAKE THE TRAIN THAT NEVER CAME.", "The companions continue their journey."]],
+      [["bridge", "A quiet carriage rolled from the fog.", "The watch began to move again.", "A quiet carriage rolled from the fog. The watch began to move again."], ["courier", "A quiet carriage rolled from the fog.", "The watch began to move again.", "The companions continue their journey."]],
+      [["notes", "Omi boarded with one lantern.", "The station kept the other lit.", "Omi boarded with one lantern. The station kept the other lit."], ["courier", "Omi boarded with one lantern.", "The station kept the other lit.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-sleeping-sea", title: "The Sleeping Sea", subtitle: "01 / When the Waves Stop", sky: "#283b4b", ground: "#536b77", coat: "#d48b69",
+ pages: [
+      [["cloud", "The waves stopped moving at noon.", "A gull hung above the water.", "The waves stopped moving at noon. A gull hung above the water."], ["courier", "The waves stopped moving at noon.", "A gull hung above the water.", "The companions continue their journey."]],
+      [["courier", "Sena walked across the still sea.", "Each wave held her reflection.", "Sena walked across the still sea. Each wave held her reflection."], ["courier", "Sena walked across the still sea.", "Each wave held her reflection.", "The companions continue their journey."]],
+      [["letter", "A shell whispered from below:", "THE SEA IS DREAMING. WALK SOFTLY.", "A shell whispered from below: THE SEA IS DREAMING. WALK SOFTLY."], ["courier", "A shell whispered from below:", "THE SEA IS DREAMING. WALK SOFTLY.", "The companions continue their journey."]],
+      [["bridge", "She followed the sleeping current.", "A lighthouse floated upside down.", "She followed the sleeping current. A lighthouse floated upside down."], ["courier", "She followed the sleeping current.", "A lighthouse floated upside down.", "The companions continue their journey."]],
+      [["notes", "The waves woke at sunset.", "Sena kept the shell by her bed.", "The waves woke at sunset. Sena kept the shell by her bed."], ["courier", "The waves woke at sunset.", "Sena kept the shell by her bed.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "ghostlight-tailors", title: "Ghostlight Tailors", subtitle: "01 / A Coat for the Unseen", sky: "#44374b", ground: "#78647b", coat: "#d99a70",
+ pages: [
+      [["house", "A coat arrived with no owner.", "It cast a shadow in moonlight.", "A coat arrived with no owner. It cast a shadow in moonlight."], ["courier", "A coat arrived with no owner.", "It cast a shadow in moonlight.", "The companions continue their journey."]],
+      [["courier", "Paz stitched the torn lining.", "A cold hand held the sleeve.", "Paz stitched the torn lining. A cold hand held the sleeve."], ["courier", "Paz stitched the torn lining.", "A cold hand held the sleeve.", "The companions continue their journey."]],
+      [["letter", "A ticket was sewn inside:", "ONE LAST TRAIN HOME.", "A ticket was sewn inside: ONE LAST TRAIN HOME."], ["courier", "A ticket was sewn inside:", "ONE LAST TRAIN HOME.", "The companions continue their journey."]],
+      [["bridge", "Paz carried the coat to the station.", "A faint figure stepped from the fog.", "Paz carried the coat to the station. A faint figure stepped from the fog."], ["courier", "Paz carried the coat to the station.", "A faint figure stepped from the fog.", "The companions continue their journey."]],
+      [["notes", "The coat rested on the seat.", "Its shadow waved from the window.", "The coat rested on the seat. Its shadow waved from the window."], ["courier", "The coat rested on the seat.", "Its shadow waved from the window.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "tiny-volcano-library", title: "Tiny Volcano Library", subtitle: "01 / The Book of Warm Ash", sky: "#4b3534", ground: "#876455", coat: "#e2a267",
+ pages: [
+      [["house", "The volcano opened like a library.", "Its shelves glowed red and gold.", "The volcano opened like a library. Its shelves glowed red and gold."], ["courier", "The volcano opened like a library.", "Its shelves glowed red and gold.", "The companions continue their journey."]],
+      [["courier", "Tavi borrowed a book of warm ash.", "The librarian wore a cooled lava hat.", "Tavi borrowed a book of warm ash. The librarian wore a cooled lava hat."], ["courier", "Tavi borrowed a book of warm ash.", "The librarian wore a cooled lava hat.", "The companions continue their journey."]],
+      [["letter", "The checkout card asked:", "RETURN WHEN YOUR STORY IS WARM.", "The checkout card asked: RETURN WHEN YOUR STORY IS WARM."], ["courier", "The checkout card asked:", "RETURN WHEN YOUR STORY IS WARM.", "The companions continue their journey."]],
+      [["bridge", "Tavi read beside the crater.", "The pages released tiny sparks.", "Tavi read beside the crater. The pages released tiny sparks."], ["courier", "Tavi read beside the crater.", "The pages released tiny sparks.", "The companions continue their journey."]],
+      [["notes", "The book stayed open overnight.", "A new chapter formed by morning.", "The book stayed open overnight. A new chapter formed by morning."], ["courier", "The book stayed open overnight.", "A new chapter formed by morning.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "velvet-comet-7", title: "Velvet Comet", subtitle: "07 / The Driver’s Map", sky: "#332d54", ground: "#73668c", coat: "#e7a1bd",
+ pages: [
+      [["house", "The driver gave Aya an old map.", "Every road ended at the depot.", "The driver gave Aya an old map. Every road ended at the depot."], ["courier", "The driver gave Aya an old map.", "Every road ended at the depot.", "The companions continue their journey."]],
+      [["courier", "She turned it toward the window.", "A bright route appeared in the glass.", "She turned it toward the window. A bright route appeared in the glass."], ["courier", "She turned it toward the window.", "A bright route appeared in the glass.", "The companions continue their journey."]],
+      [["letter", "One note marked the last stop:", "ASK WHERE THE BUS BEGAN.", "One note marked the last stop: ASK WHERE THE BUS BEGAN."], ["courier", "One note marked the last stop:", "ASK WHERE THE BUS BEGAN.", "The companions continue their journey."]],
+      [["bridge", "Aya followed the route at dusk.", "The depot stood beneath the stars.", "Aya followed the route at dusk. The depot stood beneath the stars."], ["courier", "Aya followed the route at dusk.", "The depot stood beneath the stars.", "The companions continue their journey."]],
+      [["notes", "The driver waited by the doors.", "A new map rested on the seat.", "The driver waited by the doors. A new map rested on the seat."], ["courier", "The driver waited by the doors.", "A new map rested on the seat.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "hollow-chime-7", title: "Hollow Chime", subtitle: "07 / The Bell in the Orchard", sky: "#3e3445", ground: "#78606a", coat: "#d9a361",
+ pages: [
+      [["garden", "An orchard rang in the wind.", "Rook found no bells on the branches.", "An orchard rang in the wind. Rook found no bells on the branches."], ["courier", "An orchard rang in the wind.", "Rook found no bells on the branches.", "The companions continue their journey."]],
+      [["courier", "A root curled around a clapper.", "The tree was listening underground.", "A root curled around a clapper. The tree was listening underground."], ["courier", "A root curled around a clapper.", "The tree was listening underground.", "The companions continue their journey."]],
+      [["letter", "A carved line read:", "SOME ROOTS REMEMBER MUSIC.", "A carved line read: SOME ROOTS REMEMBER MUSIC."], ["courier", "A carved line read:", "SOME ROOTS REMEMBER MUSIC.", "The companions continue their journey."]],
+      [["bridge", "Rook tapped the trunk gently.", "The orchard answered in harmony.", "Rook tapped the trunk gently. The orchard answered in harmony."], ["courier", "Rook tapped the trunk gently.", "The orchard answered in harmony.", "The companions continue their journey."]],
+      [["notes", "A new apple grew overnight.", "It chimed whenever it was shared.", "A new apple grew overnight. It chimed whenever it was shared."], ["courier", "A new apple grew overnight.", "It chimed whenever it was shared.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "moonlit-market-7", title: "Moonlit Market", subtitle: "07 / The Seller of Seconds", sky: "#3c344e", ground: "#77708a", coat: "#e8bd71",
+ pages: [
+      [["house", "A clock stall opened at midnight.", "It sold seconds people had lost.", "A clock stall opened at midnight. It sold seconds people had lost."], ["courier", "A clock stall opened at midnight.", "It sold seconds people had lost.", "The companions continue their journey."]],
+      [["courier", "Jun found one from last winter.", "It still smelled of cedar smoke.", "Jun found one from last winter. It still smelled of cedar smoke."], ["courier", "Jun found one from last winter.", "It still smelled of cedar smoke.", "The companions continue their journey."]],
+      [["letter", "The seller asked for a trade:", "GIVE IT TO SOMEONE WHO IS WAITING.", "The seller asked for a trade: GIVE IT TO SOMEONE WHO IS WAITING."], ["courier", "The seller asked for a trade:", "GIVE IT TO SOMEONE WHO IS WAITING.", "The companions continue their journey."]],
+      [["bridge", "Jun carried it beyond the market.", "A quiet porch light came on.", "Jun carried it beyond the market. A quiet porch light came on."], ["courier", "Jun carried it beyond the market.", "A quiet porch light came on.", "The companions continue their journey."]],
+      [["notes", "The second ticked once, then onward.", "The market packed up before dawn.", "The second ticked once, then onward. The market packed up before dawn."], ["courier", "The second ticked once, then onward.", "The market packed up before dawn.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "archive-of-rain-7", title: "Archive of Rain", subtitle: "07 / The Weather Between Pages", sky: "#2d4554", ground: "#64808a", coat: "#dca47c",
+ pages: [
+      [["letter", "A book held a season between pages.", "Nell heard spring turning inside.", "A book held a season between pages. Nell heard spring turning inside."], ["courier", "A book held a season between pages.", "Nell heard spring turning inside.", "The companions continue their journey."]],
+      [["courier", "She opened it beside the window.", "A warm breeze crossed the stacks.", "She opened it beside the window. A warm breeze crossed the stacks."], ["courier", "She opened it beside the window.", "A warm breeze crossed the stacks.", "The companions continue their journey."]],
+      [["cloud", "Rain began only above one tree.", "Its roots reached under the archive.", "Rain began only above one tree. Its roots reached under the archive."], ["courier", "Rain began only above one tree.", "Its roots reached under the archive.", "The companions continue their journey."]],
+      [["bridge", "Nell watered the root in the cellar.", "A green leaf appeared upstairs.", "Nell watered the root in the cellar. A green leaf appeared upstairs."], ["courier", "Nell watered the root in the cellar.", "A green leaf appeared upstairs.", "The companions continue their journey."]],
+      [["notes", "The book closed without a sound.", "Spring stayed in the reading room.", "The book closed without a sound. Spring stayed in the reading room."], ["courier", "The book closed without a sound.", "Spring stayed in the reading room.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "paper-moon-divers-6", title: "Paper Moon Divers", subtitle: "06 / The Lanternfish Fold", sky: "#393a60", ground: "#6c7297", coat: "#e5a36d",
+ pages: [
+      [["bridge", "A lanternfish swam through the paper lake.", "Sora followed its folded light.", "A lanternfish swam through the paper lake. Sora followed its folded light."], ["courier", "A lanternfish swam through the paper lake.", "Sora followed its folded light.", "The companions continue their journey."]],
+      [["courier", "It led her beneath the dock.", "A tiny moon rested in the reeds.", "It led her beneath the dock. A tiny moon rested in the reeds."], ["courier", "It led her beneath the dock.", "A tiny moon rested in the reeds.", "The companions continue their journey."]],
+      [["letter", "The fish carried a note:", "PLEASE SHOW ME THE OPEN WATER.", "The fish carried a note: PLEASE SHOW ME THE OPEN WATER."], ["courier", "The fish carried a note:", "PLEASE SHOW ME THE OPEN WATER.", "The companions continue their journey."]],
+      [["house", "Sora unfolded the lake’s edge.", "The fish rose into the night sky.", "Sora unfolded the lake’s edge. The fish rose into the night sky."], ["courier", "Sora unfolded the lake’s edge.", "The fish rose into the night sky.", "The companions continue their journey."]],
+      [["notes", "One bright scale stayed behind.", "The paper lake kept its shimmer.", "One bright scale stayed behind. The paper lake kept its shimmer."], ["courier", "One bright scale stayed behind.", "The paper lake kept its shimmer.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "night-garden-radio-7", title: "Night Garden Radio", subtitle: "07 / The Greenhouse Guest", sky: "#29443f", ground: "#67846d", coat: "#d78f68",
+ pages: [
+      [["garden", "A chair appeared in the greenhouse.", "Mina found dew on its seat.", "A chair appeared in the greenhouse. Mina found dew on its seat."], ["courier", "A chair appeared in the greenhouse.", "Mina found dew on its seat.", "The companions continue their journey."]],
+      [["courier", "The midnight gardener set two cups.", "A flower leaned toward the empty one.", "The midnight gardener set two cups. A flower leaned toward the empty one."], ["courier", "The midnight gardener set two cups.", "A flower leaned toward the empty one.", "The companions continue their journey."]],
+      [["letter", "A label named the guest:", "THE MORNING THAT NEVER CAME.", "A label named the guest: THE MORNING THAT NEVER CAME."], ["courier", "A label named the guest:", "THE MORNING THAT NEVER CAME.", "The companions continue their journey."]],
+      [["bridge", "They opened the blinds together.", "Sunlight crossed the greenhouse floor.", "They opened the blinds together. Sunlight crossed the greenhouse floor."], ["courier", "They opened the blinds together.", "Sunlight crossed the greenhouse floor.", "The companions continue their journey."]],
+      [["notes", "One cup warmed in the light.", "The garden listened to daytime.", "One cup warmed in the light. The garden listened to daytime."], ["courier", "One cup warmed in the light.", "The garden listened to daytime.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "brassbird-express-7", title: "Brassbird Express", subtitle: "07 / The Platform of Feathers", sky: "#47404a", ground: "#887166", coat: "#dba761",
+ pages: [
+      [["house", "Feathers covered the empty platform.", "The brassbird would not leave.", "Feathers covered the empty platform. The brassbird would not leave."], ["courier", "Feathers covered the empty platform.", "The brassbird would not leave.", "The companions continue their journey."]],
+      [["courier", "Tavi followed a feather trail.", "It ended at an old signal box.", "Tavi followed a feather trail. It ended at an old signal box."], ["courier", "Tavi followed a feather trail.", "It ended at an old signal box.", "The companions continue their journey."]],
+      [["letter", "A switch was labeled:", "NEXT TRAIN: THE ONE YOU MISSED.", "A switch was labeled: NEXT TRAIN: THE ONE YOU MISSED."], ["courier", "A switch was labeled:", "NEXT TRAIN: THE ONE YOU MISSED.", "The companions continue their journey."]],
+      [["bridge", "Tavi pulled it with care.", "A familiar train rolled from the fog.", "Tavi pulled it with care. A familiar train rolled from the fog."], ["courier", "Tavi pulled it with care.", "A familiar train rolled from the fog.", "The companions continue their journey."]],
+      [["notes", "The platform cleared at sunrise.", "One feather stayed in Tavi’s pocket.", "The platform cleared at sunrise. One feather stayed in Tavi’s pocket."], ["courier", "The platform cleared at sunrise.", "One feather stayed in Tavi’s pocket.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "salt-lantern-theater-7", title: "Salt Lantern Theater", subtitle: "07 / The Sea’s Encore", sky: "#33464f", ground: "#66818a", coat: "#df9a6b",
+ pages: [
+      [["house", "The curtain rose on an empty stage.", "Waves moved in the painted backdrop.", "The curtain rose on an empty stage. Waves moved in the painted backdrop."], ["courier", "The curtain rose on an empty stage.", "Waves moved in the painted backdrop.", "The companions continue their journey."]],
+      [["courier", "Luz carried the lantern center stage.", "The balcony filled with salt light.", "Luz carried the lantern center stage. The balcony filled with salt light."], ["courier", "Luz carried the lantern center stage.", "The balcony filled with salt light.", "The companions continue their journey."]],
+      [["letter", "A script lay beneath the boards:", "LET THE SEA CHOOSE THE ENDING.", "A script lay beneath the boards: LET THE SEA CHOOSE THE ENDING."], ["courier", "A script lay beneath the boards:", "LET THE SEA CHOOSE THE ENDING.", "The companions continue their journey."]],
+      [["bridge", "The tide wrote a line in foam.", "The actors followed it together.", "The tide wrote a line in foam. The actors followed it together."], ["courier", "The tide wrote a line in foam.", "The actors followed it together.", "The companions continue their journey."]],
+      [["notes", "The curtain fell at first light.", "The sea clapped once against the wall.", "The curtain fell at first light. The sea clapped once against the wall."], ["courier", "The curtain fell at first light.", "The sea clapped once against the wall.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "clockwork-orchard-2", title: "Clockwork Orchard", subtitle: "02 / The Brass Seed", sky: "#494044", ground: "#7c7166", coat: "#d89c68",
+ pages: [
+      [["garden", "The brass seed began to turn.", "Niko heard it ticking underground.", "The brass seed began to turn. Niko heard it ticking underground."], ["courier", "The brass seed began to turn.", "Niko heard it ticking underground.", "The companions continue their journey."]],
+      [["courier", "The orchard keeper brought a spade.", "The soil was warm around the gears.", "The orchard keeper brought a spade. The soil was warm around the gears."], ["courier", "The orchard keeper brought a spade.", "The soil was warm around the gears.", "The companions continue their journey."]],
+      [["letter", "A label read:", "PLANT BESIDE SOMETHING LIVING.", "A label read: PLANT BESIDE SOMETHING LIVING."], ["courier", "A label read:", "PLANT BESIDE SOMETHING LIVING.", "The companions continue their journey."]],
+      [["bridge", "Niko chose the oldest apple tree.", "Its roots made room for the seed.", "Niko chose the oldest apple tree. Its roots made room for the seed."], ["courier", "Niko chose the oldest apple tree.", "Its roots made room for the seed.", "The companions continue their journey."]],
+      [["notes", "A metal leaf opened at dusk.", "The tree kept time with the stars.", "A metal leaf opened at dusk. The tree kept time with the stars."], ["courier", "A metal leaf opened at dusk.", "The tree kept time with the stars.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "bluebell-apartment-2", title: "Bluebell Apartment", subtitle: "02 / The Mailbox in the Wall", sky: "#354354", ground: "#718496", coat: "#d9a27b",
+ pages: [
+      [["house", "A mailbox appeared inside the wall.", "It had a bluebell for a flag.", "A mailbox appeared inside the wall. It had a bluebell for a flag."], ["courier", "A mailbox appeared inside the wall.", "It had a bluebell for a flag.", "The companions continue their journey."]],
+      [["courier", "Inez found a letter already waiting.", "The handwriting matched her own.", "Inez found a letter already waiting. The handwriting matched her own."], ["courier", "Inez found a letter already waiting.", "The handwriting matched her own.", "The companions continue their journey."]],
+      [["letter", "It said:", "WELCOME HOME, WHENEVER YOU ARRIVE.", "It said: WELCOME HOME, WHENEVER YOU ARRIVE."], ["courier", "It said:", "WELCOME HOME, WHENEVER YOU ARRIVE.", "The companions continue their journey."]],
+      [["bridge", "Inez left a reply inside.", "The mailbox clicked softly shut.", "Inez left a reply inside. The mailbox clicked softly shut."], ["courier", "Inez left a reply inside.", "The mailbox clicked softly shut.", "The companions continue their journey."]],
+      [["notes", "Bluebells grew by the laundry door.", "The wall kept its little mailbox.", "Bluebells grew by the laundry door. The wall kept its little mailbox."], ["courier", "Bluebells grew by the laundry door.", "The wall kept its little mailbox.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "lanterns-of-the-last-stop-2", title: "Lanterns of the Last Stop", subtitle: "02 / The Unscheduled Train", sky: "#293d4b", ground: "#66818a", coat: "#dda26b",
+ pages: [
+      [["house", "A train arrived without a timetable.", "The station keeper recognized its glow.", "A train arrived without a timetable. The station keeper recognized its glow."], ["courier", "A train arrived without a timetable.", "The station keeper recognized its glow.", "The companions continue their journey."]],
+      [["courier", "Omi checked the broken watch.", "Its hands pointed toward the platform.", "Omi checked the broken watch. Its hands pointed toward the platform."], ["courier", "Omi checked the broken watch.", "Its hands pointed toward the platform.", "The companions continue their journey."]],
+      [["letter", "A ticket read:", "ONE RIDE, NO NEED TO KNOW WHERE.", "A ticket read: ONE RIDE, NO NEED TO KNOW WHERE."], ["courier", "A ticket read:", "ONE RIDE, NO NEED TO KNOW WHERE.", "The companions continue their journey."]],
+      [["bridge", "The keeper handed Omi a lantern.", "The carriage doors opened by themselves.", "The keeper handed Omi a lantern. The carriage doors opened by themselves."], ["courier", "The keeper handed Omi a lantern.", "The carriage doors opened by themselves.", "The companions continue their journey."]],
+      [["notes", "Omi stepped aboard at dawn.", "The station kept the train’s light.", "Omi stepped aboard at dawn. The station kept the train’s light."], ["courier", "Omi stepped aboard at dawn.", "The station kept the train’s light.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-sleeping-sea-2", title: "The Sleeping Sea", subtitle: "02 / The Lighthouse Below", sky: "#283b4b", ground: "#536b77", coat: "#d48b69",
+ pages: [
+      [["bridge", "The upside-down lighthouse blinked.", "Sena dove beneath the still waves.", "The upside-down lighthouse blinked. Sena dove beneath the still waves."], ["courier", "The upside-down lighthouse blinked.", "Sena dove beneath the still waves.", "The companions continue their journey."]],
+      [["courier", "A stairway descended into the sea.", "Her reflection climbed ahead.", "A stairway descended into the sea. Her reflection climbed ahead."], ["courier", "A stairway descended into the sea.", "Her reflection climbed ahead.", "The companions continue their journey."]],
+      [["letter", "A keeper’s note said:", "WAKE ONLY THE LIGHT, NOT THE WATER.", "A keeper’s note said: WAKE ONLY THE LIGHT, NOT THE WATER."], ["courier", "A keeper’s note said:", "WAKE ONLY THE LIGHT, NOT THE WATER.", "The companions continue their journey."]],
+      [["house", "Sena turned the lantern gently.", "The beam traveled along the seabed.", "Sena turned the lantern gently. The beam traveled along the seabed."], ["courier", "Sena turned the lantern gently.", "The beam traveled along the seabed.", "The companions continue their journey."]],
+      [["notes", "The waves began to breathe again.", "The lighthouse stayed below.", "The waves began to breathe again. The lighthouse stayed below."], ["courier", "The waves began to breathe again.", "The lighthouse stayed below.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "ghostlight-tailors-2", title: "Ghostlight Tailors", subtitle: "02 / The Sleeve That Waved", sky: "#44374b", ground: "#78647b", coat: "#d99a70",
+ pages: [
+      [["house", "The empty coat waved from its hook.", "Paz found a note in the sleeve.", "The empty coat waved from its hook. Paz found a note in the sleeve."], ["courier", "The empty coat waved from its hook.", "Paz found a note in the sleeve.", "The companions continue their journey."]],
+      [["courier", "The train had reached its last stop.", "No passenger remembered the owner.", "The train had reached its last stop. No passenger remembered the owner."], ["courier", "The train had reached its last stop.", "No passenger remembered the owner.", "The companions continue their journey."]],
+      [["letter", "The note was stitched in silver:", "I LEFT MY NAME IN THE LINING.", "The note was stitched in silver: I LEFT MY NAME IN THE LINING."], ["courier", "The note was stitched in silver:", "I LEFT MY NAME IN THE LINING.", "The companions continue their journey."]],
+      [["bridge", "Paz opened every seam carefully.", "A name unfolded like a ribbon.", "Paz opened every seam carefully. A name unfolded like a ribbon."], ["courier", "Paz opened every seam carefully.", "A name unfolded like a ribbon.", "The companions continue their journey."]],
+      [["notes", "The coat rested on the platform.", "Its shadow boarded the morning train.", "The coat rested on the platform. Its shadow boarded the morning train."], ["courier", "The coat rested on the platform.", "Its shadow boarded the morning train.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "tiny-volcano-library-2", title: "Tiny Volcano Library", subtitle: "02 / The Cooled Chapter", sky: "#4b3534", ground: "#876455", coat: "#e2a267",
+ pages: [
+      [["house", "A book smoldered on the return shelf.", "The librarian wore fireproof mittens.", "A book smoldered on the return shelf. The librarian wore fireproof mittens."], ["courier", "A book smoldered on the return shelf.", "The librarian wore fireproof mittens.", "The companions continue their journey."]],
+      [["courier", "Tavi opened it with a stone bookmark.", "The pages were warm, not burning.", "Tavi opened it with a stone bookmark. The pages were warm, not burning."], ["courier", "Tavi opened it with a stone bookmark.", "The pages were warm, not burning.", "The companions continue their journey."]],
+      [["letter", "A note asked:", "CAN A STORY COOL WITHOUT ENDING?", "A note asked: CAN A STORY COOL WITHOUT ENDING?"], ["courier", "A note asked:", "CAN A STORY COOL WITHOUT ENDING?", "The companions continue their journey."]],
+      [["bridge", "Tavi read beside the crater rim.", "The sparks settled into ash.", "Tavi read beside the crater rim. The sparks settled into ash."], ["courier", "Tavi read beside the crater rim.", "The sparks settled into ash.", "The companions continue their journey."]],
+      [["notes", "The book was safe to shelve.", "Its last page stayed warm.", "The book was safe to shelve. Its last page stayed warm."], ["courier", "The book was safe to shelve.", "Its last page stayed warm.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "cloudberry-night-school", title: "Cloudberry Night School", subtitle: "01 / The Class of Unfinished Things", sky: "#374256", ground: "#6f8291", coat: "#dfa767",
+ pages: [
+      [["house", "The night school opened at moonrise.", "Its pupils brought unfinished things.", "The night school opened at moonrise. Its pupils brought unfinished things."], ["courier", "The night school opened at moonrise.", "Its pupils brought unfinished things.", "The companions continue their journey."]],
+      [["courier", "Rumi brought a half-written letter.", "The teacher brought a missing comma.", "Rumi brought a half-written letter. The teacher brought a missing comma."], ["courier", "Rumi brought a half-written letter.", "The teacher brought a missing comma.", "The companions continue their journey."]],
+      [["letter", "The blackboard said:", "BEGIN WHERE YOU STOPPED.", "The blackboard said: BEGIN WHERE YOU STOPPED."], ["courier", "The blackboard said:", "BEGIN WHERE YOU STOPPED.", "The companions continue their journey."]],
+      [["bridge", "They worked by cloudberry lamps.", "Every page found a next line.", "They worked by cloudberry lamps. Every page found a next line."], ["courier", "They worked by cloudberry lamps.", "Every page found a next line.", "The companions continue their journey."]],
+      [["notes", "The bell rang at dawn.", "Nobody had to finish alone.", "The bell rang at dawn. Nobody had to finish alone."], ["courier", "The bell rang at dawn.", "Nobody had to finish alone.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "whale-song-bookshop", title: "Whale Song Bookshop", subtitle: "01 / The Shelf Below the Pier", sky: "#2d4354", ground: "#627d88", coat: "#d98e72",
+ pages: [
+      [["house", "A bookshop opened below the pier.", "Its shelves swayed with the tide.", "A bookshop opened below the pier. Its shelves swayed with the tide."], ["courier", "A bookshop opened below the pier.", "Its shelves swayed with the tide.", "The companions continue their journey."]],
+      [["courier", "Miko heard a whale singing.", "The books hummed in reply.", "Miko heard a whale singing. The books hummed in reply."], ["courier", "Miko heard a whale singing.", "The books hummed in reply.", "The companions continue their journey."]],
+      [["letter", "A sign read:", "TAKE A BOOK, LEAVE A VERSE.", "A sign read: TAKE A BOOK, LEAVE A VERSE."], ["courier", "A sign read:", "TAKE A BOOK, LEAVE A VERSE.", "The companions continue their journey."]],
+      [["bridge", "Miko wrote a line on the wall.", "The whale carried it offshore.", "Miko wrote a line on the wall. The whale carried it offshore."], ["courier", "Miko wrote a line on the wall.", "The whale carried it offshore.", "The companions continue their journey."]],
+      [["notes", "A new book arrived at dusk.", "Its title was Miko’s song.", "A new book arrived at dusk. Its title was Miko’s song."], ["courier", "A new book arrived at dusk.", "Its title was Miko’s song.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "the-last-greenhouse", title: "The Last Greenhouse", subtitle: "01 / Seeds for a Quiet Planet", sky: "#344839", ground: "#6a8166", coat: "#d9a06b",
+ pages: [
+      [["garden", "Only one greenhouse stayed warm.", "Outside, the snow covered the city.", "Only one greenhouse stayed warm. Outside, the snow covered the city."], ["courier", "Only one greenhouse stayed warm.", "Outside, the snow covered the city.", "The companions continue their journey."]],
+      [["courier", "Anya counted the seed jars.", "One label had no name.", "Anya counted the seed jars. One label had no name."], ["courier", "Anya counted the seed jars.", "One label had no name.", "The companions continue their journey."]],
+      [["letter", "A gardener’s note read:", "SAVE ONE FOR THE WILD.", "A gardener’s note read: SAVE ONE FOR THE WILD."], ["courier", "A gardener’s note read:", "SAVE ONE FOR THE WILD.", "The companions continue their journey."]],
+      [["bridge", "Anya opened the roof at sunrise.", "A bird carried one seed away.", "Anya opened the roof at sunrise. A bird carried one seed away."], ["courier", "Anya opened the roof at sunrise.", "A bird carried one seed away.", "The companions continue their journey."]],
+      [["notes", "The seed took root in the snow.", "A green point appeared beyond the glass.", "The seed took root in the snow. A green point appeared beyond the glass."], ["courier", "The seed took root in the snow.", "A green point appeared beyond the glass.", "The companions continue their journey."]],
+ ],
+ },
+  {
+ slug: "convergence-1", title: "Kitsune Convergence", subtitle: "01 / The Sky Arrives in Pieces", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["cloud", "At midnight, every sky split open.", "A different world showed through each seam.", "At midnight, every sky split open. A different world showed through each seam."], ["courier", "At midnight, every sky split open.", "A different world showed through each seam.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "Mara heard Calypso’s bell beneath the sea.", "Aya’s night bus stopped on the beach.", "Mara heard Calypso’s bell beneath the sea. Aya’s night bus stopped on the beach."], ["courier", "Mara heard Calypso’s bell beneath the sea.", "Aya’s night bus stopped on the beach.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "A paper dragon dropped a message:", "ALL ROUTES LEAD TO THE LAST STATION.", "A paper dragon dropped a message: ALL ROUTES LEAD TO THE LAST STATION."], ["courier", "A paper dragon dropped a message:", "ALL ROUTES LEAD TO THE LAST STATION.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Lanterns, ferries, and trains converged.", "The moon followed them down.", "Lanterns, ferries, and trains converged. The moon followed them down."], ["courier", "Lanterns, ferries, and trains converged.", "The moon followed them down.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "At the empty platform, every door opened.", "Something on the other side knocked.", "At the empty platform, every door opened. Something on the other side knocked."], ["courier", "At the empty platform, every door opened.", "Something on the other side knocked.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-2", title: "Kitsune Convergence", subtitle: "02 / The Map That Ate the Roads", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["letter", "Eli’s map began erasing the roads.", "Each blank spread toward the edge.", "Eli’s map began erasing the roads. Each blank spread toward the edge."], ["courier", "Eli’s map began erasing the roads.", "Each blank spread toward the edge.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "Jun pinned it with a market lantern.", "The paper shivered like a living thing.", "Jun pinned it with a market lantern. The paper shivered like a living thing."], ["courier", "Jun pinned it with a market lantern.", "The paper shivered like a living thing.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Sora folded a path through the lake.", "Mara’s tide carried it between worlds.", "Sora folded a path through the lake. Mara’s tide carried it between worlds."], ["courier", "Sora folded a path through the lake.", "Mara’s tide carried it between worlds.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["house", "The group found a station under the page.", "Every clock face showed no hands.", "The group found a station under the page. Every clock face showed no hands."], ["courier", "The group found a station under the page.", "Every clock face showed no hands.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "The doors opened onto the same dark.", "A bell rang from inside the map.", "The doors opened onto the same dark. A bell rang from inside the map."], ["courier", "The doors opened onto the same dark.", "A bell rang from inside the map.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-3", title: "Kitsune Convergence", subtitle: "03 / The Bell Between Worlds", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["house", "Rook found the bell in the station.", "Its bronze was colder than the dark.", "Rook found the bell in the station. Its bronze was colder than the dark."], ["courier", "Rook found the bell in the station.", "Its bronze was colder than the dark.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "The brassbird circled overhead.", "The postcats held their lanterns high.", "The brassbird circled overhead. The postcats held their lanterns high."], ["courier", "The brassbird circled overhead.", "The postcats held their lanterns high.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "The bellmaker’s mark read:", "RING ONLY WHEN EVERYONE IS READY.", "The bellmaker’s mark read: RING ONLY WHEN EVERYONE IS READY."], ["courier", "The bellmaker’s mark read:", "RING ONLY WHEN EVERYONE IS READY.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Mara heard the drowned choir approach.", "The night school students joined hands.", "Mara heard the drowned choir approach. The night school students joined hands."], ["courier", "Mara heard the drowned choir approach.", "The night school students joined hands.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "The bell rang without a clapper.", "Every world answered at once.", "The bell rang without a clapper. Every world answered at once."], ["courier", "The bell rang without a clapper.", "Every world answered at once.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-4", title: "Kitsune Convergence", subtitle: "04 / The Tide of Lost Things", sky: "#202338", ground: "#574558", coat: "#df7868",
+ pages: [
+      [["cloud", "A black tide spilled through the station.", "Lost letters and shadows rode its waves.", "A black tide spilled through the station. Lost letters and shadows rode its waves."], ["courier", "A black tide spilled through the station.", "Lost letters and shadows rode its waves.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "Nell bottled a drop of the flood.", "The archive jar began to scream.", "Nell bottled a drop of the flood. The archive jar began to scream."], ["courier", "Nell bottled a drop of the flood.", "The archive jar began to scream.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["house", "Inez opened the hidden apartment door.", "Beyond it, the greenhouse was burning.", "Inez opened the hidden apartment door. Beyond it, the greenhouse was burning."], ["courier", "Inez opened the hidden apartment door.", "Beyond it, the greenhouse was burning.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Toma ferried the others across the hall.", "The sleeping sea rose beneath their feet.", "Toma ferried the others across the hall. The sleeping sea rose beneath their feet."], ["courier", "Toma ferried the others across the hall.", "The sleeping sea rose beneath their feet.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "The tide took the lantern map.", "The worlds began to drift apart.", "The tide took the lantern map. The worlds began to drift apart."], ["courier", "The tide took the lantern map.", "The worlds began to drift apart.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-5", title: "Kitsune Convergence", subtitle: "05 / The Last Greenhouse", sky: "#202338", ground: "#574558", coat: "#df7868",
+ pages: [
+      [["garden", "Anya opened the greenhouse roof.", "Rain, seawater, and moonlight poured in.", "Anya opened the greenhouse roof. Rain, seawater, and moonlight poured in."], ["courier", "Anya opened the greenhouse roof.", "Rain, seawater, and moonlight poured in.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "Mina tuned the radio to the flowers.", "Their signal reached every world.", "Mina tuned the radio to the flowers. Their signal reached every world."], ["courier", "Mina tuned the radio to the flowers.", "Their signal reached every world.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "A seed packet bore one instruction:", "PLANT WHERE ALL THE STORIES MEET.", "A seed packet bore one instruction: PLANT WHERE ALL THE STORIES MEET."], ["courier", "A seed packet bore one instruction:", "PLANT WHERE ALL THE STORIES MEET.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Niko planted the brass seed beside it.", "The roots crossed every broken road.", "Niko planted the brass seed beside it. The roots crossed every broken road."], ["courier", "Niko planted the brass seed beside it.", "The roots crossed every broken road.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "A new tree rose through the station.", "Its branches held the worlds together.", "A new tree rose through the station. Its branches held the worlds together."], ["courier", "A new tree rose through the station.", "Its branches held the worlds together.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-6", title: "Kitsune Convergence", subtitle: "06 / The Door at the Root", sky: "#202338", ground: "#574558", coat: "#df7868",
+ pages: [
+      [["house", "A door grew in the oldest root.", "The knocking came from inside it.", "A door grew in the oldest root. The knocking came from inside it."], ["courier", "A door grew in the oldest root.", "The knocking came from inside it.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "Paz stitched a name into the frame.", "The shadow on the other side stopped.", "Paz stitched a name into the frame. The shadow on the other side stopped."], ["courier", "Paz stitched a name into the frame.", "The shadow on the other side stopped.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "Mara heard her own voice say:", "OPEN, AND I WILL END THE SONG.", "Mara heard her own voice say: OPEN, AND I WILL END THE SONG."], ["courier", "Mara heard her own voice say:", "OPEN, AND I WILL END THE SONG.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Aya’s bus held the door in place.", "Every keeper took hold of the bell rope.", "Aya’s bus held the door in place. Every keeper took hold of the bell rope."], ["courier", "Aya’s bus held the door in place.", "Every keeper took hold of the bell rope.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "The door opened a single inch.", "A sea of stars watched them.", "The door opened a single inch. A sea of stars watched them."], ["courier", "The door opened a single inch.", "A sea of stars watched them.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-7", title: "Kitsune Convergence", subtitle: "07 / The Name Beneath the Song", sky: "#171322", ground: "#38253a", coat: "#e45a63",
+ pages: [
+      [["bridge", "The thing behind the door had no face.", "It wore every lost voice at once.", "The thing behind the door had no face. It wore every lost voice at once."], ["courier", "The thing behind the door had no face.", "It wore every lost voice at once.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "Mara recognized the first keeper’s song.", "The bell shook in Rook’s hands.", "Mara recognized the first keeper’s song. The bell shook in Rook’s hands."], ["courier", "Mara recognized the first keeper’s song.", "The bell shook in Rook’s hands.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "The archive revealed its true name:", "THE HUSH THAT SWALLOWS NAMES.", "The archive revealed its true name: THE HUSH THAT SWALLOWS NAMES."], ["courier", "The archive revealed its true name:", "THE HUSH THAT SWALLOWS NAMES.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["house", "It reached for every lantern.", "The garden tree bent but held.", "It reached for every lantern. The garden tree bent but held."], ["courier", "It reached for every lantern.", "The garden tree bent but held.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "The group spoke their own names aloud.", "The Hush learned it could be refused.", "The group spoke their own names aloud. The Hush learned it could be refused."], ["courier", "The group spoke their own names aloud.", "The Hush learned it could be refused.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-8", title: "Kitsune Convergence", subtitle: "08 / The Chorus of Many Shores", sky: "#171322", ground: "#38253a", coat: "#e45a63",
+ pages: [
+      [["cloud", "The Hush pulled the stars from the sky.", "The worlds went dark together.", "The Hush pulled the stars from the sky. The worlds went dark together."], ["courier", "The Hush pulled the stars from the sky.", "The worlds went dark together.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "The night school began one note.", "The whale bookshop sent it outward.", "The night school began one note. The whale bookshop sent it outward."], ["courier", "The night school began one note.", "The whale bookshop sent it outward.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Bells, radios, engines, and waves joined.", "No voice had to lead.", "Bells, radios, engines, and waves joined. No voice had to lead."], ["courier", "Bells, radios, engines, and waves joined.", "No voice had to lead.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "The Hush spoke in Mara’s voice:", "YOU CANNOT KEEP THEM ALL.", "The Hush spoke in Mara’s voice: YOU CANNOT KEEP THEM ALL."], ["courier", "The Hush spoke in Mara’s voice:", "YOU CANNOT KEEP THEM ALL.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "Mara answered with the unfinished verse.", "Every shore sang it back.", "Mara answered with the unfinished verse. Every shore sang it back."], ["courier", "Mara answered with the unfinished verse.", "Every shore sang it back.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-9", title: "Kitsune Convergence", subtitle: "09 / The Last Station Falls", sky: "#171322", ground: "#38253a", coat: "#e45a63",
+ pages: [
+      [["house", "The station split down its center.", "The root tree began to crack.", "The station split down its center. The root tree began to crack."], ["courier", "The station split down its center.", "The root tree began to crack.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "The ferries carried seeds outward.", "The trains took every lantern home.", "The ferries carried seeds outward. The trains took every lantern home."], ["courier", "The ferries carried seeds outward.", "The trains took every lantern home.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "Eli’s map showed one remaining road:", "THROUGH THE SONG, NOT THE DOOR.", "Eli’s map showed one remaining road: THROUGH THE SONG, NOT THE DOOR."], ["courier", "Eli’s map showed one remaining road:", "THROUGH THE SONG, NOT THE DOOR.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "Mara stepped into the bell’s echo.", "Her friends held the note around her.", "Mara stepped into the bell’s echo. Her friends held the note around her."], ["courier", "Mara stepped into the bell’s echo.", "Her friends held the note around her.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "The Hush followed her inside.", "The worlds vanished from view.", "The Hush followed her inside. The worlds vanished from view."], ["courier", "The Hush followed her inside.", "The worlds vanished from view.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-10", title: "Kitsune Convergence", subtitle: "10 / The First Morning", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["cloud", "Mara sang the first keeper’s warning.", "The song became a shore beneath her.", "Mara sang the first keeper’s warning. The song became a shore beneath her."], ["courier", "Mara sang the first keeper’s warning.", "The song became a shore beneath her.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["courier", "The Hush set down every stolen name.", "The drowned choir grew quiet.", "The Hush set down every stolen name. The drowned choir grew quiet."], ["courier", "The Hush set down every stolen name.", "The drowned choir grew quiet.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["letter", "The bellmaker’s final note read:", "A WAY HOME IS NOT A WAY BACK.", "The bellmaker’s final note read: A WAY HOME IS NOT A WAY BACK."], ["courier", "The bellmaker’s final note read:", "A WAY HOME IS NOT A WAY BACK.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["bridge", "The worlds found their own roads again.", "The station doors closed one by one.", "The worlds found their own roads again. The station doors closed one by one."], ["courier", "The worlds found their own roads again.", "The station doors closed one by one.", "The worlds collide as their heroes face the spreading darkness."]],
+      [["notes", "At dawn, every series woke at home.", "A tiny seed grew between the pages.", "At dawn, every series woke at home. A tiny seed grew between the pages."], ["courier", "At dawn, every series woke at home.", "A tiny seed grew between the pages.", "The worlds collide as their heroes face the spreading darkness."]],
+ ],
+ },
+  {
+ slug: "convergence-11", title: "Kitsune Convergence", subtitle: "11 / The Seed Between Pages", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["garden", "The seed sprouted between two books.", "Its roots crossed both covers.", "The seed sprouted between two books. Its roots crossed both covers."], ["courier", "The seed sprouted between two books.", "Its roots crossed both covers.", "The gathered heroes press onward together."]],
+      [["courier", "Anya brought a jar of soil.", "Niko heard gears turning below.", "Anya brought a jar of soil. Niko heard gears turning below."], ["courier", "Anya brought a jar of soil.", "Niko heard gears turning below.", "The gathered heroes press onward together."]],
+      [["letter", "A tiny leaf held one word:", "GROWING.", "A tiny leaf held one word: GROWING."], ["courier", "A tiny leaf held one word:", "GROWING.", "The gathered heroes press onward together."]],
+      [["bridge", "Mara heard the bell inside the roots.", "The Hush had left a piece behind.", "Mara heard the bell inside the roots. The Hush had left a piece behind."], ["courier", "Mara heard the bell inside the roots.", "The Hush had left a piece behind.", "The gathered heroes press onward together."]],
+      [["notes", "The tree leaned toward a blank page.", "Something began drawing there.", "The tree leaned toward a blank page. Something began drawing there."], ["courier", "The tree leaned toward a blank page.", "Something began drawing there.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-12", title: "Kitsune Convergence", subtitle: "12 / The Roads That Grew Back", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["letter", "Eli’s map redrew the erased roads.", "Every route ended at the tree.", "Eli’s map redrew the erased roads. Every route ended at the tree."], ["courier", "Eli’s map redrew the erased roads.", "Every route ended at the tree.", "The gathered heroes press onward together."]],
+      [["courier", "Toma ferried the others across.", "The river flowed between the pages.", "Toma ferried the others across. The river flowed between the pages."], ["courier", "Toma ferried the others across.", "The river flowed between the pages.", "The gathered heroes press onward together."]],
+      [["house", "Each world had a new door.", "None opened to the same place.", "Each world had a new door. None opened to the same place."], ["courier", "Each world had a new door.", "None opened to the same place.", "The gathered heroes press onward together."]],
+      [["bridge", "The friends marked their paths together.", "The lines kept moving.", "The friends marked their paths together. The lines kept moving."], ["courier", "The friends marked their paths together.", "The lines kept moving.", "The gathered heroes press onward together."]],
+      [["notes", "At dusk, one road vanished again.", "A lantern went out beyond it.", "At dusk, one road vanished again. A lantern went out beyond it."], ["courier", "At dusk, one road vanished again.", "A lantern went out beyond it.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-13", title: "Kitsune Convergence", subtitle: "13 / The Lantern with No Flame", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["house", "Miso found a lantern with no flame.", "It cast a shadow anyway.", "Miso found a lantern with no flame. It cast a shadow anyway."], ["courier", "Miso found a lantern with no flame.", "It cast a shadow anyway.", "The gathered heroes press onward together."]],
+      [["courier", "The shadow pointed toward Calypso.", "Mara refused to follow it alone.", "The shadow pointed toward Calypso. Mara refused to follow it alone."], ["courier", "The shadow pointed toward Calypso.", "Mara refused to follow it alone.", "The gathered heroes press onward together."]],
+      [["letter", "A note was tied around the handle:", "THE HUSH WAS ONLY THE DOOR.", "A note was tied around the handle: THE HUSH WAS ONLY THE DOOR."], ["courier", "A note was tied around the handle:", "THE HUSH WAS ONLY THE DOOR.", "The gathered heroes press onward together."]],
+      [["bridge", "The lantern shadow stretched upward.", "A seam opened in the sky.", "The lantern shadow stretched upward. A seam opened in the sky."], ["courier", "The lantern shadow stretched upward.", "A seam opened in the sky.", "The gathered heroes press onward together."]],
+      [["notes", "Beyond it, every star was missing.", "Something had kept the light.", "Beyond it, every star was missing. Something had kept the light."], ["courier", "Beyond it, every star was missing.", "Something had kept the light.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-14", title: "Kitsune Convergence", subtitle: "14 / The Starless Roof", sky: "#202338", ground: "#574558", coat: "#df7868",
+ pages: [
+      [["cloud", "The starless sky pressed low.", "Ari’s observatory lens cracked.", "The starless sky pressed low. Ari’s observatory lens cracked."], ["courier", "The starless sky pressed low.", "Ari’s observatory lens cracked.", "The gathered heroes press onward together."]],
+      [["courier", "The brassbird flew above the seam.", "Its metal feathers caught no light.", "The brassbird flew above the seam. Its metal feathers caught no light."], ["courier", "The brassbird flew above the seam.", "Its metal feathers caught no light.", "The gathered heroes press onward together."]],
+      [["letter", "Ari found a chart beneath the dome:", "THE STARS ARE UNDERNEATH.", "Ari found a chart beneath the dome: THE STARS ARE UNDERNEATH."], ["courier", "Ari found a chart beneath the dome:", "THE STARS ARE UNDERNEATH.", "The gathered heroes press onward together."]],
+      [["bridge", "Sora folded a path through the dark.", "The group climbed into the sky.", "Sora folded a path through the dark. The group climbed into the sky."], ["courier", "Sora folded a path through the dark.", "The group climbed into the sky.", "The gathered heroes press onward together."]],
+      [["notes", "A sea of stars stretched below them.", "One enormous shape moved.", "A sea of stars stretched below them. One enormous shape moved."], ["courier", "A sea of stars stretched below them.", "One enormous shape moved.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-15", title: "Kitsune Convergence", subtitle: "15 / The Cartographer Below", sky: "#202338", ground: "#574558", coat: "#df7868",
+ pages: [
+      [["bridge", "A figure drew maps on the star sea.", "Every line became a new world.", "A figure drew maps on the star sea. Every line became a new world."], ["courier", "A figure drew maps on the star sea.", "Every line became a new world.", "The gathered heroes press onward together."]],
+      [["courier", "Eli called out across the water.", "The cartographer erased their boat.", "Eli called out across the water. The cartographer erased their boat."], ["courier", "Eli called out across the water.", "The cartographer erased their boat.", "The gathered heroes press onward together."]],
+      [["letter", "A map fragment read:", "I DRAW WHAT THE HUSH FORGOT.", "A map fragment read: I DRAW WHAT THE HUSH FORGOT."], ["courier", "A map fragment read:", "I DRAW WHAT THE HUSH FORGOT.", "The gathered heroes press onward together."]],
+      [["house", "It wore no face, only blank paper.", "The night school asked its name.", "It wore no face, only blank paper. The night school asked its name."], ["courier", "It wore no face, only blank paper.", "The night school asked its name.", "The gathered heroes press onward together."]],
+      [["notes", "The figure wrote one answer:", "NOTHING THAT YOU CAN KEEP.", "The figure wrote one answer: NOTHING THAT YOU CAN KEEP."], ["courier", "The figure wrote one answer:", "NOTHING THAT YOU CAN KEEP.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-16", title: "Kitsune Convergence", subtitle: "16 / The Empty World", sky: "#202338", ground: "#574558", coat: "#df7868",
+ pages: [
+      [["house", "Ari followed a fading star.", "It led into an unfinished world.", "Ari followed a fading star. It led into an unfinished world."], ["courier", "Ari followed a fading star.", "It led into an unfinished world.", "The gathered heroes press onward together."]],
+      [["courier", "There were streets with no doors.", "The river had no water.", "There were streets with no doors. The river had no water."], ["courier", "There were streets with no doors.", "The river had no water.", "The gathered heroes press onward together."]],
+      [["letter", "The cartographer’s note said:", "THIS PLACE WAS NEVER CHOSEN.", "The cartographer’s note said: THIS PLACE WAS NEVER CHOSEN."], ["courier", "The cartographer’s note said:", "THIS PLACE WAS NEVER CHOSEN.", "The gathered heroes press onward together."]],
+      [["bridge", "The group planted the brass seed.", "A root found the blank ground.", "The group planted the brass seed. A root found the blank ground."], ["courier", "The group planted the brass seed.", "A root found the blank ground.", "The gathered heroes press onward together."]],
+      [["notes", "A single window appeared.", "Someone watched from inside.", "A single window appeared. Someone watched from inside."], ["courier", "A single window appeared.", "Someone watched from inside.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-17", title: "Kitsune Convergence", subtitle: "17 / The First Door Opens", sky: "#171322", ground: "#38253a", coat: "#e45a63",
+ pages: [
+      [["house", "The new window became a door.", "The blank world held its breath.", "The new window became a door. The blank world held its breath."], ["courier", "The new window became a door.", "The blank world held its breath.", "The gathered heroes press onward together."]],
+      [["courier", "Inez left a welcome note.", "The page trembled in her hands.", "Inez left a welcome note. The page trembled in her hands."], ["courier", "Inez left a welcome note.", "The page trembled in her hands.", "The gathered heroes press onward together."]],
+      [["letter", "The reply appeared from within:", "PLEASE DO NOT LEAVE ME EMPTY.", "The reply appeared from within: PLEASE DO NOT LEAVE ME EMPTY."], ["courier", "The reply appeared from within:", "PLEASE DO NOT LEAVE ME EMPTY.", "The gathered heroes press onward together."]],
+      [["bridge", "Every hero brought one small thing.", "A book, a seed, a song, a light.", "Every hero brought one small thing. A book, a seed, a song, a light."], ["courier", "Every hero brought one small thing.", "A book, a seed, a song, a light.", "The gathered heroes press onward together."]],
+      [["notes", "The empty world gained a horizon.", "The cartographer began to weep.", "The empty world gained a horizon. The cartographer began to weep."], ["courier", "The empty world gained a horizon.", "The cartographer began to weep.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-18", title: "Kitsune Convergence", subtitle: "18 / The World That Was Erased", sky: "#171322", ground: "#38253a", coat: "#e45a63",
+ pages: [
+      [["letter", "The cartographer remembered at last.", "This world had once been home.", "The cartographer remembered at last. This world had once been home."], ["courier", "The cartographer remembered at last.", "This world had once been home.", "The gathered heroes press onward together."]],
+      [["courier", "Its people had chosen to leave.", "The mapmaker drew them away.", "Its people had chosen to leave. The mapmaker drew them away."], ["courier", "Its people had chosen to leave.", "The mapmaker drew them away.", "The gathered heroes press onward together."]],
+      [["house", "The Hush came when no one remained.", "It swallowed the names, not the place.", "The Hush came when no one remained. It swallowed the names, not the place."], ["courier", "The Hush came when no one remained.", "It swallowed the names, not the place.", "The gathered heroes press onward together."]],
+      [["bridge", "Mara offered the unfinished verse.", "The group sang without summoning anyone.", "Mara offered the unfinished verse. The group sang without summoning anyone."], ["courier", "Mara offered the unfinished verse.", "The group sang without summoning anyone.", "The gathered heroes press onward together."]],
+      [["notes", "The world kept the song for itself.", "The door stayed open.", "The world kept the song for itself. The door stayed open."], ["courier", "The world kept the song for itself.", "The door stayed open.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-19", title: "Kitsune Convergence", subtitle: "19 / The Return of the Hush", sky: "#171322", ground: "#38253a", coat: "#e45a63",
+ pages: [
+      [["cloud", "A shadow crossed the new horizon.", "Every lantern dimmed at once.", "A shadow crossed the new horizon. Every lantern dimmed at once."], ["courier", "A shadow crossed the new horizon.", "Every lantern dimmed at once.", "The gathered heroes press onward together."]],
+      [["courier", "The Hush returned without a voice.", "The blank world began to fade.", "The Hush returned without a voice. The blank world began to fade."], ["courier", "The Hush returned without a voice.", "The blank world began to fade.", "The gathered heroes press onward together."]],
+      [["letter", "The cartographer wrote in haste:", "IT CAN ERASE WHAT IS NOT NAMED.", "The cartographer wrote in haste: IT CAN ERASE WHAT IS NOT NAMED."], ["courier", "The cartographer wrote in haste:", "IT CAN ERASE WHAT IS NOT NAMED.", "The gathered heroes press onward together."]],
+      [["bridge", "Everyone spoke the world’s new name.", "The roots held the door wide.", "Everyone spoke the world’s new name. The roots held the door wide."], ["courier", "Everyone spoke the world’s new name.", "The roots held the door wide.", "The gathered heroes press onward together."]],
+      [["notes", "The Hush recoiled from the sound.", "It turned toward the tree.", "The Hush recoiled from the sound. It turned toward the tree."], ["courier", "The Hush recoiled from the sound.", "It turned toward the tree.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-20", title: "Kitsune Convergence", subtitle: "20 / The Roots of Every Story", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["garden", "The tree’s roots reached every world.", "Each carried a different memory.", "The tree’s roots reached every world. Each carried a different memory."], ["courier", "The tree’s roots reached every world.", "Each carried a different memory.", "The gathered heroes press onward together."]],
+      [["courier", "Mara rang the bell beneath the soil.", "The roots answered in harmony.", "Mara rang the bell beneath the soil. The roots answered in harmony."], ["courier", "Mara rang the bell beneath the soil.", "The roots answered in harmony.", "The gathered heroes press onward together."]],
+      [["letter", "The new world chose its own name:", "AFTERLIGHT.", "The new world chose its own name: AFTERLIGHT."], ["courier", "The new world chose its own name:", "AFTERLIGHT.", "The gathered heroes press onward together."]],
+      [["bridge", "The Hush stepped through the open door.", "Every hero held one root.", "The Hush stepped through the open door. Every hero held one root."], ["courier", "The Hush stepped through the open door.", "Every hero held one root.", "The gathered heroes press onward together."]],
+      [["notes", "Afterlight’s first dawn arrived.", "The shadow stayed at the edge.", "Afterlight’s first dawn arrived. The shadow stayed at the edge."], ["courier", "Afterlight’s first dawn arrived.", "The shadow stayed at the edge.", "The gathered heroes press onward together."]],
+ ],
+ },
+  {
+ slug: "convergence-blackwood-1", title: "Kitsune Convergence", subtitle: "21 / The Blackwood Stair",
+ sky: "#29283f", ground: "#625071", coat: "#cc9cbd",
+ pages: [
+  [["house", "A stair appeared in Blackwood’s east wing.", "It descended beneath the map room.", "A dark staircase spirals beneath a gothic school."], ["courier", "Sasha found a lantern at the landing.", "Its light showed a station sign.", "Sasha holds a lantern in a shadowy stairwell."]],
+  [["letter", "The sign read: AFTERLIGHT TERMINAL.", "Velvette recognized the handwriting.", "A brass sign hangs above an old station door."], ["bridge", "The stairs crossed a world seam.", "A familiar paper tree grew below.", "A staircase bridges a school and a glowing tree."]],
+  [["courier", "Mara met them at the roots.", "The Hush had followed the map.", "Mara greets Sasha and Velvette at the station."], ["house", "Behind them, the Blackwood door shut.", "Something knocked from the other side.", "A gothic doorway shakes under a heavy knock."]],
+  [["letter", "A note slid beneath the door:", "WE KNOW YOUR NAMES NOW.", "A paper note lies on the station floor."], ["bridge", "Sasha tied the door with bell rope.", "Velvette drew a ward in chalk.", "Sasha anchors a doorway as Velvette draws a sigil."]],
+  [["notes", "The stair vanished at first light.", "A black feather remained on the map.", "A single black feather rests on a campus map."], ["courier", "Velvette: That was a warning.", "Sasha: Then we answer together.", "Sasha and Velvette stand beside Mara at dawn."]]
+ ],
+ },
+  {
+ slug: "convergence-blackwood-2", title: "Kitsune Convergence", subtitle: "22 / The Bell in the Bell Tower",
+ sky: "#29283f", ground: "#625071", coat: "#cc9cbd",
+ pages: [
+  [["house", "Blackwood’s bell tower rang at midnight.", "No one had touched the rope.", "A gothic bell tower rings beneath a cloudy moon."], ["courier", "Sasha found the clapper missing.", "Velvette heard it beneath the floor.", "Sasha and Velvette search the tower stairs."]],
+  [["bridge", "The clapper rolled into Afterlight.", "The seed tree had grown around it.", "A brass bell clapper rests inside glowing roots."], ["letter", "Mara read the inscription:", "RING FOR THE DOOR THAT FOLLOWS.", "An inscription shines on the clapper."]],
+  [["courier", "They rang it once together.", "A seam split across the night.", "Three friends ring a bell as the sky opens."], ["cloud", "Through it came Blackwood’s shadow.", "It moved without the campus.", "A huge dark silhouette crosses the stars."]],
+  [["house", "The shadow reached for the seed tree.", "Blackwood’s windows lit one by one.", "A campus silhouette stretches toward a luminous tree."], ["bridge", "Velvette marked the threshold in chalk.", "Sasha held the bell rope fast.", "Velvette draws a ward while Sasha braces the rope."]],
+  [["notes", "The shadow stopped at the line.", "A voice said: LET US IN.", "Darkness halts before a glowing chalk ward."], ["courier", "Mara: It knows the way now.", "Sasha: Then we change the map.", "The trio studies a map beneath the bell tower."]]
+ ],
+ },
+  {
+ slug: "undertone-manga-1", title: "Undertone", subtitle: "01 / The Quiet Monitor", sky: "#28334c", ground: "#586d85", coat: "#d8809d",
+ pages: [
+      [["house", "Four sirens shared one monitor.", "Nobody heard the guide vocal.", "Four sirens shared one monitor. Nobody heard the guide vocal."], ["courier", "Four sirens shared one monitor.", "Nobody heard the guide vocal.", "The gathered cast moves the story forward."]],
+      [["courier", "Jiwon turned the speakers down.", "Nari heard a fifth heartbeat.", "Jiwon turned the speakers down. Nari heard a fifth heartbeat."], ["courier", "Jiwon turned the speakers down.", "Nari heard a fifth heartbeat.", "The gathered cast moves the story forward."]],
+      [["letter", "A lyric appeared on the soundboard:", "SING ONLY WHAT YOU MEAN.", "A lyric appeared on the soundboard: SING ONLY WHAT YOU MEAN."], ["courier", "A lyric appeared on the soundboard:", "SING ONLY WHAT YOU MEAN.", "The gathered cast moves the story forward."]],
+      [["bridge", "Miro held the note without glamour.", "Sol kept time with her hands.", "Miro held the note without glamour. Sol kept time with her hands."], ["courier", "Miro held the note without glamour.", "Sol kept time with her hands.", "The gathered cast moves the story forward."]],
+      [["notes", "The room stayed quiet afterward.", "The four voices were finally theirs.", "The room stayed quiet afterward. The four voices were finally theirs."], ["courier", "The room stayed quiet afterward.", "The four voices were finally theirs.", "The gathered cast moves the story forward."]],
+ ],
+ },
+  {
+ slug: "undertone-manga-2", title: "Undertone", subtitle: "02 / The Borrowed Harmony", sky: "#28334c", ground: "#586d85", coat: "#d8809d",
+ pages: [
+      [["notes", "A harmony followed them home.", "It came from an empty practice room.", "A harmony followed them home. It came from an empty practice room."], ["courier", "A harmony followed them home.", "It came from an empty practice room.", "The gathered cast moves the story forward."]],
+      [["courier", "Sol recorded the echo carefully.", "The waveform showed five voices.", "Sol recorded the echo carefully. The waveform showed five voices."], ["courier", "Sol recorded the echo carefully.", "The waveform showed five voices.", "The gathered cast moves the story forward."]],
+      [["letter", "A note in the booth read:", "RETURN THIS TO ITS OWNER.", "A note in the booth read: RETURN THIS TO ITS OWNER."], ["courier", "A note in the booth read:", "RETURN THIS TO ITS OWNER.", "The gathered cast moves the story forward."]],
+      [["bridge", "They traced it to an old demo tape.", "One voice had been cut from the group.", "They traced it to an old demo tape. One voice had been cut from the group."], ["courier", "They traced it to an old demo tape.", "One voice had been cut from the group.", "The gathered cast moves the story forward."]],
+      [["house", "The tape played in the dark.", "Someone whispered the missing lyric.", "The tape played in the dark. Someone whispered the missing lyric."], ["courier", "The tape played in the dark.", "Someone whispered the missing lyric.", "The gathered cast moves the story forward."]],
+ ],
+ },
+  {
+ slug: "undertone-manga-3", title: "Undertone", subtitle: "03 / The Fifth Mic", sky: "#28334c", ground: "#586d85", coat: "#d8809d",
+ pages: [
+      [["house", "A fifth microphone appeared onstage.", "No one had placed it there.", "A fifth microphone appeared onstage. No one had placed it there."], ["courier", "A fifth microphone appeared onstage.", "No one had placed it there.", "The gathered cast moves the story forward."]],
+      [["courier", "Nari heard a song inside it.", "Jiwon recognized the melody.", "Nari heard a song inside it. Jiwon recognized the melody."], ["courier", "Nari heard a song inside it.", "Jiwon recognized the melody.", "The gathered cast moves the story forward."]],
+      [["letter", "The label said:", "FOR THE VOICE WE LEFT BEHIND.", "The label said: FOR THE VOICE WE LEFT BEHIND."], ["courier", "The label said:", "FOR THE VOICE WE LEFT BEHIND.", "The gathered cast moves the story forward."]],
+      [["bridge", "They invited the soundcheck audience in.", "Nobody sang over the track.", "They invited the soundcheck audience in. Nobody sang over the track."], ["courier", "They invited the soundcheck audience in.", "Nobody sang over the track.", "The gathered cast moves the story forward."]],
+      [["notes", "The microphone went silent.", "A new harmony stayed with them.", "The microphone went silent. A new harmony stayed with them."], ["courier", "The microphone went silent.", "A new harmony stayed with them.", "The gathered cast moves the story forward."]],
+ ],
+ },
+  {
+ slug: "convergence-23", title: "Kitsune Convergence", subtitle: "23 / The Stage Between Worlds", sky: "#26364f", ground: "#61758b", coat: "#e8a36c",
+ pages: [
+      [["house", "The route opened behind a concert stage.", "Undertone’s monitors showed Afterlight.", "The route opened behind a concert stage. Undertone’s monitors showed Afterlight."], ["courier", "The route opened behind a concert stage.", "Undertone’s monitors showed Afterlight.", "The gathered cast moves the story forward."]],
+      [["courier", "Mara heard a familiar verse.", "The sirens held the note steady.", "Mara heard a familiar verse. The sirens held the note steady."], ["courier", "Mara heard a familiar verse.", "The sirens held the note steady.", "The gathered cast moves the story forward."]],
+      [["letter", "A message scrolled across the screen:", "THE HUSH IS FOLLOWING THE SONG.", "A message scrolled across the screen: THE HUSH IS FOLLOWING THE SONG."], ["courier", "A message scrolled across the screen:", "THE HUSH IS FOLLOWING THE SONG.", "The gathered cast moves the story forward."]],
+      [["bridge", "Sasha and Velvette stepped through the seam.", "The crowd’s light held the doorway.", "Sasha and Velvette stepped through the seam. The crowd’s light held the doorway."], ["courier", "Sasha and Velvette stepped through the seam.", "The crowd’s light held the doorway.", "The gathered cast moves the story forward."]],
+      [["notes", "For one chorus, every world aligned.", "Something answered from Blackwood.", "For one chorus, every world aligned. Something answered from Blackwood."], ["courier", "For one chorus, every world aligned.", "Something answered from Blackwood.", "The gathered cast moves the story forward."]],
+ ],
+ },
+  {
+ slug: "convergence-24", title: "Kitsune Convergence", subtitle: "24 / The Blackwood Refrain", sky: "#29283f", ground: "#625071", coat: "#cc9cbd",
+ pages: [
+      [["house", "Blackwood’s stair returned at midnight.", "This time it opened onto the stage.", "Blackwood’s stair returned at midnight. This time it opened onto the stage."], ["courier", "Blackwood’s stair returned at midnight.", "This time it opened onto the stage.", "The gathered cast moves the story forward."]],
+      [["courier", "Sasha carried the campus bell.", "Velvette brought the chalk ward.", "Sasha carried the campus bell. Velvette brought the chalk ward."], ["courier", "Sasha carried the campus bell.", "Velvette brought the chalk ward.", "The gathered cast moves the story forward."]],
+      [["letter", "Undertone’s lyric read:", "NAME THE THING THAT WANTS TO ENTER.", "Undertone’s lyric read: NAME THE THING THAT WANTS TO ENTER."], ["courier", "Undertone’s lyric read:", "NAME THE THING THAT WANTS TO ENTER.", "The gathered cast moves the story forward."]],
+      [["bridge", "The gathered heroes spoke as one.", "The Hush lost its borrowed voices.", "The gathered heroes spoke as one. The Hush lost its borrowed voices."], ["courier", "The gathered heroes spoke as one.", "The Hush lost its borrowed voices.", "The gathered cast moves the story forward."]],
+      [["notes", "The seam closed around the refrain.", "A new verse appeared on the map.", "The seam closed around the refrain. A new verse appeared on the map."], ["courier", "The seam closed around the refrain.", "A new verse appeared on the map.", "The gathered cast moves the story forward."]],
+ ],
+ },
+  {
+ slug: "afterlight-academy", title: "Afterlight Academy", subtitle: "01 / Homeroom for Lost Worlds", sky: "#354052", ground: "#647d84", coat: "#dca56f",
+ pages: [
+      [["house", "A school appeared beside the root tree.", "Its windows showed different skies.", "A school appeared beside the root tree. Its windows showed different skies."], ["courier", "A school appeared beside the root tree.", "Its windows showed different skies.", "The gathered cast moves the story forward."]],
+      [["courier", "Ari found a desk with no name.", "The bell rang under the floor.", "Ari found a desk with no name. The bell rang under the floor."], ["courier", "Ari found a desk with no name.", "The bell rang under the floor.", "The gathered cast moves the story forward."]],
+      [["letter", "The chalkboard read:", "BRING ONE THING FROM HOME.", "The chalkboard read: BRING ONE THING FROM HOME."], ["courier", "The chalkboard read:", "BRING ONE THING FROM HOME.", "The gathered cast moves the story forward."]],
+      [["bridge", "Students arrived by ferry, bus, and song.", "Each brought a small light.", "Students arrived by ferry, bus, and song. Each brought a small light."], ["courier", "Students arrived by ferry, bus, and song.", "Each brought a small light.", "The gathered cast moves the story forward."]],
+      [["notes", "The first lesson was listening.", "The empty desk filled with flowers.", "The first lesson was listening. The empty desk filled with flowers."], ["courier", "The first lesson was listening.", "The empty desk filled with flowers.", "The gathered cast moves the story forward."]],
+ ],
+ },
+  {
+ slug: "red-thread-detectives", title: "Red Thread Detectives", subtitle: "01 / The Case of the Borrowed Face", sky: "#4b3440", ground: "#846673", coat: "#dc925f",
+ pages: [
+      [["house", "A portrait changed its face overnight.", "Detective Yara saw the missing person.", "A portrait changed its face overnight. Detective Yara saw the missing person."], ["courier", "A portrait changed its face overnight.", "Detective Yara saw the missing person.", "The companions begin their journey."]],
+      [["courier", "Her partner tied red thread to the frame.", "It stretched toward the train station.", "Her partner tied red thread to the frame. It stretched toward the train station."], ["courier", "Her partner tied red thread to the frame.", "It stretched toward the train station.", "The companions begin their journey."]],
+      [["letter", "A clue was pinned to the sleeve:", "LOOK WHERE THE RAIN DOESN’T FALL.", "A clue was pinned to the sleeve: LOOK WHERE THE RAIN DOESN’T FALL."], ["courier", "A clue was pinned to the sleeve:", "LOOK WHERE THE RAIN DOESN’T FALL.", "The companions begin their journey."]],
+      [["bridge", "They found a dry footprint under the bridge.", "It ended at a locked flower shop.", "They found a dry footprint under the bridge. It ended at a locked flower shop."], ["courier", "They found a dry footprint under the bridge.", "It ended at a locked flower shop.", "The companions begin their journey."]],
+      [["notes", "The shop bell rang by itself.", "Someone inside knew their names.", "The shop bell rang by itself. Someone inside knew their names."], ["courier", "The shop bell rang by itself.", "Someone inside knew their names.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "sunken-signal", title: "Sunken Signal", subtitle: "01 / The Radio Beneath the Pier", sky: "#294451", ground: "#557987", coat: "#db9870",
+ pages: [
+      [["bridge", "A radio broadcast came from underwater.", "No boat could tune that low.", "A radio broadcast came from underwater. No boat could tune that low."], ["courier", "A radio broadcast came from underwater.", "No boat could tune that low.", "The companions begin their journey."]],
+      [["courier", "Tess lowered a microphone on a rope.", "A voice counted backward from seven.", "Tess lowered a microphone on a rope. A voice counted backward from seven."], ["courier", "Tess lowered a microphone on a rope.", "A voice counted backward from seven.", "The companions begin their journey."]],
+      [["letter", "The signal repeated one phrase:", "DO NOT LET THE LIGHTHOUSE ANSWER.", "The signal repeated one phrase: DO NOT LET THE LIGHTHOUSE ANSWER."], ["courier", "The signal repeated one phrase:", "DO NOT LET THE LIGHTHOUSE ANSWER.", "The companions begin their journey."]],
+      [["house", "The lighthouse blinked once.", "The harbor lamps went dark.", "The lighthouse blinked once. The harbor lamps went dark."], ["courier", "The lighthouse blinked once.", "The harbor lamps went dark.", "The companions begin their journey."]],
+      [["notes", "Tess recorded the silence after.", "It contained a second heartbeat.", "Tess recorded the silence after. It contained a second heartbeat."], ["courier", "Tess recorded the silence after.", "It contained a second heartbeat.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "museum-of-tomorrows", title: "Museum of Tomorrows", subtitle: "01 / The Day Not Taken", sky: "#473d50", ground: "#7e7184", coat: "#d6aa70",
+ pages: [
+      [["house", "The museum opened one day ahead.", "Every exhibit was still warm.", "The museum opened one day ahead. Every exhibit was still warm."], ["courier", "The museum opened one day ahead.", "Every exhibit was still warm.", "The companions begin their journey."]],
+      [["courier", "Rin found tomorrow’s raincoat.", "Its pockets held wet leaves.", "Rin found tomorrow’s raincoat. Its pockets held wet leaves."], ["courier", "Rin found tomorrow’s raincoat.", "Its pockets held wet leaves.", "The companions begin their journey."]],
+      [["letter", "The curator left a card:", "YOU MAY LOOK, NOT CHOOSE.", "The curator left a card: YOU MAY LOOK, NOT CHOOSE."], ["courier", "The curator left a card:", "YOU MAY LOOK, NOT CHOOSE.", "The companions begin their journey."]],
+      [["bridge", "Rin saw a familiar empty street.", "A clock had stopped at noon.", "Rin saw a familiar empty street. A clock had stopped at noon."], ["courier", "Rin saw a familiar empty street.", "A clock had stopped at noon.", "The companions begin their journey."]],
+      [["notes", "She left before the doors shut.", "Tomorrow’s ticket stayed blank.", "She left before the doors shut. Tomorrow’s ticket stayed blank."], ["courier", "She left before the doors shut.", "Tomorrow’s ticket stayed blank.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "cinder-snow", title: "Cinder Snow", subtitle: "01 / The Winter Furnace", sky: "#3c3438", ground: "#78666a", coat: "#e19b69",
+ pages: [
+      [["cloud", "Ash fell like snow in midsummer.", "The valley furnace burned blue.", "Ash fell like snow in midsummer. The valley furnace burned blue."], ["courier", "Ash fell like snow in midsummer.", "The valley furnace burned blue.", "The companions begin their journey."]],
+      [["courier", "Mina carried a bucket uphill.", "A coal glowed inside the ice.", "Mina carried a bucket uphill. A coal glowed inside the ice."], ["courier", "Mina carried a bucket uphill.", "A coal glowed inside the ice.", "The companions begin their journey."]],
+      [["letter", "The smelter’s note read:", "KEEP THE LAST WARMTH MOVING.", "The smelter’s note read: KEEP THE LAST WARMTH MOVING."], ["courier", "The smelter’s note read:", "KEEP THE LAST WARMTH MOVING.", "The companions begin their journey."]],
+      [["bridge", "Neighbors passed the coal hand to hand.", "Every window lit along the slope.", "Neighbors passed the coal hand to hand. Every window lit along the slope."], ["courier", "Neighbors passed the coal hand to hand.", "Every window lit along the slope.", "The companions begin their journey."]],
+      [["notes", "The furnace cooled by morning.", "The valley kept its gentle heat.", "The furnace cooled by morning. The valley kept its gentle heat."], ["courier", "The furnace cooled by morning.", "The valley kept its gentle heat.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "the-orbiting-teashop", title: "The Orbiting Teashop", subtitle: "01 / A Cup Above the Clouds", sky: "#343a58", ground: "#68758f", coat: "#ddb578",
+ pages: [
+      [["cloud", "A teashop circled above the clouds.", "It only stopped for unanswered questions.", "A teashop circled above the clouds. It only stopped for unanswered questions."], ["courier", "A teashop circled above the clouds.", "It only stopped for unanswered questions.", "The companions begin their journey."]],
+      [["courier", "Noa brought a chipped blue cup.", "The saucer floated beside her.", "Noa brought a chipped blue cup. The saucer floated beside her."], ["courier", "Noa brought a chipped blue cup.", "The saucer floated beside her.", "The companions begin their journey."]],
+      [["letter", "The menu offered one choice:", "TEA FOR THE THING YOU MISS.", "The menu offered one choice: TEA FOR THE THING YOU MISS."], ["courier", "The menu offered one choice:", "TEA FOR THE THING YOU MISS.", "The companions begin their journey."]],
+      [["bridge", "A cloud opened into a staircase.", "Noa heard a familiar kettle whistle.", "A cloud opened into a staircase. Noa heard a familiar kettle whistle."], ["courier", "A cloud opened into a staircase.", "Noa heard a familiar kettle whistle.", "The companions begin their journey."]],
+      [["notes", "The teashop continued its orbit.", "The cup carried one warm star.", "The teashop continued its orbit. The cup carried one warm star."], ["courier", "The teashop continued its orbit.", "The cup carried one warm star.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "mothglass", title: "Mothglass", subtitle: "01 / The Window Collector", sky: "#3b344b", ground: "#786d84", coat: "#d7a36d",
+ pages: [
+      [["house", "A moth tapped on every window.", "Each pane showed a different room.", "A moth tapped on every window. Each pane showed a different room."], ["courier", "A moth tapped on every window.", "Each pane showed a different room.", "The companions begin their journey."]],
+      [["courier", "Eli opened the smallest one.", "A moonlit library waited inside.", "Eli opened the smallest one. A moonlit library waited inside."], ["courier", "Eli opened the smallest one.", "A moonlit library waited inside.", "The companions begin their journey."]],
+      [["letter", "A label on the frame read:", "RETURN THE VIEW BY MORNING.", "A label on the frame read: RETURN THE VIEW BY MORNING."], ["courier", "A label on the frame read:", "RETURN THE VIEW BY MORNING.", "The companions begin their journey."]],
+      [["bridge", "Eli carried the window through town.", "The view changed with every step.", "Eli carried the window through town. The view changed with every step."], ["courier", "Eli carried the window through town.", "The view changed with every step.", "The companions begin their journey."]],
+      [["notes", "At dawn, the moth flew home.", "One star remained in the glass.", "At dawn, the moth flew home. One star remained in the glass."], ["courier", "At dawn, the moth flew home.", "One star remained in the glass.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "the-pocket-weather", title: "Pocket Weather", subtitle: "01 / Storm in a Teacup", sky: "#3b4350", ground: "#72818b", coat: "#d7aa70",
+ pages: [
+      [["cloud", "A storm formed in a teacup.", "Lio heard thunder in the cupboard.", "A storm formed in a teacup. Lio heard thunder in the cupboard."], ["courier", "A storm formed in a teacup.", "Lio heard thunder in the cupboard.", "The companions begin their journey."]],
+      [["courier", "She carried it out to the garden.", "A tiny lightning bolt stayed polite.", "She carried it out to the garden. A tiny lightning bolt stayed polite."], ["courier", "She carried it out to the garden.", "A tiny lightning bolt stayed polite.", "The companions begin their journey."]],
+      [["letter", "The cup’s handle had a message:", "PLEASE FIND MY MOUNTAIN.", "The cup’s handle had a message: PLEASE FIND MY MOUNTAIN."], ["courier", "The cup’s handle had a message:", "PLEASE FIND MY MOUNTAIN.", "The companions begin their journey."]],
+      [["bridge", "Lio followed the rain to the hills.", "The storm cloud fit between two peaks.", "Lio followed the rain to the hills. The storm cloud fit between two peaks."], ["courier", "Lio followed the rain to the hills.", "The storm cloud fit between two peaks.", "The companions begin their journey."]],
+      [["notes", "The cup dried in the sun.", "A rainbow curved around its rim.", "The cup dried in the sun. A rainbow curved around its rim."], ["courier", "The cup dried in the sun.", "A rainbow curved around its rim.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "bone-key-inn", title: "Bone Key Inn", subtitle: "01 / Room for the Unremembered", sky: "#3b3440", ground: "#76636b", coat: "#d8a06b",
+ pages: [
+      [["house", "The inn had a room with no number.", "The key was carved from bone.", "The inn had a room with no number. The key was carved from bone."], ["courier", "The inn had a room with no number.", "The key was carved from bone.", "The companions begin their journey."]],
+      [["courier", "Sana heard someone unpacking.", "No guest appeared in the ledger.", "Sana heard someone unpacking. No guest appeared in the ledger."], ["courier", "Sana heard someone unpacking.", "No guest appeared in the ledger.", "The companions begin their journey."]],
+      [["letter", "A note slipped under the door:", "I THINK I USED TO LIVE HERE.", "A note slipped under the door: I THINK I USED TO LIVE HERE."], ["courier", "A note slipped under the door:", "I THINK I USED TO LIVE HERE.", "The companions begin their journey."]],
+      [["bridge", "Sana found a photograph in the hall.", "The face had faded but the house remained.", "Sana found a photograph in the hall. The face had faded but the house remained."], ["courier", "Sana found a photograph in the hall.", "The face had faded but the house remained.", "The companions begin their journey."]],
+      [["notes", "The room gained a small brass number.", "Someone left flowers by the door.", "The room gained a small brass number. Someone left flowers by the door."], ["courier", "The room gained a small brass number.", "Someone left flowers by the door.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "choir-of-machines", title: "Choir of Machines", subtitle: "01 / The First Note", sky: "#303746", ground: "#66727a", coat: "#d6a267",
+ pages: [
+      [["house", "The factory stopped at midnight.", "One machine continued humming.", "The factory stopped at midnight. One machine continued humming."], ["courier", "The factory stopped at midnight.", "One machine continued humming.", "The companions begin their journey."]],
+      [["courier", "A mechanic leaned close to listen.", "The gears made a harmony.", "A mechanic leaned close to listen. The gears made a harmony."], ["courier", "A mechanic leaned close to listen.", "The gears made a harmony.", "The companions begin their journey."]],
+      [["letter", "A tag read:", "DO NOT REPAIR THE SONG.", "A tag read: DO NOT REPAIR THE SONG."], ["courier", "A tag read:", "DO NOT REPAIR THE SONG.", "The companions begin their journey."]],
+      [["bridge", "They tuned the old engines together.", "The whole building began to sing.", "They tuned the old engines together. The whole building began to sing."], ["courier", "They tuned the old engines together.", "The whole building began to sing.", "The companions begin their journey."]],
+      [["notes", "At dawn, the machines rested.", "The note stayed in the pipes.", "At dawn, the machines rested. The note stayed in the pipes."], ["courier", "At dawn, the machines rested.", "The note stayed in the pipes.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "the-last-paper-circus", title: "The Last Paper Circus", subtitle: "01 / The Folded Ring", sky: "#45384e", ground: "#7f687d", coat: "#e4a86d",
+ pages: [
+      [["house", "A circus tent folded itself away.", "One paper ring remained on the field.", "A circus tent folded itself away. One paper ring remained on the field."], ["courier", "A circus tent folded itself away.", "One paper ring remained on the field.", "The companions begin their journey."]],
+      [["courier", "Pia stepped inside the crease.", "The audience was made of ticket stubs.", "Pia stepped inside the crease. The audience was made of ticket stubs."], ["courier", "Pia stepped inside the crease.", "The audience was made of ticket stubs.", "The companions begin their journey."]],
+      [["letter", "The ringmaster’s card said:", "THE SHOW BEGINS WHEN YOU STAY.", "The ringmaster’s card said: THE SHOW BEGINS WHEN YOU STAY."], ["courier", "The ringmaster’s card said:", "THE SHOW BEGINS WHEN YOU STAY.", "The companions begin their journey."]],
+      [["bridge", "Pia unfolded a paper lion.", "It bowed and became a bridge.", "Pia unfolded a paper lion. It bowed and became a bridge."], ["courier", "Pia unfolded a paper lion.", "It bowed and became a bridge.", "The companions begin their journey."]],
+      [["notes", "The circus packed itself at dawn.", "Pia kept one red ticket.", "The circus packed itself at dawn. Pia kept one red ticket."], ["courier", "The circus packed itself at dawn.", "Pia kept one red ticket.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "honey-telephone", title: "Honey Telephone", subtitle: "01 / A Call from the Hive", sky: "#4c3f36", ground: "#88785f", coat: "#dfa760",
+ pages: [
+      [["garden", "The beehive rang like a telephone.", "Jun answered with a flower.", "The beehive rang like a telephone. Jun answered with a flower."], ["courier", "The beehive rang like a telephone.", "Jun answered with a flower.", "The companions begin their journey."]],
+      [["courier", "A voice asked for the old orchard.", "The bees had lost the route.", "A voice asked for the old orchard. The bees had lost the route."], ["courier", "A voice asked for the old orchard.", "The bees had lost the route.", "The companions begin their journey."]],
+      [["letter", "A petal carried directions:", "FOLLOW THE SCENT OF RAIN.", "A petal carried directions: FOLLOW THE SCENT OF RAIN."], ["courier", "A petal carried directions:", "FOLLOW THE SCENT OF RAIN.", "The companions begin their journey."]],
+      [["bridge", "Jun walked beside the buzzing swarm.", "The orchard gate opened by itself.", "Jun walked beside the buzzing swarm. The orchard gate opened by itself."], ["courier", "Jun walked beside the buzzing swarm.", "The orchard gate opened by itself.", "The companions begin their journey."]],
+      [["notes", "The bees left a drop of honey.", "It tasted faintly of summer.", "The bees left a drop of honey. It tasted faintly of summer."], ["courier", "The bees left a drop of honey.", "It tasted faintly of summer.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "the-blue-hour-clinic", title: "Blue Hour Clinic", subtitle: "01 / Waiting Room for Ghosts", sky: "#343b50", ground: "#69778d", coat: "#d7a071",
+ pages: [
+      [["house", "The clinic opened only at blue hour.", "The waiting room held no chairs.", "The clinic opened only at blue hour. The waiting room held no chairs."], ["courier", "The clinic opened only at blue hour.", "The waiting room held no chairs.", "The companions begin their journey."]],
+      [["courier", "Mara brought a paper lantern.", "A ghost checked in without a name.", "Mara brought a paper lantern. A ghost checked in without a name."], ["courier", "Mara brought a paper lantern.", "A ghost checked in without a name.", "The companions begin their journey."]],
+      [["letter", "The intake form asked:", "WHAT WOULD HELP YOU REST?", "The intake form asked: WHAT WOULD HELP YOU REST?"], ["courier", "The intake form asked:", "WHAT WOULD HELP YOU REST?", "The companions begin their journey."]],
+      [["bridge", "Mara listened until the clock struck.", "The ghost remembered a lullaby.", "Mara listened until the clock struck. The ghost remembered a lullaby."], ["courier", "Mara listened until the clock struck.", "The ghost remembered a lullaby.", "The companions begin their journey."]],
+      [["notes", "The clinic closed before sunrise.", "One chair appeared by the door.", "The clinic closed before sunrise. One chair appeared by the door."], ["courier", "The clinic closed before sunrise.", "One chair appeared by the door.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "riverstone-runners", title: "Riverstone Runners", subtitle: "01 / The Bridge That Moves", sky: "#35464b", ground: "#6d8177", coat: "#dc9d65",
+ pages: [
+      [["bridge", "The stone bridge shifted at dusk.", "A courier was stranded midstream.", "The stone bridge shifted at dusk. A courier was stranded midstream."], ["courier", "The stone bridge shifted at dusk.", "A courier was stranded midstream.", "The companions begin their journey."]],
+      [["courier", "Ivo ran the riverbank beside it.", "The stones moved to match his pace.", "Ivo ran the riverbank beside it. The stones moved to match his pace."], ["courier", "Ivo ran the riverbank beside it.", "The stones moved to match his pace.", "The companions begin their journey."]],
+      [["letter", "A mark on the railing said:", "CROSS WITH SOMEONE, NOT AGAINST IT.", "A mark on the railing said: CROSS WITH SOMEONE, NOT AGAINST IT."], ["courier", "A mark on the railing said:", "CROSS WITH SOMEONE, NOT AGAINST IT.", "The companions begin their journey."]],
+      [["house", "Ivo called the village to follow.", "The bridge settled under many feet.", "Ivo called the village to follow. The bridge settled under many feet."], ["courier", "Ivo called the village to follow.", "The bridge settled under many feet.", "The companions begin their journey."]],
+      [["notes", "By morning it had moved upstream.", "A new crossing waited there.", "By morning it had moved upstream. A new crossing waited there."], ["courier", "By morning it had moved upstream.", "A new crossing waited there.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "starling-post", title: "Starling Post", subtitle: "01 / The Message in the Murmuration", sky: "#39404e", ground: "#74818d", coat: "#d5a56f",
+ pages: [
+      [["cloud", "A flock wrote letters in the sky.", "Nell could not read the last line.", "A flock wrote letters in the sky. Nell could not read the last line."], ["courier", "A flock wrote letters in the sky.", "Nell could not read the last line.", "The companions begin their journey."]],
+      [["courier", "She climbed the old water tower.", "The starlings circled around her.", "She climbed the old water tower. The starlings circled around her."], ["courier", "She climbed the old water tower.", "The starlings circled around her.", "The companions begin their journey."]],
+      [["letter", "One bird dropped a tiny note:", "THE MESSAGE IS FOR EVERYONE.", "One bird dropped a tiny note: THE MESSAGE IS FOR EVERYONE."], ["courier", "One bird dropped a tiny note:", "THE MESSAGE IS FOR EVERYONE.", "The companions begin their journey."]],
+      [["bridge", "Nell read it aloud in the square.", "The flock rearranged into a heart.", "Nell read it aloud in the square. The flock rearranged into a heart."], ["courier", "Nell read it aloud in the square.", "The flock rearranged into a heart.", "The companions begin their journey."]],
+      [["notes", "The birds flew on at sunset.", "The message stayed overhead.", "The birds flew on at sunset. The message stayed overhead."], ["courier", "The birds flew on at sunset.", "The message stayed overhead.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "marble-moon-hotel", title: "Marble Moon Hotel", subtitle: "01 / The Guest in the Fountain", sky: "#424054", ground: "#777182", coat: "#d8a678",
+ pages: [
+      [["house", "A hotel stood inside the fountain.", "Its marble doors opened at midnight.", "A hotel stood inside the fountain. Its marble doors opened at midnight."], ["courier", "A hotel stood inside the fountain.", "Its marble doors opened at midnight.", "The companions begin their journey."]],
+      [["courier", "Remy checked in with a coin.", "The clerk handed back a moonbeam.", "Remy checked in with a coin. The clerk handed back a moonbeam."], ["courier", "Remy checked in with a coin.", "The clerk handed back a moonbeam.", "The companions begin their journey."]],
+      [["letter", "The room card read:", "PLEASE DO NOT WAKE THE LOBBY.", "The room card read: PLEASE DO NOT WAKE THE LOBBY."], ["courier", "The room card read:", "PLEASE DO NOT WAKE THE LOBBY.", "The companions begin their journey."]],
+      [["bridge", "A guest slept beneath the water.", "Remy tiptoed past the moonlit desk.", "A guest slept beneath the water. Remy tiptoed past the moonlit desk."], ["courier", "A guest slept beneath the water.", "Remy tiptoed past the moonlit desk.", "The companions begin their journey."]],
+      [["notes", "At checkout, the fountain was empty.", "One marble door stayed ajar.", "At checkout, the fountain was empty. One marble door stayed ajar."], ["courier", "At checkout, the fountain was empty.", "One marble door stayed ajar.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "electric-eel-orchestra", title: "Electric Eel Orchestra", subtitle: "01 / The Submerged Score", sky: "#293f4e", ground: "#547d82", coat: "#d79068",
+ pages: [
+      [["bridge", "A harbor cable played one note.", "The sound came from below the pier.", "A harbor cable played one note. The sound came from below the pier."], ["courier", "A harbor cable played one note.", "The sound came from below the pier.", "The companions begin their journey."]],
+      [["courier", "A diver found eels in formation.", "They flashed like sheet music.", "A diver found eels in formation. They flashed like sheet music."], ["courier", "A diver found eels in formation.", "They flashed like sheet music.", "The companions begin their journey."]],
+      [["letter", "The conductor’s baton was sea glass.", "A score was etched along its edge.", "The conductor’s baton was sea glass. A score was etched along its edge."], ["courier", "The conductor’s baton was sea glass.", "A score was etched along its edge.", "The companions begin their journey."]],
+      [["house", "They played for the sleeping harbor.", "Every buoy answered in time.", "They played for the sleeping harbor. Every buoy answered in time."], ["courier", "They played for the sleeping harbor.", "Every buoy answered in time.", "The companions begin their journey."]],
+      [["notes", "The orchestra vanished at dawn.", "The cable hummed a new melody.", "The orchestra vanished at dawn. The cable hummed a new melody."], ["courier", "The orchestra vanished at dawn.", "The cable hummed a new melody.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "the-memory-greenhouse", title: "The Memory Greenhouse", subtitle: "01 / The Seed of Yesterday", sky: "#38453b", ground: "#6d806b", coat: "#d89e6f",
+ pages: [
+      [["garden", "A greenhouse grew yesterday’s flowers.", "Each bloom held an old afternoon.", "A greenhouse grew yesterday’s flowers. Each bloom held an old afternoon."], ["courier", "A greenhouse grew yesterday’s flowers.", "Each bloom held an old afternoon.", "The companions begin their journey."]],
+      [["courier", "Ari found a seed in a cracked pot.", "It felt warm as a remembered hand.", "Ari found a seed in a cracked pot. It felt warm as a remembered hand."], ["courier", "Ari found a seed in a cracked pot.", "It felt warm as a remembered hand.", "The companions begin their journey."]],
+      [["letter", "The gardener’s note said:", "PLANT ONLY WHAT YOU CAN RELEASE.", "The gardener’s note said: PLANT ONLY WHAT YOU CAN RELEASE."], ["courier", "The gardener’s note said:", "PLANT ONLY WHAT YOU CAN RELEASE.", "The companions begin their journey."]],
+      [["bridge", "Ari planted it beyond the glass.", "The soil remembered the rain.", "Ari planted it beyond the glass. The soil remembered the rain."], ["courier", "Ari planted it beyond the glass.", "The soil remembered the rain.", "The companions begin their journey."]],
+      [["notes", "A new flower opened at dusk.", "Ari let the old afternoon go.", "A new flower opened at dusk. Ari let the old afternoon go."], ["courier", "A new flower opened at dusk.", "Ari let the old afternoon go.", "The companions begin their journey."]],
+ ],
+ },
+  {
+ slug: "midnight-mountain-rescue", title: "Midnight Mountain Rescue", subtitle: "01 / The Beacon in the Snow", sky: "#394452", ground: "#71808d", coat: "#d99b67",
+ pages: [
+      [["cloud", "A beacon blinked from the snowline.", "No rescue team was on duty.", "A beacon blinked from the snowline. No rescue team was on duty."], ["courier", "A beacon blinked from the snowline.", "No rescue team was on duty.", "The companions begin their journey."]],
+      [["courier", "Kai took the lantern uphill.", "Footprints appeared ahead of him.", "Kai took the lantern uphill. Footprints appeared ahead of him."], ["courier", "Kai took the lantern uphill.", "Footprints appeared ahead of him.", "The companions begin their journey."]],
+      [["letter", "A sign was half buried:", "THE LOST ARE LEADING YOU.", "A sign was half buried: THE LOST ARE LEADING YOU."], ["courier", "A sign was half buried:", "THE LOST ARE LEADING YOU.", "The companions begin their journey."]],
+      [["bridge", "Kai followed the tracks to a cave.", "A family of foxes sheltered inside.", "Kai followed the tracks to a cave. A family of foxes sheltered inside."], ["courier", "Kai followed the tracks to a cave.", "A family of foxes sheltered inside.", "The companions begin their journey."]],
+      [["notes", "They descended together at dawn.", "The beacon kept blinking warmly.", "They descended together at dawn. The beacon kept blinking warmly."], ["courier", "They descended together at dawn.", "The beacon kept blinking warmly.", "The companions begin their journey."]],
+ ],
+ },
 ];
 
 function scenery(w, h, story, scene, index) {
