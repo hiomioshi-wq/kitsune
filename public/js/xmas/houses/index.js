@@ -78,6 +78,10 @@ import beetles from "./beetles.js";
 import beetlesArt from "./beetles-art.js";
 import corals from "./corals.js";
 import coralsArt from "./corals-art.js";
+import lemurs from "./lemurs.js";
+import lemursArt from "./lemurs-art.js";
+import dragons from "./dragons.js";
+import dragonsArt from "./dragons-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -119,6 +123,8 @@ const PACKS = [
   [platypus, platypusArt, () => import("./platypus-game.js")],
   [beetles, beetlesArt, () => import("./beetles-game.js")],
   [corals, coralsArt, () => import("./corals-game.js")],
+  [lemurs, lemursArt, () => import("./lemurs-game.js")],
+  [dragons, dragonsArt, () => import("./dragons-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...expandPetRowPack(pack), loadGame }, art));
