@@ -86,6 +86,10 @@ import flamingos from "./flamingos.js";
 import flamingosArt from "./flamingos-art.js";
 import chameleons from "./chameleons.js";
 import chameleonsArt from "./chameleons-art.js";
+import puffins from "./puffins.js";
+import puffinsArt from "./puffins-art.js";
+import bunnies from "./bunnies.js";
+import bunniesArt from "./bunnies-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -131,6 +135,8 @@ const PACKS = [
   [dragons, dragonsArt, () => import("./dragons-game.js")],
   [flamingos, flamingosArt, () => import("./flamingos-game.js")],
   [chameleons, chameleonsArt, () => import("./chameleons-game.js")],
+  [puffins, puffinsArt, () => import("./puffins-game.js")],
+  [bunnies, bunniesArt, () => import("./bunnies-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...expandPetRowPack(pack), loadGame }, art));
