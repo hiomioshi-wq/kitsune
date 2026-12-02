@@ -70,6 +70,10 @@ import owls from "./owls.js";
 import owlsArt from "./owls-art.js";
 import axolotls from "./axolotls.js";
 import axolotlsArt from "./axolotls-art.js";
+import jellyfish from "./jellyfish.js";
+import jellyfishArt from "./jellyfish-art.js";
+import platypus from "./platypus.js";
+import platypusArt from "./platypus-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -107,6 +111,8 @@ const PACKS = [
   [savanna, savannaArt, () => import("./savanna-game.js")],
   [owls, owlsArt, () => import("./owls-game.js")],
   [axolotls, axolotlsArt, () => import("./axolotls-game.js")],
+  [jellyfish, jellyfishArt, () => import("./jellyfish-game.js")],
+  [platypus, platypusArt, () => import("./platypus-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...expandPetRowPack(pack), loadGame }, art));
