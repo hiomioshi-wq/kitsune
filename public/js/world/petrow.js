@@ -22,10 +22,10 @@ const HALL_DECOR = {
 };
 
 const CAT_MAP = {
-  cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry", deer: "furry", bears: "furry", sloths: "furry", otters: "furry", camelids: "furry", redpandas: "furry", savanna: "furry", platypus: "furry", lemurs: "furry", bunnies: "furry",
+  cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry", deer: "furry", bears: "furry", sloths: "furry", otters: "furry", camelids: "furry", redpandas: "furry", savanna: "furry", platypus: "furry", lemurs: "furry", bunnies: "furry", hedgehogs: "furry",
   reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic", sharks: "aquatic", sealions: "aquatic", seahorses: "aquatic", cetaceans: "aquatic", axolotls: "aquatic", jellyfish: "aquatic", corals: "aquatic",
   birdhouse: "avian", bats: "avian", raptors: "avian", peafowl: "avian", songbirds: "avian", owls: "avian", flamingos: "avian", puffins: "avian",
-  reptilehouse: "reptile", grotto: "reptile", glow: "reptile", beetles: "reptile", chameleons: "reptile",
+  reptilehouse: "reptile", grotto: "reptile", glow: "reptile", beetles: "reptile", chameleons: "reptile", frogs: "reptile",
   amber: "mythic", mythic: "mythic", unicorns: "mythic", dragons: "mythic",
 };
 
