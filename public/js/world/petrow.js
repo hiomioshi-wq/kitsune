@@ -23,8 +23,8 @@ const HALL_DECOR = {
 
 const CAT_MAP = {
   cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry", deer: "furry", bears: "furry", sloths: "furry", otters: "furry", camelids: "furry", redpandas: "furry", savanna: "furry",
-  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic", sharks: "aquatic", sealions: "aquatic", seahorses: "aquatic", cetaceans: "aquatic",
-  birdhouse: "avian", bats: "avian", raptors: "avian", peafowl: "avian", songbirds: "avian", owls: "avian",
+  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic", sharks: "aquatic", sealions: "aquatic", seahorses: "aquatic", cetaceans: "aquatic", axolotls: "aquatic",
+  birdhouse: "avian", bats: "avian", raptors: "avian", peafowl: "avian", songbirds: "avian", owls: "avian", owls: "avian",
   reptilehouse: "reptile", grotto: "reptile", glow: "reptile", axolotls: "aquatic",
   amber: "mythic", mythic: "mythic", unicorns: "mythic",
 };
