@@ -94,6 +94,10 @@ import frogs from "./frogs.js";
 import frogsArt from "./frogs-art.js";
 import hedgehogs from "./hedgehogs.js";
 import hedgehogsArt from "./hedgehogs-art.js";
+import octopuses from "./octopuses.js";
+import octopusesArt from "./octopuses-art.js";
+import toucans from "./toucans.js";
+import toucansArt from "./toucans-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -143,6 +147,8 @@ const PACKS = [
   [bunnies, bunniesArt, () => import("./bunnies-game.js")],
   [frogs, frogsArt, () => import("./frogs-game.js")],
   [hedgehogs, hedgehogsArt, () => import("./hedgehogs-game.js")],
+  [octopuses, octopusesArt, () => import("./octopuses-game.js")],
+  [toucans, toucansArt, () => import("./toucans-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...expandPetRowPack(pack), loadGame }, art));
