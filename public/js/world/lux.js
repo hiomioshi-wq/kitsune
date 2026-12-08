@@ -42,7 +42,7 @@ const CHECKINS = [
 
 export function createAmbiance(st, api) {
   const l = (st.lux = { v: 0, on: false, notes: [], charmed: {}, errand: "", postTask: null, postDone: 0, times: 0, ...(st.lux || {}) });
-  let pulseT = 10, glareT = 0, checkT = 24, lockT = 0, silenceT = 0, autoCd = 0, sustainCd = 0;
+  let pulseT = 10, glareT = 0, checkT = 24, lockT = 0, silenceT = 0, autoCd = 0, sustainCd = 0, stuckT = 0, lastX = 0, lastY = 0;
 
   const luxIds = new Set(["lux", "lux_vip", "lux_orchids", "lux_suburban", "bw-lux-loft", "bw_hp_greeter", "bw_hp_signature_host", "bw_lux_soup", "lux_tg"]);
   const velIds = new Set(["velvette", "velvette_qb", "velvette_bar", "velvette_train", "velvette_suburban", "bw-velvette-loft", "bw_velvette_rules", "bw_hp_velvette_host"]);
@@ -269,14 +269,25 @@ export function createAmbiance(st, api) {
     if (!l.on || autoCd > 0 || lockT > 0 || settings.world?.mindControl === false) return;
     const tgt = taskGoal() || luxNpc();
     if (!tgt) return;
-    const d = Math.hypot((tgt.x + .5) * T - api.px(), (tgt.y + .5) * T - api.py());
-    if (tgt.to && d < 52 && api.go && api.canDoor?.(tgt) !== false) {
-      autoCd = 0.12;
-      api.go(tgt.to, tgt.tx, tgt.ty);
+    const px = api.px(), py = api.py();
+    const d = Math.hypot((tgt.x + .5) * T - px, (tgt.y + .5) * T - py);
+    if (tgt.to && d < 52 && api.go) {
+      if (api.canDoor?.(tgt) !== false) { autoCd = 0.12; stuckT = 0; api.go(tgt.to, tgt.tx, tgt.ty); return; }
+      // Locked door: skip to target room directly so autoplay never stalls.
+      const loc = findNpcLoc(api.scenes, l.errand || l.postTask?.npc) || findLuxLoc();
+      if (loc) { autoCd = 0.2; stuckT = 0; api.go(loc.sid, loc.n.x, Math.min((api.scenes[loc.sid]?.h || 10) - 2, loc.n.y + 1)); return; }
     } else if (tgt.id && (tgt.id === l.errand || tgt.id === l.postTask?.npc || luxIds.has(tgt.id)) && d < 60 && api.interact) {
-      autoCd = 0.18;
+      autoCd = 0.18; stuckT = 0;
       api.interact(tgt);
+      return;
     }
+    if (Math.hypot(px - lastX, py - lastY) < 1.5) {
+      if (++stuckT > 45) {
+        stuckT = 0; autoCd = 0.25;
+        if (tgt.to && api.go) api.go(tgt.to, tgt.tx, tgt.ty);
+        else if (tgt.id && api.interact) api.interact(tgt);
+      }
+    } else { stuckT = 0; lastX = px; lastY = py; }
   }
 
   function steerDash(ax, ay) {

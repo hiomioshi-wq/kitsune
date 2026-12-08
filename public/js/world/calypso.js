@@ -55,7 +55,7 @@ export function createSong(st, api) {
   const today = new Date().toDateString();
   if (s.day !== today) { s.day = today; s.picked = {}; }
 
-  let pulseT = 10, pullT = 0, checkT = 22, lockT = 0, silenceT = 0, autoCd = 0, sustainCd = 0;
+  let pulseT = 10, pullT = 0, checkT = 22, lockT = 0, silenceT = 0, autoCd = 0, sustainCd = 0, stuckT = 0, lastX = 0, lastY = 0;
   const calypsoIds = new Set(["calypso", "lab_calypso", "calypso_afterparty", "cal_lounge_attendant", "cal_last_voice_guide", "inc_al_echo"]);
   const calypso = () => api.scene().npcs?.find((n) => calypsoIds.has(n.id));
   const findCalypsoLoc = () => {
@@ -300,14 +300,24 @@ export function createSong(st, api) {
     if (!s.on || autoCd > 0 || lockT > 0 || settings.world?.mindControl === false) return;
     const tgt = taskGoal() || calypso();
     if (!tgt) return;
-    const d = Math.hypot((tgt.x + .5) * T - api.px(), (tgt.y + .5) * T - api.py());
-    if (tgt.to && d < 52 && api.go && api.canDoor?.(tgt) !== false) {
-      autoCd = 0.12;
-      api.go(tgt.to, tgt.tx, tgt.ty);
+    const px = api.px(), py = api.py();
+    const d = Math.hypot((tgt.x + .5) * T - px, (tgt.y + .5) * T - py);
+    if (tgt.to && d < 52 && api.go) {
+      if (api.canDoor?.(tgt) !== false) { autoCd = 0.12; stuckT = 0; api.go(tgt.to, tgt.tx, tgt.ty); return; }
+      const loc = findNpcLoc(api.scenes, s.errand || s.postTask?.npc) || findCalypsoLoc();
+      if (loc) { autoCd = 0.2; stuckT = 0; api.go(loc.sid, loc.n.x, Math.min((api.scenes[loc.sid]?.h || 10) - 2, loc.n.y + 1)); return; }
     } else if (tgt.id && (tgt.id === s.errand || tgt.id === s.postTask?.npc || calypsoIds.has(tgt.id)) && d < 60 && api.interact) {
-      autoCd = 0.18;
+      autoCd = 0.18; stuckT = 0;
       api.interact(tgt);
+      return;
     }
+    if (Math.hypot(px - lastX, py - lastY) < 1.5) {
+      if (++stuckT > 45) {
+        stuckT = 0; autoCd = 0.25;
+        if (tgt.to && api.go) api.go(tgt.to, tgt.tx, tgt.ty);
+        else if (tgt.id && api.interact) api.interact(tgt);
+      }
+    } else { stuckT = 0; lastX = px; lastY = py; }
   }
 
   function steerDash(ax, ay) {
