@@ -69,7 +69,21 @@ export function createSong(st, api) {
   const remember = () => { const left = WANTS.filter((w) => !s.wants.includes(w)); if (left.length) s.wants.push(left[Math.floor(Math.random() * left.length)]); };
   const total = Object.keys(TARGETS).length, count = () => Object.keys(s.enthralled).length;
   const free = () => { s.on = false; s.v = 0; s.errand = ""; s.postTask = null; pullT = 0; lockT = 0; silenceT = 0; if (st.puppetTitle) delete st.puppetTitle; api.hud(); };
-  const newErrand = () => { const open = Object.keys(TARGETS).filter((k) => !s.enthralled[k]); s.errand = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return s.errand; };
+  const allRealmNpcs = () => {
+    const out = [];
+    for (const sc of Object.values(api.scenes || {})) {
+      for (const n of sc.npcs || []) {
+        if (n.id && !calypsoIds.has(n.id) && !n.boss && !n.relic && !["tessa", "tessa_lab", "ben", "elena"].includes(n.id)) out.push(n.id);
+      }
+    }
+    return [...new Set(out)];
+  };
+  const newErrand = () => {
+    const open = Object.keys(TARGETS).filter((k) => !s.enthralled[k] && findNpcLoc(api.scenes, k));
+    const fallback = open.length ? open : allRealmNpcs().filter((k) => !s.enthralled[k]);
+    s.errand = fallback.length ? fallback[Math.floor(Math.random() * fallback.length)] : "";
+    return s.errand;
+  };
   const POST_NPCS = ["mark", "brad", "dolly", "ivy", "noor", "pia", "lastcook", "encorelead", "cafe_kid", "vince_adored", "devon_krause", "tyler_brandt"];
   const POST_VERBS = [
     (who, where) => `Tune ${who}'s three-note harmony in ${where}`,
@@ -78,10 +92,12 @@ export function createSong(st, api) {
     (who, where) => `Check that ${who} in ${where} hasn't stopped humming`,
   ];
   const newPostTask = () => {
-    const pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
-    const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "calypso";
-    const where = TARGETS[npc] || "Halcyon High";
-    const text = npc === "calypso" ? "Sing the encore for Calypso in Halcyon High." : POST_VERBS[Math.floor(Math.random() * POST_VERBS.length)](nameOf(npc), where);
+    let pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
+    if (!pool.length) pool = allRealmNpcs();
+    const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : (findCalypsoLoc()?.n?.id || "calypso");
+    const loc = findNpcLoc(api.scenes, npc);
+    const where = TARGETS[npc] || (loc ? api.scenes[loc.sid]?.name : "") || "Halcyon High";
+    const text = calypsoIds.has(npc) ? "Sing the encore for Calypso." : POST_VERBS[Math.floor(Math.random() * POST_VERBS.length)](nameOf(npc), where);
     s.postTask = { npc, text };
     return s.postTask;
   };
@@ -182,7 +198,7 @@ export function createSong(st, api) {
   }
 
   function interact(e) {
-    if (e.id === "calypso" || e.id === "lab_calypso") { talkCalypso(e); return true; }
+    if (calypsoIds.has(e.id)) { talkCalypso(e); return true; }
     if (s.on && ["juniper", "ena", "kaina"].includes(e.id)) {
       const line = e.id === "juniper" ? "Snap out of it. I burned her name nine hundred and twelve times—she doesn't own your voice." : e.id === "ena" ? "Hey. Look at me, not the song. Say no. You still know how to say no." : "The song stops at the Seam. Take a breath and let it go.";
       api.say(e, line, [["Break Calypso's Song", () => {
@@ -252,7 +268,12 @@ export function createSong(st, api) {
   }
 
   function taskGoal() {
-    const targetId = s.errand || s.postTask?.npc;
+    let targetId = s.errand || s.postTask?.npc;
+    if (targetId && !findNpcLoc(api.scenes, targetId)) {
+      if (s.errand === targetId) s.errand = "";
+      if (s.postTask?.npc === targetId) s.postTask = null;
+      targetId = newErrand() || newPostTask()?.npc;
+    }
     if (targetId) {
       const inRoom = api.scene().npcs?.find((n) => n.id === targetId);
       if (inRoom) return inRoom;
