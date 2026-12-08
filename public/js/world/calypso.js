@@ -181,14 +181,20 @@ export function createSong(st, api) {
   function talkCalypso(e) {
     const aiBtn = aiChatBtn(e);
     if (s.on) {
-      if (s.errand) return api.say(e, `Bestie, go bring ${nameOf(s.errand)} from ${TARGETS[s.errand]} into the song. Don't make me ask twice.`, [["On my way", api.closeTalk, 1], ...aiBtn]);
+      if (s.errand) {
+        const loc = findNpcLoc(api.scenes, s.errand);
+        const where = TARGETS[s.errand] || (loc ? api.scenes[loc.sid]?.name : "") || "the realm";
+        return api.say(e, `Bestie, go bring ${nameOf(s.errand)} from ${where} into the song. Don't make me ask twice.`, [["On my way", api.closeTalk, 1], ...aiBtn]);
+      }
       const t = newErrand();
       if (!t) {
         if (s.postTask) return api.say(e, `Bestie, you're still on verse duty: ${s.postTask.text} Don't make me hum it twice.`, [["On my way", api.closeTalk, 1], ...aiBtn]);
         const pt = newPostTask(); api.hud();
         return api.say(e, `Literally everyone's humming, babe—so now we keep the chorus glowing. ${pt.text}`, [["Yes, Siren Queen", () => { api.ping("choice"); pullT = Math.max(pullT, 2.5); api.hud(); api.closeTalk(); }, 1], ...aiBtn]);
       }
-      return api.say(e, `Hi, bestie! I can taste someone still saying no in ${TARGETS[t]}. Go share the song with ${nameOf(t)}.`, [["Right away", () => { api.ping("choice"); api.hud(); api.closeTalk(); }, 1], ...aiBtn]);
+      const loc = findNpcLoc(api.scenes, t);
+      const where = TARGETS[t] || (loc ? api.scenes[loc.sid]?.name : "") || "the realm";
+      return api.say(e, `Hi, bestie! I can taste someone still saying no in ${where}. Go share the song with ${nameOf(t)}.`, [["Right away", () => { api.ping("choice"); api.hud(); api.closeTalk(); }, 1], ...aiBtn]);
     }
     return api.say(e, "Hi, bestie. What do you want? No, really. I can taste it from here. Forty thousand years old, zero character growth, babe.", [
       ["Listen to her song", () => { remember(); api.closeTalk(); add(55); }],
@@ -198,20 +204,12 @@ export function createSong(st, api) {
   }
 
   function interact(e) {
-    if (calypsoIds.has(e.id)) { talkCalypso(e); return true; }
-    if (s.on && ["juniper", "ena", "kaina"].includes(e.id)) {
-      const line = e.id === "juniper" ? "Snap out of it. I burned her name nine hundred and twelve times—she doesn't own your voice." : e.id === "ena" ? "Hey. Look at me, not the song. Say no. You still know how to say no." : "The song stops at the Seam. Take a breath and let it go.";
-      api.say(e, line, [["Break Calypso's Song", () => {
-        free(); api.ping("done");
-        api.say(e, "The three notes shatter like thin glass. Your head clears.", [["Thank you", api.closeTalk, 1]]);
-      }]]);
-      return true;
-    }
     if (s.on && s.errand === e.id) {
       api.say(e, `Wait—why am I humming? Oh. Oh, Calypso wants to know what I want?`, [["Share the song", () => {
         s.enthralled[e.id] = 1; s.errand = ""; api.reward(30); api.ping("done");
         const x = tiers();
-        api.say(e, `${esc(e.name)} starts humming along. (${count()} of ${total}, +30 mon)${x}`, [["Back to Calypso", api.closeTalk, 1]]);
+        const next = newErrand() || newPostTask()?.npc;
+        api.say(e, `${esc(e.name)} starts humming along. (${count()} of ${total}, +30 mon)${x}`, [[next ? "Next target" : "Back to Calypso", api.closeTalk, 1]]);
         api.hud();
       }, 1]]);
       return true;
@@ -222,6 +220,15 @@ export function createSong(st, api) {
         const next = newPostTask(); api.hud();
         api.say(e, `Chorus tuned! (+35 mon · ${s.postDone} encores done) Next up: ${next.text}`, [["Back to the song", api.closeTalk, 1]]);
       }, 1]]);
+      return true;
+    }
+    if (calypsoIds.has(e.id)) { talkCalypso(e); return true; }
+    if (s.on && ["juniper", "ena", "kaina"].includes(e.id)) {
+      const line = e.id === "juniper" ? "Snap out of it. I burned her name nine hundred and twelve times—she doesn't own your voice." : e.id === "ena" ? "Hey. Look at me, not the song. Say no. You still know how to say no." : "The song stops at the Seam. Take a breath and let it go.";
+      api.say(e, line, [["Break Calypso's Song", () => {
+        free(); api.ping("done");
+        api.say(e, "The three notes shatter like thin glass. Your head clears.", [["Thank you", api.closeTalk, 1]]);
+      }]]);
       return true;
     }
     if (s.enthralled[e.id]) { api.say(e, HUMMING[Math.floor(Math.random() * HUMMING.length)]); return true; }
