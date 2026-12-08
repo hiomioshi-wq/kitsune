@@ -4,6 +4,7 @@ import { esc } from "../util.js";
 import { settings } from "../store.js";
 import { speakAs, execVoiceCmds, askChatLine, findNpcLoc, nextDoorTo, steerTo } from "./mindai.js";
 import { item } from "./extras.js";
+import { PARADISE_ROOM_IDS, PARADISE_MADISON_IDS, PARADISE_KEEPSAKES, PARADISE_TASKS, PARADISE_MILESTONES } from "./blackwood-paradise.js";
 
 const T = 32;
 const MEMORIES = [
@@ -33,26 +34,9 @@ export function createBestie(st, api) {
   b.paradise.keepsakes ||= {};
   const today = new Date().toDateString(); if (b.day !== today) { b.day = today; b.ate = {}; }
   let pulseT = 9, compelT = 0, checkT = 22, whisperT = 10, lockT = 0, silenceT = 0, autoCd = 0, sustainCd = 0, stuckT = 0, lastX = 0, lastY = 0;
-  const madisonIds = new Set(["madison", "madison_memory", "madison_rooftop", "madison_pond", "madison_festival", "madison_stairwell", "madison_choir", "madison_birthday", "madison_rain", "bw-madison-road", "bw-madison-final", "dbw_interstate_madison", "dbw_om_madison_99"]);
-  const PARADISE_ROOMS = new Set(["bw_paradisal_memory", "bw_paradise_rooftop", "bw_paradise_pond", "bw_paradise_festival", "bw_paradise_stairwell", "bw_paradise_choir", "bw_paradise_birthday", "bw_paradise_rain"]);
-  const KEEPSAKES = {
-    bw_mem_stairwell: ["The East Stairwell", "Madison caught your collar before the east stairwell closed, smiling like nothing in Blackwood could touch you."],
-    bw_mem_pond: ["The Duck Pond Picnic", "Her pink ribbon upside down against a cloudless sky as she pulled you onto the sunlit grass."],
-    bw_mem_crown: ["Paper Crown & Frosting", "Madison's paper crown tilted over her curls while she let you lick the pink frosting spoon on the rooftop."],
-    bw_mem_thermos: ["Two-Thermos Sunset", "Two warm thermoses at the bakery railing while the campus lights turned soft rose-gold below."],
-    bw_mem_ribbon: ["Upside-Down Pink Ribbon", "Bright satin pink framed against dandelion fluff while you caught your breath beside the pond."],
-    bw_mem_clover: ["Clover Crown Bench", "Madison braiding clover stems into your fur while the ducks paddled in slow golden circles."],
-    bw_mem_choir: ["Choir Loft Ribbon Stand", "Baskets of satin pink ribbons Madison handed out so nobody would ever forget the chorus."],
-    bw_mem_snowglobe: ["Unbroken Snowglobe", "A glass snowglobe filled with pink confetti that never settles, etched 'BESTIES FOREVER'."],
-    bw_mem_collar: ["Step Four Handprint", "Madison's grip on your collar, pulling you out of the dark straight into golden sunlight."],
-    bw_mem_canoe: ["1952 Dean's Sunlit Canoe", "Madison promising the 1952 Dean a bigger canoe while laughing with you on the landing."],
-    bw_mem_hymn: ["Pink-Ribbon Hymnbook", "Every page of the hymnbook rewritten in pink ink to say 'BEST FRIEND FOREVER'."],
-    bw_mem_walkout: ["Choir Loft Banner", "Satin ribbons fluttering from the loft railing while Madison cheered your name."],
-    bw_mem_cake: ["Unblown Birthday Cake", "Pink buttercream roses and warm candlelight that never drips onto the tablecloth."],
-    bw_mem_iou: ["Four-Hundred-Dollar IOU", "A folded receipt for $400 stamped 'FORGIVEN WITH LOVE — M.P.' in pink glitter."],
-    bw_mem_umbrella: ["Shared Pink Umbrella", "Warm summer rain pattering against a bright pink umbrella while she shared her thermos."],
-    bw_mem_firstribbon: ["The First Pink Ribbon", "A nine-year-old's satin ribbon tied carefully around your wrist so you wouldn't get lost."],
-  };
+  const madisonIds = new Set(["madison", ...PARADISE_MADISON_IDS, "bw-madison-road", "bw-madison-final", "dbw_interstate_madison", "dbw_om_madison_99"]);
+  const PARADISE_ROOMS = new Set(PARADISE_ROOM_IDS);
+  const KEEPSAKES = PARADISE_KEEPSAKES;
   const ksCount = () => Object.keys(b.paradise.keepsakes).length;
   const ksTotal = Object.keys(KEEPSAKES).length;
   const findMadisonLoc = () => {
@@ -92,19 +76,7 @@ export function createBestie(st, api) {
     { npc: "doris", text: "Buy six exit-shaped mugs from Lost & Found so nobody leaves alone", btn: "Collect 6 mugs", done: "Six exit-shaped mugs clink merrily in your tote bag. (+35 mon)" },
     { npc: "sasha", text: "Have Room Zero-B notarize the 1636 lease co-signed in pink frosting", btn: "Notarize frosted lease", done: "The notary seal leaves a crisp pink rosette in the icing. (+45 mon)" },
     { npc: "kevinq", text: "Deliver two warm thermoses to the Ceremonial Gate for graduation practice", btn: "Hand over thermoses", done: "Steam rises from both thermoses—smells like cinnamon and pink static. (+35 mon)" },
-    { npc: "madison_memory", text: "Join Madison in the Paradisal Memory picnic—just you and her in the sun like Book 1", btn: "Sit together in the sun", done: "Warm petals drift around you and Madison as she smiles and hands you another cupcake. (+45 mon)" },
-    { npc: "madison_rooftop", text: "Share a tray of sunset cupcakes with Madison on the Golden Bakery Rooftop", btn: "Share rooftop cupcake", done: "The sky glows rose-gold while Madison adjusts your paper crown. (+45 mon)" },
-    { npc: "madison_pond", text: "Sit beside the Sunlit Duck Pond with Madison where she 'saved your life' in week one", btn: "Rest by the pond", done: "The water reflects only you and Madison smiling in the afternoon sun. (+45 mon)" },
-    { npc: "madison_festival", text: "Light the Eternal Friendship Festival lanterns with Madison", btn: "Light festival lanterns", done: "A hundred pink lanterns rise into the warm sky above just the two of you. (+45 mon)" },
-    { npc: "bw_mem_crown", text: "Relive the Paper Crown & Frosting memory on the Golden Bakery Rooftop", btn: "Remember together", done: "You taste sweet vanilla frosting and hear Madison laughing in the sun. (+40 mon)" },
-    { npc: "bw_mem_ribbon", text: "Relive the Upside-Down Pink Ribbon memory at the Sunlit Duck Pond", btn: "Remember her ribbon", done: "The memory feels warmer and clearer than anything outside. (+40 mon)" },
-    { npc: "bw_mem_snowglobe", text: "Shake the Unbroken Snowglobe at the Eternal Friendship Festival", btn: "Shake pink snowglobe", done: "Pink confetti swirls endlessly around two tiny figures holding hands. (+40 mon)" },
-    { npc: "madison_stairwell", text: "Hold Madison's hand on Step Four of the Sunlit East Stairwell", btn: "Take her hand", done: "The sunlit steps feel solid and warm beneath your paws. (+45 mon)" },
-    { npc: "madison_choir", text: "Sing the Golden Choir Loft chorus with Madison in matching pink ribbons", btn: "Sing together", done: "Your voices ring out in warm harmony across the sunlit loft. (+45 mon)" },
-    { npc: "madison_birthday", text: "Blow out the four hundred birthday candles with Madison in the Candlelit Parlor", btn: "Make a wish", done: "Every candle relights in pink sparkles as Madison claps for you. (+50 mon)" },
-    { npc: "madison_rain", text: "Sit under the Summer Rain Gazebo with nine-year-old Madison's pink ribbon", btn: "Listen to the rain", done: "Warm rain drums softly on the roof while she ties her ribbon around your wrist. (+50 mon)" },
-    { npc: "bw_mem_cake", text: "Cut a slice of the Unblown Birthday Cake in the Candlelit Parlor", btn: "Share birthday cake", done: "Sweet vanilla buttercream melts on your tongue; Madison beams across the table. (+40 mon)" },
-    { npc: "bw_mem_umbrella", text: "Stand beneath the Shared Pink Umbrella in the Summer Rain Gazebo", btn: "Share the umbrella", done: "You're completely dry and warm while golden rain falls around you. (+40 mon)" },
+    ...PARADISE_TASKS,
   ];
   const POST_VERBS = [
     (who, where) => `Deliver a fresh pink ribbon to ${who} in ${where}`,
@@ -238,10 +210,12 @@ export function createBestie(st, api) {
         api.reward(35);
         api.ping("done");
         const n = ksCount();
-        if (n === 4) { api.reward(100); bonus = " · Milestone: Sunlit Picnic (+100 mon)!"; }
-        else if (n === 8) { api.reward(150); bonus = " · Milestone: Keeper of the Ribbon (+150 mon)!"; }
-        else if (n === 12) { api.reward(250); bonus = " · Milestone: Candlelit Forever (+250 mon)!"; }
-        else if (n === ksTotal) { api.reward(400); st.puppetTitle = "Sovereign of the Paradisal Memory"; bonus = " · ALL MEMORIES CHERISHED (+400 mon)!"; }
+        const ms = PARADISE_MILESTONES.find((m) => m.at === n);
+        if (ms) {
+          api.reward(ms.reward);
+          if (ms.title) st.puppetTitle = ms.title;
+          bonus = ` · Milestone: ${ms.label} (+${ms.reward} mon)!`;
+        }
         api.hud();
       }
       api.say(e, `Paradisal Memory · ${title}: ${desc}${fresh ? ` (${ksCount()}/${ksTotal} memories cherished · +35 mon${bonus})` : " (Cherished in your heart)"}`, [["Hold onto this memory", api.closeTalk, 1]]);
