@@ -619,11 +619,12 @@ export async function speakAs(who, userText, stateSummary = "") {
 // foot hitbox centered in open tiles so they never snag on corners.
 const _pathCache = { key: "", wx: 0, wy: 0 };
 export function steerTo(sc, px, py, gx, gy, stopDist = 28) {
+  if (!Number.isFinite(px) || !Number.isFinite(py) || !Number.isFinite(gx) || !Number.isFinite(gy)) return [0, 0];
   const T = 32;
   const tx = (gx + 0.5) * T, ty = (gy + 0.5) * T;
   const dx = tx - px, dy = ty - py, d = Math.hypot(dx, dy);
-  if (d <= stopDist) return [0, 0];
-  if (!sc?.solid || !sc.w || !sc.h) return [dx / d, dy / d];
+  if (d <= stopDist || d < 0.001) return [0, 0];
+  if (!sc?.solid || !sc.w || !sc.h || sc.w * sc.h > 16000) return [dx / d, dy / d];
 
   const w = sc.w, h = sc.h, solid = sc.solid;
   const sx = Math.max(0, Math.min(w - 1, Math.floor(px / T)));
@@ -680,8 +681,9 @@ export function steerTo(sc, px, py, gx, gy, stopDist = 28) {
   }
 
   if (best === -1 || best === start) return [dx / d, dy / d];
-  let step = best;
-  while (prev[step] !== start && prev[step] !== -1) step = prev[step];
+  let step = best, guard = 0, limit = w * h;
+  while (step >= 0 && step < limit && prev[step] !== start && prev[step] !== -1 && guard++ < limit) step = prev[step];
+  if (step < 0 || step >= limit) return [dx / d, dy / d];
   const nx = step % w, ny = (step - nx) / w;
   const wx = (nx + 0.5) * T, wy = (ny + 0.5) * T - 6;
   _pathCache.key = key; _pathCache.wx = wx; _pathCache.wy = wy;
