@@ -351,7 +351,13 @@ export function createSong(st, api) {
 
   function autoStep() {
     if (!s.on || autoCd > 0 || lockT > 0 || settings.world?.mindControl === false) return;
-    const tgt = taskGoal() || calypso();
+    const goal = taskGoal();
+    const targetId = s.errand || s.postTask?.npc;
+    if (!goal && targetId && api.go) {
+      const loc = findNpcLoc(api.scenes, targetId);
+      if (loc) { autoCd = 0.25; stuckT = 0; api.go(loc.sid, loc.n.x, Math.min((api.scenes[loc.sid]?.h || 10) - 2, loc.n.y + 1)); return; }
+    }
+    const tgt = goal || calypso();
     if (!tgt) return;
     const px = api.px(), py = api.py();
     const d = Math.hypot((tgt.x + .5) * T - px, (tgt.y + .5) * T - py);
