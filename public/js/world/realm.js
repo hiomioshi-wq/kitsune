@@ -143,7 +143,7 @@ export function openRealm(host, id, ctx) {
           if (alive && !talkEl.hidden && cid === conversation && (bestie?.on || song?.on || ambiance?.on)) {
             list[idx][1]();
           }
-        }, 1100);
+        }, 350);
       }
     }
   }
@@ -380,7 +380,7 @@ export function openRealm(host, id, ctx) {
     if (powers && !busy()) { powers.update(dt); [ax, ay] = powers.steer(ax, ay, dt); }
     if (!busy() && performance.now() < rpg.S.dashEnd) { ax = rpg.S.dashX; ay = rpg.S.dashY; }
     const modName = R.endless ? STAIR_MODS[st.mod || 0][0] : "";
-    moving = !!(ax || ay); if (moving) { const m = Math.max(1, Math.hypot(ax, ay)), v = (keys.has("Shift") ? 300 : 185) * rpg.speedMul() * (settings.world?.walkSpeed || 1) * (bestie?.on ? .86 : 1) * (song?.on ? .84 : 1) * (ambiance?.on ? .86 : 1) * (powers ? powers.speedMul() : 1) * (modName === "Nimble" || modName === "Featherfoot" ? 1.18 : 1) * dt, nx = st.x + ax / m * v, ny = st.y + ay / m * v; if (!blocked(nx, st.y)) st.x = nx; if (!blocked(st.x, ny)) st.y = ny; dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down"; step += dt * 13; }
+    moving = !!(ax || ay); if (moving) { const autoFast = settings.world?.mindControl !== false && (bestie?.on || song?.on || ambiance?.on); const m = Math.max(1, Math.hypot(ax, ay)), v = (autoFast ? 320 : keys.has("Shift") ? 300 : 185) * rpg.speedMul() * (settings.world?.walkSpeed || 1) * (powers ? powers.speedMul() : 1) * (modName === "Nimble" || modName === "Featherfoot" ? 1.18 : 1) * dt, nx = st.x + ax / m * v, ny = st.y + ay / m * v; if (!blocked(nx, st.y)) st.x = nx; if (!blocked(st.x, ny)) st.y = ny; dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down"; step += dt * 13; }
     if (settings.world?.autoHeal && !busy() && (healT += dt) >= 8) { healT = 0; if (rpg.S.hp < rpg.maxHp()) rpg.S.hp++; }
     if (!busy()) {
       if (sc.boiler) {
