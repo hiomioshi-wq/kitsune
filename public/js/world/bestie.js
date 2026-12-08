@@ -213,6 +213,12 @@ export function createBestie(st, api) {
     if (st.aiTask?.scene && st.aiTask.scene !== api.scene().id) {
       return nextDoorTo(api.scenes, api.scene().id, st.aiTask.scene);
     }
+    if (b.on) {
+      const m = madison();
+      if (m) return m;
+      const loc = findMadisonLoc();
+      if (loc) return nextDoorTo(api.scenes, api.scene().id, loc.sid);
+    }
     return null;
   }
   function steer(ax, ay) {
@@ -220,15 +226,7 @@ export function createBestie(st, api) {
     if (!b.on) {
       if (compelT > 0) {
         const m = madison();
-        const tg = taskGoal();
-      if (tg && tg !== m) {
-        g.strokeStyle = "rgba(255,120,180,.42)";
-        g.lineWidth = 1.8;
-        g.setLineDash([4, 6]);
-        g.beginPath(); g.moveTo(api.px(), api.py() - 8); g.lineTo((tg.x + .5) * T, (tg.y + .5) * T); g.stroke();
-        g.setLineDash([]);
-      }
-      if (m) {
+        if (m) {
           const dx = (m.x + .5) * T - api.px(), dy = (m.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
           if (d > 42) return [dx / d, dy / d];
         }
@@ -244,32 +242,28 @@ export function createBestie(st, api) {
       }
       return [ax, ay];
     }
+    // Full autoplay when mind controlled: walk straight to the current objective (or Madison).
     const tgt = taskGoal() || madison();
-    if (compelT > 0 && tgt) {
-      const dx = (tgt.x + .5) * T - api.px(), dy = (tgt.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
-      if (d > 36) return [dx / d, dy / d];
-    }
     if (!tgt) return [ax, ay];
     const dx = (tgt.x + .5) * T - api.px(), dy = (tgt.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
-    if (d < 44) return [ax, ay];
-    const pull = ax || ay ? .58 : .76;
-    return [ax + dx / d * pull, ay + dy / d * pull];
+    if (d > 28) return [dx / d, dy / d];
+    return [0, 0];
   }
   function autoStep() {
-    if (!b.on || compelT <= 0 || autoCd > 0 || lockT > 0 || settings.world?.mindControl === false) return;
-    const tgt = taskGoal();
+    if (!b.on || autoCd > 0 || lockT > 0 || settings.world?.mindControl === false) return;
+    const tgt = taskGoal() || madison();
     if (!tgt) return;
     const d = Math.hypot((tgt.x + .5) * T - api.px(), (tgt.y + .5) * T - api.py());
-    if (tgt.to && d < 36 && api.go && api.canDoor?.(tgt) !== false) {
-      autoCd = 1.4;
+    if (tgt.to && d < 38 && api.go && api.canDoor?.(tgt) !== false) {
+      autoCd = 1.1;
       api.go(tgt.to, tgt.tx, tgt.ty);
-    } else if (tgt.id && (tgt.id === b.favor || tgt.id === b.postTask?.npc) && d < 42 && api.interact) {
-      autoCd = 2.0;
+    } else if (tgt.id && (tgt.id === b.favor || tgt.id === b.postTask?.npc || madisonIds.has(tgt.id)) && d < 46 && api.interact) {
+      autoCd = 1.6;
       api.interact(tgt);
     }
   }
   function steerDash(ax, ay) {
-    if (!b.on || compelT <= 0 || settings.world?.mindControl === false) return null;
+    if (!b.on || settings.world?.mindControl === false) return null;
     const tgt = taskGoal() || madison();
     if (!tgt) return null;
     const dx = (tgt.x + .5) * T - api.px(), dy = (tgt.y + .5) * T - api.py(), d = Math.hypot(dx, dy);

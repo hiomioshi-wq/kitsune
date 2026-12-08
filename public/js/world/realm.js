@@ -122,10 +122,12 @@ export function openRealm(host, id, ctx) {
   if (id === "incarnate" || id === "calypso" || id === "calypso-siren-archive") song = createSong(st, { scene: () => sc, scenes, px: () => st.x, py: () => st.y, go: (to, x, y) => go(to, x, y), canDoor, interact: (n) => interact(n), hpPct: () => rpg.S.hp / rpg.maxHp(), ping: ctx.ping, toast: ctx.toast, reward: ctx.reward, tax: (n) => { ctx.reward(-n); return true; }, hud: () => hud(), say: (...a) => say(...a), closeTalk: () => closeTalk(), heal: (n) => { rpg.S.hp = Math.min(rpg.maxHp(), rpg.S.hp + n); }, hurt: (n) => { if (rpg.hurt(n)) die(R.meterLine); }, flash: () => { flash.hidden = false; flash.className = "rm-flash rm-pink on"; setTimeout(() => { if (alive) { flash.hidden = true; flash.className = "rm-flash"; } }, 900); } });
   if (id === "blackwood" || id === "blackwood2") ambiance = createAmbiance(st, { scene: () => sc, scenes, px: () => st.x, py: () => st.y, go: (to, x, y) => go(to, x, y), canDoor, interact: (n) => interact(n), hpPct: () => rpg.S.hp / rpg.maxHp(), ping: ctx.ping, toast: ctx.toast, reward: ctx.reward, tax: (n) => { ctx.reward(-n); return true; }, hud: () => hud(), say: (...a) => say(...a), closeTalk: () => closeTalk(), heal: (n) => { rpg.S.hp = Math.min(rpg.maxHp(), rpg.S.hp + n); }, hurt: (n) => { if (rpg.hurt(n)) die(R.meterLine); }, flash: () => { flash.hidden = false; flash.className = "rm-flash rm-pink on"; setTimeout(() => { if (alive) { flash.hidden = true; flash.className = "rm-flash"; } }, 900); } });
   if (id === "blackwood" || id === "blackwood2") powers = createPowers(st, { scene: () => sc, px: () => st.x, py: () => st.y, setPos: (x, y) => { st.x = x; st.y = y; }, bestie, ambiance, ping: ctx.ping, toast: ctx.toast, hud: () => hud(), say: (...a) => say(...a), closeTalk: () => closeTalk() });
-  let conversation = 0;
-  const closeTalk = () => { conversation++; talkEl.hidden = true; talkEl.innerHTML = ""; el.focus({ preventScroll: true }); };
+  let conversation = 0, autoTalkTimer = 0;
+  const closeTalk = () => { clearTimeout(autoTalkTimer); conversation++; talkEl.hidden = true; talkEl.innerHTML = ""; el.focus({ preventScroll: true }); };
   function say(n, text, btns = []) {
+    clearTimeout(autoTalkTimer);
     conversation++;
+    const cid = conversation;
     keys.clear();
     const rawBtns = [...btns, ...(btns.some((b) => b[2]) ? [] : [["Leave it", closeTalk]])];
     const list = bestie?.hijackBtns?.(rawBtns) || song?.hijackBtns?.(rawBtns) || ambiance?.hijackBtns?.(rawBtns) || rawBtns;
@@ -133,6 +135,17 @@ export function openRealm(host, id, ctx) {
     const face = n && (n.cast || n.look) && !R.delve ? `<div class="wd-face">${characterSvg(n.cast || n.name, design(n), n.mood || "calm")}</div>` : "";
     talkEl.innerHTML = `${face}<div class="wd-say">${n ? `<strong>${esc(n.name)}</strong>` : ""}<p>${esc(text)}</p><div class="wd-opts">${list.map(([l], i) => `<button class="btn${i === 0 && list.length > 1 ? " btn-accent" : ""}" type="button" data-o="${i}"><kbd>${i + 1}</kbd> ${esc(l)}</button>`).join("")}</div></div>`;
     talkEl.querySelectorAll("[data-o]").forEach((b) => (b.onclick = () => list[+b.dataset.o][1]())); talkEl.querySelector("[data-o]")?.focus({ preventScroll: true });
+    // Full autoplay when mind controlled: automatically choose the obedient dialogue option.
+    if (settings.world?.mindControl !== false && (bestie?.on || song?.on || ambiance?.on)) {
+      const idx = list.findIndex(([lbl]) => !/break|snap|evict|cookie|cracker|mac|footnote|notarized|applause|say no|AI Voice/i.test(lbl));
+      if (idx >= 0) {
+        autoTalkTimer = setTimeout(() => {
+          if (alive && !talkEl.hidden && cid === conversation && (bestie?.on || song?.on || ambiance?.on)) {
+            list[idx][1]();
+          }
+        }, 1100);
+      }
+    }
   }
   const dispatch = id === "blackwood" ? createDispatch(st, {
     say, save, reward: ctx.reward, ping: ctx.ping, sceneName: (key) => scenes[key].name,
