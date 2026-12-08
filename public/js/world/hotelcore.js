@@ -4,7 +4,41 @@ export const STAFF = { porter: ["Porter", "Guests arrive sooner"], cleaner: ["Ho
 export const STAFF_COST = [250, 700, 1800], STAY = 600, WAIT = 300, MAX_QUEUE = 4, MAX_ROOMS = 12, AWAY_CAP = 3 * 3600;
 export const slotCost = (n) => Math.round(140 * Math.pow(n - 2, 1.6));
 const roomT = (id) => ROOM_TYPES.find((x) => x[0] === id), NAMES = ["Mr. Pebble", "Aunt Coral", "The Finch Family", "Dr. Marlow", "Nell & Otis", "Captain Sorrel", "Madame Brine", "Young Tobias", "The Hartley Twins", "Old Juniper", "Ms. Quill", "Professor Wick"];
-export function ensureHotel(b, now = Date.now()) { const h = (b.hotel ||= {}); h.slots ||= 3; h.rooms ||= []; h.staff ||= {}; h.queue ||= []; h.bank ||= 0; h.served ||= 0; h.rating ??= 3; h.last ||= now; h.next ||= now + 20000; h.uid ||= 1; return h; }
+export function ensureHotel(b, now = Date.now()) {
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const count = (v, fallback = 0, max = Number.MAX_SAFE_INTEGER) => Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : fallback;
+  const h = b.hotel = record(b.hotel) ? b.hotel : {};
+  h.rooms = Array.isArray(h.rooms) ? h.rooms.filter((r) => record(r) && roomT(r.t)).slice(0, MAX_ROOMS).map((r) => ({
+    t: r.t,
+    until: Number.isFinite(r.until) ? Math.max(0, r.until) : 0,
+    dirty: Number.isFinite(r.dirty) ? Math.max(0, r.dirty) : 0,
+    guest: typeof r.guest === "string" ? r.guest : "",
+    pay: count(r.pay),
+  })) : [];
+  h.slots = Math.max(3, h.rooms.length, count(h.slots, 3, MAX_ROOMS));
+  h.staff = record(h.staff) ? h.staff : {};
+  for (const key of Object.keys(STAFF)) h.staff[key] = count(h.staff[key], 0, 3);
+  let nextGuestId = Math.max(1, count(h.uid, 1));
+  const guestIds = new Set();
+  const savedQueue = Array.isArray(h.queue) ? h.queue.filter((g) => record(g) && ROOM_TYPES.some((r) => r[0] === g.want) && (typeof g.id === "number" || typeof g.id === "string") && Number.isFinite(g.at)).slice(0, MAX_QUEUE) : [];
+  h.queue = savedQueue.map((g) => {
+    let id = Number(g.id);
+    if (!Number.isSafeInteger(id) || id < 1 || guestIds.has(id)) {
+      while (guestIds.has(nextGuestId)) nextGuestId++;
+      id = nextGuestId++;
+    }
+    guestIds.add(id);
+    nextGuestId = Math.max(nextGuestId, id + 1);
+    return { id, name: typeof g.name === "string" ? g.name : "A guest", want: g.want, at: Math.max(0, g.at) };
+  });
+  h.bank = count(h.bank);
+  h.served = count(h.served);
+  h.rating = Number.isFinite(h.rating) ? Math.max(1, Math.min(5, h.rating)) : 3;
+  h.last = Number.isFinite(h.last) ? Math.max(0, Math.min(now, h.last)) : now;
+  h.next = Number.isFinite(h.next) ? Math.max(now, h.next) : now + 20000;
+  h.uid = nextGuestId;
+  return h;
+}
 const gap = (h) => (150 - (h.staff.porter || 0) * 30) * 1000;
 export function payFor(h, r, match) { const d = roomT(r.t); return Math.round(d[3] * (1 + (h.staff.chef || 0) * .12) * (match ? 1.2 : .7) * (.7 + h.rating * .12)); }
 export function assign(h, gid, ri, now = Date.now()) { const g = h.queue.find((x) => x.id === gid), r = h.rooms[ri]; if (!g || !r || r.until || r.dirty) return false; const match = g.want === r.t; r.pay = payFor(h, r, match); r.until = now + STAY * 1000; r.guest = g.name; h.queue = h.queue.filter((x) => x !== g); h.rating = Math.max(1, Math.min(5, h.rating + (match ? .06 : -.08))); return true; }

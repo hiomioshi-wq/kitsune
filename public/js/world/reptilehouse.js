@@ -1,6 +1,6 @@
 // Explorable 2D Sunscale Reptile House interior: sunlit conservatory pet shop with 4 live glass biome bays,
 // central Terrarium Egg Pods, wandering hatched reptiles, Rarity Odds & Herpetarium Codex, and Cricket Catch.
-import { recordPetRowVisit } from "./petrow-state.js";
+import { awardCompanionXp, expeditionCompanion, expeditionPercent, recordPetRowVisit } from "./petrow-state.js";
 import { esc, keepTabIn, today } from "../util.js";
 import { species, RARITY } from "../xmas/data.js";
 import { petSvg, petUrl } from "../xmas/art.js";
@@ -29,8 +29,12 @@ import {
   claimMorphExhibitAward,
   canEarnMorphSurveyNote,
   recordMorphSurvey,
+  morphBriefStatus,
+  claimMorphBrief,
   dailyMorphQuiz,
   finishMorphQuiz,
+  recordMorphStudyRound,
+  morphStudyStreak,
 } from "../xmas/reptiledata.js";
 
 const BAY_SPECIES = {
@@ -245,37 +249,46 @@ export function enterReptileHouse(o) {
 
   const XAdapter = { xs, save: saveXmas, earn, grant, isSeason };
 
-  async function doHatch(currency) {
-    await loadXmas().catch(() => {});
-    if (!alive || modalEl.hidden) return;
-    const xsState = xs();
-    if (!xsState) return toast("Could not access pet storage.");
-    const sc = ensureSanctuary(xsState);
-    if ((sc.adopts || 0) >= DAILY_POD_CAP) {
-      return toast(`Daily Terrarium Pod limit reached (${DAILY_POD_CAP}/${DAILY_POD_CAP}). Come back tomorrow or play Cricket Catch!`);
+  async function doHatch(currency, button) {
+    if (!alive || button.disabled || !modalEl.contains(button)) return;
+    button.disabled = true;
+    try {
+      await loadXmas();
+      if (!alive || modalEl.hidden || !modalEl.contains(button)) return;
+      const xsState = xs();
+      if (!xsState) return toast("Could not access pet storage.");
+      const sc = ensureSanctuary(xsState);
+      if ((sc.adopts || 0) >= DAILY_POD_CAP) {
+        return toast(`Daily Terrarium Pod limit reached (${DAILY_POD_CAP}/${DAILY_POD_CAP}). Come back tomorrow or play Cricket Catch!`);
+      }
+      if (currency === "mon") {
+        if ((s.mon || 0) < 75) return toast("Need 75 mon to hatch a Terrarium Pod.");
+        s.mon -= 75;
+        save();
+      } else {
+        if ((xsState.bells || 0) < 50) return toast("Need 50 Snowbells to hatch a Terrarium Pod.");
+        xsState.bells -= 50;
+      }
+      sc.adopts = (sc.adopts || 0) + 1;
+      const res = rollReptilePod(XAdapter);
+      if (REPTILE_IDS.every((id) => !!xsState.pets?.[id]) && !xsState.herpChamp) {
+        xsState.herpChamp = 1;
+        grant(1000);
+        saveXmas();
+        toast(`👑 Grand Herpetologist! Collected all ${REPTILE_IDS.length} reptiles: +1,000 Snowbells!`);
+      }
+      addBurst(680, 396, REPTILE_TIERS[res.tier].color, 42);
+      ping?.("done");
+      refreshHeader();
+      rebuildRoamers();
+      hud?.();
+      showHatchModal(res);
+    } catch (error) {
+      console.error(error);
+      if (alive && modalEl.contains(button)) toast("Could not open the pet pod.");
+    } finally {
+      if (alive && modalEl.contains(button)) button.disabled = false;
     }
-    if (currency === "mon") {
-      if ((s.mon || 0) < 75) return toast("Need 75 mon to hatch a Terrarium Pod.");
-      s.mon -= 75;
-      save();
-    } else {
-      if ((xsState.bells || 0) < 50) return toast("Need 50 Snowbells to hatch a Terrarium Pod.");
-      xsState.bells -= 50;
-    }
-    sc.adopts = (sc.adopts || 0) + 1;
-    const res = rollReptilePod(XAdapter);
-    if (REPTILE_IDS.every((id) => !!xsState.pets?.[id]) && !xsState.herpChamp) {
-      xsState.herpChamp = 1;
-      grant(1000);
-      saveXmas();
-      toast(`👑 Grand Herpetologist! Collected all ${REPTILE_IDS.length} reptiles: +1,000 Snowbells!`);
-    }
-    addBurst(680, 396, REPTILE_TIERS[res.tier].color, 42);
-    ping?.("done");
-    refreshHeader();
-    rebuildRoamers();
-    hud?.();
-    showHatchModal(res);
   }
 
   function showPodMenu() {
@@ -311,13 +324,16 @@ export function enterReptileHouse(o) {
       </div>
     `, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
-      el.querySelector("#rh-buy-mon").onclick = () => doHatch("mon");
-      el.querySelector("#rh-buy-bell").onclick = () => doHatch("bell");
+      el.querySelector("#rh-buy-mon").onclick = (event) => doHatch("mon", event.currentTarget);
+      el.querySelector("#rh-buy-bell").onclick = (event) => doHatch("bell", event.currentTarget);
       const gb = el.querySelector("#rh-buy-guar");
       if (gb) gb.onclick = () => {
-        if (!xsState || sc.guarDay === today() || !missing.length || (s.mon || 0) < 80) return;
-        sc.guarDay = today(); s.mon -= 80;
-        const pick = missing[Math.floor(Math.random() * missing.length)];
+        if (!alive || gb.disabled || !modalEl.contains(gb) || !xsState) return;
+        const current = ensureSanctuary(xsState);
+        const available = REPTILE_LIST.filter((r) => !xsState.pets?.[r.id] && r.tier !== "chase" && r.tier !== "l");
+        if (current.guarDay === today() || !available.length || (s.mon || 0) < 80) return showPodMenu();
+        const pick = available[Math.floor(Math.random() * available.length)];
+        current.guarDay = today(); s.mon -= 80;
         const sp = species(pick.id), meta = REPTILE_META[pick.id];
         xsState.pets[pick.id] = { sp: pick.id, name: sp[1], xp: 0, hunger: 92, joy: 96, at: Date.now(), born: today() };
         if (!xsState.active) xsState.active = pick.id;
@@ -327,9 +343,11 @@ export function enterReptileHouse(o) {
       };
       const lb = el.querySelector("#rh-buy-lucky");
       if (lb) lb.onclick = () => {
+        if (!alive || lb.disabled || !modalEl.contains(lb) || !xsState) return;
+        const current = ensureSanctuary(xsState);
         const pool = REPTILE_LIST.filter((r) => ["r", "e", "l"].includes(r.tier));
-        if (!xsState || sc.luckyDay === today() || !pool.length || (s.mon || 0) < 70) return;
-        sc.luckyDay = today(); s.mon -= 70;
+        if (current.luckyDay === today() || !pool.length || (s.mon || 0) < 70) return showPodMenu();
+        current.luckyDay = today(); s.mon -= 70;
         const roll = Math.random(), want = roll < 0.65 ? "r" : roll < 0.92 ? "e" : "l";
         const sub = pool.filter((r) => r.tier === want);
         const pick = (sub.length ? sub : pool)[Math.floor(Math.random() * (sub.length ? sub.length : pool.length))];
@@ -375,8 +393,8 @@ export function enterReptileHouse(o) {
       </div>
     `, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
-      el.querySelector("#rh-again-mon").onclick = () => doHatch("mon");
-      el.querySelector("#rh-again-bell").onclick = () => doHatch("bell");
+      el.querySelector("#rh-again-mon").onclick = (event) => doHatch("mon", event.currentTarget);
+      el.querySelector("#rh-again-bell").onclick = (event) => doHatch("bell", event.currentTarget);
       el.querySelector("#rh-codex").onclick = () => showCodex();
     });
   }
@@ -1216,7 +1234,7 @@ export function enterReptileHouse(o) {
     });
   }
 
-  function showExpedition(lastMsg = "") {
+  function showExpedition(lastMsg = "", preferredId = "") {
     const x = xs();
     if (!x) return toast("Loading reptile data...");
     const sc = ensureSanctuary(x);
@@ -1228,24 +1246,38 @@ export function enterReptileHouse(o) {
     };
     const list = REPTILE_IDS.filter((id) => !!x.pets?.[id]).map((id) => ({ id, p: x.pets[id], sp: species(id) })).filter((r) => r.p && r.sp);
     const choices = list.length ? list : AMBASSADORS.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
-    if (sc.exp && TIERS[sc.exp.tier]) {
+    const selectedId = [preferredId, x.active].find((id) => choices.some((choice) => choice.id === id)) || choices[0]?.id;
+    if (sc.exp && !Object.hasOwn(TIERS, sc.exp.tier)) {
+      sc.exp = null;
+      saveXmas();
+    }
+    if (sc.exp) {
       const job = sc.exp;
+      if (!Number.isFinite(job.endAt)) {
+        job.endAt = Date.now();
+        saveXmas();
+      }
       const t = TIERS[job.tier], sp = species(job.pid);
       const leftMs = Math.max(0, sc.exp.endAt - Date.now());
-      const pct = Math.min(100, Math.round(((t.sec * 1000 - leftMs) / (t.sec * 1000)) * 100));
+      const pct = expeditionPercent(t.sec, leftMs);
       const ready = leftMs <= 0;
+      const explorerPet = x.pets?.[job.pid];
+      const explorerStage = explorerPet ? petStage(petLevel(explorerPet).level) : 2;
+      const recipient = expeditionCompanion(x, job.pid);
+      const recipientName = (pet) => esc(pet.name || species(pet.sp)?.[1] || "your companion");
+      const xpPreview = recipient ? `, +${t.xp} XP for ${recipientName(recipient)}` : "";
       const surveyNote = canEarnMorphSurveyNote(x, t.zone, job.pid);
       openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🧭 Herp Expedition · ${t.label}</h3><button type="button" class="btn btn-sm" id="rh-eclose">Close</button></div>
         <div style="text-align:center;padding:10px 0">
-          <div>${petSvg(sc.exp.pid, 2, ready ? "love" : "happy", { size: 96 })}</div>
-          <strong style="font-size:15px;display:block;margin:6px 0">${esc(sp?.[1] || "Explorer")}</strong>
+          <div>${sp ? petSvg(job.pid, explorerStage, ready ? "love" : "happy", { size: 96, variant: explorerPet?.variant }) : ""}</div>
+          <strong style="font-size:15px;display:block;margin:6px 0">${esc(explorerPet?.name || sp?.[1] || "Explorer")}</strong>
           <div style="max-width:340px;margin:8px auto;height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">
             <div id="rh-exp-bar" style="height:100%;width:${pct}%;background:linear-gradient(90deg,#9be36d,#ffd84d);transition:width .3s"></div>
           </div>
           <div id="rh-exp-eta" class="muted" style="font-size:13px;margin-bottom:12px">${ready ? "Expedition complete! Ready to claim." : `${Math.ceil(leftMs / 1000)}s remaining…`}</div>
           ${surveyNote ? "<p>Research bonus · +1 habitat field note on claim</p>" : ""}
           ${ready
-            ? `<button type="button" class="btn btn-accent" id="rh-exp-claim">🎁 Claim (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}` : ""})</button>`
+            ? `<button type="button" class="btn btn-accent" id="rh-exp-claim">🎁 Claim (+${t.mon} mon, +${t.bells} Bells${xpPreview}${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}` : ""})</button>`
             : `<button type="button" class="btn btn-sm" id="rh-exp-rush" ${(s.mon || 0) >= 10 ? "" : "disabled"}>⚡ Rush Finish · 10 mon</button>`}
         </div>`, (el) => {
         el.querySelector("#rh-eclose").onclick = closeModal;
@@ -1254,11 +1286,10 @@ export function enterReptileHouse(o) {
           if (sc.exp !== job || job.endAt > Date.now()) return;
           s.mon += t.mon; x.bells = (x.bells || 0) + t.bells;
           if (t.fossil) sc.fossils = (sc.fossils || 0) + t.fossil;
-          if (x.pets?.[sc.exp.pid]) { x.pets[sc.exp.pid].xp = (x.pets[sc.exp.pid].xp || 0) + t.xp; x.pets[sc.exp.pid].joy = 100; }
-          else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
+          const awardedPet = awardCompanionXp(x, job.pid, t.xp);
           const foundNote = recordMorphSurvey(x, t.zone, job.pid);
           sc.exp = null; save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(1005, 272, "#9be36d", 55);
-          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}!` : "!"}${foundNote ? ` +1 field note for ${esc(HABITATS[t.zone].name)}.` : ""}`);
+          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells${awardedPet ? `, +${t.xp} XP for ${recipientName(awardedPet)}` : ""}${t.fossil ? `, +${t.fossil} Amber Fossil${t.fossil > 1 ? "s" : ""}!` : "!"}${foundNote ? ` +1 field note for ${esc(HABITATS[t.zone].name)}.` : ""}`);
         };
         if (rushBtn) rushBtn.onclick = () => {
           if ((s.mon || 0) < 10 || sc.exp !== job) return;
@@ -1268,10 +1299,10 @@ export function enterReptileHouse(o) {
         };
         if (!ready) {
           expTimer = setInterval(() => {
-            if (!el.isConnected || sc.exp !== job) return stopExpeditionTimer();
+            if (!alive || modalEl.hidden || !el.querySelector("#rh-exp-bar") || sc.exp !== job) return stopExpeditionTimer();
             const rem = Math.max(0, sc.exp.endAt - Date.now());
             const bar = el.querySelector("#rh-exp-bar"), eta = el.querySelector("#rh-exp-eta");
-            if (bar) bar.style.width = `${Math.min(100, Math.round(((t.sec * 1000 - rem) / (t.sec * 1000)) * 100))}%`;
+            if (bar) bar.style.width = `${expeditionPercent(t.sec, rem)}%`;
             if (eta) eta.textContent = rem <= 0 ? "Expedition complete! Ready to claim." : `${Math.ceil(rem / 1000)}s remaining…`;
             if (rem <= 0) showExpedition();
           }, 500);
@@ -1282,14 +1313,15 @@ export function enterReptileHouse(o) {
     openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;color:#9be36d">🧭 Sunscale Herp Expeditions</h3><button type="button" class="btn btn-sm" id="rh-eclose">Close</button></div>
       <p class="muted" style="font-size:13px;margin:0 0 10px">Dispatch a reptile to gather mon, Snowbells &amp; Amber Fossils! (Amber Fossils: ${sc.fossils || 0})</p>
       ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(155,227,109,.14);border:1px solid #9be36d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
-      <div style="margin-bottom:10px"><label style="font-size:13px">Explorer: <select id="rh-exp-pet" style="margin-left:6px;padding:4px 8px;border-radius:8px;background:#14201a;color:#fff;border:1px solid rgba(255,255,255,.25)">${choices.map((r) => `<option value="${r.id}">${esc(r.p?.name || r.sp[1])}</option>`).join("")}</select></label></div>
+      <div style="margin-bottom:10px"><label style="font-size:13px">Explorer: <select id="rh-exp-pet" style="margin-left:6px;padding:4px 8px;border-radius:8px;background:#14201a;color:#fff;border:1px solid rgba(255,255,255,.25)">${choices.map((r) => `<option value="${esc(r.id)}"${r.id === selectedId ? " selected" : ""}>${esc(r.p?.name || r.sp[1])}</option>`).join("")}</select></label></div>
       <p class="muted">Send an owned Morph Lab specimen to its home habitat to earn one extra field note per habitat per day.</p>
+      ${choices.length ? "" : `<p class="muted">No expedition companions are available.</p>`}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px">
         ${Object.entries(TIERS).map(([k, t]) => `<div style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
           <strong style="display:block;font-size:14px">${t.label}</strong>
-          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.fossil ? ` · +${t.fossil} Fossil${t.fossil > 1 ? "s" : ""}` : ""}</div>
+          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · up to +${t.xp} pet XP${t.fossil ? ` · +${t.fossil} Fossil${t.fossil > 1 ? "s" : ""}` : ""}</div>
           <div data-survey-status="${k}" aria-live="polite" style="font-size:12px"></div>
-          <button type="button" class="btn btn-sm btn-accent" data-rhe="${k}" style="margin-top:6px">Send Out</button>
+          <button type="button" class="btn btn-sm btn-accent" data-rhe="${k}"${choices.length ? "" : " disabled"} style="margin-top:6px">Send Out</button>
         </div>`).join("")}
       </div>`, (el) => {
       el.querySelector("#rh-eclose").onclick = closeModal;
@@ -1302,7 +1334,10 @@ export function enterReptileHouse(o) {
       updateSurveyStatus();
       el.querySelectorAll("[data-rhe]").forEach((b) => (b.onclick = () => {
         const tier = b.dataset.rhe, pid = explorer.value;
-        if (sc.exp || !TIERS[tier] || !choices.some((choice) => choice.id === pid)) return;
+        if (!alive || !el.contains(b) || sc.exp || !Object.hasOwn(TIERS, tier)) return;
+        const companion = choices.find((choice) => choice.id === pid);
+        const ownedNow = owned().some((id) => x.pets?.[id] && species(id));
+        if (!companion || (ownedNow ? !x.pets?.[pid] : !!companion.p)) return showExpedition("", pid);
         sc.exp = { pid, tier, endAt: Date.now() + TIERS[tier].sec * 1000 };
         saveXmas(); ping?.("tap"); showExpedition();
       }));
@@ -1365,6 +1400,8 @@ export function enterReptileHouse(o) {
     const x = xs();
     if (!x) return toast("Loading reptile data...");
     const sc = ensureSanctuary(x);
+    const researchBrief = morphBriefStatus(x);
+    const researchHabitat = HABITATS[researchBrief.habitat];
 
     const grants = [[6, 60, 25], [12, 125, 50], [18, 220, 90], [25, 340, 130]];
     const claimed = (sc.morphGrants ||= {});
@@ -1375,6 +1412,17 @@ export function enterReptileHouse(o) {
       ${lastMsg ? `<div style="padding:8px 12px;border-radius:10px;background:rgba(197,131,255,.16);border:1px solid #c583ff;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
       <button type="button" class="btn btn-sm btn-accent" id="rh-lab-exhibit">Curate a morph exhibit</button>
       <button type="button" class="btn btn-sm" id="rh-lab-quiz">Daily morph identification</button>
+      <button type="button" class="btn btn-sm" id="rh-lab-guide">Morph study guide</button>
+      <h4>Daily habitat research brief</h4>
+      <article style="padding:10px;border:1px solid ${researchHabitat.color}88;border-radius:9px;margin:8px 0">
+        <strong>${researchHabitat.badge} ${esc(researchHabitat.name)}</strong>
+        <p>Identify ${researchBrief.need} different morphs from this habitat correctly in daily or practice rounds.</p>
+        <progress max="${researchBrief.need}" value="${Math.min(researchBrief.count, researchBrief.need)}" aria-label="Daily habitat research progress"></progress>
+        <span>${Math.min(researchBrief.count, researchBrief.need)}/${researchBrief.need} distinct morphs</span>
+        <button type="button" class="btn btn-sm btn-accent" id="rh-brief-claim" ${researchBrief.canClaim ? "" : "disabled"}>
+          ${researchBrief.claimed ? "Brief reward claimed" : `Claim +${researchBrief.mon} mon and +${researchBrief.bells} Snowbells`}
+        </button>
+      </article>
       <h4>Habitat fieldwork</h4>
       <p class="muted">Finish all three daily care tasks to collect a field note. A matching Morph Lab specimen can earn a second note on a habitat expedition. Trade ${MORPH_STUDY_COST} notes from that habitat for a missing morph from its study list.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:12px">
@@ -1412,8 +1460,17 @@ export function enterReptileHouse(o) {
         </button>`).join("")}</div>
       <div style="text-align:center"><button type="button" class="btn btn-accent" id="rh-morph-scan" ${studyReady ? "" : "disabled"}>${studyReady ? "🧬 Run Daily Morph Scan (+12 mon, +20 XP)" : "Daily Morph Scan Complete ✓"}</button></div>`, (el) => {
       el.querySelector("#rh-mclose").onclick = closeModal;
+      el.querySelector("#rh-lab-guide").onclick = () => showMorphStudyGuide();
       el.querySelector("#rh-lab-quiz").onclick = () => showMorphIdentification();
       el.querySelector("#rh-lab-exhibit").onclick = () => showMorphExhibit();
+      el.querySelector("#rh-brief-claim").onclick = () => {
+        const reward = claimMorphBrief(x);
+        if (!reward) return;
+        s.mon += reward.mon;
+        x.bells = (x.bells || 0) + reward.bells;
+        save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done");
+        showMorphLab(`Research brief complete. +${reward.mon} mon and +${reward.bells} Snowbells.`);
+      };
       el.querySelectorAll("[data-study-care]").forEach((button) => (button.onclick = () => showHabitatModal(button.dataset.studyCare, true)));
       el.querySelectorAll("[data-study-note]").forEach((button) => (button.onclick = () => {
         if (!collectMorphNote(x, button.dataset.studyNote)) return;
@@ -1513,33 +1570,363 @@ export function enterReptileHouse(o) {
     });
   }
 
-  function showMorphIdentification(answers = [], day = today(), reward = null) {
+  function showMorphStudyGuide(habitat = "", savedOnly = false, query = "", collection = "", study = "", practiceLength = 3) {
+    const x = xs();
+    const pets = x.pets;
+    const sc = ensureSanctuary(x);
+    const learned = (id) => (sc.morphStudyProgress?.[id] || 0) >= 2;
+    const saved = new Set(sc.morphStudyList || []);
+    const journal = sc.morphStudyStats;
+    const learnedTotal = MORPH_LAB_CATALOG.filter(([id]) => learned(id)).length;
+    const collectedTotal = MORPH_LAB_CATALOG.filter(([id]) => pets[id]).length;
+    const accuracy = journal.questions ? Math.round((journal.correct / journal.questions) * 100) : 0;
+    const studyStreak = morphStudyStreak(x);
+    const milestoneGoals = [...new Set([10, 50, 100, MORPH_LAB_CATALOG.length].map((goal) => Math.min(goal, MORPH_LAB_CATALOG.length)))];
+    const progressCard = (label, value, goal) => `<div style="min-width:min(100%,190px);flex:1;padding:8px;border:1px solid #c583ff44;border-radius:8px">
+      <strong>${esc(label)}</strong><br><progress max="${goal}" value="${Math.min(value, goal)}" aria-label="${esc(label)} progress"></progress>
+      <small>${Math.min(value, goal)}/${goal}</small>
+    </div>`;
+    const studyMilestones = milestoneGoals.map((goal) => progressCard(`${goal} morphs learned`, learnedTotal, goal)).join("");
+    const collectionMilestones = milestoneGoals.map((goal) => progressCard(`${goal} morphs collected`, collectedTotal, goal)).join("");
+    const streakMilestones = [3, 7, 30].map((goal) => progressCard(`${goal}-day study streak`, studyStreak, goal)).join("");
+    const habitatGoals = Object.values(HABITATS).map(({ id, name }) => {
+      const goal = Math.min(5, MORPH_LAB_CATALOG.filter(([petId]) => REPTILE_META[petId][4] === id).length);
+      const learnedInHabitat = MORPH_LAB_CATALOG.filter(([petId]) => REPTILE_META[petId][4] === id && learned(petId)).length;
+      return progressCard(`${name}: learn ${goal}`, learnedInHabitat, goal);
+    }).join("");
+    const entries = MORPH_LAB_CATALOG.filter(([id]) => (!habitat || REPTILE_META[id][4] === habitat) && (!savedOnly || saved.has(id)));
+    openModal(`
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <h3 style="margin:0;color:#c583ff">Morph Study Guide</h3>
+        <button type="button" class="btn btn-sm" id="rh-guide-back">Back to Morph Lab</button>
+      </div>
+      <div class="chips">
+        <label>Find a morph <input type="search" id="rh-guide-search" value="${esc(query)}"></label>
+        <label>Habitat <select id="rh-guide-habitat">
+          <option value="">All habitats</option>
+          ${Object.values(HABITATS).map(({ id, name }) => `<option value="${id}" ${id === habitat ? "selected" : ""}>${esc(name)}</option>`).join("")}
+        </select></label>
+        <label>Collection <select id="rh-guide-collection">
+          <option value="">All specimens</option>
+          <option value="owned" ${collection === "owned" ? "selected" : ""}>Collected</option>
+          <option value="missing" ${collection === "missing" ? "selected" : ""}>Missing</option>
+        </select></label>
+        <label>Study progress <select id="rh-guide-progress">
+          <option value="">All progress levels</option>
+          <option value="review" ${study === "review" ? "selected" : ""}>Needs practice</option>
+          <option value="learned" ${study === "learned" ? "selected" : ""}>Learned</option>
+        </select></label>
+        <button type="button" class="btn btn-sm" id="rh-guide-clear-progress" ${study ? "" : "disabled"}>Clear progress filter</button>
+        <button type="button" class="btn btn-sm" id="rh-guide-review">Review unlearned morphs</button>
+        <button type="button" class="btn btn-sm" id="rh-guide-saved" aria-pressed="${savedOnly}">Saved only (${saved.size})</button>
+        <label>Practice length <select id="rh-guide-length">
+          <option value="3" ${practiceLength === 3 ? "selected" : ""}>3 specimens</option>
+          <option value="6" ${practiceLength === 6 ? "selected" : ""}>6 specimens</option>
+          <option value="12" ${practiceLength === 12 ? "selected" : ""}>12 specimens</option>
+        </select></label>
+        <button type="button" class="btn btn-sm btn-accent" id="rh-guide-practice" ${entries.length ? "" : "disabled"}>Practice this selection</button>
+      </div>
+      <section aria-label="Morph study journal" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:10px;border:1px solid #c583ff66;border-radius:9px">
+        <strong style="width:100%">Study journal</strong>
+        <span>${journal.rounds} completed rounds</span>
+        <span>${journal.correct}/${journal.questions} correct · ${accuracy}% accuracy</span>
+        <span>${journal.perfect} perfect rounds</span>
+        <span>🔥 ${studyStreak}-day study streak</span>
+        <span>${learnedTotal}/${MORPH_LAB_CATALOG.length} morphs learned</span>
+      </section>
+      <details>
+        <summary>Milestones and habitat goals</summary>
+        <h4>Study milestones</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">${studyMilestones}</div>
+        <h4>Collection milestones</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">${collectionMilestones}</div>
+        <h4>Study streaks</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">${streakMilestones}</div>
+        <h4>Habitat goals</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">${habitatGoals}</div>
+      </details>
+      <details ${habitat ? "" : "open"}>
+        <summary>Progress by habitat</summary>
+        <div class="chips">
+          ${Object.values(HABITATS).map(({ id, name }) => {
+            const specimens = MORPH_LAB_CATALOG.filter(([petId]) => REPTILE_META[petId][4] === id);
+            const count = specimens.filter(([petId]) => learned(petId)).length;
+            return `<button type="button" class="btn btn-sm" data-guide-overview="${id}" aria-pressed="${habitat === id}">
+              ${esc(name)} · ${count}/${specimens.length} learned
+            </button>`;
+          }).join("")}
+        </div>
+      </details>
+      <p id="rh-guide-count" role="status"></p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px">
+        ${entries.map(([id, name, note]) => {
+          const [, , tier, , zone] = REPTILE_META[id];
+          return `<article data-guide-morph="${id}" style="padding:10px;border:1px solid #c583ff66;border-radius:9px">
+            ${petSvg(id, 1, "happy", { size: 76 })}
+            <h4 style="margin:4px 0">${esc(name)}</h4>
+            <p class="muted">${esc(HABITATS[zone].name)} · ${REPTILE_TIERS[tier].label} · ${pets[id] ? "Collected" : "Undiscovered"}</p>
+            <p>${esc(note)}</p>
+            <small>${learned(id) ? "Learned" : (sc.morphStudyProgress?.[id] || 0) + "/2 correct in a row"}</small>
+            <button type="button" class="btn btn-sm" data-study-save="${id}" aria-pressed="${saved.has(id)}" aria-label="Study list for ${esc(name)}">${saved.has(id) ? "Saved" : "Save for study"}</button>
+            <button type="button" class="btn btn-sm" data-study-compare="${id}" aria-label="Compare ${esc(name)}">Compare</button>
+          </article>`;
+        }).join("")}
+      </div>`, (el) => {
+      const search = el.querySelector("#rh-guide-search");
+      const progressSelect = el.querySelector("#rh-guide-progress");
+      const collectionSelect = el.querySelector("#rh-guide-collection");
+      const practice = el.querySelector("#rh-guide-practice");
+      const review = el.querySelector("#rh-guide-review");
+      const clearProgress = el.querySelector("#rh-guide-clear-progress");
+      const length = el.querySelector("#rh-guide-length");
+      const cards = new Map([...el.querySelectorAll("[data-guide-morph]")].map((card) => [card.dataset.guideMorph, card]));
+      let visible = [];
+      const updateSearch = () => {
+        const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const status = collectionSelect.value;
+        const matchingTextAndCollection = entries.filter(([id, name, note]) => {
+          const text = `${name} ${note}`.toLowerCase();
+          return (!status || !!pets[id] === (status === "owned")) && words.every((word) => text.includes(word));
+        });
+        review.textContent = `Review unlearned morphs (${matchingTextAndCollection.filter(([id]) => !learned(id)).length})`;
+        clearProgress.disabled = !progressSelect.value;
+        visible = entries.filter(([id, name, note]) => {
+          const text = `${name} ${note}`.toLowerCase();
+          const matches = (!status || !!pets[id] === (status === "owned")) && (!progressSelect.value || learned(id) === (progressSelect.value === "learned")) && words.every((word) => text.includes(word));
+          cards.get(id).hidden = !matches;
+          return matches;
+        });
+        el.querySelector("#rh-guide-count").textContent = visible.length
+          ? `${visible.length} shown · ${visible.filter(([id]) => pets[id]).length} collected · ${visible.filter(([id]) => learned(id)).length} learned · ${visible.filter(([id]) => saved.has(id)).length} saved`
+          : "No morphs match this selection.";
+        el.querySelector("#rh-guide-saved").setAttribute("aria-pressed", String(savedOnly));
+        el.querySelector("#rh-guide-saved").textContent = `Saved only (${visible.filter(([id]) => saved.has(id)).length})`;
+        practice.disabled = !visible.length;
+        const count = Math.min(visible.length, Number(length.value));
+        practice.textContent = count ? `Practice ${count} specimen${count === 1 ? "" : "s"}` : "Practice this selection";
+      };
+      search.oninput = updateSearch;
+      length.onchange = updateSearch;
+      collectionSelect.onchange = updateSearch;
+      progressSelect.onchange = updateSearch;
+      review.onclick = () => {
+        progressSelect.value = "review";
+        updateSearch();
+        search.focus({ preventScroll: true });
+      };
+      clearProgress.onclick = () => {
+        progressSelect.value = "";
+        updateSearch();
+        progressSelect.focus({ preventScroll: true });
+      };
+      updateSearch();
+      el.querySelector("#rh-guide-back").onclick = () => showMorphLab();
+      el.querySelectorAll("[data-study-compare]").forEach((button) => {
+        button.onclick = () => {
+          const term = search.value;
+          const status = collectionSelect.value;
+          const progress = progressSelect.value;
+          const lengthValue = Number(length.value);
+          showMorphComparison(button.dataset.studyCompare, habitat, "", () => {
+            showMorphStudyGuide(habitat, savedOnly, term, status, progress, lengthValue);
+            el.querySelector(`[data-study-compare="${button.dataset.studyCompare}"]`)?.focus();
+          }, "Back to Study Guide");
+        };
+      });
+      el.querySelector("#rh-guide-saved").onclick = () => {
+        showMorphStudyGuide(habitat, !savedOnly, search.value, collectionSelect.value, progressSelect.value, Number(length.value));
+        el.querySelector("#rh-guide-saved").focus();
+      };
+      el.querySelectorAll("[data-study-save]").forEach((button) => (button.onclick = () => {
+        const id = button.dataset.studySave;
+        if (saved.has(id)) saved.delete(id);
+        else saved.add(id);
+        sc.morphStudyList = [...saved];
+        saveXmas();
+        showMorphStudyGuide(habitat, savedOnly, search.value, collectionSelect.value, progressSelect.value, Number(length.value));
+        (el.querySelector(`[data-study-save="${id}"]`) || el.querySelector("#rh-guide-saved")).focus();
+      }));
+      const select = el.querySelector("#rh-guide-habitat");
+      const selectHabitat = (zone) => {
+        showMorphStudyGuide(zone, savedOnly, search.value, collectionSelect.value, progressSelect.value, Number(length.value));
+        el.querySelector("#rh-guide-habitat").focus({ preventScroll: true });
+      };
+      select.onchange = () => selectHabitat(select.value);
+      el.querySelectorAll("[data-guide-overview]").forEach((button) => {
+        button.onclick = () => selectHabitat(button.dataset.guideOverview);
+      });
+      practice.onclick = () => {
+        if (!visible.length) return;
+        const selection = new Set(visible.map(([id]) => id));
+        const count = Number(length.value);
+        const quiz = dailyMorphQuiz(`practice:${Math.random()}`, habitat, selection, count);
+        const guideState = { habitat, savedOnly, query: search.value, collection: collectionSelect.value, study: progressSelect.value, practiceLength: count };
+        showMorphIdentification([], today(), null, quiz, habitat, false, savedOnly, { studyIds: [...selection], count, guideState });
+      };
+    });
+  }
+
+  function showMorphComparison(firstId, habitat, guess = "", returnToReview = null, returnLabel = "Back to Results") {
+    const first = MORPH_LAB_CATALOG.find(([id]) => id === firstId);
+    if (!first) return showMorphStudyGuide(habitat);
+    const compareOptions = MORPH_LAB_CATALOG.filter(([id]) => id !== firstId);
+    const renderSpecimen = ([id, name, note]) => {
+      const [, , tier, , zone] = REPTILE_META[id];
+      return `<article style="padding:10px;border:1px solid #c583ff66;border-radius:9px">
+        ${petSvg(id, 1, "happy", { size: 120 })}
+        <h4>${guess && id === firstId ? "Correct answer · " : guess && id === guess ? "Your guess · " : ""}${esc(name)}</h4>
+        <p>${esc(HABITATS[zone].name)} · ${REPTILE_TIERS[tier].label}</p>
+        <p>${esc(note)}</p>
+      </article>`;
+    };
+    openModal(`
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <h3 style="margin:0;color:#c583ff">Compare Morphs</h3>
+        <button type="button" class="btn btn-sm" id="rh-compare-back">${returnToReview ? returnLabel : "Back to Study Guide"}</button>
+      </div>
+      <label>Compare with <select id="rh-compare-pet">
+        <option value="">Choose a morph</option>
+        ${compareOptions.map(([id, name]) => `<option value="${id}">${esc(name)}</option>`).join("")}
+      </select></label>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:8px">
+        ${renderSpecimen(first)}
+        <div id="rh-compare-preview" aria-live="polite"></div>
+      </div>`, (el) => {
+      el.querySelector("#rh-compare-back").onclick = () => {
+        if (returnToReview) return returnToReview();
+        showMorphStudyGuide(habitat);
+        el.querySelector(`[data-study-compare="${firstId}"]`)?.focus();
+      };
+      const select = el.querySelector("#rh-compare-pet");
+      select.onchange = () => {
+        const second = compareOptions.find(([id]) => id === select.value);
+        el.querySelector("#rh-compare-preview").innerHTML = second ? renderSpecimen(second) : "";
+      };
+      if (compareOptions.some(([id]) => id === guess)) {
+        select.value = guess;
+        select.onchange();
+      }
+      select.focus({ preventScroll: true });
+    });
+  }
+
+  function showMorphIdentification(answers = [], day = today(), reward = null, practice = null, habitat = "", pictureFirst = false, savedPractice = false, practiceOptions = null) {
     const x = xs();
     const sc = ensureSanctuary(x);
-    const quiz = dailyMorphQuiz(day);
-    const finished = sc.morphQuiz?.day === day;
+    const dailyFinished = !practice && sc.morphQuiz?.day === day;
+    const quiz = practice || (dailyFinished && sc.morphQuiz.quiz) || dailyMorphQuiz(day);
+    const finished = dailyFinished || (!!practice && answers.length === quiz.length);
+    const guesses = dailyFinished ? sc.morphQuiz.answers : answers;
+    const score = dailyFinished ? sc.morphQuiz.score : quiz.filter(({ id }, i) => id === guesses[i]).length;
+    const missed = finished && (!dailyFinished || sc.morphQuiz.quiz)
+      ? quiz.filter(({ id }, index) => id !== guesses[index]) : [];
+    const studyList = new Set(sc.morphStudyList || []);
+    const unsavedMisses = missed.filter(({ id }) => !studyList.has(id));
     const question = quiz[answers.length];
     const title = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <h3 style="margin:0;color:#c583ff">Daily Morph Identification</h3>
+      <h3 style="margin:0;color:#c583ff">${practice ? "Morph Identification Practice" : "Daily Morph Identification"}</h3>
       <button type="button" class="btn btn-sm" id="rh-id-back">Back to Morph Lab</button>
     </div>`;
-    openModal(`${title}${finished ? `
-      <p><strong>${sc.morphQuiz.score}/${quiz.length} correct</strong> · ${sc.morphQuiz.perfect} perfect days</p>
+    openModal(`${title}
+      <div class="chips">
+        <label>Practice habitat <select id="rh-id-habitat">
+          <option value="">All habitats</option>
+          ${Object.values(HABITATS).map(({ id, name }) => `<option value="${id}" ${id === habitat ? "selected" : ""}>${esc(name)}</option>`).join("")}
+        </select></label>
+        <label><input type="checkbox" id="rh-id-picture-first" ${pictureFirst ? "checked" : ""}> Picture-first practice</label>
+        ${practiceOptions?.guideState ? '<button type="button" class="btn btn-sm" id="rh-id-guide">Back to Study Guide</button>' : ""}
+        <button type="button" class="btn btn-sm" id="rh-id-practice">${savedPractice ? "Practice saved morphs" : practice ? "New practice set" : "Practice freely"}</button>
+        ${practice && !finished && quiz.length - answers.length > 1 ? '<button type="button" class="btn btn-sm" id="rh-id-shuffle">Shuffle remaining questions</button>' : ""}
+        ${missed.length ? `<button type="button" class="btn btn-sm" id="rh-id-save-missed" ${unsavedMisses.length ? "" : "disabled"}>${unsavedMisses.length ? `Save missed morphs (${unsavedMisses.length})` : "Missed morphs saved"}</button>` : ""}
+        ${missed.length ? `<button type="button" class="btn btn-sm btn-accent" id="rh-id-retry">Retry missed specimens (${missed.length})</button>` : ""}
+        ${practice ? '<button type="button" class="btn btn-sm" id="rh-id-daily">Daily challenge</button>' : ""}
+      </div>
+      ${practice ? "<p>Practice advances study progress without using your daily attempt.</p>" : ""}
+      ${finished ? `
+      <p><strong>${score}/${quiz.length} correct</strong>${dailyFinished ? ` · ${sc.morphQuiz.perfect} perfect days` : ""}</p>
       ${reward ? `<p role="status">Earned ${reward.mon} mon and ${reward.bells} Snowbells.</p>` : ""}
-      <ol>${quiz.map(({ id, note }, index) => {
-        const guess = sc.morphQuiz.answers[index];
+      <ol>${dailyFinished && !sc.morphQuiz.quiz ? "<li>Earlier results include a score only.</li>" : quiz.map(({ id, note }, index) => {
+        const guess = guesses[index];
         return `<li><strong>${esc(species(id)[1])}</strong> · ${esc(note)}
-          <br><small>${guess === id ? "Correct" : `Your answer: ${esc(species(guess)?.[1] || "Unknown")}`}</small></li>`;
+          <br><small>${guess === id ? "Correct" : `Your answer: ${esc(species(guess)?.[1] || "Unknown")}`}</small>
+          ${guess !== id && quiz[index].choices.includes(guess) ? `<button type="button" class="btn btn-sm" data-review-compare="${index}">Compare answers</button>` : ""}</li>`;
       }).join("")}</ol>
-      <p>A new set opens tomorrow.</p>` : `
-      <p>Specimen ${answers.length + 1} of ${quiz.length}. Identify each morph from its appearance and field notes.</p>
+      ${dailyFinished ? "<p>A new daily set opens tomorrow.</p>" : ""}` : `
+      <p id="rh-id-question-status" role="status" aria-live="polite" aria-atomic="true">Specimen ${answers.length + 1} of ${quiz.length}. ${pictureFirst ? "Identify the morph from its picture or reveal the field notes for a hint." : "Identify each morph from its appearance and field notes."}</p>
       <div aria-hidden="true">${petSvg(question.id, 1, "happy", { size: 110 })}</div>
-      <p><strong>${esc(HABITATS[question.zone].name)}</strong> · ${esc(question.note)}</p>
-      <div class="chips">${question.choices.map((id) => `<button type="button" class="btn btn-sm" data-morph-guess="${id}">${esc(species(id)[1])}</button>`).join("")}</div>`}`, (el) => {
+      ${pictureFirst ? `<details><summary>Reveal habitat and field notes</summary>
+        <p><strong>${esc(HABITATS[question.zone].name)}</strong> · ${esc(question.note)}</p></details>`
+        : `<p><strong>${esc(HABITATS[question.zone].name)}</strong> · ${esc(question.note)}</p>`}
+      <div class="chips" role="group" aria-label="Answer choices for specimen ${answers.length + 1}">${question.choices.map((id) => `<button type="button" class="btn btn-sm" data-morph-guess="${id}">${esc(species(id)[1])}</button>`).join("")}</div>`}`, (el) => {
       el.querySelector("#rh-id-back").onclick = () => showMorphLab();
+      const guide = el.querySelector("#rh-id-guide");
+      if (guide) guide.onclick = () => {
+        const state = practiceOptions.guideState;
+        showMorphStudyGuide(state.habitat, state.savedOnly, state.query, state.collection, state.study, state.practiceLength);
+      };
+      const shuffleButton = el.querySelector("#rh-id-shuffle");
+      if (shuffleButton) shuffleButton.onclick = () => {
+        const remaining = quiz.slice(answers.length);
+        for (let i = remaining.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+        }
+        if (remaining.length > 1 && remaining.every((question, index) => question.id === quiz[answers.length + index].id)) {
+          remaining.push(remaining.shift());
+        }
+        showMorphIdentification(answers, day, null, [...quiz.slice(0, answers.length), ...remaining], habitat, pictureFirst, savedPractice, practiceOptions);
+      };
+      el.querySelectorAll("[data-review-compare]").forEach((button) => (button.onclick = () => {
+        const index = Number(button.dataset.reviewCompare);
+        showMorphComparison(quiz[index].id, habitat, guesses[index], () => {
+          showMorphIdentification(answers, day, reward, practice, habitat, pictureFirst, savedPractice, practiceOptions);
+          el.querySelector(`[data-review-compare="${index}"]`)?.focus();
+        });
+      }));
+      el.querySelector("#rh-id-practice").onclick = () => {
+        const zone = el.querySelector("#rh-id-habitat").value;
+        const studyIds = practiceOptions?.studyIds ? new Set(practiceOptions.studyIds) : savedPractice ? new Set(sc.morphStudyList || []) : null;
+        const count = practiceOptions?.count || 3;
+        const next = dailyMorphQuiz(`practice:${Math.random()}`, zone, studyIds, count);
+        if (!next.length) {
+          const message = practiceOptions?.guideState
+            ? "No morphs from this study guide selection are in that habitat."
+            : savedPractice
+              ? "There are no saved morphs in that habitat."
+              : "There are no study morphs in that habitat.";
+          return toast(message);
+        }
+        showMorphIdentification([], today(), null, next, zone, el.querySelector("#rh-id-picture-first").checked, savedPractice, practiceOptions);
+      };
+      const daily = el.querySelector("#rh-id-daily");
+      if (daily) daily.onclick = () => showMorphIdentification();
+      const saveMissed = el.querySelector("#rh-id-save-missed");
+      if (saveMissed) saveMissed.onclick = () => {
+        const saved = new Set(sc.morphStudyList || []);
+        for (const { id } of missed) saved.add(id);
+        sc.morphStudyList = [...saved];
+        saveXmas();
+        saveMissed.textContent = "Missed morphs saved";
+        saveMissed.disabled = true;
+        el.querySelector("#rh-id-retry").focus({ preventScroll: true });
+      };
+      const retry = el.querySelector("#rh-id-retry");
+      if (retry) retry.onclick = () => {
+        const review = missed.map(({ choices, ...question }) => ({
+          ...question, choices: [...choices.slice(1), choices[0]],
+        }));
+        showMorphIdentification([], today(), null, review, habitat, pictureFirst, savedPractice, practiceOptions);
+      };
       el.querySelectorAll("[data-morph-guess]").forEach((button) => (button.onclick = () => {
-        if (day !== today()) return showMorphIdentification();
         const next = [...answers, button.dataset.morphGuess];
+        if (practice) {
+          if (next.length === quiz.length) {
+            recordMorphStudyRound(x, quiz, next);
+            saveXmas();
+          }
+          return showMorphIdentification(next, day, null, practice, habitat, pictureFirst, savedPractice, practiceOptions);
+        }
+        if (day !== today()) return showMorphIdentification();
         if (next.length < quiz.length) return showMorphIdentification(next, day);
         const result = finishMorphQuiz(x, next, day);
         if (result) {
@@ -1548,6 +1935,7 @@ export function enterReptileHouse(o) {
         }
         showMorphIdentification([], day, result);
       }));
+      el.querySelector("[data-morph-guess]")?.focus({ preventScroll: true });
     });
   }
 
@@ -1651,9 +2039,14 @@ export function enterReptileHouse(o) {
       </div>
       <div style="text-align:center"><button type="button" class="btn btn-accent" id="rh-jclaim" ${stampClaimed ? "disabled" : ""}>${stampClaimed ? "Daily Journal Stipend Claimed ✓" : "🏅 Sign Field Journal (+25 mon & +15 Snowbells)"}</button></div>`, (el) => {
       el.querySelector("#rh-jclose").onclick = closeModal;
-      el.querySelector("#rh-jclaim").onclick = () => {
-        if (sc.journalDay === today()) return;
-        sc.journalDay = today(); s.mon += 25; x.bells = (x.bells || 0) + 15;
+      const claim = el.querySelector("#rh-jclaim");
+      claim.onclick = () => {
+        if (!alive || claim.disabled || !el.contains(claim)) return;
+        const day = today();
+        if (sc.journalDay === day) return showTrophyJournal();
+        sc.journalDay = day;
+        s.mon = (Number(s.mon) || 0) + 25;
+        x.bells = (Number(x.bells) || 0) + 15;
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 235, "#ffd84d", 55);
         showTrophyJournal("🏅 Field Journal signed! +25 mon & +15 Snowbells!");
       };
@@ -1751,7 +2144,8 @@ export function enterReptileHouse(o) {
   }
 
   const onKey = (e) => {
-    if (!alive || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!alive || !box.contains(e.target) || e.isComposing || e.metaKey || e.ctrlKey || e.altKey
+      || document.querySelector(".modal, #reader:not([hidden]), #book:not([hidden]), .pop")) return;
     const k = e.key.toLowerCase();
     if (k === "tab") {
       if (!modalEl.hidden) keepTabIn(e, modalEl);
@@ -1783,6 +2177,7 @@ export function enterReptileHouse(o) {
   const onUp = (e) => keys.delete(e.key.toLowerCase());
   const onBlur = () => keys.clear();
   window.addEventListener("blur", onBlur);
+  box.addEventListener("focusout", (event) => { if (!box.contains(event.relatedTarget)) onBlur(); });
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onUp, true);
 

@@ -61,7 +61,7 @@ export function createMemory(o) {
         <p class="muted">Reveal two cards. If they differ, review them before turning them face down again.</p>
         <p class="muted">Moves: <strong>${game.moves}</strong> · Matched: <strong>${game.cards.filter((c) => c.matched).length / 2}/${game.pairs}</strong></p>
         <div id="mm-board" role="group" aria-label="Memory cards" style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;max-width:${game.hard ? 420 : 340}px;margin:10px 0">${grid}</div>
-        ${game.message ? `<p class="hint" id="mm-result" role="status" aria-live="polite">${game.message}</p>` : ""}
+        ${game.message ? `<p class="hint" id="mm-result" role="status" aria-live="polite" aria-atomic="true" ${game.over ? 'tabindex="-1" data-refocus' : ""}>${game.message}</p>` : ""}
         ${game.locked ? '<button type="button" class="btn btn-accent" id="mm-hide" data-refocus aria-describedby="mm-result">Turn unmatched cards back over</button>' : ""}
         ${!game.over ? '<button type="button" class="btn" id="mm-reset">Restart this match</button>' : ""}
         ${game.over ? `<div class="px-row"><button type="button" class="btn btn-accent" id="mm-go" ${!canFree && s.mon < 10 ? "disabled" : ""}>${canFree ? "Daily Free Match" : "4×4 Classic (10 mon)"}</button><button type="button" class="btn btn-accent" id="mm-hard" ${s.mon < 20 ? "disabled" : ""}>5×4 Blackwood Hard (20 mon)</button></div>` : ""}`;
@@ -102,7 +102,7 @@ export function createMemory(o) {
           const c = game.cards[idx];
           if (c.open || c.matched) return;
           c.open = true;
-          game.message = "";
+          game.message = `${c.name} at ${position(idx, game.hard ? 5 : 4)} revealed.`;
           game.flipped.push(idx);
           ping("blip");
 
@@ -112,11 +112,12 @@ export function createMemory(o) {
             const ca = game.cards[a], cb = game.cards[bIdx];
             if (ca.sym === cb.sym) {
               ca.matched = cb.matched = true;
-              game.message = `Matched ${ca.name}.`;
+              game.message = `Matched ${ca.name} at ${position(a, game.hard ? 5 : 4)} and ${position(bIdx, game.hard ? 5 : 4)}.`;
               game.flipped = [];
               ping("choice");
               if (game.cards.every((x) => x.matched)) {
                 game.over = true;
+                game.message = `All ${game.pairs} pairs matched in ${game.moves} moves.`;
                 st.wins++;
                 if (!game.hard && (!st.bestMoves || game.moves < st.bestMoves)) st.bestMoves = game.moves;
                 const par = game.hard ? 18 : 14;
@@ -128,15 +129,17 @@ export function createMemory(o) {
                 toast(`All ${game.pairs} pairs in ${game.moves} moves! +${pay} mon!`);
                 save(); hud();
               }
-              open(`[data-mm="${idx}"]`);
+              const nextCard = game.cards.findIndex((card) => !card.open && !card.matched);
+              open(game.over ? "#mm-result" : nextCard >= 0 ? `[data-mm="${nextCard}"]` : "#mm-result");
             } else {
-              game.message = `${ca.name} and ${cb.name} do not match.`;
+              game.message = `${ca.name} at ${position(a, game.hard ? 5 : 4)} and ${cb.name} at ${position(bIdx, game.hard ? 5 : 4)} do not match. Review them, then turn them face down.`;
               game.locked = true;
               open("#mm-hide");
             }
             return;
           }
-          open(`[data-mm="${idx}"]`);
+          const nextCard = game.cards.findIndex((card) => !card.open && !card.matched);
+          open(nextCard >= 0 ? `[data-mm="${nextCard}"]` : "#mm-result");
         };
       });
     });

@@ -1,10 +1,11 @@
 // The walkable interior shared by every pet house built from a pack: four habitats, three hatch pods,
 // roaming pets, a daily treat station, the behaviour theatre, the codex and the house's mini-game.
-import { recordPetRowVisit } from "./petrow-state.js";
+import { awardCompanionXp, expeditionCompanion, expeditionPercent, recordPetRowVisit } from "./petrow-state.js";
 import { esc, today } from "../util.js";
 import { species } from "../xmas/data.js";
 import { petSvg, petUrl } from "../xmas/art.js";
 import { xs, loadXmas, save as saveXmas } from "../xmas/core.js";
+import { EGG_ULTRA_CHASE_ID } from "../xmas/ultra-chase.js";
 import { DAILY_POD_CAP, POD_PRICE, ensureHouse, owned, buyPod, welcome, tierSummary, oddsTiles, petCard, cardGrid, bindSignatures, filterChips, filterPets, mountGame } from "../xmas/petshop.js";
 
 const TREAT_MON = 15;
@@ -145,26 +146,36 @@ export function enterPetHouse(house, o) {
   const wallet = { mon: () => s.mon || 0, spendMon: (n) => { s.mon -= n; save(); } };
   const podsLeft = () => Math.max(0, DAILY_POD_CAP - (xs() ? ensureHouse(xs(), house.slug).adopts : DAILY_POD_CAP));
 
-  async function openPod(currency) {
-    await loadXmas().catch(() => {});
-    if (!alive) return;
-    const res = buyPod(house, currency, wallet);
-    if (res.error) return toast(res.error);
-    addBurst(680, 396, house.tiers[res.tier].color, res.tier === "chase" ? 90 : 42);
-    ping?.("done");
-    if (res.note) toast(res.note.trim());
-    refreshHeader();
-    rebuildRoamers();
-    hud?.();
-    showHatch(res);
+  async function openPod(currency, button) {
+    if (!alive || button.disabled || !modalEl.contains(button)) return;
+    button.disabled = true;
+    try {
+      await loadXmas();
+      if (!alive || modalEl.hidden || !modalEl.contains(button)) return;
+      const res = buyPod(house, currency, wallet);
+      if (res.error) return toast(res.error);
+      addBurst(680, 396, house.tiers[res.tier].color, res.tier === "chase" ? 90 : 42);
+      ping?.("done");
+      if (res.note) toast(res.note.trim());
+      refreshHeader();
+      rebuildRoamers();
+      hud?.();
+      showHatch(res);
+    } catch (error) {
+      console.error(error);
+      if (alive && modalEl.contains(button)) toast("Could not open the pet pod.");
+    } finally {
+      if (alive && modalEl.contains(button)) button.disabled = false;
+    }
   }
   const podButtons = () => `<button type="button" class="btn btn-accent" data-buy="mon" ${podsLeft() && (s.mon || 0) >= POD_PRICE.mon ? "" : "disabled"}>Open ${esc(house.pod)} · ${POD_PRICE.mon} mon</button>
     <button type="button" class="btn btn-accent" data-buy="bell" ${podsLeft() && (xs()?.bells || 0) >= POD_PRICE.bells ? "" : "disabled"}>Open ${esc(house.pod)} · ${POD_PRICE.bells} Snowbells</button>
     <button type="button" class="btn" data-codex>Full odds &amp; codex</button>`;
   function bindPods(el) {
-    el.querySelectorAll("[data-buy]").forEach((b) => (b.onclick = () => { b.disabled = true; openPod(b.dataset.buy); }));
+    el.querySelectorAll("[data-buy]").forEach((b) => (b.onclick = () => openPod(b.dataset.buy, b)));
     const gbtn = el.querySelector("[data-guar]");
     if (gbtn) gbtn.onclick = () => {
+      if (!alive || gbtn.disabled || !modalEl.contains(gbtn)) return;
       const x = xs();
       if (!x) return;
       const a = ensureHouse(x, house.slug);
@@ -183,6 +194,7 @@ export function enterPetHouse(house, o) {
     };
     const lbtn = el.querySelector("[data-lucky]");
     if (lbtn) lbtn.onclick = () => {
+      if (!alive || lbtn.disabled || !modalEl.contains(lbtn)) return;
       const x = xs();
       if (!x) return;
       const a = ensureHouse(x, house.slug);
@@ -258,8 +270,9 @@ export function enterPetHouse(house, o) {
           const t = house.tiers[res.tier];
           return `<div style="padding:12px;border-radius:12px;border:1px solid ${t.color};background:rgba(255,255,255,.06);text-align:center">
             <div style="margin:0 auto 6px;width:110px;height:110px;background:radial-gradient(circle,${t.color}44,transparent 70%);border-radius:14px;display:grid;place-items:center">${petSvg(res.id, 2, "love", { size: 100, act: house.behaviours[res.id] ? "signature" : "" })}</div>
-            <strong style="display:block;font-size:14px">${esc(res.sp[1])}</strong>
+            <strong style="display:block;font-size:14px">${res.id === EGG_ULTRA_CHASE_ID ? "🌠 ULTRA CHASE · " : ""}${esc(res.sp[1])}</strong>
             <span class="pill" style="color:${t.color};border-color:${t.color};margin:4px 0">${esc(t.label)}</span>
+            ${res.id === EGG_ULTRA_CHASE_ID ? `<small style="display:block;color:#ff9bd2">1 in 500,000 bonus hatch</small>` : ""}
             <small style="display:block;font-weight:700;color:${res.dupe ? "#ffd84d" : "#8cff98"}">${res.dupe ? "Dupe → +60 XP!" : "New friend!"}</small>
           </div>`;
         }).join("")}
@@ -268,7 +281,8 @@ export function enterPetHouse(house, o) {
   }
   function showHatch(res) {
     const t = house.tiers[res.tier], m = res.meta;
-    openModal(`${head(esc(res.sp[1]), `<i>${esc(m.sci)}</i> · ${esc(m.habit)}`)}
+    const title = res.id === EGG_ULTRA_CHASE_ID ? `🌠 ULTRA CHASE! ${esc(res.sp[1])}` : esc(res.sp[1]);
+    openModal(`${head(title, `<i>${esc(m.sci)}</i> · ${esc(m.habit)}`)}
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0">
         <div style="width:150px;height:150px;flex:0 0 150px;background:radial-gradient(circle,${t.color}55,transparent 70%);border-radius:16px;display:grid;place-items:center">${petSvg(res.id, 2, "love", { size: 140, act: house.behaviours[res.id] ? "signature" : "" })}</div>
         <div style="flex:1;min-width:220px">
@@ -494,10 +508,13 @@ export function enterPetHouse(house, o) {
   const leave = () => {
     if (!alive) return;
     alive = false;
+    if (expTimer !== null) clearInterval(expTimer);
+    expTimer = null;
     gameCleanup?.();
     cancelAnimationFrame(raf);
     window.removeEventListener("keydown", onKey, true);
     window.removeEventListener("keyup", onUp, true);
+    window.removeEventListener("blur", onBlur);
     box.remove();
     onLeave?.();
   };
@@ -891,7 +908,7 @@ export function enterPetHouse(house, o) {
     });
   }
 
-  function showExpedition(lastMsg = "") {
+  function showExpedition(lastMsg = "", preferredId = "") {
     if (expTimer) { clearInterval(expTimer); expTimer = null; }
     const x = xs();
     if (!x) return toast("Give the house a moment to open up.");
@@ -903,47 +920,63 @@ export function enterPetHouse(house, o) {
     };
     const pool = owned().map((id) => ({ id, p: x.pets?.[id], sp: species(id) })).filter((r) => r.p && r.sp);
     const choices = pool.length ? pool : house.ambassadors.map((id) => ({ id, p: null, sp: species(id) })).filter((r) => r.sp);
-    if (a.exp && TIERS[a.exp.tier]) {
+    const selectedId = [preferredId, x.active].find((id) => choices.some((choice) => choice.id === id)) || choices[0]?.id;
+    if (a.exp && !Object.hasOwn(TIERS, a.exp.tier)) {
+      a.exp = null;
+      saveXmas();
+    }
+    if (a.exp) {
+      const job = a.exp;
+      if (!Number.isFinite(job.endAt)) {
+        job.endAt = Date.now();
+        saveXmas();
+      }
       const t = TIERS[a.exp.tier];
       const sp = species(a.exp.pid);
       const leftMs = Math.max(0, a.exp.endAt - Date.now());
-      const pct = Math.min(100, Math.round(((t.sec * 1000 - leftMs) / (t.sec * 1000)) * 100));
+      const pct = expeditionPercent(t.sec, leftMs);
       const ready = leftMs <= 0;
+      const explorerPet = x.pets?.[job.pid];
+      const explorerStage = explorerPet ? petStage(petLevel(explorerPet).level) : 2;
+      const recipient = expeditionCompanion(x, job.pid);
+      const recipientName = (pet) => esc(pet.name || species(pet.sp)?.[1] || "your companion");
+      const xpPreview = recipient ? `, +${t.xp} XP for ${recipientName(recipient)}` : "";
       openModal(`${head(`🧭 ${esc(house.name)} Expedition`, `${t.label} · Keepsakes: ${a.keepsakes || 0}`)}
         <div style="text-align:center;padding:10px 0">
-          <div>${petSvg(a.exp.pid, 2, ready ? "love" : "happy", { size: 96 })}</div>
-          <strong style="font-size:15px;display:block;margin:6px 0">${esc(sp?.[1] || "Explorer")}</strong>
+          <div>${sp ? petSvg(job.pid, explorerStage, ready ? "love" : "happy", { size: 96, variant: explorerPet?.variant }) : ""}</div>
+          <strong style="font-size:15px;display:block;margin:6px 0">${esc(explorerPet?.name || sp?.[1] || "Explorer")}</strong>
           <div style="max-width:340px;margin:8px auto;height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">
             <div id="ph-exp-bar" style="height:100%;width:${pct}%;background:linear-gradient(90deg,#6fd38a,#ffd84d);transition:width .3s"></div>
           </div>
           <div id="ph-exp-eta" class="muted" style="font-size:13px;margin-bottom:12px">${ready ? "Expedition complete! Ready to claim." : `${Math.ceil(leftMs / 1000)}s remaining…`}</div>
           ${ready
-            ? `<button type="button" class="btn btn-accent" id="ph-exp-claim">🎁 Claim Rewards (+${t.mon} mon, +${t.bells} Bells, +${t.xp} XP${t.ks ? ", +1 Keepsake" : ""})</button>`
+            ? `<button type="button" class="btn btn-accent" id="ph-exp-claim">🎁 Claim Rewards (+${t.mon} mon, +${t.bells} Bells${xpPreview}${t.ks ? ", +1 Keepsake" : ""})</button>`
             : `<button type="button" class="btn btn-sm" id="ph-exp-rush" ${(s.mon || 0) >= 10 ? "" : "disabled"}>⚡ Rush Finish · 10 mon</button>`}
         </div>`, (el) => {
         const claimBtn = el.querySelector("#ph-exp-claim");
         const rushBtn = el.querySelector("#ph-exp-rush");
         const claim = () => {
+          if (!alive || !el.contains(claimBtn) || a.exp !== job || job.endAt > Date.now()) return;
           s.mon += t.mon; x.bells = (x.bells || 0) + t.bells;
           if (t.ks) a.keepsakes = (a.keepsakes || 0) + t.ks;
-          if (x.pets?.[a.exp.pid]) { x.pets[a.exp.pid].xp = (x.pets[a.exp.pid].xp || 0) + t.xp; x.pets[a.exp.pid].joy = 100; }
-          else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + t.xp; }
+          const awardedPet = awardCompanionXp(x, job.pid, t.xp);
           a.exp = null;
           save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#6fd38a", 60);
-          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells, +${t.xp} XP${t.ks ? ", +1 Field Keepsake!" : "!"}`);
+          showExpedition(`🎁 Expedition complete! +${t.mon} mon, +${t.bells} Snowbells${awardedPet ? `, +${t.xp} XP for ${recipientName(awardedPet)}` : ""}${t.ks ? ", +1 Field Keepsake!" : "!"}`);
         };
         if (claimBtn) claimBtn.onclick = claim;
         if (rushBtn) rushBtn.onclick = () => {
-          if ((s.mon || 0) < 10 || !a.exp) return;
+          if (!alive || !el.contains(rushBtn) || (s.mon || 0) < 10 || a.exp !== job) return;
+          if (job.endAt <= Date.now()) return showExpedition();
           s.mon -= 10; a.exp.endAt = Date.now();
-          save(); refreshHeader(); showExpedition();
+          save(); saveXmas(); refreshHeader(); hud?.(); showExpedition();
         };
         if (!ready) {
           expTimer = setInterval(() => {
-            if (!el.isConnected || !a.exp) { clearInterval(expTimer); expTimer = null; return; }
+            if (!alive || !el.contains(rushBtn) || a.exp !== job) { clearInterval(expTimer); expTimer = null; return; }
             const rem = Math.max(0, a.exp.endAt - Date.now());
             const bar = el.querySelector("#ph-exp-bar"), eta = el.querySelector("#ph-exp-eta");
-            if (bar) bar.style.width = `${Math.min(100, Math.round(((t.sec * 1000 - rem) / (t.sec * 1000)) * 100))}%`;
+            if (bar) bar.style.width = `${expeditionPercent(t.sec, rem)}%`;
             if (eta) eta.textContent = rem <= 0 ? "Expedition complete! Ready to claim." : `${Math.ceil(rem / 1000)}s remaining…`;
             if (rem <= 0) { clearInterval(expTimer); expTimer = null; showExpedition(); }
           }, 500);
@@ -956,20 +989,24 @@ export function enterPetHouse(house, o) {
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         <label style="font-size:13px">Companion:
           <select id="ph-exp-pet" style="margin-left:6px;padding:4px 8px;border-radius:8px;background:#1d192b;color:#fff;border:1px solid rgba(255,255,255,.25)">
-            ${choices.map((r) => `<option value="${r.id}">${esc(r.p?.name || r.sp[1])}</option>`).join("")}
+            ${choices.map((r) => `<option value="${esc(r.id)}"${r.id === selectedId ? " selected" : ""}>${esc(r.p?.name || r.sp[1])}</option>`).join("")}
           </select>
         </label>
       </div>
+      ${choices.length ? "" : `<p class="muted">No expedition companions are available.</p>`}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px">
         ${Object.entries(TIERS).map(([k, t]) => `<div style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);text-align:center">
           <strong style="display:block;font-size:14px">${t.label}</strong>
-          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · +${t.xp} XP${t.ks ? " · +1 Keepsake" : ""}</div>
-          <button type="button" class="btn btn-sm btn-accent" data-go-exp="${k}" style="margin-top:6px">Send Out</button>
+          <div class="muted" style="font-size:12px;margin:4px 0">${t.sec}s · +${t.mon} mon · +${t.bells} Bells · up to +${t.xp} pet XP${t.ks ? " · +1 Keepsake" : ""}</div>
+          <button type="button" class="btn btn-sm btn-accent" data-go-exp="${k}"${choices.length ? "" : " disabled"} style="margin-top:6px">Send Out</button>
         </div>`).join("")}
       </div>`, (el) => {
       el.querySelectorAll("[data-go-exp]").forEach((b) => (b.onclick = () => {
         const tier = b.dataset.goExp, pid = el.querySelector("#ph-exp-pet").value;
-        if (!TIERS[tier] || !pid) return;
+        if (!alive || !el.contains(b) || a.exp || !Object.hasOwn(TIERS, tier)) return;
+        const companion = choices.find((choice) => choice.id === pid);
+        const ownedNow = owned().some((id) => x.pets?.[id] && species(id));
+        if (!companion || (ownedNow ? !x.pets?.[pid] : !!companion.p)) return showExpedition("", pid);
         a.exp = { pid, tier, endAt: Date.now() + TIERS[tier].sec * 1000 };
         saveXmas(); ping?.("tap");
         showExpedition();
@@ -982,36 +1019,35 @@ export function enterPetHouse(house, o) {
     if (!x) return toast("Give the house a moment to open up.");
     const a = ensureHouse(x, house.slug);
     const doneToday = a.nurseryDay === today();
+    const hasPet = !!x.pets?.[x.active];
     openModal(`${head(`🥚 ${esc(house.name)} Nursery`, `${doneToday ? "Cradle tended today ✓" : "1 Free Daily Nursery Care available"} · Total Tended: ${a.clutches || 0}`)}
       ${lastMsg ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,216,77,.14);border:1px solid #ffd84d;margin-bottom:10px;font-weight:700">${lastMsg}</div>` : ""}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
         <div style="padding:12px;border-radius:12px;border:1px solid rgba(255,190,80,.4);background:rgba(255,190,80,.1);text-align:center">
           <div style="font-size:28px">☀️</div>
           <strong style="display:block;font-size:14px;margin:4px 0">Sunlit Cradle</strong>
-          <div class="muted" style="font-size:12px;margin-bottom:8px">+28 mon &amp; +25 XP to Active Pet</div>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">+28 mon${hasPet ? " &amp; +25 XP to active pet" : ""}</div>
           <button type="button" class="btn btn-sm btn-accent" data-ph-nur="sun" ${doneToday ? "disabled" : ""}>Warm Sunlit Cradle</button>
         </div>
         <div style="padding:12px;border-radius:12px;border:1px solid rgba(155,170,255,.4);background:rgba(155,170,255,.1);text-align:center">
           <div style="font-size:28px">🌙</div>
           <strong style="display:block;font-size:14px;margin:4px 0">Moonlit Cradle</strong>
-          <div class="muted" style="font-size:12px;margin-bottom:8px">+22 Snowbells &amp; +45 XP to Active Pet</div>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">+22 Snowbells${hasPet ? " &amp; +45 XP to active pet" : ""}</div>
           <button type="button" class="btn btn-sm btn-accent" data-ph-nur="moon" ${doneToday ? "disabled" : ""}>Tend Moonlit Cradle</button>
         </div>
       </div>`, (el) => {
       el.querySelectorAll("[data-ph-nur]").forEach((b) => (b.onclick = () => {
-        if (a.nurseryDay === today()) return;
+        if (!alive || b.disabled || !el.contains(b) || a.nurseryDay === today()) return;
         const mode = b.dataset.phNur;
         a.nurseryDay = today();
         a.clutches = (a.clutches || 0) + 1;
-        if (mode === "sun") {
-          s.mon += 28;
-          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 25; x.pets[x.active].joy = 100; }
-        } else {
-          x.bells = (x.bells || 0) + 22;
-          if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 45; x.pets[x.active].joy = 100; }
-        }
+        const sun = mode === "sun";
+        const xp = sun ? 25 : 45;
+        if (sun) s.mon += 28;
+        else x.bells = (x.bells || 0) + 22;
+        const pet = awardCompanionXp(x, x.active, xp);
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#ffd84d", 55);
-        showNursery(mode === "sun" ? "☀️ Sunlit Cradle tended! +28 mon & +25 Active XP!" : "🌙 Moonlit Cradle tended! +22 Snowbells & +45 Active XP!");
+        showNursery(`${sun ? "☀️ Sunlit Cradle tended! +28 mon" : "🌙 Moonlit Cradle tended! +22 Snowbells"}${pet ? ` &amp; +${xp} pet XP` : ""}!`);
       }));
     });
   }
@@ -1034,16 +1070,17 @@ export function enterPetHouse(house, o) {
         </div>`).join("")}
       </div>`, (el) => {
       el.querySelectorAll("[data-ph-spa]").forEach((b) => (b.onclick = () => {
+        if (!alive || b.disabled || !el.contains(b)) return;
+        if (a.spaDay !== today()) return showSpa();
         if ((a.spasToday || 0) >= 3) return;
         const pid = b.dataset.phSpa, sp = species(pid);
         if (!sp) return;
         a.spasToday = (a.spasToday || 0) + 1;
         a.spasTotal = (a.spasTotal || 0) + 1;
         s.mon += 20; x.bells = (x.bells || 0) + 12;
-        if (x.pets?.[pid]) { x.pets[pid].xp = (x.pets[pid].xp || 0) + 35; x.pets[pid].joy = 100; }
-        else if (x.active && x.pets?.[x.active]) { x.pets[x.active].xp = (x.pets[x.active].xp || 0) + 35; }
+        const pet = awardCompanionXp(x, pid, 35);
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#7fe8ff", 48);
-        showSpa(`🛁 ${esc(sp[1])} is brushed & sparkling! +20 mon, +12 Snowbells & +35 XP!`);
+        showSpa(`🛁 ${esc(sp[1])} is brushed & sparkling! +20 mon, +12 Snowbells${pet ? " &amp; +35 pet XP" : ""}!`);
       }));
     });
   }
@@ -1069,9 +1106,14 @@ export function enterPetHouse(house, o) {
         </div>`).join("")}
       </div>
       <div style="text-align:center"><button type="button" class="btn btn-accent" id="ph-jclaim" ${stampClaimed ? "disabled" : ""}>${stampClaimed ? "Daily Journal Stipend Claimed ✓" : "🏅 Sign Shop Journal (+25 mon & +15 Snowbells)"}</button></div>`, (el) => {
-      el.querySelector("#ph-jclaim").onclick = () => {
-        if (a.journalDay === today()) return;
-        a.journalDay = today(); s.mon += 25; x.bells = (x.bells || 0) + 15;
+      const claim = el.querySelector("#ph-jclaim");
+      claim.onclick = () => {
+        if (!alive || claim.disabled || !el.contains(claim)) return;
+        const day = today();
+        if (a.journalDay === day) return showTrophyJournal();
+        a.journalDay = day;
+        s.mon = (Number(s.mon) || 0) + 25;
+        x.bells = (Number(x.bells) || 0) + 15;
         save(); saveXmas(); refreshHeader(); hud?.(); ping?.("done"); addBurst(680, 396, "#ffd84d", 55);
         showTrophyJournal("🏅 Shop Journal signed! +25 mon & +15 Snowbells!");
       };
@@ -1143,21 +1185,23 @@ export function enterPetHouse(house, o) {
   }
 
   const onKey = (e) => {
-    if (!alive || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!alive || !box.contains(e.target) || e.isComposing || e.metaKey || e.ctrlKey || e.altKey
+      || document.querySelector(".modal, #reader:not([hidden]), #book:not([hidden]), .pop")) return;
     const k = e.key.toLowerCase();
     if (k === "tab") return;
     if (k === "escape") {
       e.preventDefault();
       e.stopPropagation();
+      if (e.repeat) return;
       if (!modalEl.hidden) closeModal();
       else leave();
       return;
     }
     // While a panel is open its own controls (and any mini-game) receive the keys.
-    if (!modalEl.hidden) return;
+    if (!modalEl.hidden || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
     e.stopPropagation();
     if (k === "e" || k === " " || k === "enter") {
-      if (k !== "e" && e.target.closest?.("button")) return;
+      if (k !== "e" && e.target.closest?.("button, a[href], summary")) return;
       e.preventDefault();
       if (!e.repeat) nearby()?.go();
       return;
@@ -1169,6 +1213,9 @@ export function enterPetHouse(house, o) {
     }
   };
   const onUp = (e) => keys.delete(e.key.toLowerCase());
+  const onBlur = () => keys.clear();
+  window.addEventListener("blur", onBlur);
+  box.addEventListener("focusout", (event) => { if (!box.contains(event.relatedTarget)) onBlur(); });
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onUp, true);
 

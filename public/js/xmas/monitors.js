@@ -4,6 +4,7 @@ import { species } from "./data.js";
 import { petSvg } from "./art.js";
 import { xs, loadXmas, save as saveXmas, earn, grant, isSeason } from "./core.js";
 import { settings } from "../store.js";
+import { EGG_ULTRA_CHASE_ID } from "./ultra-chase.js";
 import {
   REPTILE_TIERS,
   HABITATS,
@@ -109,6 +110,7 @@ export async function mountMonitorEvent(host, ui = {}) {
                 <td>${esc(t.note)}</td>
               </tr>
             `).join("")}
+            <tr><th>Universal chase</th><td><strong>0.0002%</strong></td><td>Wishstar Kitsune · 1 in 500,000 per Terrarium Pod</td></tr>
           </table>
         </details>
       </div>
@@ -168,9 +170,10 @@ export async function mountMonitorEvent(host, ui = {}) {
       sc.adopts = (sc.adopts || 0) + 1;
       const r = rollReptilePod(X);
       const t = REPTILE_TIERS[r.tier];
+      const reveal = r.id === EGG_ULTRA_CHASE_ID ? "🌠 ULTRA CHASE! " : "";
       lastRes = r.dupe
-        ? `${r.sp[1]} (${t.label} · ${r.meta[3]}) duplicate → +60 XP & full joy!`
-        : `Hatched ${r.sp[1]} (${t.label} · ${r.meta[3]})!`;
+        ? `${reveal}${r.sp[1]} (${t.label} · ${r.meta[3]}) duplicate → +60 XP & full joy!`
+        : `${reveal}Hatched ${r.sp[1]} (${t.label} · ${r.meta[3]})!`;
       ui.ping?.("done");
       ui.hud?.();
       render();
@@ -183,9 +186,10 @@ export async function mountMonitorEvent(host, ui = {}) {
         sc.adopts = (sc.adopts || 0) + 1;
         const r = rollReptilePod(X);
         const t = REPTILE_TIERS[r.tier];
+        const reveal = r.id === EGG_ULTRA_CHASE_ID ? "🌠 ULTRA CHASE! " : "";
         lastRes = r.dupe
-          ? `${r.sp[1]} (${t.label} · ${r.meta[3]}) duplicate → +60 XP & full joy!`
-          : `Hatched ${r.sp[1]} (${t.label} · ${r.meta[3]})!`;
+          ? `${reveal}${r.sp[1]} (${t.label} · ${r.meta[3]}) duplicate → +60 XP & full joy!`
+          : `${reveal}Hatched ${r.sp[1]} (${t.label} · ${r.meta[3]})!`;
         ui.ping?.("done");
         ui.hud?.();
         render();
@@ -251,7 +255,7 @@ export async function mountMonitorEvent(host, ui = {}) {
         if (score >= 12 && sc.freeDay !== today()) {
           sc.freeDay = today();
           const r = rollReptilePod(X);
-          msg += ` Daily Bonus: ${r.dupe ? `${r.sp[1]} +60 XP` : `Hatched ${r.sp[1]}!`}!`;
+          msg += ` Daily Bonus: ${r.id === EGG_ULTRA_CHASE_ID ? "🌠 ULTRA CHASE! " : ""}${r.dupe ? `${r.sp[1]} +60 XP` : `Hatched ${r.sp[1]}!`}!`;
         }
         saveXmas();
         lastRes = msg;

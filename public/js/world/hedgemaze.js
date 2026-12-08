@@ -52,7 +52,8 @@ export function createHedgeMaze(o) {
   st.done ||= {};
   let last = "";
 
-  function open(focusPosition = false) {
+  function open(keepPositionFocus = false) {
+    if (!keepPositionFocus) last = "";
     const day = today();
     if (st.day !== day) { st.day = day; st.run = null; }
     const walls = buildMaze(day);
@@ -80,7 +81,7 @@ export function createHedgeMaze(o) {
         ping("blip");
       }
       st.run = { x: 0, y: 0, got: [], moves: 0 };
-      save(); hud(); open();
+      save(); hud(); open(true);
     }
 
     function tryMove(x, y) {
@@ -88,22 +89,25 @@ export function createHedgeMaze(o) {
       const dx = x - run.x, dy = y - run.y;
       if (Math.abs(dx) + Math.abs(dy) !== 1) return;
       const w = walls[run.y][run.x];
-      if (dx === 1 && w.r) return;
-      if (dx === -1 && w.l) return;
-      if (dy === 1 && w.b) return;
-      if (dy === -1 && w.t) return;
+      if (dx === 1 && w.r || dx === -1 && w.l || dy === 1 && w.b || dy === -1 && w.t) {
+        last = `That path is blocked. You are at row ${run.y + 1}, column ${run.x + 1}.`;
+        open(true);
+        return;
+      }
       run.x = x; run.y = y; run.moves++;
       const key = `${x},${y}`;
+      let foundLantern = false;
       if (at(x, y) && !run.got.includes(key)) {
         run.got.push(key);
+        foundLantern = true;
         ping("blip");
-        toast(`Lantern ${run.got.length} of 3 found.`);
       }
       if (x === N - 1 && y === N - 1) {
         if (run.got.length >= 3) { save(); finish(); return; }
-        toast(`The gate needs all three lanterns — ${run.got.length} of 3 found.`);
+        last = `You reached the gate at row ${run.y + 1}, column ${run.x + 1}. It needs all three lanterns. ${run.got.length} of 3 collected.`;
+      } else {
+        last = `Moved to row ${run.y + 1}, column ${run.x + 1}. ${run.got.length} of 3 lanterns collected.${foundLantern ? ` Lantern ${run.got.length} found.` : ""}`;
       }
-      last = "";
       save(); open(true);
     }
 
@@ -121,7 +125,8 @@ export function createHedgeMaze(o) {
     const passages = DIRECTIONS.filter(([, , side]) => !walls[run.y][run.x][side]);
     const step = ([, name, side, dx, dy]) => {
       if (walls[run.y][run.x][side]) {
-        toast(`The path ${name.toLowerCase()} is blocked.`);
+        last = `The path ${name.toLowerCase()} is blocked. You are at row ${run.y + 1}, column ${run.x + 1}.`;
+        open(true);
         return;
       }
       tryMove(run.x + dx, run.y + dy);
@@ -130,7 +135,7 @@ export function createHedgeMaze(o) {
     panel(`Lantern Hedge Maze · ${st.solves} solved`, `
       <p class="muted">Walk from the fox to the gate, collecting all three lanterns. Use the direction buttons, tap an adjacent square, or focus your position and use the arrow keys. A fresh maze grows every day.</p>
       <div><div style="display:grid;grid-template-columns:repeat(${N},1fr);grid-template-rows:repeat(${N},minmax(0,1fr));aspect-ratio:1;flex:none;box-sizing:border-box;width:100%;max-width:360px;margin:10px auto;border:2px solid #2f5a3a;border-radius:6px;overflow:hidden">${cells.join("")}</div></div>
-      <p id="hm-position" tabindex="0" ${focusPosition ? "data-refocus" : ""}>Row ${run.y + 1}, column ${run.x + 1}. Open paths: ${passages.map(([, name]) => name).join(", ")}. ${run.got.length} of 3 lanterns collected.</p>
+      <p id="hm-position" role="status" aria-live="polite" aria-atomic="true" tabindex="0" ${keepPositionFocus ? "data-refocus" : ""}>${esc(last || `Row ${run.y + 1}, column ${run.x + 1}. Open paths: ${passages.map(([, name]) => name).join(", ") || "none"}. ${run.got.length} of 3 lanterns collected.`)}</p>
       <div id="hm-directions" class="chips" role="group" aria-label="Move through the maze" style="justify-content:center">
         ${DIRECTIONS.map(([key, name, side]) => `<button type="button" class="btn" data-maze-direction="${key}" aria-disabled="${walls[run.y][run.x][side]}" aria-describedby="hm-position">${name}${walls[run.y][run.x][side] ? " (blocked)" : ""}</button>`).join("")}
       </div>
@@ -149,7 +154,7 @@ export function createHedgeMaze(o) {
         event.preventDefault();
         step(direction);
       };
-      e.querySelector("#hm-reset").onclick = () => { st.run = { x: 0, y: 0, got: [], moves: 0 }; save(); open(); };
+      e.querySelector("#hm-reset").onclick = () => { st.run = { x: 0, y: 0, got: [], moves: 0 }; last = "Walk restarted at row 1, column 1. Find all three lanterns."; save(); open(true); };
     });
   }
 

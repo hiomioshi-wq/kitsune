@@ -7,12 +7,13 @@ const PAGES = [
   ["Manga: Spotlight", "manga", "spark"], ["Manga: Read Now (Sources)", "manga/sources", "book"], ["Manga: Browse & Filter", "manga/browse", "compass"], ["Manga: Charts & Rankings", "manga/charts", "chart"],
   ["Manga: Creators & Mangaka", "manga/creators", "edit"], ["Manga: New & Upcoming", "manga/releases", "fire"],
   ["Manga: Lists & Reading Guides", "manga/lists", "list"], ["Manga: Tracker & Bingo", "manga/tracker", "check"],
-  ["Manga: Kitsu Delivers (Originals)", "manga/originals", "star"], ["Manga: Classic & Public Domain", "manga/classic", "pages"],
+  ["Manga: Kitsune Originals (CC BY 4.0)", "manga/originals", "star"], ["Manga: Classic & Public Domain", "manga/classic", "pages"],
   ["Manga: Your Shelf", "manga/shelf", "shelf"],
   ["Discover: trending", "discover", "compass"], ["Classic manga (public domain)", "discover/classic", "compass"],
   ["Ebooks (Project Gutenberg)", "books", "book"], ["Scanned books (Internet Archive)", "books/scans", "book"], ["Audiobooks (LibriVox)", "books/audio", "headphones"],
+  ["Originals & free: Release calendar", "books/free", "clock"], ["Library tools: Release radar", "tools/radar", "clock"],
   ["Link & import", "link", "link"], ["Up next", "library/queue", "clock"], ["Notebook: highlights & notes", "notebook", "highlight"],
-  ["Stats & achievements", "stats", "chart"], ["Den: your nine-tailed fox", "den", "tails"], ["Atlas: your library as a star map", "atlas", "atlas"], ["Settings", "settings", "gear"], ["Backup & restore", "settings/data", "download"],
+  ["Stats & achievements", "stats", "chart"], ["Den: your nine-tailed fox", "den", "tails"], ["WebSim Celebration: history, simulator & rewards", "websim", "spark"], ["WebSim Plaza (Kitsune World)", "world/websim", "atlas"], ["Atlas: your library as a star map", "atlas", "atlas"], ["App Store: browse & install extensions", "store", "store"], ["App Store: submit an extension", "store/submit", "plus"], ["Settings", "settings", "gear"], ["Embed & Iframe generator", "embed", "browser"], ["Backup & restore", "settings/data", "download"],
 ];
 
 const ACTIONS = [
@@ -52,6 +53,12 @@ const ACTIONS = [
   ["Story games: play The Thirteenth Letter", "spark", () => (location.hash = "story/the-thirteenth-letter")],
   ["Review vocabulary flashcards", "star", () => (location.hash = "notebook/vocab")],
   ["Surprise me with a classic manga", "compass", () => { location.hash = "discover/classic"; setTimeout(() => document.querySelector("#c-surprise")?.click(), 900); }],
+  ["Surprise me with a Kitsune Original manga", "spark", async () => {
+    const [{ ORIGINALS, addOriginal, itemOut }, { openItem }, { isKids }] = await Promise.all([import("./originals.js"), import("./views/common.js"), import("./profiles.js")]);
+    const pool = ORIGINALS.filter((o) => o.type === "manga" && itemOut(o) && (!o.mature || !isKids()));
+    if (!pool.length) return;
+    openItem(await addOriginal(pool[Math.floor(Math.random() * pool.length)]));
+  }],
   ["Surprise me with a free ebook", "book", () => { location.hash = "books/ebooks"; setTimeout(() => document.querySelector("#b-surprise")?.click(), 900); }],
   ["Continue reading", "book", async () => {
     const s = await import("./store.js"); const p = await s.allProgress();
@@ -92,6 +99,7 @@ const ACTIONS = [
   ["Accounts, subscriptions & API keys", "gear", () => (location.hash = "accounts")],
   ["Publish my own work", "edit", () => (location.hash = "create")],
   ["Panel studio: make comic pages", "grid", () => (location.hash = "panels")],
+  ["Embed this current page as an iframe", "browser", () => { const cur = (location.hash.slice(1).split("?")[0]) || "home"; location.hash = cur.startsWith("embed") ? "embed" : "embed/" + cur; }],
   ["Wikis: Wikipedia, Fandom, Miraheze…", "globe", () => (location.hash = "wiki")],
   ["My year in review (Wrapped)", "chart", async () => (await import("./wrapped.js")).openWrapped()],
   ["Rescan library folder", "folder", async () => { const s = await import("./store.js"); if (!s.lib.features.libraryFolder) return (await import("./util.js")).toast("The library folder only exists when Kitsune runs on your computer."); const n = await s.rescanFolder(); (await import("./util.js")).toast(`Found ${n} volumes.`); }],
@@ -130,8 +138,8 @@ export function openPalette() {
     }, 250);
   };
 
-  let webPages = [], feedSpaces = [];
-  Promise.all([kvGet("webBookmarks", []), kvGet("webHistory", []), kvGet("feedSpaces", [])]).then(([b, h, sp]) => { const seen = new Set(); webPages = [...(b || []).map((x) => ({ ...x, mark: true })), ...(h || [])].filter((x) => x?.url && !seen.has(x.url) && seen.add(x.url)); feedSpaces = sp || []; if (input.value.trim()) draw(); }).catch(() => {});
+  let webPages = [], feedSpaces = [], miniApps = [];
+  Promise.all([kvGet("webBookmarks", []), kvGet("webHistory", []), kvGet("feedSpaces", []), import("./extensions.js").then((m) => m.getInstalledMiniApps())]).then(([b, h, sp, apps]) => { const seen = new Set(); webPages = [...(b || []).map((x) => ({ ...x, mark: true })), ...(h || [])].filter((x) => x?.url && !seen.has(x.url) && seen.add(x.url)); feedSpaces = sp || []; miniApps = apps || []; if (input.value.trim()) draw(); }).catch(() => {});
   const draw = () => {
     const q = input.value.trim().toLowerCase();
     const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
@@ -152,7 +160,8 @@ export function openPalette() {
       { group: "", label: "Audiobooks on LibriVox", icon: "headphones", href: "books/audio/" + encodeURIComponent(input.value.trim()) },
     ] : [];
     const actions = ACTIONS.filter(([l]) => !q || l.toLowerCase().includes(q)).slice(0, q ? 4 : 6).map(([label, ic, run]) => ({ group: "Actions", label, icon: ic, run }));
-    results = [...items, ...(insideQ && insideQ.toLowerCase() === q ? inside : []), ...spaceHits, ...webHits, ...web, ...actions, ...pages];
+    const appHits = miniApps.filter((a) => !q || `${a.name} ${a.tagline}`.toLowerCase().includes(q)).slice(0, 4).map((a) => ({ group: "Installed Mini-Apps", label: a.name, sub: a.tagline, icon: a.icon || "grid", run: async () => (await import("./extensions.js")).launchMiniApp(a) }));
+    results = [...items, ...(insideQ && insideQ.toLowerCase() === q ? inside : []), ...appHits, ...spaceHits, ...webHits, ...web, ...actions, ...pages];
     sel = Math.min(sel, Math.max(0, results.length - 1));
     let lastGroup = null;
     list.innerHTML = results.map((r, i) => {

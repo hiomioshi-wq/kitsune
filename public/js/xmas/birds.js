@@ -5,6 +5,7 @@ import { species } from "./data.js";
 import { petSvg } from "./art.js";
 import { xs, loadXmas, save as saveXmas, earn, grant, isSeason } from "./core.js";
 import { settings } from "../store.js";
+import { EGG_ULTRA_CHASE_ID } from "./ultra-chase.js";
 import {
   BIRD_TIERS,
   BIRD_HABITATS,
@@ -56,12 +57,13 @@ export function buyNest(currency, wallet = {}) {
 
 export const podMessage = (r) => {
   const t = BIRD_TIERS[r.tier];
-  return `${r.dupe ? `${r.sp[1]} (${t.label} · ${r.meta.chance}) again → +60 XP & full joy!` : `${r.sp[1]} (${t.label} · ${r.meta.chance}) hatched!`}${r.note || ""}`;
+  const reveal = r.id === EGG_ULTRA_CHASE_ID ? "🌠 ULTRA CHASE! " : "";
+  return `${reveal}${r.dupe ? `${r.sp[1]} (${t.label} · ${r.meta.chance}) again → +60 XP & full joy!` : `${r.sp[1]} (${t.label} · ${r.meta.chance}) hatched!`}${r.note || ""}`;
 };
 
-export const oddsTable = () => `<table class="xm-odds" style="margin-top:8px;width:100%">${Object.values(BIRD_TIERS).map((t) => `<tr><th style="color:${t.color}">${esc(t.label)} (${t.count})</th><td><strong>${esc(t.totalPct)}</strong></td><td>${esc(t.note)}</td></tr>`).join("")}</table>`;
+export const oddsTable = () => `<table class="xm-odds" style="margin-top:8px;width:100%">${Object.values(BIRD_TIERS).map((t) => `<tr><th style="color:${t.color}">${esc(t.label)} (${t.count})</th><td><strong>${esc(t.totalPct)}</strong></td><td>${esc(t.note)}</td></tr>`).join("")}<tr><th>Universal chase</th><td><strong>0.0002%</strong></td><td>Wishstar Kitsune · 1 in 500,000 per Nest Pod</td></tr></table>`;
 
-export const oddsTiles = () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0">${Object.values(BIRD_TIERS).map((t) => `<div style="padding:8px;border-radius:10px;border:1px solid ${t.color}66;background:rgba(128,128,128,.08)"><strong style="color:${t.color}">${esc(t.label)}</strong><div style="font-size:16px;font-weight:800">${esc(t.totalPct)}</div><small class="muted">${esc(t.perPct)} each</small></div>`).join("")}</div>`;
+export const oddsTiles = () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0">${Object.values(BIRD_TIERS).map((t) => `<div style="padding:8px;border-radius:10px;border:1px solid ${t.color}66;background:rgba(128,128,128,.08)"><strong style="color:${t.color}">${esc(t.label)}</strong><div style="font-size:16px;font-weight:800">${esc(t.totalPct)}</div><small class="muted">${esc(t.perPct)} each</small></div>`).join("")}<div style="padding:8px;border-radius:10px;border:1px solid #ff5cb866;background:rgba(255,92,184,.08)"><strong style="color:#ff5cb8">Wishstar Kitsune</strong><div style="font-size:16px;font-weight:800">1 in 500,000</div><small class="muted">Bonus chance on every Nest Pod</small></div></div>`;
 
 export function birdCard(r, s) {
   const sp = species(r.id), t = BIRD_TIERS[r.tier], hab = BIRD_HABITATS[r.zone], got = !!s?.pets?.[r.id], sig = BIRD_BEHAVIOURS[r.id];
@@ -313,7 +315,7 @@ export async function mountBirdHouse(host, ui = {}) {
         <details style="margin-top:10px">
           <summary style="cursor:pointer">Drop Probabilities (exact Nest Pod odds)</summary>
           ${oddsTable()}
-          <p class="hint">${esc(tierSummary())}. Chase birds only come from Nest Pods.</p>
+          <p class="hint">${esc(tierSummary())}. Aviary chases come from Nest Pods. Wishstar Kitsune has a separate 1 in 500,000 chance per pod.</p>
         </details>
       </div>
       <div class="chips" style="margin-bottom:10px">${FILTERS(filter)}</div>

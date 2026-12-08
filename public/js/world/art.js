@@ -247,6 +247,66 @@ export function drawHat(g, id) {
     s(id === "redthread_fedora" ? "#ff687a" : id === "tomorrow_monocle" ? "#9fe8ff" : "#ffd84d");
     g.fillRect(-9, -35, 18, 3);
   }
+  if (/^(vow_veil_crown|chancellor_mitre|bluehour_lens_crown|peony_door_circlet)$/.test(id)) {
+    const c = id === "vow_veil_crown" ? "#ff8fb8" : id === "chancellor_mitre" ? "#ffd84d" : id === "bluehour_lens_crown" ? "#7fb8ff" : "#7dffb2";
+    s(c); p(-15, -30, -16, -47, -7, -37, 0, -53, 7, -37, 16, -47, 15, -30);
+    s("#ffe8b0"); g.beginPath(); g.arc(0, -36, 3.5, 0, 7); g.fill();
+  }
+  if (/^(index_visor|manual_hardhat|raven_mascot_head|snowbell_hood|claimtag_cap|lease_bowler|toner_visor|orbital_gargoyle_helm|weather_gale_cap|postcat_bell_beret|bw_repair_hardhat|weather_rainhat|bluehour_beret|postcat_ears_cap)$/.test(id)) {
+    const c = id === "index_visor" ? "#3f3246" : id === "manual_hardhat" || id === "bw_repair_hardhat" ? "#ffd84d" : id === "raven_mascot_head" ? "#281e2c" : id === "snowbell_hood" ? "#243b5a" : id === "claimtag_cap" ? "#463a2c" : id === "lease_bowler" ? "#344454" : id === "toner_visor" ? "#4a1822" : id === "orbital_gargoyle_helm" ? "#283652" : id === "weather_gale_cap" || id === "weather_rainhat" ? "#34546c" : id === "bluehour_beret" ? "#243462" : "#4c324a";
+    s(c); g.beginPath(); g.ellipse(0, -31, 17, 5, 0, 0, 7); g.fill(); g.stroke();
+    p(-10, -32, -8, -46, 8, -46, 10, -32);
+    s(id === "toner_visor" ? "#ff5a6a" : id === "weather_gale_cap" || id === "weather_rainhat" ? "#9fe8ff" : "#ffd27a");
+    g.fillRect(-9, -35, 18, 3);
+  }
+  if (/^(cal_maw_crown|cal_silence_diadem|conv_refrain_crest|conv_brass_seed_crown|kitsu_nine_mask)$/.test(id)) {
+    const c = id === "cal_silence_diadem" ? "#ffd84d" : id === "cal_maw_crown" ? "#ffb54a" : id === "conv_refrain_crest" ? "#ff9e5e" : id === "conv_brass_seed_crown" ? "#7dffb2" : "#ffae5c";
+    s(c); p(-15, -30, -16, -47, -7, -37, 0, -53, 7, -37, 16, -47, 15, -30);
+    s(id === "cal_silence_diadem" ? "#5ce1e6" : "#fff0c0"); g.beginPath(); g.arc(0, -36, 3.5, 0, 7); g.fill();
+  }
+  if (/^(cal_choir_veil|conv_hush_hood|conv_carto_visor|kd_courier_cap|sb_buoy_beret|lm_compass_hat|ss_postmark_cap|sl_lantern_hood|cal_leviathan_helm|cal_tuning_hat|conv_route_cap)$/.test(id)) {
+    const c = id === "cal_choir_veil" || id === "cal_tuning_hat" ? "#1c4a6e" : id === "cal_leviathan_helm" ? "#122844" : id === "conv_hush_hood" || id === "conv_carto_visor" || id === "conv_route_cap" ? "#261c3e" : id === "kd_courier_cap" ? "#7a2c24" : id === "sb_buoy_beret" ? "#244c64" : id === "lm_compass_hat" ? "#5a4228" : id === "ss_postmark_cap" ? "#264e74" : "#2a5248";
+    s(c); g.beginPath(); g.ellipse(0, -31, 17, 5, 0, 0, 7); g.fill(); g.stroke();
+    p(-10, -32, -8, -46, 8, -46, 10, -32);
+    s(id.startsWith("cal_") ? "#5ce1e6" : id.startsWith("conv_") ? "#ff9e5e" : "#ffd878");
+    g.fillRect(-9, -35, 18, 3);
+  }
+  if (/^(co_alarm_hat|rt_frame_crest|pc_lion_mane_hat|vl_ash_crown|vl_whale_crown)$/.test(id)) {
+    const c = id === "co_alarm_hat" ? "#ffd875" : id === "rt_frame_crest" ? "#ff5c6e" : id === "pc_lion_mane_hat" ? "#ffb8d8" : id === "vl_ash_crown" ? "#ff884c" : "#ffa866";
+    s(c); p(-15, -30, -16, -47, -7, -37, 0, -53, 7, -37, 16, -47, 15, -30);
+    s(id === "vl_ash_crown" ? "#ffd890" : "#fff4d6"); g.beginPath(); g.arc(0, -36, 3.5, 0, 7); g.fill();
+  }
+  if (/^(sw_moon_hat|mt_vitrine_visor|sg_sonar_helm|sw_fountain_beret|co_greenhouse_hat|rt_apiary_veil|sg_conductor_hat|pc_tailor_top|sg_buoy_cap)$/.test(id)) {
+    const c = id === "sw_moon_hat" ? "#3d5278" : id === "mt_vitrine_visor" ? "#4e3c78" : id === "sg_sonar_helm" ? "#1c5464" : id === "sw_fountain_beret" ? "#324c72" : id === "co_greenhouse_hat" ? "#2c6848" : id === "rt_apiary_veil" ? "#8a621c" : id === "sg_conductor_hat" ? "#1c626a" : id === "pc_tailor_top" ? "#8a4262" : "#224a5e";
+    s(c); g.beginPath(); g.ellipse(0, -31, 17, 5, 0, 0, 7); g.fill(); g.stroke();
+    p(-10, -32, -8, -46, 8, -46, 10, -32);
+    s(id.startsWith("sg_") ? "#6ef0ff" : id.startsWith("sw_") ? "#b8e4ff" : id.startsWith("co_") ? "#9cf7b8" : id.startsWith("rt_") ? "#ffc857" : id.startsWith("mt_") ? "#d6b8ff" : "#ffb8d8");
+    g.fillRect(-9, -35, 18, 3);
+  }
+  if (/^(ot_kettle_crown|ut_fifth_mic_crown)$/.test(id)) {
+    s(id === "ot_kettle_crown" ? "#bfe8ff" : "#ff9fd8");
+    p(-15, -30, -16, -47, -7, -37, 0, -53, 7, -37, 16, -47, 15, -30);
+    s("#fff0c0"); g.beginPath(); g.arc(0, -36, 3.5, 0, 7); g.fill();
+  }
+  if (/^(ie_typewriter_hat|ie_choir_helm|ot_mothglass_visor|bb_station_cap|bb_clinic_beret|ss2_lighthouse_helm|rs_rescue_hood|ut_moonrise_toque|ie_press_cap|ot_teacup_beret)$/.test(id)) {
+    const c = id.startsWith("ie_") ? "#64281e" : id.startsWith("ot_") ? "#26486e" : id.startsWith("bb_") ? "#2e3c68" : id.startsWith("ss2_") ? "#1d4862" : id.startsWith("rs_") ? "#2e4c6e" : "#6a3420";
+    s(c); g.beginPath(); g.ellipse(0, -31, 17, 5, 0, 0, 7); g.fill(); g.stroke();
+    p(-10, -32, -8, -46, 8, -46, 10, -32);
+    s(id.startsWith("ie_") ? "#ffcf70" : id.startsWith("ot_") ? "#bfe8ff" : id.startsWith("bb_") ? "#a8c8ff" : id.startsWith("ss2_") ? "#92e8ff" : id.startsWith("rs_") ? "#9fe8ff" : "#ffc470");
+    g.fillRect(-9, -35, 18, 3);
+  }
+  if (/^(sa_index_crown|at_acorn_crown)$/.test(id)) {
+    s(id === "sa_index_crown" ? "#5ce1e6" : "#ffd875");
+    p(-15, -30, -16, -47, -7, -37, 0, -53, 7, -37, 16, -47, 15, -30);
+    s("#fff0c0"); g.beginPath(); g.arc(0, -36, 3.5, 0, 7); g.fill();
+  }
+  if (/^(sa_shelf_beret|ni_bell_helm|ni_ticket_cap|sa_footnote_hat|ni_aftercare_beanie)$/.test(id)) {
+    const c = id.startsWith("sa_") ? "#183c58" : "#2d2a3a";
+    s(c); g.beginPath(); g.ellipse(0, -31, 17, 5, 0, 0, 7); g.fill(); g.stroke();
+    p(-10, -32, -8, -46, 8, -46, 10, -32);
+    s(id.startsWith("sa_") ? "#5ce1e6" : "#ff9a5a");
+    g.fillRect(-9, -35, 18, 3);
+  }
 }
 
 export function drawFox(g, x, y, dir, step, fur, tails, hat, now, moving) {

@@ -1357,7 +1357,7 @@ export function mountCards(host, api, startFoe) {
       return deck();
     }
     if (a === "expDeck") {
-      const code = "LC1:" + btoa(JSON.stringify(c.deck));
+      const code = "LC1:" + btoa(unescape(encodeURIComponent(JSON.stringify(c.deck))));
       navigator.clipboard?.writeText(code).catch(() => {});
       prompt("Deck code (copied to clipboard):", code);
       return;
@@ -1366,7 +1366,17 @@ export function mountCards(host, api, startFoe) {
       const raw = prompt("Paste an LC1: deck code:");
       if (!raw) return;
       try {
-        const arr = JSON.parse(atob(raw.trim().replace(/^LC1:/, "")));
+        // LC1 codes were originally ASCII-only. Decode UTF-8 exports as well,
+        // while retaining compatibility with codes made by the old exporter.
+        const encoded = raw.trim().replace(/^LC1:/, "");
+        const binary = atob(encoded);
+        let decoded;
+        try {
+          decoded = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(binary, (ch) => ch.charCodeAt(0)));
+        } catch {
+          decoded = binary;
+        }
+        const arr = JSON.parse(decoded);
         if (!Array.isArray(arr)) throw 0;
         const next = [];
         for (const id of arr) {

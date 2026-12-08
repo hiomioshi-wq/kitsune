@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Salt-Clock Orchestra</title>
+  <rect width="360" height="520" fill="#12212c"/>
+  <path d="M0 294q60-34 120-8t120 4 120-10v240H0z" fill="#1b303f"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#9ec9be" opacity=".55"/>
+  <rect x="26" y="26" width="308" height="468" rx="2" fill="none" stroke="#9ec9be" opacity=".2"/>
+  <circle cx="180" cy="186" r="102" fill="#9ec9be" opacity=".09"/>
+  <g fill="none" stroke="#9ec9be" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 248v-86c0-42 34-76 76-76s76 34 76 76v86" stroke-width="2.6" opacity=".8"/>
+    <path d="M132 246V154M148 246V134M164 246V122M180 246V114M196 246V122M212 246V134M228 246V154" stroke-width="4"/>
+    <path d="M96 248q28-12 56 0t56 0 56 0" stroke-width="2.5"/>
+    <path d="M112 262q22-9 45 0t46 0 45 0" stroke-width="1.8" opacity=".65"/>
+  </g>
+  <g fill="none" stroke="#e2c07d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 104c0-10 7-18 16-18s16 8 16 18l5 12h-42z"/>
+    <circle cx="180" cy="121" r="3" fill="#e2c07d"/>
+  </g>
+  <g fill="#fff2e3" text-anchor="middle" font-family="Georgia, serif" font-size="32">
+    <text x="180" y="348">The Salt-Clock</text>
+    <text x="180" y="390">Orchestra</text>
+  </g>
+  <text x="180" y="444" text-anchor="middle" fill="#9ec9be" font-family="sans-serif" font-size="14">Kitsune Originals</text>
+  <text x="180" y="468" text-anchor="middle" fill="#fff2e3" font-family="sans-serif" letter-spacing="2" font-size="10">KITSUNE ORIGINALS</text>
+</svg>

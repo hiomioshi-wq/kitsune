@@ -122,14 +122,16 @@ function frame(doc, info) {
 }
 
 // ---------- the mini player: floats over everything and keeps playing while you browse ----------
-const MINI = { el: null };
+const MINI = { el: null, onResize: null };
 export function popOut(info, title = "") {
   closeMini();
   const el = document.createElement("div");
   el.id = "kb-mini"; el.className = "kb-mini";
   el.setAttribute("role", "dialog"); el.setAttribute("aria-label", `Mini player: ${title || info.name}`);
   el.style.setProperty("--pc", info.color);
-  el.dataset.size = localStorage.getItem("kitsune.miniSize") || "m";
+  let savedSize = "m";
+  try { if (["s", "m", "l"].includes(localStorage.getItem("kitsune.miniSize"))) savedSize = localStorage.getItem("kitsune.miniSize"); } catch {}
+  el.dataset.size = savedSize;
   el.innerHTML = `<div class="kb-mini-bar"><span class="kb-mini-dot"></span><strong>${esc(title || info.name)}</strong>
       <button type="button" data-mini="size" aria-label="Change size" title="Change size">⤢</button>
       ${info.page ? `<a href="${esc(info.page)}" target="_blank" rel="noopener" aria-label="Open on ${esc(info.name)}" title="Open on ${esc(info.name)}">${OUT}</a>` : ""}
@@ -139,8 +141,20 @@ export function popOut(info, title = "") {
   document.body.append(el);
   MINI.el = el;
   if (!title && info.page) preview(info.page).then((d) => { if (d?.title && MINI.el === el) $(".kb-mini-bar strong", el).textContent = d.title; });
-  const saved = JSON.parse(localStorage.getItem("kitsune.miniPos") || "null");
+  let saved = null;
+  try {
+    const pos = JSON.parse(localStorage.getItem("kitsune.miniPos") || "null");
+    if (pos && typeof pos === "object" && !Array.isArray(pos)) {
+      saved = {};
+      for (const key of ["left", "right", "top", "bottom"]) {
+        if (Number.isFinite(pos[key])) saved[key] = Math.max(0, Math.min(10000, pos[key]));
+      }
+      if (!Object.keys(saved).length) saved = null;
+    }
+  } catch {}
   place(saved || { right: 18, bottom: 18 });
+  MINI.onResize = () => place(saved || { right: 18, bottom: 18 });
+  window.addEventListener("resize", MINI.onResize);
   // drag by the bar; let go near an edge and it settles into the nearest corner
   const bar = $(".kb-mini-bar", el);
   bar.addEventListener("pointerdown", (e) => {
@@ -152,6 +166,7 @@ export function popOut(info, title = "") {
       bar.removeEventListener("pointermove", move); el.classList.remove("dragging");
       const b = el.getBoundingClientRect(), right = b.left + b.width / 2 > innerWidth / 2, bottom = b.top + b.height / 2 > innerHeight / 2;
       const pos = { [right ? "right" : "left"]: 18, [bottom ? "bottom" : "top"]: bottom ? 18 : 76 };
+      saved = pos;
       place(pos); try { localStorage.setItem("kitsune.miniPos", JSON.stringify(pos)); } catch {}
     };
     bar.addEventListener("pointermove", move); bar.addEventListener("pointerup", up, { once: true });
@@ -162,8 +177,18 @@ export function popOut(info, title = "") {
     if (b.dataset.mini === "size") { const s = { s: "m", m: "l", l: "s" }[el.dataset.size]; el.dataset.size = s; try { localStorage.setItem("kitsune.miniSize", s); } catch {} }
   });
 }
-function place(pos) { const el = MINI.el; if (!el) return; Object.assign(el.style, { left: "auto", right: "auto", top: "auto", bottom: "auto" }); for (const [k, v] of Object.entries(pos)) el.style[k] = v + "px"; }
-export function closeMini() { MINI.el?.remove(); MINI.el = null; }
+function place(pos) {
+  const el = MINI.el; if (!el) return;
+  Object.assign(el.style, { left: "auto", right: "auto", top: "auto", bottom: "auto" });
+  const rect = el.getBoundingClientRect();
+  const maxX = Math.max(0, innerWidth - rect.width - 8), maxY = Math.max(0, innerHeight - rect.height - 8);
+  for (const [k, v] of Object.entries(pos)) {
+    if (!["left", "right", "top", "bottom"].includes(k) || !Number.isFinite(v)) continue;
+    const max = k === "left" || k === "right" ? maxX : maxY;
+    el.style[k] = `${Math.max(0, Math.min(max, v))}px`;
+  }
+}
+export function closeMini() { if (MINI.onResize) window.removeEventListener("resize", MINI.onResize); MINI.onResize = null; MINI.el?.remove(); MINI.el = null; }
 
 // ---------- image viewer ----------
 export function lightbox(images, start = 0) {

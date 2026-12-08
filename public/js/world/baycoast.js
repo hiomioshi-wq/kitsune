@@ -2,11 +2,11 @@
 import { activePet, specie } from "./baycore.js";
 
 const TIDES = [
-  { id: "calm", name: "Calm Tide", icon: "🌊", bonus: "+15% shell value on the beach", color: "#58b8d8" },
-  { id: "ebb", name: "Silver Ebb", icon: "🐚", bonus: "+25% buried treasure luck", color: "#9fd8e8" },
-  { id: "surge", name: "Moonlit Surge", icon: "🌙", bonus: "+20% critter XP from care & races", color: "#7f88e8" },
-  { id: "sunburst", name: "Sunburst High", icon: "☀️", bonus: "+25% fruit & orchard yield", color: "#ffd25a" },
-  { id: "starlight", name: "Starlight Drift", icon: "✨", bonus: "Rare tide-bottles wash ashore", color: "#c583ff" },
+  { id: "calm", name: "Calm Tide", icon: "🌊", bonus: "+15% arcade tickets from beach shells", color: "#58b8d8" },
+  { id: "ebb", name: "Silver Ebb", icon: "🐚", bonus: "+25% buried treasure find radius", color: "#9fd8e8" },
+  { id: "surge", name: "Moonlit Surge", icon: "🌙", bonus: "+1 critter XP from care, +4 from races", color: "#7f88e8" },
+  { id: "sunburst", name: "Sunburst High", icon: "☀️", bonus: "25% chance for an extra fruit or crop", color: "#ffd25a" },
+  { id: "starlight", name: "Starlight Drift", icon: "✨", bonus: "35% chance for a rare bottle return", color: "#c583ff" },
 ];
 
 export function currentTide(now = Date.now()) {
@@ -14,9 +14,16 @@ export function currentTide(now = Date.now()) {
   return TIDES[idx];
 }
 
+function ensureCoast(b) {
+  const coast = b.coast && typeof b.coast === "object" && !Array.isArray(b.coast) ? b.coast : (b.coast = {});
+  for (const key of ["bottles", "charms", "wins"]) coast[key] = Number.isFinite(coast[key]) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(coast[key]))) : 0;
+  coast.lastBottle = Number.isFinite(coast.lastBottle) ? Math.max(0, Math.min(Date.now() + 45000, coast.lastBottle)) : 0;
+  return coast;
+}
+
 export function tidewatchPage(c) {
   const { b, page, say, ping, save, pay, checkGoals, esc } = c;
-  b.coast ||= { bottles: 0, charms: 0, lastBottle: 0 };
+  ensureCoast(b);
   const t = currentTide();
   const nextMin = Math.ceil((180000 - (Date.now() % 180000)) / 60000);
   const cdLeft = Math.max(0, Math.ceil((b.coast.lastBottle + 45000 - Date.now()) / 1000));
@@ -53,10 +60,10 @@ export function tidewatchPage(c) {
       if (roll < 0.35) {
         const got = pay(b, 30 + Math.floor(Math.random() * 35));
         msg = `A barnacled coin pouch washed back! +${got} shells.`;
-      } else if (roll < 0.68) {
+      } else if (roll < (currentTide().id === "starlight" ? 0.65 : 0.68)) {
         b.coast.charms = (b.coast.charms || 0) + 1;
         msg = "A sea-glass Tide Charm washed ashore! (+1 Tide Charm)";
-      } else if (roll < 0.9) {
+      } else if (roll < (currentTide().id === "starlight" ? 0.65 : 0.9)) {
         const f = ["mango", "peach", "coconut"][Math.floor(Math.random() * 3)];
         b.fruit[f] = (b.fruit[f] || 0) + 2;
         msg = `A floating crate of ${f}s bumped the pier! (+2 ${f})`;
@@ -78,7 +85,7 @@ export function tidewatchPage(c) {
 
 export function regattaPage(c) {
   const { b, page, say, ping, save, pay, checkGoals, esc } = c;
-  b.coast ||= { bottles: 0, charms: 0, lastBottle: 0, wins: 0 };
+  ensureCoast(b);
   const pet = activePet(b);
   const petName = pet ? (pet.name || specie(pet.sp)?.name || "Your critter") : "Your skiff";
 
@@ -135,7 +142,7 @@ export function regattaPage(c) {
           b.coast.wins = (b.coast.wins || 0) + 1;
           b.t.regattaWon = (b.t.regattaWon || 0) + 1;
           const got = pay(b, 55 + Math.min(45, (b.coast.wins || 0) * 5));
-          if (pet) pet.xp = (pet.xp || 0) + 18;
+          if (pet) pet.xp = (pet.xp || 0) + 18 + (currentTide().id === "surge" ? 4 : 0);
           save(); ping("done"); checkGoals();
           render(e, `Victory! ${petName} crossed the Moonwake buoy first! +${got} shells${pet ? " & +18 XP" : ""}.`);
         } else {

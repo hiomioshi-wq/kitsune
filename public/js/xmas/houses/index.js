@@ -98,6 +98,38 @@ import octopuses from "./octopuses.js";
 import octopusesArt from "./octopuses-art.js";
 import toucans from "./toucans.js";
 import toucansArt from "./toucans-art.js";
+import butterflies from "./butterflies.js";
+import butterfliesArt from "./butterflies-art.js";
+import raccoons from "./raccoons.js";
+import raccoonsArt from "./raccoons-art.js";
+import waterfowl from "./waterfowl.js";
+import waterfowlArt from "./waterfowl-art.js";
+import snails from "./snails.js";
+import snailsArt from "./snails-art.js";
+import bees from "./bees.js";
+import beesArt from "./bees-art.js";
+import mustelids from "./mustelids.js";
+import mustelidsArt from "./mustelids-art.js";
+import kingfishers from "./kingfishers.js";
+import kingfishersArt from "./kingfishers-art.js";
+import sprites from "./sprites.js";
+import spritesArt from "./sprites-art.js";
+import squirrels from "./squirrels.js";
+import squirrelsArt from "./squirrels-art.js";
+import koi from "./koi.js";
+import koiArt from "./koi-art.js";
+import hummingbirds from "./hummingbirds.js";
+import hummingbirdsArt from "./hummingbirds-art.js";
+import dinos from "./dinos.js";
+import dinosArt from "./dinos-art.js";
+import capybaras from "./capybaras.js";
+import capybarasArt from "./capybaras-art.js";
+import seals from "./seals.js";
+import sealsArt from "./seals-art.js";
+import fireflies from "./fireflies.js";
+import firefliesArt from "./fireflies-art.js";
+import phoenixes from "./phoenixes.js";
+import phoenixesArt from "./phoenixes-art.js";
 
 // [pack, art, lazy game loader], in Pet Row street order.
 const PACKS = [
@@ -149,6 +181,22 @@ const PACKS = [
   [hedgehogs, hedgehogsArt, () => import("./hedgehogs-game.js")],
   [octopuses, octopusesArt, () => import("./octopuses-game.js")],
   [toucans, toucansArt, () => import("./toucans-game.js")],
+  [butterflies, butterfliesArt, () => import("./butterflies-game.js")],
+  [raccoons, raccoonsArt, () => import("./raccoons-game.js")],
+  [waterfowl, waterfowlArt, () => import("./waterfowl-game.js")],
+  [snails, snailsArt, () => import("./snails-game.js")],
+  [bees, beesArt, () => import("./bees-game.js")],
+  [mustelids, mustelidsArt, () => import("./mustelids-game.js")],
+  [kingfishers, kingfishersArt, () => import("./kingfishers-game.js")],
+  [sprites, spritesArt, () => import("./sprites-game.js")],
+  [squirrels, squirrelsArt, () => import("./squirrels-game.js")],
+  [koi, koiArt, () => import("./koi-game.js")],
+  [hummingbirds, hummingbirdsArt, () => import("./hummingbirds-game.js")],
+  [dinos, dinosArt, () => import("./dinos-game.js")],
+  [capybaras, capybarasArt, () => import("./capybaras-game.js")],
+  [seals, sealsArt, () => import("./seals-game.js")],
+  [fireflies, firefliesArt, () => import("./fireflies-game.js")],
+  [phoenixes, phoenixesArt, () => import("./phoenixes-game.js")],
 ];
 
 export const HOUSES = PACKS.map(([pack, art, loadGame]) => buildHouse({ ...expandPetRowPack(pack), loadGame }, art));

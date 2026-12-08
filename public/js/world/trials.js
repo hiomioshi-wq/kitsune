@@ -161,6 +161,14 @@ export const TRIALS = [
   { id: "elysianparry", region: "elysianend", name: "Elysian Terminus Parry", how: "Deflect the starlight blades from all four sides.", ctl: "Arrows or WASD, or tap a side", time: 0, medals: [18, 30, 42], make: parry, c: "#ffd84d" },
   { id: "starparry", region: "lanternorchard", name: "Harbor Lantern Parry", how: "Stray carnival embers drift in from all four sides. Light each lantern the moment its ember reaches the ring.", ctl: "Arrows or WASD, or tap a side", time: 0, medals: [18, 30, 42], make: parry, c: "#ffc857" },
   { id: "moonseal", region: "estuary", name: "Moonlit Shell Seals", how: "The tide washes shell-seals ashore. Flip each shell and its neighbours to clear every red rune.", ctl: "Click, or arrows + Space", time: 45, medals: [8, 14, 20], make: seal, c: "#ffd8d0" },
+  { id: "ashmeadowdig", region: "bw_ash_meadow", name: "Ash-Meadow Clover Dig", how: "Uncover three buried ash-meadow caches before your picks run out.", ctl: "Click, or arrows + Space", time: 0, medals: [20, 30, 38], make: dig, c: "#a492c4" },
+  { id: "weatherplateausail", region: "weather_plateau", name: "Borrowed-Breeze Regatta", how: "Round the high-mist buoys on steady April gusts.", ctl: "← → or point the mouse", time: 75, medals: [25, 40, 52], make: sail, c: "#9fe8ff" },
+  { id: "bluehourparry", region: "bluehour_ridge", name: "Blue Hour Star Parry", how: "Catch stray twilight meteors before dusk ends.", ctl: "Arrows or WASD, or tap a side", time: 0, medals: [18, 30, 42], make: parry, c: "#7fb8ff" },
+  { id: "postcathop", region: "postcat_rooftops", name: "Postcat Slate Hop", how: "Hop cleanly between sunlit chimney-bell gables.", ctl: "Arrows or WASD, or tap where to hop", time: 50, medals: [10, 20, 30], make: lily, c: "#ffd27a" },
+  { id: "calypsoseal", region: "calypso_atoll", name: "Calypso Atoll Seals", how: "Flip the glowing reef seals to tune every chord.", ctl: "Click, or arrows + Space", time: 45, medals: [8, 14, 20], make: seal, c: "#5ce1e6" },
+  { id: "afterlightforge", region: "afterlight_terrace", name: "Afterlight Brass Forging", how: "Strike the brass-seed iron at the exact white-hot center.", ctl: "Space or tap", time: 0, medals: [14, 21, 26], make: forge, c: "#ff9e5e" },
+  { id: "kitsupassslalom", region: "kitsu_lantern_pass", name: "Nine-Lantern Pass Slalom", how: "Carve down Kitsu's snow-lantern chutes.", ctl: "← → or the mouse", time: 0, medals: [14, 21, 26], make: slalom, c: "#ffae5c" },
+  { id: "sleepingboatstea", region: "sleeping_boats_cove", name: "Sleeping-Boats Harbor Tea", how: "Hold to pour and stop inside the gold band for eight cups.", ctl: "Hold Space or hold the screen", time: 0, medals: [18, 27, 35], make: tea, hold: true, c: "#92e8ff" },
 ];
 export const MEDALS = ["", "Bronze", "Silver", "Gold"], medalFor = (t, n) => (n >= t.medals[2] ? 3 : n >= t.medals[1] ? 2 : n >= t.medals[0] ? 1 : 0);
 

@@ -2,6 +2,7 @@
 import { species } from "./data.js";
 import { AVIARY_ARRIVALS } from "./petrow-species.js";
 import { today } from "../util.js";
+import { rollUltraChase, ULTRA_CHASE_CHANCE } from "./ultra-chase.js";
 
 export const BIRD_TIERS = {
   c: { key: "c", label: "Common", color: "#8aa0b8", pct: 55 },
@@ -140,9 +141,10 @@ export function rollBirdId(u = Math.random() * 100) {
 
 export function rollBirdPod(X) {
   const s = X.xs();
-  const { id, tier } = rollBirdId();
+  const ultraId = rollUltraChase();
+  const { id, tier } = ultraId ? { id: ultraId, tier: "chase" } : rollBirdId();
   const sp = species(id);
-  const meta = BIRD_META[id];
+  const meta = BIRD_META[id] || { id, tier, sci: "Vulpes vulpes (storybook kitsune)", chance: ULTRA_CHASE_CHANCE, zone: "tropic", habit: "Universal egg chase" };
   if (s.pets[id]) {
     s.pets[id].xp = (s.pets[id].xp || 0) + 60;
     s.pets[id].joy = 100;

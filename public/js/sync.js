@@ -78,7 +78,13 @@ function mergeDwell(mine = {}, theirs = {}) {
 }
 
 export async function merge(snap) {
-  if (snap?.app !== "Kitsune" || !snap.sync) throw new Error("That isn't Kitsune sync data.");
+  if (!snap || typeof snap !== "object" || snap.app !== "Kitsune" || snap.sync !== 1
+    || !snap.kv || typeof snap.kv !== "object" || Array.isArray(snap.kv)
+    || !Array.isArray(snap.items) || snap.items.length > 100_000
+    || snap.items.some((it) => !it || typeof it !== "object" || Array.isArray(it) || typeof it.id !== "string" || !it.id || it.id.length > 500)
+    || Object.keys(snap.kv).some((k) => !KEYS.includes(k) && !bingoKeys().includes(k))) {
+    throw new Error("That isn't valid Kitsune sync data.");
+  }
   let newItems = 0;
   for (const it of snap.items || []) if (!lib.items.some((x) => x.id === it.id)) { await idb.put("items", it); newItems++; }
   const t = snap.kv || {};
@@ -118,7 +124,11 @@ export async function merge(snap) {
 
 // ---------- sync code (any device) ----------
 const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const unb64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const unb64url = (s) => {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  s += "=".repeat((4 - (s.length % 4)) % 4);
+  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+};
 async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
 
 export async function makeCode() {
@@ -131,10 +141,16 @@ export async function makeCode() {
 }
 export async function readCode(code) {
   const c = code.trim().replace(/\s+/g, "");
-  if (!c.startsWith("KITSUNE1")) throw new Error("That isn't a Kitsune sync code.");
-  const raw = unb64url(c.slice(9));
-  const bytes = c[8] === "z" ? await pipe(raw, new DecompressionStream("gzip")) : raw;
-  return merge(JSON.parse(new TextDecoder().decode(bytes)));
+  if (!c.startsWith("KITSUNE1") || !["z", "j"].includes(c[8]) || c.length <= 9) throw new Error("That isn't a valid Kitsune sync code.");
+  try {
+    const raw = unb64url(c.slice(9));
+    const bytes = c[8] === "z" ? await pipe(raw, new DecompressionStream("gzip")) : raw;
+    const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    if (!data || data.app !== "Kitsune" || data.sync !== 1 || !data.kv || typeof data.kv !== "object" || !Array.isArray(data.items)) throw new Error();
+    return merge(data);
+  } catch {
+    throw new Error("This Kitsune sync code is incomplete or damaged.");
+  }
 }
 void b64url;
 

@@ -3,14 +3,23 @@
 import { api } from "./util.js";
 
 async function getJSON(url) {
+  let data;
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(15_000) });
     if (!r.ok) throw new Error(String(r.status));
-    return await r.json();
+    data = await r.json();
   } catch {
     const v = await api("feed?as=json&url=" + encodeURIComponent(url));
-    return typeof v === "string" ? JSON.parse(v) : v;
+    try { data = typeof v === "string" ? JSON.parse(v) : v; }
+    catch { throw new Error("The wiki returned an unreadable response."); }
   }
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("The wiki returned an unreadable response.");
+  if (data.error) {
+    const error = new Error(data.error.info || "The wiki rejected this request.");
+    error.code = data.error.code;
+    throw error;
+  }
+  return data;
 }
 const q = (w, params) => `${w.api}?${new URLSearchParams({ format: "json", origin: "*", formatversion: "2", ...params })}`;
 
@@ -163,8 +172,13 @@ const DROP = "script, style, link, meta, .mw-editsection, .noprint, .navbox, .ve
 
 // One article, cleaned up for reading. Links to other articles stay inside Kitsune.
 export async function page(w, title) {
-  const d = await getJSON(q(w, { action: "parse", page: title, prop: "text|displaytitle|sections|langlinks|categories", redirects: "1", disableeditsection: "1", disabletoc: "1" }));
-  if (d.error) throw new Error(d.error.code === "missingtitle" ? `“${title}” isn't on ${w.name}.` : d.error.info);
+  let d;
+  try { d = await getJSON(q(w, { action: "parse", page: title, prop: "text|displaytitle|sections|langlinks|categories", redirects: "1", disableeditsection: "1", disabletoc: "1" })); }
+  catch (error) {
+    if (error.code === "missingtitle") throw new Error(`“${title}” isn't on ${w.name}.`);
+    throw error;
+  }
+  if (!d.parse || typeof d.parse.text !== "string") throw new Error("The wiki did not return readable page content.");
   const doc = new DOMParser().parseFromString(`<div>${d.parse.text}</div>`, "text/html");
   const root = doc.body.firstElementChild;
   root.querySelectorAll(DROP).forEach((n) => n.remove());
@@ -178,7 +192,9 @@ export async function page(w, title) {
   for (const img of root.querySelectorAll("img")) {
     const src = img.getAttribute("data-src") || img.getAttribute("src") || "";
     if (!src || src.startsWith("data:")) { img.remove(); continue; }
-    img.setAttribute("src", src.startsWith("//") ? "https:" + src : src.startsWith("/") ? host + src : src);
+    const resolved = src.startsWith("//") ? "https:" + src : src.startsWith("/") ? host + src : src;
+    if (!/^https?:\/\//i.test(resolved)) { img.remove(); continue; }
+    img.setAttribute("src", resolved);
     img.removeAttribute("srcset"); img.removeAttribute("data-src"); img.setAttribute("loading", "lazy");
   }
   const articlePath = new URL(w.base).pathname;
@@ -188,6 +204,7 @@ export async function page(w, title) {
     let target = null;
     try {
       const u = new URL(href, host);
+      if (!["http:", "https:", "mailto:"].includes(u.protocol)) { a.removeAttribute("href"); continue; }
       if (u.origin === host && u.pathname.startsWith(articlePath) && !u.search) {
         const rawName = u.pathname.slice(articlePath.length);
         const name = (() => { try { return decodeURIComponent(rawName); } catch { return rawName; } })().replace(/_/g, " ");
@@ -236,10 +253,22 @@ export async function featuredFeed(lang = "en", d = new Date()) {
 }
 
 // Built-in directory. Fandom and Miraheze host thousands more; add any by address.
-const G = { wm: "Wikimedia", ma: "Manga & anime", ga: "Games", tv: "Movies, TV & books", mh: "Miraheze", ind: "Independent" };
+export const WEBSIM_WIKI = {
+  id: "websim-fandom-com",
+  name: "Websim Wiki",
+  api: "https://websim.fandom.com/api.php",
+  base: "https://websim.fandom.com/wiki/",
+  main: "Websim Wiki",
+  logo: "https://images.wikia.com/websim/images/b/bc/Wiki.png",
+  lang: "en",
+  license: "Creative Commons Attribution-Share Alike 3.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+};
+const G = { wm: "Wikimedia", ws: "WebSim & Web", ma: "Manga & anime", ga: "Games", tv: "Movies, TV & books", mh: "Miraheze", ind: "Independent" };
 export const WIKI_GROUPS = G;
 const P = (group, input, note, series) => ({ group, input, note, ...(series ? { series } : {}) });
 export const PRESET_WIKIS = [
+  P(G.ws, "websim.fandom.com", "Websim Wiki: creators, projects, lore, contests & history", ["WebSim", "Websim", "Websaken", "KitsuneOS"]),
   P(G.wm, "en.wikipedia.org", "The free encyclopedia"),
   P(G.wm, "simple.wikipedia.org", "Wikipedia in simpler English"),
   P(G.wm, "ja.wikipedia.org", "日本語版ウィキペディア"),
@@ -334,6 +363,8 @@ export const PRESET_WIKIS = [
 ];
 
 export const WIKI_PACKS = [
+  { id: "websim", name: "WebSim & Creative Web", note: "Websim Wiki, Wikipedia, All The Tropes, MediaWiki",
+    wikis: ["websim.fandom.com", "allthetropes.miraheze.org", "www.mediawiki.org"] },
   { id: "shonen", name: "Shonen Jump", note: "One Piece, Naruto, Dragon Ball, Bleach, Jujutsu Kaisen",
     wikis: ["onepiece.fandom.com", "naruto.fandom.com", "dragonball.fandom.com", "bleach.fandom.com", "jujutsu-kaisen.fandom.com"] },
   { id: "cozy", name: "Indie & Cozy Games", note: "Minecraft, Terraria, Stardew Valley, Hollow Knight",

@@ -95,7 +95,7 @@ export function createLoom(o) {
       <h4>Today's clues</h4>
       <ol class="wd-list">${puzzle.clues.map((c) => `<li><strong>${esc(c)}</strong></li>`).join("")}</ol>
       <p>${palette}</p>
-      ${last || solved ? `<p class="hint" tabindex="-1" id="lm-result" ${afterSubmit ? "data-refocus" : ""}>${esc(last || "Today's commission is complete.")}</p>` : ""}
+      ${last || solved ? `<p class="hint" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" id="lm-result" ${afterSubmit ? "data-refocus" : ""}>${esc(last || "Today's commission is complete.")}</p>` : ""}
       ${solved ? "" : `<div role="group" aria-label="Tapestry rows" style="max-width:320px;margin:10px 0">${selects}</div>`}
       <div class="chips">${solved ? "" : `<button type="button" class="btn btn-accent" id="lm-go">Weave this pattern</button>`}<button type="button" class="btn" id="lm-practice" ${s.mon >= 8 ? "" : "disabled"}>Cut practice cloth (8 mon)</button></div>
       <p style="margin-top:10px"><strong>Cloth:</strong> ${st.cloth} bolts · <strong>Perfect weaves:</strong> ${st.perfect} · <strong>Attempts today:</strong> ${tries}</p>

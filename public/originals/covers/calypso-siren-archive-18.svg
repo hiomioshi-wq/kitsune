@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+<title id="title">The House Learns Her Name</title><desc id="desc">Calypso commands a salt-paper hallway with a living door and red Archive shelves.</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#152039"/><stop offset=".58" stop-color="#593049"/><stop offset="1" stop-color="#071626"/></linearGradient><radialGradient id="glow"><stop stop-color="#f2d49a" stop-opacity=".85"/><stop offset="1" stop-color="#f2d49a" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/><circle cx="300" cy="390" r="250" fill="url(#glow)"/>
+<path d="M78 740V160l135 80v500zm444 0V160l-135 80v500z" fill="#812648" stroke="#d9b778" stroke-width="8"/><path d="M214 740V283l86-83 86 83v457z" fill="#eee3c6" stroke="#c8a96e" stroke-width="10"/><path d="M278 740V440q22-40 44 0v300" fill="#45203b"/>
+<path d="M246 420q-35 15-40 56l-18 84 34 13 23-54 1 90h72l-3-88 24 52 35-14-33-82q-14-47-50-57z" fill="#18152b"/><circle cx="282" cy="394" r="30" fill="#e7c5ba"/><path d="M255 388q4-48 33-52 34 3 37 43l-18-15-44 5z" fill="#40182e"/>
+<path d="M95 310h90m-90 48h90m230-48h90m-90 48h90M96 460h70m268 0h70" stroke="#e2c988" stroke-width="9" opacity=".8"/><path d="M300 228v-42m-18 21h36" stroke="#a62958" stroke-width="10"/>
+<g fill="#fff0d8" font-family="Georgia,serif" text-anchor="middle"><text x="300" y="83" font-size="31" letter-spacing="8">CALYPSO</text><text x="300" y="804" font-size="22" letter-spacing="4">THE SIREN ARCHIVE</text><text x="300" y="846" font-size="24">THE HOUSE LEARNS HER NAME</text><text x="300" y="882" font-size="16" fill="#d6b879">BOOK EIGHTEEN</text></g></svg>

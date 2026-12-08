@@ -27,6 +27,15 @@ export const FURS = [
   ["gold", "Gold", "#e6b53a", "#a77812", "#fffbe8"],
   ["aurora", "Aurora", "url(#den-aurora)", "#5b3db8", "#f6f1ff"],
 ];
+export const SHOP_FURS = [
+  ["celestial", "Celestial Indigo", "#4658c9", "#242c72", "#eef2ff"],
+  ["matcha-cream", "Matcha Cream", "#689b6e", "#365c3b", "#f4f9ef"],
+  ["kitsunebi", "Foxfire Ember", "#e85d3f", "#8a2214", "#fff0db"],
+  ["obsidian", "Obsidian Ink", "#2a2b36", "#111218", "#e5e7f0"],
+  ["sakuragold", "Sakura Gold", "#f29fb8", "#9e5c14", "#fff7df"],
+  ["starlight", "Starlight Coat", "#635bff", "#2c227a", "#eef0ff"],
+  ["imperial-aurora", "Imperial Gold", "#f5c542", "#8f5b07", "#fffbe6"],
+];
 // Daily quests, checked against one day of reading.
 export const QUESTS = [
   ["pages10", "Read 10 pages", (v) => [v.pages || 0, 10]],
@@ -35,21 +44,42 @@ export const QUESTS = [
   ["goal", "Hit your daily page goal", (v) => [v.pages || 0, settings.goal || 20]],
 ];
 const QUEST_XP = 20;
+const DEN_BADGES = [
+  ["first-page", "First page", "Read your first page.", "📖", "pages", 1],
+  ["page-stack", "Page stack", "Read 100 pages across your library.", "📚", "pages", 100],
+  ["deep-stack", "Deep stack", "Read 1,000 pages.", "🗂️", "pages", 1000],
+  ["thousand-pages", "A thousand leaves", "Read 10,000 pages.", "🍃", "pages", 10000],
+  ["first-finish", "The End", "Finish your first title.", "🏁", "finished", 1],
+  ["collector", "Shelf builder", "Finish 25 titles.", "🦊", "finished", 25],
+  ["week-reader", "A week of stories", "Read on 7 different days.", "🌙", "days", 7],
+  ["month-reader", "A month in the stacks", "Read on 30 different days.", "✨", "days", 30],
+  ["first-highlight", "Keep this line", "Save your first highlight.", "✦", "highlights", 1],
+  ["margin-keeper", "Margin keeper", "Save 50 highlights.", "🖋️", "highlights", 50],
+  ["questkeeper", "Questkeeper", "Complete 25 daily quests.", "🧭", "quests", 25],
+  ["listener", "Open ears", "Listen for 60 minutes.", "🎧", "listen", 60],
+  ["long-listen", "Through the night", "Listen for 10 hours.", "🌌", "listen", 600],
+];
 
 export async function denState() {
   const st = await kvGet("stats", { days: {}, finished: [] });
   const days = st.days || {};
+  const dayValues = Object.values(days);
   const hl = Object.values(await kvGet("highlights", {})).reduce((a, l) => a + l.length, 0);
-  const activeDays = Object.values(days).filter((v) => v.pages || v.secs > 60 || v.listen > 60).length;
+  const pageTotal = dayValues.reduce((a, v) => a + (v.pages || 0), 0);
+  const listenMinutes = Math.floor(dayValues.reduce((a, v) => a + (v.listen || 0), 0) / 60);
+  const activeDays = dayValues.filter((v) => v.pages || v.secs > 60 || v.listen > 60).length;
+  const finishedTotal = (st.finished || []).length;
+  const bonusXp = Math.max(0, Math.floor(Number(await kvGet("denBonusXp", 0)) || 0));
   let questsDone = 0;
   for (const v of Object.values(days)) for (const [, , f] of QUESTS) { const [a, b] = f(v); if (a >= b) questsDone++; }
   const parts = [
-    ["Pages read", Object.values(days).reduce((a, v) => a + (v.pages || 0), 0), 1],
-    ["Minutes reading and listening", Math.floor(Object.values(days).reduce((a, v) => a + (v.secs || 0) + (v.listen || 0), 0) / 60), 1],
+    ["Pages read", pageTotal, 1],
+    ["Minutes reading and listening", Math.floor(dayValues.reduce((a, v) => a + (v.secs || 0) + (v.listen || 0), 0) / 60), 1],
     ["Days you read", activeDays, 15],
-    ["Titles finished", (st.finished || []).length, 120],
+    ["Titles finished", finishedTotal, 120],
     ["Highlights", hl, 8],
     ["Daily quests done", questsDone, QUEST_XP],
+    ...(bonusXp ? [["Treasury reading scrolls", bonusXp, 1]] : []),
   ];
   const xp = parts.reduce((a, [, n, per]) => a + n * per, 0);
   let level = 1;
@@ -57,13 +87,24 @@ export async function denState() {
   const lo = LEVELS[level - 1], hi = LEVELS[level] ?? null;
   const t = days[today()] || {};
   const quests = QUESTS.map(([id, label, f]) => { const [have, need] = f(t); return { id, label, have: Math.min(have, need), need, done: have >= need }; });
-  return { xp, level, lo, hi, pct: hi ? (xp - lo) / (hi - lo) : 1, parts, quests, rank: RANKS[level - 1], fur: await currentFur(level) };
+  const badgeValues = { pages: pageTotal, finished: finishedTotal, days: activeDays, highlights: hl, quests: questsDone, listen: listenMinutes };
+  const badges = DEN_BADGES.map(([id, name, detail, mark, metric, need]) => {
+    const have = badgeValues[metric] || 0;
+    return { id, name, detail, mark, have: Math.min(have, need), need, unlocked: have >= need, pct: Math.min(1, have / need) };
+  });
+  return { xp, level, lo, hi, pct: hi ? (xp - lo) / (hi - lo) : 1, parts, quests, badges, rank: RANKS[level - 1], fur: await currentFur(level) };
 }
 
 export async function currentFur(level) {
   const id = await kvGet("denFur", "amber");
   const i = FURS.findIndex((f) => f[0] === id);
-  return i >= 0 && i < level ? FURS[i] : FURS[0];
+  if (i >= 0 && i < level) return FURS[i];
+  const shop = SHOP_FURS.find((f) => f[0] === id);
+  if (shop) {
+    const cur = await kvGet("currency", null);
+    if (Array.isArray(cur?.unlocked) && cur.unlocked.includes(`coat-${id}`)) return shop;
+  }
+  return FURS[0];
 }
 export const setFur = (id) => kvSet("denFur", id);
 

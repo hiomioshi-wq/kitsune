@@ -1,5 +1,6 @@
 // Moonwake Bay: Moonwake Orchard (farming), Wonder Wheel & Streak, and Pearl Reef & Aquarium.
 import { SPECIES, addPet, activePet, CRATES, rollCrate } from "./baycore.js";
+import { currentTide } from "./baycoast.js";
 
 export const SEEDS = [
   ["sunberry", "Sunberry", "🍓", 25, 22, 65, 18],
@@ -138,8 +139,9 @@ export function orchardPage(ctx, tab = "plots") {
         save(); ping("choice"); paint();
       } else if (t >= pl.ready) {
         const def = SEEDS.find((q) => q[0] === pl.id) || SEEDS[0];
-        o.crops[def[0]] = (o.crops[def[0]] || 0) + 1;
-        o.harvested++;
+        const extra = currentTide().id === "sunburst" && Math.random() < .25 ? 1 : 0;
+        o.crops[def[0]] = (o.crops[def[0]] || 0) + 1 + extra;
+        o.harvested += 1 + extra;
         o.plots[i] = null;
         save(); ping("done"); checkGoals(); say(`Harvested ${def[1]}!`); paint();
       } else {

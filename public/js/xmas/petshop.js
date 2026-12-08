@@ -6,6 +6,7 @@ import { petSvg } from "./art.js";
 import { xs, loadXmas, save as saveXmas, earn, grant } from "./core.js";
 import { settings } from "../store.js";
 import { rollHouseId } from "./houses/shared.js";
+import { EGG_ULTRA_CHASE_ID, rollUltraChase, ULTRA_CHASE_CHANCE } from "./ultra-chase.js";
 
 export const DAILY_POD_CAP = 12;
 export const DAILY_GAME_CAP = 3;
@@ -35,7 +36,11 @@ function champion(house, s) {
 
 /** Hatch one pet for free (used by pods and game bonuses). */
 export function welcome(house) {
-  const s = xs(), id = rollHouseId(house), sp = species(id), meta = house.meta[id];
+  const s = xs(), id = rollUltraChase() || rollHouseId(house), sp = species(id);
+  const meta = house.meta[id] || {
+    tier: "chase", chance: ULTRA_CHASE_CHANCE,
+    sci: "Vulpes vulpes (storybook kitsune)", habit: "Universal egg chase", zone: "universal",
+  };
   const dupe = !!s.pets[id];
   if (dupe) {
     s.pets[id].xp = (s.pets[id].xp || 0) + 60;
@@ -68,12 +73,13 @@ export function buyPod(house, currency, wallet = {}) {
 
 export const podMessage = (house, r) => {
   const t = house.tiers[r.tier];
-  return `${r.dupe ? `${r.sp[1]} (${t.label} · ${r.meta.chance}) again → +60 XP & full joy!` : `${r.sp[1]} (${t.label} · ${r.meta.chance}) joined you!`}${r.note || ""}`;
+  const reveal = r.id === EGG_ULTRA_CHASE_ID ? "🌠 ULTRA CHASE! " : "";
+  return `${reveal}${r.dupe ? `${r.sp[1]} (${t.label} · ${r.meta.chance}) again → +60 XP & full joy!` : `${r.sp[1]} (${t.label} · ${r.meta.chance}) joined you!`}${r.note || ""}`;
 };
 
 export const tierSummary = (house) => Object.values(house.tiers).map((t) => `${t.label} ${t.totalPct} (${t.count})`).join(" · ");
-export const oddsTable = (house) => `<table class="xm-odds" style="margin-top:8px;width:100%">${Object.values(house.tiers).map((t) => `<tr><th style="color:${t.color}">${esc(t.label)} (${t.count})</th><td><strong>${esc(t.totalPct)}</strong></td><td>${esc(t.note)}</td></tr>`).join("")}</table>`;
-export const oddsTiles = (house) => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0">${Object.values(house.tiers).map((t) => `<div style="padding:8px;border-radius:10px;border:1px solid ${t.color}66;background:rgba(128,128,128,.08)"><strong style="color:${t.color}">${esc(t.label)}</strong><div style="font-size:16px;font-weight:800">${esc(t.totalPct)}</div><small class="muted">${esc(t.perPct)} each</small></div>`).join("")}</div>`;
+export const oddsTable = (house) => `<table class="xm-odds" style="margin-top:8px;width:100%">${Object.values(house.tiers).map((t) => `<tr><th style="color:${t.color}">${esc(t.label)} (${t.count})</th><td><strong>${esc(t.totalPct)}</strong></td><td>${esc(t.note)}</td></tr>`).join("")}<tr><th>Universal chase</th><td><strong>0.0002%</strong></td><td>Wishstar Kitsune · 1 in 500,000 per pod</td></tr></table>`;
+export const oddsTiles = (house) => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0">${Object.values(house.tiers).map((t) => `<div style="padding:8px;border-radius:10px;border:1px solid ${t.color}66;background:rgba(128,128,128,.08)"><strong style="color:${t.color}">${esc(t.label)}</strong><div style="font-size:16px;font-weight:800">${esc(t.totalPct)}</div><small class="muted">${esc(t.perPct)} each</small></div>`).join("")}<div style="padding:8px;border-radius:10px;border:1px solid #ff5cb866;background:rgba(255,92,184,.08)"><strong style="color:#ff5cb8">Wishstar Kitsune</strong><div style="font-size:16px;font-weight:800">1 in 500,000</div><small class="muted">Bonus chance on every pod</small></div></div>`;
 
 export function petCard(house, r, s) {
   const t = house.tiers[r.tier], hab = house.habitats.find((h) => h.id === r.zone), got = !!s?.pets?.[r.id], sig = house.behaviours[r.id];
@@ -211,7 +217,7 @@ export async function mountShop(house, host, ui = {}) {
         <details style="margin-top:10px">
           <summary style="cursor:pointer">Drop Probabilities (exact ${esc(house.pod)} odds)</summary>
           ${oddsTable(house)}
-          <p class="hint">${esc(tierSummary(house))}. Chase pets only come from ${esc(house.pod)}s.</p>
+          <p class="hint">${esc(tierSummary(house))}. House chases come from ${esc(house.pod)}s. Wishstar Kitsune has a separate 1 in 500,000 chance per pod.</p>
         </details>
       </div>
       <div class="chips" style="margin-bottom:10px">${filterChips(house, filter)}</div>

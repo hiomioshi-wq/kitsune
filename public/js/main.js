@@ -1,7 +1,7 @@
 // Kitsune app entry: navigation, routing, global shortcuts.
 import { navVisible, navPins } from "./plus/shell.js";
 import { $, $$, esc, icon, modal, toast, topModal, applyTints, keepTabIn } from "./util.js";
-import { loadSettings, loadLibrary, lib, onLibraryChange, settings } from "./store.js";
+import { loadSettings, loadLibrary, lib, onLibraryChange, settings, saveSettings } from "./store.js";
 import { openPalette } from "./palette.js";
 import { updateNowPill } from "./nowpill.js";
 import { restorePlayer } from "./readers/audio.js";
@@ -16,11 +16,13 @@ const NAV_ALL = [
   ["web", "Browser", "browser"],
   ["feeds", "Feeds", "list"],
   ["books", "Books", "book"],
+  ["sessions", "Reading sessions", "clock"],
   ["wiki", "Wikis", "globe"],
   ["vn", "Visual novels", "book"],
   ["story", "Story games", "spark"],
   ["xmas", "Winterfest", "spark"],
   ["cybermonday", "Cyber Monday", "spark"],
+  ["websim", "WebSim Celebration", "spark"],
   ["world", "Kitsune World", "atlas"],
   ["shrine", "Fox Shrine", "tails"],
   ["lore", "Originals wiki", "list"],
@@ -32,15 +34,18 @@ const NAV_ALL = [
   ["stats", "Stats", "chart"],
   ["tools", "Library tools", "sliders"],
   ["den", "Den", "tails"],
+  ["treasury", "Treasury", "coin"],
   ["atlas", "Atlas", "atlas"],
+  ["store", "App Store", "store"],
   ["plus", "Kitsune Plus", "spark"],
+  ["studio", "Theme Studio", "sliders"],
   ["settings", "Settings", "gear"],
 ];
 const NAV_GROUPS = [
-  ["Reading", ["home", "library", "books", "manga", "discover", "comics", "find"]],
-  ["Stories & world", ["world", "vn", "story", "lore", "den", "atlas", "shrine", "xmas", "cybermonday"]],
-  ["Workspace", ["link", "create", "notebook", "stats", "tools", "ai", "web", "feeds", "wiki"]],
-  ["Preferences", ["plus", "settings"]],
+  ["Reading", ["home", "library", "books", "sessions", "manga", "discover", "comics", "find"]],
+  ["Stories & world", ["world", "vn", "story", "lore", "den", "treasury", "atlas", "shrine", "websim", "xmas", "cybermonday"]],
+  ["Workspace", ["link", "create", "notebook", "stats", "tools", "ai", "web", "feeds", "wiki", "store"]],
+  ["Preferences", ["studio", "plus", "settings"]],
 ];
 const TABBAR_ALL = ["home", "library", "books", "world"];
 
@@ -55,6 +60,7 @@ const ROUTE_MODS = {
   feeds: "./views/feeds.js",
   manga: "./views/manga.js",
   books: "./views/books.js",
+  sessions: "./views/sessions.js",
   gutenberg: "./views/books.js",
   scan: "./views/books.js",
   loc: "./views/books.js",
@@ -66,10 +72,11 @@ const ROUTE_MODS = {
   vn: "./views/vn.js",
   shrine: "./views/shrine.js",
   plus: "./views/plus.js",
-  world: "./views/world.js",
+  world: "./views/world.bundle.js",
   town: "./views/town.js",
   xmas: "./views/xmas.js",
   den: "./views/den.js",
+  treasury: "./views/treasury.js",
   atlas: "./views/atlas.js",
   notebook: "./views/notebook.js",
   list: "./views/list.js",
@@ -91,7 +98,10 @@ const ROUTE_MODS = {
   mythic: "./xmas/mythic.js",
   thanksgiving: "./views/thanksgiving.js",
   cybermonday: "./views/cybermonday.js",
+  websim: "./views/websim.js",
   bingo: "./views/bingo.js",
+  embed: "./views/embed.js",
+  store: "./views/store.js",
 };
 const routes = Object.fromEntries(Object.entries(ROUTE_MODS).map(([k, p]) => [k, () => import(p)]));
 async function checkAppUpdate() {
@@ -133,15 +143,38 @@ function renderNav() {
   const available = NAV_ALL.filter(([r]) => shown.has(r) && !(isKids() && KIDS_HIDDEN.has(r)));
   const byRoute = new Map(available.map((entry) => [entry[0], entry]));
   const pins = [...new Set(navPins())].filter((r) => byRoute.has(r));
-  const groups = [["Pinned", pins], ...NAV_GROUPS.map(([label, routes]) =>
-    [label, routes.filter((r) => byRoute.has(r) && !pins.includes(r))])];
+  const CORE_ROUTES = ["home", "library", "books", "manga", "world", "den"];
+  const coreList = CORE_ROUTES.filter((r) => byRoute.has(r) && !pins.includes(r));
+  const prefList = ["studio", "plus", "settings"].filter((r) => byRoute.has(r) && !pins.includes(r));
+  const used = new Set([...pins, ...coreList, ...prefList]);
+  const moreGroups = NAV_GROUPS.map(([label, routes]) =>
+    [label, routes.filter((r) => byRoute.has(r) && !used.has(r))]).filter(([, routes]) => routes.length);
+  const moreRoutes = new Set(moreGroups.flatMap(([, routes]) => routes));
+  const curRoute = (location.hash.slice(1).split("?")[0]).split("/")[0] || "home";
+  const curSec = Object.hasOwn(SECTION_OF, curRoute) ? SECTION_OF[curRoute] : curRoute;
+  let moreOpen = moreRoutes.has(curSec);
+  try { if (sessionStorage.getItem("kitsune.navMore") === "1") moreOpen = true; } catch {}
+
   const link = (r, label, count = false) => {
     const [, name, ic] = byRoute.get(r);
     return `<a href="#${r}" data-route="${r}">${icon(ic)}<span>${label || name}</span>${count && r === "library" && lib.items.length ? `<span class="count">${lib.items.length}</span>` : ""}</a>`;
   };
-  const groupLinks = (count) => groups.filter(([, routes]) => routes.length).map(([label, routes]) =>
-    `<div class="nav-group"><div class="nav-label">${label}</div>${routes.map((r) => link(r, "", count)).join("")}</div>`).join("");
-  $("#nav").innerHTML = groupLinks(true);
+  const groupLinks = (count) => {
+    const base = [["Pinned", pins], ...NAV_GROUPS.map(([label, routes]) =>
+      [label, routes.filter((r) => byRoute.has(r) && !pins.includes(r))])];
+    return base.filter(([, routes]) => routes.length).map(([label, routes]) =>
+      `<div class="nav-group"><div class="nav-label">${label}</div>${routes.map((r) => link(r, "", count)).join("")}</div>`).join("");
+  };
+  const sidebarHtml = [
+    pins.length ? `<div class="nav-group"><div class="nav-label">Pinned</div>${pins.map((r) => link(r, "", true)).join("")}</div>` : "",
+    coreList.length ? `<div class="nav-group"><div class="nav-label">Library &amp; Read</div>${coreList.map((r) => link(r, "", true)).join("")}</div>` : "",
+    moreGroups.length ? `<details class="nav-more" id="nav-more"${moreOpen ? " open" : ""}><summary class="nav-more-sum"><span>Explore &amp; tools</span><span class="nav-more-badge">${moreRoutes.size}</span></summary><div class="nav-more-body">${moreGroups.map(([label, routes]) => `<div class="nav-group"><div class="nav-label">${label}</div>${routes.map((r) => link(r, "", true)).join("")}</div>`).join("")}</div></details>` : "",
+    prefList.length ? `<div class="nav-group"><div class="nav-label">Preferences</div>${prefList.map((r) => link(r, "", true)).join("")}</div>` : "",
+  ].filter(Boolean).join("");
+  $("#nav").innerHTML = sidebarHtml;
+  $("#nav-more")?.addEventListener("toggle", (e) => {
+    try { sessionStorage.setItem("kitsune.navMore", e.currentTarget.open ? "1" : "0"); } catch {}
+  });
   const tabs = TABBAR_ALL.filter((r) => byRoute.has(r));
   const tabbar = $("#tabbar");
   tabbar.style.setProperty("--mobile-tabs", tabs.length + 1);
@@ -165,12 +198,36 @@ function renderNav() {
   }
   const f = lib.features;
   $("#side-note").textContent = f.host === "local" ? "Running on this computer · library folder on" : "Your files stay on this device";
+  updateSideMomentum().catch(() => {});
+}
+
+async function updateSideMomentum() {
+  const el = $("#side-momentum");
+  if (!el) return;
+  try {
+    const [{ kvGet, streak }, { today }] = await Promise.all([import("./store.js"), import("./util.js")]);
+    const [st, str] = await Promise.all([kvGet("stats", { days: {} }), streak()]);
+    const pages = st?.days?.[today()]?.pages || 0;
+    const goal = Math.max(1, settings.goal || 20);
+    const pct = Math.min(100, Math.round((pages / goal) * 100));
+    const done = pages >= goal;
+    el.innerHTML = `<div class="sm-row"><span class="sm-streak${str > 0 ? " is-lit" : ""}">${icon("fire")}<strong>${str}d</strong></span><span class="sm-pages mono">${pages}/${goal}p</span></div><div class="sm-bar"><i style="width:${pct}%"></i></div>`;
+    el.classList.toggle("is-done", done);
+    el.hidden = false;
+    if (done) {
+      const k = "kitsune.goalToast." + today();
+      if (!localStorage.getItem(k)) {
+        try { localStorage.setItem(k, "1"); } catch {}
+        toast("Daily reading goal reached! Your fox is beaming.");
+      }
+    }
+  } catch {}
 }
 
 export const refreshNav = () => renderNav();
 const SECTION_OF = { own: "link", panels: "create", write: "create", studio: "settings", sources: "link", accounts: "link", item: "library", series: "library", gutenberg: "books", scan: "books", loc: "books", audiobook: "books" };
 function markNav() {
-  const r = location.hash.slice(1).split("/")[0] || "home";
+  const r = (location.hash.slice(1).split("?")[0]).split("/")[0] || "home";
   const sec = Object.hasOwn(SECTION_OF, r) ? SECTION_OF[r] : r;
   $$("[data-route]").forEach((a) => (a.dataset.route === sec ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
 }
@@ -192,7 +249,8 @@ async function route(event) {
     else if (!previousFocus?.isConnected && current === document.body) view.focus({ preventScroll: true });
   };
   const safeDec = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
-  const [name, ...params] = (location.hash.slice(1) || "home").split("/").map(safeDec);
+  const rawHash = location.hash.slice(1).split("?")[0];
+  const [name, ...params] = (rawHash || "home").split("/").map(safeDec);
   const knownRoute = Object.hasOwn(routes, name);
   const loader = knownRoute ? routes[name] : routes.home;
   markNav();
@@ -220,9 +278,21 @@ async function route(event) {
       mod = await loader();
     } catch (loadErr) {
       if (/module script|dynamically imported module|error loading|failed to fetch/i.test(loadErr?.message || "")) {
-        await checkAppUpdate();
+        if (window.__kitsuneEmbed?.inFrame) {
+          try {
+            const regs = await navigator.serviceWorker?.getRegistrations();
+            if (regs?.length) await Promise.allSettled(regs.map((r) => r.unregister()));
+          } catch {}
+        } else {
+          await checkAppUpdate();
+        }
         const mp = knownRoute ? ROUTE_MODS[name] : ROUTE_MODS.home;
-        mod = await import(mp + "?v=" + Date.now());
+        try {
+          mod = await import(mp + "?v=" + Date.now());
+        } catch {
+          await new Promise((r) => setTimeout(r, 400));
+          mod = await import(mp + "?v=" + Date.now());
+        }
       } else {
         throw loadErr;
       }
@@ -239,7 +309,7 @@ async function route(event) {
     };
     // Cross-fade between pages where the browser supports it. Pages that wait on the network
     // still render in full, but the animation never holds the screen for more than a moment.
-    if (document.startViewTransition && !document.hidden && !(document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) && seq > 1) {
+    if (document.startViewTransition && !window.__kitsuneEmbed?.inFrame && !document.hidden && !(document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) && seq > 1) {
       let rendering = null;
       const vt = document.startViewTransition(() => { rendering = draw(); return Promise.race([rendering, new Promise((r) => setTimeout(r, 250))]); });
       vt.finished.catch(() => {}); vt.ready.catch(() => {});
@@ -251,7 +321,7 @@ async function route(event) {
   } catch (e) {
     if (seq !== renderSeq) return;
     console.error(e);
-    if (/module script|dynamically imported module|error loading|failed to fetch/i.test(e?.message || "")) {
+    if (/module script|dynamically imported module|error loading|failed to fetch/i.test(e?.message || "") && !isEphemeralStorage()) {
       await checkAppUpdate();
       if (seq !== renderSeq) return;
       try {
@@ -272,7 +342,8 @@ async function route(event) {
   }
   moveFocus();
   if (seq === renderSeq) updateNowPill().catch(() => {});
-  if (seq === renderSeq) import("./xmas/fx.js").then((x) => x.decorate(name)).catch(() => {});
+  if (seq === renderSeq) import("./iframe.js").then((m) => m.notifyRoute(knownRoute ? name : "home", params)).catch(() => {});
+  if (seq === renderSeq && name === "xmas") import("./xmas/fx.js").then((x) => x.decorate(name)).catch(() => {});
   // Celebrate a new tail on the fox, a moment after the page settles.
   if (seq === renderSeq) setTimeout(() => import("./den.js").then((d) => d.checkLevelUp()).catch(() => {}), 1200);
 }
@@ -284,11 +355,43 @@ window.addEventListener("hashchange", (event) => {
   route(event).then(() => { if (shareReady && hash === location.hash && shareHash.test(hash)) pickUpShared(hash); });
 });
 // Pages tint themselves from their covers; this also catches sections that render after the first paint.
-const tintObserver = new MutationObserver(() => applyTints($("#view")));
+let tintRaf = 0;
+const tintObserver = new MutationObserver((muts) => {
+  if (!muts.some((m) => m.addedNodes.length)) return;
+  if (tintRaf) return;
+  tintRaf = requestAnimationFrame(() => { tintRaf = 0; applyTints($("#view")); });
+});
 $("#open-palette").addEventListener("click", () => openPalette());
+$("#open-palette-top")?.addEventListener("click", () => openPalette());
 $("#profile-btn").addEventListener("click", (e) => profileMenu(e.currentTarget));
 $("#profile-btn-m").addEventListener("click", (e) => profileMenu(e.currentTarget));
 $("#open-palette-m").addEventListener("click", () => openPalette());
+const syncThemeBtn = () => {
+  const btn = $("#theme-toggle-btn");
+  if (!btn) return;
+  const dark = document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  btn.innerHTML = icon(dark ? "sun" : "moon");
+  btn.title = dark ? "Switch to light theme" : "Switch to dark theme";
+  btn.setAttribute("aria-label", btn.title);
+};
+syncThemeBtn();
+$("#theme-toggle-btn")?.addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  settings.theme = dark ? "light" : "dark";
+  document.getElementById("kt-theme")?.remove();
+  try { localStorage.setItem((currentProfile().id === "main" ? "kitsune." : `kitsune.${currentProfile().id}.`) + "themeCss", ""); } catch {}
+  saveSettings();
+  syncThemeBtn();
+});
+$("#theme-picker-btn")?.addEventListener("click", async () => {
+  (await import("./themepicker.js")).openThemePicker(syncThemeBtn);
+});
+$("#embed-btn")?.addEventListener("click", () => {
+  const cur = (location.hash.slice(1).split("?")[0]) || "home";
+  go(cur.startsWith("embed") ? "embed" : "embed/" + cur);
+});
 $("#add-btn").addEventListener("click", async () => (await import("./views/link.js")).openImport());
 
 document.addEventListener("keydown", (e) => {
@@ -342,7 +445,7 @@ async function pickUpShared(hash) {
     if (files.length) openImport(files);
     else if (link) openImport(null, /archive\.org/.test(link) ? { mode: "archive", prefill: link } : /manifest|iiif/i.test(link) ? { mode: "iiif", prefill: link } : { mode: "links", prefill: link });
     else toast("There are no files or links left in this share.");
-    history.replaceState(null, "", "#home");
+    try { history.replaceState(null, "", "#home"); } catch { location.hash = "#home"; }
     await Promise.allSettled(keys.map((key) => cache.delete(key)));
   } catch {
     toast("The shared item couldn't be read. Reload to retry, or try adding it from Link & import.");
@@ -375,25 +478,71 @@ document.addEventListener("drop", async (e) => {
 });
 
 async function start() {
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    navigator.serviceWorker.register("/sw.js").then((r) => r.update().catch(() => {})).catch(() => {});
-  }
+  try {
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      if (window.__kitsuneEmbed?.inFrame) {
+        navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister().catch(() => {}))).catch(() => {});
+      } else {
+        navigator.serviceWorker.register("/sw.js").then((r) => r.update().catch(() => {})).catch(() => {});
+      }
+    }
+  } catch {}
   const P = await import("./privacy.js");
   P.startLock();
   await loadSettings();
+  const embedInfo = window.__kitsuneEmbed;
+  if (embedInfo?.theme && ["system", "light", "dark"].includes(embedInfo.theme)) {
+    settings.theme = embedInfo.theme;
+  }
+  if (embedInfo?.accent) {
+    settings.accent = embedInfo.accent;
+  }
   P.syncIncognitoUi();
   await loadLibrary();
   renderNav();
-  import("./feedbadge.js").then((m) => m.start()).catch(() => {});
+  const inFrame = !!embedInfo?.inFrame;
+  const deferIdle = (fn) => {
+    if (!inFrame) return fn();
+    if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 1500 });
+    else setTimeout(fn, 250);
+  };
+  import("./iframe.js").then((m) => m.startIframeBridge()).catch(() => {});
+  deferIdle(() => import("./feedbadge.js").then((m) => m.start()).catch(() => {}));
   onLibraryChange(() => { renderNav(); import("./feedbadge.js").then((m) => m.paint()).catch(() => {}); });
   onLibraryChange(() => updateNowPill().catch(() => {}));
   await route();
   restorePlayer();
-  import("./sync.js").then((s) => s.startAutoSync()).catch(() => {});
-  import("./reminders.js").then((r) => r.startReminders()).catch(() => {});
-  import("./xmas/fx.js").then((x) => x.startXmas()).catch(() => {});
-  import("./plus/shell.js").then((x) => x.startShell()).catch(() => {});
-  const stickers = () => import("./plus/make.js").then((m) => m.paintStickers()).catch(() => {}); addEventListener("hashchange", () => { setTimeout(stickers, 450); setTimeout(stickers, 1300); }); setTimeout(stickers, 700); setTimeout(stickers, 1500);
+  deferIdle(() => {
+    import("./sync.js").then((s) => s.startAutoSync()).catch(() => {});
+    import("./reminders.js").then((r) => r.startReminders()).catch(() => {});
+    import("./xmas/fx.js").then((x) => x.startXmas()).catch(() => {});
+    import("./plus/shell.js").then((x) => x.startShell()).catch(() => {});
+  });
+  const paintCurrencyPill = (st) => {
+    const pill = $("#currency-pill"), val = $("#currency-pill-val");
+    if (!pill || !val || !st) return;
+    const koban = Number(st.balance || 0).toLocaleString();
+    const gold = Number(st.goldBalance || 0);
+    val.textContent = gold > 0 ? `${koban} · ✨${gold.toLocaleString()}` : koban;
+    pill.title = `${koban} Koban${gold > 0 ? ` · ${gold.toLocaleString()} Gold Koban` : ""} · Open Treasury`;
+    pill.hidden = false;
+  };
+  document.addEventListener("kitsune:currency", (e) => paintCurrencyPill(e.detail));
+  document.addEventListener("kitsune:stat", () => updateSideMomentum().catch(() => {}));
+  document.addEventListener("kitsune:done", () => updateSideMomentum().catch(() => {}));
+  import("./currency.js").then((c) => c.startCurrency().then(paintCurrencyPill)).catch(() => {});
+  const STICKER_ROUTES = new Set(["notebook", "den", "tools"]);
+  const stickers = () => {
+    const r = (location.hash.slice(1) || "home").split("/")[0];
+    if (!STICKER_ROUTES.has(r)) return;
+    import("./plus/make.js").then((m) => m.paintStickers()).catch(() => {});
+  };
+  addEventListener("hashchange", () => {
+    const r = (location.hash.slice(1) || "home").split("/")[0];
+    if (!STICKER_ROUTES.has(r)) { document.querySelectorAll(".px-stk").forEach((x) => x.remove()); return; }
+    setTimeout(stickers, 450); setTimeout(stickers, 1300);
+  });
+  setTimeout(stickers, 700);
   // Files opened with the installed app (desktop "Open with Kitsune").
   if ("launchQueue" in window) window.launchQueue.setConsumer(async (params) => {
     if (!params.files?.length) return;
@@ -407,7 +556,7 @@ async function start() {
   else if (!location.hash.startsWith("#list/")) import("./welcome.js").then((w) => w.maybeWelcome());
   addEventListener("offline", () => toast("You're offline. Your library and saved volumes still work."));
   addEventListener("online", () => toast("Back online."));
-  if (navigator.storage?.persist) navigator.storage.persisted().then((p) => { if (!p && lib.items.length > 3) navigator.storage.persist().catch(() => {}); });
+  if (navigator.storage?.persist) navigator.storage.persisted().then((p) => { if (!p && lib.items.length > 3) navigator.storage.persist().catch(() => {}); }).catch(() => {});
 }
 start().catch((e) => { console.error(e); toast("Kitsune couldn't open its storage. " + e.message); });
 

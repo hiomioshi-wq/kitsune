@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="skyGrad4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050b16"/>
+      <stop offset="42%" stop-color="#111d30"/>
+      <stop offset="68%" stop-color="#272940"/>
+      <stop offset="86%" stop-color="#4a3846"/>
+      <stop offset="100%" stop-color="#0a131f"/>
+    </linearGradient>
+    <linearGradient id="waterGrad4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121e2e"/>
+      <stop offset="45%" stop-color="#08121d"/>
+      <stop offset="100%" stop-color="#03070e"/>
+    </linearGradient>
+    <radialGradient id="dawnGlow" cx="76%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#e39a7a" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#7c4e66" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a131f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fresnelBeam" x1="0" y1="0.5" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#ffe59e" stop-opacity="0.82"/>
+      <stop offset="32%" stop-color="#f2b254" stop-opacity="0.34"/>
+      <stop offset="78%" stop-color="#d88f3a" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#d88f3a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lampCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8de" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#ffd27d" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#e59a3e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassGrad4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ebd091"/>
+      <stop offset="50%" stop-color="#be8e44"/>
+      <stop offset="100%" stop-color="#7a531e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pre-dawn bruised violet & rose sky -->
+  <rect width="360" height="520" fill="url(#skyGrad4)"/>
+  <rect width="360" height="360" fill="url(#dawnGlow)"/>
+
+  <!-- Fading pre-dawn stars -->
+  <g fill="#e4ecf5" opacity="0.4">
+    <circle cx="54" cy="58" r="0.9"/>
+    <circle cx="132" cy="44" r="0.8"/>
+    <circle cx="298" cy="68" r="1.0"/>
+    <circle cx="242" cy="52" r="0.7"/>
+    <circle cx="72" cy="102" r="0.7"/>
+  </g>
+
+  <!-- Sweeping Fresnel lighthouse beam slicing east across pre-dawn sky -->
+  <polygon points="88,202 360,136 360,248" fill="url(#fresnelBeam)"/>
+  <polygon points="88,202 0,178 0,224" fill="url(#fresnelBeam)" opacity="0.28"/>
+
+  <!-- Harbor & open-sea water -->
+  <rect x="0" y="318" width="360" height="202" fill="url(#waterGrad4)"/>
+
+  <!-- Pale dawn shimmer on distant open-sea horizon -->
+  <rect x="180" y="318" width="180" height="3" fill="#d99778" opacity="0.26"/>
+  <rect x="210" y="325" width="130" height="2" fill="#c7836a" opacity="0.18"/>
+  <rect x="235" y="333" width="90" height="1.5" fill="#b4715d" opacity="0.14"/>
+
+  <!-- Granite Headland & Harbor Lighthouse (left) -->
+  <g>
+    <!-- Rocky granite headland bluff -->
+    <path d="M0 324 L0 286 Q34 276 66 280 L118 286 L154 318 L168 326 L0 326 Z" fill="#09111a" stroke="#24384a" stroke-width="1"/>
+    <!-- Stone landing steps at water's edge -->
+    <polygon points="122,306 146,306 154,322 126,322" fill="#13212e" stroke="#2e4659" stroke-width="0.7"/>
+    <!-- Lighthouse tower -->
+    <polygon points="78,284 98,284 94,212 82,212" fill="#1a2c3b" stroke="#456175" stroke-width="1"/>
+    <!-- Horizontal stone bands -->
+    <line x1="80" y1="262" x2="96" y2="262" stroke="#314c61" stroke-width="0.9"/>
+    <line x1="81" y1="240" x2="95" y2="240" stroke="#314c61" stroke-width="0.9"/>
+    <!-- Gallery deck -->
+    <rect x="76" y="208" width="24" height="4.5" rx="1" fill="#0d1a24" stroke="#537287" stroke-width="0.8"/>
+    <!-- Lantern room glass & dome -->
+    <rect x="81" y="195" width="14" height="13" fill="#ffe29c" stroke="#9e7232" stroke-width="1"/>
+    <path d="M79 195 Q88 184 97 195 Z" fill="#0d1a24" stroke="#537287" stroke-width="0.9"/>
+    <line x1="88" y1="186" x2="88" y2="180" stroke="#b88940" stroke-width="1.2"/>
+    <!-- Bright Fresnel lamp core -->
+    <circle cx="88" cy="202" r="24" fill="url(#lampCore)"/>
+    <circle cx="88" cy="202" r="4.5" fill="#fffdf0"/>
+  </g>
+
+  <!-- M.V. Halcyon steaming homeward inside the breakwater -->
+  <g transform="translate(178, 258)">
+    <!-- Trailing coal-oil smoke -->
+    <path d="M56 10 Q72 -2 98 -4 Q124 -6 148 2" fill="none" stroke="#8aa0b0" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <!-- Smokestack -->
+    <rect x="50" y="10" width="12" height="24" rx="1" fill="#0c1924" stroke="#365163" stroke-width="0.8"/>
+    <rect x="50" y="15" width="12" height="3.5" fill="#c8974a" opacity="0.8"/>
+    <!-- Wheelhouse -->
+    <rect x="34" y="24" width="30" height="14" rx="1.5" fill="#10202e" stroke="#3c5a6e" stroke-width="0.8"/>
+    <rect x="39" y="27" width="7" height="5" rx="0.5" fill="#ffd17d" opacity="0.9"/>
+    <rect x="49" y="27" width="7" height="5" rx="0.5" fill="#ffd17d" opacity="0.9"/>
+    <!-- Upper cabin -->
+    <rect x="14" y="37" width="96" height="16" rx="2" fill="#0d1d2a" stroke="#314e61" stroke-width="0.8"/>
+    <g fill="#f7c46c">
+      <rect x="22" y="41" width="9" height="6" rx="0.8" opacity="0.92"/>
+      <rect x="36" y="41" width="9" height="6" rx="0.8" opacity="0.95"/>
+      <rect x="50" y="41" width="9" height="6" rx="0.8" opacity="0.88"/>
+      <rect x="64" y="41" width="9" height="6" rx="0.8" opacity="0.95"/>
+      <rect x="78" y="41" width="9" height="6" rx="0.8" opacity="0.9"/>
+      <rect x="92" y="41" width="9" height="6" rx="0.8" opacity="0.82"/>
+    </g>
+    <!-- Hull -->
+    <path d="M2 53 L126 53 L117 68 L11 68 Z" fill="#07111a" stroke="#2a4557" stroke-width="1"/>
+    <line x1="7" y1="58" x2="121" y2="58" stroke="#c8974a" stroke-width="1.1" opacity="0.72"/>
+    <!-- Bow wake foam -->
+    <path d="M2 66 Q-12 64 -24 68" fill="none" stroke="#c9dce6" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    <path d="M6 69 Q-8 71 -18 73" fill="none" stroke="#9eb8c7" stroke-width="1.1" stroke-linecap="round" opacity="0.3"/>
+  </g>
+
+  <!-- Golden water reflections of lighthouse & ferry -->
+  <g opacity="0.66">
+    <ellipse cx="88" cy="336" rx="22" ry="2.2" fill="#f7c66d" opacity="0.65"/>
+    <ellipse cx="88" cy="349" rx="28" ry="2.4" fill="#e59e42" opacity="0.45"/>
+    <ellipse cx="88" cy="364" rx="18" ry="1.8" fill="#cf8936" opacity="0.32"/>
+    <rect x="196" y="332" width="84" height="2" rx="1" fill="#f2b963" opacity="0.36"/>
+    <rect x="208" y="344" width="62" height="1.8" rx="1" fill="#df9d48" opacity="0.24"/>
+    <rect x="220" y="357" width="42" height="1.4" rx="1" fill="#c78336" opacity="0.16"/>
+  </g>
+
+  <!-- Brass Binnacle Compass Emblem (lower center) -->
+  <g transform="translate(180, 408)">
+    <circle cx="0" cy="0" r="34" fill="#071019" stroke="url(#brassGrad4)" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="29" fill="none" stroke="#8a6734" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <!-- Cardinal points -->
+    <polygon points="0,-24 3.5,-4 0,-8 -3.5,-4" fill="#e8c882"/>
+    <polygon points="0,24 3.5,4 0,8 -3.5,4" fill="#7a5b2c"/>
+    <polygon points="-24,0 -4,-3.5 -8,0 -4,3.5" fill="#f7d58b"/>
+    <polygon points="24,0 4,-3.5 8,0 4,3.5" fill="#7a5b2c"/>
+    <!-- Compass needle locked West toward Pier Zero -->
+    <polygon points="-21,0 0,-3.2 0,3.2" fill="#ffe29c"/>
+    <polygon points="21,0 0,-2.6 0,2.6" fill="#465c6b"/>
+    <circle cx="0" cy="0" r="3.2" fill="url(#brassGrad4)"/>
+    <text x="0" y="-25.5" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#d8b473">N</text>
+    <text x="0" y="31.5" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#8f7246">S</text>
+    <text x="-27.5" y="2.2" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#ffe29c" font-weight="bold">W</text>
+    <text x="27.5" y="2.2" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#8f7246">E</text>
+  </g>
+
+  <!-- Decorative brass frame border -->
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#c89c56" stroke-width="1" opacity="0.45"/>
+  <rect x="19" y="19" width="322" height="482" fill="none" stroke="#c89c56" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- Header -->
+  <text x="180" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="4.2" fill="#d8b473">THE NIGHT FERRY LINE</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#c89c56" stroke-width="0.7" opacity="0.55"/>
+
+  <!-- Episode Title -->
+  <text x="180" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#f5ead4" letter-spacing="0.8">Last Crossing</text>
+  <text x="180" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#f5ead4" letter-spacing="0.8">Before Dawn</text>
+  <text x="180" y="164" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#c7b2c0" letter-spacing="0.6">Headland Light · 3:58 A.M.</text>
+
+  <!-- Footer -->
+  <line x1="118" y1="464" x2="242" y2="464" stroke="#c89c56" stroke-width="0.7" opacity="0.5"/>
+  <text x="180" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4.5" fill="#d8b473">EPISODE FOUR</text>
+</svg>

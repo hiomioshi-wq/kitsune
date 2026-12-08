@@ -26,8 +26,12 @@ export function seeded(text) {
 export function dailyHouse(o, cfg) {
   const { s, toast, ping, save, hud, giveHat, giveFurn, addRenown } = o;
   const st = (s[cfg.key] ||= {});
-  st.solves ??= 0;
-  st.done ||= {};
+  st.solves = Number.isSafeInteger(st.solves) && st.solves >= 0 ? st.solves : 0;
+  st.done = st.done && typeof st.done === "object" && !Array.isArray(st.done)
+    ? Object.fromEntries(Object.entries(st.done).filter(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && !!value).slice(-90))
+    : {};
+  st.hat = !!st.hat;
+  st.furn = !!st.furn;
 
   /** Today's run, started over automatically when the day changes. */
   function run(day = today()) {

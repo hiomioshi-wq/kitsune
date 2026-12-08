@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Calypso: High Water Mark</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121829"/>
+      <stop offset="55%" stop-color="#1b263b"/>
+      <stop offset="100%" stop-color="#0d1421"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#f5c595" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f5c595" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <path d="M0 296q45-22 90 0t90 0 90 0 90 0v224H0z" fill="#182a3e"/>
+  <path d="M0 318q45-16 90 0t90 0 90 0 90 0v202H0z" fill="#122132" opacity="0.85"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#f5c595" opacity="0.56"/>
+  <circle cx="180" cy="196" r="118" fill="url(#glow)"/>
+  <!-- Snowglobe / Bell Jar -->
+  <circle cx="180" cy="184" r="68" fill="#162235" fill-opacity="0.55" stroke="#f5c595" stroke-width="3.2"/>
+  <path d="M126 244h108l-10 20h-88z" fill="#23324a" stroke="#f5c595" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="112" y1="264" x2="248" y2="264" stroke="#f5c595" stroke-width="3" stroke-linecap="round"/>
+  <!-- Miniature bleacher lines & arch inside globe -->
+  <path d="M138 214h84M144 202h72M152 190h56" stroke="#8ecae6" stroke-width="1.8" opacity="0.65"/>
+  <!-- Bent crown perched on globe -->
+  <path d="M148 122l12-26 20 18 18-24 14 28-14 8h-50z" fill="none" stroke="#f5c595" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Tuning fork beside globe -->
+  <path d="M262 138v42c0 10 16 10 16 0v-42M270 188v48" fill="none" stroke="#8ecae6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="270" cy="156" r="18" fill="none" stroke="#8ecae6" stroke-width="1.2" opacity="0.45"/>
+  <circle cx="270" cy="156" r="28" fill="none" stroke="#8ecae6" stroke-width="0.9" opacity="0.25"/>
+  <!-- Confetti specks -->
+  <circle cx="158" cy="158" r="2.2" fill="#f5c595"/>
+  <circle cx="186" cy="148" r="2" fill="#8ecae6"/>
+  <circle cx="204" cy="166" r="2.2" fill="#f5c595"/>
+  <circle cx="170" cy="174" r="1.8" fill="#fff0f6"/>
+  <!-- High water line -->
+  <line x1="48" y1="296" x2="312" y2="296" stroke="#8ecae6" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.6"/>
+  <text x="180" y="64" text-anchor="middle" fill="#f5c595" font-family="sans-serif" font-size="16" letter-spacing="4">CALYPSO</text>
+  <text x="180" y="366" text-anchor="middle" fill="#fff0f6" font-family="Georgia, serif" font-size="31">High Water Mark</text>
+  <text x="180" y="446" text-anchor="middle" fill="#f5c595" font-family="sans-serif" font-size="12" letter-spacing="2">PELAGIA · PART 5</text>
+</svg>

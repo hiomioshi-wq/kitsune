@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Midnight Conservatory</title>
+  <rect width="360" height="520" fill="#121c1b"/>
+  <path d="M0 300 Q90 272 180 286 T360 296 V520 H0 Z" fill="#1b2a27"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#8fb8a4" opacity=".55"/>
+  <rect x="24" y="24" width="312" height="472" rx="2" fill="none" stroke="#d8ad6a" stroke-width="0.6" opacity=".32"/>
+  <!-- Soft glasshouse glow -->
+  <circle cx="180" cy="182" r="98" fill="#8fb8a4" opacity=".09"/>
+  <circle cx="180" cy="204" r="46" fill="#d8ad6a" opacity=".1"/>
+  <!-- Bespoke vector art: Victorian Glasshouse Arch + Glowing Cello + Flooded Ripples -->
+  <g fill="none" stroke="#8fb8a4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Glasshouse Arch Frame -->
+    <path d="M98 266 V164 A82 82 0 0 1 262 164 V266" stroke-width="2.2" opacity=".75"/>
+    <path d="M114 266 V166 A66 66 0 0 1 246 166 V266" stroke-width="1" opacity=".4"/>
+    <!-- Conservatory Roof Ribs -->
+    <path d="M180 82 V112 M138 94 L152 122 M222 94 L208 122" stroke-width="1.2" opacity=".45"/>
+    <!-- Cello Neck, Scroll & Body -->
+    <path d="M180 96 C173 96 173 106 180 106 C185 106 185 100 180 100" stroke="#d8ad6a" stroke-width="2.2"/>
+    <line x1="180" y1="106" x2="180" y2="152" stroke="#d8ad6a" stroke-width="3"/>
+    <!-- Cello Pegs -->
+    <line x1="170" y1="112" x2="190" y2="112" stroke="#d8ad6a" stroke-width="1.8"/>
+    <line x1="170" y1="120" x2="190" y2="120" stroke="#d8ad6a" stroke-width="1.8"/>
+    <!-- Cello Body Outline -->
+    <path d="M180 150 C154 150 144 168 152 184 C156 192 150 198 144 206 C134 220 142 252 180 252 C218 252 226 220 216 206 C210 198 204 192 208 184 C216 168 206 150 180 150 Z" fill="#121c1b" stroke="#d8ad6a" stroke-width="2.5"/>
+    <!-- F-holes -->
+    <path d="M167 192 C164 199 164 209 161 216" stroke="#fff2e3" stroke-width="1.6" opacity=".85"/>
+    <path d="M193 192 C196 199 196 209 199 216" stroke="#fff2e3" stroke-width="1.6" opacity=".85"/>
+    <!-- Swirling water-grain regrown lower bout -->
+    <path d="M158 232 Q180 222 202 232" stroke="#8fb8a4" stroke-width="1.2" opacity=".75"/>
+    <path d="M164 240 Q180 232 196 240" stroke="#8fb8a4" stroke-width="1.2" opacity=".65"/>
+    <!-- Bridge & Endpin -->
+    <line x1="170" y1="206" x2="190" y2="206" stroke="#d8ad6a" stroke-width="2"/>
+    <line x1="180" y1="252" x2="180" y2="268" stroke="#d8ad6a" stroke-width="2"/>
+    <!-- Flooded Subway Water Ripples -->
+    <ellipse cx="180" cy="272" rx="46" ry="6" stroke="#8fb8a4" stroke-width="1.4" opacity=".65"/>
+    <ellipse cx="180" cy="272" rx="74" ry="10" stroke="#8fb8a4" stroke-width="1" opacity=".35"/>
+  </g>
+  <g fill="#fff2e3" text-anchor="middle" font-family="Georgia, serif" font-size="30">
+    <text x="180" y="340">The Midnight</text>
+    <text x="180" y="378">Conservatory</text>
+  </g>
+  <text x="180" y="445" text-anchor="middle" fill="#8fb8a4" font-family="sans-serif" font-size="14">Kitsune Originals</text>
+  <text x="180" y="468" text-anchor="middle" fill="#fff2e3" font-family="sans-serif" letter-spacing="2" font-size="10">KITSUNE ORIGINALS</text>
+</svg>

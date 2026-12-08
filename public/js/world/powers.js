@@ -116,6 +116,8 @@ export function createPowers(st, api) {
 
     if (p.id === "compel") {
       api.bestie?.add(55);
+    } else if (p.id === "glare") {
+      api.ambiance?.add(35);
     } else if (p.id === "rewind" && hist.length >= 4) {
       const old = hist[0];
       if (old.s === api.scene().id) {

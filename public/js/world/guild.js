@@ -26,6 +26,14 @@ export const GUILD_RANKS = [
   [34000, "Sovereign Across Infinite Thresholds"],
   [44000, "Admiral of the Twelve-Bell Harbor"],
   [56000, "Sovereign of the Midnight Solstice Crown"],
+  [70000, "Chancellor of Blackwood West Quad"],
+  [88000, "Grand Keeper of Thirty-Six Realms"],
+  [110000, "Voice of Calypso & Afterlight"],
+  [135000, "Sovereign of Forty-Three Realms"],
+  [165000, "Bellkeeper of Seven Windows"],
+  [200000, "Master of Ink & Cirrus"],
+  [245000, "Archivist of the Siren Index"],
+  [300000, "Sovereign of Fifty-Nine Realms"],
 ];
 
 export const EXPEDITIONS = [
@@ -85,6 +93,30 @@ export const EXPEDITIONS = [
   { id: "sugarplum_express", name: "Stoke the Sugarplum Express", mins: 9, cost: 320, marks: 310, mon: 900, loot: ["gear", "amber", "gold"], req: 2900, desc: "Keep peppermint boilers steaming cleanly past Winterfest Act XIV." },
   { id: "polar_archive", name: "Unseal Polar Archive Drawer IV", mins: 10, cost: 350, marks: 340, mon: 1000, loot: ["starice", "crystal", "emerald"], req: 3200, desc: "Catalog glacier-preserved editions across Winterfest Act XV." },
   { id: "midwinter_crown", name: "Ascend the Midnight Crown Spire", mins: 11, cost: 390, marks: 380, mon: 1150, loot: ["emerald", "starice", "meteor"], req: 3500, desc: "Raise the ninth aurora lantern atop Winterfest Frostbound Act XVI." },
+  { id: "westcampus_repair", name: "Sweep Blackwood West Campus", mins: 8, cost: 280, marks: 270, mon: 780, loot: ["ink", "page", "obsidian"], req: 2300, desc: "Clip runaway archive drawers and serve unburdened soup in Imani's Old Canteen." },
+  { id: "vow_precinct", name: "Audit the Vow & Lease Precinct", mins: 9, cost: 315, marks: 305, mon: 890, loot: ["seal", "gold", "crystal"], req: 2750, desc: "Read both marriage margins aloud and reclaim bottled winters in Flat 9M." },
+  { id: "sector_omega_bw", name: "Thaw Sector Omega Manifest", mins: 10, cost: 365, marks: 355, mon: 1040, loot: ["starice", "obsidian", "emerald"], req: 3300, desc: "Unplug the Thermal Printer Hydra and ring the Original 1642 First Bell." },
+  { id: "highway99_nomad", name: "Answer Milepost 99 Payphone", mins: 9, cost: 330, marks: 320, mon: 940, loot: ["amber", "ticket", "moonstone"], req: 3000, desc: "Shut down lake-memory texts eighty miles outside Blackwood along Highway 99." },
+  { id: "weather_loans", name: "Log Little Weather Office Clouds", mins: 7, cost: 240, marks: 230, mon: 660, loot: ["starice", "amber", "coralbranch"], req: 1950, desc: "Balance Thursday's unforecast rainbow above the Orchard Snow Shed." },
+  { id: "bluehour_dome", name: "Align Blue Hour Lenses", mins: 8, cost: 290, marks: 280, mon: 810, loot: ["moonstone", "crystal", "meteor"], req: 2500, desc: "Chart the Unnamed Star onto Observatory Page Zero at twilight." },
+  { id: "smalldoors_garden", name: "Oil Acorn Hinges in Peony Lawn", mins: 9, cost: 325, marks: 315, mon: 910, loot: ["petal", "jade", "emerald"], req: 2850, desc: "Cross Teaspoon Bridge and unlock the Rain Barrel Room beneath summer moss." },
+  { id: "postcat_rooftops", name: "Ring Chimney Bell Nine at Dawn", mins: 10, cost: 380, marks: 370, mon: 1090, loot: ["silk", "gold", "starice"], req: 3450, desc: "Deliver parcels of purrs and brass collar-bells along Hollow Pine slate roofs." },
+  { id: "calypso_lighthouse_run", name: "Tune Calypso's Three Beacons", mins: 8, cost: 310, marks: 300, mon: 860, loot: ["pearl", "seaglass", "coral"], req: 2650, desc: "Align Mara's Blue Glass Causeway and Triple Beacon across the Second Sea." },
+  { id: "calypso_door_seal", name: "Seal the Door Beneath Calypso", mins: 10, cost: 400, marks: 390, mon: 1180, loot: ["moonstone", "crystal", "starice"], req: 3600, desc: "Descend past the Drowned Choir Steps with the Bellmaker's salt-pressed clapper." },
+  { id: "convergence_station_run", name: "Clear Last Station Arrivals", mins: 8, cost: 325, marks: 315, mon: 920, loot: ["ticket", "amber", "gear"], req: 2800, desc: "Unroll Eli's folded roads and tender Anya's brass seed beside Platform One." },
+  { id: "afterlight_refrain_run", name: "Hold the Blackwood Refrain", mins: 11, cost: 430, marks: 420, mon: 1280, loot: ["emerald", "starice", "meteor"], req: 3900, desc: "Join Sasha, Velvette, Mara, and Undertone in Afterlight Square against the Hush." },
+  { id: "kitsu_courier_run", name: "Carry Kitsu's Nameless Letter", mins: 7, cost: 265, marks: 255, mon: 740, loot: ["page", "silk", "pearl"], req: 2150, desc: "Deliver Oren's three-second key through the Nine-Lantern Night Market to High Tide." },
+  { id: "sleeping_boats_run", name: "Guide the Morning Sail Fleet", mins: 8, cost: 285, marks: 275, mon: 795, loot: ["pearl", "seaglass", "kelp"], req: 2400, desc: "Recover Quiet Buoy's bronze clapper and wake thirty resting wooden hulls." },
+  { id: "lost_maps_run", name: "Blot the Escaped Inland Sea", mins: 8, cost: 295, marks: 285, mon: 825, loot: ["ink", "page", "crystal"], req: 2550, desc: "Fold escaping cobalt tidewater safely back inside Folio Twelve beside the Mapmaker." },
+  { id: "small_lights_stationery", name: "Bridge Small Lights & Stationery Sea", mins: 9, cost: 345, marks: 335, mon: 980, loot: ["pearl", "gold", "moonstone"], req: 3100, desc: "Send tomorrow's blue envelopes and river lanterns safely home by dawn." },
+  { id: "seven_window_checkout", name: "Clear Suite Seven at Dawn", mins: 7, cost: 270, marks: 260, mon: 760, loot: ["pearl", "quartz", "gold"], req: 2200, desc: "Help Remy and Jonas check the Second Moon cleanly out of Marble Moon Hotel." },
+  { id: "clockwork_orchard_prune", name: "Prune the Brass-Pear Boughs", mins: 7, cost: 275, marks: 265, mon: 775, loot: ["gear", "spring", "honey"], req: 2300, desc: "Set Mika's tulip clocks and Ari's Memory Greenhouse to warm April chimes." },
+  { id: "red_thread_audit", name: "Trace Red Thread Receipts", mins: 8, cost: 300, marks: 290, mon: 840, loot: ["silk", "ink", "honey"], req: 2500, desc: "Knot scarlet yarn from Yara's studio portrait to Jun's ringing honey booth." },
+  { id: "tomorrow_vitrine_run", name: "Catalog Tomorrowglass Cases", mins: 8, cost: 315, marks: 305, mon: 890, loot: ["seaglass", "crystal", "quartz"], req: 2700, desc: "Polish future glass display cases beside Nia's forty-year goodbye platform." },
+  { id: "sunken_signal_tune", name: "Tune the Silt Hydrophone", mins: 9, cost: 350, marks: 340, mon: 995, loot: ["pearl", "kelpribbon", "stormstone"], req: 3200, desc: "Clear 88.1 Silt FM relays past the Electric Eel Orchestra's sunken reeds." },
+  { id: "ink_embers_proof", name: "Print Matchbook Map Proofs", mins: 9, cost: 365, marks: 355, mon: 1040, loot: ["ink", "page", "amberresin"], req: 3400, desc: "Strike return on the Typewriter Bird's hot brass galley above Pell's bindery." },
+  { id: "orbit_tea_service", name: "Pour Cirrus Veranda Tea", mins: 10, cost: 390, marks: 380, mon: 1120, loot: ["cloudcotton", "starice", "pearl"], req: 3650, desc: "Serve unanswered jasmine cups above the clouds without spilling pocket storms." },
+  { id: "siren_archive_seal", name: "Close the Queen's Siren Index", mins: 11, cost: 440, marks: 430, mon: 1320, loot: ["emerald", "crystal", "moonstone"], req: 4100, desc: "Strike the Undertow Guest List and bind Shelf Nine inside the Siren Archive." },
 ];
 
 export const GUILD_ARMORY = [
@@ -105,6 +137,16 @@ export const GUILD_ARMORY = [
   { id: "perk:moonscompass", kind: "perk", key: "moonscompass", name: "Three-Moons Relay Token", desc: "+25% mon & +15% faster Guild Expeditions across every realm.", marks: 340 },
   { id: "perk:solsticebeacon", kind: "perk", key: "solsticebeacon", name: "Midwinter Solstice Seal", desc: "+20% mon & +15% Guild XP/Marks from every Expedition.", marks: 380 },
   { id: "perk:twelvebellkey", kind: "perk", key: "twelvebellkey", name: "Twelve-Bell Harbor Key", desc: "+1 bonus item & +15% faster Expeditions across every realm.", marks: 420 },
+  { id: "perk:blackwoodcharter", kind: "perk", key: "blackwoodcharter", name: "West Campus Unredacted Charter", desc: "+25% mon & +20% Guild XP/Marks from every Expedition.", marks: 460 },
+  { id: "perk:bluehourlens", kind: "perk", key: "bluehourlens", name: "Twilight Observatory Lens", desc: "+1 bonus item & +15% faster Expeditions across all 36 realms.", marks: 500 },
+  { id: "perk:calypsochime", kind: "perk", key: "calypsochime", name: "Calypso Three-Shores Chime", desc: "+25% mon & +1 bonus item across every Guild Expedition.", marks: 550 },
+  { id: "perk:afterlightseal", kind: "perk", key: "afterlightseal", name: "Afterlight Convergence Seal", desc: "+20% Guild XP/Marks & +15% faster Expeditions across all 43 realms.", marks: 600 },
+  { id: "perk:sevenwindowkey", kind: "perk", key: "sevenwindowkey", name: "Suite Seven Brass Key", desc: "+25% mon & +1 bonus item across Seven Window & Orchard Expeditions.", marks: 650 },
+  { id: "perk:matchbookstamp", kind: "perk", key: "matchbookstamp", name: "Ink & Embers Proof Stamp", desc: "+20% Marks & +15% faster Expeditions across all 59 realms.", marks: 700 },
+  { id: "perk:cirrussaucer", kind: "perk", key: "cirrussaucer", name: "Orbiting Teashop Saucer", desc: "+30% mon from every Guild Expedition.", marks: 760 },
+  { id: "perk:sirenindexseal", kind: "perk", key: "sirenindexseal", name: "Queen's Index Master Seal", desc: "+2 bonus items from every Guild Expedition.", marks: 820 },
+  { id: "perk:intakebadge", kind: "perk", key: "intakebadge", name: "Night Intake 4B Badge", desc: "+25% Guild XP & Marks from every Expedition.", marks: 880 },
+  { id: "perk:amberparasol", kind: "perk", key: "amberparasol", name: "Amber Umbrella Club Pin", desc: "+35% mon & +20% faster Expeditions across Kitsune World.", marks: 950 },
   { id: "hat:guildhat", kind: "hat", key: "guildhat", name: "Guildmaster's Hat", desc: "Worn by Keepers of the Guild.", marks: 120 },
   { id: "furn:guildbanner", kind: "furn", key: "guildbanner", name: "Guild Banner", desc: "Crimson and gold banner for your house.", marks: 55 },
   { id: "furn:compass", kind: "furn", key: "compass", name: "Golden Compass", desc: "Always points toward Hollow Pine.", marks: 80 },
@@ -204,7 +246,7 @@ export function createGuild(o) {
         if (!ex || g.runs.length >= 3 || !freeNpc.length || s.mon < ex.cost || (ex.req && g.xp < ex.req)) return;
         const pick = freeNpc[Math.floor(Math.random() * freeNpc.length)];
         s.mon -= ex.cost;
-        g.runs.push({ id: ex.id, who: pick.id, end: Date.now() + Math.round(ex.mins * 60000 * (g.perks.afterlightcompass ? 0.85 : 1) * (g.perks.moonscompass ? 0.85 : 1) * (g.perks.twelvebellkey ? 0.85 : 1)) });
+        g.runs.push({ id: ex.id, who: pick.id, end: Date.now() + Math.round(ex.mins * 60000 * (g.perks.afterlightcompass ? 0.85 : 1) * (g.perks.moonscompass ? 0.85 : 1) * (g.perks.twelvebellkey ? 0.85 : 1) * (g.perks.bluehourlens ? 0.85 : 1) * (g.perks.afterlightseal ? 0.85 : 1)) });
         ping("choice"); save(); hud(); toast(`${pick.n[2]} set out on ${ex.name}.`); board("exp");
       }));
       e.querySelectorAll("[data-claim]").forEach((b) => (b.onclick = () => {
@@ -212,9 +254,9 @@ export function createGuild(o) {
         if (!r || Date.now() < r.end) return;
         const ex = EXPEDITIONS.find((q) => q.id === r.id);
         g.runs.splice(i, 1);
-        const pay = Math.round(ex.mon * (g.perks.oil ? 1.2 : 1) * (g.perks.charm ? 1.15 : 1) * (g.perks.carnival ? 1.1 : 1) * (g.perks.blackwoodpass ? 1.15 : 1) * (g.perks.nomadmap ? 1.15 : 1) * (g.perks.saltwindpot ? 1.2 : 1) * (g.perks.moonscompass ? 1.25 : 1) * (g.perks.solsticebeacon ? 1.2 : 1));
-        const marks = Math.round(ex.marks * (g.perks.lantern ? 1.15 : 1) * (g.perks.convergence ? 1.2 : 1) * (g.perks.bakepass ? 1.1 : 1) * (g.perks.backroomsflask ? 1.15 : 1) * (g.perks.solsticebeacon ? 1.15 : 1));
-        const nLoot = 1 + (g.perks.luck ? 1 : 0) + (g.perks.moth ? 1 : 0) + (g.perks.bakepass ? 1 : 0) + (g.perks.saltwindpot ? 1 : 0) + (g.perks.backroomsflask ? 1 : 0) + (g.perks.twelvebellkey ? 1 : 0);
+        const pay = Math.round(ex.mon * (g.perks.oil ? 1.2 : 1) * (g.perks.charm ? 1.15 : 1) * (g.perks.carnival ? 1.1 : 1) * (g.perks.blackwoodpass ? 1.15 : 1) * (g.perks.nomadmap ? 1.15 : 1) * (g.perks.saltwindpot ? 1.2 : 1) * (g.perks.moonscompass ? 1.25 : 1) * (g.perks.solsticebeacon ? 1.2 : 1) * (g.perks.blackwoodcharter ? 1.25 : 1) * (g.perks.calypsochime ? 1.25 : 1));
+        const marks = Math.round(ex.marks * (g.perks.lantern ? 1.15 : 1) * (g.perks.convergence ? 1.2 : 1) * (g.perks.bakepass ? 1.1 : 1) * (g.perks.backroomsflask ? 1.15 : 1) * (g.perks.solsticebeacon ? 1.15 : 1) * (g.perks.blackwoodcharter ? 1.2 : 1) * (g.perks.afterlightseal ? 1.2 : 1));
+        const nLoot = 1 + (g.perks.luck ? 1 : 0) + (g.perks.moth ? 1 : 0) + (g.perks.bakepass ? 1 : 0) + (g.perks.saltwindpot ? 1 : 0) + (g.perks.backroomsflask ? 1 : 0) + (g.perks.twelvebellkey ? 1 : 0) + (g.perks.bluehourlens ? 1 : 0) + (g.perks.calypsochime ? 1 : 0);
         const gotItems = [];
         for (let k = 0; k < nLoot; k++) {
           const it = ex.loot[Math.floor(Math.random() * ex.loot.length)];

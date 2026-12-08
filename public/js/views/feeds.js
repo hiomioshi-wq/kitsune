@@ -12,10 +12,10 @@ const S = {
   rules: { mute: [], highlight: [] },
   prefs: { font: "serif", size: 17, width: "medium", density: "comfortable", sort: "newest", theme: "auto", hideEmptyFeeds: false, refreshMinutes: 30, markOnOpen: true },
   spaces: [], alerts: [], inbox: [], missions: [], alertsPriv: { paused: false, respectIncognito: true },
-  view: "all", q: "", sideQ: "", tag: "", lenFilter: "", starterCat: "All", open: null,
+  view: "all", q: "", sideQ: "", tag: "", lenFilter: "", timeFilter: "", starterCat: "All", open: null,
   busy: false, errors: {}, collapsed: new Set(), full: {},
-  unreadOnly: false, showPrefs: false, showNote: false, showFind: false, findQ: "", findIdx: 0, focus: false, speaking: false, speechPaused: false, speechRate: 1, mutedFiltered: 0,
-  savedSearches: [], mediaQueue: [],
+  unreadOnly: false, starredOnly: false, showPrefs: false, showNote: false, showFind: false, findQ: "", findIdx: 0, focus: false, speaking: false, speechPaused: false, speechRate: 1, mutedFiltered: 0,
+  savedSearches: [], mediaQueue: [], scrollPos: {},
 };
 let root = null, keyHandler = null;
 
@@ -86,11 +86,16 @@ function list(keepRead = false) {
       return true;
     });
   }
+  if (S.timeFilter) {
+    const ms = S.timeFilter === "24h" ? 864e5 : S.timeFilter === "7d" ? 7 * 864e5 : 30 * 864e5;
+    l = l.filter((i) => i.date && Date.now() - i.date <= ms);
+  }
   if (S.q) {
     const q = S.q.toLowerCase();
     l = l.filter((i) => (i.title + " " + F.snippet(i.html, 400) + " " + (i.tags || []).join(" ") + " " + (subOf(i.feed)?.title || i.feedTitle || "")).toLowerCase().includes(q));
   }
   if (S.unreadOnly && !keepRead && v !== "unread" && v !== "history") l = l.filter((i) => !S.read.has(i.id));
+  if (S.starredOnly && v !== "starred") l = l.filter((i) => S.stars[i.id]);
 
   const sort = S.prefs.sort || "newest";
   l = [...l].sort((a, b) => {
@@ -129,13 +134,14 @@ export async function render(view, _n, params = []) {
   else if (params[0] === "add" && params[1]) S.pendingAdd = decodeURIComponent(params[1]);
   draw();
   if (S.pendingAdd) { const u = S.pendingAdd; S.pendingAdd = null; addFeed(u); }
-  const stale = S.subs.filter((s) => !s.checked || Date.now() - s.checked > 15 * 60_000);
+  const stale = S.subs.filter((s) => !s.paused && (!s.checked || Date.now() - s.checked > 15 * 60_000));
   if (stale.length) refresh(stale);
   bindKeys();
 }
 
 function sortedSubs(subs) {
-  return [...subs].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || a.title.localeCompare(b.title));
+  const byUnread = S.prefs.sidebarSort === "unread";
+  return [...subs].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (byUnread ? unreadOf([b.id]) - unreadOf([a.id]) : 0) || a.title.localeCompare(b.title));
 }
 
 function draw() {
@@ -155,7 +161,7 @@ function draw() {
     const ch = esc((s.title || "?").trim()[0]?.toUpperCase() || "?");
     const ico = s.icon ? `<img class="fd-ico" src="${esc(s.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'fd-ico-ch\\'>${ch}</span>'">` : `<span class="fd-ico-ch">${ch}</span>`;
     return `<button type="button" class="fd-nav fd-sub ${S.view === "f:" + s.id ? "on" : ""} ${s.muted ? "fd-muted" : ""}" data-v="f:${s.id}" data-sub="${s.id}" title="${esc(err ? "Error: " + err : s.title)}">
-      <span class="fd-sub-lbl">${ico}${s.pinned ? "📌 " : ""}${err ? "⚠ " : ""}${s.muted ? "🔇 " : ""}${esc(s.title)}</span>
+      <span class="fd-sub-lbl">${ico}${s.pinned ? "📌 " : ""}${err ? "⚠ " : ""}${s.muted ? "🔇 " : ""}${s.paused ? "⏸ " : ""}${esc(s.title)}</span>
       ${un ? `<b class="fd-mk" data-mark="${s.id}" title="Mark all as read">${un} ✓</b>` : ""}
     </button>`;
   };
@@ -184,7 +190,7 @@ function draw() {
         return `<div class="fd-folder">
           <div class="fd-fh-wrap ${S.view === "d:" + f ? "on" : ""}" data-folder="${esc(f)}">
             <button type="button" class="fd-fh-tog" data-fold="${esc(f)}" aria-label="${S.collapsed.has(f) ? "Expand" : "Collapse"} ${esc(f)}">${S.collapsed.has(f) ? "▸" : "▾"}</button>
-            <button type="button" class="fd-fh" data-v="d:${esc(f)}"><span>${esc(f)}</span>${fUn ? `<b>${fUn}</b>` : ""}</button>
+            <button type="button" class="fd-fh" data-v="d:${esc(f)}"><span>${esc(f)}</span>${fUn ? `<b class="fd-mk" data-markfolder="${esc(f)}" title="Mark folder as read">${fUn} ✓</b>` : ""}</button>
           </div>
           ${S.collapsed.has(f) ? "" : sortedSubs(S.subs.filter((s) => s.folder === f)).map(feedRow).join("")}
         </div>`;
@@ -306,12 +312,15 @@ function fillList() {
     const canSaveQ = qClean && !S.savedSearches.some((x) => x.toLowerCase() === qClean.toLowerCase());
     const unMins = raw.filter((i) => !S.read.has(i.id)).reduce((acc, i) => acc + minsOf(i.html), 0);
     tools.innerHTML = (sp ? `<div class="fd-space-hd"><span><strong>${esc(sp.icon || "✦")} ${esc(sp.name)}</strong>${sp.description ? ` · <span class="muted">${esc(sp.description)}</span>` : ""}</span><span style="display:flex;gap:6px">${!spAlert && sp.include?.length ? `<button type="button" class="btn btn-sm" data-spalert="${esc(sp.id)}">+ Quiet Alert</button>` : ""}<button type="button" class="btn btn-sm" data-spedit="${esc(sp.id)}">Edit Space</button></span></div>` : "")
-      + (curFeed ? `<div class="fd-space-hd"><span><strong>${esc(curFeed.title)}</strong>${curFeed.description ? ` · <span class="muted">${esc(curFeed.description.slice(0, 90))}</span>` : ""}</span><span style="display:flex;gap:6px">${curFeed.site ? `<button type="button" class="btn btn-sm" data-a="visitFeed">Site</button>` : ""}<button type="button" class="btn btn-sm" data-a="refreshFeed">↻</button><button type="button" class="btn btn-sm" data-a="editFeed">Edit</button></span></div>` : "")
+      + (curFeed ? `<div class="fd-space-hd"><span><strong>${esc(curFeed.title)}</strong>${(curFeed.note || curFeed.description) ? ` · <span class="muted">${esc((curFeed.note || curFeed.description).slice(0, 90))}</span>` : ""}</span><span style="display:flex;gap:6px">${curFeed.site ? `<button type="button" class="btn btn-sm" data-a="visitFeed">Site</button>` : ""}<button type="button" class="btn btn-sm" data-a="refreshFeed">↻</button><button type="button" class="btn btn-sm" data-a="editFeed">Edit</button></span></div>` : "")
       + `<button class="chip ${S.unreadOnly ? "on" : ""}" type="button" data-a="unreadOnly" aria-pressed="${!!S.unreadOnly}">${S.unreadOnly ? "●" : "○"} Unread</button>`
+      + (S.view !== "starred" ? `<button class="chip ${S.starredOnly ? "on" : ""}" type="button" data-a="starredOnly" aria-pressed="${!!S.starredOnly}" title="Show only starred articles in this view">★</button>` : "")
       + `<span class="chip" style="cursor:default">${un} of ${raw.length}${unMins ? ` (~${unMins} min)` : ""}</span>`
       + (un > 0 ? `<button class="chip" type="button" data-a="markViewRead" title="Mark visible unread articles as read">✓ Mark read</button>` : "")
+      + (un > 1 ? `<button class="chip" type="button" data-a="randomUnread" title="Open a random unread article (X)">🎲</button>` : "")
       + `<select class="fd-sel" data-a="sort" aria-label="Sort articles">${[["newest", "Newest"], ["oldest", "Oldest"], ["unread", "Unread first"], ["shortest", "Shortest"], ["longest", "Longest"]].map(([k, lbl]) => `<option value="${k}" ${S.prefs.sort === k ? "selected" : ""}>${lbl}</option>`).join("")}</select>`
       + `<select class="fd-sel" data-a="pickLen" aria-label="Filter by reading length">${[["", "Any length"], ["quick", "Quick (≤3m)"], ["medium", "Medium (4–8m)"], ["long", "Long (9m+)"]].map(([k, lbl]) => `<option value="${k}" ${S.lenFilter === k ? "selected" : ""}>${lbl}</option>`).join("")}</select>`
+      + `<select class="fd-sel" data-a="pickTime" aria-label="Filter by timeframe">${[["", "Any time"], ["24h", "Last 24h"], ["7d", "Last 7d"], ["30d", "Last 30d"]].map(([k, lbl]) => `<option value="${k}" ${S.timeFilter === k ? "selected" : ""}>${lbl}</option>`).join("")}</select>`
       + `<button class="chip ${compact ? "on" : ""}" type="button" data-a="density" title="Toggle compact or card density">${compact ? "Compact" : "Cards"}</button>`
       + (S.tag ? `<button class="chip on" type="button" data-tag="">#${esc(S.tag)} ✕</button>` : (allTags.length ? `<select class="fd-sel" data-a="pickTag" aria-label="Filter by tag"><option value="">Tag…</option>${allTags.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select>` : ""))
       + (canSaveQ ? `<button class="chip" type="button" data-a="saveSearch" title="Pin this search">★ Save “${esc(qClean)}”</button>` : "")
@@ -320,7 +329,8 @@ function fillList() {
   }
 
   if (!l.length) {
-    box.innerHTML = `<p class="muted" style="padding:16px">${S.view === "unread" || S.unreadOnly ? "You’re all caught up." : S.view === "starred" ? "Star an article to keep it here." : S.view === "notes" ? "Add a note to an article to keep it here." : S.view === "media" ? "No audio or video episodes in your feeds yet." : S.view === "history" ? "Articles you read will appear here." : S.q || S.tag ? "Nothing matches that filter." : "Nothing here yet."}</p>`;
+    const hasFilter = S.q || S.tag || S.lenFilter || S.timeFilter || S.unreadOnly || S.starredOnly;
+    box.innerHTML = `<div class="muted" style="padding:16px"><p style="margin:0 0 8px">${S.view === "unread" ? "You’re all caught up." : S.view === "starred" ? "Star an article to keep it here." : S.view === "notes" ? "Add a note to an article to keep it here." : S.view === "media" ? "No audio or video episodes in your feeds yet." : S.view === "history" ? "Articles you read will appear here." : hasFilter ? "Nothing matches those filters." : "Nothing here yet."}</p>${hasFilter ? `<button type="button" class="btn btn-sm" data-a="clearFilter">Clear filters</button>` : ""}</div>`;
     return;
   }
 
@@ -373,7 +383,7 @@ function fillReader() {
   }
   const l = list(), idx = l.findIndex((x) => x.id === i.id);
   const body = S.full[i.id] || F.clean(i.html || "", i.link || "");
-  const m = minsOf(body || i.html);
+  const w = wordsOf(body || i.html), m = w ? Math.max(1, Math.round(w / 200)) : 0;
   const isVideo = i.media?.url && (/^video/.test(i.media.type) || /\.(mp4|webm)(\?|$)/i.test(i.media.url));
   const tagsHtml = (i.tags || []).length ? `<div class="fd-tags">${i.tags.map((t) => `<button type="button" class="chip fd-tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>` : "";
   const prefsBar = S.showPrefs ? `<div class="fd-rprefs">
@@ -383,6 +393,7 @@ function fillReader() {
     <span class="fd-rp-grp"><span>Spacing</span>${[[1.45, "Tight"], [1.7, "Normal"], [2.0, "Relaxed"]].map(([lh, lbl]) => `<button type="button" class="chip ${Number(S.prefs.lineHeight || 1.7) === lh ? "on" : ""}" data-pf="lineHeight:${lh}">${lbl}</button>`).join("")}</span>
     <span class="fd-rp-grp"><span>Theme</span>${[["auto", "Auto"], ["sepia", "Sepia"], ["paper", "Paper"], ["night", "Night"]].map(([k, lbl]) => `<button type="button" class="chip ${(S.prefs.theme || "auto") === k ? "on" : ""}" data-pf="theme:${k}">${lbl}</button>`).join("")}</span>
     <span class="fd-rp-grp"><span>Voice</span>${[0.75, 1, 1.25, 1.5].map((r) => `<button type="button" class="chip ${S.speechRate === r ? "on" : ""}" data-pf="rate:${r}">${r}×</button>`).join("")}</span>
+    <span class="fd-rp-grp"><button type="button" class="chip ${S.prefs.hideImages ? "on" : ""}" data-pf="hideImages:${!S.prefs.hideImages}">Text-only</button></span>
   </div>` : "";
 
   el.innerHTML = `<div class="fd-progress"><div class="fd-progress-bar" id="fd-pbar"></div></div>
@@ -416,7 +427,7 @@ function fillReader() {
     ${S.showFind ? `<div class="fd-findbar"><input class="field" id="fd-find-in" type="search" placeholder="Find in article…" value="${esc(S.findQ)}"><span class="muted" id="fd-find-cnt"></span><button type="button" class="btn btn-sm" data-a="findPrev">↑</button><button type="button" class="btn btn-sm" data-a="findNext">↓</button><button type="button" class="icon-btn" data-a="findClose" aria-label="Close find">✕</button></div>` : ""}
     ${S.showNote || S.notes[i.id]?.trim() ? `<div class="fd-note-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label class="lbl" for="fd-note-ta" style="margin:0">Personal note</label><button type="button" class="btn btn-sm" data-a="quoteSel" title="Append selected article text as a quote">+ Quote selection</button></div><textarea class="field" id="fd-note-ta" rows="2" placeholder="Jot down a thought, quote, or reminder…">${esc(S.notes[i.id] || "")}</textarea></div>` : ""}
     <h1 class="fd-h">${esc(i.title)}</h1>
-    <p class="muted fd-by">${esc([i.author, subOf(i.feed)?.title || i.feedTitle, i.date ? new Date(i.date).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "", m ? `${m} min read` : ""].filter(Boolean).join(" · "))}</p>
+    <p class="muted fd-by">${esc([i.author, subOf(i.feed)?.title || i.feedTitle, i.date ? new Date(i.date).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "", m ? `${m} min read` : "", w ? `${w.toLocaleString()} words` : ""].filter(Boolean).join(" · "))}</p>
     ${tagsHtml}
     ${i.media?.url && /^https?:/.test(i.media.url) ? `<div class="fd-media-wrap">
       ${isVideo ? `<video class="fd-media" id="fd-av" controls preload="none" src="${esc(i.media.url)}"></video>` : `<audio class="fd-media" id="fd-av" controls preload="none" src="${esc(i.media.url)}"></audio>`}
@@ -430,7 +441,7 @@ function fillReader() {
       </div>
     </div>` : ""}
     <div id="fd-toc-slot"></div>
-    <div class="fd-body" style="${readerBodyStyle()}">${body || `<p class="muted">This feed only sent a headline. Try “Full article”.</p>`}</div>
+    <div class="fd-body ${S.prefs.hideImages ? "no-img" : ""}" style="${readerBodyStyle()}">${body || `<p class="muted">This feed only sent a headline. Try “Full article”.</p>`}</div>
     ${(() => {
       const more = (S.items[i.feed] || []).filter((x) => x.id !== i.id).slice(0, 3);
       const nextArt = idx >= 0 && idx < l.length - 1 ? l[idx + 1] : null;
@@ -525,13 +536,14 @@ function fillReader() {
     const bar = $("#fd-pbar", el);
     if (bar) bar.style.width = max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) + "%" : "0%";
     if (topBtn) topBtn.hidden = el.scrollTop < 300;
+    S.scrollPos[i.id] = el.scrollTop;
     if (S.prefs.markOnScroll && max > 80 && el.scrollTop >= max - 40 && !S.read.has(i.id)) {
       S.read.add(i.id); F.setRead(S.read);
       $(`[data-id="${CSS.escape(i.id)}"]`, root)?.classList.add("read");
       refreshCounts();
     }
   };
-  el.scrollTop = 0;
+  el.scrollTop = S.scrollPos[i.id] || 0;
 }
 
 async function openArticle(id) {
@@ -580,6 +592,12 @@ function wire() {
       const id = mk.dataset.mark;
       return markReadWithUndo(S.items[id] || [], `Marked unread in ${subOf(id)?.title || "this feed"} as read.`);
     }
+    const mkf = t.closest("[data-markfolder]");
+    if (mkf) {
+      e.stopPropagation();
+      const f = mkf.dataset.markfolder;
+      return markReadWithUndo(S.subs.filter((s) => s.folder === f).flatMap((s) => S.items[s.id] || []), `Marked folder “${f}” read.`);
+    }
     const jump = t.closest("[data-jump]");
     if (jump) { document.getElementById(jump.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const nav = t.closest("[data-v]");
@@ -593,7 +611,7 @@ function wire() {
     if (pf) {
       const [k, val] = pf.dataset.pf.split(":");
       if (k === "rate") { S.speechRate = Number(val); }
-      else { S.prefs[k] = (k === "size" || k === "lineHeight") ? Number(val) : val; F.setReaderPrefs(S.prefs); }
+      else { S.prefs[k] = k === "hideImages" ? val === "true" : (k === "size" || k === "lineHeight") ? Number(val) : val; F.setReaderPrefs(S.prefs); }
       return fillReader();
     }
     const skip = t.closest("[data-skip]");
@@ -789,13 +807,22 @@ function wire() {
       for (const [, u, f] of pack) await addFeed(u, f);
       return;
     }
-    if (a === "refresh") return refresh(S.subs, true);
+    if (a === "refresh") return refresh(S.subs.filter((s) => !s.paused), true);
     if (a === "more") return moreMenu(t.closest("[data-a]"));
     if (a === "close") { stopSpeech(); S.open = null; return draw(); }
-    if (a === "clearFilter") { S.q = ""; S.tag = ""; return draw(); }
+    if (a === "clearFilter") { S.q = ""; S.tag = ""; S.lenFilter = ""; S.timeFilter = ""; S.starredOnly = false; if (S.unreadOnly) { S.unreadOnly = false; kvSet("feedUnreadOnly", false); } return draw(); }
     if (a === "unreadOnly") { S.unreadOnly = !S.unreadOnly; kvSet("feedUnreadOnly", S.unreadOnly); return draw(); }
+    if (a === "starredOnly") { S.starredOnly = !S.starredOnly; return draw(); }
     if (a === "density") { S.prefs.density = S.prefs.density === "compact" ? "comfortable" : "compact"; F.setReaderPrefs(S.prefs); return fillList(); }
     if (a === "markViewRead") return markReadWithUndo(list());
+    if (a === "randomUnread") {
+      const pool = list().filter((i) => !S.read.has(i.id));
+      if (!pool.length) return toast("No unread articles in this view.");
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      await openArticle(pick.id);
+      $(`[data-id="${CSS.escape(pick.id)}"]`, root)?.scrollIntoView({ block: "nearest" });
+      return;
+    }
     if (a === "stats") return statsDialog();
     if (a === "shortcuts") return shortcutsDialog();
 
@@ -941,6 +968,8 @@ function wire() {
     const sel = e.target.closest("[data-a]");
     if (!sel) return;
     if (sel.dataset.a === "sort") { S.prefs.sort = sel.value; F.setReaderPrefs(S.prefs); fillList(); }
+    if (sel.dataset.a === "pickLen") { S.lenFilter = sel.value; fillList(); }
+    if (sel.dataset.a === "pickTime") { S.timeFilter = sel.value; fillList(); }
     if (sel.dataset.a === "pickTag") { S.tag = sel.value; draw(); }
   };
   root.onsubmit = (e) => e.preventDefault();
@@ -984,9 +1013,11 @@ function itemMenu(anchor, id) {
     ...(art.link ? [
       { label: "Open in Browser", icon: "globe", run: () => (location.hash = "web/" + encodeURIComponent(art.link)) },
       { label: "Copy link", icon: "link", run: async () => { try { await navigator.clipboard.writeText(art.link); toast("Link copied."); } catch { toast(art.link); } } },
+      { label: "Copy Markdown link", icon: "link", run: async () => { const md = `[${art.title}](${art.link})`; try { await navigator.clipboard.writeText(md); toast("Markdown link copied."); } catch { toast(md); } } },
     ] : []),
     { label: "Mark above read", icon: "check", run: () => { const l = list(); const idx = l.findIndex((x) => x.id === id); if (idx > 0) markReadWithUndo(l.slice(0, idx), "Marked everything above as read."); } },
     { label: "Mark below read", icon: "check", run: () => { const l = list(); const idx = l.findIndex((x) => x.id === id); if (idx >= 0 && idx < l.length - 1) markReadWithUndo(l.slice(idx + 1), "Marked everything below as read."); } },
+    ...(art.feed && subOf(art.feed) ? [{ label: `Mark all from ${subOf(art.feed).title} read`, icon: "check", run: () => markReadWithUndo(S.items[art.feed] || [], `Marked ${subOf(art.feed).title} as read.`) }] : []),
   ]);
 }
 
@@ -998,6 +1029,7 @@ function subMenu(anchor, id) {
     { label: "Refresh feed", icon: "refresh", run: () => refresh([s], true) },
     { label: "Mark all read", icon: "check", run: () => markReadWithUndo(S.items[id] || [], `Marked ${s.title} as read.`) },
     { label: s.pinned ? "Unpin feed" : "Pin to top", icon: "star", run: async () => { s.pinned = !s.pinned; await F.setSubs(S.subs); draw(); } },
+    { label: s.muted ? "Unmute unread badge" : "Mute unread badge", icon: "filter", run: async () => { s.muted = !s.muted; await F.setSubs(S.subs); draw(); } },
     { label: "Edit & info…", icon: "edit", run: () => editFeedDialog(id) },
     { label: "Unsubscribe", icon: "trash", run: async () => { S.subs = S.subs.filter((x) => x.id !== id); delete S.items[id]; await Promise.all([F.setSubs(S.subs), F.setItems(S.items)]); if (S.view === "f:" + id) S.view = "all"; draw(); toast(`Unsubscribed from ${s.title}.`); } },
   ]);
@@ -1047,9 +1079,11 @@ function editFeedDialog(id) {
     body: `<form class="form" id="fd-ef">
       <label class="lbl" for="fd-et">Title</label><input class="field" id="fd-et" required value="${esc(s.title)}">
       <label class="lbl" for="fd-efo">Folder</label><input class="field" id="fd-efo" value="${esc(s.folder || "")}" placeholder="None" list="fd-fl"><datalist id="fd-fl">${[...new Set(S.subs.map((x) => x.folder).filter(Boolean))].map((f) => `<option value="${esc(f)}">`).join("")}</datalist>
+      <label class="lbl" for="fd-enote">Private note (optional)</label><input class="field" id="fd-enote" value="${esc(s.note || "")}" placeholder="Why I follow this feed…">
       <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fd-epin" ${s.pinned ? "checked" : ""}> Pin to top of list</label>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fd-emute" ${s.muted ? "checked" : ""}> Mute unread badge</label>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fd-efull" ${s.autoFull ? "checked" : ""}> Always fetch full article on open</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fd-epause" ${s.paused ? "checked" : ""}> Pause automatic refreshes</label>
       <div class="fd-finfo muted">
         ${s.description ? `<p style="margin:6px 0">${esc(s.description)}</p>` : ""}
         <p style="margin:4px 0;word-break:break-all"><strong>Feed:</strong> ${esc(s.url)}</p>
@@ -1057,16 +1091,22 @@ function editFeedDialog(id) {
         ${err ? `<p style="margin:4px 0;color:#ff8a8a"><strong>Last error:</strong> ${esc(err)} <button type="button" class="btn btn-sm" id="fd-eretry">Retry now</button></p>` : ""}
       </div>
     </form>`,
-    actions: `<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" form="fd-ef">Save</button>`,
+    actions: `<button class="btn" type="button" id="fd-ealert" style="margin-right:auto">+ Quiet Alert</button><button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" form="fd-ef">Save</button>`,
+  });
+  $("#fd-ealert", m.root)?.addEventListener("click", () => {
+    m.close();
+    Alerts.openAlertDialog({ prefill: { kind: "feed-topic", name: `${s.title} alert`, feedIds: [s.id] }, onSaved: async () => { S.alerts = await Alerts.getAlerts(); draw(); } });
   });
   $("#fd-eretry", m.root)?.addEventListener("click", async () => { m.close(); await refresh([s], true); });
   $("#fd-ef", m.root).onsubmit = async (e) => {
     e.preventDefault();
     s.title = $("#fd-et", m.root).value.trim() || s.title;
     s.folder = $("#fd-efo", m.root).value.trim();
+    s.note = $("#fd-enote", m.root).value.trim();
     s.pinned = $("#fd-epin", m.root).checked;
     s.muted = $("#fd-emute", m.root).checked;
     s.autoFull = $("#fd-efull", m.root).checked;
+    s.paused = $("#fd-epause", m.root).checked;
     await F.setSubs(S.subs);
     m.close(); draw();
   };
@@ -1084,10 +1124,13 @@ function dedupeItems() {
 }
 
 function moreMenu(anchor) {
+  const folders = [...new Set(S.subs.map((s) => s.folder).filter(Boolean))];
+  const allCollapsed = folders.length && folders.every((f) => S.collapsed.has(f));
   menu(anchor, [
     { label: "Mark everything read", icon: "check", run: () => markReadWithUndo(all(), "Marked all articles read.") },
     { label: "Mark older than 7 days read", icon: "check", run: () => markReadWithUndo(all().filter((i) => i.date && Date.now() - i.date > 7 * 864e5), "Marked articles older than 7 days read.") },
     { label: "Mark duplicate stories read", icon: "check", run: dedupeItems },
+    ...(folders.length ? [{ label: allCollapsed ? "Expand all folders" : "Collapse all folders", icon: "folder", run: () => { allCollapsed ? S.collapsed.clear() : folders.forEach((f) => S.collapsed.add(f)); draw(); } }] : []),
     { label: "Private Briefing…", icon: "spark", run: () => Alerts.openBriefingModal(S.subs, S.items, S.read, minsOf, (v) => { S.view = v; S.open = null; draw(); }) },
     { label: "Kitsune Local Agent…", icon: "spark", run: () => Alerts.openAgentModal({ onDone: async () => { [S.spaces, S.alerts, S.inbox, S.read] = await Promise.all([Alerts.getSpaces(), Alerts.getAlerts(), Alerts.getInbox(), F.getRead()]); draw(); } }) },
     { label: "Quiet Custom Alerts…", icon: "clock", run: () => { S.view = "alerts"; S.open = null; draw(); } },
@@ -1173,7 +1216,8 @@ function rulesDialog() {
 }
 
 function statsDialog() {
-  const items = all(), un = items.filter((i) => !S.read.has(i.id)).length;
+  const items = all(), unItems = items.filter((i) => !S.read.has(i.id)), un = unItems.length;
+  const unMins = unItems.reduce((a, i) => a + minsOf(i.html), 0);
   const mediaCnt = items.filter((i) => i.media?.url).length;
   const noteCnt = Object.values(S.notes).filter((n) => n?.trim()).length;
   const errs = S.subs.filter((s) => S.errors[s.id]);
@@ -1185,6 +1229,7 @@ function statsDialog() {
         <div class="fd-stat"><strong>${S.subs.length}</strong><span>Feeds</span></div>
         <div class="fd-stat"><strong>${items.length}</strong><span>Cached articles</span></div>
         <div class="fd-stat"><strong>${un}</strong><span>Unread</span></div>
+        <div class="fd-stat"><strong>${unMins >= 60 ? `${Math.round(unMins / 60)}h` : `${unMins}m`}</strong><span>Unread time</span></div>
         <div class="fd-stat"><strong>${Object.keys(S.stars).length}</strong><span>Starred</span></div>
         <div class="fd-stat"><strong>${noteCnt}</strong><span>With notes</span></div>
         <div class="fd-stat"><strong>${mediaCnt}</strong><span>Media</span></div>
@@ -1203,26 +1248,35 @@ function statsDialog() {
 
 function shortcutsDialog() {
   const rows = [
-    ["J / K", "Next / previous article"],
+    ["J / K or ] / [", "Next / previous article"],
     ["Shift + J", "Mark read & next unread"],
     ["N / P", "Next / previous unread article"],
+    ["Space / Shift+Space", "Scroll article down / up"],
     ["M", "Toggle read / unread"],
     ["S", "Star / unstar article"],
     ["F", "Load full article"],
     ["V", "Read aloud / stop"],
     ["Z", "Toggle Focus mode"],
+    ["W", "Cycle reader width"],
+    ["Shift + T", "Cycle reader theme"],
+    ["+ / -", "Increase / decrease font size"],
     ["G", "Find in article"],
     ["L", "Save to library"],
     ["C", "Copy article link"],
+    ["Y", "Copy article as Markdown"],
     ["D", "Download article as .md"],
     ["O / Enter", "Open in Kitsune Browser"],
+    ["Shift + O", "Open original in new tab"],
+    ["X", "Open random unread article"],
     ["A", "Mark articles above as read"],
     ["E", "Mark current view as read"],
     ["Shift + A", "Mark all articles as read"],
-    ["R", "Refresh all feeds"],
+    ["R / Shift + R", "Refresh all / current feed or folder"],
     ["I", "Feed settings & info"],
     ["B / Q", "Private Briefing / Quiet Alerts"],
     ["H / U / T", "All / Unread / Today view"],
+    ["Shift + S / M / N", "Starred / Media / Notes view"],
+    ["Shift + U", "Jump to next feed with unread"],
     ["Shift + B", "Kitsune Local Agent"],
     ["/", "Focus search"],
     ["Esc", "Close reader / blur search"],
@@ -1262,6 +1316,10 @@ function settingsDialog() {
       <select class="field" id="fd-refint">
         ${[[15, "Every 15 minutes"], [30, "Every 30 minutes (default)"], [60, "Every hour"], [0, "Manual only"]].map(([v, lbl]) => `<option value="${v}" ${Number(S.prefs.refreshMinutes ?? 30) === v ? "selected" : ""}>${lbl}</option>`).join("")}
       </select>
+      <label class="lbl" for="fd-sidesort" style="margin-top:8px">Sidebar feed order</label>
+      <select class="field" id="fd-sidesort">
+        ${[["alpha", "Alphabetical (pinned first)"], ["unread", "Most unread first"]].map(([v, lbl]) => `<option value="${v}" ${(S.prefs.sidebarSort || "alpha") === v ? "selected" : ""}>${lbl}</option>`).join("")}
+      </select>
       <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="fd-markopen" ${S.prefs.markOnOpen !== false ? "checked" : ""}> Mark article read when opened</label>
       <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="fd-markscroll" ${S.prefs.markOnScroll ? "checked" : ""}> Mark article read when scrolled to bottom</label>
       <hr style="border:0;border-top:1px solid rgba(127,127,160,.25);margin:14px 0">
@@ -1270,23 +1328,48 @@ function settingsDialog() {
         <button type="button" class="btn" id="fd-bkexp">Export JSON backup</button>
         <button type="button" class="btn" id="fd-bkimp">Restore JSON backup…</button>
         <button type="button" class="btn" id="fd-mdexp">Export Starred &amp; Notes (.md)</button>
+        <button type="button" class="btn" id="fd-htmlexp">Export Starred (.html)</button>
       </div>
       <hr style="border:0;border-top:1px solid rgba(127,127,160,.25);margin:14px 0">
       <p class="muted" style="margin:0 0 10px">Maintenance: ${Object.keys(S.full).length} full articles in memory · ${S.read.size} read IDs tracked.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn" id="fd-clrfull">Clear full-article cache</button>
         <button type="button" class="btn" id="fd-clrmpos">Clear media positions</button>
+        <button type="button" class="btn" id="fd-pruneold">Prune old read (&gt;30d)</button>
+        <button type="button" class="btn" id="fd-rstprefs">Reset reader preferences</button>
       </div>
     </div>`,
   });
   $("#fd-clrfull", m.root).onclick = () => { S.full = {}; toast("Cleared full-article cache."); if (S.open) fillReader(); };
   $("#fd-clrmpos", m.root).onclick = async () => { S.mediaPos = {}; await F.setMediaPos({}); toast("Cleared saved media positions."); };
+  $("#fd-pruneold", m.root).onclick = async () => {
+    const cutoff = Date.now() - 30 * 864e5;
+    let pruned = 0;
+    for (const s of S.subs) {
+      const before = (S.items[s.id] || []).length;
+      S.items[s.id] = (S.items[s.id] || []).filter((it) => !S.read.has(it.id) || S.stars[it.id] || S.notes[it.id]?.trim() || !it.date || it.date >= cutoff);
+      pruned += before - S.items[s.id].length;
+    }
+    if (!pruned) return toast("No old read articles to prune.");
+    await F.setItems(S.items);
+    draw(); toast(`Pruned ${plural(pruned, "old read article")}.`);
+  };
+  $("#fd-rstprefs", m.root).onclick = async () => {
+    await F.setReaderPrefs({});
+    S.prefs = await F.getReaderPrefs();
+    m.close(); draw(); toast("Reader preferences reset to defaults.");
+  };
   $("#fd-markopen", m.root).onchange = async (e) => { S.prefs.markOnOpen = e.target.checked; await F.setReaderPrefs(S.prefs); };
   $("#fd-markscroll", m.root).onchange = async (e) => { S.prefs.markOnScroll = e.target.checked; await F.setReaderPrefs(S.prefs); };
   $("#fd-refint", m.root).onchange = async (e) => {
     S.prefs.refreshMinutes = Number(e.target.value);
     await F.setReaderPrefs(S.prefs);
     toast("Refresh interval updated.");
+  };
+  $("#fd-sidesort", m.root).onchange = async (e) => {
+    S.prefs.sidebarSort = e.target.value;
+    await F.setReaderPrefs(S.prefs);
+    draw();
   };
   $("#fd-bkexp", m.root).onclick = () => {
     const payload = { version: 1, exportedAt: Date.now(), subs: S.subs, stars: S.stars, notes: S.notes, rules: S.rules, prefs: S.prefs };
@@ -1310,6 +1393,17 @@ function settingsDialog() {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
     a.download = `kitsune-reading-notes-${new Date().toISOString().slice(0, 10)}.md`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  };
+  $("#fd-htmlexp", m.root).onclick = () => {
+    const items = Object.values(S.stars);
+    if (!items.length) return toast("No starred articles to export yet.");
+    const rows = items.map((it) => `    <DT><A HREF="${esc(it.link || "")}" ADD_DATE="${Math.floor((it.date || Date.now()) / 1000)}">${esc(it.title)}</A>`).join("\n");
+    const html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Kitsune Starred Articles</TITLE>\n<H1>Kitsune Starred Articles</H1>\n<DL><p>\n${rows}\n</DL><p>`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+    a.download = `kitsune-starred-${new Date().toISOString().slice(0, 10)}.html`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
   };
@@ -1353,6 +1447,7 @@ function manageFeedsDialog() {
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
         <button type="button" class="btn btn-sm" data-mfa="folder">Move to folder…</button>
         <button type="button" class="btn btn-sm" data-mfa="mute">Toggle mute</button>
+        <button type="button" class="btn btn-sm" data-mfa="pause">Toggle pause</button>
         <button type="button" class="btn btn-sm" data-mfa="refresh">Refresh selected</button>
         <button type="button" class="btn btn-sm" data-mfa="del" style="color:#ff8a8a">Unsubscribe</button>
       </div>`,
@@ -1383,6 +1478,9 @@ function manageFeedsDialog() {
       await F.setSubs(S.subs); draw(); renderRows(); toast(`Moved ${plural(picked.length, "feed")}.`);
     } else if (act === "mute") {
       picked.forEach((s) => (s.muted = !s.muted));
+      await F.setSubs(S.subs); draw(); renderRows();
+    } else if (act === "pause") {
+      picked.forEach((s) => (s.paused = !s.paused));
       await F.setSubs(S.subs); draw(); renderRows();
     } else if (act === "refresh") {
       m.close(); await refresh(picked, true);
@@ -1426,7 +1524,7 @@ function importOpml() {
 async function refresh(subs, loud = false) {
   if (S.busy || !subs.length) return; S.busy = true;
   const btn = $('[data-a="refresh"]', root); btn?.classList.add("spin");
-  let i = 0, fresh = 0;
+  let i = 0, done = 0, fresh = 0;
   const work = async () => {
     while (i < subs.length) {
       const s = subs[i++];
@@ -1439,6 +1537,8 @@ async function refresh(subs, loud = false) {
         if (!s.icon && f.icon) s.icon = f.icon;
         if (!s.description && f.description) s.description = f.description;
       } catch (e) { S.errors[s.id] = e.message; s.checked = Date.now(); }
+      done++;
+      if (btn) btn.title = `Refreshing ${done}/${subs.length}…`;
     }
   };
   await Promise.all([work(), work(), work(), work()]);
@@ -1455,7 +1555,7 @@ function bindKeys() {
     if (!root?.isConnected || !location.hash.startsWith("#feeds") || e.metaKey || e.ctrlKey || e.altKey || document.querySelector(".modal")) return;
     if (e.target.matches?.("input, textarea, select")) { if (e.key === "Escape") e.target.blur(); return; }
     const l = list(), idx = l.findIndex((x) => x.id === S.open), k = e.key;
-    if (k === "j" || k === "k") { e.preventDefault(); const n = l[Math.max(0, Math.min(l.length - 1, idx + (k === "j" ? 1 : -1)))]; if (n) { openArticle(n.id); $(`[data-id="${CSS.escape(n.id)}"]`, root)?.scrollIntoView({ block: "nearest" }); } }
+    if (k === "j" || k === "k" || k === "]" || k === "[") { e.preventDefault(); const step = (k === "j" || k === "]") ? 1 : -1; const n = l[Math.max(0, Math.min(l.length - 1, idx + step))]; if (n) { openArticle(n.id); $(`[data-id="${CSS.escape(n.id)}"]`, root)?.scrollIntoView({ block: "nearest" }); } }
     else if (k === "J" && S.open) { e.preventDefault(); $('[data-a="markNext"]', root)?.click(); }
     else if (k === "n" || k === "p") {
       e.preventDefault();
@@ -1468,14 +1568,24 @@ function bindKeys() {
       if (hit) { openArticle(hit.id); $(`[data-id="${CSS.escape(hit.id)}"]`, root)?.scrollIntoView({ block: "nearest" }); }
       else toast("No unread articles in this view.");
     }
+    else if (k === " " && S.open) { e.preventDefault(); const rd = $("#fd-read", root); if (rd) rd.scrollBy({ top: (e.shiftKey ? -1 : 1) * Math.round(rd.clientHeight * 0.8), behavior: "smooth" }); }
     else if (k === "m" && S.open) { S.read.has(S.open) ? S.read.delete(S.open) : S.read.add(S.open); F.setRead(S.read); refreshKeep(); }
     else if (k === "s" && S.open) $('[data-a="star"]', root)?.click();
     else if (k === "f" && S.open) $('[data-a="full"]', root)?.click();
     else if (k === "v" && S.open) $('[data-a="say"]', root)?.click();
     else if (k === "z" && S.open) $('[data-a="focus"]', root)?.click();
+    else if (k === "w" && S.open) { const ord = ["narrow", "medium", "wide"]; S.prefs.width = ord[(ord.indexOf(S.prefs.width || "medium") + 1) % ord.length]; F.setReaderPrefs(S.prefs); fillReader(); toast(`Width: ${S.prefs.width}`); }
+    else if ((k === "+" || k === "=" || k === "-") && S.open) { const sz = [15, 17, 19, 21]; const cur = sz.indexOf(Number(S.prefs.size) || 17); const next = sz[Math.max(0, Math.min(sz.length - 1, (cur < 0 ? 1 : cur) + (k === "-" ? -1 : 1)))]; S.prefs.size = next; F.setReaderPrefs(S.prefs); fillReader(); toast(`Font size: ${next}px`); }
     else if (k === "g" && S.open) { e.preventDefault(); $('[data-a="find"]', root)?.click(); }
     else if ((k === "o" || k === "Enter") && S.open) $('[data-a="open"]', root)?.click();
-    else if (k === "r") refresh(S.subs, true);
+    else if (k === "O" && S.open) { const art = allWithStarred().find((x) => x.id === S.open); if (art?.link && /^https?:/.test(art.link)) window.open(art.link, "_blank", "noopener,noreferrer"); }
+    else if (k === "x") $('[data-a="randomUnread"]', root)?.click();
+    else if (k === "r") refresh(S.subs.filter((s) => !s.paused), true);
+    else if (k === "R") {
+      if (S.view.startsWith("f:")) { const s = subOf(S.view.slice(2)); if (s) refresh([s], true); }
+      else if (S.view.startsWith("d:")) refresh(S.subs.filter((s) => s.folder === S.view.slice(2)), true);
+      else refresh(S.subs.filter((s) => !s.paused), true);
+    }
     else if (k === "i") {
       const fid = S.view.startsWith("f:") ? S.view.slice(2) : allWithStarred().find((x) => x.id === S.open)?.feed;
       if (fid && subOf(fid)) editFeedDialog(fid);
@@ -1485,9 +1595,21 @@ function bindKeys() {
     else if (k === "h") { stopSpeech(); S.view = "all"; S.open = null; draw(); }
     else if (k === "u") { stopSpeech(); S.view = "unread"; S.open = null; draw(); }
     else if (k === "t") { stopSpeech(); S.view = "today"; S.open = null; draw(); }
+    else if (k === "S") { stopSpeech(); S.view = "starred"; S.open = null; draw(); }
+    else if (k === "M") { stopSpeech(); S.view = "media"; S.open = null; draw(); }
+    else if (k === "N") { stopSpeech(); S.view = "notes"; S.open = null; draw(); }
+    else if (k === "T" && S.open) { const th = ["auto", "sepia", "paper", "night"]; S.prefs.theme = th[(th.indexOf(S.prefs.theme || "auto") + 1) % th.length]; F.setReaderPrefs(S.prefs); fillReader(); toast(`Theme: ${S.prefs.theme}`); }
+    else if (k === "U") {
+      const withUn = sortedSubs(S.subs).filter((s) => !s.muted && unreadOf([s.id]) > 0);
+      if (!withUn.length) return toast("No feeds with unread articles.");
+      const curIdx = S.view.startsWith("f:") ? withUn.findIndex((s) => s.id === S.view.slice(2)) : -1;
+      const next = withUn[(curIdx + 1) % withUn.length];
+      stopSpeech(); S.view = "f:" + next.id; S.open = null; draw();
+    }
     else if (k === "B") Alerts.openAgentModal({ onDone: async () => { [S.missions, S.spaces, S.alerts, S.inbox, S.read] = await Promise.all([Alerts.getMissions(), Alerts.getSpaces(), Alerts.getAlerts(), Alerts.getInbox(), F.getRead()]); draw(); } });
     else if (k === "l" && S.open) $('[data-a="lib"]', root)?.click();
     else if (k === "c" && S.open) $('[data-a="copy"]', root)?.click();
+    else if (k === "y" && S.open) $('[data-a="copymd"]', root)?.click();
     else if (k === "d" && S.open) $('[data-a="dlmd"]', root)?.click();
     else if (k === "a" && S.open) $('[data-a="above"]', root)?.click();
     else if (k === "e") markReadWithUndo(list());
@@ -1499,4 +1621,5 @@ function bindKeys() {
     else if (k === "Escape" && (S.q || S.tag)) { S.q = ""; S.tag = ""; draw(); }
   };
   addEventListener("keydown", keyHandler);
+  addEventListener("hashchange", () => { if (!location.hash.startsWith("#feeds") && /Feeds · Kitsune$/.test(document.title)) document.title = "Kitsune"; }, { once: true });
 }

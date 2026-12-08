@@ -101,15 +101,15 @@ function drawPet(id, stage, mood, size, act, variant) {
   if (!x) return "";
   const [, baseName, rar, coat, belly, accent, ear, tl] = x;
   const name = variant ? `${petVariantName(variant)} ${baseName}` : baseName;
-  const c = variant & 1 ? "#e7a52b" : variant & 8 ? "#22aa75" : variant & 2 ? "#9a6ded" : coat;
-  const b = variant & 8 ? "#a4f5c8" : variant & 1 ? "#ffe59c" : variant & 2 ? "#f8b7e5" : belly;
-  const a = variant & 2 ? "#57e0da" : variant & 1 ? "#a65f16" : variant & 8 ? "#116344" : accent;
+  const c = variant & 1 ? "#e7a52b" : variant & 8 ? "#22aa75" : variant & 2 ? "#9a6ded" : variant & 16 ? "#ff6fb0" : variant & 32 ? "#8b5cf6" : variant & 64 ? "#f5c43d" : variant & 128 ? "#ff9ec4" : variant & 256 ? "#6cd4ff" : variant & 512 ? "#2d2342" : coat;
+  const b = variant & 8 ? "#a4f5c8" : variant & 1 ? "#ffe59c" : variant & 2 ? "#f8b7e5" : variant & 16 ? "#ffe0ef" : variant & 32 ? "#e8dcff" : variant & 64 ? "#fff4c2" : variant & 128 ? "#fff0f6" : variant & 256 ? "#eafaff" : variant & 512 ? "#9b87b8" : belly;
+  const a = variant & 2 ? "#57e0da" : variant & 1 ? "#a65f16" : variant & 8 ? "#116344" : variant & 16 ? "#d93a7e" : variant & 32 ? "#5830b5" : variant & 64 ? "#7a1e48" : variant & 128 ? "#d94a84" : variant & 256 ? "#2274a5" : variant & 512 ? "#c864ff" : accent;
   if (ear === "monitor") return monitorSvg(id, name, rar, c, b, a, tl, stage, mood, size);
   if (ear === "fwc") return fwcSvg(id, name, rar, c, b, a, tl, stage, mood, size, act);
   if (REPTILE_FAMILIES.has(ear)) return reptileSvg(id, name, rar, c, b, a, ear, tl, stage, mood, size, act);
   if (BIRD_FAMILIES.has(ear)) return birdSvg(id, name, rar, c, b, a, ear, tl, stage, mood, size, act);
   if (ear.startsWith("house:")) return housePetSvg(ear, id, name, rar, c, b, a, stage, mood, size, act);
-  const beak = ["penguin", "robin", "owl", "ptarmigan", "snowsparrow", "icepeacock", "frostfalcon", "winterswan", "winterheron", "winterjay", "winterpuffin", "winterkestrel", "auroraphoenix", "wintercrane", "winterkingfisher", "solsticephoenix", "winterowl3", "winterlark", "wintergrouse", "snowshrike"].includes(id), scale = stage === 1 ? .82 : stage === 2 ? .92 : 1, mouth = beak ? `<path d="M54 63h12l-6 8Z" fill="${a}"/>` : mood === "sad" ? `<path d="M55 70q5 -4 10 0" stroke="#1b1d33" stroke-width="2.2" fill="none"/>` : `<ellipse cx="60" cy="63" rx="3" ry="2.2" fill="#1b1d33"/><path d="M54 67q3 3 6 0q3 3 6 0" stroke="#1b1d33" stroke-width="2" fill="none"/>`;
+  const beak = ["penguin", "robin", "owl", "ptarmigan", "snowsparrow", "icepeacock", "frostfalcon", "winterswan", "winterheron", "winterjay", "winterpuffin", "winterkestrel", "auroraphoenix", "wintercrane", "winterkingfisher", "solsticephoenix", "winterowl3", "winterlark", "wintergrouse", "snowshrike", "winterptarmigan2", "winteravocet", "wintercurlew", "winterdipper", "wintertern", "winterguillemot", "winterbunting", "winterauklet", "winterplover2", "winterpetrel", "glacierkestrel", "winterwheatear", "winterskuabird"].includes(id), scale = stage === 1 ? .82 : stage === 2 ? .92 : 1, mouth = beak ? `<path d="M54 63h12l-6 8Z" fill="${a}"/>` : mood === "sad" ? `<path d="M55 70q5 -4 10 0" stroke="#1b1d33" stroke-width="2.2" fill="none"/>` : `<ellipse cx="60" cy="63" rx="3" ry="2.2" fill="#1b1d33"/><path d="M54 67q3 3 6 0q3 3 6 0" stroke="#1b1d33" stroke-width="2" fill="none"/>`;
   const scarf = stage >= 2 ? `<path d="M36 80Q60 92 84 80L86 88Q60 100 34 88Z" fill="#d3312f"/><path d="M72 88l10 20l-10 -2l-6 -14Z" fill="#b52228"/><path d="M42 84v6M52 88v5M62 89v5M72 87v5" stroke="#fff" stroke-width="2"/>` : "";
   const top = stage >= 3 ? (id === "spirit" ? `<circle cx="60" cy="60" r="56" fill="#ffd27a" opacity=".16"/>` : `<g><path d="M40 34Q52 8 78 14Q88 18 88 36Q64 26 40 34Z" fill="#d3312f"/><path d="M36 36Q62 26 90 36" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="90" cy="16" r="6" fill="#fff"/></g>`) : "";
   const glow = x[2] === "l" ? `<circle cx="60" cy="66" r="54" fill="${a}" opacity=".14"/>` : "";
@@ -124,7 +124,13 @@ export function petSvg(id, stage = 1, mood = "happy", { size, act = "", variant 
   const shine = variant & 4 ? '<path d="M91 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM80 19l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#f5ffff" stroke="#6785ad" stroke-width=".6"/>' : "";
   const gold = variant & 1 ? '<path d="M7 35l4 4 4-6 4 6 4-4-2 11H9Z" fill="#ffc64d" stroke="#8a4e10" stroke-width="1"/>' : "";
   const emerald = variant & 8 ? '<path d="M79 35h10l3 6-8 8-8-8Z" fill="#49e7a1" stroke="#116344" stroke-width="1"/>' : "";
-  return art.replace(/<\/svg>$/, `<svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true">${rainbow}${shine}${gold}${emerald}</svg></svg>`);
+  const bestie = variant & 16 ? '<path d="M16 14c-3-4-9-2-9 3 0 4 9 9 9 9s9-5 9-9c0-5-6-7-9-3z" fill="#ff5a9a" stroke="#a61c56" stroke-width="1"/>' : "";
+  const siren = variant & 32 ? '<path d="M82 14v12a4 4 0 1 1-3-3.8V11l9-2v10a4 4 0 1 1-3-3.8V13z" fill="#c49aff" stroke="#4c2396" stroke-width=".9"/>' : "";
+  const spotlight = variant & 64 ? '<path d="M50 4l2.5 5.5 6 .7-4.4 4.1 1.1 5.9L50 17.3 44.8 20.2l1.1-5.9-4.4-4.1 6-.7z" fill="#ffd84d" stroke="#7a1e48" stroke-width="1"/>' : "";
+  const sakura = variant & 128 ? '<circle cx="14" cy="60" r="3.5" fill="#ffb7d5"/><circle cx="20" cy="66" r="2.8" fill="#ffd6e8"/><circle cx="85" cy="58" r="3.2" fill="#ffb7d5"/>' : "";
+  const frost = variant & 256 ? '<path d="M16 74v12M10 80h12M12 76l8 8M20 76l-8 8" stroke="#9fe8ff" stroke-width="1.6" stroke-linecap="round"/>' : "";
+  const shadow = variant & 512 ? '<path d="M84 68a7 7 0 1 0 6 10 5.5 5.5 0 1 1-6-10z" fill="#c864ff" stroke="#2d1b4e" stroke-width=".8"/>' : "";
+  return art.replace(/<\/svg>$/, `<svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true">${rainbow}${shine}${gold}${emerald}${bestie}${siren}${spotlight}${sakura}${frost}${shadow}</svg></svg>`);
 }
 export const petUrl = (id, stage, mood, act = "", variant = 0) => "data:image/svg+xml," + encodeURIComponent(petSvg(id, stage, mood, { size: 120, act, variant }));
 export const eggSvg = (rar, pct = 0) => { const col = RARITY[rar][1], crack = pct >= 1 ? `<path d="M30 58l9 -7 7 8 8 -9 8 8 8 -7 8 7" stroke="#1b1d33" stroke-width="2.5" fill="none"/>` : pct > .6 ? `<path d="M46 40l6 7 -5 6 7 6" stroke="#1b1d33" stroke-width="2" fill="none"/>` : ""; return `<svg viewBox="0 0 100 120" role="img" aria-label="${RARITY[rar][0]} egg"><path d="M50 6C74 6 88 48 88 72C88 96 70 112 50 112C30 112 12 96 12 72C12 48 26 6 50 6Z" fill="#f6f4ee" stroke="${col}" stroke-width="4"/><path d="M15 62q9 -9 18 0t17 0t17 0t18 0" stroke="${col}" stroke-width="5" fill="none"/><circle cx="36" cy="38" r="5" fill="${col}"/><circle cx="64" cy="30" r="4" fill="${col}"/><circle cx="50" cy="88" r="6" fill="${col}"/>${crack}</svg>`; };

@@ -44,7 +44,12 @@ const PRESETS = [
 
 function loadSky() {
   try {
-    return { custom: [], wishes: [], ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    const custom = Array.isArray(raw.custom) ? raw.custom.filter((c) => c && typeof c.name === "string" && Array.isArray(c.stars))
+      .map((c) => ({ name: c.name.slice(0, 40), lore: "Your saved constellation, drawn among the stars.", stars: c.stars.filter((p) => Array.isArray(p) && p.length >= 2 && p.slice(0, 2).every((n) => Number.isFinite(n) && n >= 0 && n <= 1)).slice(0, 100) }))
+      .filter((c) => c.stars.length >= 2).map((c) => ({ ...c, links: c.stars.slice(1).map((_, i) => [i, i + 1]) })).slice(-50) : [];
+    const wishes = Array.isArray(raw.wishes) ? raw.wishes.filter((w) => w && typeof w.text === "string").map((w) => ({ text: w.text.slice(0, 120), at: Number.isFinite(w.at) ? w.at : 0 })).slice(0, 20) : [];
+    return { custom, wishes };
   } catch {
     return { custom: [], wishes: [] };
   }
@@ -80,9 +85,7 @@ export async function render(view) {
     <div class="settings">
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <div class="chips" id="cs-tabs">
-            ${PRESETS.map((p) => `<button type="button" class="chip${p.id === active.id ? " on" : ""}" data-pre="${p.id}">${esc(p.name)}</button>`).join("")}
-          </div>
+          <div class="chips" id="cs-tabs"></div>
           <div style="display:flex;gap:8px">
             <button type="button" class="btn btn-sm" id="cs-meteor">Shooting star</button>
             <button type="button" class="btn btn-sm btn-accent" id="cs-build">Draw your own</button>
@@ -112,6 +115,13 @@ export async function render(view) {
   const canvas = $("#cs-sky", view);
   const g = canvas.getContext("2d");
 
+  const paintTabs = () => {
+    const tabs = $("#cs-tabs", view);
+    if (!tabs) return;
+    tabs.innerHTML = `${PRESETS.map((p) => `<button type="button" class="chip${active === p ? " on" : ""}" data-pre="${p.id}">${esc(p.name)}</button>`).join("")}${st.custom.map((c, i) => `<button type="button" class="chip${active === c ? " on" : ""}" data-custom="${i}">${esc(c.name)}</button>`).join("")}`;
+    tabs.querySelectorAll("[data-pre]").forEach((b) => { b.onclick = () => { draftMode = false; $("#cs-builder", view).hidden = true; active = PRESETS.find((p) => p.id === b.dataset.pre) || PRESETS[0]; paintTabs(); updateLore(); }; });
+    tabs.querySelectorAll("[data-custom]").forEach((b) => { b.onclick = () => { draftMode = false; $("#cs-builder", view).hidden = true; active = st.custom[Number(b.dataset.custom)] || PRESETS[0]; paintTabs(); updateLore(); }; });
+  };
   const updateLore = () => {
     const el = $("#cs-lore", view);
     if (!el) return;
@@ -120,6 +130,7 @@ export async function render(view) {
       : `${active.name}: ${active.lore}`;
   };
   updateLore();
+  paintTabs();
 
   const paintWishes = () => {
     const ul = $("#cs-wishes", view);
@@ -249,8 +260,12 @@ export async function render(view) {
   $("#cs-save", view).onclick = () => {
     const name = $("#cs-name", view).value.trim() || `Custom Sky ${st.custom.length + 1}`;
     if (draftStars.length < 2) return toast("Place at least 2 stars first.");
-    st.custom.push({ name, stars: draftStars });
+    const custom = { name: name.slice(0, 40), lore: "Your saved constellation, drawn among the stars.", stars: draftStars.map((p) => [...p]), links: draftStars.slice(1).map((_, i) => [i, i + 1]) };
+    st.custom.push(custom);
+    st.custom = st.custom.slice(-50);
+    active = custom;
     saveSky(st);
+    paintTabs();
     toast(`Saved "${name}"!`);
     draftStars = [];
     $("#cs-name", view).value = "";

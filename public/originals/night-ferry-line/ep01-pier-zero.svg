@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060d17"/>
+      <stop offset="48%" stop-color="#0d1e2e"/>
+      <stop offset="78%" stop-color="#173042"/>
+      <stop offset="100%" stop-color="#07111b"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1824"/>
+      <stop offset="55%" stop-color="#061019"/>
+      <stop offset="100%" stop-color="#03080e"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#f2a949" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#c9792b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#c9792b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fogGlow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#4e7487" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#1b3547" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#060d17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c179"/>
+      <stop offset="50%" stop-color="#b88940"/>
+      <stop offset="100%" stop-color="#7c5620"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background sky & harbor -->
+  <rect width="360" height="520" fill="url(#skyGrad)"/>
+  <rect width="360" height="520" fill="url(#fogGlow)"/>
+
+  <!-- Subtle stars in upper dark sky -->
+  <g fill="#d8e6ef" opacity="0.45">
+    <circle cx="48" cy="64" r="0.9"/>
+    <circle cx="112" cy="48" r="1.1"/>
+    <circle cx="268" cy="56" r="0.8"/>
+    <circle cx="314" cy="82" r="1.0"/>
+    <circle cx="82" cy="96" r="0.7"/>
+    <circle cx="290" cy="110" r="0.7"/>
+  </g>
+
+  <!-- Distant fog banks -->
+  <path d="M0 245 Q65 225 135 240 T275 232 T360 244 L360 320 L0 320 Z" fill="#213d4f" opacity="0.45"/>
+  <path d="M0 268 Q90 250 180 265 T360 258 L360 335 L0 335 Z" fill="#2c4e61" opacity="0.35"/>
+
+  <!-- Harbor water -->
+  <rect x="0" y="312" width="360" height="208" fill="url(#waterGrad)"/>
+
+  <!-- Silhouette of M.V. Halcyon emerging from fog -->
+  <g transform="translate(112, 240)">
+    <!-- Smokestack -->
+    <rect x="64" y="8" width="14" height="28" rx="1" fill="#0d1b26" stroke="#2c495c" stroke-width="0.8"/>
+    <rect x="64" y="13" width="14" height="4" fill="#b88940" opacity="0.75"/>
+    <!-- Smoke wisp -->
+    <path d="M71 8 Q76 -8 96 -14 Q118 -20 142 -16" fill="none" stroke="#6f90a1" stroke-width="4" stroke-linecap="round" opacity="0.18"/>
+    <!-- Wheelhouse -->
+    <rect x="46" y="24" width="34" height="16" rx="1.5" fill="#10212e" stroke="#365569" stroke-width="0.8"/>
+    <rect x="51" y="28" width="8" height="6" rx="0.5" fill="#f7c46c" opacity="0.85"/>
+    <rect x="62" y="28" width="8" height="6" rx="0.5" fill="#f7c46c" opacity="0.85"/>
+    <!-- Upper cabin -->
+    <rect x="20" y="38" width="108" height="18" rx="2" fill="#0e1e2b" stroke="#2c4a5e" stroke-width="0.9"/>
+    <!-- Glowing portholes & cabin windows -->
+    <g fill="#f6c164">
+      <rect x="28" y="43" width="10" height="7" rx="1" opacity="0.9"/>
+      <rect x="43" y="43" width="10" height="7" rx="1" opacity="0.95"/>
+      <rect x="58" y="43" width="10" height="7" rx="1" opacity="0.85"/>
+      <rect x="73" y="43" width="10" height="7" rx="1" opacity="0.95"/>
+      <rect x="88" y="43" width="10" height="7" rx="1" opacity="0.9"/>
+      <rect x="103" y="43" width="10" height="7" rx="1" opacity="0.8"/>
+    </g>
+    <!-- Hull -->
+    <path d="M4 56 L146 56 L136 74 L14 74 Z" fill="#08131d" stroke="#264052" stroke-width="1"/>
+    <!-- Waterline brass stripe -->
+    <line x1="10" y1="62" x2="140" y2="62" stroke="#c8974a" stroke-width="1.2" opacity="0.7"/>
+  </g>
+
+  <!-- Pier Zero pilings & crooked lantern davit (left foreground) -->
+  <g>
+    <!-- Pier deck -->
+    <polygon points="0,310 128,302 122,318 0,334" fill="#0b151e" stroke="#253b4a" stroke-width="1"/>
+    <!-- Timber pilings -->
+    <rect x="18" y="294" width="12" height="105" fill="#081018" stroke="#1f3342" stroke-width="0.8"/>
+    <rect x="64" y="292" width="11" height="98" fill="#09121b" stroke="#1f3342" stroke-width="0.8"/>
+    <rect x="106" y="288" width="12" height="92" fill="#0b1620" stroke="#2a4252" stroke-width="0.9"/>
+    <!-- Bollard -->
+    <rect x="86" y="295" width="10" height="12" rx="2" fill="#13222e"/>
+    <!-- Crooked iron davit post -->
+    <path d="M112 290 L112 198 Q112 184 128 184 L148 184" fill="none" stroke="#192b38" stroke-width="4" stroke-linecap="round"/>
+    <path d="M112 222 L134 184" fill="none" stroke="#192b38" stroke-width="2"/>
+    <!-- Hanging chain -->
+    <line x1="146" y1="184" x2="146" y2="206" stroke="#8a6c3e" stroke-width="1.4"/>
+    <!-- Lantern glow halo -->
+    <circle cx="146" cy="218" r="64" fill="url(#lanternGlow)"/>
+    <!-- Brass lantern -->
+    <path d="M140 207 L152 207 L155 212 L137 212 Z" fill="url(#brassGrad)"/>
+    <rect x="139" y="212" width="14" height="16" rx="2" fill="#ffe19c" stroke="#9e7232" stroke-width="1.2"/>
+    <ellipse cx="146" cy="220" rx="3.2" ry="5.5" fill="#fff7dc"/>
+    <path d="M138 228 L154 228 L151 232 L141 232 Z" fill="url(#brassGrad)"/>
+  </g>
+
+  <!-- Golden lantern & cabin reflections on dark water -->
+  <g opacity="0.72">
+    <ellipse cx="146" cy="330" rx="26" ry="2.2" fill="#f3b659" opacity="0.65"/>
+    <ellipse cx="146" cy="342" rx="34" ry="2.6" fill="#e59e42" opacity="0.48"/>
+    <ellipse cx="146" cy="356" rx="22" ry="2.2" fill="#d48935" opacity="0.38"/>
+    <ellipse cx="146" cy="370" rx="16" ry="1.8" fill="#c2782c" opacity="0.28"/>
+    <ellipse cx="146" cy="385" rx="11" ry="1.4" fill="#b06924" opacity="0.2"/>
+    <!-- Ferry window shimmer -->
+    <rect x="148" y="324" width="68" height="2" rx="1" fill="#f2b963" opacity="0.32"/>
+    <rect x="160" y="336" width="52" height="1.8" rx="1" fill="#e2a04b" opacity="0.22"/>
+    <rect x="172" y="349" width="38" height="1.5" rx="1" fill="#cf8a39" opacity="0.16"/>
+  </g>
+
+  <!-- Foreground drifting mist band -->
+  <path d="M0 368 Q95 352 190 366 T360 358 L360 402 Q260 392 175 404 T0 396 Z" fill="#173040" opacity="0.42"/>
+
+  <!-- Subtle 1904 Crescent-Notched Brass Ticket Emblem -->
+  <g transform="translate(244, 344) rotate(-8)">
+    <path d="M0 0 H74 V11 A6 6 0 0 0 74 23 V34 H0 V0 Z" fill="url(#brassGrad)" stroke="#f0d394" stroke-width="0.9" opacity="0.88"/>
+    <rect x="4" y="4" width="66" height="26" fill="none" stroke="#4d3210" stroke-width="0.7" stroke-dasharray="2 1.5" opacity="0.75"/>
+    <text x="35" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="6.2" letter-spacing="1.2" fill="#2c1b07" font-weight="bold">PIER ZERO</text>
+    <text x="35" y="25" text-anchor="middle" font-family="Georgia, serif" font-size="7.2" letter-spacing="1.4" fill="#3a2309">OCT 14 1904</text>
+  </g>
+
+  <!-- Decorative brass frame border -->
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#c89c56" stroke-width="1" opacity="0.45"/>
+  <rect x="19" y="19" width="322" height="482" fill="none" stroke="#c89c56" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- Header -->
+  <text x="180" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="4.2" fill="#d8b473">THE NIGHT FERRY LINE</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#c89c56" stroke-width="0.7" opacity="0.55"/>
+
+  <!-- Episode Title -->
+  <text x="180" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#f5ead4" letter-spacing="1.2">Pier Zero</text>
+  <text x="180" y="146" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#9fb8c7" letter-spacing="0.6">11:47 P.M. · M.V. Halcyon</text>
+
+  <!-- Footer -->
+  <line x1="118" y1="464" x2="242" y2="464" stroke="#c89c56" stroke-width="0.7" opacity="0.5"/>
+  <text x="180" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4.5" fill="#d8b473">EPISODE ONE</text>
+</svg>

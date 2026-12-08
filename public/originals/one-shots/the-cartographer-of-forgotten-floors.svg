@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Cartographer of Forgotten Floors</title>
+  <rect width="360" height="520" fill="#161b26"/>
+  <path d="M0 302q90-36 180-12t180 6v224H0z" fill="#212836"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#d8b473" opacity=".55"/>
+  <rect x="26" y="26" width="308" height="468" rx="2" fill="none" stroke="#d8b473" opacity=".2"/>
+  <circle cx="180" cy="184" r="104" fill="#d8b473" opacity=".09"/>
+  <g fill="none" stroke="#d8b473" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 248V154a84 84 0 0 1 168 0v94z" stroke-width="3"/>
+    <path d="M114 248v-90a66 66 0 0 1 132 0v90" stroke-width="1.5" opacity=".6"/>
+    <path d="M132 158h96M132 174h96M132 190h96M132 206h96M132 222h96M132 238h96" stroke-width="1.4" opacity=".45"/>
+    <path d="M148 158v90M180 158v90M212 158v90" stroke-width="1.4" opacity=".45"/>
+    <path d="M126 144a54 54 0 0 1 108 0" stroke-width="2.5"/>
+    <path d="M180 144v-44" stroke-width="2.5"/>
+    <circle cx="180" cy="144" r="5" fill="#d8b473"/>
+    <path d="M84 248h192" stroke-width="3"/>
+  </g>
+  <g fill="#d8b473" text-anchor="middle" font-family="Georgia, serif" font-size="13">
+    <text x="142" y="128">12</text>
+    <text x="218" y="128">14</text>
+    <text x="180" y="92" font-size="11" opacity=".85">13</text>
+  </g>
+  <g fill="#fff2e3" text-anchor="middle" font-family="Georgia, serif" font-size="28">
+    <text x="180" y="336">The Cartographer</text>
+    <text x="180" y="372">of Forgotten</text>
+    <text x="180" y="408">Floors</text>
+  </g>
+  <text x="180" y="446" text-anchor="middle" fill="#d8b473" font-family="sans-serif" font-size="14">Kitsune Originals</text>
+  <text x="180" y="470" text-anchor="middle" fill="#fff2e3" font-family="sans-serif" letter-spacing="2" font-size="10">KITSUNE ORIGINALS</text>
+</svg>

@@ -23,9 +23,11 @@ export async function render(view) {
   const cur = settings.theme;
   const customCursor = ls.get("customCursorUrl", "");
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Make it yours</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/studio.png" alt="Theme studio"></h1>
-      <p class="lede">Pick a theme, build your own colours and fonts, and choose a cursor. Themes are saved per profile and can be shared as a code.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="st-import">${icon("download")}Import a theme code</button><button class="btn btn-accent" type="button" id="st-new">${icon("plus")}New theme</button></div></div>
+    <header class="lib-head">
+      <div class="lib-head-title"><h1 class="h1">Theme Studio</h1>
+        <p class="lede">Pick a theme, build your own colours and fonts, and choose a cursor.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" type="button" id="st-import">${icon("download")}Import code</button><button class="btn btn-sm btn-accent" type="button" id="st-new">${icon("plus")}New theme</button></div>
+    </header>
 
     <section class="section" style="margin-top:0"><h2 class="h2" style="margin-bottom:14px">Kitsune</h2>
       <div class="theme-grid">${Object.entries(BUILTIN).map(([k, [name, bg, surface]]) => swatchCard(k, { name, bg, surface, ink: k === "dark" ? "#ecebf6" : "#1b1d33", muted: "#8a8db0", line: k === "dark" ? "#2b2f55" : "#d7dae6", accent: k === "dark" ? "#f2a03f" : "#c9661a", mode: k === "system" ? "auto" : k }, cur === k)).join("")}</div></section>

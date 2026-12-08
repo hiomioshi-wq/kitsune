@@ -39,7 +39,7 @@ export function masteryLv(xp) {
 }
 
 export function ensureYard(b) {
-  const p = (b.yard ||= {
+  const defaults = {
     zone: 0,
     curZone: 0,
     diamonds: 40,
@@ -59,15 +59,43 @@ export function ensureYard(b) {
     goldMade: 0,
     rainbowMade: 0,
     hugeHatched: 0,
-  });
-  p.squad = (p.squad || []).filter((id) => b.pets.some((q) => q.id === id)).slice(0, p.slots);
-  if (!p.squad.length && b.pets.length) equipBestSquad(b);
-  if (!p.quest) p.quest = rollQuest(p.rank);
-  p.enchants ||= {};
-  p.eqEnchants ||= [];
-  p.potions ||= { dmg: 0, coins: 0, luck: 0 };
-  p.potOn ||= { dmg: false, coins: false, luck: false };
-  p.mastery ||= { break: 0, hatch: 0, forge: 0, enchant: 0 };
+  };
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const count = (v, fallback = 0, max = Number.MAX_SAFE_INTEGER) => Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : fallback;
+  const p = b.yard = { ...defaults, ...(record(b.yard) ? b.yard : {}) };
+  p.zone = count(p.zone, 0, PS_ZONES.length - 1);
+  p.curZone = count(p.curZone, 0, p.zone);
+  p.slots = Math.max(3, count(p.slots, 3, 8));
+  p.rank = Math.max(1, count(p.rank, 1, 10));
+  p.diamonds = count(p.diamonds, 40);
+  p.rebirths = count(p.rebirths);
+  for (const key of ["stars", "totalBroken", "bossesBroken", "goldMade", "rainbowMade", "hugeHatched"]) p[key] = count(p[key]);
+  p.squad = Array.isArray(p.squad) ? [...new Set(p.squad.filter((id) => b.pets.some((q) => q.id === id)))].slice(0, p.slots) : [];
+  const needsInitialSquad = !p.squad.length && b.pets.length > 0;
+  if (needsInitialSquad) p.squad = [b.pets[0].id];
+  const validQuest = record(p.quest) && QUEST_POOL.some((q) => q.kind === p.quest.kind) && typeof p.quest.label === "string" && Number.isFinite(p.quest.need) && p.quest.need > 0;
+  p.quest = validQuest ? { ...p.quest, need: count(p.quest.need, 1), have: Math.min(count(p.quest.need, 1), count(p.quest.have)), reward: count(p.quest.reward) } : rollQuest(p.rank);
+  const enchantKeys = ENCHANTS.flatMap((e) => [1, 2, 3].map((tier) => `${e[0]}_${tier}`));
+  p.enchants = record(p.enchants) ? p.enchants : { coins_1: 1, strength_1: 1 };
+  for (const key of Object.keys(p.enchants)) {
+    if (!enchantKeys.includes(key)) delete p.enchants[key];
+    else p.enchants[key] = count(p.enchants[key]);
+  }
+  const equippedBases = new Set();
+  p.eqEnchants = Array.isArray(p.eqEnchants) ? p.eqEnchants.filter((key) => {
+    if (!enchantKeys.includes(key) || !p.enchants[key]) return false;
+    const base = key.slice(0, key.lastIndexOf("_"));
+    if (equippedBases.has(base)) return false;
+    equippedBases.add(base);
+    return true;
+  }).slice(0, 3) : ["coins_1"];
+  p.potions = record(p.potions) ? p.potions : { dmg: 1, coins: 1, luck: 1 };
+  for (const key of ["dmg", "coins", "luck"]) p.potions[key] = count(p.potions[key]);
+  p.potOn = record(p.potOn) ? p.potOn : { dmg: false, coins: false, luck: false };
+  for (const key of ["dmg", "coins", "luck"]) p.potOn[key] = p.potOn[key] === true;
+  p.mastery = record(p.mastery) ? p.mastery : { break: 0, hatch: 0, forge: 0, enchant: 0 };
+  for (const key of ["break", "hatch", "forge", "enchant"]) p.mastery[key] = count(p.mastery[key]);
+  if (needsInitialSquad) equipBestSquad(b);
   return p;
 }
 

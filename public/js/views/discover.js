@@ -5,7 +5,7 @@ import { setCrumbs } from "../main.js";
 
 const STATUS = { RELEASING: "Ongoing", FINISHED: "Finished", HIATUS: "On hiatus", CANCELLED: "Cancelled", NOT_YET_RELEASED: "Upcoming" };
 const ORIGIN = { JP: "Manga", KR: "Manhwa", CN: "Manhua", TW: "Manhua" };
-const GENRES = ["Action", "Adventure", "Comedy", "Drama", "Fantasy", "Horror", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller", "Mecha", "Music"];
+const GENRES = ["Action", "Adventure", "Comedy", "Drama", "Fantasy", "Horror", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller", "Mecha", "Music", "Mahou Shoujo", "Historical", "Gourmet"];
 
 export async function render(view, name, params) {
   if (name === "manga") return renderManga(view, params[0]);
@@ -29,12 +29,13 @@ async function renderBrowse(view, q0) {
   setCrumbs([["Discover", "discover"]]);
   const f = { q: q0, sort: q0 ? "match" : ls.get("dSort", "trending"), genre: "", country: "", status: "", page: 1 };
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Series info from AniList</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="222" src="/originals/feature-logos/discover.png" alt="Discover"></h1>
-      <p class="lede">Find your next series, then read the copies you own or follow the official links to buy them.</p></div>
-      <form class="search" id="d-form" role="search">${icon("search")}<input class="field" id="d-q" type="search" placeholder="Search manga, manhwa, manhua" value="${esc(q0)}" aria-label="Search manga"><button class="btn btn-accent">Search</button></form></div>
+    <header class="lib-head">
+      <div class="lib-head-title"><h1 class="h1">Discover</h1><p class="lede">Find your next series on AniList, then read copies you own or follow official links.</p></div>
+      <form class="search browse-search" id="d-form" role="search">${icon("search")}<input class="field" id="d-q" type="search" placeholder="Search manga, manhwa, manhua" value="${esc(q0)}" aria-label="Search manga"><button class="btn btn-sm btn-accent">Search</button></form>
+    </header>
     ${tabsHtml("browse")}
-    <div class="panel panel-accent" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:12px 16px">
-      <span style="font-size:14px"><strong>New Manga Hub:</strong> Explore Charts, Creators, Read Now (MangaDex &amp; Public Archives), Lists, and Tracker &amp; Bingo.</span>
+    <div class="panel panel-accent" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:10px 14px">
+      <span style="font-size:13.5px"><strong>Manga Hub:</strong> Explore Charts, Creators, Read Now (MangaDex &amp; Archives), Lists, and Bingo.</span>
       <div style="display:flex;gap:8px"><a class="btn btn-sm btn-accent" href="#manga">Open Manga Hub</a><a class="btn btn-sm" href="#manga/sources">Read Now</a></div>
     </div>
     <div class="toolbar">
@@ -64,7 +65,14 @@ async function renderBrowse(view, q0) {
       if (more) $(".grid", out).insertAdjacentHTML("beforeend", html); else out.innerHTML = `<div class="grid">${html}</div>`;
       status.textContent = d.results.length || more ? (f.q ? `Results for “${f.q}”` : "") : `Nothing found${f.q ? ` for “${f.q}”` : ""}. Try another spelling or fewer filters.`;
       $("#d-more", view).hidden = !d.hasNext;
-    } catch (e) { if (my === seq) { status.className = "status err"; status.textContent = e.message; out.innerHTML = ""; } }
+    } catch (e) {
+      if (my === seq) {
+        status.className = "status";
+        status.textContent = "";
+        out.innerHTML = `<div class="rail-fallback"><span class="rail-fallback-msg">${icon("globe")}<span>AniList catalog is taking a breather right now.</span></span><button class="btn btn-sm" type="button" id="d-retry">Retry</button></div>`;
+        $("#d-retry", out)?.addEventListener("click", () => run(more));
+      }
+    }
   };
   $("#d-form", view).addEventListener("submit", (e) => { e.preventDefault(); f.q = $("#d-q", view).value.trim(); f.sort = f.q ? "match" : "trending"; $$("[data-sort]", view).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === f.sort))); run(); });
   $$("[data-sort]", view).forEach((b) => (b.onclick = () => { f.sort = b.dataset.sort; ls.set("dSort", f.sort); $$("[data-sort]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); run(); }));
@@ -138,6 +146,13 @@ const FREE = [
     ["Kitsune Comics", "#comics", "Webcomics from their creators' own feeds, the whole of xkcd, and Pepper&Carrot in 70+ languages, right here in Kitsune."],
     ["Digital Comic Museum", "https://digitalcomicmuseum.com", "Golden Age comics (1930s–50s) that are in the public domain, free to download."],
     ["Comic Book Plus", "https://comicbookplus.com", "A large library of public-domain comics and magazines."],
+    ["Standard Ebooks", "https://standardebooks.org", "Carefully formatted, proofread public-domain ebooks free to download."],
+    ["Project Gutenberg", "https://www.gutenberg.org", "Over 75,000 free public-domain ebooks in EPUB and plain text."],
+    ["Open Library", "https://openlibrary.org", "Borrow or read millions of books from the Internet Archive's open catalog."],
+  ]],
+  ["Indie & creator-owned comics", [
+    ["GlobalComix", "https://globalcomix.com", "Thousands of indie comics and graphic novels with free first issues."],
+    ["MANGA Plus Creators", "https://medibang.com/mpc/", "Shueisha & MediBang's global platform for indie manga creators."],
   ]],
 ];
 function renderFree(view) {

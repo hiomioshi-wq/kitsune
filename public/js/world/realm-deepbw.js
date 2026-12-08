@@ -1,5 +1,6 @@
 // Deep Blackwood: Meridian Station, The Lower Screaming, The Rewrite Platform and The Wall Yuki Opened.
 import { DBW_EXTRA_SCENES, DBW_EXTRA_QUESTS, DBW_EXTRA_RELICS } from "./realm-deepbw-extra.js";
+import { DBW_OMEGA_SCENES, DBW_OMEGA_QUESTS, DBW_OMEGA_RELICS } from "./realm-deepbw-omega.js";
 const npc = (id, cast, name, x, y, story, lines, o = {}) => ({ id, cast, name, x, y, story, lines, ...o });
 
 export const DBW = {
@@ -34,7 +35,7 @@ export const DBW = {
         npc("simone2", "Simone", "Simone Adeyemi-Park", 14, 7, "bw-ep21", ["Nine hundred and sixty thousand people. Four hundred days of heat.", "I locked the door. I kept her coat."]),
         npc("kwabena2", null, "Kwabena", 8, 10, "bw-ep21", ["The thermal charts don't lie. Grief burns hotter than coal."], { look: { c: "#23232b", a: "#ddd", st: 5, sk: 6, h: "#1a1818", e: "#111", f: "smart" } }),
       ],
-      doors: [{ x: 14, y: 15, to: "cathedral", tx: 10, ty: 1, label: "Descend to the Cathedral Inside-Out" }, { x: 14, y: 0, to: "meridian_roof", tx: 11, ty: 10, label: "Up to the Observation Deck" }, { x: 0, y: 8, to: "dbw_meridian_greenhouse", tx: 16, ty: 5, label: "West into Hydroponics Bay 9" }],
+      doors: [{ x: 14, y: 15, to: "cathedral", tx: 10, ty: 1, label: "Descend to the Cathedral Inside-Out" }, { x: 14, y: 0, to: "meridian_roof", tx: 11, ty: 10, label: "Up to the Observation Deck" }, { x: 0, y: 8, to: "dbw_meridian_greenhouse", tx: 16, ty: 5, label: "West into Hydroponics Bay 9" }, { x: 27, y: 8, to: "dbw_sector_omega_concourse", tx: 2, ty: 12, label: "East to Sector Omega & The 960,000 Archive" }],
     },
     airlock: {
       name: "Airlock 13 · The Drift", room: 1, w: 18, h: 10, base: "void", bg: "#020308", tint: "rgba(70,150,255,.08)",
@@ -164,6 +165,7 @@ export const DBW = {
       npcs: [npc("quietgardener", null, "The Quiet Gardener", 10, 5, "bw-ep23", ["Apples grow out here without anybody having to cry for them."], { look: { c: "#3f6a48", a: "#e8f0d8", st: 5, sk: 2, h: "#4a3220", e: "#222", f: "apron" } })],
       doors: [{ x: 0, y: 5, to: "meadow_south", tx: 18, ty: 5, label: "Back to the Open Sky Overlook" }] },
     ...DBW_EXTRA_SCENES,
+    ...DBW_OMEGA_SCENES,
   },
   quest: [
     { id: "simone2", title: "Day Four Hundred", who: "simone2", goal: "Speak to Simone in Meridian Station · Sector 4.", say: "Four hundred days with nine hundred and sixty thousand people. Thirty years with a hundred and forty-four. Check Airlock 13—Kevin's still drifting out there.", btn: "Check Airlock 13", story: "bw-ep21" },
@@ -177,6 +179,7 @@ export const DBW = {
     { id: "sector0arch", title: "The Unfiled Annex", who: "sector0arch", goal: "Step east from the Hall of Questions into the Unfiled Annex.", say: "Half the forms in Sector 0 were never meant to be read—just shredded. Down east is the Sixth-Century Cold Core.", btn: "Into Sector 0", story: "bw-ep23" },
     { id: "cmdrpark", title: "No Ceiling", who: "cmdrpark", goal: "Climb to the Meridian Observation Deck above Sector 4.", say: "Look up. Actual stars, no glass between us and the dark. We're done counting days of heat.", btn: "Look up", story: "bw-ep21" },
     ...DBW_EXTRA_QUESTS,
+    ...DBW_OMEGA_QUESTS,
   ],
   relics: [
     { id: "dbw_coat", s: "station", x: 6, y: 12, name: "a frozen station coat", text: "Meridian Station thermal lining, frosted stiff.", story: "bw-ep21" },
@@ -196,5 +199,6 @@ export const DBW = {
     { id: "dbw_glassbell", s: "glass_stair", x: 13, y: 6, name: "a clear glass handbell", text: "Rings softly whenever you say thank you.", story: "bw-ep21" },
     { id: "dbw_orchardapple", s: "quiet_orchard", x: 11, y: 7, name: "a crisp orchard apple", text: "Grown in open air, six miles past the Ring Road.", story: "bw-ep23" },
     ...DBW_EXTRA_RELICS,
+    ...DBW_OMEGA_RELICS,
   ],
 };

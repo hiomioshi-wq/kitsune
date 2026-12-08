@@ -2,7 +2,7 @@
 import { $, $$, esc, icon, coverHtml, api, plural, toast, ls, modal } from "../util.js";
 import { lib, coverSrc, allProgress, progressPct, seriesGroups, kvGet, kvSet, saveItem } from "../store.js";
 import { itemCard, wireItems, openItem, getCopies, editCopy, copiesHtml, emptyState, skeletonGrid } from "./common.js";
-import { ORIGINALS, SERIES, addOriginal, addSeriesItem, itemOut, itemOutWhen } from "../originals.js";
+import { ORIGINALS, SERIES, CLASSICS, addOriginal, addClassic, addSeriesItem, itemOut, itemOutWhen, daysUntilOut } from "../originals.js";
 import { setCrumbs } from "../main.js";
 import { isKids } from "../profiles.js";
 
@@ -40,12 +40,12 @@ function mangaCard(m, owned, wish = new Set()) {
 
 function headHtml(cur, rightHtml = "") {
   return `
-    <div class="page-head">
-      <div><p class="eyebrow">Manga, manhwa, manhua &amp; classics</p><h1 class="h1">Manga</h1>
-        <p class="lede">Discover series, climb the all-time charts, track your reading, read Kitsune Originals, and explore Edo-period woodblock classics.</p></div>
+    <header class="lib-head">
+      <div class="lib-head-title"><h1 class="h1">Manga</h1>
+        <p class="lede">Charts, tracking, Kitsune Originals, and Edo-period woodblock classics.</p></div>
       ${rightHtml}
-    </div>
-    <div class="tabs" role="tablist">${TABS.map(([k, l, ic]) =>
+    </header>
+    <div class="tabs manga-tabs" role="tablist">${TABS.map(([k, l, ic]) =>
       `<button role="tab" type="button" data-mtab="${k}" aria-selected="${cur === k}">${icon(ic)}${l}</button>`).join("")}</div>`;
 }
 
@@ -198,6 +198,16 @@ async function renderSpotlight(view) {
     .sort((a, b) => (prog[b.id]?.updated || 0) - (prog[a.id]?.updated || 0))
     .slice(0, 10);
 
+  const origPicks = [];
+  const seenOrigSeries = new Set();
+  for (const o of ORIGINALS) {
+    if (o.type !== "manga" || !itemOut(o) || (o.mature && isKids())) continue;
+    if (o.series && seenOrigSeries.has(o.series)) continue;
+    if (o.series) seenOrigSeries.add(o.series);
+    origPicks.push(o);
+    if (origPicks.length >= 12) break;
+  }
+
   view.innerHTML = headHtml("spotlight", `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="mg-pick">${icon("spark")}Pick for me</button><button class="btn" type="button" id="mg-quiz">${icon("star")}Trivia</button><form class="search" id="mg-qform" role="search">${icon("search")}<input class="field" id="mg-q" type="search" placeholder="Search manga, manhwa, manhua" aria-label="Search manga"><button class="btn btn-accent">Search</button></form></div>`) + `
     <div id="mg-hero" class="panel" style="margin-bottom:20px;padding:0;overflow:hidden"><div class="skeleton" style="height:220px"></div></div>
     ${(mangaItems.length || Object.keys(localProg || {}).length || scrapbook.length) ? `<div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px;padding:12px 16px">
@@ -211,11 +221,18 @@ async function renderSpotlight(view) {
     </div>` : ""}
     ${inProg.length ? `<section class="section"><div class="section-head"><div><h2 class="h2">Continue reading</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Pick up where you left off on your shelf.</p></div><a class="link-btn" href="#manga/shelf">All your manga ${icon("next")}</a></div><div class="rail" id="mg-cont">${inProg.map((i) => itemCard(i, prog[i.id])).join("")}</div></section>` : ""}
     <div id="mg-because"></div>
+    ${origPicks.length ? `<section class="section"><div class="section-head"><div><h2 class="h2">Kitsune Originals Manga</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Illustrated originals made for Kitsune (CC BY 4.0) — open straight in the reader.</p></div><a class="link-btn" href="#manga/originals">All originals ${icon("next")}</a></div><div class="rail" id="mg-orig-rail">${origPicks.map((o) => `<button type="button" class="card" data-spot-orig="${esc(o.id)}" style="text-align:left;background:none;border:0;padding:0;cursor:pointer">${coverHtml(o.cover, o.title)}<div class="card-t">${esc(o.title)}</div><div class="card-s">${esc(o.series || "One-shot")} · ${o.pages}p</div></button>`).join("")}</div></section>` : ""}
     <div id="mg-rails">${["Trending now", "All-time top rated", "Completed masterpieces", "Hidden gems", "One-shots & short stories", "Trending manhwa (Korea)", "Trending manhua (China)"].map((t) =>
       `<section class="section"><div class="section-head"><h2 class="h2">${t}</h2></div><div class="rail">${skeletonGrid(7).replace(/^<div class="grid">|<\/div>$/g, "")}</div></section>`).join("")}</div>`;
 
   wireTabs(view);
   if ($("#mg-cont", view)) wireItems($("#mg-cont", view), () => renderSpotlight(view));
+  $$("[data-spot-orig]", view).forEach((b) => (b.onclick = async () => {
+    const o = origPicks.find((x) => x.id === b.dataset.spotOrig);
+    if (!o) return;
+    const item = await addOriginal(o);
+    openItem(item);
+  }));
   $("#mg-qform", view).onsubmit = (e) => {
     e.preventDefault();
     const q = $("#mg-q", view).value.trim();
@@ -319,7 +336,7 @@ async function renderSources(view, q0 = "") {
         <form class="search" id="rs-arch-form" role="search">${icon("search")}<input class="field" id="rs-arch-q" type="search" placeholder="Filter this archive…" aria-label="Filter archive"><button class="btn">Filter</button></form>
       </div>
       <div class="chips" id="rs-arch-chips" style="margin-bottom:10px">
-        ${[["cleveland", "Cleveland Museum (CC0 Ukiyo-e)"], ["commons", "Wikimedia Commons (Hokusai)"], ["pepper", "Pepper&Carrot (CC BY 4.0)"], ["xkcd", "xkcd (Latest Strips)"], ["webcomics", "Webcomic Feeds"], ["openlibrary", "Open Library (Public Scans)"], ["loc", "Library of Congress (Prints)"], ["comics", "Golden Age Comics (1930s–50s)"], ["pulps", "Pulp Sci-Fi Magazines"], ["manga", "Internet Archive Ehon"], ["japanese", "IA Japanese Books (pre-1931)"], ["ndl", "National Diet Library (絵本)"], ["met", "The Met Museum (Ehon)"]].map(([k, l], i) =>
+        ${[["cleveland", "Cleveland Museum (CC0 Ukiyo-e)"], ["artic", "Art Institute of Chicago (CC0)"], ["vam", "V&A Museum London (Prints)"], ["commons", "Wikimedia Commons (Hokusai)"], ["pepper", "Pepper&Carrot (CC BY 4.0)"], ["xkcd", "xkcd (Latest Strips)"], ["webcomics", "Webcomic Feeds"], ["openlibrary", "Open Library (Public Scans)"], ["loc", "Library of Congress (Prints)"], ["comics", "Golden Age Comics (1930s–50s)"], ["pulps", "Pulp Sci-Fi Magazines"], ["magazines", "Historic Magazines"], ["newspapers", "Historic Newspapers"], ["children", "Children's Picture Books"], ["folklore", "Folklore & Fairy Tales"], ["genre", "Sci-Fi, Mystery & Ghost Stories"], ["music", "Sheet Music & Songbooks"], ["maps", "Historical Maps & Atlases"], ["cookery", "Historic Cookbooks"], ["books", "Public-Domain Book Scans"], ["manga", "Internet Archive Ehon"], ["japanese", "IA Japanese Books (pre-1931)"], ["ndl", "National Diet Library (絵本)"], ["met", "The Met Museum (Ehon)"]].map(([k, l], i) =>
           `<button class="chip" type="button" data-arch="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}
       </div>
       <p class="muted" id="rs-arch-license" style="margin:0 0 14px;font-size:12.5px"></p>
@@ -335,6 +352,52 @@ async function renderSources(view, q0 = "") {
         <div style="display:grid;gap:6px;margin-top:10px;font-size:13px" id="rs-lic-list"></div>
       </details>
     </section>`;
+
+  const externalReaders = [
+    ["MANGA Plus by SHUEISHA", "https://mangaplus.shueisha.co.jp/", "Official Shueisha reader for selected current manga chapters and series. Chapter access varies by title and region.", "Publisher"],
+    ["VIZ Shonen Jump", "https://www.viz.com/shonen-jump", "Read selected free chapters or explore the Shonen Jump digital catalog. Subscription and region restrictions may apply.", "Publisher"],
+    ["K MANGA", "https://kmanga.kodansha.com/", "Kodansha's official manga service with selected free chapters and paid access options. Availability varies by region.", "Publisher"],
+    ["WEBTOON", "https://www.webtoons.com/", "Read creator and publisher webcomics, manga, and manhwa in a vertical-scroll format.", "Creator platform"],
+    ["GlobalComix", "https://globalcomix.com/browse", "Browse comics, manga, graphic novels, and webcomics from publishers and independent creators, including free titles.", "Free and paid"],
+    ["Comic Book Plus", "https://comicbookplus.com/", "Read a large archive of Golden Age comics, comic strips, pulp fiction, and other historical material online.", "Public-domain archive"],
+    ["Digital Comic Museum", "https://digitalcomicmuseum.com/", "Volunteer-curated scans of Golden Age comics researched for public-domain status.", "Public-domain archive"],
+    ["Comic Strip Library", "https://comicstriplibrary.org/", "Browse classic newspaper comic strips, including searchable runs and historical collections.", "Classic strips"],
+    ["Comics Plus", "https://comicsplusapp.com/", "Digital graphic novels, manga, comics, and picture books through participating public, school, and academic libraries.", "Library access"],
+    ["Hoopla Comics", "https://www.hoopladigital.com/comic", "Borrow comics and graphic novels with a participating library card. Titles depend on your library.", "Library access"],
+    ["Libby", "https://libbyapp.com/", "Borrow digital books, magazines, and available comics through a participating library and library card.", "Library access"],
+    ["Manga UP!", "https://global.manga-up.com/", "Square Enix's official reader with free chapters and licensed manga availability by region.", "Official publisher"],
+    ["BookWalker", "https://bookwalker.com/", "Digital manga and light novels from official publishers, with free previews and regional catalogs.", "Official storefront"],
+    ["Azuki", "https://www.azuki.co/", "Licensed digital manga with free previews, simulpub chapters, and subscription access.", "Licensed service"],
+    ["INKR Comics", "https://inkr.com/", "Licensed manga, manhwa, and comics from publishers and creators with free and paid chapters.", "Licensed service"],
+    ["Tapas Comics", "https://tapas.io/", "Creator comics, webcomics, and novels with free episodes and unlockable chapters.", "Creator platform"],
+    ["Tappytoon", "https://www.tappytoon.com/", "Official manhwa and webcomic catalog with free-time unlocks and licensed chapters.", "Licensed service"],
+    ["Lezhin Comics", "https://www.lezhinus.com/", "Licensed webcomics and manhwa from official creators and publishers.", "Licensed service"],
+    ["Manta", "https://manta.net/", "Subscription manhwa and webcomic catalog with official translations.", "Licensed service"],
+    ["MangaPlaza", "https://mangaplaza.com/", "Official digital manga catalog with previews and licensed English releases.", "Licensed service"],
+    ["Manga Planet", "https://mangaplanet.com/", "Licensed manga and novels from Japanese publishers, including subscription titles.", "Licensed service"],
+    ["Crunchyroll Manga", "https://www.crunchyroll.com/comics/manga", "Official manga catalog connected to Crunchyroll's regional publishing access.", "Official publisher"],
+  ];
+  const sourceStats = {
+    official: externalReaders.filter((x) => /publisher|licensed/i.test(x[3])).length,
+    creator: externalReaders.filter((x) => /creator/i.test(x[3])).length,
+    library: externalReaders.filter((x) => /library/i.test(x[3])).length,
+    archive: externalReaders.filter((x) => /archive|public-domain/i.test(x[3])).length,
+  };
+  const quickClassics = CLASSICS.flatMap(([, books]) => books).filter((b, i, a) => a.findIndex((x) => x[0] === b[0]) === i).slice(0, 16);
+  view.insertAdjacentHTML("beforeend", `<section class="section" aria-labelledby="rs-inapp-heading"><div class="section-head"><div><h2 class="h2" id="rs-inapp-heading">Read inside Kitsune now</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Public-domain classics are fetched from Project Gutenberg and open in the built-in book reader. Add one to your shelf with a single click.</p></div><span class="fmts">${quickClassics.length} ready-to-read titles</span></div><div class="sources">${quickClassics.map(([id, title]) => `<article class="source" style="display:flex;align-items:center;gap:10px;justify-content:space-between"><div><strong>${esc(title)}</strong><p style="margin:4px 0 0">Project Gutenberg · free public-domain text</p></div><button class="btn btn-sm btn-accent" type="button" data-read-classic="${id}">${icon("book")}Read</button></article>`).join("")}</div></section>`);
+  $$('[data-read-classic]', view).forEach((b) => (b.onclick = async () => { b.disabled = true; try { const item = await addClassic(Number(b.dataset.readClassic), b.parentElement?.querySelector("strong")?.textContent || "Classic"); openItem(item); } catch (e) { toast(e.message || "Could not open this classic."); } finally { b.disabled = false; } }));
+  view.insertAdjacentHTML("beforeend", `<section class="section" aria-labelledby="rs-network-heading"><div class="section-head"><div><h2 class="h2" id="rs-network-heading">Reading network</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">A live map of the reading ecosystem behind Kitsune's source browser.</p></div><a class="btn btn-accent" href="#manga/sources">Open source browser</a></div><div class="sources"><article class="source"><strong>${externalReaders.length} linked services</strong><p>Publishers, creator platforms, libraries, and archival readers in one searchable hub.</p><span class="fmts">Updated with this build</span></article><article class="source"><strong>${sourceStats.official} official / licensed</strong><p>Publisher and licensed services for current manga, manhwa, and comics.</p><span class="fmts">Regional access may vary</span></article><article class="source"><strong>${sourceStats.library} library services</strong><p>Borrowing options through public, school, and academic library systems.</p><span class="fmts">Library card may be required</span></article><article class="source"><strong>In-app reader bridge</strong><p>Use “Open any link in the Manga Reader” to import compatible image ranges, manifests, feeds, and archive links.</p><span class="fmts">Manga Reader supported</span></article></div></section>`);
+  view.insertAdjacentHTML("beforeend", `<section class="section" id="rs-external-sources"><div class="section-head" style="flex-wrap:wrap;gap:12px"><div><h2 class="h2">Publishers, creators &amp; library readers</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">More places to read through official publisher, creator, public-domain, and library services. Catalogs and access vary by title and region.</p></div><div class="search" style="max-width:280px;margin:0">${icon("search")}<input class="field" id="rs-source-q" type="search" placeholder="Find a source…" aria-label="Find a reading source"></div></div><div class="chips" id="rs-source-filters" style="margin-bottom:8px"><button class="chip" type="button" data-source-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-source-filter="official" aria-pressed="false">Official publishers</button><button class="chip" type="button" data-source-filter="creator" aria-pressed="false">Creator platforms</button><button class="chip" type="button" data-source-filter="library" aria-pressed="false">Libraries</button><button class="chip" type="button" data-source-filter="archive" aria-pressed="false">Archives</button></div><p class="muted" id="rs-source-count" style="font-size:12.5px;margin:0 0 10px">${externalReaders.length} sources</p><div class="sources">${externalReaders.map(([name, url, note, tag]) => { const bucket = /library/i.test(tag) ? "library" : /archive|public-domain/i.test(tag) ? "archive" : /creator/i.test(tag) ? "creator" : /publisher|licensed|official/i.test(tag) ? "official" : "all"; return `<a class="source" data-source-bucket="${bucket}" data-source-card="${esc(`${name} ${note} ${tag}`)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="fmts">${esc(tag)} ↗</span><strong>${esc(name)}</strong><p>${esc(note)}</p></a>`; }).join("")}</div></section>`);
+  let sourceFilter = "all";
+  const refreshSourceCards = () => {
+    const q = ($("#rs-source-q", view)?.value || "").trim().toLowerCase(); let shown = 0;
+    $$('[data-source-card]', view).forEach((card) => { const match = (sourceFilter === "all" || card.dataset.sourceBucket === sourceFilter) && (!q || card.dataset.sourceCard.toLowerCase().includes(q)); card.hidden = !match; if (match) shown++; });
+    const count = $("#rs-source-count", view); if (count) count.textContent = `${shown} source${shown === 1 ? "" : "s"}`;
+  };
+  $("#rs-source-q", view)?.addEventListener("input", (e) => {
+    refreshSourceCards();
+  });
+  $$('[data-source-filter]', view).forEach((b) => (b.onclick = () => { sourceFilter = b.dataset.sourceFilter || "all"; $$('[data-source-filter]', view).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); refreshSourceCards(); }));
 
   wireTabs(view);
   $("#rs-clear-hist", view)?.addEventListener("click", async () => { await kvSet("mangaStreamHistory", []); $("#rs-hist-sec", view)?.remove(); });
@@ -386,16 +449,27 @@ async function renderSources(view, q0 = "") {
 
   const ARCH_LICENSE = {
     cleveland: ["Cleveland Museum of Art", "CC0 1.0 Universal (Public Domain Dedication) — free for any use.", "https://www.clevelandart.org/open-access-overview"],
+    artic: ["Art Institute of Chicago", "CC0 Public Domain Designation — high-resolution prints, ukiyo-e, and illustrated books.", "https://www.artic.edu/open-access/public-domain-images"],
+    vam: ["Victoria & Albert Museum London", "V&A Open Access — prints, woodblocks, book illustrations, and posters.", "https://www.vam.ac.uk/info/va-terms-of-use"],
     commons: ["Wikimedia Commons", "Public Domain & Creative Commons (per-plate license shown on each card).", "https://commons.wikimedia.org"],
     pepper: ["Pepper&Carrot", "Creative Commons Attribution 4.0 (CC BY 4.0) · David Revoy.", "https://www.peppercarrot.com"],
     xkcd: ["xkcd", "Creative Commons Attribution-NonCommercial 2.5 (CC BY-NC 2.5) · Randall Munroe.", "https://xkcd.com/license.html"],
     webcomics: ["Creator Webcomic Feeds", "© Respective artists — streamed directly from each creator's official RSS/Atom feed.", ""],
     openlibrary: ["Open Library Public Scans", "Public Domain (ebook_access: public) — digitized books with no known copyright.", "https://openlibrary.org"],
     loc: ["Library of Congress", "No known restrictions on publication (Library of Congress Prints & Photographs).", "https://www.loc.gov/pictures/"],
-    comics: ["Golden Age Comics", "Public Domain (1930s–50s unrenewed / expired copyright scans on Internet Archive).", "https://archive.org/details/comics"],
-    pulps: ["Pulp Sci-Fi Magazines", "Public Domain (pre-1931 / unrenewed scans on Internet Archive).", "https://archive.org/details/pulpmagazinearchive"],
-    manga: ["Internet Archive Ehon", "Public Domain (published before 1931).", "https://archive.org"],
-    japanese: ["IA Japanese Books", "Public Domain (published before 1931).", "https://archive.org"],
+    comics: ["Internet Archive Comics", "Historical scans; rights and access can vary by item. Check its individual record.", "https://archive.org/details/comics"],
+    pulps: ["Internet Archive Pulp Magazines", "Historical scans; rights and access can vary by item. Check its individual record.", "https://archive.org/details/pulpmagazinearchive"],
+    magazines: ["Historic Magazines", "Internet Archive scans. Check each item's rights and access details.", "https://archive.org/details/magazine_rack"],
+    newspapers: ["Historic Newspapers", "Digitized newspaper scans. Check each item's rights and access details.", "https://archive.org/details/newspapers"],
+    children: ["Children's Picture Books", "Early illustrated books. Check each item's rights and access details.", "https://archive.org/details/childrensbookcollection"],
+    folklore: ["Folklore & Fairy Tales", "Digitized folklore and mythology books. Check each item's rights and access details.", "https://archive.org/details/fairytales"],
+    genre: ["Sci-Fi, Mystery & Ghost Stories", "Historic genre fiction scans. Check each item's rights and access details.", "https://archive.org/details/sciencefiction"],
+    music: ["Sheet Music & Songbooks", "Digitized scores and songbooks. Check each item's rights and access details.", "https://archive.org/details/sheetmusic"],
+    maps: ["Historical Maps & Atlases", "Digitized maps and atlases. Check each item's rights and access details.", "https://archive.org/details/maps"],
+    cookery: ["Historic Cookbooks", "Digitized cooking books and recipes. Check each item's rights and access details.", "https://archive.org/details/cbk"],
+    books: ["Public-Domain Book Scans", "Searchable scanned books. Check each item's rights and access details.", "https://archive.org/details/texts"],
+    manga: ["Internet Archive Ehon", "Historic illustrated books. Rights and access can vary by item; check its individual record.", "https://archive.org"],
+    japanese: ["IA Japanese Books", "Historic Japanese-language scans. Rights and access can vary by item; check its individual record.", "https://archive.org"],
     ndl: ["National Diet Library (NDL)", "Public Domain / Openly digitized by Japan's National Diet Library (IIIF).", "https://dl.ndl.go.jp"],
     met: ["The Met Museum", "CC0 1.0 Universal (The Met Open Access).", "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access"],
   };
@@ -415,7 +489,31 @@ async function renderSources(view, q0 = "") {
     out.innerHTML = skeletonGrid(6).replace(/^<div class="grid">|<\/div>$/g, "");
     readBtn.hidden = true; archPlates = []; archPageCredits = []; archCreators = [];
     try {
-      if (kind === "cleveland" || kind === "commons") {
+      if (kind === "artic") {
+        const term = archQ || "ukiyo-e";
+        const p = new URLSearchParams({ q: term, "query[term][is_public_domain]": "true", fields: "id,title,artist_display,image_id,date_display", limit: "24" });
+        const r = await fetch("https://api.artic.edu/api/v1/artworks/search?" + p, { signal: AbortSignal.timeout(15_000) });
+        const raw = await r.json();
+        const list = (raw.data || []).filter((x) => x.image_id);
+        archPlates = list.map((x) => `https://www.artic.edu/iiif/2/${x.image_id}/full/1686,/0/default.jpg`);
+        archPageCredits = list.map((x) => ({ title: x.title, creator: (x.artist_display || "").split("\n")[0], license: "CC0 Public Domain", source: `https://www.artic.edu/artworks/${x.id}` }));
+        archTitle = `Art Institute of Chicago: ${term}`;
+        archCreators = [...new Set(list.map((x) => (x.artist_display || "").split("\n")[0]).filter(Boolean))];
+        out.innerHTML = list.map((x, i) => `<button class="card" type="button" data-plate-i="${i}">${coverHtml(`https://www.artic.edu/iiif/2/${x.image_id}/full/400,/0/default.jpg`, x.title, { badge: x.date_display || "CC0" })}<span class="card-t">${esc(x.title)}</span><span class="card-m">${esc((x.artist_display || "").split("\n")[0] || "Art Institute of Chicago")}</span></button>`).join("") || `<p class="muted">No plates matched.</p>`;
+        readBtn.hidden = !archPlates.length;
+      } else if (kind === "vam") {
+        const term = archQ || "woodblock print";
+        const p = new URLSearchParams({ q: term, images_exist: "1", page_size: "24" });
+        const r = await fetch("https://api.vam.ac.uk/v2/objects/search?" + p, { signal: AbortSignal.timeout(15_000) });
+        const raw = await r.json();
+        const list = (raw.records || []).filter((x) => x._primaryImageId);
+        archPlates = list.map((x) => `https://framemark.vam.ac.uk/collections/${x._primaryImageId}/full/!1600,1600/0/default.jpg`);
+        archPageCredits = list.map((x) => ({ title: x._primaryTitle || x.objectType, creator: x._primaryMaker?.name || "", license: "V&A Open Access", source: `https://collections.vam.ac.uk/item/${x.systemNumber}` }));
+        archTitle = `V&A Museum London: ${term}`;
+        archCreators = [...new Set(list.map((x) => x._primaryMaker?.name).filter(Boolean))];
+        out.innerHTML = list.map((x, i) => `<button class="card" type="button" data-plate-i="${i}">${coverHtml(`https://framemark.vam.ac.uk/collections/${x._primaryImageId}/full/!400,600/0/default.jpg`, x._primaryTitle || x.objectType, { badge: x._primaryDate || "V&A" })}<span class="card-t">${esc(x._primaryTitle || x.objectType || "Untitled")}</span><span class="card-m">${esc(x._primaryMaker?.name || "V&A Museum")}</span></button>`).join("") || `<p class="muted">No plates matched.</p>`;
+        readBtn.hidden = !archPlates.length;
+      } else if (kind === "cleveland" || kind === "commons") {
         const term = archQ || (kind === "cleveland" ? "ukiyo-e" : "Hokusai Manga");
         const d = await api((kind === "cleveland" ? "cleveland?q=" : "commons?q=") + encodeURIComponent(term));
         const list = d.results || [];
@@ -1367,35 +1465,156 @@ async function renderOriginals(view) {
       entries: originalManga.filter((o) => o.release === date).sort((a, b) => a.title.localeCompare(b.title)),
     }));
   const scheduleHtml = nextReleases.length ? `
-    <section class="section" aria-labelledby="manga-release-heading">
-      <div class="section-head"><div><h2 class="h2" id="manga-release-heading">Weekly chapter schedule</h2>
-        <p class="muted" style="margin:4px 0 0;font-size:13.5px">New chapters unlock every Monday. Chapter ones and one shots are available now.</p></div></div>
-      <div class="sources">${nextReleases.map(({ date, entries }) => `
-        <article class="source"><strong>${new Date(date + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</strong>
+    <section class="section sched-panel" aria-labelledby="manga-release-heading">
+      <div class="sched-panel-head"><div><p class="eyebrow">Release calendar</p><h2 class="h2" id="manga-release-heading">Weekly chapter schedule</h2>
+        <p class="muted">New chapters unlock every Monday. Chapter ones and one shots are available now.</p></div>
+        <div class="sched-panel-actions"><button class="btn btn-sm btn-ghost" type="button" id="mg-sched-ics">${icon("download")}Export .ics</button></div></div>
+      <div class="manga-sched-grid">${nextReleases.map(({ date, entries }) => {
+        const d = daysUntilOut(entries[0]);
+        const dText = d <= 0 ? "Today" : d === 1 ? "Tomorrow" : `In ${d}d`;
+        return `<article class="manga-sched-card">
+          <span class="sched-badge is-releasing">${icon("clock")}${new Date(date + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })} · ${esc(dText)}</span>
           <p>${entries.map((o) => esc(o.title)).join("<br>")}</p>
           <span class="fmts">${entries.length} chapter${entries.length === 1 ? "" : "s"}</span>
+        </article>`;
+      }).join("")}</div>
+    </section>` : "";
+
+  const progMap = await allProgress();
+  const libById = new Map((lib.items || []).map((x) => [x.id, x]));
+  const seriesNames = [...new Set(originalManga.map((o) => o.series).filter(Boolean))];
+  const hasUpcoming = originalManga.some((o) => !itemOut(o));
+  const hasOneShots = originalManga.some((o) => !o.series);
+  let activeSeries = "";
+  let activeAvail = "all";
+  let activeSort = "release";
+  let query = "";
+  let queueIds = await kvGet("originalsReadingQueue", []);
+  queueIds = Array.isArray(queueIds) ? queueIds.filter((id) => originalManga.some((o) => o.id === id)) : [];
+
+  const origProgress = (o) => {
+    const it = libById.get(o.id);
+    const p = progMap[o.id];
+    const pct = p ? progressPct(p) : 0;
+    const done = it?.status === "done" || pct >= 99;
+    return { it, p, pct, done, started: !!(p && p.pos > 0) };
+  };
+
+  const continueList = [];
+  const seenContinue = new Set();
+  for (const o of originalManga) {
+    if (!itemOut(o)) continue;
+    const st = origProgress(o);
+    if (st.started && !st.done) {
+      seenContinue.add(o.id);
+      continueList.push({ o, label: `Page ${(st.p.pos || 0) + 1}/${o.pages} · ${Math.round(st.pct)}%`, btn: "Continue" });
+    }
+  }
+  for (const s of seriesNames) {
+    const chaps = originalManga.filter((o) => o.series === s && itemOut(o)).sort((a, b) => (a.volume || 0) - (b.volume || 0));
+    const lastDone = [...chaps].reverse().find((o) => origProgress(o).done);
+    if (!lastDone) continue;
+    const nextChap = chaps.find((o) => (o.volume || 0) > (lastDone.volume || 0) && !origProgress(o).done && !seenContinue.has(o.id));
+    if (nextChap) {
+      seenContinue.add(nextChap.id);
+      continueList.push({ o: nextChap, label: `Up next in ${s}`, btn: "Read next" });
+    }
+  }
+  const continueHtml = continueList.length ? `
+    <section class="section" aria-labelledby="orig-continue-heading">
+      <div class="section-head"><h2 class="h2" id="orig-continue-heading">Continue reading</h2></div>
+      <div class="sources">${continueList.slice(0, 4).map(({ o, label, btn }) => `
+        <article class="source" style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center">
+          ${coverHtml(o.cover, o.title)}
+          <div style="min-width:0">
+            <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(o.title)}</strong>
+            <span class="fmts" style="display:block;margin:2px 0 6px">${esc(label)}</span>
+            <button class="btn btn-sm btn-accent" type="button" data-read-orig="${esc(o.id)}">${icon("book")}${btn}</button>
+          </div>
         </article>`).join("")}</div>
     </section>` : "";
 
-  const seriesNames = [...new Set(originalManga.map((o) => o.series).filter(Boolean))];
-  let activeSeries = "";
-  const renderOrigRows = (list) => list.map((o) => `
+  const seriesProgress = seriesNames.map((name) => {
+    const chapters = originalManga.filter((o) => o.series === name && itemOut(o)).sort((a, b) => (a.volume || 0) - (b.volume || 0));
+    const read = chapters.filter((o) => origProgress(o).done).length;
+    const next = chapters.find((o) => !origProgress(o).done);
+    const upcoming = originalManga.find((o) => o.series === name && !itemOut(o));
+    const remaining = chapters.filter((o) => !origProgress(o).done).length;
+    const queueable = chapters.filter((o) => !origProgress(o).done && !queueIds.includes(o.id)).length;
+    return { name, chapters, read, next, upcoming, remaining, queueable, pct: chapters.length ? Math.round((read / chapters.length) * 100) : 0 };
+  });
+  const seriesProgressHtml = seriesProgress.length ? `<section class="section" aria-labelledby="orig-series-progress-heading"><div class="section-head"><div><h2 class="h2" id="orig-series-progress-heading">Series progress</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Your completed chapters, with the next available chapter one tap away.</p></div></div><div class="sources">${seriesProgress.map(({ name, chapters, read, next, upcoming, remaining, queueable, pct }) => `<article class="source"><strong>${esc(name)}</strong><p class="muted" style="margin:5px 0 8px;font-size:13px">${read} of ${chapters.length} released chapter${chapters.length === 1 ? "" : "s"} complete</p><div class="progressbar" role="progressbar" aria-label="${esc(name)} reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>${next ? `<button class="btn btn-sm btn-accent" type="button" data-series-next="${esc(next.id)}" style="margin-top:10px">${read ? "Continue" : "Start series"}: ${esc(next.title)}</button>` : upcoming ? `<span class="fmts" style="display:block;margin-top:10px">Next chapter unlocks ${itemOutWhen(upcoming).toLocaleDateString(undefined, { month: "long", day: "numeric" })}</span>` : `<span class="fmts" style="display:block;margin-top:10px">Caught up on released chapters</span>`}<button class="btn btn-sm" type="button" data-series-queue="${esc(name)}" style="margin-top:8px" ${queueable ? "" : "disabled"}>${queueable ? `Queue remaining (${queueable})` : remaining ? "All remaining chapters queued" : "No unread chapters"}</button></article>`).join("")}</div></section>` : "";
+
+  const getFiltered = () => {
+    const q = query.trim().toLowerCase();
+    const result = originalManga.filter((o) => {
+      if (activeSeries && o.series !== activeSeries) return false;
+      if (activeAvail === "out" && !itemOut(o)) return false;
+      if (activeAvail === "soon" && itemOut(o)) return false;
+      if (activeAvail === "oneshot" && o.series) return false;
+      if (activeAvail === "queued" && !queueIds.includes(o.id)) return false;
+      if (q && !`${o.title} ${o.series || ""} ${o.blurb || ""}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (activeSort === "title") result.sort((a, b) => a.title.localeCompare(b.title));
+    else if (activeSort === "short") result.sort((a, b) => (a.minutes || 0) - (b.minutes || 0) || a.title.localeCompare(b.title));
+    else if (activeSort === "unread") result.sort((a, b) => Number(origProgress(a).done) - Number(origProgress(b).done) || Number(origProgress(a).started) - Number(origProgress(b).started) || (a.volume || 0) - (b.volume || 0));
+    return result;
+  };
+
+  const renderQueue = () => {
+    const queued = queueIds.map((id) => originalManga.find((o) => o.id === id)).filter(Boolean);
+    if (!queued.length) return `<section class="section" id="mg-orig-queue"><div class="panel" style="padding:14px 16px"><strong>Reading queue</strong><p class="muted" style="margin:4px 0 0;font-size:13px">Keep chapters here for later. Add any chapter with the queue button.</p></div></section>`;
+    return `<section class="section" id="mg-orig-queue" aria-labelledby="orig-queue-heading"><div class="section-head"><div><h2 class="h2" id="orig-queue-heading">Reading queue <span class="muted">${queued.length}</span></h2><p class="muted" style="margin:4px 0 0;font-size:13px">Saved on this device. Use the arrows to set what comes next.</p></div>${queued[0] && itemOut(queued[0]) ? `<button class="btn btn-sm btn-accent" type="button" data-queue-read="${esc(queued[0].id)}">${icon("book")}Read next</button>` : ""}</div><div class="sources">${queued.map((o, i) => `<article class="source" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><strong>${esc(o.title)}</strong><span class="fmts" style="display:block">${esc(o.series || "One-shot")} · ${itemOut(o) ? `${o.minutes || 1} min` : `Unlocks ${itemOutWhen(o).toLocaleDateString()}`}</span></div><button class="btn btn-sm btn-ghost" type="button" data-queue-move="${i},-1" aria-label="Move ${esc(o.title)} up" ${i === 0 ? "disabled" : ""}>↑</button><button class="btn btn-sm btn-ghost" type="button" data-queue-move="${i},1" aria-label="Move ${esc(o.title)} down" ${i === queued.length - 1 ? "disabled" : ""}>↓</button><button class="btn btn-sm btn-ghost" type="button" data-queue-remove="${esc(o.id)}" aria-label="Remove ${esc(o.title)} from queue">Remove</button></article>`).join("")}</div></section>`;
+  };
+
+  const renderOrigRows = (list) => {
+    if (!list.length) return `<div class="empty" style="padding:28px 16px"><p class="muted" style="margin:0 0 10px">No original manga match that filter.</p><button class="btn btn-sm" type="button" id="mg-orig-reset">Reset filters</button></div>`;
+    return list.map((o) => {
+      const out = itemOut(o);
+      const { p, pct, done, started } = origProgress(o);
+      const statusBadge = done
+        ? `<span class="badge" style="margin-left:6px;background:var(--accent-soft,rgba(255,107,74,.14));color:var(--accent)">✓ Read</span>`
+        : started
+          ? `<span class="badge" style="margin-left:6px">Page ${(p.pos || 0) + 1}/${o.pages} · ${Math.round(pct)}%</span>`
+          : "";
+      const btnLabel = !out ? "Coming soon" : done ? `${icon("book")}Read again` : started ? `${icon("book")}Continue` : `${icon("book")}Read now`;
+      const queued = queueIds.includes(o.id);
+      return `
     <div class="row" style="grid-template-columns:64px minmax(0,1fr) auto;cursor:default">
       ${coverHtml(o.cover, o.title)}
       <div class="row-main">
-        <strong>${esc(o.title)}</strong>
+        <strong>${esc(o.title)}${statusBadge}</strong>
         <span class="sub">${o.series ? `${esc(o.series)} · ` : ""}${o.pages} pages · ${o.minutes} min read · ${o.volume ? `Chapter ${o.volume}` : "One-shot"} · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></span>
         <span class="sub" style="white-space:normal">${esc(o.blurb)}</span>
-        ${itemOut(o) ? "" : `<span class="sub manga-release">🔒 Chapter ${o.volume} unlocks ${itemOutWhen(o).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span>`}
+        ${out ? "" : `<span class="sub manga-release">🔒 Chapter ${o.volume} unlocks ${itemOutWhen(o).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span>`}
       </div>
-      <button class="btn btn-accent" type="button" data-read-orig="${esc(o.id)}" ${itemOut(o) ? "" : "disabled"}>${itemOut(o) ? `${icon("book")}Read now` : "Coming soon"}</button>
-    </div>`).join("");
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-sm" type="button" data-queue-toggle="${esc(o.id)}" aria-pressed="${queued}">${queued ? "Queued ✓" : "+ Queue"}</button><button class="btn btn-accent" type="button" data-read-orig="${esc(o.id)}" ${out ? "" : "disabled"}>${btnLabel}</button></div>
+    </div>`;
+    }).join("");
+  };
 
-  view.innerHTML = headHtml("originals") + scheduleHtml + `
+  view.innerHTML = headHtml("originals") + continueHtml + seriesProgressHtml + scheduleHtml + renderQueue() + `
     <section class="section">
-      <div class="section-head"><div><h2 class="h2">Original manga</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Original illustrated manga made for Kitsune (CC BY 4.0). Opens directly in the Manga Reader.</p></div></div>
+      <div class="section-head" style="flex-wrap:wrap;gap:12px">
+        <div><h2 class="h2">Original manga</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Original illustrated manga made for Kitsune (CC BY 4.0). Opens directly in the Manga Reader.</p></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="search" style="max-width:260px;margin:0">${icon("search")}<input class="field" id="mg-orig-q" type="search" placeholder="Filter originals…"></div>
+          <label class="muted" for="mg-orig-sort" style="font-size:12px">Sort</label><select class="field" id="mg-orig-sort" style="width:auto;min-width:140px"><option value="release">Chapter order</option><option value="unread">Unread first</option><option value="title">Title A to Z</option><option value="short">Quick reads</option></select>
+          <button class="btn btn-sm" type="button" id="mg-orig-random">${icon("spark")}Surprise me</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px">
+        <div class="chips" id="mg-orig-avail">
+          <button class="chip" type="button" data-orig-avail="all" aria-pressed="true">All (${originalManga.length})</button>
+          ${hasUpcoming ? `<button class="chip" type="button" data-orig-avail="out" aria-pressed="false">Available now (${originalManga.filter((o) => itemOut(o)).length})</button><button class="chip" type="button" data-orig-avail="soon" aria-pressed="false">Coming soon (${originalManga.filter((o) => !itemOut(o)).length})</button>` : ""}
+          ${hasOneShots ? `<button class="chip" type="button" data-orig-avail="oneshot" aria-pressed="false">One-shots (${originalManga.filter((o) => !o.series).length})</button>` : ""}
+          <button class="chip" type="button" data-orig-avail="queued" aria-pressed="false">In queue (${queueIds.length})</button>
+        </div>
+        <span class="muted" id="mg-orig-count" style="font-size:12.5px">Showing ${originalManga.length} of ${originalManga.length}</span>
+      </div>
       ${seriesNames.length > 1 ? `<div class="chips chips-scroll" id="mg-orig-series" style="margin-bottom:14px">
-        <button class="chip" type="button" data-orig-series="" aria-pressed="true">All (${originalManga.length})</button>
+        <button class="chip" type="button" data-orig-series="" aria-pressed="true">All series (${seriesNames.length})</button>
         ${seriesNames.map((s) => `<button class="chip" type="button" data-orig-series="${esc(s)}" aria-pressed="false">${esc(s)} (${originalManga.filter((o) => o.series === s).length})</button>`).join("")}
       </div>` : ""}
       <div class="list" id="mg-orig-list">${renderOrigRows(originalManga)}</div>
@@ -1412,23 +1631,118 @@ async function renderOriginals(view) {
     </section>`;
 
   wireTabs(view);
-  const wireReadOrig = () => {
+  const refreshOrigList = () => {
+    const filtered = getFiltered();
+    const listEl = $("#mg-orig-list", view);
+    const countEl = $("#mg-orig-count", view);
+    if (listEl) listEl.innerHTML = renderOrigRows(filtered);
+    const queueEl = $("#mg-orig-queue", view);
+    if (queueEl) queueEl.outerHTML = renderQueue();
+    const queueChip = $('[data-orig-avail="queued"]', view);
+    if (queueChip) queueChip.textContent = `In queue (${queueIds.length})`;
+    if (countEl) countEl.textContent = `Showing ${filtered.length} of ${originalManga.length}`;
     $$("[data-read-orig]", view).forEach((b) => (b.onclick = async () => {
       const o = originalManga.find((x) => x.id === b.dataset.readOrig);
       if (!o) return;
       const item = await addOriginal(o);
       openItem(item);
     }));
+    $$('[data-queue-toggle]', view).forEach((b) => (b.onclick = async () => {
+      const id = b.dataset.queueToggle;
+      queueIds = queueIds.includes(id) ? queueIds.filter((x) => x !== id) : [...queueIds, id];
+      await kvSet("originalsReadingQueue", queueIds);
+      refreshOrigList();
+    }));
+    $$('[data-queue-read]', view).forEach((b) => (b.onclick = async () => {
+      const o = originalManga.find((x) => x.id === b.dataset.queueRead);
+      if (o && itemOut(o)) openItem(await addOriginal(o));
+    }));
+    $$('[data-queue-remove]', view).forEach((b) => (b.onclick = async () => {
+      queueIds = queueIds.filter((x) => x !== b.dataset.queueRemove);
+      await kvSet("originalsReadingQueue", queueIds);
+      refreshOrigList();
+    }));
+    $$('[data-queue-move]', view).forEach((b) => (b.onclick = async () => {
+      const [at, delta] = b.dataset.queueMove.split(",").map(Number);
+      const to = at + delta;
+      if (to < 0 || to >= queueIds.length) return;
+      [queueIds[at], queueIds[to]] = [queueIds[to], queueIds[at]];
+      await kvSet("originalsReadingQueue", queueIds);
+      refreshOrigList();
+    }));
+    const resetButton = $("#mg-orig-reset", view);
+    if (resetButton) resetButton.onclick = () => {
+      activeSeries = "";
+      activeAvail = "all";
+      activeSort = "release";
+      query = "";
+      const qEl = $("#mg-orig-q", view);
+      if (qEl) qEl.value = "";
+      const sortEl = $("#mg-orig-sort", view);
+      if (sortEl) sortEl.value = activeSort;
+      $$("[data-orig-series]", view).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.origSeries === "")));
+      $$("[data-orig-avail]", view).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.origAvail === "all")));
+      refreshOrigList();
+    };
   };
-  wireReadOrig();
+  refreshOrigList();
+  $("#mg-sched-ics", view)?.addEventListener("click", () => {
+    const upcoming = originalManga.filter((o) => !itemOut(o) && o.release).slice(0, 40);
+    if (!upcoming.length) return toast("No upcoming chapters to export.");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const escIcs = (s) => String(s || "").replace(/[\\,;]/g, "\\$&").replace(/\r?\n/g, "\\n");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Kitsune//Manga Schedule//EN", "CALSCALE:GREGORIAN"];
+    for (const o of upcoming) {
+      const d = o.release.replace(/-/g, "");
+      const nextDay = new Date(Date.parse(o.release + "T00:00:00Z") + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
+      lines.push("BEGIN:VEVENT", `UID:${o.id}@kitsune`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${nextDay}`, `SUMMARY:${escIcs(o.title)}`, `DESCRIPTION:${escIcs(o.blurb || "")}`, "END:VEVENT");
+    }
+    lines.push("END:VCALENDAR");
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" })), download: "kitsune-manga-schedule.ics" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(`Exported ${upcoming.length} upcoming chapters to .ics calendar.`);
+  });
+  $$('[data-series-next]', view).forEach((b) => (b.onclick = async () => {
+    const o = originalManga.find((x) => x.id === b.dataset.seriesNext);
+    if (o && itemOut(o)) openItem(await addOriginal(o));
+  }));
+  $$('[data-series-queue]', view).forEach((b) => (b.onclick = async () => {
+    const candidates = originalManga.filter((o) => o.series === b.dataset.seriesQueue && itemOut(o) && !origProgress(o).done && !queueIds.includes(o.id));
+    if (!candidates.length) return;
+    queueIds = [...queueIds, ...candidates.map((o) => o.id)];
+    await kvSet("originalsReadingQueue", queueIds);
+    b.textContent = "All remaining chapters queued";
+    b.disabled = true;
+    refreshOrigList();
+  }));
+  $("#mg-orig-q", view)?.addEventListener("input", (e) => {
+    query = e.target.value || "";
+    refreshOrigList();
+  });
+  $("#mg-orig-sort", view)?.addEventListener("change", (e) => {
+    activeSort = e.target.value || "release";
+    refreshOrigList();
+  });
+  $$("[data-orig-avail]", view).forEach((b) => (b.onclick = () => {
+    activeAvail = b.dataset.origAvail || "all";
+    $$("[data-orig-avail]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    refreshOrigList();
+  }));
   $$("[data-orig-series]", view).forEach((b) => (b.onclick = () => {
     activeSeries = b.dataset.origSeries || "";
     $$("[data-orig-series]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const filtered = activeSeries ? originalManga.filter((o) => o.series === activeSeries) : originalManga;
-    const listEl = $("#mg-orig-list", view);
-    if (listEl) listEl.innerHTML = renderOrigRows(filtered);
-    wireReadOrig();
+    refreshOrigList();
   }));
+  $("#mg-orig-random", view)?.addEventListener("click", async () => {
+    const pool = getFiltered().filter((o) => itemOut(o));
+    const unread = pool.filter((o) => !origProgress(o).done && !origProgress(o).started);
+    const pickFrom = unread.length ? unread : pool;
+    if (!pickFrom.length) return toast("No available original manga in the current filter.");
+    const pick = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+    const item = await addOriginal(pick);
+    openItem(item);
+  });
   $("#mg-bw-read", view)?.addEventListener("click", async () => {
     const item = await addSeriesItem(bwSeries, bwManga);
     openItem(item);
@@ -1464,6 +1778,31 @@ async function renderClassic(view, q0) {
       </div>
       <div class="chips" id="mc-cm-chips" style="margin-bottom:14px">${["Hokusai Manga", "Hiroshige", "Kuniyoshi", "Ehon", "Yokai"].map((t, i) => `<button class="chip" type="button" data-cm="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("")}</div>
       <div class="grid" id="mc-commons">${skeletonGrid(6).replace(/^<div class="grid">|<\/div>$/g, "")}</div>
+    </section>
+    <section class="section" style="margin-top:34px" aria-labelledby="mc-sources-heading">
+      <div class="section-head"><div><h2 class="h2" id="mc-sources-heading">More places to read</h2><p class="muted" style="margin:4px 0 0;font-size:13.5px">Open, public-domain, and library-friendly sources for comics, manga, illustrated books, and archival scans.</p></div></div>
+      <div class="sources">
+        <a class="source" href="https://archive.org/details/comics" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Internet Archive Comics</strong><p>Public-domain comics, manga scans, and lending-library collections.</p><span class="fmts">Archive scans · search and borrow</span></a>
+        <a class="source" href="https://openlibrary.org/subjects/comics" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Open Library Comics</strong><p>Library records, borrowable editions, graphic novels, and serialized comics.</p><span class="fmts">Library catalog · borrow</span></a>
+        <a class="source" href="https://www.gutenberg.org/ebooks/bookshelf/630" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Project Gutenberg Illustrated</strong><p>Free illustrated books, fairy tales, and older visual storytelling.</p><span class="fmts">Public domain · EPUB / HTML</span></a>
+        <a class="source" href="https://en.wikisource.org/wiki/Category:Comics" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Wikisource Comics</strong><p>Transcribed and scanned public-domain comic works with readable text.</p><span class="fmts">Free text · public domain</span></a>
+        <a class="source" href="https://digitalcomicmuseum.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Digital Comic Museum</strong><p>Golden-age public-domain comics organized by publisher and character.</p><span class="fmts">Free scans · account may be required</span></a>
+        <a class="source" href="https://comicbookplus.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Comic Book Plus</strong><p>Free legal golden-age comics, pulp strips, and classic illustrated serials.</p><span class="fmts">Free scans · web reader</span></a>
+        <a class="source" href="https://manga109.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Manga109</strong><p>Research-friendly Japanese manga dataset with searchable metadata.</p><span class="fmts">Academic dataset · Japanese manga</span></a>
+        <a class="source" href="https://www.ndl.go.jp/en/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>National Diet Library</strong><p>Japanese digitized books, picture books, illustrated works, and historical collections.</p><span class="fmts">National library · IIIF sources</span></a>
+        <a class="source" href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>The Met Open Access</strong><p>Open-access prints, illustrated books, and visual storytelling from the museum collection.</p><span class="fmts">CC0 works · high-resolution art</span></a>
+        <a class="source" href="https://commons.wikimedia.org/wiki/Category:Comics" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Wikimedia Commons Comics</strong><p>Open-license comic pages, woodblock prints, and illustrated public-domain material.</p><span class="fmts">Public domain / Creative Commons</span></a>
+        <a class="source" href="https://www.europeana.eu/en/collections/topic/14-comics" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Europeana Comics</strong><p>European libraries and museums with comics, posters, illustrations, and graphic storytelling.</p><span class="fmts">Cultural heritage · rights vary</span></a>
+        <a class="source" href="https://dp.la/primary-source-sets/comics" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Digital Public Library of America</strong><p>Primary-source sets and digitized illustrated collections from U.S. libraries and archives.</p><span class="fmts">Library aggregator · rights vary</span></a>
+        <a class="source" href="https://www.bl.uk/catalogues-and-collections" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>British Library Collections</strong><p>Digitized books, illustrated manuscripts, chapbooks, and visual culture from the national library.</p><span class="fmts">Library collection · rights vary</span></a>
+        <a class="source" href="https://digitalcollections.nypl.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>NYPL Digital Collections</strong><p>Free-to-browse illustrated books, prints, posters, and historical visual archives.</p><span class="fmts">Library scans · rights vary</span></a>
+        <a class="source" href="https://gallica.bnf.fr/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Gallica</strong><p>France's national digital library with bandes dessinées, illustrated books, and prints.</p><span class="fmts">National library · French collections</span></a>
+        <a class="source" href="https://www.hathitrust.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>HathiTrust Digital Library</strong><p>Full-text library scans and public-domain illustrated books from research institutions.</p><span class="fmts">Library search · public access varies</span></a>
+        <a class="source" href="https://books.google.com/books?as_rights=6" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Google Books Public Domain</strong><p>Searchable full-view books, illustrated volumes, and historical serials.</p><span class="fmts">Full view · public domain filter</span></a>
+        <a class="source" href="https://www.si.edu/openaccess" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Smithsonian Open Access</strong><p>Open images and illustrated artifacts from museums, archives, and cultural collections.</p><span class="fmts">CC0 assets · open metadata</span></a>
+        <a class="source" href="https://www.loc.gov/pictures/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Library of Congress Prints</strong><p>Historic cartoons, comic art, posters, photographs, and illustrated ephemera.</p><span class="fmts">U.S. library · rights marked per item</span></a>
+        <a class="source" href="https://archive.org/details/graphicnovels" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><strong>Internet Archive Graphic Novels</strong><p>Another focused Archive shelf for graphic novels, sequential art, and lending collections.</p><span class="fmts">Archive scans · search and borrow</span></a>
+      </div>
     </section>`;
 
   wireTabs(view);
@@ -1560,6 +1899,32 @@ async function renderShelf(view) {
   const prog = await allProgress();
 
   const recent = [...mangaItems].sort((a, b) => (prog[b.id]?.updated || b.added || 0) - (prog[a.id]?.updated || a.added || 0)).slice(0, 12);
+  let shelfQ = "", shelfFilter = "all";
+  const groupStats = (g) => {
+    const done = g.items.filter((i) => progressPct(prog[i.id]) >= 100 || i.status === "completed" || i.status === "done").length;
+    const started = g.items.some((i) => (prog[i.id]?.pos || 0) > 0);
+    return { done, started, allDone: done === g.items.length && g.items.length > 0 };
+  };
+  const renderGroups = () => {
+    const q = shelfQ.trim().toLowerCase();
+    const list = groups.filter((g) => {
+      const st = groupStats(g);
+      if (shelfFilter === "reading" && (st.allDone || (!st.started && !st.done))) return false;
+      if (shelfFilter === "done" && !st.allDone) return false;
+      if (shelfFilter === "linked" && !g.link?.anilistId) return false;
+      if (q && !g.title.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (!list.length) return `<p class="muted" style="grid-column:1/-1;padding:12px 0">No series match that filter.</p>`;
+    return list.map((g) => {
+      const { done } = groupStats(g);
+      return `<div class="card"><a href="#series/${encodeURIComponent(g.key)}" style="text-decoration:none;display:contents">
+        ${coverHtml(g.cover, g.title, { color: g.link?.color, badge: `${g.items.length} vol${g.items.length === 1 ? "" : "s"}`, own: !!g.link?.anilistId })}
+        <span class="card-t">${esc(g.title)}</span></a>
+        <span class="card-m" style="justify-content:space-between"><span>${esc([`${done}/${g.items.length} read`, g.link ? "Linked" : "Unlinked"].join(" · "))}</span>${g.link?.anilistId ? `<a href="#manga/${g.link.anilistId}">Info</a>` : ""}</span>
+      </div>`;
+    }).join("");
+  };
 
   view.innerHTML = headHtml("shelf", `<button class="btn btn-accent" type="button" id="ms-add">${icon("upload")}Add manga files</button>`) + `
     ${groups.length ? `
@@ -1569,22 +1934,35 @@ async function renderShelf(view) {
         <div class="rail" id="ms-recent">${recent.map((i) => itemCard(i, prog[i.id])).join("")}</div>
       </section>
       <section class="section">
-        <div class="section-head"><h2 class="h2">By series</h2></div>
-        <div class="grid" id="ms-groups">
-          ${groups.map((g) => {
-            const done = g.items.filter((i) => progressPct(prog[i.id]) >= 100 || i.status === "completed").length;
-            return `<div class="card"><a href="#series/${encodeURIComponent(g.key)}" style="text-decoration:none;display:contents">
-              ${coverHtml(g.cover, g.title, { color: g.link?.color, badge: `${g.items.length} vol${g.items.length === 1 ? "" : "s"}`, own: !!g.link?.anilistId })}
-              <span class="card-t">${esc(g.title)}</span></a>
-              <span class="card-m" style="justify-content:space-between"><span>${esc([`${done}/${g.items.length} read`, g.link ? "Linked" : "Unlinked"].join(" · "))}</span>${g.link?.anilistId ? `<a href="#manga/${g.link.anilistId}">Info</a>` : ""}</span>
-            </div>`;
-          }).join("")}
+        <div class="section-head" style="flex-wrap:wrap;gap:10px">
+          <h2 class="h2">By series</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="search" style="max-width:220px;margin:0">${icon("search")}<input class="field" id="ms-q" type="search" placeholder="Filter your series…"></div>
+            <div class="chips" id="ms-filter">
+              <button class="chip" type="button" data-sf="all" aria-pressed="true">All</button>
+              <button class="chip" type="button" data-sf="reading" aria-pressed="false">Reading</button>
+              <button class="chip" type="button" data-sf="done" aria-pressed="false">Completed</button>
+              <button class="chip" type="button" data-sf="linked" aria-pressed="false">Linked</button>
+            </div>
+          </div>
         </div>
+        <div class="grid" id="ms-groups">${renderGroups()}</div>
       </section>
-    ` : emptyState("No manga on your shelf yet.", "Add CBZ, ZIP, PDF or EPUB volumes, link an OPDS server, or read Kitsu Delivers.", `<a class="btn btn-accent" href="#manga/originals">Read Kitsu Delivers</a><a class="btn" href="#link">Import files</a>`)}`;
+    ` : emptyState("No manga on your shelf yet.", "Add CBZ, ZIP, PDF or EPUB volumes, link an OPDS server, or read Kitsune Originals.", `<a class="btn btn-accent" href="#manga/originals">Browse Kitsune Originals</a><a class="btn" href="#link">Import files</a>`)}`;
 
   wireTabs(view);
   if ($("#ms-recent", view)) wireItems($("#ms-recent", view), () => renderShelf(view));
+  $("#ms-q", view)?.addEventListener("input", (e) => {
+    shelfQ = e.target.value || "";
+    const gEl = $("#ms-groups", view);
+    if (gEl) gEl.innerHTML = renderGroups();
+  });
+  $$("[data-sf]", view).forEach((b) => (b.onclick = () => {
+    shelfFilter = b.dataset.sf || "all";
+    $$("[data-sf]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const gEl = $("#ms-groups", view);
+    if (gEl) gEl.innerHTML = renderGroups();
+  }));
   $("#ms-add", view).onclick = async () => (await import("./link.js")).openImport(null, { mode: "files" });
 }
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="n" x2="0" y2="1"><stop stop-color="#17120f"/><stop offset=".56" stop-color="#30201b"/><stop offset="1" stop-color="#070707"/></linearGradient>
+    <radialGradient id="r"><stop stop-color="#cf634c" stop-opacity=".48"/><stop offset="1" stop-color="#cf634c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#n)"/><circle cx="300" cy="510" r="260" fill="url(#r)"/>
+  <rect x="155" y="355" width="290" height="170" rx="9" fill="#111" stroke="#d1b071" stroke-width="4"/>
+  <path d="M185 418h230M185 451h230M185 484h230" stroke="#d1b071" stroke-width="5" opacity=".6"/>
+  <path d="M300 520v176M250 696h100" stroke="#cf634c" stroke-width="5" opacity=".8"/>
+  <path d="M300 520c-90 45-115 104-165 165M300 520c90 45 115 104 165 165" fill="none" stroke="#cf634c" stroke-width="5" opacity=".55"/>
+  <rect x="42" y="42" width="516" height="816" rx="14" fill="none" stroke="#d1b071" stroke-opacity=".4" stroke-width="2"/>
+  <text x="300" y="115" fill="#d1b071" font-family="Georgia,serif" font-size="20" font-weight="bold" letter-spacing="6" text-anchor="middle">THE NIGHT INTAKE</text>
+  <text x="300" y="235" fill="#f3eadc" font-family="Georgia,serif" font-size="64" font-weight="bold" letter-spacing="3" text-anchor="middle">AFTERCARE</text>
+  <text x="300" y="782" fill="#d1b071" font-family="Arial,sans-serif" font-size="16" font-weight="bold" letter-spacing="5" text-anchor="middle">MATURE SUPERNATURAL HORROR</text>
+</svg>

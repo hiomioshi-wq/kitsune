@@ -56,9 +56,10 @@ function hourChart(hours) {
   if (!hours || !hours.some((x) => x > 0)) return "";
   const W = 1120, H = 150, pad = { l: 8, r: 8, t: 10, b: 24 }, bw = (W - pad.l - pad.r) / 24, max = Math.max(...hours);
   const peak = hours.indexOf(max);
+  const hourlySummary = hours.map((v, h) => `${hourLabel(h)}: ${Math.round(v / 60)} minutes`).join("; ");
   const part = peak < 5 ? "a night owl" : peak < 12 ? "a morning reader" : peak < 17 ? "an afternoon reader" : peak < 21 ? "an evening reader" : "a night owl";
   return `<div class="panel section" style="margin-top:16px"><div class="section-head" style="margin-bottom:6px"><h3 class="h3" style="margin:0">When you read</h3><span class="muted" style="font-size:13px">You're ${part}. Busiest hour: ${hourLabel(peak)}.</span></div>
-    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Reading by hour of day, busiest at ${hourLabel(peak)}">
+    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Reading by hour of day, busiest at ${hourLabel(peak)}"><desc>${esc(hourlySummary)}</desc>
       ${hours.map((v, h) => { const bh = max ? (v / max) * (H - pad.t - pad.b) : 0; return `<rect class="bar-r ${v ? "" : "zero"} ${h === peak ? "today" : ""}" x="${pad.l + h * bw + 2}" y="${H - pad.b - Math.max(2, bh)}" width="${bw - 4}" height="${Math.max(2, bh)}" rx="2"><title>${hourLabel(h)}: ${Math.round(v / 60)} min</title></rect>`; }).join("")}
       ${[0, 6, 12, 18, 23].map((h) => `<text x="${pad.l + h * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${hourLabel(h)}</text>`).join("")}
     </svg></div>`;
@@ -73,7 +74,8 @@ function calendarInsight(days, hours) {
   const bd = bestDow(days), bh = bestHour(hours);
   if (bd == null && bh == null) return "";
   const t = dowTotals(days), tot = t.reduce((a, b) => a + b, 0), mx = Math.max(...t);
-  const bars = bd != null ? `<svg class="chart" viewBox="0 0 720 112" role="img" aria-label="Reading by day of week, busiest on ${DOW[bd]}">${t.map((v, i) => { const h = mx ? Math.max(2, (v / mx) * 62) : 2; return `<rect class="bar-r ${v ? "" : "zero"} ${i === bd ? "today" : ""}" x="${18 + i * 100}" y="${80 - h}" width="84" height="${h}" rx="2"><title>${DOW[i]}: about ${v} pages' worth</title></rect>`; }).join("")}${t.map((v, i) => `<text x="${60 + i * 100}" y="104" text-anchor="middle">${DOW[i].slice(0, 3)}</text>`).join("")}</svg>` : "";
+  const daySummary = t.map((v, i) => `${DOW[i]}: about ${v} pages' worth`).join("; ");
+  const bars = bd != null ? `<svg class="chart" viewBox="0 0 720 112" role="img" aria-label="Reading by day of week, busiest on ${DOW[bd]}"><desc>${esc(daySummary)}</desc>${t.map((v, i) => { const h = mx ? Math.max(2, (v / mx) * 62) : 2; return `<rect class="bar-r ${v ? "" : "zero"} ${i === bd ? "today" : ""}" x="${18 + i * 100}" y="${80 - h}" width="84" height="${h}" rx="2"><title>${DOW[i]}: about ${v} pages' worth</title></rect>`; }).join("")}${t.map((v, i) => `<text x="${60 + i * 100}" y="104" text-anchor="middle">${DOW[i].slice(0, 3)}</text>`).join("")}</svg>` : "";
   return `<div class="panel section" style="margin-top:16px"><div class="section-head" style="margin-bottom:6px"><h3 class="h3" style="margin:0">Reading calendar</h3><span class="muted" style="font-size:13px">${bd != null ? `Best day: ${DOW[bd]} · ${Math.round((t[bd] / Math.max(1, tot)) * 100)}% of your reading` : "No reading days yet"}${bh != null ? ` · Best hour: ${hourLabel(bh)}` : " · hour data not collected yet"}</span></div>${bars}</div>`;
 }
 
@@ -107,7 +109,9 @@ export async function render(view) {
   const bw = (W - pad.l - pad.r) / 30;
   const y = (v) => H - pad.b - (v / max) * (H - pad.t - pad.b);
   const ticks = [0, Math.round(max / 2), max];
+  const dailySummary = last.map((x) => `${x.d.toLocaleDateString(undefined, { month: "short", day: "numeric" })}: ${plural(x.v, "page")}, ${plural(x.m, "minute")} tracked reading and listening time`).join("; ");
   const chart = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pages read per day, last 30 days">
+    <desc>${esc(dailySummary)}</desc>
     ${ticks.map((t) => `<line class="grid-l" x1="${pad.l}" x2="${W - pad.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${pad.l - 6}" y="${y(t) + 3}" text-anchor="end">${t}</text>`).join("")}
     <line x1="${pad.l}" x2="${W - pad.r}" y1="${y(settings.goal)}" y2="${y(settings.goal)}" stroke="var(--accent)" stroke-dasharray="4 4" stroke-width="1"/>
     <text x="${W - pad.r}" y="${y(settings.goal) - 4}" text-anchor="end" style="fill:var(--accent)">goal ${settings.goal}</text>
@@ -121,7 +125,8 @@ export async function render(view) {
   for (const d = new Date(start); today(d) <= today(); d.setDate(d.getDate() + 1)) {
     const x = days[today(d)], p = x ? x.pages + Math.round(((x.secs || 0) + (x.listen || 0)) / 120) : 0;
     const l = p === 0 ? 0 : p < 5 ? 1 : p < 15 ? 2 : p < 40 ? 3 : 4;
-    cells.push(`<span data-l="${l}" title="${d.toLocaleDateString()}: ${p ? `${x.pages} pages, ${fmtMinutes((x.secs || 0) + (x.listen || 0))}` : "no reading"}"></span>`);
+    const dayLabel = `${d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}: ${p ? `${plural(x.pages || 0, "page")} read, ${fmtMinutes((x.secs || 0) + (x.listen || 0))} tracked reading and listening time` : "no reading activity"}`;
+    cells.push(`<span data-l="${l}" role="img" aria-label="${esc(dayLabel)}" title="${esc(dayLabel)}"></span>`);
   }
 
   // most-read titles
@@ -168,8 +173,8 @@ export async function render(view) {
     <div class="page-head"><div><p class="eyebrow">Your reading</p><h1 class="h1">Stats</h1><p class="lede">Counted on this device while a reader is open and you're active.</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#settings">${icon("sliders")}Daily goal: ${settings.goal} pages</a>
         <button class="btn btn-accent" type="button" id="st-wrapped">${icon("star")}Your ${new Date().getFullYear()} Wrapped</button></div></div>
-    <div class="statline" style="margin-top:0">
-      <div class="stat"><span class="k">${icon("fire")}Current streak</span><span class="v">${str}</span><span class="s">Best: ${plural(best, "day")} · ${freezes ? `❄ ${plural(freezes, "streak freeze")}` : "no streak freezes yet"}</span></div>
+    <div class="statline bento-stats" style="margin-top:0">
+      <div class="stat stat-streak${str > 0 ? " is-lit" : ""}"><span class="k">${icon("fire")}Current streak</span><span class="v">${str}</span><span class="s">Best: ${plural(best, "day")} · ${freezes ? `❄ ${plural(freezes, "streak freeze")}` : "no freezes yet"}</span></div>
       <div class="stat"><span class="k">${icon("pages")}Pages read</span><span class="v">${totals.pages.toLocaleString()}</span><span class="s">${totals.pagesWeek} this week</span></div>
       <div class="stat"><span class="k">${icon("clock")}Time reading</span><span class="v">${fmtMinutes(totals.secs)}</span><span class="s">${fmtMinutes(totals.secsMonth)} in 30 days</span></div>
       <div class="stat"><span class="k">${icon("headphones")}Listening</span><span class="v">${fmtMinutes(totals.listen)}</span><span class="s">${plural(activeDays, "active day")}</span></div>
@@ -188,14 +193,26 @@ export async function render(view) {
     </div>
     ${hourChart(st.hours)}
     ${calendarInsight(days, st.hours)}
-    <div class="panel section" style="margin-top:16px"><h3 class="h3">The last year</h3><div class="heat" aria-label="Reading activity over the last year">${cells.join("")}</div>
-      <p class="hint" style="display:flex;gap:6px;align-items:center">Less <span class="heat-legend">${[0, 1, 2, 3, 4].map((l) => `<span data-l="${l}"></span>`).join("")}</span> More</p></div>
+    <div class="panel section" style="margin-top:16px">
+      <div class="section-head" style="margin-bottom:10px"><h3 class="h3" style="margin:0">The last year</h3><span class="muted mono" id="heat-readout" style="font-size:12px">Hover any day to inspect</span></div>
+      <div class="heat" role="group" aria-label="Daily reading activity for the last year. Each day gives its date, pages read, and listening time.">${cells.join("")}</div>
+      <p class="hint" style="display:flex;gap:6px;align-items:center">Less <span class="heat-legend" aria-hidden="true">${[0, 1, 2, 3, 4].map((l) => `<span data-l="${l}"></span>`).join("")}</span> More</p>
+    </div>
     ${historyHtml(days)}
     <section class="section"><div class="section-head"><h2 class="h2">Achievements</h2><span class="muted tnum">${earned} of ${BADGES.length}</span></div>
-      <div class="badges">${BADGES.map(([name, desc, ok, prog]) => `<div class="ach ${ok ? "on" : ""}"><span class="ach-ico">${icon(ok ? "star" : "clock")}</span><div><strong>${name}</strong><span>${desc}</span>${!ok && prog ? `<span class="mono">${prog}</span>` : ""}</div></div>`).join("")}</div></section>
+      <div class="badges" role="list" aria-label="Achievement badges">${BADGES.map(([name, desc, ok, prog]) => `<div class="ach ${ok ? "on" : ""}" role="listitem"><span class="ach-ico" aria-hidden="true">${icon(ok ? "star" : "clock")}</span><div><strong>${name}</strong><span>${desc}</span><span class="sr-only">${ok ? "Earned" : "Not earned"}</span>${!ok && prog ? `<span class="mono">Progress: ${esc(prog)}</span>` : ""}</div></div>`).join("")}</div></section>
     <section class="section"><div class="section-head"><h2 class="h2">Finished</h2><span class="muted">${plural(st.finished.length, "title")}</span></div>
       ${finished.length ? `<div class="rail">${finished.map(([i, at]) => `<a class="card" href="#item/${encodeURIComponent(i.id)}">${coverHtml(coverSrc(i), i.title)}<span class="card-t">${esc(i.title)}</span><span class="card-m">${new Date(at * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span></a>`).join("")}</div>` : `<p class="muted">Finish a volume or book and it lands here.</p>`}</section>`;
   // Show the most recent weeks first on narrow screens (the year grid scrolls sideways).
-  { const h = $(".heat", view); if (h) requestAnimationFrame(() => (h.scrollLeft = h.scrollWidth)); }
+  {
+    const h = $(".heat", view), ro = $("#heat-readout", view);
+    if (h) {
+      requestAnimationFrame(() => (h.scrollLeft = h.scrollWidth));
+      h.addEventListener("mouseover", (e) => {
+        const cell = e.target.closest("span[data-l]");
+        if (cell && ro) ro.textContent = cell.getAttribute("aria-label") || "";
+      });
+    }
+  }
   $("#st-wrapped", view).onclick = async () => (await import("../wrapped.js")).openWrapped();
 }

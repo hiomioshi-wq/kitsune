@@ -168,14 +168,16 @@ async function load(seq) {
     html = textToHtml(text) + `<p class="end">End of this Project Gutenberg text · gutenberg.org/ebooks/${s.gid}</p>`;
   } else if (s.kind === "wikisource") {
     let chapters = s.cachedChapters;
-    if (!chapters) {
+    if (!chapters || s.chapterCacheVersion !== 2) {
       const { loadWork } = await import("../wikisource.js");
       const w = await loadWork(s.lang, s.title, (msg) => { const t = seq === B.seq && $("#b-text"); if (t) t.innerHTML = `<p class="r-msg">${esc(msg)}</p>`; });
       chapters = w.chapters;
+      s.chapterLoad = { failed: w.failed || 0, truncated: !!w.truncated };
+      s.chapterCacheVersion = 2;
       s.cachedChapters = chapters; saveItem(it).catch(() => {});
     }
     html = chapters.map((c, i) => `<section data-ch="${i}">${chapters.length > 1 && !/<h[1-3]/i.test(c.html.slice(0, 400)) ? `<h2>${esc(c.title)}</h2>` : ""}${c.html}</section>`).join("")
-      + `<p class="end">From Wikisource, where volunteers transcribe public-domain texts · ${esc(s.title)}</p>`;
+      + `<p class="end">From Wikisource, where volunteers transcribe public-domain texts · ${esc(s.title)}${s.chapterLoad?.truncated ? " · only the first 300 linked sections could be loaded" : ""}${s.chapterLoad?.failed ? ` · ${s.chapterLoad.failed} unavailable sections were skipped` : ""}</p>`;
   } else if (s.kind === "wiki") {
     // A saved wiki article. Internal links become plain text inside the reader.
     let body = s.cachedHtml;
@@ -307,12 +309,41 @@ async function endCard() {
   if (!end || !it) return;
   rateCard(end, it);
   let next = null;
+  let scheduledNext = null;
   if (it.series) {
     const o = await import("../originals.js");
     const ser = o.SERIES.find((s) => s.title === it.series);
     const i = ser ? ser.items.findIndex((e) => e.id === it.id) : -1;
     const e = i >= 0 ? ser.items[i + 1] : null;
-    if (e) next = { kicker: `Next in ${ser.title}`, title: e.title, cover: e.cover, blurb: e.blurb, go: () => o.addSeriesItem(ser, e) };
+    if (e && o.itemOut(e)) {
+      next = { kicker: `Next in ${ser.title}`, title: e.title, cover: e.cover, blurb: e.blurb, go: () => o.addSeriesItem(ser, e) };
+    } else if (e) {
+      scheduledNext = { ser, e, days: o.daysUntilOut(e) };
+    }
+  }
+  if (scheduledNext && seq === B.seq) {
+    const { ser, e, days } = scheduledNext;
+    const { kvGet, kvSet } = await import("../store.js");
+    const followed = new Set(((await kvGet("scheduledFollows", [])) || []).map(String));
+    const on = followed.has(ser.id);
+    const when = e.release ? new Date(e.release).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "Soon";
+    const dText = days <= 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`;
+    const card = document.createElement("span");
+    card.className = "next-card is-scheduled-next";
+    card.innerHTML = `<span class="nc-k">Scheduled next in ${esc(ser.title)}</span><div class="nc-b nc-sched">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : ""}<span class="nc-t"><strong>${esc(e.label ? `${e.label}: ${e.title}` : e.title)}</strong><small>${esc((e.blurb || "").slice(0, 160))}${(e.blurb || "").length > 160 ? "…" : ""}</small><span class="nc-sched-row"><span class="sched-badge is-releasing">${icon("clock")}Unlocks ${esc(when)} · ${esc(dText)}</span><button type="button" class="btn btn-sm ${on ? "btn-accent" : ""}" data-reader-follow="${esc(ser.id)}" aria-pressed="${on}">${on ? "Following ✓" : "Follow schedule"}</button></span></span></div>`;
+    end.append(card);
+    $("[data-reader-follow]", card)?.addEventListener("click", async (ev) => {
+      const btn = ev.currentTarget;
+      const list = new Set(((await kvGet("scheduledFollows", [])) || []).map(String));
+      const nowOn = !list.has(ser.id);
+      if (nowOn) list.add(ser.id);
+      else list.delete(ser.id);
+      kvSet("scheduledFollows", [...list]);
+      btn.setAttribute("aria-pressed", String(nowOn));
+      btn.classList.toggle("btn-accent", nowOn);
+      btn.textContent = nowOn ? "Following ✓" : "Follow schedule";
+      toast(nowOn ? `Following ${ser.title} release schedule.` : `Unfollowed ${ser.title}.`);
+    });
   }
   if (!next) {
     const { getQueue, getItem } = await import("../store.js");
@@ -825,7 +856,8 @@ function drawNotes() {
   const side = $("#b-side");
   side.innerHTML = `<h4>Bookmarks</h4>${B.marks.length ? B.marks.map((m, i) => `<button class="b-note" type="button" data-bm="${i}"><q>${esc(B.blocks[m.pos]?.textContent.slice(0, 140) || "")}</q><span>${B.totalWords ? Math.round((B.cum[m.pos] / B.totalWords) * 100) : 0}% · ${new Date(m.created * 1000).toLocaleDateString()}</span></button>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">Press B or the bookmark button to save your place.</p>`}
     <h4>Highlights</h4>${B.hls.length ? B.hls.map((h, i) => `<button class="b-note" type="button" data-hl="${i}"><q style="border-color:${{ yellow: "#e8c34a", green: "#6fbf6f", blue: "#6f9fe0", pink: "#e07aa5" }[h.color] || "#e8c34a"}">${esc(h.text)}</q>${h.note ? `<span style="font-family:var(--f-body);color:var(--bk-ink);font-size:13px">${esc(h.note)}</span>` : ""}<span>${new Date(h.created * 1000).toLocaleDateString()}</span></button>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">Select text to highlight it or add a note.</p>`}
-    ${B.hls.length ? `<button class="btn btn-sm" type="button" id="b-export" style="justify-self:start">Copy all highlights</button>` : ""}`;
+    ${B.hls.length ? `<button class="btn btn-sm" type="button" id="b-export" style="justify-self:start">Copy all highlights</button>` : ""}
+    ${B.hls.length || B.marks.length ? `<button class="btn btn-sm" type="button" id="b-notes-download" style="justify-self:start">Download reading notes</button>` : ""}`;
   side.onclick = (e) => {
     const bm = e.target.closest("[data-bm]"), hl = e.target.closest("[data-hl]");
     if (bm) goTo(B.marks[Number(bm.dataset.bm)].pos);
@@ -834,6 +866,12 @@ function drawNotes() {
   $("#b-export")?.addEventListener("click", async () => {
     const text = `${B.item.title}${B.item.author ? " — " + B.item.author : ""}\n\n` + B.hls.map((h) => `“${h.text}”${h.note ? `\n  Note: ${h.note}` : ""}`).join("\n\n");
     try { await navigator.clipboard.writeText(text); toast("Highlights copied."); } catch { toast("Couldn't copy. Your browser blocked the clipboard."); }
+  });
+  $("#b-notes-download")?.addEventListener("click", () => {
+    const pct = (p) => B.totalWords ? Math.round((B.cum[p] || 0) / B.totalWords * 100) : 0;
+    const lines = [`# ${B.item.title}`, B.item.author ? `By ${B.item.author}` : "", "", "## Bookmarks", ...B.marks.map((m) => `- ${pct(m.pos)}%: ${B.blocks[m.pos]?.textContent.trim() || "Saved position"}`), "", "## Highlights and notes", ...B.hls.map((h) => `> ${h.text.replace(/\n/g, "\n> ")}${h.note ? `\n\n${h.note}` : ""}\n\n_At ${pct(h.p)}%_`)].filter((line) => line !== undefined);
+    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = `${B.item.title.replace(/[^\p{L}\p{N} _-]/gu, "").trim().slice(0, 72) || "reading-notes"}.md`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 }
 
@@ -1146,6 +1184,9 @@ function wire() {
       { label: "Go to a percentage (G)", icon: "search", run: () => import("./bookplus.js").then((p) => p.goToPercent()) },
       { label: "Quote card from selection (Q)", icon: "highlight", run: () => import("./bookplus.js").then((p) => p.quoteCard(B.item)) },
       { label: "About this book (W)", icon: "chart", run: () => import("./bookplus.js").then((p) => p.bookFacts(B.item, B.blocks || [])) },
+      { label: "Sprint Read (RSVP speed reader)", icon: "play", run: rsvpReader },
+      { label: "Log to Reading Sessions", icon: "clock", run: logReadingSession },
+      { label: "Copy selection with citation", icon: "highlight", run: copyQuoteWithCitation },
       { label: currentSoundscape() ? "Soundscape (on)" : "Soundscape", icon: "headphones", run: () => { if (B.panel !== "style") openPanel("style"); setTimeout(() => $("#b-amb-row")?.scrollIntoView({ block: "center", behavior: "smooth" }), 80); } },
     ]);
   };
@@ -1434,4 +1475,113 @@ async function copyChapter() {
   const { start, end, label } = chapterRange();
   const text = (label ? label + "\n\n" : "") + blockText(start, end);
   try { await navigator.clipboard.writeText(text); toast(`Copied ${label ? "“" + label + "”" : "this chapter"} (${text.split(/\s+/).length.toLocaleString()} words).`); } catch { toast("Couldn't copy."); }
+}
+
+// ---------- Sprint Read (RSVP speed reader with Optimal Recognition Point highlight) ----------
+async function rsvpReader() {
+  const { modal } = await import("../util.js");
+  const blocks = B.blocks || [];
+  if (!blocks.length) return toast("Nothing to read yet.");
+  const words = [];
+  blocks.forEach((b, bi) => {
+    for (const w of b.textContent.trim().split(/\s+/)) if (w) words.push({ w, bi });
+  });
+  if (!words.length) return toast("No words found.");
+  let idx = words.findIndex((x) => x.bi >= B.pos);
+  if (idx < 0) idx = 0;
+  let speed = Number(ls.get("rsvpWpm", 320)) || 320;
+  let playing = false, timer = null;
+
+  const m = modal({
+    title: "Sprint Read · RSVP",
+    body: `<p class="muted" style="margin:0 0 12px;font-size:13px">One word at a time, centered on its focal letter. Space to play/pause, ←/→ to step.</p>
+      <div id="rsvp-stage" style="display:grid;place-items:center;min-height:110px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft, var(--card));padding:18px;font:600 clamp(26px,4vw,38px)/1.2 var(--f-body);letter-spacing:.02em;user-select:none"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-accent" type="button" id="rsvp-play">Play</button>
+        <button class="btn btn-sm" type="button" id="rsvp-back">−15 words</button>
+        <button class="btn btn-sm" type="button" id="rsvp-fwd">+15 words</button>
+        <span class="spacer"></span>
+        <label class="muted" style="font-size:13px;display:flex;align-items:center;gap:8px">Speed: <strong id="rsvp-wpm">${speed}</strong> WPM
+          <input type="range" id="rsvp-rate" min="180" max="750" step="20" value="${speed}" style="width:120px">
+        </label>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px" class="muted"><span id="rsvp-pos"></span><span id="rsvp-eta"></span></div>`,
+  });
+
+  const stage = $("#rsvp-stage", m.root), playBtn = $("#rsvp-play", m.root);
+  const renderWord = () => {
+    const item = words[idx] || words[0];
+    const w = item.w;
+    const pivot = w.length <= 1 ? 0 : w.length <= 5 ? 1 : w.length <= 9 ? 2 : 3;
+    stage.innerHTML = `<span>${esc(w.slice(0, pivot))}<span style="color:var(--accent)">${esc(w[pivot] || "")}</span>${esc(w.slice(pivot + 1))}</span>`;
+    $("#rsvp-pos", m.root).textContent = `Word ${(idx + 1).toLocaleString()} / ${words.length.toLocaleString()}`;
+    const minsLeft = Math.max(1, Math.round((words.length - idx) / speed));
+    $("#rsvp-eta", m.root).textContent = `~${minsLeft} min left at ${speed} WPM`;
+  };
+  const stop = () => { playing = false; clearTimeout(timer); playBtn.textContent = "Play"; };
+  const step = () => {
+    if (!playing) return;
+    renderWord();
+    const w = words[idx].w;
+    const pauseFactor = /[.!?…]["”’)]?$/.test(w) ? 2.1 : /[,;:—–]$/.test(w) ? 1.45 : w.length > 10 ? 1.25 : 1;
+    idx++;
+    if (idx >= words.length) { idx = words.length - 1; stop(); return; }
+    timer = setTimeout(step, (60_000 / speed) * pauseFactor);
+  };
+  const toggle = () => { if (playing) stop(); else { playing = true; playBtn.textContent = "Pause"; step(); } };
+  playBtn.onclick = toggle;
+  $("#rsvp-back", m.root).onclick = () => { idx = Math.max(0, idx - 15); renderWord(); };
+  $("#rsvp-fwd", m.root).onclick = () => { idx = Math.min(words.length - 1, idx + 15); renderWord(); };
+  $("#rsvp-rate", m.root).oninput = (e) => { speed = Number(e.target.value); ls.set("rsvpWpm", speed); $("#rsvp-wpm", m.root).textContent = speed; renderWord(); };
+  const onKey = (e) => {
+    if (!document.body.contains(m.root)) { window.removeEventListener("keydown", onKey); return; }
+    if (e.code === "Space") { e.preventDefault(); toggle(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); idx = Math.max(0, idx - 10); renderWord(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); idx = Math.min(words.length - 1, idx + 10); renderWord(); }
+  };
+  window.addEventListener("keydown", onKey);
+  const origClose = m.close;
+  m.close = () => { stop(); window.removeEventListener("keydown", onKey); if (words[idx]) goTo(words[idx].bi, false); origClose(); };
+  renderWord();
+}
+
+// ---------- Log current reading block directly into Reading Sessions ----------
+async function logReadingSession() {
+  const { modal } = await import("../util.js");
+  const it = B.item;
+  const wordsRead = B.cum?.[B.pos] || 0;
+  const pct = B.totalWords ? Math.round((wordsRead / B.totalWords) * 100) : 0;
+  const m = modal({
+    title: "Log to Reading Sessions",
+    body: `<p class="muted" style="margin:0 0 10px">Record this reading block in your <a class="link-btn" href="#sessions">Reading sessions</a> journal.</p>
+      <label class="lbl" for="ls-min">Minutes read</label>
+      <input class="field" id="ls-min" type="number" min="1" max="360" value="25">
+      <label class="lbl" for="ls-mood" style="margin-top:10px">Mood</label>
+      <select class="field" id="ls-mood"><option value="calm">Calm</option><option value="curious">Curious</option><option value="energized">Energized</option><option value="moved">Moved</option><option value="sleepy">Sleepy</option></select>
+      <label class="lbl" for="ls-note" style="margin-top:10px">Note (optional)</label>
+      <textarea class="field" id="ls-note" rows="2" placeholder="Reached ${pct}% in ${esc(it.title)}…"></textarea>`,
+    actions: `<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" type="button" id="ls-save">Save session</button>`,
+  });
+  $("#ls-save", m.root).onclick = () => {
+    const mins = Math.max(1, Number($("#ls-min", m.root).value) || 25);
+    const mood = $("#ls-mood", m.root).value;
+    const note = $("#ls-note", m.root).value.trim() || `Reached ${pct}% (${wordsRead.toLocaleString()} words in).`;
+    const studio = ls.get("readingStudio", {});
+    studio.sessions = Array.isArray(studio.sessions) ? studio.sessions : [];
+    studio.sessions.unshift({ title: it.title, minutes: mins, ended: new Date().toISOString(), mood, note, completed: true });
+    ls.set("readingStudio", studio);
+    m.close();
+    toast(`Logged ${mins} min for “${it.title}”.`, { action: "Sessions", onAction: () => (location.hash = "sessions") });
+  };
+}
+
+// ---------- Copy selected passage (or current paragraph) with book citation ----------
+async function copyQuoteWithCitation() {
+  const sel = window.getSelection()?.toString().trim();
+  const quote = sel || B.blocks?.[B.pos]?.textContent?.trim() || "";
+  if (!quote) return toast("Select a passage or scroll to a paragraph first.");
+  const it = B.item;
+  const pct = B.totalWords ? Math.round(((B.cum?.[B.pos] || 0) / B.totalWords) * 100) : 0;
+  const cite = `“${quote}”\n— ${it.title}${it.author ? `, ${it.author}` : ""} (${pct}%)`;
+  try { await navigator.clipboard.writeText(cite); toast("Quote with citation copied."); } catch { toast("Couldn't copy."); }
 }

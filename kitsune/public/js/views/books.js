@@ -24,15 +24,93 @@ export async function render(view, name, params) {
   if (tab === "poems") return renderPoems(view, params[1] || "");
   if (tab === "free") return renderFree(view, params[1] || "");
   if (tab === "textbooks") return renderTextbooks(view, params[1] || "");
+  if (tab === "libraries") return renderLibraries(view, params[1] || "");
+  if (tab === "wikibooks") return renderWikibooks(view, params[1] || "");
   return renderEbooks(view, params[1] || "");
 }
 
 const head = (tab, title, lede, searchId, placeholder, q = "") => `
   <div class="page-head"><div><p class="eyebrow">Free and public domain</p><h1 class="h1">${title}</h1><p class="lede">${lede}</p></div>
     ${searchId ? `<form class="search" id="${searchId}" role="search">${icon("search")}<input class="field" type="search" placeholder="${esc(placeholder)}" value="${esc(q)}" aria-label="Search"><button class="btn btn-accent">Search</button></form>` : ""}</div>
-  <div class="tabs" role="tablist">${[["free", "Originals & free", "star"], ["ebooks", "Ebooks", "book"], ["standard", "Standard Ebooks", "star"], ["wikisource", "Wikisource", "globe"], ["google", "Google Books", "search"], ["poems", "Poems", "type"], ["textbooks", "Open textbooks", "list"], ["scans", "Scanned books", "pages"], ["audio", "Audiobooks", "headphones"], ["mine", "Your books", "shelf"]].map(([k, l, ic]) =>
+  <div class="tabs" role="tablist">${[["free", "Originals & free", "star"], ["ebooks", "Ebooks", "book"], ["standard", "Standard Ebooks", "star"], ["wikisource", "Wikisource", "globe"], ["wikibooks", "Wikibooks", "book"], ["google", "Google Books", "search"], ["poems", "Poems", "type"], ["textbooks", "Open textbooks", "list"], ["scans", "Scanned books", "pages"], ["libraries", "More libraries", "globe"], ["audio", "Audiobooks", "headphones"], ["mine", "Your books", "shelf"]].map(([k, l, ic]) =>
     `<button role="tab" type="button" data-btab="${k}" aria-selected="${tab === k}">${icon(ic)}${l}</button>`).join("")}</div>`;
 const wireTabs = (view) => $$("[data-btab]", view).forEach((b) => (b.onclick = () => (location.hash = "books/" + b.dataset.btab)));
+
+// A searchable directory of additional catalogs. These sites own their search
+// and lending rules, so each card makes access and availability clear.
+const LIBRARIES = [
+  { name: "Open Library", kind: "Open catalog · public scans and lending", about: "Search millions of library records. Some scans are freely readable; others require a free account or are unavailable.", url: (q) => `https://openlibrary.org/search?q=${encodeURIComponent(q)}` },
+  { name: "Internet Archive", kind: "Digital library · scans and texts", about: "Books, magazines, newspapers, and historical collections. Availability and rights vary by item.", url: (q) => `https://archive.org/search?query=${encodeURIComponent(q)}&and%5Bmediatype%5D%5B%5D=texts` },
+  { name: "HathiTrust Digital Library", kind: "University research library", about: "A large library catalog with full view for many public-domain volumes and limited view for some copyrighted books.", url: (q) => `https://catalog.hathitrust.org/Search/Home?lookfor=${encodeURIComponent(q)}&type=all` },
+  { name: "Biodiversity Heritage Library", kind: "Natural history · open books and journals", about: "Digitized literature on biodiversity, zoology, botany, and the history of natural science.", url: (q) => `https://www.biodiversitylibrary.org/search?searchTerm=${encodeURIComponent(q)}` },
+  { name: "OpenStax", kind: "Free textbooks · current editions", about: "Peer-reviewed textbooks with free online reading and PDF editions across many subjects.", url: (q) => `https://openstax.org/subjects?query=${encodeURIComponent(q)}` },
+  { name: "Directory of Open Access Books", kind: "Peer-reviewed · open access", about: "Discover scholarly books from academic publishers. Full text and reuse terms depend on each title's license.", url: (q) => `https://www.doabooks.org/en/search?query=${encodeURIComponent(q)}` },
+  { name: "Open Textbook Library", kind: "Open textbooks · education", about: "College-level textbooks reviewed by educators and available under open licenses.", url: (q) => `https://open.umn.edu/opentextbooks/textbooks?term=${encodeURIComponent(q)}` },
+  { name: "Wikibooks", kind: "Community-written · open license", about: "Free textbooks, manuals, and instructional books written and maintained by volunteers.", url: (q) => `https://en.wikibooks.org/w/index.php?search=${encodeURIComponent(q)}` },
+  { name: "Gallica · Bibliothèque nationale de France", kind: "French national library · digitized collections", about: "Books, newspapers, manuscripts, maps, and images from France's national library. Search in French or other languages.", url: (q) => `https://gallica.bnf.fr/Search?ArianeWireIndex=index&p=${encodeURIComponent(q)}` },
+  { name: "National Diet Library Digital Collections", kind: "Japan · books and historical documents", about: "Japanese books, periodicals, and historical materials. Viewing restrictions vary by item and location.", url: (q) => `https://dl.ndl.go.jp/search/searchResult?searchWord=${encodeURIComponent(q)}` },
+  { name: "Smithsonian Libraries", kind: "Museums · science and culture", about: "Search digitized books and collection materials from the Smithsonian Libraries and Archives.", url: (q) => `https://library.si.edu/search/collection?query=${encodeURIComponent(q)}` },
+  { name: "Europeana", kind: "European cultural heritage · open items", about: "Search digitized books and texts contributed by European libraries, archives, and museums.", url: (q) => `https://www.europeana.eu/en/search?query=${encodeURIComponent(q)}&media=TEXT` },
+  { name: "Library of Congress", kind: "US national library · digitized books", about: "Explore books, historical documents, newspapers, and other digitized collections.", url: (q) => `https://www.loc.gov/books/?q=${encodeURIComponent(q)}` },
+  { name: "Project Gutenberg Australia", kind: "Public-domain ebooks · Australia", about: "A separate collection of freely available ebooks, including works that may have different copyright status by country.", url: (q) => `https://www.google.com/search?q=${encodeURIComponent(`site:gutenberg.net.au ${q}`)}` },
+  { name: "ManyBooks", kind: "Free and discounted ebooks", about: "Browse classic public-domain ebooks and independently published titles. Check the terms for each edition.", url: (q) => `https://manybooks.net/search-book?search=${encodeURIComponent(q)}` },
+  { name: "LibriVox", kind: "Volunteer-read audiobooks", about: "Public-domain audiobooks recorded by volunteers, often paired with a text edition.", url: (q) => `https://librivox.org/search?title=${encodeURIComponent(q)}` },
+];
+
+function renderLibraries(view, q0) {
+  setCrumbs([["Books", "books"], ["More libraries", ""]]);
+  view.innerHTML = head("libraries", "More libraries", "Browse specialist collections, national libraries, open textbook catalogs, and community book projects. Filter the source directory, then search a collection at its own site.", "ml-form", "Filter by collection, subject or region", q0) + `
+    <div class="toolbar"><span class="muted" style="font-size:13px">${LIBRARIES.length} more catalogs and book sources</span><span class="spacer"></span><button class="btn" type="button" id="ml-clear">Browse all</button></div>
+    <p class="status" id="ml-status"></p><div class="grid" id="ml-out"></div>`;
+  wireTabs(view);
+  const draw = (query = "") => {
+    const q = query.trim();
+    const matches = LIBRARIES.filter((x) => !q || `${x.name} ${x.kind} ${x.about}`.toLowerCase().includes(q.toLowerCase()));
+    $("#ml-status", view).textContent = `${matches.length} sources${q ? ` matching “${q}”` : ""}. Search each collection directly from its card.`;
+    $("#ml-out", view).innerHTML = matches.length ? matches.map((x) => `<article class="card"><span class="ico" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:8px">${icon("book")}</span><span class="card-t">${esc(x.name)}</span><span class="card-m">${esc(x.kind)}</span><p class="sm" style="margin:8px 0 14px">${esc(x.about)}</p><a class="btn btn-sm btn-accent" href="${esc(x.url(q || "books"))}" target="_blank" rel="noopener">Search collection ↗</a></article>`).join("") : emptyState("No source matches that filter.", "Try a subject such as textbooks, natural history, Japan, or open access.");
+  };
+  $("#ml-form", view).onsubmit = (e) => { e.preventDefault(); draw($("#ml-form input", view).value); };
+  $("#ml-clear", view).onclick = () => { $("#ml-form input", view).value = ""; draw(); };
+  draw(q0);
+}
+
+// Wikibooks pages are rendered through the existing cleaned MediaWiki reader.
+const WIKIBOOK_LANGS = { en: "English", fr: "Français", de: "Deutsch", es: "Español", ja: "日本語", pt: "Português", it: "Italiano", zh: "中文", nl: "Nederlands", ru: "Русский", pl: "Polski", sv: "Svenska", da: "Dansk", ko: "한국어" };
+const WIKIBOOK_TOPICS = ["Computer programming", "Mathematics", "Physics", "Chemistry", "Biology", "Cooking", "Language learning", "Chess", "Electronics", "Game creation", "Writing", "Children's books"];
+async function renderWikibooks(view, q0) {
+  setCrumbs([["Books", "books"], ["Wikibooks", ""]]);
+  const lang = ls.get("wikibooksLang", "en");
+  view.innerHTML = head("wikibooks", "Books", "Search free textbooks, manuals, and how-to books maintained by the Wikibooks community. Open pages directly in Kitsune’s book reader.", "wb-form", "Book, subject or author", q0) + `
+    <div class="toolbar"><label for="wb-lang" class="muted">Language</label><select class="field" id="wb-lang" style="width:auto">${Object.entries(WIKIBOOK_LANGS).map(([k, v]) => `<option value="${k}" ${k === lang ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+    <div class="chips" id="wb-topics" style="margin-bottom:16px">${WIKIBOOK_TOPICS.map((t) => `<button class="chip" type="button" data-topic="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <p class="status" id="wb-status"></p><div class="list" id="wb-out"></div>`;
+  wireTabs(view);
+  const run = async (q) => {
+    const st = $("#wb-status", view), out = $("#wb-out", view), code = $("#wb-lang", view).value;
+    if (!q) { st.textContent = "Search by title or topic to find a Wikibook."; out.innerHTML = ""; return; }
+    st.className = "status"; st.textContent = `Searching ${WIKIBOOK_LANGS[code]} Wikibooks…`; out.innerHTML = "";
+    const wiki = { name: `Wikibooks (${WIKIBOOK_LANGS[code]})`, api: `https://${code}.wikibooks.org/w/api.php`, base: `https://${code}.wikibooks.org/wiki/` };
+    try {
+      const { search } = await import("../mediawiki.js");
+      const d = await search(wiki, q);
+      const rows = d.results.filter((x) => !/^(Category|File|Template|Help|Wikibooks):/i.test(x.title)).slice(0, 24);
+      st.textContent = rows.length ? `${rows.length} pages${d.total != null ? ` · ${d.total.toLocaleString()} matches` : ""} · ${wiki.name}` : `No matching pages in ${wiki.name}.`;
+      out.innerHTML = rows.map((x, i) => `<button class="row" type="button" data-wb="${i}" style="grid-template-columns:minmax(0,1fr);text-align:left"><div class="row-main"><strong>${esc(x.title)}</strong><span class="sub">${esc(x.snippet)}</span></div></button>`).join("");
+      out.onclick = async (e) => {
+        const b = e.target.closest("[data-wb]"); if (!b) return;
+        const itemTitle = rows[Number(b.dataset.wb)]?.title; if (!itemTitle) return;
+        const id = `wb-${code}-${encodeURIComponent(itemTitle).replace(/%/g, "_").slice(0, 90)}`;
+        const url = wiki.base + encodeURIComponent(itemTitle.replace(/ /g, "_"));
+        const item = getItem(id) || await saveItem({ id, type: "book", title: itemTitle, author: "", lang: code, source: { kind: "wiki", api: wiki.api, url, page: itemTitle, wiki: wiki.name }, origin: wiki.name, tags: ["textbook"], status: "reading", rating: 0, added: Math.floor(Date.now() / 1000) });
+        openItem(item);
+      };
+    } catch (e) { st.className = "status err"; st.textContent = e.message; }
+  };
+  $("#wb-form", view).onsubmit = (e) => { e.preventDefault(); run($("#wb-form input", view).value.trim()); };
+  $("#wb-lang", view).onchange = (e) => { ls.set("wikibooksLang", e.target.value); run($("#wb-form input", view).value.trim()); };
+  $("#wb-topics", view).onclick = (e) => { const b = e.target.closest("[data-topic]"); if (!b) return; $("#wb-form input", view).value = b.dataset.topic; run(b.dataset.topic); };
+  if (q0) run(q0); else run("");
+}
 
 function bookCard(b, owned) {
   return `<a class="bcard" href="#gutenberg/${b.id}">${coverHtml(b.cover, b.title, { own: owned })}

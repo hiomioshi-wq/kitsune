@@ -33,8 +33,10 @@ function loadScript(src) {
   return new Promise((ok, no) => { if ([...document.scripts].some((s) => s.src === src)) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Couldn't load " + new URL(src).host)); document.head.append(s); });
 }
 
-async function viaPollinations(messages, { onToken, onStatus, signal, model }) {
-  const r = await fetch("https://text.pollinations.ai/openai", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: model || "openai", messages, stream: true, private: true, referrer: "kitsune-reader" }) });
+async function viaPollinations(messages, { onToken, onReasoning, onStatus, signal, model, temperature }) {
+  const body = { model: model || "openai", messages, stream: true, private: true, referrer: "kitsune-reader" };
+  if (typeof temperature === "number") body.temperature = temperature;
+  const r = await fetch("https://text.pollinations.ai/openai", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error(r.status === 429 ? "Pollinations is busy. Wait a moment and try again." : `Pollinations answered ${r.status}.`);
   if (!/event-stream/.test(r.headers.get("content-type") || "")) { const j = await r.json(); const t = j.choices?.[0]?.message?.content || ""; onToken(t); return t; }
   const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "", full = "", thinking = false;
@@ -45,7 +47,15 @@ async function viaPollinations(messages, { onToken, onStatus, signal, model }) {
       const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
       if (!line.startsWith("data:")) continue;
       const data = line.slice(5).trim(); if (data === "[DONE]") return full;
-      try { const d = JSON.parse(data).choices?.[0]?.delta || {}; if (d.reasoning && !thinking && !full) { thinking = true; onStatus("Thinking…"); } if (d.content) { if (thinking) { thinking = false; onStatus(""); } full += d.content; onToken(d.content); } } catch {}
+      try {
+        const d = JSON.parse(data).choices?.[0]?.delta || {};
+        const rsn = d.reasoning ?? d.reasoning_content ?? "";
+        if (rsn) {
+          if (!thinking && !full) { thinking = true; onStatus("Thinking…"); }
+          onReasoning?.(rsn);
+        }
+        if (d.content) { if (thinking) { thinking = false; onStatus(""); } full += d.content; onToken(d.content); }
+      } catch {}
     }
   }
   return full;
@@ -78,7 +88,7 @@ async function defaultWebgpuModel() {
   for (const base of ["Qwen2.5-1.5B-Instruct", "Llama-3.2-1B-Instruct", "Qwen2.5-0.5B-Instruct", "gemma-2-2b-it"]) { const id = `${base}-${f16 ? "q4f16_1" : "q4f32_1"}-MLC`; if (ids.has(id)) return id; }
   return list[0]?.id;
 }
-async function viaWebgpu(messages, { onToken, onStatus, signal, model }) {
+async function viaWebgpu(messages, { onToken, onStatus, signal, model, temperature }) {
   if (!navigator.gpu) throw new Error("This browser doesn't have WebGPU. Try Chrome or Edge, or pick another engine.");
   onStatus("Loading WebLLM…");
   const lib = await webllm(), id = model || (await defaultWebgpuModel());
@@ -89,7 +99,7 @@ async function viaWebgpu(messages, { onToken, onStatus, signal, model }) {
     W.id = id;
   }
   onStatus("");
-  const chunks = await W.engine.chat.completions.create({ messages, stream: true, temperature: 0.6 });
+  const chunks = await W.engine.chat.completions.create({ messages, stream: true, temperature: typeof temperature === "number" ? temperature : 0.6 });
   let full = "";
   for await (const c of chunks) { if (signal?.aborted) { try { W.engine.interruptGenerate(); } catch {} break; } const t = c.choices?.[0]?.delta?.content || ""; if (t) { full += t; onToken(t); } }
   return full;
@@ -107,10 +117,10 @@ async function viaBuiltin(messages, { onToken, onStatus, signal }) {
 
 const RUN = { pollinations: viaPollinations, puter: viaPuter, webgpu: viaWebgpu, builtin: viaBuiltin };
 // chat(messages) → the whole answer; tokens stream to onToken as they arrive.
-export async function chat(messages, { onToken = () => {}, onStatus = () => {}, signal, provider } = {}) {
+export async function chat(messages, { onToken = () => {}, onReasoning = () => {}, onStatus = () => {}, signal, provider, temperature } = {}) {
   const c = cfg(), p = provider || c.provider;
   if (!RUN[p]) throw new Error("Pick an AI engine first.");
-  return RUN[p](messages, { onToken, onStatus, signal, model: c.models?.[p] || "" });
+  return RUN[p](messages, { onToken, onReasoning, onStatus, signal, model: c.models?.[p] || "", temperature });
 }
 
 // ---------- pictures (Pollinations) ----------
@@ -152,21 +162,62 @@ export async function modelPicker(anchorRoot) {
   return sel;
 }
 
-// ---------- a tiny, safe markdown renderer for answers ----------
+// ---------- a safe, rich markdown renderer for answers ----------
 export function md(text) {
-  const blocks = String(text).split(/```/);
+  const inline = (s) => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/~~([^~]+)~~/g, "<del>$1</del>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
+
+  const blocks = String(text ?? "").split(/```/);
   return blocks.map((b, i) => {
-    if (i % 2) return `<pre class="ai-code"><code>${esc(b.replace(/^[\w-]*\n/, ""))}</code></pre>`;
-    const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
-    const out = []; let list = null;
-    for (const raw of b.split("\n")) {
-      const line = raw.trimEnd(), li = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/), h = line.match(/^(#{1,4})\s+(.*)/);
-      if (li) { if (!list) { list = /^\s*\d/.test(line) ? "ol" : "ul"; out.push(`<${list}>`); } out.push(`<li>${inline(li[1])}</li>`); continue; }
-      if (list) { out.push(`</${list}>`); list = null; }
-      if (h) out.push(`<h4>${inline(h[2])}</h4>`); else if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+    if (i % 2) {
+      const m = b.match(/^([\w.+#-]*)\r?\n([\s\S]*)$/);
+      const lang = (m?.[1] || "").trim();
+      const code = (m ? m[2] : b).replace(/\n$/, "");
+      return `<div class="ai-code-wrap"><div class="ai-code-head"><span>${esc(lang || "code")}</span><button type="button" class="ai-code-copy" data-copy-code aria-label="Copy code">Copy</button></div><pre class="ai-code"><code>${esc(code)}</code></pre></div>`;
     }
-    if (list) out.push(`</${list}>`);
+    const lines = b.split("\n"), out = [];
+    let list = null, quote = [], table = [];
+    const flushList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+    const flushQuote = () => { if (quote.length) { out.push(`<blockquote>${quote.map((l) => `<p>${inline(l)}</p>`).join("")}</blockquote>`); quote = []; } };
+    const flushTable = () => {
+      if (!table.length) return;
+      const rows = table.map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      const isSep = rows.length > 1 && rows[1].every((c) => /^:?-{2,}:?$/.test(c));
+      if (isSep) {
+        const head = `<thead><tr>${rows[0].map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead>`;
+        const body = rows.slice(2).map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("");
+        out.push(`<div class="ai-table-wrap"><table>${head}${body ? `<tbody>${body}</tbody>` : ""}</table></div>`);
+      } else {
+        table.forEach((r) => out.push(`<p>${inline(r)}</p>`));
+      }
+      table = [];
+    };
+
+    for (const raw of lines) {
+      const line = raw.trimEnd(), t = line.trim();
+      if (/^\|.+\|$/.test(t)) { flushList(); flushQuote(); table.push(t); continue; }
+      flushTable();
+      if (/^[-*_]{3,}$/.test(t)) { flushList(); flushQuote(); out.push("<hr>"); continue; }
+      const bq = line.match(/^\s*>\s?(.*)/);
+      if (bq) { flushList(); quote.push(bq[1]); continue; }
+      flushQuote();
+      const li = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+      if (li) {
+        const tag = /^\s*\d/.test(line) ? "ol" : "ul";
+        if (list !== tag) { flushList(); list = tag; out.push(`<${list}>`); }
+        out.push(`<li>${inline(li[1])}</li>`);
+        continue;
+      }
+      flushList();
+      const h = line.match(/^(#{1,4})\s+(.*)/);
+      if (h) { const lvl = Math.min(4, h[1].length + 1); out.push(`<h${lvl}>${inline(h[2])}</h${lvl}>`); }
+      else if (t) out.push(`<p>${inline(line)}</p>`);
+    }
+    flushTable(); flushQuote(); flushList();
     return out.join("");
   }).join("");
 }
@@ -194,10 +245,14 @@ export async function askPanel({ title = "Ask AI", system = "", prompt = "", con
     ctl = null; $("#ai-send", m.root).textContent = "Ask";
     bot.insertAdjacentHTML("beforeend", text ? `<button type="button" class="btn btn-sm ai-copy">Copy</button>` : "");
   };
-  m.root.addEventListener("click", (e) => { const c = e.target.closest(".ai-copy"); if (c) navigator.clipboard?.writeText(c.parentElement.querySelector(".ai-text").innerText).then(() => toast("Copied.")); });
+  m.root.addEventListener("click", (e) => {
+    const cc = e.target.closest("[data-copy-code]");
+    if (cc) { const code = cc.closest(".ai-code-wrap")?.querySelector("code")?.innerText || ""; navigator.clipboard?.writeText(code).then(() => { cc.textContent = "Copied"; setTimeout(() => { cc.textContent = "Copy"; }, 1400); }); return; }
+    const c = e.target.closest(".ai-copy"); if (c) navigator.clipboard?.writeText(c.parentElement.querySelector(".ai-text").innerText).then(() => toast("Copied."));
+  });
   $("#ai-eng", m.root).onclick = async () => { await setup(); $(".ai-foot span", m.root).textContent = engineName(); };
   $("#ai-f", m.root).onsubmit = (e) => { e.preventDefault(); if (ctl) return ctl.abort(); const q = $("#ai-q", m.root).value.trim(); if (!q) return; $("#ai-q", m.root).value = ""; send(q); };
-  $("#ai-q", m.root).addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#ai-f", m.root).requestSubmit(); } });
+  $("#ai-q", m.root).addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (e.isComposing || e.keyCode === 229) return; $("#ai-f", m.root).requestSubmit(); } });
   if (prompt) send(prompt); else $("#ai-q", m.root).focus();
 }
 

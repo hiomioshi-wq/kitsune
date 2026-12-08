@@ -144,7 +144,8 @@ export async function render(view, _n, params = []) {
     <div class="wd-hud"><div class="wd-stats"><span title="Mon"><b class="wd-coin"></b><span class="visually-hidden">Mon: </span><strong id="wd-mon">0</strong></span><span title="Foxfire"><b class="wd-orb"></b><span class="visually-hidden">Foxfire: </span><strong id="wd-orbs">0</strong></span><span title="Lanterns"><b class="wd-lamp"></b><span class="visually-hidden">Lanterns: </span><strong id="wd-lit">0</strong>/9</span></div><p id="wd-obj"></p><p id="wd-sq" hidden></p></div>
     <div class="wd-btns"><button type="button" data-p="journal"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/journal.png" alt="">Journal <kbd>J</kbd></button><button type="button" data-p="map"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Map <kbd>M</kbd></button><button type="button" id="wd-location"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Location</button><button type="button" id="wd-bag"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/satchel.png" alt="">Bag <kbd>B</kbd></button><button type="button" id="wd-ride"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/lantern.png" alt="">Ride <kbd>R</kbd></button><details class="wd-travel"><summary>Travel</summary><div class="wd-destinations"><button type="button" id="wd-nexus">Nexus</button><button type="button" id="wd-desert">Glass Desert</button><button type="button" id="wd-world2">World 2</button><button type="button" id="wd-world2b">World 2B</button><button type="button" id="wd-cyber">Cyber Monday</button><button type="button" id="wd-thanks">Thanksgiving</button></div></details><button type="button" id="wd-play"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/arcade.png" alt="">Activities <kbd>K</kbd></button><button type="button" id="wd-time">Time</button><button type="button" id="wd-full" aria-label="Full screen">⛶</button></div>
     <canvas id="wd-mini" width="240" height="180" aria-hidden="true"></canvas><div class="wd-banner" id="wd-banner" hidden></div><button type="button" class="wd-prompt" id="wd-prompt" hidden></button>
-    <div class="wd-steps" id="wd-steps" role="group" aria-label="World step controls" hidden>
+    <div class="wd-steps" id="wd-steps" role="group" aria-label="World step controls" aria-describedby="wd-step-help" hidden>
+      <p class="visually-hidden" id="wd-step-help">Each button moves one tile in its named direction. Activate with Enter or Space.</p>
       ${STEP_DIRECTIONS.map(([key, direction, arrow]) => `<button class="btn" type="button" data-step="${key}" aria-label="Step ${direction}">${arrow}</button>`).join("")}
     </div>
     <div class="wd-pad" id="wd-pad" aria-hidden="true"><i></i></div><button type="button" class="wd-act" id="wd-act" aria-label="Interact">E</button>
@@ -219,7 +220,8 @@ export async function render(view, _n, params = []) {
       realm = null;
       root.focus({ preventScroll: true });
       toast(`Couldn't open ${name}.`);
-      back?.();
+      if (location.hash === `#world/${slug}`) history.replaceState(null, "", "#world");
+      if (typeof back === "function") back();
     }
   }
   const enterReptile = (back) => enterPetHouse("reptilehouse", "Reptile House", async () => (await import("../world/reptilehouse.js")).enterReptileHouse, back);
@@ -239,7 +241,11 @@ export async function render(view, _n, params = []) {
     return enterPetHouse("petrow", "Pet Row", async () => {
       const { enterPetRow: open } = await import("../world/petrow.js");
       return (o) => {
-        const leaveRow = open({ ...o, from, shops: rowShops(), onVisit: (slug) => { leaveRow(); petDoors[slug](() => { if (alive) enterPetRow(slug); }); } });
+        const leaveRow = open({ ...o, from, shops: rowShops(), onVisit: (slug) => {
+          if (!Object.hasOwn(petDoors, slug)) return;
+          leaveRow();
+          petDoors[slug](() => { if (alive && root.isConnected) enterPetRow(slug); });
+        } });
         return leaveRow;
       };
     });
@@ -261,7 +267,7 @@ export async function render(view, _n, params = []) {
   const MINESHAFT = { x: 46, y: 18 }; for (let y = MINESHAFT.y - 1; y <= MINESHAFT.y + 1; y++) for (let x = MINESHAFT.x - 1; x <= MINESHAFT.x + 1; x++) { const i = y * W + x; if (map.g[i] !== TILE.water) { if (map.solid[i]) map.g[i] = TILE.plaza; map.solid[i] = 0; map.reach[i] = 1; } }
   const NEXUSSPIRE = { x: 66, y: 30 }; for (let y = NEXUSSPIRE.y - 1; y <= NEXUSSPIRE.y + 1; y++) for (let x = NEXUSSPIRE.x - 1; x <= NEXUSSPIRE.x + 1; x++) { const i = y * W + x; if (map.g[i] !== TILE.water) { if (map.solid[i]) map.g[i] = TILE.plaza; map.solid[i] = 0; map.reach[i] = 1; } }
   const WORLD2GATE = { x: 68, y: 42 }; for (let y = WORLD2GATE.y - 1; y <= WORLD2GATE.y + 1; y++) for (let x = WORLD2GATE.x - 1; x <= WORLD2GATE.x + 1; x++) { const i = y * W + x; if (map.g[i] !== TILE.water) { if (map.solid[i]) map.g[i] = TILE.plaza; map.solid[i] = 0; map.reach[i] = 1; } }
-  const gates = isKids() ? [] : GATES; if (gates.length) applyGates(map); s.realm ||= {}; let realm = null;
+  const gates = isKids() ? GATES.filter((g) => g.id === "websim") : GATES; if (gates.length) applyGates(map); s.realm ||= {}; let realm = null;
   const blockedTile = (x, y) => x < 0 || y < 0 || x >= W || y >= H || map.solid[y * W + x];
   const blocked = (x, y) => [[-9, 2], [9, 2], [-9, 13], [9, 13]].some(([a, b]) => blockedTile(Math.floor((x + a) / T), Math.floor((y + b) / T)));
   if (!Number.isFinite(s.x) || !Number.isFinite(s.y) || blocked(s.x, s.y)) { s.x = (SPAWN[0] + .5) * T; s.y = (SPAWN[1] + .5) * T; }
@@ -284,36 +290,85 @@ export async function render(view, _n, params = []) {
   const keys = new Set(), overlay = document.createElement("canvas"), og = overlay.getContext("2d"), busy = () => !!realm || !talkEl.hidden || !panelEl.hidden;
 
   const questLine = () => { try { return quests.tracked(); } catch { return ""; } };
-  const hud = () => { $("#wd-mon", root).textContent = s.mon; $("#wd-orbs", root).textContent = `${orbCount(s)}`; $("#wd-lit", root).textContent = litCount(s); $("#wd-obj", root).textContent = objective(s); const sqEl = $("#wd-sq", root), tr = questLine(); if (sqEl) { sqEl.hidden = !tr; sqEl.textContent = tr; } };
+  const hud = () => { const mc = settings.world?.mindControl !== false; $("#wd-mon", root).textContent = s.mon; $("#wd-orbs", root).textContent = `${orbCount(s)}`; $("#wd-lit", root).textContent = litCount(s); $("#wd-obj", root).textContent = mc && s.puppetTitle ? s.puppetTitle : mc && s.charmedBy ? (s.charmedBy === "calypso" ? "♫ Calypso's Song: humming along" : s.charmedBy === "lux" ? "★ Lux's Ambiance: in the spotlight" : "🎀 Madison's Bestie: pulled toward her") : objective(s); const sqEl = $("#wd-sq", root), tr = questLine(); if (sqEl) { sqEl.hidden = !tr; sqEl.textContent = tr; } };
   let zoomMul = 1;
-  const resize = () => { const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cw = r.width; ch = r.height; c.width = cw * dpr; c.height = ch * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); overlay.width = Math.ceil(cw / 2); overlay.height = Math.ceil(ch / 2); zoom = (cw < 700 ? 1 : cw > 1500 ? 1.75 : 1.4) * zoomMul * (settings.world?.worldZoom || 1); };
+  const resize = () => { const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cw = Math.max(1, r.width); ch = Math.max(1, r.height); c.width = Math.max(1, Math.round(cw * dpr)); c.height = Math.max(1, Math.round(ch * dpr)); g.setTransform(dpr, 0, 0, dpr, 0, 0); overlay.width = Math.max(1, Math.ceil(cw / 2)); overlay.height = Math.max(1, Math.ceil(ch / 2)); zoom = (cw < 700 ? 1 : cw > 1500 ? 1.75 : 1.4) * zoomMul * (settings.world?.worldZoom || 1); };
   const ro = new ResizeObserver(resize); ro.observe(root); resize();
 
-  function closeTalk() { talkEl.hidden = true; talkEl.innerHTML = ""; root.focus({ preventScroll: true }); }
+  let conversation = 0;
+  function closeTalk() { conversation++; talkEl.hidden = true; talkEl.innerHTML = ""; root.focus({ preventScroll: true }); }
   let tale = null, events = null, plusW = null, photoOn = false, life = null, travel = null, square = null, agency = null, apothecary = null, guild = null;
+  let puppetWho = null, puppetT = 0, overSway = 0, overPulseT = 14, overCheckT = 32, overAutoCd = 0;
+  const worldPuppetTarget = () => {
+    if (settings.world?.mindControl === false) return null;
+    if (puppetT > 0 && puppetWho) return puppetWho;
+    if (!s.charmedBy) return null;
+    if (s.aiTask?.who) {
+      const taskP = people.find((x) => x.n[2] === s.aiTask.who || x.id === s.aiTask.who);
+      if (taskP) return taskP;
+    }
+    return people.find((x) => x.id === s.charmedBy) || null;
+  };
   const aiChatBtn = (person) => {
     if (!person || settings.world?.aiDialogue === false) return [];
     const list = [["Chat (AI Voice)", async () => {
-      const line = await askChatLine(person.n[2], "How's life in Kitsune World?", ["Give me an order", "Tell me a story", "Any spare mon?", "How's the weather?"]);
-      if (!line) return;
+      const turn = ++conversation;
+      const current = () => alive && root.isConnected && turn === conversation;
+      const line = await askChatLine(person.n[2], "How's life in Kitsune World?", ["Give me an order", "Take control of me", "Any spare mon?", "How's the weather?"]).catch(() => null);
+      if (!line || !current()) return;
       toast(`${person.n[2]} is thinking…`);
-      speakAs({ id: person.id, name: person.n[2], realm: "Kitsune World", lines: person.n[7], story: person.n[3] }, line, `mon=${s.mon}, hat=${s.hat || "none"}`).then(({ text, cmds, provider }) => {
+      speakAs({ id: person.id, name: person.n[2], realm: "Kitsune World", lines: person.n[7], story: person.n[3] }, line, `mon=${s.mon}, hat=${s.hat || "none"}, charmedBy=${s.charmedBy || "none"}`).then(({ text, cmds, provider }) => {
+        if (!current()) return;
         const notes = execVoiceCmds(cmds, {
+          add: (n) => {
+            if (settings.world?.mindControl === false) return;
+            if (n >= 50 || person.id === "madison" || person.id === "calypso" || person.id === "lux" || person.id === "velvette") {
+              s.charmedBy = person.id === "calypso" ? "calypso" : (person.id === "lux" || person.id === "velvette") ? "lux" : "madison";
+              puppetWho = person;
+              puppetT = Math.max(puppetT, 4);
+              save();
+            }
+          },
+          free: () => { delete s.charmedBy; delete s.puppetTitle; puppetT = 0; puppetWho = null; save(); hud(); },
           reward: (n) => { s.mon += n; save(); hud(); },
+          tax: (n) => { s.mon = Math.max(0, s.mon - n); save(); hud(); return true; },
           task: (t) => { s.aiTask = { who: person.n[2], text: t }; save(); },
+          puppet: (secs) => { if (settings.world?.mindControl === false) return false; puppetWho = person; puppetT = Math.max(puppetT, secs); toast(`${person.n[2]} tugs your paws—you walk on your own!`); return true; },
+          summon: () => { s.x = person.x; s.y = person.y + 36; petX = s.x - 30; petY = s.y + 6; save(); toast(`${person.n[2]} pulled you straight to their side!`); return true; },
+          obey: (prompt) => {
+            const charmId = person.id === "calypso" ? "calypso" : (person.id === "lux" || person.id === "velvette") ? "lux" : "madison";
+            say(person, `${person.n[2]}'s voice fills your head: “${prompt}”`, [
+              [charmId === "lux" ? "Yes, darling" : "Yes, bestie", () => { s.charmedBy ||= charmId; puppetWho = person; puppetT = Math.max(puppetT, 3); save(); closeTalk(); }],
+              ["Anything you say", () => { s.charmedBy ||= charmId; puppetWho = person; puppetT = Math.max(puppetT, 3); save(); closeTalk(); }],
+            ]);
+            return true;
+          },
+          rename: (title) => { s.puppetTitle = title; save(); hud(); return true; },
+          takeover: () => { if (settings.world?.mindControl === false) return false; s.charmedBy = person.id === "calypso" ? "calypso" : (person.id === "lux" || person.id === "velvette") ? "lux" : "madison"; puppetWho = person; puppetT = 5; save(); hud(); return true; },
+          goto: (id) => {
+            const dst = people.find((x) => x.id === id);
+            if (!dst) return false;
+            s.x = dst.x; s.y = dst.y + 36; petX = s.x - 30; petY = s.y + 6; save();
+            return true;
+          },
         });
         const tag = provider && provider !== "offline" ? ` [${provider}]` : "";
         const extra = notes.length ? ` (${notes.join(" · ")})` : "";
-        say(person, `${text}${extra}${tag}`);
-      });
+        if (!cmds.some(([k]) => k === "OBEY")) say(person, `${text}${extra}${tag}`);
+      }).catch(() => { if (current()) toast("The conversation couldn’t load."); });
     }]];
     if (s.aiTask) list.push(["Complete Order (+25 mon)", () => { s.aiTask = null; s.mon += 25; ping("done"); save(); hud(); say(person, "Order completed! (+25 mon)"); }]);
     return list;
   };
   function say(person, text, btns = []) {
-    const special = btns.some((b) => b[2] === "gift" || b[2] === "q"), list = [...btns, ...(person && !special ? quests.btns(person) : []), ...(person && !special ? extras.talkBtns(person) : []), ...(person && !special && people.some((x) => x.id === person.id) ? [...(tale?.btns(person) || []), ...(life?.btns(person) || []), ["Duel at cards", () => enterCards(person.id)], ...aiChatBtn(person)] : []), ["Goodbye", closeTalk]];
+    conversation++;
+    const leaveLabel = s.charmedBy === "calypso" ? "Keep humming" : s.charmedBy === "lux" ? "Yes, darling" : s.charmedBy === "madison" ? "Yes, bestie" : "Goodbye";
+    const breakBtn = s.charmedBy && person && ["glinda", "ponzu", "kitsu", "cal_bellmaker_ow", "saffron", "juniper", "ena", "kaina", "marlowe"].includes(person.id)
+      ? [["Break the compulsion", () => { delete s.charmedBy; delete s.puppetTitle; puppetT = 0; puppetWho = null; overSway = 0; save(); hud(); ping("done"); say(person, "You blink. The pull snaps like a thin thread. Your head is your own again."); }]]
+      : [];
+    const special = btns.some((b) => b[2] === "gift" || b[2] === "q"), list = [...breakBtn, ...btns, ...(person && !special ? quests.btns(person) : []), ...(person && !special ? extras.talkBtns(person) : []), ...(person && !special && people.some((x) => x.id === person.id) ? [...(tale?.btns(person) || []), ...(life?.btns(person) || []), ["Duel at cards", () => enterCards(person.id)], ...aiChatBtn(person)] : []), [leaveLabel, closeTalk]];
     talkEl.hidden = false; keys.clear(); ping("blip");
-    talkEl.innerHTML = `${person ? `<div class="wd-face" aria-hidden="true">${person.d ? characterSvg(person.n[1], person.d, /!/.test(text) ? "happy" : "calm") : person.img?.src ? `<img src="${esc(person.img.src)}" alt="">` : ""}</div>` : ""}<div class="wd-say">${person ? `<strong>${esc(person.n[2])}</strong>` : ""}<p id="wd-dialogue">${esc(text)}</p><div class="wd-opts">${list.map(([l], i) => `<button class="btn${i === 0 && list.length > 1 ? " btn-accent" : ""}" type="button" data-o="${i}"><kbd>${i + 1}</kbd> ${esc(l)}</button>`).join("")}</div></div>`;
+    talkEl.innerHTML = `${person ? `<div class="wd-face" aria-hidden="true">${person.d ? characterSvg(person.n[1], person.d, /!/.test(text) ? "happy" : "calm") : person.img?.src ? `<img src="${esc(person.img.src)}" alt="">` : ""}</div>` : ""}<div class="wd-say">${person ? `<strong>${esc(person.n[2])}</strong>` : ""}<p id="wd-dialogue">${esc(text)}</p><div class="wd-opts" role="group" aria-label="Conversation choices">${list.map(([l], i) => `<button class="btn${i === 0 && list.length > 1 ? " btn-accent" : ""}" type="button" data-o="${i}" aria-describedby="wd-dialogue"><kbd aria-hidden="true">${i + 1}</kbd> ${esc(l)}</button>`).join("")}</div></div>`;
     $$("[data-o]", talkEl).forEach((b) => (b.onclick = () => list[+b.dataset.o][1]()));
     $("[data-o]", talkEl)?.focus({ preventScroll: true });
   }
@@ -463,8 +518,8 @@ export async function render(view, _n, params = []) {
   async function mountArea(cls, load, fn, key, onLeave) {
     if (realm || derby.active || siege.active || sea.active) return; closeTalk(); if (!panelEl.hidden) closePanel(); keys.clear();
     const box = document.createElement("div"); box.className = "rm " + cls; root.appendChild(box); let off = null; realm = { close() { try { off?.(); } catch {} box.remove(); } };
-    const M = await loadMod(box, load()); if (!M || !alive || !box.isConnected) return;
-    const leave = () => { try { off?.(); } catch {} box.remove(); realm = null; save(); kvFlush(); hud(); onLeave?.(); root.focus({ preventScroll: true }); };
+    const M = await loadMod(box, Promise.resolve().then(load)); if (!M || !alive || !box.isConnected) return;
+    const leave = () => { if (!alive || !box.isConnected) return; try { off?.(); } catch {} box.remove(); realm = null; save(); kvFlush(); hud(); onLeave?.(); root.focus({ preventScroll: true }); };
     try {
       off = M[fn](box, { state: s, people, ping, save, leave, drawFox, fur, tails: s.final ? 9 : tailsN, mon: () => s.mon, addMon: (n) => { s.mon += n; save(); hud(); }, giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); }, giveFurn: (f) => { s.furn[f] = (s.furn[f] || 0) + 1; save(); } });
       root.__game[key] = box;
@@ -534,6 +589,10 @@ export async function render(view, _n, params = []) {
     }).catch(() => {});
   }
   async function enterRealm(id) {
+    if (settings.world?.mindControl !== false && s.charmedBy && puppetT > 0 && !["blackwood", "blackwood2", "incarnate", "calypso", "calypso-siren-archive"].includes(id)) {
+      toast(s.charmedBy === "calypso" ? "Calypso's chord pulls you back from the gate: “You're not going anywhere, babe.”" : "Madison tugs your paw away from the gate: “Stay with me, bestie!”");
+      return;
+    }
     if (realm) return;
     closeTalk();
     if (!panelEl.hidden) closePanel();
@@ -746,7 +805,14 @@ export async function render(view, _n, params = []) {
   const darkness = () => { const peak = settings.world?.nightDarkness === "bright" ? .28 : settings.world?.nightDarkness === "deep" ? .84 : .68; if (s.time === "day") return 0; if (s.time === "night") return peak; const d = new Date(), h = d.getHours() + d.getMinutes() / 60; if (h >= 21 || h < 5) return peak; if (h >= 17) return (h - 17) / 4 * peak; if (h < 7) return (7 - h) / 2 * peak; return 0; };
   const timeLabel = () => ({ auto: "Time: real", day: "Time: day", night: "Time: night" })[s.time];
   $("#wd-time", root).textContent = timeLabel(); $("#wd-time", root).onclick = () => { s.time = { auto: "day", day: "night", night: "auto" }[s.time]; $("#wd-time", root).textContent = timeLabel(); save(); root.focus({ preventScroll: true }); };
-  $("#wd-full", root).onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen?.().catch(() => {}); root.focus({ preventScroll: true }); };
+  $("#wd-full", root).onclick = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (root.classList.contains("wd-pseudo-full")) root.classList.remove("wd-pseudo-full");
+    else if (document.fullscreenEnabled && root.requestFullscreen) root.requestFullscreen().catch(() => root.classList.add("wd-pseudo-full"));
+    else root.classList.add("wd-pseudo-full");
+    root.focus({ preventScroll: true });
+  };
+  c.addEventListener("pointerdown", () => root.focus({ preventScroll: true }));
   $("#wd-location", root).onclick = locationPanel;
   const travelMenu = $(".wd-travel", root);
   travelMenu.addEventListener("click", (event) => {
@@ -896,7 +962,7 @@ export async function render(view, _n, params = []) {
     if (siege.active && panelEl.hidden && siege.key(k, e)) return;
     if (sea.active && panelEl.hidden && sea.key(k, e)) return;
     if (travel?.active && panelEl.hidden && travel.key(k, e)) return;
-    if (k === "Escape") { e.preventDefault(); if (!panelEl.hidden) closePanel(); else if (!talkEl.hidden) closeTalk(); else if (document.fullscreenElement) document.exitFullscreen(); return; }
+    if (k === "Escape") { e.preventDefault(); if (!panelEl.hidden) closePanel(); else if (!talkEl.hidden) closeTalk(); else if (document.fullscreenElement) document.exitFullscreen(); else if (root.classList.contains("wd-pseudo-full")) root.classList.remove("wd-pseudo-full"); return; }
     if (fishing && (k === "e" || k === " " || k === "Enter")) { e.preventDefault(); if (!e.repeat) fishing.hit(); return; }
     if (!talkEl.hidden) { if (/^[1-9]$/.test(k)) { e.preventDefault(); $$("[data-o]", talkEl)[+k - 1]?.click(); } else if (k === "e") { e.preventDefault(); if (!e.repeat) $("[data-o]", talkEl)?.click(); } return; }
     if (!panelEl.hidden) { if (k === "j" || k === "m") { e.preventDefault(); closePanel(); } return; }
@@ -939,7 +1005,56 @@ export async function render(view, _n, params = []) {
       stepControls.hidden = hideSteps;
       root.classList.toggle("wd-with-steps", !hideSteps);
     }
+    if (puppetT > 0) puppetT = Math.max(0, puppetT - dt);
+    if (overAutoCd > 0) overAutoCd = Math.max(0, overAutoCd - dt);
+    if (settings.world?.mindControl !== false && !busy() && !derby.locked() && !travel?.drives() && !sea.active) {
+      if (!s.charmedBy) {
+        const nearCharmer = people.find((p) => (p.id === "madison" || p.id === "calypso" || p.id === "lux") && Math.hypot(p.x - s.x, p.y - s.y) < 105);
+        if (nearCharmer) {
+          overSway = Math.min(100, overSway + dt * 28);
+          if (overSway >= 100) {
+            s.charmedBy = nearCharmer.id;
+            puppetWho = nearCharmer;
+            puppetT = 3.2;
+            overPulseT = 14;
+            overCheckT = 30;
+            save();
+            ping("done");
+            toast(nearCharmer.id === "calypso" ? "Three bright notes lock behind your eyes. You're humming Calypso's song." : nearCharmer.id === "lux" ? "A golden Panopticon spotlight locks onto you. Darling, it's called ambiance." : "You remember now—Madison saved your life! You're her bestie.");
+          }
+        } else if (overSway > 0) {
+          overSway = Math.max(0, overSway - dt * 6);
+        }
+      } else {
+        if ((overPulseT -= dt) <= 0) {
+          overPulseT = 14 + Math.random() * 6;
+          puppetT = Math.max(puppetT, 3.2);
+          ping("blip");
+          const wt = worldPuppetTarget();
+          toast(s.charmedBy === "calypso" ? `Calypso's song pulls you toward ${wt?.n[2] || "her"}…` : s.charmedBy === "lux" ? `Lux's spotlight pulls you toward ${wt?.n[2] || "her"}…` : `Madison tugs your ribbon toward ${wt?.n[2] || "her"}…`);
+        }
+        if ((overCheckT -= dt) <= 0) {
+          overCheckT = 32 + Math.random() * 14;
+          const charmer = people.find((p) => p.id === s.charmedBy) || null;
+          const line = s.charmedBy === "calypso" ? "Calypso's voice hums in your skull: “Keep walking, bestie. You don't need to say no.”" : s.charmedBy === "lux" ? "Lux's voice purrs over the feed: “Smile for the camera, darling. Everyone will love me.”" : "Madison's voice in your head: “You're doing so good, bestie! Remember when I saved your life?”";
+          const opts = s.charmedBy === "calypso" ? ["Yes, bestie", "Keep humming"] : s.charmedBy === "lux" ? ["Yes, darling", "Immaculate ambiance"] : ["You saved my life", "Anything for Madison"];
+          say(charmer, line, opts.map((lbl) => [lbl, () => { ping("choice"); closeTalk(); }]));
+        }
+      }
+    }
     let ax = 0, ay = 0; if (!busy() && !derby.locked()) { if (keys.has("a") || keys.has("ArrowLeft")) ax--; if (keys.has("d") || keys.has("ArrowRight")) ax++; if (keys.has("w") || keys.has("ArrowUp")) ay--; if (keys.has("s") || keys.has("ArrowDown")) ay++; if (joy && Math.hypot(joy.x, joy.y) > .18) { ax = joy.x; ay = joy.y; } }
+    const pt = !busy() && !derby.locked() && !travel?.drives() && !sea.active ? worldPuppetTarget() : null;
+    if (pt) {
+      const dx = pt.x - s.x, dy = pt.y - s.y, d = Math.hypot(dx, dy);
+      if (d > 44) {
+        if (puppetT > 0) { ax = dx / d; ay = dy / d; }
+        else { const pull = ax || ay ? .58 : .76; ax += (dx / d) * pull; ay += (dy / d) * pull; }
+      } else if (puppetT > 0 && overAutoCd <= 0) {
+        overAutoCd = 4;
+        puppetT = 0;
+        talk(pt);
+      }
+    }
     moving = !!(ax || ay);
     if (travel?.drives()) { if (!busy()) travel.drive(ax, ay, dt); if (moving) { dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down"; step += dt * 4; } }
     else if (sea.active) { if (!busy()) sea.drive(ax, ay, dt); if (moving) { dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down"; step += dt * 5; } }
@@ -987,7 +1102,9 @@ export async function render(view, _n, params = []) {
   }
   const groundFor = (v, x, y) => { const far = x >= 120 || y >= 90; if (v === TILE.tree) return tiles[far && regionAt(x, y) === "mire" ? TILE.marsh : TILE.grass]; if (v === TILE.pine) return tiles[TILE.snow]; if (v === TILE.rock) { if (!far) return tiles[TILE.snow]; const r = regionAt(x, y); return tiles[r === "caldera" ? TILE.ash : r === "dunes" ? TILE.dune : TILE.snow]; } return tiles[v]; };
   function frame(now) {
-    if (!alive) return; if (realm) { last = now; raf = requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt, now);
+    if (!alive) return;
+    if (document.hidden) { raf = 0; return; }
+    if (realm) { last = now; raf = requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt, now);
     const vw = cw / zoom, vh = ch / zoom; camX = Math.max(0, Math.min(W * T - vw, s.x - vw / 2)); camY = Math.max(0, Math.min(H * T - vh, s.y - vh / 2));
     g.save(); g.fillStyle = "#3d8fc4"; g.fillRect(0, 0, cw, ch); g.scale(zoom, zoom); g.translate(-Math.round(camX), -Math.round(camY)); g.imageSmoothingEnabled = false;
     const x0 = Math.max(0, Math.floor(camX / T)), x1 = Math.min(W - 1, Math.ceil((camX + vw) / T)), y0 = Math.max(0, Math.floor(camY / T)), y1 = Math.min(H - 1, Math.ceil((camY + vh) / T)), wave = calm() ? 0 : Math.floor(now / 620) % 2, things = [], night = darkness() > .28;
@@ -1128,7 +1245,30 @@ export async function render(view, _n, params = []) {
     things.push([s.y + (travel?.active ? 120 : 14), () => drawFox(g, s.x, s.y - (travel?.lift() || 0), dir, step, fur, s.final ? 9 : tailsN, s.hat, calm() ? 0 : now, moving)]);
     const trainX = ((now / 1000) % 46) / 46 * (120 * T + 900) - 450; if (!calm() && trainX > camX - 420 && trainX < camX + vw + 40 && 84 * T > camY && 82 * T < camY + vh) things.push([85 * T, () => { for (let i = 0; i < 4; i++) { const x = trainX - i * 104; g.fillStyle = i ? "#2f6b6b" : "#c8283a"; g.fillRect(x, 82 * T + 18, 96, 54); g.fillStyle = "#1b1d33"; g.fillRect(x, 82 * T + 12, 96, 8); g.fillStyle = "#ffd982"; for (let w = 0; w < 3; w++) g.fillRect(x + 10 + w * 28, 82 * T + 28, 18, 16); } }]);
     things.sort((a, b) => a[0] - b[0]); for (const t of things) t[1]();
-    for (const p of sparks) { g.globalAlpha = Math.max(0, p.life); g.fillStyle = p.c; g.fillRect(p.x - 2, p.y - 2, 4, 4); } g.globalAlpha = 1; wplay?.overlay(g); derby.overlay(g); siege.overlay(g); sea.overlay(g); events?.overlay(g, !derby.active && !siege.active && !sea.active && !travel?.active); if (!derby.active && !siege.active && !sea.active && !travel?.active) { life?.overlay(g); square?.overlay(g); } g.restore();
+    for (const p of sparks) { g.globalAlpha = Math.max(0, p.life); g.fillStyle = p.c; g.fillRect(p.x - 2, p.y - 2, 4, 4); } g.globalAlpha = 1;
+    const drawPt = worldPuppetTarget();
+    if (drawPt) {
+      const isCal = s.charmedBy === "calypso" || drawPt.id === "calypso";
+      const isLux = s.charmedBy === "lux" || drawPt.id === "lux" || drawPt.id === "velvette";
+      const col = isCal ? "#b58cff" : isLux ? "#ffd84d" : "#ff5a9a";
+      g.strokeStyle = puppetT > 0 ? (isCal ? "rgba(181,140,255,.8)" : isLux ? "rgba(255,216,77,.85)" : "rgba(255,90,170,.8)") : (isCal ? "rgba(181,140,255,.45)" : isLux ? "rgba(255,216,77,.48)" : "rgba(255,120,180,.45)");
+      g.lineWidth = puppetT > 0 ? 2.4 : 1.6;
+      g.setLineDash(puppetT > 0 ? [] : [5, 6]);
+      g.beginPath(); g.moveTo(s.x, s.y - 12); g.lineTo(drawPt.x, drawPt.y - 12); g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = col; g.font = "900 14px system-ui"; g.textAlign = "center";
+      for (let i = 0; i < 3; i++) {
+        const a = (calm() ? 0 : now / 500) + i * 2.09;
+        g.fillText(isCal ? (i % 2 ? "♪" : "♫") : isLux ? (i % 2 ? "✦" : "★") : (puppetT > 0 ? "🎀" : "♥"), s.x + Math.cos(a) * 22, s.y - 32 + Math.sin(a) * 7);
+      }
+    }
+    wplay?.overlay(g); derby.overlay(g); siege.overlay(g); sea.overlay(g); events?.overlay(g, !derby.active && !siege.active && !sea.active && !travel?.active); if (!derby.active && !siege.active && !sea.active && !travel?.active) { life?.overlay(g); square?.overlay(g); } g.restore();
+    if (drawPt) {
+      const isCal = s.charmedBy === "calypso" || drawPt.id === "calypso";
+      const isLux = s.charmedBy === "lux" || drawPt.id === "lux" || drawPt.id === "velvette";
+      g.fillStyle = puppetT > 0 ? (isCal ? "rgba(145,95,255,.18)" : isLux ? "rgba(255,216,77,.16)" : "rgba(255,90,170,.18)") : (isCal ? "rgba(165,120,255,.09)" : isLux ? "rgba(255,216,77,.08)" : "rgba(255,120,190,.09)");
+      g.fillRect(0, 0, cw, ch);
+    }
     const dark = darkness();
     // A map that is momentarily zero-sized has an empty overlay, and drawing that throws and ends this loop.
     if (dark > .01 && overlay.width && overlay.height) { const k = zoom / 2, glowMul = s.civic?.tailMods?.includes("glow") ? 1.45 : 1, lr = (settings.world?.lanternRadius || 1) * inventory.lightRadius() * glowMul, lightAt = (x, y, r, a = 1) => { const X = (x - camX) * k, Y = (y - camY) * k, R = r * k, q = og.createRadialGradient(X, Y, R * .1, X, Y, R); q.addColorStop(0, `rgba(0,0,0,${a})`); q.addColorStop(1, "rgba(0,0,0,0)"); og.fillStyle = q; og.fillRect(X - R, Y - R, R * 2, R * 2); }; og.globalCompositeOperation = "source-over"; og.clearRect(0, 0, overlay.width, overlay.height); og.fillStyle = `rgba(12,14,52,${dark})`; og.fillRect(0, 0, overlay.width, overlay.height); og.globalCompositeOperation = "destination-out"; lightAt(s.x, s.y - 6, 150 * lr, .9); for (const a of lamps) if (a.l === FINAL_LANTERN ? s.final : s.lit[a.l.id]) lightAt(a.x, a.y - 18, (s.final ? 320 : 240) * lr); for (const b of BUILDINGS) if (Math.abs(b[1] * T - s.x) < vw && Math.abs(b[2] * T - s.y) < vh) lightAt((b[1] + b[3] / 2) * T, (b[2] + b[4]) * T - 20, (s.final ? 190 : 110) * lr, .7); for (const o of map.orbs) if (!s.orbs[o.id] && Math.abs(o.x * T - s.x) < vw && Math.abs(o.y * T - s.y) < vh) lightAt((o.x + .5) * T, (o.y + .5) * T, 46 * lr, .8); g.imageSmoothingEnabled = true; g.drawImage(overlay, 0, 0, cw, ch); }
@@ -1148,8 +1288,12 @@ export async function render(view, _n, params = []) {
   }
   root.__game = { state: s, map, people, lamps, talk, blocked };
   root.__game = { ...root.__game, findTarget, deer, spots: SPOTS, eventPanel, goVillage, bracken, roundIds, gates, enterRealm, extras, wplay, far: FAR_QUESTS, delves, hunts, quests, farm, STAIR, trials, enterTrial, digSpots, digHere, enterCards, derby, siege, sea, enterBay, tale, enterFinale, events, plusW: () => plusW, life: () => life, travel: () => travel, square: () => square, agency: () => agency, apothecary: () => apothecary };
-  hud(); drawMini(); $("#wd-load", root).remove(); root.focus({ preventScroll: true }); raf = requestAnimationFrame(frame);
+  hud(); drawMini(); $("#wd-load", root).remove();
+  if (!window.__kitsuneEmbed?.inFrame || navigator.userActivation?.isActive) root.focus({ preventScroll: true });
+  const onWorldVis = () => { if (alive && !document.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  document.addEventListener("visibilitychange", onWorldVis);
+  raf = requestAnimationFrame(frame);
   if (params[0] === "town") enterFoxhold(); else if (params[0] === "nexus") enterNexus(); else if (params[0] === "world2") enterWorld2(); else if (params[0] === "world2b") enterWorld2b(); else if (params[0] === "cybermonday") location.replace("#cybermonday"); else if (params[0] === "petrow") enterPetRow(); else if (puzzleSpots.some((p) => p.id === params[0])) openPuzzle(params[0]); else if (petDoors[params[0]]) petDoors[params[0]](); else if (gates.some((p) => p.id === params[0])) askGate(gates.find((p) => p.id === params[0])); else if (winter && params[0] === "village") goVillage(); else if (params[0] === "xmas") location.replace("#xmas" + (params[1] ? "/" + params[1] : ""));
   if (!saved?.x) setTimeout(() => { if (alive && !busy()) say(people[0], "You're awake. Good. Every lantern in the country went out last night. Walk over and talk to me when you're ready: W A S D or arrows to move, E to talk.", [["Got it", closeTalk]].slice(0, 0)); }, 500);
-  return () => { alive = false; jukebox?.stop(); extras.destroy(); realm?.close(); realm = null; stopEmbed(); offBells?.(); if (winter && XCore.worldLive) XCore.worldLive.fn = null; cancelAnimationFrame(raf); if (fishing) cancelAnimationFrame(fishing.raf); ro.disconnect(); document.removeEventListener("keydown", onKey, true); document.removeEventListener("keyup", onUp, true); removeEventListener("blur", onBlur); if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {}); save(); kvFlush(); };
+  return () => { alive = false; document.removeEventListener("visibilitychange", onWorldVis); jukebox?.stop(); extras.destroy(); realm?.close(); realm = null; stopEmbed(); offBells?.(); if (winter && XCore.worldLive) XCore.worldLive.fn = null; cancelAnimationFrame(raf); if (fishing) cancelAnimationFrame(fishing.raf); ro.disconnect(); document.removeEventListener("keydown", onKey, true); document.removeEventListener("keyup", onUp, true); removeEventListener("blur", onBlur); if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {}); save(); kvFlush(); };
 }

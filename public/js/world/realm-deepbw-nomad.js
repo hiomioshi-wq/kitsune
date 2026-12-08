@@ -43,6 +43,7 @@ export const DBW_NOMAD_SCENES = {
     doors: [
       { x: 0, y: 12, to: "dbw_desert_diner_back", tx: 15, ty: 5, label: "West back to Starlight Overpass" },
       { x: 24, y: 0, to: "dbw_rest_stop_0", tx: 9, ty: 8, label: "North to the Rest Stop That Knows Your Name (Ep. 16)" },
+      { x: 24, y: 23, to: "dbw_nomad_ep07_reststop", tx: 9, ty: 1, label: "South to Highway 99 · Left on Read (Ep. 7)" },
       { x: 47, y: 12, to: "dbw_county_line_gate", tx: 2, ty: 5, label: "East to the County Line (Ep. 12)" },
     ],
   },

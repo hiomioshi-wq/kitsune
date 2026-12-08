@@ -21,7 +21,7 @@ export function createWindvane(o) {
   st.duets ||= 0;
   st.breezeDay ||= "";
 
-  let rig = null;
+  let rig = null, focusSail = -1;
   let duet = null;
 
   function startDuet(seed = Math.random().toString(36).slice(2, 6).toUpperCase()) {
@@ -35,7 +35,8 @@ export function createWindvane(o) {
     const target = [0, 1, 2].map(() => Math.floor(Math.random() * 4));
     const vanes = [0, 1, 2].map(() => Math.floor(Math.random() * 4));
     if (vanes.every((v, i) => v === target[i])) vanes[0] = (vanes[0] + 1) % 4;
-    rig = { target, vanes, turns: 0, over: false };
+    rig = { target, vanes, turns: 0, over: false, result: "" };
+    focusSail = -1;
     open();
   }
 
@@ -54,20 +55,20 @@ export function createWindvane(o) {
         <div class="se-mkt" style="margin:10px 0">
           <div class="se-good">
             <span id="wv-target"><strong>Target Wind Rhythm</strong><small>Heading: <b>${DIRS[beat.dir]}</b> · Sail Trim: <b>${TRIMS[beat.trim]}</b></small></span>
-            <span class="pill ${matched ? "pill-done" : ""}">${duet.over ? "Duet Complete ✓" : matched ? "In Sync!" : "Adjusting..."}</span>
+            <span id="wv-sync-status" class="pill ${matched ? "pill-done" : ""}" role="status" aria-live="polite" aria-atomic="true">${duet.over ? "Duet complete" : matched ? "In sync. Beat matched." : "Adjusting. Heading and trim do not both match yet."}</span>
           </div>
           <div class="se-good">
             <span><strong>Player 1 (Pilot)</strong><small id="wv-heading">Steering: <b>${DIRS[duet.p1]}</b></small></span>
             <div class="px-row">
-              <button type="button" class="btn btn-sm" id="wv-p1l" aria-label="Previous heading" aria-describedby="wv-heading wv-target" ${duet.over ? "disabled" : ""}>◀ A</button>
-              <button type="button" class="btn btn-sm" id="wv-p1r" aria-label="Next heading" aria-describedby="wv-heading wv-target" ${duet.over ? "disabled" : ""}>D ▶</button>
+              <button type="button" class="btn btn-sm" id="wv-p1l" aria-label="Previous heading" aria-describedby="wv-heading wv-target wv-sync-status" ${duet.over ? "disabled" : ""}>◀ A</button>
+              <button type="button" class="btn btn-sm" id="wv-p1r" aria-label="Next heading" aria-describedby="wv-heading wv-target wv-sync-status" ${duet.over ? "disabled" : ""}>D ▶</button>
             </div>
           </div>
           <div class="se-good">
             <span><strong>Player 2 (Sail Trimmer)</strong><small id="wv-trim">Trim: <b>${TRIMS[duet.p2]}</b></small></span>
             <div class="px-row">
-              <button type="button" class="btn btn-sm" id="wv-p2l" aria-label="Lower sail trim" aria-describedby="wv-trim wv-target" ${duet.over ? "disabled" : ""}>◀ J</button>
-              <button type="button" class="btn btn-sm" id="wv-p2r" aria-label="Raise sail trim" aria-describedby="wv-trim wv-target" ${duet.over ? "disabled" : ""}>L ▶</button>
+              <button type="button" class="btn btn-sm" id="wv-p2l" aria-label="Lower sail trim" aria-describedby="wv-trim wv-target wv-sync-status" ${duet.over ? "disabled" : ""}>◀ J</button>
+              <button type="button" class="btn btn-sm" id="wv-p2r" aria-label="Raise sail trim" aria-describedby="wv-trim wv-target wv-sync-status" ${duet.over ? "disabled" : ""}>L ▶</button>
             </div>
           </div>
         </div>
@@ -93,16 +94,17 @@ export function createWindvane(o) {
       const rows = [0, 1, 2].map((i) => `
         <div class="se-good">
           <span id="wv-sail-${i}"><strong>Sail ${i + 1} faces ${DIRS[rig.vanes[i]]}</strong><small>Target: ${DIRS[rig.target[i]]}. ${rig.vanes[i] === rig.target[i] ? "Aligned." : "Needs rotation."}</small></span>
-          <button type="button" class="btn btn-sm btn-accent" data-wv="${i}" aria-label="Rotate sail ${i + 1}" aria-describedby="wv-sail-${i}" ${rig.over ? "disabled" : ""}>Rotate ↻</button>
+          <button type="button" class="btn btn-sm btn-accent" data-wv="${i}" aria-label="Rotate sail ${i + 1}" aria-describedby="wv-sail-${i}" ${focusSail === i ? "data-refocus" : ""} ${rig.over ? "disabled" : ""}>Rotate</button>
         </div>`).join("");
 
       body = `
-        <p class="muted">Rotations: <strong>${rig.turns}/10</strong></p>
+        <p id="wv-rig-status" class="muted" role="status" aria-live="polite" aria-atomic="true" ${rig.over ? 'tabindex="-1" data-refocus' : ""}>${rig.result ? `${esc(rig.result)} ` : ""}Rotations: ${rig.turns} of 10.</p>
         <div class="se-mkt" style="margin:10px 0">${rows}</div>
-        ${rig.over ? `<button type="button" class="btn btn-accent" id="wv-go" data-refocus>Catch Next Gust</button>` : ""}`;
+        ${rig.over ? `<button type="button" class="btn btn-accent" id="wv-go">Catch Next Gust</button>` : ""}`;
     }
 
     panel("Skyward Windvane Loft", body, (e) => {
+      focusSail = -1;
       const go = e.querySelector("#wv-go");
       if (go) go.onclick = startRig;
 
@@ -178,12 +180,14 @@ export function createWindvane(o) {
         btn.onclick = () => {
           if (!rig || rig.over) return;
           const idx = Number(btn.dataset.wv);
+          focusSail = idx;
           rig.turns++;
           rig.vanes[idx] = (rig.vanes[idx] + 1) % 4;
           ping("blip");
 
           if (rig.vanes.every((v, i) => v === rig.target[i])) {
             rig.over = true;
+            rig.result = `The gust was caught. All three sails match their target headings in ${rig.turns} rotations.`;
             st.tuned++;
             s.mon += 55;
             addRenown?.(25);
@@ -192,6 +196,7 @@ export function createWindvane(o) {
             save(); hud();
           } else if (rig.turns >= 10) {
             rig.over = true;
+            rig.result = "The gust passed before the sails matched their target headings.";
             ping("close");
             toast("The gust passed before the sails locked in.");
           }

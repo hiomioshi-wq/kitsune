@@ -54,9 +54,18 @@ export function ensureBay(s) {
   b.jobs = record(b.jobs) ? b.jobs : {};
   b.goals = record(b.goals) ? b.goals : {};
   b.t = record(b.t) ? b.t : {};
+  b.fish = record(b.fish) ? b.fish : {};
   if (!b.pets.some((p) => p.id === b.active)) b.active = b.pets[0]?.id ?? null;
   const d = new Date().toDateString();
-  if (!record(b.day) || b.day.d !== d) b.day = { d, digs: 0, found: {}, swaps: {}, swapMon: 0, rent: 0 };
+  if (!record(b.day) || b.day.d !== d) b.day = { d, digs: 0, found: {}, swaps: {}, swapMon: 0, rent: 0, shells: 0, fish: 0, show: 0, rode: 0, trickDay: { d, n: 0 } };
+  else {
+    b.day.found = record(b.day.found) ? b.day.found : {};
+    b.day.swaps = record(b.day.swaps) ? b.day.swaps : {};
+    for (const key of ["digs", "swapMon", "rent", "shells", "fish", "show"]) b.day[key] = Number.isFinite(b.day[key]) ? Math.max(0, Math.floor(b.day[key])) : 0;
+    if (b.day.rode !== 1) b.day.rode = 0;
+    if (!record(b.day.trickDay)) b.day.trickDay = { d, n: 0 };
+    else b.day.trickDay.n = Number.isFinite(b.day.trickDay.n) ? Math.max(0, Math.min(3, Math.floor(b.day.trickDay.n))) : 0;
+  }
   return b;
 }
 export const addPet = (b, sp) => { const p = { id: b.nid++, sp, xp: 0 }; b.pets.push(p); b.dex[sp] = 1; if (!b.active) b.active = p.id; return p; };

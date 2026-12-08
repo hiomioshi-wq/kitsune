@@ -244,18 +244,27 @@ export function contentNotes(text) {
 // Weighted toward saturated mid-tones so a dark border or white title doesn't win. Cached per image.
 // Resolves to null when the image can't be read (for example a cover served without CORS).
 const tintCache = new Map();
+let tintCtx = null;
+function getTintCtx() {
+  if (!tintCtx) {
+    const c = document.createElement("canvas");
+    c.width = 24; c.height = 36;
+    tintCtx = c.getContext("2d", { willReadFrequently: true });
+  }
+  return tintCtx;
+}
 export function coverTint(src) {
   if (!src) return Promise.resolve(null);
   if (tintCache.has(src)) return tintCache.get(src);
+  if (tintCache.size > 200) tintCache.delete(tintCache.keys().next().value);
   const p = new Promise((resolve) => {
     const img = new Image();
     if (/^https?:/i.test(src) && !src.startsWith(location.origin)) img.crossOrigin = "anonymous";
     img.decoding = "async";
     img.onload = () => {
       try {
-        const c = document.createElement("canvas");
-        c.width = 24; c.height = 36;
-        const x = c.getContext("2d", { willReadFrequently: true });
+        const x = getTintCtx();
+        x.clearRect(0, 0, 24, 36);
         x.drawImage(img, 0, 0, 24, 36);
         const d = x.getImageData(0, 0, 24, 36).data;
         let r = 0, g = 0, b = 0, w = 0;

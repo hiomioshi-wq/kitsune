@@ -114,10 +114,16 @@ export function setTrail(on) {
   const parts = [];
   const size = () => { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
   size(); addEventListener("resize", size);
-  const move = (e) => { if (e.pointerType !== "mouse") return; for (let i = 0; i < 2; i++) parts.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 0.6, vy: -0.4 - Math.random() * 0.8, life: 1, r: 2 + Math.random() * 3 }); };
+  let raf = 0;
+  const move = (e) => {
+    if (e.pointerType !== "mouse" || document.hidden) return;
+    for (let i = 0; i < 2; i++) parts.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 0.6, vy: -0.4 - Math.random() * 0.8, life: 1, r: 2 + Math.random() * 3 });
+    if (!raf) raf = requestAnimationFrame(tick);
+  };
   addEventListener("pointermove", move, { passive: true });
-  let raf;
   const tick = () => {
+    raf = 0;
+    if (document.hidden) return;
     g.clearRect(0, 0, innerWidth, innerHeight);
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i]; p.x += p.vx; p.y += p.vy; p.life -= 0.025;
@@ -127,8 +133,11 @@ export function setTrail(on) {
       g.fillStyle = grad; g.beginPath(); g.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); g.fill();
     }
     if (parts.length > 160) parts.splice(0, parts.length - 160);
-    raf = requestAnimationFrame(tick);
+    if (parts.length) raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(tick);
-  trail = { stop() { cancelAnimationFrame(raf); removeEventListener("pointermove", move); removeEventListener("resize", size); c.remove(); } };
+  const visibility = () => {
+    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; parts.length = 0; g.clearRect(0, 0, innerWidth, innerHeight); }
+  };
+  document.addEventListener("visibilitychange", visibility);
+  trail = { stop() { if (raf) cancelAnimationFrame(raf); removeEventListener("pointermove", move); removeEventListener("resize", size); document.removeEventListener("visibilitychange", visibility); c.remove(); } };
 }

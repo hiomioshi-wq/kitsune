@@ -23,6 +23,17 @@ export const SERVICES = [
   { id: "hoopla", name: "Hoopla (your library)", kind: "books", access: "library", search: "https://www.hoopladigital.com/search?q={q}" },
   { id: "audible", name: "Audible", kind: "audio", access: "sub", search: "https://www.audible.com/search?keywords={q}" },
   { id: "spotify", name: "Spotify audiobooks", kind: "audio", access: "sub", search: "https://open.spotify.com/search/{q}/audiobooks" },
+  { id: "librofm", name: "Libro.fm", kind: "audio", access: "store", search: "https://libro.fm/search?q={q}" },
+  { id: "chirp", name: "Chirp", kind: "audio", access: "store", search: "https://www.chirpbooks.com/search?q={q}" },
+  { id: "mangadex", name: "MangaDex", kind: "manga", access: "free", search: "https://mangadex.org/search?q={q}" },
+  { id: "globalcomix", name: "GlobalComix", kind: "manga", access: "sub", search: "https://globalcomix.com/search?q={q}" },
+  { id: "lezhin", name: "Lezhin", kind: "manga", access: "store", search: "https://www.lezhinus.com/en/search?q={q}" },
+  { id: "tappytoon", name: "Tappytoon", kind: "manga", access: "store", search: "https://www.tappytoon.com/en/search?q={q}" },
+  { id: "openlibrary", name: "Open Library", kind: "books", access: "library", search: "https://openlibrary.org/search?q={q}" },
+  { id: "bookshop", name: "Bookshop.org", kind: "books", access: "store", search: "https://bookshop.org/books?keywords={q}" },
+  { id: "doab", name: "DOAB (Open Books)", kind: "books", access: "free", search: "https://directory.doabooks.org/discover?query={q}" },
+  { id: "arxiv_svc", name: "arXiv", kind: "books", access: "free", search: "https://arxiv.org/search/?query={q}&searchtype=all" },
+  { id: "storygraph", name: "The StoryGraph", kind: "books", access: "free", search: "https://app.thestorygraph.com/browse?search_term={q}" },
 ];
 export const ACCESS_LABEL = { sub: "Subscription", free: "Free app", library: "Library card", store: "Store" };
 

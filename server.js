@@ -10,12 +10,15 @@ import http from "node:http";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import zlib from "node:zlib";
+import { promisify } from "node:util";
+const gzip = promisify(zlib.gzip);
 import crypto from "node:crypto";
 import os from "node:os";
 import dns from "node:dns/promises";
 import net from "node:net";
 import { fileURLToPath } from "node:url";
 import { handleApi, errorResult, HttpError } from "./lib/core.js";
+import { ExtensionStore } from "./lib/extensions-store.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, "public");
@@ -24,6 +27,7 @@ const PORT = Number(args.port || process.env.PORT || 8787);
 const HOST = args.host || "127.0.0.1";
 const expand = (p) => (p.startsWith("~") ? path.join(os.homedir(), p.slice(1)) : p);
 const LIBRARY_DIR = path.resolve(expand(args.library || process.env.KITSUNE_LIBRARY || path.join(ROOT, "library")));
+const EXT_STORE = new ExtensionStore(path.join(ROOT, "data", "extensions.json"));
 
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -157,19 +161,42 @@ async function proxy(req, res, target) {
 
 // ---------- HTTP ----------
 function sendResult(res, out) {
-  res.writeHead(out.status, { "Content-Type": out.type, "Cache-Control": out.cache, "Content-Length": Buffer.byteLength(out.body), ...(out.headers || {}) });
+  res.writeHead(out.status, { "Access-Control-Allow-Origin": "*", "Content-Type": out.type, "Cache-Control": out.cache, "Content-Length": Buffer.byteLength(out.body), ...(out.headers || {}) });
   res.end(out.body);
 }
 const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { throw new HttpError(400, "Malformed URL encoding."); } };
-async function staticFile(res, url) {
+const COMPRESSIBLE = new Set([".html", ".js", ".css", ".json", ".svg", ".md", ".markdown", ".vcf", ".srt", ".vtt", ".geojson", ".ics"]);
+async function staticFile(req, res, url) {
   let rel;
   try { rel = safeDecode(url.pathname); } catch { res.writeHead(400); return res.end("Bad request"); }
   if (rel.endsWith("/")) rel += "index.html";
   const file = path.normalize(path.join(PUBLIC, rel));
   if (!file.startsWith(PUBLIC)) { res.writeHead(403); return res.end("Forbidden"); }
   try {
-    const body = await fsp.readFile(file);
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream", "Content-Length": body.length, "Cache-Control": "no-cache" });
+    const st = await fsp.stat(file);
+    if (!st.isFile()) { res.writeHead(404, { "Content-Type": "text/plain" }); return res.end("Not found"); }
+    const ext = path.extname(file).toLowerCase();
+    const etag = `W/"${st.size.toString(16)}-${Math.trunc(st.mtimeMs).toString(16)}"`;
+    const headers = {
+      "Content-Type": TYPES[ext] || "application/octet-stream",
+      "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      "ETag": etag,
+      "Vary": "Accept-Encoding",
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
+    };
+    if (ext === ".html") headers["Content-Security-Policy"] = "frame-ancestors *";
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, headers);
+      return res.end();
+    }
+    let body = await fsp.readFile(file);
+    if (COMPRESSIBLE.has(ext) && body.length >= 1024 && /\bgzip\b/i.test(String(req.headers["accept-encoding"] || ""))) {
+      body = await gzip(body, { level: 6 });
+      headers["Content-Encoding"] = "gzip";
+    }
+    headers["Content-Length"] = body.length;
+    res.writeHead(200, headers);
     res.end(body);
   } catch { res.writeHead(404, { "Content-Type": "text/plain" }); res.end("Not found"); }
 }
@@ -181,7 +208,7 @@ const server = http.createServer(async (req, res) => {
     return res.end("Forbidden host");
   }
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-  if (!url.pathname.startsWith("/api/")) return staticFile(res, url);
+  if (!url.pathname.startsWith("/api/")) return staticFile(req, res, url);
   let parts;
   try { parts = url.pathname.split("/").filter(Boolean).slice(1).map(safeDecode); } catch (e) { return sendResult(res, errorResult(e)); }
   const q = Object.fromEntries(url.searchParams);
@@ -197,7 +224,13 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && is("proxy")) return await proxy(req, res, q.url);
   let body = null;
   if (req.method === "POST") { const chunks = []; let n = 0; for await (const c of req) { n += c.length; if (n > 2_097_152) break; chunks.push(c); } body = Buffer.concat(chunks); }
-    sendResult(res, await handleApi(req.method, parts, q, { ua: String(req.headers["x-kb-ua"] || ""), lang: String(req.headers["accept-language"] || "").slice(0, 200), kbMethod: String(req.headers["x-kb-method"] || ""), kbHeaders: String(req.headers["x-kb-req-headers"] || "").slice(0, 16000), kbReferer: String(req.headers["x-kb-referer"] || "").slice(0, 2000), cookie: String(req.headers["x-kb-cookie"] || "").slice(0, 8000), origin: (req.headers["x-forwarded-proto"] || "http").split(",")[0] + "://" + (req.headers["x-forwarded-host"] || req.headers.host || "localhost"), body, contentType: req.headers["content-type"] || "", features: { libraryFolder: true, proxy: true, host: "local", folder: LIBRARY_DIR } }));
+    const jsonBody = () => { try { return JSON.parse(body ? body.toString("utf8") : "{}"); } catch { throw new HttpError(400, "Invalid JSON body."); } };
+    if (req.method === "GET" && is("extensions")) return sendResult(res, { status: 200, type: "application/json", cache: "no-store", body: JSON.stringify(await EXT_STORE.list()) });
+    if (req.method === "POST" && is("extensions")) return sendResult(res, { status: 201, type: "application/json", cache: "no-store", body: JSON.stringify(await EXT_STORE.submit(jsonBody())) });
+    if (req.method === "POST" && is("extensions", "*", "install")) return sendResult(res, { status: 200, type: "application/json", cache: "no-store", body: JSON.stringify(await EXT_STORE.install(parts[1])) });
+    if (req.method === "POST" && is("extensions", "*", "review")) return sendResult(res, { status: 201, type: "application/json", cache: "no-store", body: JSON.stringify(await EXT_STORE.review(parts[1], jsonBody())) });
+    if (req.method === "DELETE" && is("extensions", "*")) return sendResult(res, { status: 200, type: "application/json", cache: "no-store", body: JSON.stringify(await EXT_STORE.remove(parts[1])) });
+    sendResult(res, await handleApi(req.method, parts, q, { ua: String(req.headers["x-kb-ua"] || ""), lang: String(req.headers["accept-language"] || "").slice(0, 200), kbMethod: String(req.headers["x-kb-method"] || ""), kbHeaders: String(req.headers["x-kb-req-headers"] || "").slice(0, 16000), kbReferer: String(req.headers["x-kb-referer"] || "").slice(0, 2000), cookie: String(req.headers["x-kb-cookie"] || "").slice(0, 8000), origin: (req.headers["x-forwarded-proto"] || "http").split(",")[0] + "://" + (req.headers["x-forwarded-host"] || req.headers.host || "localhost"), body, contentType: req.headers["content-type"] || "", features: { libraryFolder: true, proxy: true, extensionsRegistry: true, host: "local", folder: LIBRARY_DIR } }));
   } catch (e) {
     if (!e.status) console.error(e);
     if (!res.headersSent) sendResult(res, errorResult(e));

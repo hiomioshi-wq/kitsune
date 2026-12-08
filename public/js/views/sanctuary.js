@@ -23,9 +23,9 @@ const MOODS = [
 
 function loadState() {
   try {
-    return { sessions: 0, minutes: 0, mood: "cozy", notes: [], ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
+    return { sessions: 0, minutes: 0, mood: "cozy", notes: [], history: [], ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
   } catch {
-    return { sessions: 0, minutes: 0, mood: "cozy", notes: [] };
+    return { sessions: 0, minutes: 0, mood: "cozy", notes: [], history: [] };
   }
 }
 function saveState(st) {
@@ -124,6 +124,7 @@ export async function render(view) {
   let leftSec = totalSec;
   let timerId = 0;
   let running = false;
+  let historyRange = "week";
 
   const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
@@ -136,6 +137,8 @@ export async function render(view) {
       <div class="panel">
         <h3 class="h3">Focus Reading Timer</h3>
         <p class="muted">Today's prompt: <strong>${esc(PROMPTS[dayIdx])}</strong></p>
+        <label class="hint" for="sn-title">What are you reading?</label>
+        <input class="field" id="sn-title" type="text" maxlength="90" placeholder="Book, manga, or story title" style="display:block;width:min(100%,420px);margin:6px 0 12px">
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0">
           <div id="sn-clock" style="font:800 42px/1 var(--f-display, system-ui);letter-spacing:1px">${fmt(leftSec)}</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -180,7 +183,30 @@ export async function render(view) {
         <ul id="sn-notes" class="wd-list" style="margin-top:12px"></ul>
       </div>
     </div>
+
+    <section class="section" aria-labelledby="sn-history-title">
+      <div class="section-head"><div><h2 class="h2" id="sn-history-title">Session journal</h2><p class="lede" style="margin-top:4px">Completed focus sessions stay on this device.</p></div><div class="px-row" role="group" aria-label="Session history range"><button class="btn btn-sm" type="button" data-history-range="week" aria-pressed="true">Last 7 days</button><button class="btn btn-sm" type="button" data-history-range="all" aria-pressed="false">All sessions</button></div></div>
+      <div class="panel" id="sn-history" aria-live="polite"></div>
+    </section>
   `;
+
+  const paintHistory = () => {
+    const box = $("#sn-history", view);
+    if (!box) return;
+    const cutoff = Date.now() - 7 * 86_400_000;
+    const matching = (st.history || []).filter((h) => historyRange === "all" || h.at >= cutoff);
+    const entries = matching.slice(0, historyRange === "all" ? 100 : 12);
+    const sum = entries.reduce((n, h) => n + (Number(h.minutes) || 0), 0);
+    box.innerHTML = entries.length
+      ? `<p class="muted" style="margin-top:0">${entries.length < matching.length ? `Showing ${entries.length} of ${matching.length}` : entries.length} session${matching.length === 1 ? "" : "s"} · ${sum} focused minutes</p><ol style="display:grid;gap:8px;padding-left:22px;margin-bottom:0">${entries.map((h) => `<li><strong>${esc(h.title || "Quiet reading")}</strong><span class="muted"> · ${fmt(h.minutes)} min · ${esc(h.mood || "cozy")} · ${new Date(h.at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span></li>`).join("")}</ol>`
+      : `<p class="muted" style="margin:0">${historyRange === "week" ? "No completed sessions in the last seven days yet." : "Finish a focus session and its record will appear here."}</p>`;
+  };
+  paintHistory();
+  $$('[data-history-range]', view).forEach((b) => b.addEventListener("click", () => {
+    historyRange = b.dataset.historyRange;
+    $$('[data-history-range]', view).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    paintHistory();
+  }));
 
   const paintNotes = () => {
     const ul = $("#sn-notes", view);
@@ -216,11 +242,16 @@ export async function render(view) {
       if (leftSec <= 0) {
         stopTimer();
         st.sessions++;
-        st.minutes += Math.round(totalSec / 60);
+        const mins = Math.round(totalSec / 60);
+        st.minutes += mins;
+        st.history = [{ title: $("#sn-title", view).value.trim() || "Quiet reading", minutes: mins, mood: st.mood, at: Date.now() }, ...(st.history || [])].slice(0, 100);
         saveState(st);
+        paintHistory();
         const stats = $("#sn-stats", view);
         if (stats) stats.innerHTML = `Completed sessions: <strong>${st.sessions}</strong> · Total focused reading: <strong>${st.minutes} min</strong>`;
-        toast("Reading session complete!");
+        const kobanGain = Math.max(10, Math.min(40, mins));
+        import("../currency.js").then((c) => c.earnCurrency(kobanGain, "Sanctuary focus session", { silent: true })).catch(() => {});
+        toast(`Reading session complete! +${kobanGain} Koban`);
         leftSec = totalSec;
         if (clk) clk.textContent = fmt(leftSec);
       }

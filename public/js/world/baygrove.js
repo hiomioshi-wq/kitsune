@@ -9,7 +9,10 @@ export function ensureGrove(b) {
   else if (!record(b.grove.done)) b.grove.done = {};
   for (const key of Object.keys(b.grove.done)) b.grove.done[key] = b.grove.done[key] ? 1 : 0;
   b.pals = record(b.pals) ? b.pals : {};
-  for (const key of Object.keys(b.pals)) b.pals[key] = Number.isFinite(b.pals[key]) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(b.pals[key]))) : 0;
+  for (const key of Object.keys(b.pals)) {
+    if (!specie(key)) delete b.pals[key];
+    else b.pals[key] = Number.isFinite(b.pals[key]) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(b.pals[key]))) : 0;
+  }
   return b.grove;
 }
 export const palLevel = (n) => { let l = 0; for (const t of LEVELS) if (n >= t) l++; return l; };

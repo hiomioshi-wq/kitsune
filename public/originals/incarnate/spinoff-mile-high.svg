@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>Calypso: Mile High</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1024"/>
+      <stop offset="55%" stop-color="#152142"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#7cc4ff" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#f2c98a" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b1024" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#sky)"/>
+  <rect width="360" height="520" fill="url(#glow)"/>
+  <path d="M0 305q55-22 110 0t110 0 140-8v223H0z" fill="#121a33"/>
+  <path d="M0 330q65-16 130 6t130-4 100 8v180H0z" fill="#0c1122"/>
+  <rect x="17" y="17" width="326" height="486" rx="6" fill="none" stroke="#e8c88b" opacity=".56"/>
+  <ellipse cx="180" cy="198" rx="66" ry="88" fill="#090e1f" stroke="#e8c88b" stroke-width="3.5"/>
+  <ellipse cx="180" cy="198" rx="56" ry="77" fill="none" stroke="#7cc4ff" stroke-width="1.5" opacity=".45"/>
+  <path d="M126 226q28-14 56-4t52-10" stroke="#7cc4ff" stroke-width="2" fill="none" opacity=".65"/>
+  <path d="M132 246q30-10 54-2t42-8" stroke="#e8c88b" stroke-width="1.5" fill="none" opacity=".5"/>
+  <path d="M148 190l68-22-24 26 14 16-22-8-14 14 2-20z" fill="#e8c88b" opacity=".92"/>
+  <circle cx="152" cy="150" r="2" fill="#fff3d6" opacity=".8"/>
+  <circle cx="206" cy="144" r="1.5" fill="#7cc4ff" opacity=".8"/>
+  <circle cx="218" cy="176" r="1.5" fill="#fff3d6" opacity=".6"/>
+  <text x="180" y="64" text-anchor="middle" fill="#e8c88b" font-family="sans-serif" font-size="16" letter-spacing="4">CALYPSO</text>
+  <text x="180" y="366" text-anchor="middle" fill="#fff6eb" font-family="Georgia, serif" font-size="36">Mile High</text>
+  <text x="180" y="446" text-anchor="middle" fill="#e8c88b" font-family="sans-serif" font-size="12" letter-spacing="2">SPRING · ASPEN TO MONACO</text>
+</svg>

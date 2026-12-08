@@ -7,7 +7,11 @@ import { setCrumbs } from "../main.js";
 
 const b64 = {
   enc: (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
-  dec: (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))),
+  dec: (s) => {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    s += "=".repeat((4 - (s.length % 4)) % 4);
+    return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+  },
 };
 
 // One entry per item; only public sources carry an id others can open.
@@ -60,6 +64,16 @@ const KIND = { gb: "Ebook · Project Gutenberg", ia: "Scan · Internet Archive",
 export async function render(view, _name, params) {
   let list;
   try { list = JSON.parse(b64.dec(params[0] || "")); } catch { list = null; }
+  const validEntry = (e) => {
+    if (!e || typeof e !== "object" || !["gb", "ia", "loc", "ws", "lv", "al", "own"].includes(e.t) || typeof e.n !== "string" || !e.n.trim()) return false;
+    if (e.t === "own") return true;
+    if (typeof e.id !== "string" && typeof e.id !== "number") return false;
+    if (e.t === "ws" && typeof e.l !== "string") return false;
+    return true;
+  };
+  if (list && Array.isArray(list.e)) list.e = list.e.filter(validEntry).slice(0, 200);
+  if (list && typeof list.n !== "string") list.n = "Shared reading list";
+  if (list && typeof list.note !== "string") list.note = "";
   if (!list?.e?.length) { setCrumbs([["Reading list", ""]]); view.innerHTML = emptyState("This list link is broken.", "It may have been cut off when it was copied. Ask for the link again.", `<a class="btn" href="#home">Go home</a>`); return; }
   setCrumbs([["Shared list", ""], [list.n, ""]]);
   const addable = list.e.filter((e) => e.t !== "own");

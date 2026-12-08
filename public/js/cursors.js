@@ -91,4 +91,8 @@ export const MORE_CURSORS = {
   hcgreen: { ...A("Green, high contrast", "Easy to see", "#39ff14", "#000"), size: 48 },
   hcblack: { ...A("Large black", "Easy to see", "#000000", "#fff"), size: 48 },
   halo: { name: "Yellow halo", group: "Easy to see", hot: [16, 16], size: 48, body: "<circle cx='16' cy='16' r='14' fill='#ffff00' fill-opacity='.35' stroke='#000' stroke-width='1'/><path d='M16 8v16M8 16h16' stroke='#000' stroke-width='2.5'/>" },
+  // ---------- treasury ----------
+  kobancoin: P("Golden Koban", "Treasury", "<ellipse cx='18' cy='18' rx='9' ry='12' fill='#f4c44e' stroke='#7a5308' stroke-width='1.5'/><ellipse cx='18' cy='18' rx='6' ry='9' fill='none' stroke='#fff3c4' stroke-width='1'/><path d='M15 15h6M15 21h6M18 12v12' stroke='#8a5c0c' stroke-width='1.3'/>"),
+  foxfire: P("Foxfire Spark", "Treasury", "<path d='M18 5 C22 11 26 14 26 20 C26 25 22 29 18 29 C14 29 10 25 10 20 C10 14 14 11 18 5 Z' fill='#6ce5ff' stroke='#165c7a' stroke-width='1.4'/><circle cx='18' cy='21' r='4' fill='#fff6b8'/>"),
+  imperialseal: P("Imperial Seal", "Treasury", "<rect x='9' y='9' width='18' height='18' rx='4' fill='#b8252a' stroke='#f4c44e' stroke-width='1.8'/><path d='M13 14h10M15 14v9M21 14v9' stroke='#fff4dc' stroke-width='1.6' stroke-linecap='round'/>"),
 };

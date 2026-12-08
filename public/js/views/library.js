@@ -15,7 +15,9 @@ export async function render(view, name, params) {
   return renderLibrary(view, params[0] || ls.get("libTab", "all"), params[1] || "");
 }
 
-const LIB_TABS = [["all", "All"], ["manga", "Manga"], ["series", "Series"], ["book", "Books"], ["audio", "Audiobooks"], ["collections", "Collections"], ["queue", "Up next"], ["wishlist", "Wishlist"], ["tracking", "Tracking"], ["trash", "Recently deleted"]];
+const LIB_TABS_CORE = [["all", "All"], ["manga", "Manga"], ["series", "Series"], ["book", "Books"], ["audio", "Audiobooks"], ["collections", "Collections"], ["queue", "Up next"]];
+const LIB_TABS_MORE = [["wishlist", "Wishlist"], ["tracking", "Tracking"], ["trash", "Recently deleted"]];
+const LIB_TABS = [...LIB_TABS_CORE, ...LIB_TABS_MORE];
 
 // ---------- wishlist: series you want to buy ----------
 async function renderTrash(view) {
@@ -113,8 +115,21 @@ async function renderCollections(view) {
     ${tags.size ? `<div class="grid">${[...tags].sort((a, b) => naturalCompare(a[0], b[0])).map(([t, l]) => shelf(t, l, "#library/all/" + encodeURIComponent(t))).join("")}</div>`
       : `<p class="muted">None yet. Open an item's ⋯ menu → Edit details → Collections, or select several and choose Add to collection.</p>`}`;
 }
-const libTabs = (cur, counts = {}) => `<nav class="browse-nav library-nav" aria-label="Library sections">${LIB_TABS
-  .map(([key, label]) => `<a href="#library/${key}"${key === cur ? ' aria-current="page"' : ""}><span>${label}</span>${counts[key] != null ? `<span class="pill">${counts[key]}</span>` : ""}</a>`).join("")}</nav>`;
+const libTabs = (cur, counts = {}) => {
+  const inMore = LIB_TABS_MORE.some(([k]) => k === cur);
+  const moreLabel = inMore ? LIB_TABS_MORE.find(([k]) => k === cur)?.[1] : "More";
+  return `<nav class="lib-tabs" aria-label="Library sections">
+    <div class="lib-tabs-scroll">
+      ${LIB_TABS_CORE.map(([key, label]) => `<a class="lib-tab" href="#library/${key}"${key === cur ? ' aria-current="page"' : ""}><span>${label}</span>${counts[key] != null ? `<span class="pill">${counts[key]}</span>` : ""}</a>`).join("")}
+    </div>
+    <details class="lib-tabs-more${inMore ? " is-active" : ""}">
+      <summary class="lib-tab">${esc(moreLabel)}</summary>
+      <div class="lib-tabs-menu">
+        ${LIB_TABS_MORE.map(([key, label]) => `<a href="#library/${key}"${key === cur ? ' aria-current="page"' : ""}><span>${label}</span></a>`).join("")}
+      </div>
+    </details>
+  </nav>`;
+};
 
 // ---------- Up Next queue ----------
 async function renderQueue(view) {
@@ -183,41 +198,43 @@ async function renderLibrary(view, tab, tag = "") {
   counts.collections = tags.length;
 
   view.innerHTML = `
-    <header class="browse-head">
-      <div><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/library.png" alt="Library"></h1><p class="lede">${plural(counts.manga, "manga volume")}, ${plural(counts.book, "book")} and ${plural(counts.audio, "audiobook")}</p></div>
+    <header class="lib-head">
+      <div class="lib-head-title">
+        <h1 class="h1">Library</h1>
+        <p class="lede">${plural(counts.manga, "manga volume")} · ${plural(counts.book, "book")} · ${plural(counts.audio, "audiobook")}</p>
+      </div>
       <div class="library-actions">
-        ${lib.features.libraryFolder ? `<button class="btn" type="button" id="rescan">${icon("folder")}Rescan folder</button>` : ""}
-        <button class="btn btn-accent" type="button" id="lib-add">${icon("plus")}Add to library</button>
+        ${lib.features.libraryFolder ? `<button class="btn btn-sm" type="button" id="rescan">${icon("folder")}Rescan</button>` : ""}
+        ${lib.items.length ? `<button class="btn btn-sm" type="button" id="lib-pick">${icon("star")}Pick next read</button>` : ""}
+        <button class="btn btn-sm btn-accent" type="button" id="lib-add">${icon("plus")}Add</button>
       </div>
     </header>
     ${libTabs(tab, counts)}
     ${contStrip(tab, tag, smart, prog)}
-    <div class="library-controls">
-      <div class="toolbar library-filters" role="group" aria-label="Filter your library">
-        <div class="search">${icon("search")}<input class="field" id="lib-q" type="search" placeholder="Title, series, or author" aria-label="Search your library"></div>
+    <div class="library-controls lib-bar">
+      <div class="lib-bar-left" role="group" aria-label="Filter your library">
+        <div class="search">${icon("search")}<input class="field" id="lib-q" type="search" placeholder="Search library…" aria-label="Search your library"></div>
         <select class="field" id="lib-status" aria-label="Status"><option value="">Any status</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
         ${tags.length ? `<select class="field" id="lib-tag" aria-label="Collection"><option value="">All collections</option>${tags.map((t) => `<option ${t === tag ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
         ${smart ? `<button class="chip" type="button" id="lib-smart" aria-label="Remove ${esc(smart)} filter">${esc(smart)} ${icon("x")}</button>` : ""}
-        <button class="btn btn-sm" type="button" id="lib-reset" hidden>Clear filters</button>
+        <button class="btn btn-sm" type="button" id="lib-reset" hidden>Clear</button>
       </div>
-      <div class="library-resultbar">
-        <p class="muted" id="lib-result-count" role="status"></p>
-        <div class="library-actions">
-          <select class="field" id="lib-sort" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${state.sort === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-          <div class="seg" role="group" aria-label="Layout">
-            <button type="button" data-layout="grid" aria-pressed="${state.layout === "grid"}" aria-label="Grid">${icon("grid")}</button>
-            <button type="button" data-layout="list" aria-pressed="${state.layout === "list"}" aria-label="List">${icon("list")}</button><button type="button" data-layout="shelf" aria-pressed="${state.layout === "shelf"}" aria-label="Shelf">${icon("shelf")}</button>
-          </div>
-          <button class="btn btn-sm" type="button" id="lib-select" aria-pressed="false">${icon("check")}Select</button>
-          <details class="library-tools">
-            <summary class="btn btn-sm">Tools</summary>
-            <div class="library-tools-menu">
-              <button class="btn btn-sm btn-ghost" type="button" id="lib-ft">${icon("search")}Search inside books</button>
-              <button class="btn btn-sm btn-ghost" type="button" id="lib-dups">${icon("list")}Find duplicates</button>
-              <button class="btn btn-sm btn-ghost" type="button" id="lib-csv">${icon("download")}Export as CSV</button>
-            </div>
-          </details>
+      <div class="lib-bar-right">
+        <span class="muted lib-count" id="lib-result-count" role="status"></span>
+        <select class="field" id="lib-sort" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${state.sort === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <div class="seg" role="group" aria-label="Layout">
+          <button type="button" data-layout="grid" aria-pressed="${state.layout === "grid"}" aria-label="Grid">${icon("grid")}</button>
+          <button type="button" data-layout="list" aria-pressed="${state.layout === "list"}" aria-label="List">${icon("list")}</button><button type="button" data-layout="shelf" aria-pressed="${state.layout === "shelf"}" aria-label="Shelf">${icon("shelf")}</button>
         </div>
+        <button class="btn btn-sm" type="button" id="lib-select" aria-pressed="false">${icon("check")}Select</button>
+        <details class="library-tools">
+          <summary class="btn btn-sm">Tools</summary>
+          <div class="library-tools-menu">
+            <button class="btn btn-sm btn-ghost" type="button" id="lib-ft">${icon("search")}Search inside books</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="lib-dups">${icon("list")}Find duplicates</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="lib-csv">${icon("download")}Export as CSV</button>
+          </div>
+        </details>
       </div>
     </div>
     <div class="toolbar" id="bulk" hidden style="padding:10px 12px;border-radius:10px;background:var(--accent-soft)">
@@ -261,6 +278,13 @@ async function renderLibrary(view, tab, tag = "") {
     }[state.sort];
     return items.sort(by);
   };
+  $("#lib-pick", view)?.addEventListener("click", () => {
+    const pool = filtered().filter((i) => i.status !== "completed");
+    const list = pool.length ? pool : filtered();
+    if (!list.length) return toast("No titles match the current filters.");
+    const pick = list[Math.floor(Math.random() * list.length)];
+    toast(`Picked “${pick.title}”`, { action: "Open", onAction: () => openItem(pick) });
+  });
   const draw = () => {
     const items = filtered();
     const groups = tab === "series" ? seriesGroups(items).sort((a, b) => naturalCompare(a.title, b.title)) : null;

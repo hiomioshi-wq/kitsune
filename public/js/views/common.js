@@ -49,7 +49,7 @@ export async function openItem(item, opts = {}) {
 
 export function itemCard(item, prog, { select = false, selected = false } = {}) {
   const pct = progressPct(prog);
-  const meta = item.type === "manga" ? `${item.pages || "?"}p` : item.type === "audio" ? "Audio" : item.source?.kind === "epub" ? "EPUB" : item.source?.kind === "gutenberg" ? "Gutenberg" : "Book";
+  const meta = item.type === "manga" ? (item.pages ? `${item.pages}p` : "Manga") : item.type === "audio" ? "Audio" : item.source?.kind === "epub" ? "EPUB" : item.source?.kind === "gutenberg" ? "Gutenberg" : "Book";
   const desc = String(item.description || item.blurb || "");
   const muted = (localStorage.getItem("kitsune.mutedCW") || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
   if (localStorage.getItem("kitsune.hideMutedCW") === "1" && muted.length && muted.some((k) => desc.toLowerCase().includes(k))) return "";

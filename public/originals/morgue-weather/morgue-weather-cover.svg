@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Morgue Weather</title>
+  <desc id="desc">A stark horror cover showing a steel autopsy drawer under a red storm cloud.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#19191d"/><stop offset="1" stop-color="#050608"/></linearGradient>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#aeb3b4"/><stop offset=".45" stop-color="#454a4d"/><stop offset="1" stop-color="#15181b"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <ellipse cx="310" cy="230" rx="180" ry="90" fill="#8e1c26" opacity=".42" filter="url(#blur)"/>
+  <path d="M65 320h470v350H65z" fill="#252a2e" stroke="#777b7b" stroke-width="5"/>
+  <path d="M93 359h414v210H93z" fill="url(#steel)" stroke="#c0c3c2" stroke-width="4"/>
+  <path d="M110 385h380v160H110z" fill="#101215"/>
+  <path d="M180 460c45-62 180-62 230 0-48 50-179 50-230 0z" fill="#777" opacity=".65"/>
+  <path d="M274 458h52m-26-27v54" stroke="#d7d8d6" stroke-width="5"/>
+  <rect x="275" y="575" width="50" height="24" rx="3" fill="#9a232b"/>
+  <path d="M300 120c-25 65-10 108 0 142 12-34 28-77 0-142z" fill="#ae2732" opacity=".75"/>
+  <text x="300" y="745" fill="#eee9df" text-anchor="middle" font-family="Georgia,serif" font-size="60" letter-spacing="5">MORGUE</text>
+  <text x="300" y="812" fill="#b72b36" text-anchor="middle" font-family="Georgia,serif" font-size="58" letter-spacing="9">WEATHER</text>
+  <text x="300" y="855" fill="#9b9a96" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">THE NIGHT SHIFT NEVER CLEARS</text>
+</svg>

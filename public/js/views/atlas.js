@@ -1,7 +1,7 @@
 // The Atlas: your library as a night sky. Each title is a star, each series or author a constellation.
 // Finished titles burn gold, the ones you're reading glow in your accent, unread ones are faint. Drag to pan,
 // scroll or pinch to zoom, search to fly to a star.
-import { $, $$, esc, icon } from "../util.js";
+import { $, $$, esc, icon, toast } from "../util.js";
 import { lib, allProgress, progressPct, coverSrc, getItem } from "../store.js";
 import { setCrumbs } from "../main.js";
 import { openItem } from "./common.js";
@@ -56,11 +56,15 @@ export async function render(view) {
   const far = Array.from({ length: 260 }, () => ({ x: home.x - 600 + rnd() * (home.w + 1200), y: home.y - 600 + rnd() * (home.h + 1200), r: rnd() * 1.4 + 0.3, o: rnd() * 0.6 + 0.15, d: rnd() * 6 }));
 
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Your library, mapped</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="222" src="/originals/feature-logos/atlas.png" alt="Atlas"></h1>
-      <p class="lede">${items.length} ${items.length === 1 ? "star" : "stars"} in ${cons.length} ${cons.length === 1 ? "constellation" : "constellations"}. Gold for finished, glowing for in progress, faint for waiting.</p></div></div>
+    <header class="lib-head">
+      <div class="lib-head-title"><h1 class="h1">Atlas</h1>
+        <p class="lede">${items.length} ${items.length === 1 ? "star" : "stars"} in ${cons.length} ${cons.length === 1 ? "constellation" : "constellations"} — gold for finished, glowing for reading.</p></div>
+    </header>
     <div class="atlas" id="atlas">
       <div class="atlas-tools">
         <div class="seg atlas-filter" role="group" aria-label="Show">${[["all", `All ${items.length}`], ["reading", `Reading ${counts.reading}`], ["done", `Finished ${counts.done}`], ["unread", `Unread ${counts.unread}`]].map(([v, l], i) => `<button type="button" data-f="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
+        <button class="btn" type="button" id="atlas-surprise">Surprise me</button>
+        <details class="atlas-guide"><summary class="btn">Constellations <span aria-hidden="true">${cons.length}</span></summary><div class="atlas-guide-list" role="group" aria-label="Browse constellations">${cons.map((c, i) => `<button type="button" data-constellation="${i}"><span>${esc(c.name)}</span><small>${c.n} ${c.n === 1 ? "title" : "titles"}</small></button>`).join("")}</div></details>
         <label class="atlas-search">${icon("search")}<input type="search" id="atlas-q" placeholder="Find a star…" list="atlas-list" aria-label="Find a title"><datalist id="atlas-list">${stars.map((s) => `<option value="${esc(s.it.title)}">`).join("")}</datalist></label>
       </div>
       <svg class="atlas-sky" id="atlas-sky" viewBox="${home.x} ${home.y} ${home.w} ${home.h}" role="group" aria-label="Star map of your library">
@@ -133,6 +137,23 @@ export async function render(view) {
     card.hidden = false;
     if (pin) { const w = Math.min(vb.w, 520), h = vb.h * (w / vb.w); fly({ x: s.x - w / 2, y: s.y - h / 2, w, h }); }
   };
+  $("#atlas-surprise", view).onclick = () => {
+    const filter = sky.dataset.f || "all", q = $("#atlas-q", view).value.trim().toLowerCase();
+    let choices = stars.map((s, k) => ({ s, k })).filter(({ s }) => (filter === "all" || s.state === filter) && (!q || s.it.title.toLowerCase().includes(q)));
+    if (!choices.length) { toast("No stars match the current filter and search."); return; }
+    const current = sky.querySelector(".at-star.sel");
+    if (choices.length > 1 && current) choices = choices.filter(({ k }) => String(k) !== current.dataset.k);
+    const { k } = choices[Math.floor(Math.random() * choices.length)];
+    show($(`.at-star[data-k="${k}"]`, sky), true);
+  };
+  $$("[data-constellation]", view).forEach((button) => { button.onclick = () => {
+    const group = cons[Number(button.dataset.constellation)], star = group && group.pts[0];
+    if (!star) return;
+    const k = stars.indexOf(star);
+    $(".atlas-guide", view).open = false;
+    $("#atlas-q", view).value = "";
+    show($(`.at-star[data-k="${k}"]`, sky), true);
+  }; });
   sky.addEventListener("click", (e) => { const g = e.target.closest(".at-star"); if (moved > 6) return; if (g) show(g, true); else { card.hidden = true; sky.classList.remove("focus-g"); $$(".hot", sky).forEach((x) => x.classList.remove("hot")); $$(".sel", sky).forEach((x) => x.classList.remove("sel")); } });
   sky.addEventListener("keydown", (e) => { const g = e.target.closest?.(".at-star"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); show(g, true); } });
   sky.addEventListener("focusin", (e) => { const g = e.target.closest?.(".at-star"); if (g) show(g); });

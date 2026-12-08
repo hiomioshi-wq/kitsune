@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22142b"/>
+      <stop offset="55%" stop-color="#5a2652"/>
+      <stop offset="100%" stop-color="#e37a8c"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2c38"/>
+      <stop offset="100%" stop-color="#1b1420"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <!-- Stars & pink glitter motes -->
+  <circle cx="90" cy="85" r="2.2" fill="#ffd9ec" opacity="0.85"/>
+  <circle cx="170" cy="52" r="1.5" fill="#fff" opacity="0.7"/>
+  <circle cx="290" cy="110" r="2.5" fill="#ffb3d9" opacity="0.9"/>
+  <circle cx="430" cy="68" r="1.8" fill="#fff" opacity="0.75"/>
+  <circle cx="520" cy="125" r="2.4" fill="#ffd9ec" opacity="0.85"/>
+  <circle cx="135" cy="175" r="1.6" fill="#ffb3d9" opacity="0.65"/>
+  <circle cx="475" cy="195" r="2.0" fill="#ffb3d9" opacity="0.7"/>
+  <!-- Desert sun -->
+  <circle cx="300" cy="370" r="115" fill="#ff9eb5" opacity="0.22"/>
+  <circle cx="300" cy="370" r="76" fill="#ffd1dc" opacity="0.9"/>
+  <!-- Desert mesas -->
+  <path d="M 0 470 L 90 420 L 185 420 L 230 470 L 380 470 L 420 410 L 520 410 L 600 470 L 600 620 L 0 620 Z" fill="#3b1d36"/>
+  <!-- Highway perspective -->
+  <polygon points="270,470 330,470 540,900 60,900" fill="url(#road)"/>
+  <line x1="300" y1="485" x2="300" y2="520" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="545" x2="300" y2="595" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <line x1="300" y1="625" x2="300" y2="690" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  <!-- Cupcake silhouette emblem -->
+  <g transform="translate(300 325)">
+    <path d="M -38 22 L -28 62 L 28 62 L 38 22 Z" fill="#fff6e6" stroke="#22142b" stroke-width="4"/>
+    <path d="M -46 22 C -46 -12 -22 -28 0 -30 C 22 -28 46 -12 46 22 Z" fill="#ff7eb6" stroke="#22142b" stroke-width="4"/>
+    <path d="M 0 -46 C -6 -54 -18 -50 -16 -40 C -14 -30 0 -22 0 -22 C 0 -22 14 -30 16 -40 C 18 -50 6 -54 0 -46 Z" fill="#ff3b7f" stroke="#22142b" stroke-width="3"/>
+  </g>
+  <!-- Title plaque -->
+  <rect x="30" y="640" width="540" height="210" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="50" y="715" font-size="50" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33">Bestie, Literally</text>
+  <text x="50" y="762" font-size="23" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#6b2d5c">A Madison Spinoff Novel · Her POV</text>
+  <text x="50" y="822" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#c8283a" font-weight="700">A KITSUNE ORIGINAL · MADISON, NOMAD</text>
+</svg>

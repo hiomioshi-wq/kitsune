@@ -46,6 +46,10 @@ export const PRESETS = {
   dyslexia: {"name":"Easy reading","mode":"light","bg":"#fbf6e6","surface":"#fffdf3","ink":"#20201c","muted":"#55554c","line":"#e4dcc0","accent":"#1d5fa8","font":"atkinson","display":"body"},
   twilight: {"name":"Twilight","mode":"dark","bg":"#151433","surface":"#201d45","ink":"#efedfb","muted":"#9893c8","line":"#37325f","accent":"#ff9d5c","font":"body","display":"display"},
   fern: {"name":"Fern","mode":"light","bg":"#e4efe9","surface":"#f2f8f4","ink":"#1c2b26","muted":"#55706a","line":"#c5dbd2","accent":"#0f7d6e","font":"body","display":"mincho"},
+  kobangold: {"name":"Gilded Koban","mode":"dark","bg":"#14110b","surface":"#211b11","ink":"#faf1db","muted":"#bfa97e","line":"#3f341f","accent":"#f4c44e","font":"body","display":"mincho"},
+  shrinelacquer: {"name":"Shrine Lacquer","mode":"light","bg":"#fdf4ec","surface":"#fffaf5","ink":"#2e1512","muted":"#7a4b43","line":"#efd3c8","accent":"#c93424","font":"body","display":"mincho"},
+  moonlitjade: {"name":"Moonlit Jade","mode":"dark","bg":"#0b1917","surface":"#132825","ink":"#e2f5f0","muted":"#89b5aa","line":"#22443e","accent":"#4fe0b5","font":"body","display":"display"},
+  imperialgold: {"name":"Imperial Gold","mode":"dark","bg":"#1a0d10","surface":"#29151a","ink":"#fff4dc","muted":"#d4b483","line":"#4d2930","accent":"#ffd15c","font":"body","display":"mincho"},
 };
 const FONT_BODY = { body: '"Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif', atkinson: '"Atkinson Hyperlegible", system-ui, sans-serif', serif: '"Literata", Georgia, serif', lexend: '"Lexend", system-ui, sans-serif', mono: '"IBM Plex Mono", ui-monospace, monospace' };
 const FONT_DISPLAY = { display: '"Dela Gothic One", "Arial Black", Impact, sans-serif', mincho: '"Shippori Mincho", "Hiragino Mincho ProN", serif', serif: '"Literata", Georgia, serif', body: FONT_BODY.body };

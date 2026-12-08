@@ -14,6 +14,18 @@ export const COMMONS = [
   C("chesney_c", "Chesney the Kettle", 2, 2, ["handbuff", 2], "Reveal: a card in hand gets +2. Yesterday's water.", "thing"), C("almanac_c", "Cradle Bay Almanac", 4, 5, ["aura", 1], "Your other cards here have +1. Tarred canvas.", "thing"),
   C("holdqueue_c", "1974 Hold Queue", 3, 3, ["late", 3], "+3 if played in round 5 or 6. Four hundred cords.", "thing"), C("frostlily_c", "Silver Frost-Lily", 1, 2, ["grow", 1], "Gains +1 at the end of each round. Moonlight ink.", "thing"),
   C("calypso_espresso_c", "C-Sharp Espresso", 2, 3, ["steal", 2], "Reveal: takes 2 power from the strongest enemy card here. Black Friday.", "thing"), C("calypso_rimowa_c", "Stolen Rimowa", 3, 4, ["draw", 1], "Reveal: draw a card. Zero guilt, bestie.", "thing"),
+  C("matchbook_c", "Phosphor Matchbook", 1, 2, ["charge", 1], "Reveal: +1 energy next round. Warm sulfur map.", "thing"),
+  C("teawren_c", "Cirrus Wren", 2, 2, ["hop"], "Reveal: glides to your weakest other lantern.", "beast"),
+  C("mail4b_c", "Mailbox Key 4B", 2, 3, ["handbuff", 2], "Reveal: a card in hand gets +2. Brass tag.", "thing"),
+  C("stilllantern_c", "Still-Tide Buoy", 3, 4, ["anchor", 1], "Cannot be weakened above calm water.", "thing"),
+  C("starling_c", "Starling Flock", 2, 2, ["summon", 1], "Reveal: adds a Paper Fox to each other lantern.", "beast"),
+  C("fifthmic_c", "Fifth Condenser", 3, 3, ["aura", 1], "Your other cards here have +1.", "thing"),
+  C("brasspear_c", "Ticking Pear", 2, 2, ["grow", 1], "Gains +1 at the end of each round.", "thing"),
+  C("redthread_c", "Scarlet Bobbin", 3, 4, ["steal", 1], "Reveal: takes 1 power from the strongest enemy card here.", "thing"),
+  C("tomorrowcase_c", "Tomorrow Vitrine", 4, 4, ["late", 4], "+4 if played in round 5 or 6.", "thing"),
+  C("river_eel_c", "Symphony Ribbon-Eel", 3, 4, ["buff", 1], "Reveal: your other cards here get +1.", "beast"),
+  C("papercrane_c", "Circus Crane", 2, 2, ["perfriend", 2], "+2 for each other card of yours here.", "beast"),
+  C("ashfolio_c", "Basalt Reading Lamp", 5, 7, ["sweep", 2], "Reveal: all enemy cards get -2.", "thing"),
 ];
 // One signature card per resident, won by beating them.
 export const SIGNATURES = [
@@ -172,6 +184,18 @@ export const SIGNATURES = [
   C("c-master_indigo", "Master Indigo", 4, 5, ["aura", 2], "Your other cards here have +2. The Fourteenth Color."), C("c-hengist", "Hengist", 3, 4, ["handbuff", 2], "Reveal: a card in hand gets +2. Harmony interest."), C("c-judge_bahomet", "Judge Bahomet", 4, 6, ["curse", 2], "Reveal: enemy cards here get -2. Case dismissed."),
   C("c-plum_badger", "Plum Badger", 2, 3, ["buff", 2], "Reveal: your other cards here get +2. Apology sourdough."), C("c-iona_fenn", "Iona Fenn", 3, 4, ["grow", 2], "Gains +2 at the end of each round. Cradle Bay Tidewriter."), C("c-ambrose_vell", "Ambrose Vell", 3, 4, ["steal", 1], "Reveal: takes 1 power from the strongest enemy card here. Office of Coasts."),
   C("c-calypso_cruise", "Calypso (All-Inclusive)", 5, 7, ["eat", 3], "Reveal: eats your weakest other card here and gains its power +3. Four thousand passengers."), C("c-calypso_afterparty", "Calypso (Afterparty)", 4, 6, ["aura", 2], "Your other cards here have +2. Zero character growth at the 24-hour diner."),
+  C("c-ie_press", "Proof-Runner Mara", 3, 4, ["buff", 2], "Reveal: your other cards here get +2. Hot lead & matchbooks."),
+  C("c-ot_kettle", "Hostess Hana (Orbit)", 4, 5, ["aura", 2], "Your other cards here have +2. Jasmine above clouds."),
+  C("c-bb_clinic", "Neighbor Mina (4B)", 2, 3, ["draw", 1], "Reveal: draw a card. Answers late knocks."),
+  C("c-ss2_light", "Watchman Orin (Still Sea)", 4, 6, ["anchor", 1], "Cannot be weakened. Paused tide sentinel."),
+  C("c-rs_runner", "Runner Mira (Riverstone)", 3, 4, ["hop"], "Reveal: glides to your weakest other lantern."),
+  C("c-ut_studio", "Vocalist Mei (Channel 5)", 4, 5, ["steal", 2], "Reveal: takes 2 power from the strongest enemy card here."),
+  C("c-sw_jonas", "Concierge Jonas (Suite 7)", 3, 4, ["handbuff", 3], "Reveal: a card in hand gets +3. Seven shutters."),
+  C("c-co_tamsin", "Orchardist Tamsin", 2, 3, ["grow", 2], "Gains +2 at the end of each round. Brass pears."),
+  C("c-rt_faye", "Detective Faye (Thread)", 4, 5, ["curse", 2], "Reveal: enemy cards here get -2. Pins receipts."),
+  C("c-mt_bram", "Docent Bram (Tomorrows)", 4, 5, ["late", 4], "+4 if played in round 5 or 6. Glass vitrine."),
+  C("c-sg_mariner", "Diver Toma (Sunken Signal)", 3, 4, ["charge", 2], "Reveal: +2 energy next round. Silt cable."),
+  C("c-pc_ringmaster", "Pippin (Paper Circus)", 3, 4, ["summon", 1], "Reveal: adds a Paper Fox to each other lantern."),
 ];
 export const TOKEN = C("token", "Paper Fox", 0, 1, null, "A folded fox.", "thing");
 export const ALL_CARDS = [...COMMONS, ...SIGNATURES, TOKEN];
@@ -203,6 +227,12 @@ export const LANTERNS = [
   ["shrine", "Kitsune Shrine", "Summons a Paper Fox for both sides when lit."],
   ["tide", "Moonwake Tide", "Odd-cost cards have +2."],
   ["velvet", "Velvet Stage", "Reveal effects trigger twice here."],
+  ["even", "Orbital Teahouse", "Even-cost cards have +2."],
+  ["thing", "Clockwork Press", "Thing cards have +2."],
+  ["folk", "Bluebell Parlor", "Folk cards have +2."],
+  ["quiet", "Sleeping Sea", "Cards costing 1 or 5 have +2."],
+  ["alpine", "Riverstone Bridge", "Cards here have +2 while alone."],
+  ["studio", "Undertone Studio", "Cards costing 4+ have +2."],
 ];
 export const FX_META = {
   draw: { tag: "Draw", tone: "sky" },
@@ -303,6 +333,12 @@ export function powerBreakdown(m, c, i, s, opts = {}) {
   if (t === "echo" && d.fx) out.push({ label: "Echo Cavern", delta: 1 });
   if (t === "mirror" && mine.length >= 2) out.push({ label: "Mirror Pond", delta: 2 });
   if (t === "tide" && d.cost % 2 === 1) out.push({ label: "Moonwake Tide", delta: 2 });
+  if (t === "even" && d.cost % 2 === 0) out.push({ label: "Orbital Teahouse", delta: 2 });
+  if (t === "thing" && d.kind === "thing") out.push({ label: "Clockwork Press", delta: 2 });
+  if (t === "folk" && d.kind === "folk") out.push({ label: "Bluebell Parlor", delta: 2 });
+  if (t === "quiet" && (d.cost === 1 || d.cost === 5)) out.push({ label: "Sleeping Sea", delta: 2 });
+  if (t === "alpine" && mine.length === 1) out.push({ label: "Riverstone Bridge", delta: 2 });
+  if (t === "studio" && d.cost >= 4) out.push({ label: "Undertone Studio", delta: 2 });
   if (s === "me" && m.boon && m.boon === d.kind) out.push({ label: "Gauntlet Boon", delta: 1 });
   const fx = d.fx;
   if (fx) {
@@ -329,6 +365,12 @@ export function basePower(m, c, i, s) {
   if (t === "echo" && d.fx) n += 1;
   if (t === "mirror" && mine.length >= 2) n += 2;
   if (t === "tide" && d.cost % 2 === 1) n += 2;
+  if (t === "even" && d.cost % 2 === 0) n += 2;
+  if (t === "thing" && d.kind === "thing") n += 2;
+  if (t === "folk" && d.kind === "folk") n += 2;
+  if (t === "quiet" && (d.cost === 1 || d.cost === 5)) n += 2;
+  if (t === "alpine" && mine.length === 1) n += 2;
+  if (t === "studio" && d.cost >= 4) n += 2;
   if (s === "me" && m.boon && m.boon === d.kind) n += 1;
   const fx = d.fx;
   if (fx) {
@@ -407,6 +449,12 @@ function ai(m) {
         if (t === "echo" && d.fx) v += 1;
         if (t === "mirror" && mineCount >= 1) v += 2;
         if (t === "tide" && d.cost % 2 === 1) v += 2;
+        if (t === "even" && d.cost % 2 === 0) v += 2;
+        if (t === "thing" && d.kind === "thing") v += 2;
+        if (t === "folk" && d.kind === "folk") v += 2;
+        if (t === "quiet" && (d.cost === 1 || d.cost === 5)) v += 2;
+        if (t === "alpine" && mineCount === 0) v += 2;
+        if (t === "studio" && d.cost >= 4) v += 2;
         const f = d.fx;
         if (f && t !== "hush") {
           const mult = t === "velvet" ? 2 : 1;

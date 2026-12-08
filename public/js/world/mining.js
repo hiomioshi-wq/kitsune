@@ -14,6 +14,10 @@ export const PICKS = [
   { lv: 6, name: "Sunstone Auger", pow: 14, reach: 74, cost: 3600, ore: { Voidglass: 5, Sunstone: 4 } },
   { lv: 7, name: "Aetherium Bore", pow: 20, reach: 80, cost: 5800, ore: { Mithril: 5, Chronos: 4, Aetherium: 2 } },
   { lv: 8, name: "Comet Pick", pow: 28, reach: 84, cost: 8800, ore: { Chronos: 5, Aetherium: 4 } },
+  { lv: 9, name: "Vitrine Bore", pow: 36, reach: 88, cost: 12400, ore: { Vitrine: 4, Bellbronze: 3 } },
+  { lv: 10, name: "Hourglass Drill", pow: 46, reach: 92, cost: 17500, ore: { HourglassSand: 4, Tideglass: 4, Embershard: 3 } },
+  { lv: 11, name: "Sovereign Core-Pick", pow: 60, reach: 96, cost: 24500, ore: { Mothcrystal: 4, Starquartz: 4, AfterlightOre: 3 } },
+  { lv: 12, name: "Nine-Tail Star-Drill", pow: 78, reach: 102, cost: 34000, ore: { SolsticeGold: 4, NinetailCore: 3 } },
 ];
 
 export const LAMPS = [
@@ -25,6 +29,10 @@ export const LAMPS = [
   { lv: 5, name: "Chronos Lantern", max: 300, cost: 2800 },
   { lv: 6, name: "Aetherial Beacon", max: 420, cost: 4500 },
   { lv: 7, name: "Starlight Lamp", max: 600, cost: 7200 },
+  { lv: 8, name: "Vitrine Prism Lamp", max: 840, cost: 10800 },
+  { lv: 9, name: "Hourglass Sun-Lamp", max: 1150, cost: 15500 },
+  { lv: 10, name: "Afterlight Halo", max: 1550, cost: 22000 },
+  { lv: 11, name: "Eternal Dawn Core", max: 2100, cost: 32000 },
 ];
 
 export const STRATA = [
@@ -36,6 +44,10 @@ export const STRATA = [
   { min: 26, name: "Cometfall Hollow", wall: "#0d0e1c", flA: "#232a52", flB: "#1b2142" },
   { min: 34, name: "The Vitrified Deep", wall: "#0a1216", flA: "#1c3f46", flB: "#163339" },
   { min: 46, name: "The Hourglass Floor", wall: "#1c150c", flA: "#4d3d1f", flB: "#3f321a" },
+  { min: 58, name: "The Bell-Bronze Seam", wall: "#1d140c", flA: "#523a1d", flB: "#422f18" },
+  { min: 72, name: "The Sleeping Sea Trench", wall: "#08141c", flA: "#16384c", flB: "#112c3c" },
+  { min: 88, name: "The Afterlight Mantle", wall: "#1a1026", flA: "#442254", flB: "#351a42" },
+  { min: 105, name: "The Nine-Tail Core", wall: "#1e1208", flA: "#5a3214", flB: "#46260e" },
 ];
 export const stratumFor = (d) => [...STRATA].reverse().find((s) => d >= s.min) || STRATA[0];
 
@@ -57,6 +69,14 @@ export const VEINS = [
   { id: "Aetherium", name: "Aetherium Crystal", c: "#5cf0c0", hp: 20, minD: 22, w: 2, mon: 380 },
   { id: "Vitrine", name: "Vitrine Vein", c: "#c4ecf0", hp: 26, minD: 32, w: 2, mon: 520 },
   { id: "HourglassSand", name: "Hourglass Sand", c: "#e8c578", hp: 30, minD: 42, w: 2, mon: 0, stam: 2 },
+  { id: "Bellbronze", name: "Bell-Bronze Seam", c: "#e8b44c", hp: 34, minD: 50, w: 2, mon: 680 },
+  { id: "Tideglass", name: "Tideglass Cluster", c: "#5ce1e6", hp: 38, minD: 56, w: 2, mon: 840 },
+  { id: "Embershard", name: "Embershard Ore", c: "#ff7a48", hp: 42, minD: 62, w: 2, mon: 1020 },
+  { id: "Mothcrystal", name: "Mothglass Crystal", c: "#d6b8ff", hp: 46, minD: 68, w: 2, mon: 1250 },
+  { id: "Starquartz", name: "Cirrus Starquartz", c: "#aee8ff", hp: 52, minD: 76, w: 2, mon: 1520 },
+  { id: "AfterlightOre", name: "Afterlight Brass", c: "#ff9e5e", hp: 58, minD: 84, w: 2, mon: 1850 },
+  { id: "SolsticeGold", name: "Solstice Gold", c: "#ffe875", hp: 64, minD: 92, w: 2, mon: 2200 },
+  { id: "NinetailCore", name: "Nine-Tail Sun-Core", c: "#ffae5c", hp: 72, minD: 100, w: 2, mon: 2800 },
 ];
 
 export function ensureMine(s) {

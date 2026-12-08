@@ -41,7 +41,15 @@ const LINES = [
 function loadBingo() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-    return { done: { 12: 1, ...(raw.done || {}) }, seals: raw.seals || 0, bingos: raw.bingos || 0 };
+    const done = { 12: 1 };
+    if (raw.done && typeof raw.done === "object" && !Array.isArray(raw.done)) {
+      for (let i = 0; i < TILES.length; i++) if (i !== 12 && raw.done[i]) done[i] = 1;
+    }
+    return {
+      done,
+      seals: Number.isFinite(raw.seals) ? Math.max(0, Math.floor(raw.seals)) : 0,
+      bingos: Number.isFinite(raw.bingos) ? Math.max(0, Math.min(LINES.length, Math.floor(raw.bingos))) : 0,
+    };
   } catch {
     return { done: { 12: 1 }, seals: 0, bingos: 0 };
   }
@@ -96,14 +104,13 @@ export async function render(view) {
       b.onclick = () => {
         const idx = +b.dataset.tile;
         if (idx === 12) return;
-        const before = countBingos();
         if (st.done[idx]) delete st.done[idx];
         else st.done[idx] = 1;
         const after = countBingos();
-        if (after > before) {
-          const gained = (after - before) * 10;
+        const gained = Math.max(0, after - st.bingos) * 10;
+        if (gained) {
           st.seals += gained;
-          st.bingos = Math.max(st.bingos, after);
+          st.bingos = after;
           toast(`BINGO! (${after} line${after > 1 ? "s" : ""}) +${gained} Shrine Seals!`);
         }
         saveBingo(st);

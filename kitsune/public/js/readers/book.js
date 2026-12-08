@@ -1,6 +1,6 @@
 // Book reader for Gutenberg texts, EPUBs and plain text files.
 import { $, $$, esc, icon, toast, clamp, api, debounce, fmtMinutes, contentNotes, coverTint } from "../util.js";
-import { settings, saveSettings, getProgress, setProgress, logStat, sessionTimer, getMarks, setMarks, saveItem, kvGet, kvSet, coverSrc } from "../store.js";
+import { settings, saveSettings, getProgress, setProgress, logStat, sessionTimer, getMarks, setMarks, saveItem, getItem, kvGet, kvSet, coverSrc } from "../store.js";
 import { openEpub, epubChapters } from "../epub.js";
 import { SOUNDSCAPES, playSoundscape, stopSoundscape, setSoundscapeVolume, currentSoundscape } from "../ambience.js";
 
@@ -26,9 +26,11 @@ const THEMES = { paper: ["#f7f4ec", "#2a2730", "Paper"], sepia: ["#f1e5cc", "#4a
 const WPM = 250;
 
 const B = { item: null, blocks: [], words: [], totalWords: 0, toc: [], pos: 0, lastLogged: 0, timer: null, marks: [], hls: [], urls: [], speaking: false, panel: null, page: 0 };
+let wikiHistory = [];
 const el = () => $("#book");
 
 export async function openBook(item, opts = {}) {
+  if (!opts.wikiNav) wikiHistory = [];
   closeBook(true);
   B.item = item; B.xray = null; B.xrayTexts = null;
   B.timer = sessionTimer(item.id);
@@ -162,7 +164,7 @@ async function load() {
     // A saved wiki article. Internal links become plain text inside the reader.
     let body = s.cachedHtml;
     if (!body) { const { page } = await import("../mediawiki.js"); body = (await page({ api: s.api, base: s.url.replace(/[^/]+$/, ""), name: s.wiki }, s.page)).html; }
-    html = `<h1>${esc(it.title)}</h1>${body.replace(/<a [^>]*data-wiki="[^"]*"[^>]*>(.*?)<\/a>/g, "$1")}<p class="end">From ${esc(s.wiki)} · ${esc(s.license || "see the original for licence")} · ${esc(s.url)}</p>`;
+    html = `<h1>${esc(it.title)}</h1>${body}<p class="end">From ${esc(s.wiki)} · ${esc(s.license || "see the original for licence")} · ${esc(s.url)}</p>`;
   } else if (s.kind === "script") {
     // A screenplay or stage script: same words, laid out like a script.
     let text = s.text;
@@ -203,6 +205,17 @@ async function load() {
   }
   markFootnotes();
   text.addEventListener("click", (e) => {
+    const wikiLink = e.target.closest("a[data-wiki]");
+    if (wikiLink && B.item?.source?.kind === "wiki") {
+      e.preventDefault();
+      const current = B.item, source = current.source, title = wikiLink.dataset.wiki;
+      const id = `wiki-${new URL(source.api).hostname}-${encodeURIComponent(title).replace(/%/g, "_").slice(0, 90)}`;
+      const url = source.url.replace(/[^/]+$/, "") + encodeURIComponent(title.replace(/ /g, "_"));
+      wikiHistory.push(current.id);
+      const next = { id, type: "book", title, author: "", lang: current.lang || "", source: { ...source, page: title, url }, origin: source.wiki || current.origin, tags: current.tags || [], status: "reading", rating: 0, added: Math.floor(Date.now() / 1000) };
+      saveItem(next).then((item) => openBook(item, { wikiNav: true })).catch((err) => toast(err.message));
+      return;
+    }
     const fr = e.target.closest(".fnref");
     if (fr) { e.preventDefault(); const body = B.blocks[Number(fr.dataset.fn)]; if (body) showNote(fr, ((t) => (/^\[Footnote/i.test(t) ? t.replace(FN_BODY, "").replace(/\]\s*$/, "") : t.replace(FN_BODY, "")).trim())(body.textContent.trim()),() => goTo(Number(body.dataset.p))); return; }
     const a = e.target.closest("[data-href]");
@@ -1034,6 +1047,7 @@ function wire() {
   $("#b-more").onclick = async () => {
     const { menu } = await import("../util.js");
     menu($("#b-more"), [
+      ...(B.item.source?.kind === "wiki" && wikiHistory.length ? [{ label: "Back to previous page", icon: "back", run: () => { const prev = getItem(wikiHistory.pop()); if (prev) openBook(prev, { wikiNav: true }); } }] : []),
       { label: B.autoOn ? "Stop auto-scroll" : "Auto-scroll", icon: "play", run: () => toggleAuto() },
       { label: "Search in book", icon: "search", run: () => openPanel("search") },
       { label: "Bookmarks and highlights", icon: "highlight", run: () => openPanel("notes") },

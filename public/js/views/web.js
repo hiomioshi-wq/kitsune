@@ -56,7 +56,8 @@ const DIAL = [
   ["Smithsonian Magazine", "https://www.smithsonianmag.com/", 200], ["Aeon", "https://aeon.co/", 0], ["The Marginalian", "https://www.themarginalian.org/", 30],
 ];
 const KIDS_HOSTS = /(^|\.)(wikipedia\.org|wikisource\.org|standardebooks\.org|gutenberg\.org|peppercarrot\.com|kids\.britannica\.com|nasa\.gov|natgeokids\.com)$/;
-const B = { tabs: [], active: 0, view: null };
+const B = { tabs: [], active: 0, view: null, split: { on: false, tabIdx: -1, width: 46 } };
+const mainBody = () => (B.view && ($("#kb-pane-main", B.view) || $("#kb-body", B.view)));
 
 // ---------- storage ----------
 const store = { engines: () => kvGet("webEngines", {}), history: () => kvGet("webHistory", []), marks: () => kvGet("webBookmarks", []) };
@@ -172,8 +173,9 @@ export async function render(view, _n, params = []) {
         <button class="icon-btn" type="button" data-b="back" aria-label="Back" title="Back (Alt ←)">${icon("back")}</button>
         <button class="icon-btn" type="button" data-b="fwd" aria-label="Forward" title="Forward (Alt →)">${icon("next")}</button>
         <button class="icon-btn" type="button" data-b="reload" aria-label="Reload" title="Reload">${svgReload}</button>
-        <form class="kb-addr" id="kb-addr" role="search"><span class="kb-lock" id="kb-lock" aria-hidden="true"></span>
+        <form class="kb-addr" id="kb-addr" role="search"><button type="button" class="kb-lock-btn" id="kb-lock-btn" aria-label="Site info and controls" title="Site info & controls"><span class="kb-lock" id="kb-lock" aria-hidden="true"></span></button>
           <input id="kb-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Address or search" placeholder="Search, type an address, or “words @site.com” to search one site">
+          <button type="button" class="kb-zoom-pill" id="kb-zoom-pill" hidden title="Click to reset text size to 100%"></button>
           <div class="kb-sugg" id="kb-sugg" role="listbox" hidden></div></form>
         <button class="icon-btn" type="button" data-b="sitesearch" id="kb-ss" aria-label="Search this site" title="Search this site (⌘⇧F)">${icon("search")}</button>
         <div class="seg kb-mode" id="kb-mode"><button type="button" data-mode="page" aria-pressed="true">Page</button><button type="button" data-mode="reader" aria-pressed="false">${icon("book")}Reader</button><button type="button" data-mode="live" aria-pressed="false" title="Run the page's JavaScript in a sealed sandbox">Live</button></div>
@@ -182,9 +184,11 @@ export async function render(view, _n, params = []) {
         <button class="icon-btn kb-shieldbtn" type="button" data-b="shield" id="kb-shield" aria-label="Privacy shield" title="Privacy shield" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke-linecap="round"/></svg><span id="kb-shield-n"></span></button>
         <button class="icon-btn kb-mediabtn" type="button" data-b="media" id="kb-media" aria-label="Media on this page" title="Videos, music and pictures on this page" hidden>${icon("play")}<span id="kb-media-n"></span></button>
         <button class="icon-btn" type="button" data-b="mark" id="kb-mark" aria-label="Bookmark" title="Bookmark">${icon("star")}</button>
+        <button class="icon-btn sm-hide" type="button" data-b="split" id="kb-split-btn" aria-pressed="${B.split.on}" aria-label="Split view" title="Split view (Alt+S)">${svgSplit}</button>
         <button class="icon-btn sm-hide" type="button" data-b="focus" aria-label="Focus mode" title="Focus mode: the browser fills the screen (Esc to leave)">${icon("expand")}</button>
         <button class="icon-btn" type="button" data-b="menu" id="kb-menu" aria-label="More" title="More">${icon("more")}</button>
       </div>
+      <div class="kb-bbar" id="kb-bbar" hidden aria-label="Bookmarks bar"></div>
       <div class="kb-prog" id="kb-prog"><i></i></div>
       <div class="kb-body" id="kb-body"></div>
     </div>`;
@@ -192,10 +196,14 @@ export async function render(view, _n, params = []) {
   try { WP9.init({ B, go }); } catch {}
   (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => lazyMods().then(() => { try { menuItems(); } catch {} }).catch(() => {}));
   drawTabs();
+  drawBookmarksBar();
+  if (B.split.on) ensureSplitLayout();
   if (want) { B.active = B.tabs.length; B.tabs.push(newTab(null)); drawTabs(); go(want); }
   else showTab();
 }
 const svgReload = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>`;
+const svgSplit = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16"/></svg>`;
+const svgTabSearch = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 
 function newTab(url) { return { id: uid("t-"), url: url || null, title: url ? host(url) : "New tab", hist: url ? [url] : [], idx: url ? 0 : -1, mode: "page", data: null, scroll: 0, zoom: 1 }; }
 const T = () => B.tabs[B.active];
@@ -210,10 +218,11 @@ function togglePin(i) {
 
 function drawTabs() {
   const el = $("#kb-tabs", B.view); if (!el) return;
-  el.innerHTML = B.tabs.map((t, i) => `<div draggable="true" class="kb-tab ${i === B.active ? "on" : ""} ${t.pinned ? "pinned" : ""}" ${t.color ? `style="--tabc:${TAB_COLORS[t.color] || "transparent"}" data-color="${t.color}"` : ""} role="tab" aria-selected="${i === B.active}" data-tab="${i}" title="${esc(t.custom || t.title)}">
+  el.innerHTML = B.tabs.map((t, i) => `<div draggable="true" class="kb-tab ${i === B.active ? "on" : ""} ${t.pinned ? "pinned" : ""}" ${t.color ? `style="--tabc:${TAB_COLORS[t.color] || "transparent"}" data-color="${t.color}"` : ""} role="tab" aria-selected="${i === B.active}" data-tab="${i}" title="${esc((t.custom || t.title) + (t.url ? " — " + host(t.url) : "") + (t.mode !== "page" ? ` (${t.mode})` : ""))}">
       ${t.url ? `<img src="${esc(favicon(t.url))}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${esc(host(t.url)[0] || "·").toUpperCase()}'}))">` : `<b>+</b>`}
       <span>${esc(t.custom || t.title || "New tab")}</span><button type="button" class="kb-x" data-close="${i}" aria-label="Close tab">×</button></div>`).join("")
-    + `<button class="kb-newtab" type="button" data-b="newtab" aria-label="New tab" title="New tab (⌘T)">${icon("plus")}</button>`;
+    + `<button class="kb-newtab" type="button" data-b="newtab" aria-label="New tab" title="New tab (⌘T)">${icon("plus")}</button>`
+    + `<button class="kb-tabs-search" type="button" data-b="alltabs" aria-label="Search open tabs" title="Search all tabs (⌘⇧A)">${svgTabSearch}</button>`;
 }
 
 // A background tab keeps its page text but lets go of the big parsed copy of it. It comes back on demand, so nothing is lost.
@@ -243,6 +252,8 @@ function syncBar() {
   $("[data-b=fwd]", v).disabled = t.idx >= t.hist.length - 1;
   $$("#kb-mode [data-mode]", v).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === t.mode)));
   $("#kb-lock", v).className = "kb-lock " + (t.url?.startsWith("https:") ? "secure" : t.url ? "plain" : "");
+  const zp = $("#kb-zoom-pill", v);
+  if (zp) { const z = t.zoom || 1; zp.hidden = Math.abs(z - 1) < 0.01; zp.textContent = `${Math.round(z * 100)}%`; }
   store.marks().then((m) => $("#kb-mark", v)?.setAttribute("aria-pressed", String((m || []).some((x) => x.url === t.url))));
 }
 const progress = (on) => B.view && $("#kb-prog", B.view).classList.toggle("on", on);
@@ -268,7 +279,7 @@ async function go(input, { push = true, newTab: inNew = false, fresh = false } =
   stopSay(); stopAuto(); $("#kb-outline", B.view)?.remove(); $("#kb-pager", B.view)?.remove(); { const sb = B.view && $("#kb-shield", B.view); if (sb) sb.hidden = true; }
   E.hideTip(); { const mb = B.view && $("#kb-media", B.view); if (mb) mb.hidden = true; }
   $("#kb-url", B.view).value = url; drawTabs(); syncBar(); progress(true);
-  const body = $("#kb-body", B.view);
+  const body = mainBody();
   if (!body.querySelector(".kb-page, .kb-reader")) body.innerHTML = `<div class="kb-loading"><span class="kb-spin"></span>Loading ${esc(host(url))}…</div>`;
   let r;
   const localFetch = async () => {
@@ -327,15 +338,15 @@ async function go(input, { push = true, newTab: inNew = false, fresh = false } =
   persistTabs();
 }
 function errorPage(url, msg) {
-  kvGet("webOffline", []).then((list) => { const x = (list || []).find((y) => y.url === url); const acts = B.view && $(".kb-err .hero-actions", B.view); if (!x || !acts) return; const b = document.createElement("button"); b.className = "btn btn-accent"; b.type = "button"; b.innerHTML = `${icon("download")}Open the copy you saved`; b.onclick = () => openOffline(x, true); acts.prepend(b); });
-  $("#kb-body", B.view).innerHTML = `<div class="kb-err"><h2>That page didn't open</h2><p>${esc(msg)}</p>
+  kvGet("webOffline", []).then((list) => { const x = (list || []).find((y) => y.url === url); const acts = B.view && $(".kb-err .hero-actions", mainBody()); if (!x || !acts) return; const b = document.createElement("button"); b.className = "btn btn-accent"; b.type = "button"; b.innerHTML = `${icon("download")}Open the copy you saved`; b.onclick = () => openOffline(x, true); acts.prepend(b); });
+  mainBody().innerHTML = `<div class="kb-err"><h2>That page didn't open</h2><p>${esc(msg)}</p>
     <p class="muted">Some sites block apps like Kitsune, or only work with their own scripts or a sign-in.</p>
     <div class="hero-actions"><a class="btn btn-accent" href="${esc(url)}" target="_blank" rel="noopener">${icon("link")}Open in your browser</a><button class="btn" type="button" data-b="reload">Try again</button>
     <button class="btn" type="button" data-websearch="${esc(url)}">${icon("search")}Search for it</button><button class="btn" type="button" data-b="wayback">${icon("clock")}Try an archived copy</button><button class="btn" type="button" data-b="another">${icon("globe")}Try another way</button></div></div>`;
 }
 
 async function paint(t) {
-  const r = t.data, body = $("#kb-body", B.view);
+  const r = t.data, body = mainBody();
   if (r.file) return viewFile(t, r) || fileCard(r);
   if (r.kind === "text" || r.kind === "json" || r.kind === "xml") { t.title = safeDec(r.url.split("/").pop() || host(r.url)); drawTabs(); remember(r.url, t.title); if (r.kind === "text" && (/markdown/i.test(r.ctype || "") || /\.(md|markdown|mdown|mkd)$/i.test((r.url.split(/[?#]/).pop() || "").split("/").pop() || ""))) return void mdView(t, r); if (WC.viewSpecial(t, r, body, go)) return void drawTabs(); return viewText(t, r); }
   const doc = new DOMParser().parseFromString(r.html, "text/html");
@@ -360,7 +371,7 @@ async function paint(t) {
 const DROP = "script, iframe, frame, frameset, object, embed, applet, base, meta, template:not([shadowrootmode]):not([shadowroot]), portal, noscript link, link:not([rel~=stylesheet])";
 async function pageView(t, doc, baseUrl) {
   const _p0 = performance.now(), _lap = (n) => { if (localStorage.getItem("kitsune.webPerf")) console.log("[perf]", n, Math.round(performance.now() - _p0)); };
-  const body = $("#kb-body", B.view);
+  const body = mainBody();
   const base = new URL(doc.querySelector("base[href]")?.getAttribute("href") || baseUrl, baseUrl).href;
   t.shield = { scripts: doc.querySelectorAll("script").length, trackers: 0, banners: 0, hosts: new Set(), on: shieldOn(t) };
   const abs0 = (u) => { try { return new URL(u, base).href; } catch { return ""; } };
@@ -451,6 +462,7 @@ async function pageView(t, doc, baseUrl) {
   $(`#kbf-${t.id}`)?.remove();
   if (fonts) { const st = document.createElement("style"); st.id = "kbf-" + t.id; st.textContent = fonts; document.head.append(st); }
   root.addEventListener("click", (e) => onPageClick(e, root, t));
+  attachStatusPill(root, t);
   E.hydrate(root);
   E.attachLinkPreviews(root);
   markZoomable(root);
@@ -483,7 +495,7 @@ async function expandCss(text, from, depth) {
 }
 // The page's html, body and :root rules are pointed at Kitsune's stand-ins inside the shadow root.
 function scopeCss(css) {
-  const fonts = (css.match(/@font-face\s*\{[^}]*\}/gi) || []).join("\n");
+  const fonts = (css.match(/@font-face\s*\{[^}]*\}/gi) || []).map((f) => (/font-display\s*:/i.test(f) ? f : f.replace(/\}$/, ";font-display:swap;}"))).join("\n");
   const scoped = css.replace(/@font-face\s*\{[^}]*\}/gi, "")
     .replace(/(^|[\s,{}>+~(])(:root|html)(?=[\s,.{:#[>+~)])/gi, "$1.kb-html")
     .replace(/(^|[\s,{}>+~(])body(?=[\s,.{:#[>+~)])/gi, "$1.kb-body")
@@ -518,6 +530,7 @@ function onPageClick(e, root, t) {
   if (/\.(epub|pdf|cbz|cbr|zip)(\?|#|$)/i.test(href)) return downloadAsk(href, a.textContent.trim());
   if (/\.user\.(js|css)(\?|#|$)/i.test(href)) return US.installFromUrl(href);
   if (e.shiftKey) return peek(href);
+  if ((e.metaKey || e.ctrlKey) && e.altKey) return openInSplit(href);
   if (e.altKey) { B.tabs.splice(B.active + 1, 0, Object.assign(newTab(null), { mode: "reader" })); B.active++; drawTabs(); return go(href); } // Alt-click: straight to Reader mode in a new tab
   go(href, { newTab: e.metaKey || e.ctrlKey || e.button === 1 });
 }
@@ -557,17 +570,46 @@ async function readerArticle(t) {
   return { ...art, content: d.body.innerHTML, words: (art.textContent || "").split(/\s+/).length };
 }
 async function readerView(t) {
-  const body = $("#kb-body", B.view);
+  const body = mainBody();
   body.innerHTML = `<div class="kb-loading"><span class="kb-spin"></span>Making a clean copy…</div>`;
   let art = null;
   try { art = await readerArticle(t); } catch { /* falls through */ }
   if (T() !== t || t.mode !== "reader") return;
   if (!art) { toast("Kitsune couldn't find an article on this page. Showing the page itself."); t.mode = "page"; syncBar(); return pageView(t, new DOMParser().parseFromString(t.data.html, "text/html"), t.data.url); }
   t.article = art;
+  const look = READ_LOOK();
   body.innerHTML = `<article class="kb-reader" id="kb-reader" style="--kbz:${t.zoom}">
+    <div class="kb-reader-bar" id="kb-rbar" role="toolbar" aria-label="Reader controls">
+      <div class="kb-reader-grp" aria-label="Paper theme">
+        ${[["app", "Auto"], ["paper", "Paper"], ["sepia", "Sepia"], ["dusk", "Dusk"], ["night", "Night"]].map(([v, n]) => `<button type="button" class="kb-theme-dot" data-rt="${v}" aria-pressed="${look.theme === v}" title="${n} theme" aria-label="${n} theme"></button>`).join("")}
+      </div>
+      <span class="kb-reader-sep"></span>
+      <div class="kb-reader-grp" aria-label="Font family">
+        ${[["serif", "Serif"], ["sans", "Sans"], ["hyper", "Hyper"], ["mono", "Mono"]].map(([v, n]) => `<button type="button" class="kb-rbtn" data-rf="${v}" aria-pressed="${look.font === v}">${n}</button>`).join("")}
+      </div>
+      <span class="kb-reader-sep"></span>
+      <div class="kb-reader-grp" aria-label="Text size">
+        <button type="button" class="kb-rbtn" data-rz="-0.1" title="Smaller text">A−</button>
+        <button type="button" class="kb-rbtn" data-rz="0.1" title="Larger text">A+</button>
+      </div>
+      <span class="kb-reader-sep"></span>
+      <div class="kb-reader-grp" aria-label="Column width">
+        ${[[32, "Narrow"], [40, "Medium"], [54, "Wide"]].map(([w, n]) => `<button type="button" class="kb-rbtn" data-rw="${w}" aria-pressed="${Math.abs((look.width || 40) - w) <= 4}">${n}</button>`).join("")}
+      </div>
+      <span class="kb-reader-sep"></span>
+      <div class="kb-reader-toc">
+        <button type="button" class="kb-rbtn" id="kb-rtoc-btn" aria-expanded="false">${icon("toc")}Contents</button>
+        <div class="kb-toc-pop" id="kb-rtoc-pop" hidden></div>
+      </div>
+      <button type="button" class="kb-rbtn" id="kb-rsay" title="Read aloud">${icon("speak")}Listen</button>
+      <button type="button" class="kb-rbtn" id="kb-rrsvp" title="Speed reader">⚡ Speed</button>
+      <button type="button" class="kb-rbtn" id="kb-rfocus" aria-pressed="false" title="Focus paragraph mode">◎ Focus</button>
+      <button type="button" class="kb-rbtn" data-b="save" title="Save to library">${icon("plus")}Save</button>
+      <span class="kb-rleft" id="kb-rleft">${Math.max(1, Math.round(art.words / 230))} min left</span>
+    </div>
     <p class="kb-site"><img src="${esc(favicon(t.data.url))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">${esc(art.siteName || host(t.data.url))}</p>
     <h1>${esc(art.title || t.title)}</h1>
-    <p class="kb-meta">${[art.byline, `${Math.max(1, Math.round(art.words / 230))} min read`].filter(Boolean).map(esc).join(" · ")}</p>
+    <p class="kb-meta">${[art.byline, `${art.words.toLocaleString()} words`, `${Math.max(1, Math.round(art.words / 230))} min read`].filter(Boolean).map(esc).join(" · ")}</p>
     <div class="kb-art">${art.content}</div>
     <div class="kb-art-media" id="kb-art-media"></div>
     <div class="kb-endbar"><button class="btn btn-accent" type="button" data-b="save">${icon("plus")}Save to my library</button><a class="btn" href="${esc(t.data.url)}" target="_blank" rel="noopener">${icon("link")}Original page</a></div>
@@ -580,18 +622,20 @@ async function readerView(t) {
     const cards = [...src.querySelectorAll(".kbx")].slice(0, 12);
     if (n && cards.length) { host2.innerHTML = `<h2>Media on this page</h2>`; cards.forEach((c) => host2.append(document.importNode(c, true))); E.hydrate(host2); }
   }
+  wireReaderBar(rd);
+  attachStatusPill(rd, t);
   E.attachLinkPreviews(rd);
   applyClips(rd, t); selectionBar(rd, t); swipeNav(rd); syncFollow(t);
   markZoomable(rd);
   applyReaderLook(rd);
   readProgress(rd);
-  rd.addEventListener("click", (e) => { E.hideTip(); if (embedClick(e)) return; const im = e.target.closest("img.kb-zoomable"); if (im) { e.preventDefault(); const all = pageImages(rd), at = all.findIndex((x) => x.el === im); return E.lightbox(at >= 0 ? all : [{ el: im, src: fullSize(im), alt: im.alt, full: fullSize(im) }], Math.max(0, at)); } const a = e.target.closest("a[href]"); if (!a) return; e.preventDefault(); const h = a.getAttribute("href"); if (/^https?:/i.test(a.href)) go(a.href); else if (h.startsWith("#")) rd.querySelector(CSS.escape(h))?.scrollIntoView(); });
+  rd.addEventListener("click", (e) => { E.hideTip(); if (embedClick(e)) return; const im = e.target.closest("img.kb-zoomable"); if (im) { e.preventDefault(); const all = pageImages(rd), at = all.findIndex((x) => x.el === im); return E.lightbox(at >= 0 ? all : [{ el: im, src: fullSize(im), alt: im.alt, full: fullSize(im) }], Math.max(0, at)); } const a = e.target.closest("a[href]"); if (!a) return; e.preventDefault(); const h = a.getAttribute("href"); if (/^https?:/i.test(a.href)) { if ((e.metaKey || e.ctrlKey) && e.altKey) openInSplit(a.href); else go(a.href, { newTab: e.metaKey || e.ctrlKey || e.button === 1 }); } else if (h.startsWith("#")) rd.querySelector(CSS.escape(h))?.scrollIntoView({ behavior: "smooth" }); });
 }
 
 // ---------- files: ebooks and comics go straight into the library ----------
 function fileCard(r) {
   const name = r.file.name || "file", mb = (r.file.size / 1e6).toFixed(1), ok = /\.(epub|pdf|cbz|zip)$/i.test(name) || /epub|pdf|comicbook|zip/.test(r.file.type);
-  $("#kb-body", B.view).innerHTML = `<div class="kb-err kb-file"><span class="kb-fileico">${icon("download")}</span><h2>${esc(name)}</h2><p class="muted">${esc(r.file.type || "File")} · ${mb} MB · from ${esc(host(r.url))}</p>
+  mainBody().innerHTML = `<div class="kb-err kb-file"><span class="kb-fileico">${icon("download")}</span><h2>${esc(name)}</h2><p class="muted">${esc(r.file.type || "File")} · ${mb} MB · from ${esc(host(r.url))}</p>
     <div class="hero-actions">${ok ? `<button class="btn btn-accent" type="button" data-import="${esc(r.url)}" data-name="${esc(name)}">${icon("plus")}Add to my library</button>` : ""}<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${icon("link")}Download in your browser</a></div>
     <p class="hint">Only add files you own or that are free to share, like public-domain ebooks.</p></div>`;
 }
@@ -628,22 +672,28 @@ async function startPage() {
   const eng = defaultEngine(), learned = Object.values(engines || {}).sort((a, b) => b.learned - a.learned);
   const dial0 = (await (await import("../webplus5.js")).customDial()) || DIAL;
   const dial = isKids() ? dial0.filter(([, u]) => KIDS_HOSTS.test(host(u))) : DIAL;
-  $("#kb-body", B.view).innerHTML = `<div class="kb-start">
+  const body = mainBody();
+  body.innerHTML = `<div class="kb-start">
     <div class="kb-hero"><span class="kb-fox" aria-hidden="true"><svg><use href="#fox"/></svg></span><h2>Where to?</h2>
       <form class="kb-big" id="kb-big"><input id="kb-bigq" type="search" placeholder="Search the web, or try “dickens @standardebooks.org”" aria-label="Search" autofocus><button class="btn btn-accent" type="submit">${icon("search")}Search</button></form>
       <div class="kb-engines" role="radiogroup" aria-label="Search with">${Object.entries(ENGINES).map(([k, e]) => `<button type="button" role="radio" data-engine="${k}" aria-checked="${k === eng}" title="${esc(e.blurb)}">${esc(e.name)}</button>`).join("")}</div></div>
+    ${CLOSED.length && !settings.incognito ? `<section><h3>Recently closed</h3><div class="kb-closed-strip">${CLOSED.slice(0, 6).map((c, i) => `<button type="button" class="kb-closed-chip" data-reopen="${i}" title="${esc(c.url)}"><span>${esc(c.title || host(c.url))}</span></button>`).join("")}</div></section>` : ""}
     <section><h3>Places to read <button class="link-btn" type="button" data-b="editdial">Edit</button></h3><div class="kb-dial">${dial.map(([n, u, h]) => `<button type="button" class="kb-tile" data-go="${esc(u)}" style="--h:${h}"><span><img src="${esc(favicon(u))}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${esc(n[0])}'}))"></span><strong>${esc(n)}</strong></button>`).join("")}</div></section>
     <section><h3>Search any site</h3><p class="hint">Type <kbd>words @site.com</kbd> in the address bar. Kitsune looks for the site's OpenSearch description (the open standard sites publish so browsers can search them), then its own search box, and remembers it. If a site has neither, it searches the web for that site only.</p>
       <form class="kb-site-form" id="kb-sitef"><input class="field" id="kb-site-h" placeholder="site.com" aria-label="Site" required><input class="field" id="kb-site-q" placeholder="What to look for" aria-label="Words" required><button class="btn" type="submit">${icon("search")}Search that site</button></form>
       ${learned.length ? `<div class="kb-learned">${learned.map((e) => `<button type="button" class="kb-eng" data-engine-host="${esc(e.host)}" title="${esc(e.kind)} · ${esc(e.template)}"><img src="${esc(e.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span><strong>${esc(e.name)}</strong><small>type <kbd>${esc(e.keyword)} …</kbd></small></span><i class="kb-forget" data-forget="${esc(e.host)}" role="button" aria-label="Forget ${esc(e.name)}" title="Forget">×</i></button>`).join("")}</div>` : ""}</section>
     <section id="kb-following" hidden></section>
     <section id="kb-laters" hidden></section>
-    ${(marks || []).length ? `<section><h3>Bookmarks</h3><div class="kb-links">${marks.map((m) => `<button type="button" data-go="${esc(m.url)}"><img src="${esc(favicon(m.url))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>${esc(m.title)}</span><small>${esc(host(m.url))}</small></button>`).join("")}</div></section>` : ""}
+    ${(marks || []).length ? `<section><h3>Bookmarks</h3>${marks.length > 6 ? `<div class="kb-filter-row"><input class="field" id="kb-bm-filter" type="search" placeholder="Filter bookmarks…"></div>` : ""}<div class="kb-links" id="kb-bm-list">${marks.map((m) => `<button type="button" data-go="${esc(m.url)}"><img src="${esc(favicon(m.url))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>${esc(m.title)}</span><small>${esc(host(m.url))}</small></button>`).join("")}</div></section>` : ""}
     ${(hist || []).length ? `<section><h3>Recently visited <button class="link-btn" type="button" data-b="clearhist">Clear</button></h3><div class="kb-links">${hist.slice(0, 12).map((m) => `<button type="button" data-go="${esc(m.url)}"><img src="${esc(favicon(m.url))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>${esc(m.title)}</span><small>${esc(host(m.url))}</small></button>`).join("")}</div></section>` : ""}
     <p class="hint kb-note">Kitsune's browser shows pages without their scripts, so it's fast, private and quiet, but sign-ins, shops and apps won't work here. Open those in your usual browser.</p></div>`;
   $("#kb-big", B.view).onsubmit = (e) => { e.preventDefault(); const q = $("#kb-bigq", B.view).value.trim(); if (q) go(q); };
+  $("#kb-bm-filter", body)?.addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    $$("#kb-bm-list button", body).forEach((b) => { b.hidden = !!q && !b.textContent.toLowerCase().includes(q) && !b.dataset.go.toLowerCase().includes(q); });
+  });
   drawFollowing(); drawLaters();
-  if (!settings.incognito) import("../webplus21.js").then((m) => m.continueReading($("#kb-body", B.view), go)).then(() => import("../webplus22.js")).then((m) => m.startHighlight($("#kb-body", B.view), go)).catch(() => {});
+  if (!settings.incognito) import("../webplus21.js").then((m) => m.continueReading(body, go)).then(() => import("../webplus22.js")).then((m) => m.startHighlight(body, go)).catch(() => {});
   $("#kb-sitef", B.view).onsubmit = async (e) => { e.preventDefault(); go(`${$("#kb-site-q", B.view).value.trim()} @${$("#kb-site-h", B.view).value.trim()}`); };
 }
 
@@ -659,29 +709,67 @@ async function siteSearchDialog() {
   $("#ss", m.root).onsubmit = async (ev) => { ev.preventDefault(); const q = $("#ss-q", m.root).value.trim(); m.close(); go(await siteSearchUrl(h, q)); };
 }
 
-// ---------- find in page ----------
+// ---------- find in page (floating inline find bar) ----------
 function findInPage() {
-  const root = $("#kb-page", B.view)?.shadowRoot || $("#kb-reader", B.view);
-  if (!root) return;
-  const m = modal({ title: "Find on this page", body: `<form class="form" id="fp"><input class="field" id="fp-q" type="search" required autofocus><p class="status" id="fp-s"></p></form>`,
-    actions: `<button class="btn" type="button" data-close>Done</button><button class="btn" type="button" id="fp-prev">Previous</button><button class="btn btn-accent" form="fp">Next</button>`, onClose: () => { CSS.highlights?.delete("kb-find"); CSS.highlights?.delete("kb-find-cur"); } });
-  let ranges = [], cur = -1, last = "";
-  const run = (dir) => {
-    const q = $("#fp-q", m.root).value.trim().toLowerCase(); if (!q) return;
-    if (q !== last) {
-      ranges = []; last = q; cur = -1;
-      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      while (w.nextNode()) { const n = w.currentNode, s = n.nodeValue.toLowerCase(); let i = s.indexOf(q); while (i >= 0 && ranges.length < 1000) { const r = new Range(); r.setStart(n, i); r.setEnd(n, i + q.length); ranges.push(r); i = s.indexOf(q, i + q.length); } }
-      if (CSS.highlights) CSS.highlights.set("kb-find", new Highlight(...ranges));
+  const root = $("#kb-page", mainBody())?.shadowRoot || $("#kb-reader", mainBody());
+  if (!root) return toast("Open a page first to search on it.");
+  const exist = $("#kb-findbar", B.view);
+  if (exist) { const inp = $("#fp-q", exist); inp.focus(); inp.select(); return; }
+  const bar = document.createElement("div");
+  bar.id = "kb-findbar"; bar.className = "kb-findbar"; bar.setAttribute("role", "search"); bar.setAttribute("aria-label", "Find on this page");
+  bar.innerHTML = `<input id="fp-q" type="search" placeholder="Find on page…" aria-label="Find on page" autocomplete="off">
+    <span class="kb-find-count" id="fp-s"></span>
+    <button type="button" class="kb-find-btn" id="fp-case" aria-pressed="false" title="Match case (Aa)">Aa</button>
+    <button type="button" class="kb-find-btn" id="fp-word" aria-pressed="false" title="Whole words">\b</button>
+    <button type="button" class="kb-find-btn" id="fp-prev" aria-label="Previous match" title="Previous (Shift+Enter)">↑</button>
+    <button type="button" class="kb-find-btn" id="fp-next" aria-label="Next match" title="Next (Enter)">↓</button>
+    <button type="button" class="kb-find-btn" id="fp-close" aria-label="Close find bar" title="Close (Esc)">×</button>`;
+  mainBody().append(bar);
+  const inp = $("#fp-q", bar), status = $("#fp-s", bar);
+  let ranges = [], cur = -1, lastKey = "", matchCase = false, wholeWord = false;
+  const clearHi = () => { CSS.highlights?.delete("kb-find"); CSS.highlights?.delete("kb-find-cur"); };
+  const close = () => { clearHi(); bar.remove(); };
+  const rebuild = () => {
+    const raw = inp.value;
+    const key = `${raw}\0${matchCase}\0${wholeWord}`;
+    if (key === lastKey) return;
+    lastKey = key; ranges = []; cur = -1; clearHi();
+    if (!raw) { status.textContent = ""; return; }
+    const needle = matchCase ? raw : raw.toLowerCase();
+    const isWordChar = (ch) => /[\p{L}\p{N}_]/u.test(ch || "");
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode() && ranges.length < 1000) {
+      const n = w.currentNode, txt = n.nodeValue || "", hay = matchCase ? txt : txt.toLowerCase();
+      let i = hay.indexOf(needle);
+      while (i >= 0 && ranges.length < 1000) {
+        if (!wholeWord || (!isWordChar(txt[i - 1]) && !isWordChar(txt[i + raw.length]))) {
+          const r = new Range(); r.setStart(n, i); r.setEnd(n, i + raw.length); ranges.push(r);
+        }
+        i = hay.indexOf(needle, i + raw.length);
+      }
     }
-    if (!ranges.length) { $("#fp-s", m.root).textContent = "Not found."; return; }
+    if (CSS.highlights && ranges.length) CSS.highlights.set("kb-find", new Highlight(...ranges));
+  };
+  const jump = (dir = 1) => {
+    rebuild();
+    if (!inp.value) return;
+    if (!ranges.length) { status.textContent = "0 / 0"; return; }
     cur = (cur + dir + ranges.length) % ranges.length;
     if (CSS.highlights) CSS.highlights.set("kb-find-cur", new Highlight(ranges[cur]));
     ranges[cur].startContainer.parentElement?.scrollIntoView({ block: "center", behavior: "smooth" });
-    $("#fp-s", m.root).textContent = `${cur + 1} of ${ranges.length}${ranges.length >= 1000 ? "+" : ""}`;
+    status.textContent = `${cur + 1} / ${ranges.length}${ranges.length >= 1000 ? "+" : ""}`;
   };
-  $("#fp", m.root).onsubmit = (e) => { e.preventDefault(); run(1); };
-  $("#fp-prev", m.root).onclick = () => run(-1);
+  inp.addEventListener("input", () => { cur = -1; jump(1); });
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); jump(e.shiftKey ? -1 : 1); }
+    else if (e.key === "Escape") { e.preventDefault(); close(); }
+  });
+  $("#fp-case", bar).onclick = (e) => { matchCase = !matchCase; e.currentTarget.setAttribute("aria-pressed", String(matchCase)); lastKey = ""; cur = -1; jump(1); inp.focus(); };
+  $("#fp-word", bar).onclick = (e) => { wholeWord = !wholeWord; e.currentTarget.setAttribute("aria-pressed", String(wholeWord)); lastKey = ""; cur = -1; jump(1); inp.focus(); };
+  $("#fp-prev", bar).onclick = () => { jump(-1); inp.focus(); };
+  $("#fp-next", bar).onclick = () => { jump(1); inp.focus(); };
+  $("#fp-close", bar).onclick = close;
+  inp.focus();
 }
 
 // ---------- saving ----------
@@ -701,6 +789,11 @@ function menuItems() {
   const feed = t.doc?.querySelector('link[rel~="alternate"][type*="rss"], link[rel~="alternate"][type*="atom"]');
   return [
     { label: "Run a command… (type > in the address bar)", icon: "search", run: () => commandPalette("") },
+    { label: "Tab workspaces…", icon: "grid", run: workspacesDialog },
+    { label: "Bookmarks bar (⌘⇧B)", icon: "bookmark", run: toggleBookmarksBar },
+    { label: "Page Inspector / DevTools (Alt+I)", icon: "code", run: toggleDevTools },
+    { label: "Print / Save as PDF", icon: "download", run: printPage },
+    { label: "Keyboard shortcuts (?)", icon: "info", run: shortcutsHelp },
     { label: "Find on this page", icon: "search", run: findInPage },
     { label: "Page outline (O)", icon: "toc", run: toggleOutline },
     { label: darkFor(T()) ? "Dark page: off" : "Dark page: on", icon: "moon", run: toggleDark },
@@ -801,7 +894,7 @@ function menuItems() {
   ];
 }
 async function menu() { const { menu } = await import("../util.js"); await lazyMods(); menu($("#kb-menu", B.view), menuItems()); }
-function zoomBy(d) { const t = T(); t.zoom = Math.max(0.6, Math.min(2, +(t.zoom + d).toFixed(2))); setSiteZoom(host(t.url || ""), t.zoom); toast(`Text size ${Math.round(t.zoom * 100)}% on ${host(t.url || "")}`, { ms: 1600 }); $("#kb-page", B.view)?.style.setProperty("--kbz", t.zoom); $("#kb-reader", B.view)?.style.setProperty("--kbz", t.zoom); }
+function zoomBy(d) { const t = T(); t.zoom = Math.max(0.6, Math.min(2, +(t.zoom + d).toFixed(2))); setSiteZoom(host(t.url || ""), t.zoom); toast(`Text size ${Math.round(t.zoom * 100)}% on ${host(t.url || "")}`, { ms: 1600 }); $("#kb-page", B.view)?.style.setProperty("--kbz", t.zoom); $("#kb-reader", B.view)?.style.setProperty("--kbz", t.zoom); syncBar(); }
 async function followFeed(url, name) {
   const prefs = { follow: [], custom: [], ...((await kvGet("comicFeeds", null)) || {}) };
   if (!prefs.follow.length) prefs.follow = ["xkcd", "oatmeal", "webcomicname", "sarah", "loadingartist", "exocomics", "savagechickens", "buttersafe"];
@@ -823,33 +916,52 @@ async function suggest(q) {
   if (site != null) Object.values(engines || {}).filter((e) => e.host.includes(site)).slice(0, 5).forEach((e) => rows.push({ kind: "Search", label: `${q.replace(/@\S*$/, "").trim() || "…"} @${e.host}`, value: `${q.replace(/@\S*$/, "").trim()} @${e.host}` }));
   const kw = q.split(" ")[0], e = Object.values(engines || {}).find((x) => x.keyword === kw);
   if (e && q.includes(" ")) rows.push({ kind: e.name, label: `Search ${e.name} for “${q.slice(kw.length + 1)}”`, value: q });
+  B.tabs.forEach((t, i) => {
+    if (i !== B.active && t.url && ((t.title || "").toLowerCase().includes(q) || t.url.toLowerCase().includes(q))) {
+      rows.push({ kind: "Switch tab", label: t.title || host(t.url), sub: host(t.url), value: `__tab:${i}` });
+    }
+  });
   [...(marks || []), ...(hist || [])].filter((h) => h.url.toLowerCase().includes(q) || (h.title || "").toLowerCase().includes(q)).slice(0, 6).forEach((h) => rows.push({ kind: "Page", label: h.title, sub: host(h.url), value: h.url }));
   rows.push({ kind: ENGINES[defaultEngine()].name, label: `Search for “${q}”`, value: q });
   instantAnswer(q, box);
-  box.innerHTML = rows.map((r, i) => `<button type="button" role="option" data-sv="${esc(r.value)}" class="${i === 0 ? "on" : ""}"><em>${esc(r.kind)}</em><span>${esc(r.label)}</span>${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</button>`).join("");
+  box.innerHTML = rows.slice(0, 10).map((r, i) => `<button type="button" role="option" data-sv="${esc(r.value)}" class="${i === 0 ? "on" : ""}"><em>${esc(r.kind)}</em><span>${esc(r.label)}</span>${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</button>`).join("");
   box.hidden = false;
 }
 
 // ---------- wiring ----------
 function wire(view) {
   const url = $("#kb-url", view);
-  $("#kb-addr", view).onsubmit = (e) => { e.preventDefault(); $("#kb-sugg", view).hidden = true; const on = $("#kb-sugg .on", view); go(!$("#kb-sugg", view).hidden && on ? on.dataset.sv : url.value); url.blur(); };
+  const pickSugg = (sv) => {
+    if (sv.startsWith("__tab:")) { const idx = +sv.slice(6); if (B.tabs[idx]) { B.active = idx; showTab(); } return; }
+    go(sv);
+  };
+  $("#kb-addr", view).onsubmit = (e) => { e.preventDefault(); $("#kb-sugg", view).hidden = true; const on = $("#kb-sugg .on", view); pickSugg(!$("#kb-sugg", view).hidden && on ? on.dataset.sv : url.value); url.blur(); };
   url.addEventListener("input", debounce(() => suggest(url.value), 120));
   url.addEventListener("focus", () => url.select());
   url.addEventListener("blur", () => setTimeout(() => ($("#kb-sugg", view).hidden = true), 150));
   url.addEventListener("keydown", (e) => {
     const box = $("#kb-sugg", view); if (box.hidden) return;
     const opts = $$("button", box), i = opts.findIndex((o) => o.classList.contains("on"));
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const n = (i + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length; opts.forEach((o, k) => o.classList.toggle("on", k === n)); url.value = opts[n].dataset.sv; }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const n = (i + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length; opts.forEach((o, k) => o.classList.toggle("on", k === n)); const sv = opts[n].dataset.sv; if (!sv.startsWith("__tab:")) url.value = sv; }
     if (e.key === "Escape") { box.hidden = true; }
   });
-  $("#kb-sugg", view).addEventListener("mousedown", (e) => { const b = e.target.closest("[data-sv]"); if (b) { e.preventDefault(); $("#kb-sugg", view).hidden = true; go(b.dataset.sv); } });
+  $("#kb-sugg", view).addEventListener("mousedown", (e) => { const b = e.target.closest("[data-sv]"); if (b) { e.preventDefault(); $("#kb-sugg", view).hidden = true; pickSugg(b.dataset.sv); } });
+  $("#kb-lock-btn", view)?.addEventListener("click", (e) => { e.stopPropagation(); siteInfoPopover(e.currentTarget); });
+  $("#kb-zoom-pill", view)?.addEventListener("click", () => { const t = T(); t.zoom = 1; setSiteZoom(host(t.url || ""), 1); $("#kb-page", B.view)?.style.setProperty("--kbz", 1); $("#kb-reader", B.view)?.style.setProperty("--kbz", 1); syncBar(); toast("Text size reset to 100%.", { ms: 1200 }); });
+  $("#kb-tabs", view)?.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.currentTarget.scrollLeft += e.deltaY; } }, { passive: true });
+  $("#kb-tabs", view)?.addEventListener("dragover", (e) => { if (e.dataTransfer?.types?.includes("text/uri-list") || e.dataTransfer?.types?.includes("text/plain")) e.preventDefault(); });
+  $("#kb-tabs", view)?.addEventListener("drop", (e) => {
+    if (dragTab >= 0) return;
+    const raw = (e.dataTransfer?.getData("text/uri-list") || e.dataTransfer?.getData("text/plain") || "").trim();
+    if (/^https?:\/\//i.test(raw)) { e.preventDefault(); go(raw.split(/\s+/)[0], { newTab: true }); }
+  });
   view.addEventListener("click", async (e) => {
     const tab = e.target.closest("[data-tab]"), close = e.target.closest("[data-close]");
     if (close && close.closest("#kb-tabs") && B.tabs[Number(close.dataset.close)]?.pinned) { e.stopPropagation(); return toast("Unpin this tab first (double-click it)."); }
     if (close && close.closest("#kb-tabs")) { e.stopPropagation(); const i = Number(close.dataset.close); rememberClosed(B.tabs[i]); $(`#kbf-${B.tabs[i].id}`)?.remove(); B.tabs.splice(i, 1); if (!B.tabs.length) B.tabs.push(newTab(null)); B.active = Math.min(B.active >= i ? Math.max(0, B.active - 1) : B.active, B.tabs.length - 1); persistTabs(); return showTab(); }
     if (tab) { B.active = Number(tab.dataset.tab); return showTab(); }
     const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go);
+    const reo = e.target.closest("[data-reopen]"); if (reo) return reopenClosed(+reo.dataset.reopen);
     const en = e.target.closest("[data-engine]"); if (en) { localStorage.setItem("kitsune.webEngine", en.dataset.engine); $$("[data-engine]", view).forEach((x) => x.setAttribute("aria-checked", String(x === en))); return; }
     const fg = e.target.closest("[data-forget]"); if (fg) { e.stopPropagation(); const all = { ...((await store.engines()) || {}) }; delete all[fg.dataset.forget]; await kvSet("webEngines", all); return startPage(); }
     const eh = e.target.closest("[data-engine-host]"); if (eh) { $("#kb-url", view).value = `${(await store.engines())[eh.dataset.engineHost].keyword} `; return $("#kb-url", view).focus(); }
@@ -869,6 +981,8 @@ function wire(view) {
     if (b === "fwd" && t.idx < t.hist.length - 1) { t.idx++; return go(t.hist[t.idx], { push: false }); }
     if (b === "reload" && t.url) return go(t.url, { push: false, fresh: true });
     if (b === "newtab") { B.tabs.push(newTab(null)); B.active = B.tabs.length - 1; await showTab(); return $("#kb-bigq", view)?.focus(); }
+    if (b === "alltabs") return tabsDialog();
+    if (b === "split") return toggleSplit();
     if (b === "sitesearch") return siteSearchDialog();
     if (b === "menu") return menu();
     if (b === "media") return mediaPanel();
@@ -888,7 +1002,7 @@ function wire(view) {
     if (b === "mark" && t.url) {
       const m = (await store.marks()) || [], i = m.findIndex((x) => x.url === t.url);
       if (i >= 0) m.splice(i, 1); else m.unshift({ url: t.url, title: t.title, t: Date.now() });
-      await kvSet("webBookmarks", m); syncBar(); toast(i >= 0 ? "Bookmark removed." : "Bookmarked. It's on the new tab page.");
+      await kvSet("webBookmarks", m); syncBar(); drawBookmarksBar(); toast(i >= 0 ? "Bookmark removed." : "Bookmarked. It's on the new tab page.");
     }
   });
 }
@@ -897,6 +1011,7 @@ addEventListener("keydown", (e) => {
   const mod = e.metaKey || e.ctrlKey;
   if (mod && (e.key === "l" || e.key === "L")) { e.preventDefault(); $("#kb-url", B.view)?.focus(); }
   else if (mod && e.shiftKey && (e.key === "t" || e.key === "T")) { e.preventDefault(); reopenClosed(); }
+  else if (mod && e.shiftKey && (e.key === "b" || e.key === "B")) { e.preventDefault(); toggleBookmarksBar(); }
   else if (mod && (e.key === "t" || e.key === "T")) { e.preventDefault(); $("[data-b=newtab]", B.view)?.click(); }
   else if (mod && e.shiftKey && (e.key === "a" || e.key === "A")) { e.preventDefault(); tabsDialog(); }
   else if (mod && e.shiftKey && (e.key === "p" || e.key === "P")) { e.preventDefault(); commandPalette(""); }
@@ -904,13 +1019,18 @@ addEventListener("keydown", (e) => {
   else if (mod && (e.key === "f" || e.key === "F")) { e.preventDefault(); findInPage(); }
   else if (!mod && !e.altKey && !e.target.matches?.("input, textarea, select, [contenteditable]") && !document.querySelector(".modal, #kb-lb, #kb-hints")) {
     if (e.key === "f" || e.key === "F") { e.preventDefault(); linkHints(e.shiftKey); }
+    else if (e.key === "/") { e.preventDefault(); findInPage(); }
+    else if (e.key === "?") { e.preventDefault(); shortcutsHelp(); }
     else if (e.key === "s" || e.key === "S") { e.preventDefault(); readLater(); }
     else if (e.key === "o" || e.key === "O") { e.preventDefault(); toggleOutline(); }
     else if (e.key === "j" || e.key === "k") { const sc = scrollerNow(); if (sc) { e.preventDefault(); sc.scrollBy({ top: (e.key === "j" ? 1 : -1) * sc.clientHeight * 0.45, behavior: "smooth" }); } }
     else if (e.key === "G") { const sc = scrollerNow(); if (sc) { e.preventDefault(); sc.scrollTo({ top: sc.scrollHeight, behavior: "smooth" }); } }
     else if (e.key === "g") { if (Date.now() - (B.gAt || 0) < 600) { scrollerNow()?.scrollTo({ top: 0, behavior: "smooth" }); B.gAt = 0; } else B.gAt = Date.now(); }
     else if (e.key === "Escape" && SAY.on) { e.preventDefault(); stopSay(); }
+    else if (e.key === "Escape" && $("#kb-findbar", B.view)) { e.preventDefault(); $("#fp-close", B.view)?.click(); }
   }
+  else if (e.altKey && (e.key === "s" || e.key === "S")) { e.preventDefault(); toggleSplit(); }
+  else if (e.altKey && (e.key === "i" || e.key === "I")) { e.preventDefault(); toggleDevTools(); }
   else if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); const i = e.key === "9" ? B.tabs.length - 1 : +e.key - 1; if (B.tabs[i]) { B.active = i; showTab(); } }
   else if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); $("[data-b=back]", B.view)?.click(); }
   else if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); $("[data-b=fwd]", B.view)?.click(); }
@@ -1710,7 +1830,7 @@ const liveSites = () => { try { return new Set(JSON.parse(localStorage.getItem("
 function setLiveSite(h, on) { const s = liveSites(); on ? s.add(h) : s.delete(h); try { localStorage.setItem("kitsune.webLive", JSON.stringify([...s])); } catch {} }
 
 function liveView(t) {
-  const body = $("#kb-body", B.view);
+  const body = mainBody();
   t.shield = { scripts: 0, trackers: 0, banners: 0, hosts: new Set(), on: true, live: true, requests: 0, errors: 0 };
   // Served by Kitsune's server inside a sandbox, so the page sees its real path and its app router works.
   // The server seals the page with a Content-Security-Policy sandbox header; the helper inside refuses to run unsealed,
@@ -1872,8 +1992,13 @@ document.addEventListener("dblclick", (e) => { const tab = e.target.closest?.("#
 function readProgress(scroller) {
   $("#kb-readbar", B.view)?.remove();
   const bar = document.createElement("div"); bar.id = "kb-readbar"; bar.className = "kb-readbar"; bar.innerHTML = "<i></i>";
-  $("#kb-body", B.view).append(bar);
-  const paint = () => { const max = scroller.scrollHeight - scroller.clientHeight; bar.firstChild.style.width = (max > 40 ? Math.min(100, (scroller.scrollTop / max) * 100) : 0) + "%"; };
+  mainBody().append(bar);
+  const paint = () => {
+    const max = scroller.scrollHeight - scroller.clientHeight, pct = max > 40 ? Math.min(1, Math.max(0, scroller.scrollTop / max)) : 0;
+    bar.firstChild.style.width = (pct * 100) + "%";
+    const rl = $("#kb-rleft", B.view), art = T()?.article;
+    if (rl && art?.words) { const rem = Math.max(0, Math.round((art.words / 230) * (1 - pct))); rl.textContent = rem === 0 ? "Done" : `${rem} min left`; }
+  };
   scroller.addEventListener("scroll", paint, { passive: true }); paint();
   rememberScroll(scroller);
   showPageNote();
@@ -1998,7 +2123,7 @@ function botWall(t, doc) {
   const wall = /^(just a moment|attention required|access denied|verifying|are you a robot|please wait|ddos-guard|security check)/i.test(title) || (/cf-chl|challenge-platform|captcha|verify you are (a )?human|enable javascript and cookies to continue/i.test(t.data.html.slice(0, 60000)) && text.length < 600);
   if (!wall) return false;
   t.hops = 0;
-  $("#kb-body", B.view).innerHTML = `<div class="kb-err"><h2>${esc(host(t.data.url))} is checking for robots</h2>
+  mainBody().innerHTML = `<div class="kb-err"><h2>${esc(host(t.data.url))} is checking for robots</h2>
     <p>This site shows a security check to apps like Kitsune before it shows the page. Kitsune doesn't try to get around those checks.</p>
     <div class="hero-actions"><a class="btn btn-accent" href="${esc(t.data.url)}" target="_blank" rel="noopener">${icon("link")}Open in your browser</a>
       <button class="btn" type="button" data-b="wayback">${icon("clock")}Read an archived copy</button>
@@ -2008,7 +2133,7 @@ function botWall(t, doc) {
 
 // ---------- viewers: PDFs, pictures, video, audio ----------
 function viewFile(t, r) {
-  const type = r.file.type || "", name = r.file.name || "", body = $("#kb-body", B.view);
+  const type = r.file.type || "", name = r.file.name || "", body = mainBody();
   t.title = safeDec(name || host(r.url)); drawTabs(); remember(r.url, t.title);
   if (/^image\//.test(type) || /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(name)) {
     body.innerHTML = `<div class="kb-view kb-view-img"><img src="${esc(r.url)}" alt="${esc(name)}" referrerpolicy="no-referrer"><p>${esc(name)} · ${(r.file.size / 1e6).toFixed(1)} MB</p></div>`;
@@ -2042,7 +2167,7 @@ async function viewPdf(t, r) {
 
 // ---------- viewers: JSON as a tree, Markdown as a page, text with line numbers ----------
 function viewText(t, r) {
-  const body = $("#kb-body", B.view), name = r.url.split(/[?#]/)[0];
+  const body = mainBody(), name = r.url.split(/[?#]/)[0];
   if (r.kind === "json") {
     let data; try { data = JSON.parse(r.text); } catch { data = undefined; }
     if (data !== undefined) {
@@ -2842,6 +2967,7 @@ document.addEventListener("contextmenu", async (e) => {
   const closeWhere = (keep) => { const cur = T(); const gone = B.tabs.filter((x, j) => !keep(x, j) && !x.pinned); gone.forEach((x) => { rememberClosed(x); $(`#kbf-${x.id}`)?.remove(); }); B.tabs = B.tabs.filter((x) => !gone.includes(x)); if (!B.tabs.length) B.tabs.push(newTab(null)); B.active = Math.max(0, B.tabs.indexOf(cur.url && B.tabs.includes(cur) ? cur : t)); persistTabs(); showTab(); if (gone.length) toast(`Closed ${gone.length} tab${gone.length > 1 ? "s" : ""}.`, { action: "Undo", onAction: () => gone.forEach(() => reopenClosed(0)) }); };
   menu(tabEl, [
     ...(t.url ? [{ label: "Duplicate tab", icon: "plus", run: () => { const n = newTab(t.url); n.title = t.title; n.mode = t.mode; B.tabs.splice(i + 1, 0, n); B.active = i + 1; persistTabs(); showTab(); } }] : []),
+    ...(t.url ? [{ label: "Open in Split View", icon: "grid", run: () => { if (!B.split.on) toggleSplit(i); else { B.split.tabIdx = i; renderSidePane(); } } }] : []),
     ...(t.url ? [{ label: t.pinned ? "Unpin tab" : "Pin tab", icon: "bookmark", run: () => togglePin(i) }] : []),
     ...(t.url ? [{ label: "Copy link", icon: "link", run: () => navigator.clipboard?.writeText(t.url).then(() => toast("Link copied.")) }] : []),
     ...(t.url ? [{ label: "Copy as Markdown link", icon: "link", run: () => navigator.clipboard?.writeText(`[${(t.title || host(t.url)).replace(/[[\]]/g, "")}](${t.url})`).then(() => toast("Markdown link copied.")) }] : []),
@@ -2860,7 +2986,7 @@ function topButton(scroller) {
   const b = document.createElement("button"); b.type = "button"; b.id = "kb-top"; b.className = "kb-top"; b.hidden = true; b.setAttribute("aria-label", "Back to top"); b.title = "Back to top";
   b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
   b.onclick = () => scroller.scrollTo({ top: 0, behavior: "smooth" });
-  $("#kb-body", B.view)?.append(b);
+  mainBody()?.append(b);
   let last = 0;
   scroller.addEventListener("scroll", () => { const y = scroller.scrollTop; if (y < 1800) b.hidden = true; else if (Math.abs(y - last) > 4) b.hidden = y > last; last = y; }, { passive: true });
 }
@@ -2909,7 +3035,7 @@ function setBlocked(site, on) { const l = new Set(blockedList()); on ? l.add(sit
 function blockedPage(url, inNew) {
   if (inNew) { B.tabs.splice(B.active + 1, 0, newTab(null)); B.active++; drawTabs(); }
   const r = regOf(host(url));
-  $("#kb-body", B.view).innerHTML = `<div class="kb-err"><h2>You blocked ${esc(r)}</h2><p>Kitsune won't open it while it's on your blocked list.</p><div class="hero-actions"><button class="btn" type="button" id="kb-unblock">Unblock and open</button><button class="btn" type="button" id="kb-blist">Blocked sites…</button></div></div>`;
+  mainBody().innerHTML = `<div class="kb-err"><h2>You blocked ${esc(r)}</h2><p>Kitsune won't open it while it's on your blocked list.</p><div class="hero-actions"><button class="btn" type="button" id="kb-unblock">Unblock and open</button><button class="btn" type="button" id="kb-blist">Blocked sites…</button></div></div>`;
   $("#kb-unblock", B.view).onclick = () => { setBlocked(r, false); go(url, { push: true }); };
   $("#kb-blist", B.view).onclick = blockedDialog;
 }
@@ -3107,3 +3233,420 @@ function peekGrip(p) {
   g.addEventListener("pointerdown", (e) => { e.preventDefault(); g.setPointerCapture(e.pointerId); const right = p.getBoundingClientRect().right; const mv = (ev) => { p.style.width = Math.max(280, Math.min(innerWidth * 0.92, right - ev.clientX)) + "px"; }; const up = () => { g.removeEventListener("pointermove", mv); try { localStorage.setItem("kitsune.peekW", parseInt(p.style.width)); } catch {} }; g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up, { once: true }); });
 }
 { const orig = peek; peek = function (url) { const pr = orig(url); peekGrip(B.view && $("#kb-peek", B.view)); return pr; }; }
+
+// =====================================================================
+// Browser Mega Update · Link Status Pill, Reader Studio Bar,
+// Site Info Popover, Split View Dual-Pane Browsing
+// =====================================================================
+function attachStatusPill(root, t) {
+  const hostBox = mainBody();
+  if (!root || !hostBox) return;
+  let pill = $("#kb-status-pill", hostBox);
+  if (!pill) {
+    pill = document.createElement("div");
+    pill.id = "kb-status-pill"; pill.className = "kb-status-pill"; pill.setAttribute("aria-hidden", "true");
+    hostBox.append(pill);
+  }
+  let curHref = "";
+  const hide = () => { curHref = ""; pill.classList.remove("on"); };
+  const show = (a, ev) => {
+    const raw = a?.getAttribute?.("href") || a?.getAttribute?.("xlink:href") || "";
+    if (!raw || raw.startsWith("#")) return hide();
+    let abs = raw;
+    try { abs = new URL(raw, t.url).href; } catch {}
+    if (abs === curHref && pill.classList.contains("on")) return;
+    curHref = abs;
+    const sec = abs.startsWith("https:");
+    let h = "", path = "";
+    try { const u = new URL(abs); h = u.hostname.replace(/^www\./, ""); path = (u.pathname === "/" ? "" : u.pathname) + u.search; } catch { h = abs; }
+    const modHint = ev && (ev.metaKey || ev.ctrlKey) ? (ev.altKey ? "Split View" : "New tab") : ev?.altKey ? "Reader" : ev?.shiftKey ? "Peek" : "";
+    pill.innerHTML = `<span class="kb-lock ${sec ? "secure" : "plain"}"></span><b>${esc(h)}</b><span>${esc(path)}</span>${modHint ? `<em>${esc(modHint)}</em>` : ""}`;
+    pill.classList.add("on");
+  };
+  root.addEventListener("mouseover", (e) => {
+    const a = e.composedPath().find((n) => /^(A|AREA)$/i.test(n.tagName || ""));
+    if (a) show(a, e); else hide();
+  });
+  root.addEventListener("mouseleave", hide);
+}
+
+function wireReaderBar(rd) {
+  const bar = $("#kb-rbar", rd);
+  if (!bar) return;
+  const save = (patch) => {
+    const n = { ...READ_LOOK(), ...patch };
+    try { localStorage.setItem("kitsune.readerLook", JSON.stringify(n)); } catch {}
+    boldStart(rd, false); applyReaderLook(rd);
+    $$("[data-rt]", bar).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rt === n.theme)));
+    $$("[data-rf]", bar).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rf === n.font)));
+    $$("[data-rw]", bar).forEach((b) => b.setAttribute("aria-pressed", String(Math.abs((n.width || 40) - Number(b.dataset.rw)) <= 4)));
+  };
+  bar.addEventListener("click", (e) => {
+    const rt = e.target.closest("[data-rt]"); if (rt) return save({ theme: rt.dataset.rt });
+    const rf = e.target.closest("[data-rf]"); if (rf) return save({ font: rf.dataset.rf });
+    const rw = e.target.closest("[data-rw]"); if (rw) return save({ width: Number(rw.dataset.rw) });
+    const rz = e.target.closest("[data-rz]"); if (rz) return zoomBy(Number(rz.dataset.rz));
+    if (e.target.closest("#kb-rsay")) return SAY.on ? stopSay() : readAloud();
+    if (e.target.closest("#kb-rrsvp")) return speedReader();
+    const rfBtn = e.target.closest("#kb-rfocus");
+    if (rfBtn) { const on = rd.classList.toggle("kb-focus-p"); rfBtn.setAttribute("aria-pressed", String(on)); return; }
+    const tocBtn = e.target.closest("#kb-rtoc-btn");
+    if (tocBtn) {
+      const pop = $("#kb-rtoc-pop", bar);
+      if (!pop.hidden) { pop.hidden = true; tocBtn.setAttribute("aria-expanded", "false"); return; }
+      const heads = [...rd.querySelectorAll(".kb-art h1, .kb-art h2, .kb-art h3, .kb-art h4")];
+      pop.innerHTML = heads.length
+        ? heads.map((h, i) => { if (!h.id) h.id = `kb-h-${i}`; const lvl = h.tagName[1]; return `<button type="button" data-lvl="${lvl}" data-jump="${esc(h.id)}">${esc(h.textContent.trim())}</button>`; }).join("")
+        : `<p class="hint" style="margin:6px 10px">No headings in this article.</p>`;
+      pop.hidden = false; tocBtn.setAttribute("aria-expanded", "true");
+    }
+    const jump = e.target.closest("[data-jump]");
+    if (jump) {
+      const el = rd.getElementById ? rd.getElementById(jump.dataset.jump) : rd.querySelector(`#${CSS.escape(jump.dataset.jump)}`);
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      $("#kb-rtoc-pop", bar).hidden = true; $("#kb-rtoc-btn", bar).setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+function siteInfoPopover(anchor) {
+  const exist = $("#kb-site-pop", B.view);
+  if (exist) { exist.remove(); return; }
+  const t = T();
+  if (!t?.url) return toast("Open a page first.");
+  const h = host(t.url), sec = t.url.startsWith("https:"), loc = isLocalUrl(t.url);
+  const pop = document.createElement("div");
+  pop.id = "kb-site-pop"; pop.className = "kb-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Site info and controls");
+  const sh = t.shield || { scripts: 0, trackers: 0, banners: 0 };
+  const isDark = darkFor(t), isReader = readerSites().has(h), isLive = liveSites().has(h), isCookies = cookiesAllowed(t.url);
+  pop.innerHTML = `
+    <div class="kb-pop-head">
+      <strong>${esc(h || "Local page")}</strong>
+      <span class="kb-pop-badge ${sec || loc ? "secure" : "plain"}">${loc ? "Local" : sec ? "Encrypted HTTPS" : "Unencrypted HTTP"}</span>
+    </div>
+    <div class="kb-pop-url">${esc(t.url)}</div>
+    <div class="kb-pop-stats">
+      <div><b>${sh.scripts || 0}</b><span>Scripts blocked</span></div>
+      <div><b>${sh.trackers || 0}</b><span>Trackers blocked</span></div>
+      <div><b>${sh.banners || 0}</b><span>Clutter removed</span></div>
+    </div>
+    <div class="kb-pop-toggles">
+      <label class="kb-pop-row"><span>Dark page on ${esc(h || "this site")}</span><input type="checkbox" id="sp-dark" ${isDark ? "checked" : ""}></label>
+      <label class="kb-pop-row"><span>Always open in Reader</span><input type="checkbox" id="sp-reader" ${isReader ? "checked" : ""}></label>
+      <label class="kb-pop-row"><span>Always run Live (sandboxed)</span><input type="checkbox" id="sp-live" ${isLive ? "checked" : ""}></label>
+      <label class="kb-pop-row"><span>Allow cookies for ${esc(h || "site")}</span><input type="checkbox" id="sp-ck" ${isCookies ? "checked" : ""}></label>
+    </div>
+    <div class="kb-pop-actions">
+      <button type="button" class="btn" id="sp-copy">Copy clean URL</button>
+      <button type="button" class="btn" id="sp-info">Full page info…</button>
+    </div>`;
+  $("#kb-addr", B.view).append(pop);
+  const close = () => { pop.remove(); document.removeEventListener("mousedown", outside, true); };
+  const outside = (e) => { if (!pop.contains(e.target) && !anchor.contains(e.target)) close(); };
+  setTimeout(() => document.addEventListener("mousedown", outside, true), 0);
+  $("#sp-dark", pop).onchange = () => toggleDark();
+  $("#sp-reader", pop).onchange = (e) => {
+    const s = readerSites(); e.target.checked ? s.add(h) : s.delete(h);
+    try { localStorage.setItem("kitsune.webReaderSites", JSON.stringify([...s])); } catch {}
+    if (e.target.checked && t.mode !== "reader") { t.mode = "reader"; syncBar(); if (t.data) paint(t); }
+  };
+  $("#sp-live", pop).onchange = (e) => {
+    setLiveSite(h, e.target.checked);
+    if (e.target.checked && t.mode !== "live") { t.mode = "live"; syncBar(); if (t.data) paint(t); }
+  };
+  $("#sp-ck", pop).onchange = async (e) => {
+    const cur = (await kvGet("webCookieSites", [])) || [];
+    const next = e.target.checked ? [...new Set([...cur, h])] : cur.filter((x) => x !== h);
+    await kvSet("webCookieSites", next);
+    toast(e.target.checked ? `Cookies allowed for ${h}.` : `Cookies turned off for ${h}.`);
+  };
+  $("#sp-copy", pop).onclick = () => {
+    const cleaned = cleanUrl(t.url, t);
+    navigator.clipboard?.writeText(cleaned).then(() => toast("Clean link copied."));
+    close();
+  };
+  $("#sp-info", pop).onclick = () => { close(); pageInfo(); };
+}
+
+function ensureSplitLayout() {
+  const kbBody = $("#kb-body", B.view);
+  if (!kbBody || $("#kb-pane-main", kbBody)) return;
+  const main = document.createElement("div");
+  main.id = "kb-pane-main"; main.className = "kb-pane-main";
+  while (kbBody.firstChild) main.append(kbBody.firstChild);
+  const resizer = document.createElement("div");
+  resizer.className = "kb-split-resizer"; resizer.title = "Drag to resize split view";
+  const side = document.createElement("div");
+  side.id = "kb-pane-side"; side.className = "kb-pane-side";
+  side.style.setProperty("--kb-split-w", `${B.split.width || 46}%`);
+  side.innerHTML = `<div class="kb-side-bar">
+    <button type="button" class="icon-btn" id="kb-side-back" title="Back in right pane" aria-label="Back">←</button>
+    <button type="button" class="icon-btn" id="kb-side-fwd" title="Forward in right pane" aria-label="Forward">→</button>
+    <button type="button" class="icon-btn" id="kb-side-reload" title="Reload right pane" aria-label="Reload">↻</button>
+    <select class="kb-side-sel" id="kb-side-sel" aria-label="Split view tab"></select>
+    <button type="button" class="icon-btn" id="kb-side-mode" title="Toggle Reader / Page in right pane">${icon("book")}</button>
+    <button type="button" class="icon-btn" id="kb-side-swap" title="Swap panes">⇄</button>
+    <button type="button" class="icon-btn" id="kb-side-close" aria-label="Close split view" title="Close split view">×</button>
+  </div><div class="kb-side-body" id="kb-side-body"></div>`;
+  kbBody.classList.add("split");
+  kbBody.append(main, resizer, side);
+  resizer.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); resizer.classList.add("dragging"); resizer.setPointerCapture(e.pointerId);
+    const box = kbBody.getBoundingClientRect();
+    const mv = (ev) => {
+      const pct = Math.max(22, Math.min(75, ((box.right - ev.clientX) / box.width) * 100));
+      B.split.width = Math.round(pct); side.style.setProperty("--kb-split-w", `${B.split.width}%`);
+    };
+    const up = () => { resizer.classList.remove("dragging"); resizer.removeEventListener("pointermove", mv); };
+    resizer.addEventListener("pointermove", mv); resizer.addEventListener("pointerup", up, { once: true });
+  });
+  $("#kb-side-sel", side).onchange = (e) => { B.split.tabIdx = Number(e.target.value); renderSidePane(); };
+  $("#kb-side-back", side).onclick = () => { const st = B.tabs[B.split.tabIdx]; if (st && st.idx > 0) { st.idx--; st.url = st.hist[st.idx]; st.data = null; st.article = null; st.title = host(st.url); renderSidePane(); } };
+  $("#kb-side-fwd", side).onclick = () => { const st = B.tabs[B.split.tabIdx]; if (st && st.idx < st.hist.length - 1) { st.idx++; st.url = st.hist[st.idx]; st.data = null; st.article = null; st.title = host(st.url); renderSidePane(); } };
+  $("#kb-side-reload", side).onclick = () => { const st = B.tabs[B.split.tabIdx]; if (st?.url) { st.data = null; st.article = null; renderSidePane(); } };
+  $("#kb-side-mode", side).onclick = () => {
+    const st = B.tabs[B.split.tabIdx]; if (!st) return;
+    st.sideMode = st.sideMode === "reader" ? "page" : "reader"; renderSidePane();
+  };
+  $("#kb-side-swap", side).onclick = () => {
+    if (B.split.tabIdx < 0 || !B.tabs[B.split.tabIdx] || B.split.tabIdx === B.active) return;
+    const prevActive = B.active;
+    B.active = B.split.tabIdx; B.split.tabIdx = prevActive;
+    showTab(); renderSidePane();
+  };
+  $("#kb-side-close", side).onclick = () => closeSplit();
+}
+
+function closeSplit() {
+  B.split.on = false;
+  $("#kb-split-btn", B.view)?.setAttribute("aria-pressed", "false");
+  const kbBody = $("#kb-body", B.view), main = $("#kb-pane-main", B.view);
+  if (!kbBody || !main) return;
+  kbBody.classList.remove("split");
+  const kids = [...main.childNodes];
+  kbBody.innerHTML = "";
+  kids.forEach((k) => kbBody.append(k));
+}
+
+function toggleSplit(preferIdx = -1) {
+  if (B.split.on && preferIdx < 0) return closeSplit();
+  if (B.tabs.length < 2 && preferIdx < 0) {
+    B.tabs.push(newTab(null));
+    drawTabs();
+  }
+  B.split.on = true;
+  B.split.tabIdx = preferIdx >= 0 ? preferIdx : (B.active === 0 ? 1 : 0);
+  $("#kb-split-btn", B.view)?.setAttribute("aria-pressed", "true");
+  ensureSplitLayout();
+  renderSidePane();
+}
+
+async function openInSplit(url) {
+  const n = newTab(url);
+  B.tabs.push(n);
+  drawTabs();
+  const idx = B.tabs.length - 1;
+  B.split.on = true; B.split.tabIdx = idx;
+  $("#kb-split-btn", B.view)?.setAttribute("aria-pressed", "true");
+  ensureSplitLayout();
+  renderSidePane();
+}
+
+async function renderSidePane() {
+  if (!B.split.on || !B.view) return;
+  ensureSplitLayout();
+  const sel = $("#kb-side-sel", B.view), body = $("#kb-side-body", B.view);
+  if (!sel || !body) return;
+  if (B.split.tabIdx < 0 || B.split.tabIdx >= B.tabs.length) B.split.tabIdx = B.active === 0 ? Math.min(1, B.tabs.length - 1) : 0;
+  sel.innerHTML = B.tabs.map((t, i) => `<option value="${i}" ${i === B.split.tabIdx ? "selected" : ""}>${esc(t.custom || t.title || host(t.url || "") || "New tab")}</option>`).join("");
+  const st = B.tabs[B.split.tabIdx];
+  if (!st || !st.url) {
+    body.innerHTML = `<div class="kb-err"><h2>Split View</h2><p class="muted">Pick any open tab above, or ⌘+Alt+Click any link to open it here side-by-side.</p></div>`;
+    return;
+  }
+  if (!st.data) {
+    body.innerHTML = `<div class="kb-loading"><span class="kb-spin"></span>Loading ${esc(host(st.url))}…</div>`;
+    try { st.data = await api("browse?url=" + encodeURIComponent(st.url)); }
+    catch (e) { body.innerHTML = `<div class="kb-err"><h2>Couldn't load</h2><p>${esc(e.message)}</p></div>`; return; }
+  }
+  const mode = st.sideMode || (st.mode === "reader" ? "reader" : "page");
+  if (mode === "reader" && st.data?.html) {
+    let art = st.article;
+    if (!art) { try { art = await readerArticle(st); st.article = art; } catch {} }
+    if (art) {
+      body.innerHTML = `<article class="kb-reader" style="--kbz:${st.zoom || 1}"><p class="kb-site">${esc(art.siteName || host(st.data.url))}</p><h1>${esc(art.title || st.title)}</h1><div class="kb-art">${art.content}</div></article>`;
+      const rd = $(".kb-reader", body); applyReaderLook(rd);
+      rd.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (!a) return; e.preventDefault(); if (/^https?:/i.test(a.href)) { st.url = a.href; st.data = null; st.article = null; st.title = host(a.href); renderSidePane(); } });
+      return;
+    }
+  }
+  if (st.data?.html) {
+    const doc = new DOMParser().parseFromString(st.data.html, "text/html");
+    const base = st.data.url;
+    doc.querySelectorAll("script, iframe, object, embed").forEach((n) => n.remove());
+    doc.querySelectorAll("a[href]").forEach((a) => { try { a.setAttribute("href", new URL(a.getAttribute("href"), base).href); } catch {} });
+    doc.querySelectorAll("img[src]").forEach((im) => { try { im.setAttribute("src", viaImg(new URL(im.getAttribute("src"), base).href)); } catch {} });
+    body.innerHTML = `<div class="kb-page"></div>`;
+    const hostEl = $(".kb-page", body), root = hostEl.attachShadow({ mode: "open" });
+    const bs = new CSSStyleSheet(); bs.replaceSync(`:host{all:initial;display:block;}.kb-html{display:block;background:#fff;color:#111;font:15px/1.5 -apple-system,system-ui,sans-serif;padding:12px 16px;}img{max-width:100%;height:auto;}a{color:#2563eb;}`);
+    root.adoptedStyleSheets = [bs];
+    root.innerHTML = `<div class="kb-html">${doc.body ? doc.body.innerHTML : ""}</div>`;
+    root.addEventListener("click", (e) => { const a = e.target.closest?.("a[href]"); if (!a) return; e.preventDefault(); if (/^https?:/i.test(a.href)) { st.hist = st.hist.slice(0, st.idx + 1); st.hist.push(a.href); st.idx = st.hist.length - 1; st.url = a.href; st.data = null; st.article = null; st.title = host(a.href); renderSidePane(); } });
+  }
+}
+
+// =====================================================================
+// Browser Mega Update Wave 2 · Bookmarks Bar, DevTools Drawer, Print
+// =====================================================================
+async function drawBookmarksBar() {
+  const bar = B.view && $("#kb-bbar", B.view);
+  if (!bar) return;
+  const on = localStorage.getItem("kitsune.webBookmarksBar") === "1";
+  bar.hidden = !on;
+  if (!on) return;
+  const marks = (await store.marks()) || [];
+  bar.innerHTML = marks.slice(0, 18).map((m, i) => `<button type="button" class="kb-bbar-item" data-bmbar="${i}" title="${esc(m.title + " — " + m.url)}"><img src="${esc(favicon(m.url))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>${esc(m.title || host(m.url))}</span></button>`).join("")
+    + `<button type="button" class="kb-bbar-add" data-b="mark" title="Bookmark current page">+ Bookmark</button>`
+    + `<button type="button" class="kb-bbar-item" id="kb-bbar-all" title="Manage all bookmarks">⋯</button>`;
+  bar.onclick = (e) => {
+    const it = e.target.closest("[data-bmbar]");
+    if (it) { const m = marks[+it.dataset.bmbar]; if (m) go(m.url, { newTab: e.metaKey || e.ctrlKey || e.button === 1 }); }
+    else if (e.target.closest("#kb-bbar-all")) bookmarksDialog();
+  };
+}
+
+function toggleBookmarksBar() {
+  const on = localStorage.getItem("kitsune.webBookmarksBar") !== "1";
+  try { localStorage.setItem("kitsune.webBookmarksBar", on ? "1" : "0"); } catch {}
+  drawBookmarksBar();
+  toast(on ? "Bookmarks bar shown." : "Bookmarks bar hidden.", { ms: 1600 });
+}
+
+async function toggleDevTools() {
+  const exist = $("#kb-devtools", B.view);
+  if (exist) { exist.remove(); return; }
+  const t = T(), hostBox = mainBody();
+  if (!hostBox) return;
+  const drawer = document.createElement("div");
+  drawer.id = "kb-devtools"; drawer.className = "kb-devtools"; drawer.setAttribute("role", "region"); drawer.setAttribute("aria-label", "Page Inspector");
+  let tab = "net", filter = "";
+  drawer.innerHTML = `<div class="kb-dt-bar">
+    <div class="kb-dt-tabs">
+      <button type="button" data-dt="net" aria-selected="true">Network (${(t.netlog || []).length})</button>
+      <button type="button" data-dt="err" aria-selected="false">Console (${(t.errlog || []).length})</button>
+      <button type="button" data-dt="dom" aria-selected="false">DOM & Storage</button>
+    </div>
+    <input class="kb-dt-filter" id="dt-filter" type="search" placeholder="Filter URL or status…" aria-label="Filter network requests">
+    <button type="button" class="kb-find-btn" id="dt-copy" title="Copy network JSON" style="margin-left:auto">⎘</button>
+    <button type="button" class="kb-find-btn" id="dt-clear" title="Clear log">⌫</button>
+    <button type="button" class="kb-find-btn" id="dt-refresh" title="Refresh inspector">↻</button>
+    <button type="button" class="kb-find-btn" id="dt-close" title="Close inspector">×</button>
+  </div><div class="kb-dt-body" id="dt-body"></div>`;
+  hostBox.append(drawer);
+  const paintDt = async () => {
+    const out = $("#dt-body", drawer);
+    if (tab === "net") {
+      const net = (t.netlog || []).filter((r) => !filter || r.url.toLowerCase().includes(filter) || String(r.s).includes(filter) || (r.type || "").toLowerCase().includes(filter));
+      out.innerHTML = net.length
+        ? net.slice().reverse().map((r) => `<div class="kb-dt-row"><span>${esc(r.m)}</span><span class="kb-dt-st ${r.s < 400 ? "ok" : "err"}">${r.s}</span><span>${esc(r.type || "—")}</span><span>${r.ms} ms</span><span class="kb-dt-url" title="${esc(r.url)}">${esc(r.url)}</span></div>`).join("")
+        : `<p class="hint">${(t.netlog || []).length ? "No matching requests." : "No network sub-requests logged yet. Switch to <b>Live</b> mode to inspect live fetch/XHR traffic."}</p>`;
+    } else if (tab === "err") {
+      const errs = t.errlog || [];
+      out.innerHTML = errs.length
+        ? errs.slice().reverse().map((e) => `<div style="padding:5px 0;border-bottom:1px solid var(--line);color:#e5534b">${esc(e.msg)}</div>`).join("")
+        : `<p class="hint">No JavaScript errors recorded on this tab.</p>`;
+    } else {
+      const root = pageRoot();
+      const els = root ? root.querySelectorAll("*").length : 0;
+      const imgs = root ? root.querySelectorAll("img").length : 0;
+      const links = root ? root.querySelectorAll("a[href]").length : 0;
+      const sh = t.shield || { scripts: 0, trackers: 0, banners: 0 };
+      const h = host(t.url || "");
+      const ck = t.url ? await cookieString(t.url) : "";
+      out.innerHTML = `<div class="kb-dt-kv">
+        <div class="kb-dt-card"><span>Mode</span><b>${esc(t.mode)}</b></div>
+        <div class="kb-dt-card"><span>DOM Elements</span><b>${els.toLocaleString()}</b></div>
+        <div class="kb-dt-card"><span>Links / Images</span><b>${links} / ${imgs}</b></div>
+        <div class="kb-dt-card"><span>Scripts Blocked</span><b>${sh.scripts || 0}</b></div>
+        <div class="kb-dt-card"><span>Trackers Blocked</span><b>${sh.trackers || 0}</b></div>
+        <div class="kb-dt-card"><span>Cookies (${esc(h || "none")})</span><b>${ck ? `${ck.split(";").length} active` : "Off / none"}</b></div>
+      </div>`;
+    }
+  };
+  $("#dt-filter", drawer).oninput = (e) => { filter = e.target.value.trim().toLowerCase(); paintDt(); };
+  drawer.addEventListener("click", (e) => {
+    const dt = e.target.closest("[data-dt]");
+    if (dt) { tab = dt.dataset.dt; $$("[data-dt]", drawer).forEach((b) => b.setAttribute("aria-selected", String(b === dt))); paintDt(); }
+    else if (e.target.closest("#dt-copy")) navigator.clipboard?.writeText(JSON.stringify(t.netlog || [], null, 2)).then(() => toast("Network log JSON copied."));
+    else if (e.target.closest("#dt-clear")) { if (tab === "net") t.netlog = []; else if (tab === "err") t.errlog = []; paintDt(); }
+    else if (e.target.closest("#dt-refresh")) paintDt();
+    else if (e.target.closest("#dt-close")) drawer.remove();
+  });
+  paintDt();
+}
+
+async function workspacesDialog() {
+  const key = "webWorkspaces";
+  let list = (await kvGet(key, [])) || [];
+  const m = modal({
+    title: "Tab workspaces",
+    wide: true,
+    body: `<form class="form" id="ws-f" style="display:flex;gap:8px;margin-bottom:12px">
+        <input class="field" id="ws-name" placeholder="Name current ${B.tabs.filter((t) => t.url).length} tabs (e.g. Research)" required style="flex:1">
+        <button class="btn btn-accent" type="submit">Save workspace</button>
+      </form><div class="kb-list" id="ws-list"></div>`,
+  });
+  const draw = () => {
+    $("#ws-list", m.root).innerHTML = list.length
+      ? list.map((w, i) => `<div class="kb-li-row"><button type="button" class="kb-li" data-wsopen="${i}"><span><strong>${esc(w.name)}</strong><small>${plural(w.tabs.length, "tab")} · saved ${ago(w.saved)}</small></span></button><button type="button" class="icon-btn" data-wsdel="${i}" aria-label="Delete">${icon("trash")}</button></div>`).join("")
+      : `<p class="hint">No saved workspaces yet. Save your current open tabs above to switch contexts anytime.</p>`;
+  };
+  $("#ws-f", m.root).onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $("#ws-name", m.root).value.trim();
+    const tabs = B.tabs.filter((t) => t.url).map((t) => ({ url: t.url, title: t.title, pinned: !!t.pinned, color: t.color || "" }));
+    if (!tabs.length) return toast("Open at least one page first.");
+    list.unshift({ name, tabs, saved: Date.now() });
+    await kvSet(key, list.slice(0, 30));
+    $("#ws-name", m.root).value = "";
+    draw();
+  };
+  m.root.addEventListener("click", async (e) => {
+    const o = e.target.closest("[data-wsopen]"), d = e.target.closest("[data-wsdel]");
+    if (o) {
+      const w = list[+o.dataset.wsopen]; if (!w) return;
+      B.tabs.filter((t) => t.url).forEach(rememberClosed);
+      B.tabs = w.tabs.map((t) => Object.assign(newTab(t.url), { title: t.title || host(t.url), pinned: !!t.pinned, color: t.color || "" }));
+      B.active = 0; persistTabs(); m.close(); showTab();
+      toast(`Switched to workspace “${w.name}”.`);
+    }
+    if (d) { list.splice(+d.dataset.wsdel, 1); await kvSet(key, list); draw(); }
+  });
+  draw();
+}
+
+function shortcutsHelp() {
+  const rows = [
+    ["Focus address bar", "⌘ L"],
+    ["New tab", "⌘ T"],
+    ["Reopen closed tab", "⌘ ⇧ T"],
+    ["Search all tabs", "⌘ ⇧ A"],
+    ["Toggle Bookmarks bar", "⌘ ⇧ B"],
+    ["Find on page (inline)", "⌘ F  or  /"],
+    ["Search this site", "⌘ ⇧ F"],
+    ["Command palette", "⌘ ⇧ P  or  >"],
+    ["Toggle Split View", "Alt S"],
+    ["Page Inspector (DevTools)", "Alt I"],
+    ["Link hints (keyboard click)", "F"],
+    ["Page outline", "O"],
+    ["Scroll down / up / top / bottom", "J / K / gg / G"],
+    ["Open link in Split View", "⌘ Alt Click"],
+    ["Peek link in side panel", "Shift Click"],
+    ["Open link in Reader mode", "Alt Click"],
+  ];
+  modal({
+    title: "Browser keyboard shortcuts",
+    wide: true,
+    body: `<div class="kb-keys">${rows.map(([n, k]) => `<div class="kb-key-row"><span>${esc(n)}</span><kbd>${esc(k)}</kbd></div>`).join("")}</div>`,
+  });
+}

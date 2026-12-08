@@ -145,13 +145,13 @@ export function createQuiz(o) {
       if (round.picked !== null) {
         if (i === ans) cls = "btn btn-accent";
       }
-      return `<button type="button" class="${cls}" data-opt="${i}" ${round.picked !== null ? "disabled" : ""} style="justify-content:flex-start;text-align:left">${esc(opt)}${round.picked !== null && i === ans ? " ✓" : round.picked === i && i !== ans ? " ✗" : ""}</button>`;
+      return `<button type="button" class="${cls}" data-opt="${i}" ${round.picked !== null ? "disabled" : ""} style="justify-content:flex-start;text-align:left">${esc(opt)}</button>`;
     }).join("");
 
     panel(`Lantern Quiz · Question ${round.idx + 1}/5`, `
       <p class="muted" style="margin:0 0 8px">Current score: <strong>${round.score}</strong></p>
       <h3 id="qz-question" tabindex="-1" ${round.focusTarget === "question" ? "data-refocus" : ""} style="margin:0 0 12px">${esc(prompt)}</h3>
-      ${round.picked !== null ? `<p id="qz-feedback" tabindex="-1" ${round.focusTarget === "feedback" ? "data-refocus" : ""}>${round.picked === ans ? "Correct." : `You chose ${esc(opts[round.picked])}. The correct answer is ${esc(opts[ans])}.`}</p>` : ""}
+      ${round.picked !== null ? `<p id="qz-feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" ${round.focusTarget === "feedback" ? "data-refocus" : ""}>${round.picked === ans ? `Correct. ${esc(opts[round.picked])} is the answer.` : `Incorrect. You chose ${esc(opts[round.picked])}. The correct answer is ${esc(opts[ans])}.`}</p>` : ""}
       <div role="group" aria-labelledby="qz-question" style="display:flex;flex-direction:column;gap:8px">${btns}</div>
       ${round.picked !== null ? `<div class="px-row" style="margin-top:12px"><button type="button" class="btn btn-accent" id="qz-next" ${round.focusTarget === "next" ? "data-refocus" : ""} aria-describedby="qz-feedback">${round.idx === 4 ? "Finish Quiz" : "Next Question"}</button></div>` : ""}
     `, (e) => {
@@ -159,7 +159,7 @@ export function createQuiz(o) {
         b.onclick = () => {
           if (round.picked !== null) return;
           round.picked = +b.dataset.opt;
-          round.focusTarget = "next";
+          round.focusTarget = "feedback";
           if (round.picked === ans) { round.score++; ping("done"); }
           else ping("blip");
           open();

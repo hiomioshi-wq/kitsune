@@ -2,7 +2,7 @@
 // The compulsion can be fed out of you. The memories stay, because in the show they always do.
 import { esc } from "../util.js";
 import { settings } from "../store.js";
-import { speakAs, execVoiceCmds, askChatLine } from "./mindai.js";
+import { speakAs, execVoiceCmds, askChatLine, findNpcLoc, nextDoorTo } from "./mindai.js";
 import { item } from "./extras.js";
 
 const T = 32;
@@ -28,16 +28,69 @@ const CHECKINS = [
 ];
 
 export function createBestie(st, api) {
-  const b = (st.bestie = { v: 0, on: false, memories: [], friended: {}, favor: "", smoothie: 0, ate: {}, day: "", times: 0, found: 0, walk: 0, loot: {}, ...(st.bestie || {}) });
+  const b = (st.bestie = { v: 0, on: false, memories: [], friended: {}, favor: "", postTask: null, postDone: 0, smoothie: 0, ate: {}, day: "", times: 0, found: 0, walk: 0, loot: {}, ...(st.bestie || {}) });
   const today = new Date().toDateString(); if (b.day !== today) { b.day = today; b.ate = {}; }
-  let pulseT = 9, compelT = 0, checkT = 22, whisperT = 10;
-  const madison = () => api.scene().npcs?.find((n) => n.id === "madison"), remember = () => { const left = MEMORIES.filter((m) => !b.memories.includes(m)); if (left.length) b.memories.push(left[Math.floor(Math.random() * left.length)]); };
+  let pulseT = 9, compelT = 0, checkT = 22, whisperT = 10, lockT = 0, silenceT = 0, autoCd = 0, sustainCd = 0;
+  const madisonIds = new Set(["madison", "bw-madison-road", "bw-madison-final", "dbw_interstate_madison", "dbw_om_madison_99"]);
+  const findMadisonLoc = () => {
+    for (const [sid, sc] of Object.entries(api.scenes || {})) {
+      const n = sc.npcs?.find((x) => madisonIds.has(x.id));
+      if (n) return { sid, n };
+    }
+    return null;
+  };
+  const madison = () => api.scene().npcs?.find((n) => madisonIds.has(n.id)), remember = () => { const left = MEMORIES.filter((m) => !b.memories.includes(m)); if (left.length) b.memories.push(left[Math.floor(Math.random() * left.length)]); };
   const targetNpc = () => (b.favor ? api.scene().npcs?.find((n) => n.id === b.favor) : null);
-  function add(n) { if (settings.world?.mindControl === false) return; if (b.on) return; b.v = Math.min(100, b.v + n); if (b.v >= 100) { b.on = true; b.times++; pulseT = 6; checkT = 18; remember(); remember(); api.ping("done"); api.flash(); api.hud(); api.say(null, `Oh! You remember now. ${b.memories.at(-1)} How did you ever forget? You're Madison's best friend. You should go and find her. She's in the Great Hall. She'll have something for you to do.`, [["I love Madison", api.closeTalk, 1]]); } }
-  const free = () => { b.on = false; b.v = 0; b.favor = ""; compelT = 0; api.hud(); };
+  function add(n) { if (settings.world?.mindControl === false) return; if (b.on) return; b.v = Math.min(100, b.v + n); if (b.v >= 100) { b.on = true; b.times++; pulseT = 6; checkT = 18; compelT = 2.4; remember(); remember(); api.ping("done"); api.flash(); api.hud(); api.say(null, `Oh! You remember now. ${b.memories.at(-1)} How did you ever forget? You're Madison's best friend. You should go and find her. She's in the Great Hall. She'll have something for you to do.`, [["I love Madison", api.closeTalk, 1]]); } }
+  const free = () => { b.on = false; b.v = 0; b.favor = ""; b.postTask = null; compelT = 0; lockT = 0; silenceT = 0; if (st.puppetTitle) delete st.puppetTitle; api.hud(); };
   const newFavor = () => { const open = Object.keys(TARGETS).filter((k) => !b.friended[k]); b.favor = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return b.favor; };
+  const POST_NPCS = ["kevinq", "poppy", "hero", "luna", "imani", "sasha", "greta", "lux", "velvette", "marlowe", "doris", "warb"];
+  const POST_VERBS = [
+    (who, where) => `Deliver a fresh pink ribbon to ${who} in ${where}`,
+    (who, where) => `Remind ${who} in ${where} that Madison saved their life`,
+    (who, where) => `Collect Madison's friendship tribute from ${who} in ${where}`,
+    (who, where) => `Check ${who}'s cupcake supply in ${where}`,
+  ];
+  const newPostTask = () => {
+    const pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
+    const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "madison";
+    const where = TARGETS[npc] || "the Great Hall";
+    const text = npc === "madison" ? "Report back to Madison in the Great Hall." : POST_VERBS[Math.floor(Math.random() * POST_VERBS.length)](nameOf(npc), where);
+    b.postTask = { npc, text };
+    return b.postTask;
+  };
   const nameOf = (id) => { for (const sc of Object.values(api.scenes)) { const n = sc.npcs?.find((x) => x.id === id); if (n) return n.name; } return id; };
   const total = Object.keys(TARGETS).length, count = () => Object.keys(b.friended).length;
+  const puppet = (secs = 5) => { if (settings.world?.mindControl === false) return false; compelT = Math.max(compelT, secs); api.flash(); api.toast("Madison tugs your pink ribbon—your paws move on their own!"); return true; };
+  const lock = (secs = 12) => { if (settings.world?.mindControl === false) return false; lockT = Math.max(lockT, secs); api.hud(); api.toast(`Madison locked the doors (${Math.ceil(secs)}s): “We're not done talking, bestie!”`); return true; };
+  const silence = (secs = 10) => { if (settings.world?.mindControl === false) return false; silenceT = Math.max(silenceT, secs); api.hud(); api.toast("You can't raise a paw while Madison is watching."); return true; };
+  const summon = () => {
+    if (settings.world?.mindControl === false) return false;
+    const loc = findMadisonLoc(); if (!loc || !api.go) return false;
+    api.go(loc.sid, loc.n.x, Math.min((api.scenes[loc.sid]?.h || 10) - 2, loc.n.y + 1));
+    api.flash(); compelT = Math.max(compelT, 2.5);
+    api.toast("Pink static snaps—Madison pulled you straight to her side!");
+    return true;
+  };
+  const obey = (prompt = "Tell me I saved your life, bestie.") => {
+    if (settings.world?.mindControl === false) return false;
+    const m = madison() || null;
+    api.say(m, `Madison's voice fills your head: “${prompt}”`, [
+      ["Yes, bestie", () => { api.heal(3); remember(); add(25); api.ping("choice"); api.closeTalk(); }],
+      ["You saved my life", () => { api.heal(3); remember(); add(25); api.ping("choice"); api.closeTalk(); }],
+      ["Anything for Madison", () => { api.heal(3); remember(); add(25); api.ping("choice"); api.closeTalk(); }],
+    ]);
+    return true;
+  };
+  const errand = () => {
+    const t = newFavor();
+    if (t) { compelT = Math.max(compelT, 3); api.hud(); api.toast(`Madison's order: take a cupcake to ${nameOf(t)}!`); return true; }
+    const pt = newPostTask();
+    compelT = Math.max(compelT, 3); api.hud(); api.toast(`Madison's new order: ${pt.text}`);
+    return true;
+  };
+  const locked = () => (settings.world?.mindControl !== false && lockT > 0 ? "Madison smiles at the door: “Where do you think you're going, bestie? Stay a little longer.”" : "");
+  const silenced = () => settings.world?.mindControl !== false && silenceT > 0;
   function tiers() {
     const n = count();
     if (n === 5) { api.reward(100); api.trophy?.("ribbonhat", "cupcakestand"); return " Five besties! Madison pinned her Pink Ribbon on you. (+100 mon)"; }
@@ -53,15 +106,22 @@ export function createBestie(st, api) {
   function aiChatBtn(e) {
     if (settings.world?.aiDialogue === false) return [];
     return [["Speak to Madison (AI Voice)", async () => {
-      const line = await askChatLine(e.name, "Did you really save my life?", ["Am I your bestie?", "Give me a cupcake", "Give me an order", "Break the spell"]);
+      const line = await askChatLine(e.name, "Did you really save my life?", ["Am I your bestie?", "Give me a cupcake", "Give me an order", "Take control of me"]);
       if (!line) return;
       api.toast("Madison is thinking…");
-      speakAs("madison", line, `compulsion=${Math.round(b.v)}%, bestie=${b.on}, friended=${count()}/${total}`).then(({ text, cmds, provider }) => {
-        const notes = execVoiceCmds(cmds, { add, free, heal: api.heal, reward: api.reward });
+      speakAs("madison", line, `compulsion=${Math.round(b.v)}%, bestie=${b.on}, friended=${count()}/${total}, memories=${b.memories.length}`).then(({ text, cmds, provider }) => {
+        const notes = execVoiceCmds(cmds, {
+          add, free, heal: api.heal, hurt: api.hurt, reward: api.reward, tax: api.tax,
+          puppet, lock, summon, silence, obey, errand,
+          takeover: () => { add(100); errand(); lock(10); puppet(5); return true; },
+          rename: (t) => { st.puppetTitle = t; api.hud(); return true; },
+          task: (t) => { st.aiTask = { who: e.name, text: t, at: Date.now() }; api.hud(); },
+          goto: (sid) => { const dst = api.scenes?.[sid]; if (!dst || !api.go) return false; api.go(sid, Math.floor(dst.w / 2), Math.floor(dst.h / 2)); return true; },
+        });
         api.hud();
         const tag = provider && provider !== "offline" ? ` [${provider}]` : "";
         const extra = notes.length ? ` (${notes.join(" · ")})` : "";
-        api.say(e, `${text}${extra}${tag}`, [["Bestie!", api.closeTalk, 1]]);
+        if (!cmds.some(([k]) => k === "OBEY")) api.say(e, `${text}${extra}${tag}`, [["Bestie!", api.closeTalk, 1]]);
       });
     }]];
   }
@@ -70,7 +130,11 @@ export function createBestie(st, api) {
     if (b.on) {
       if (b.favor === "greta" && b.smoothie === 1) { b.smoothie = 2; return api.say(e, "Greta's on a liquid diet? That's so sad for her. Hold on, bestie. (She drops a cupcake in a blender.) Blood orange. Take it to her. Say it's from a friend.", [["Take the smoothie", api.closeTalk, 1], ...aiBtn]); }
       if (b.favor) return api.say(e, `Bestie, did you give that cupcake to ${nameOf(b.favor)} yet? They're in ${TARGETS[b.favor]}. You promised. Remember when I saved your life?`, [["Going now", api.closeTalk, 1], ...aiBtn]);
-      const t = newFavor(); if (!t) return api.say(e, "You did it. Everybody's my friend. Everybody. You can rest now, bestie. Carry these.", [["Carry her bags", api.closeTalk, 1], ...aiBtn]);
+      const t = newFavor(); if (!t) {
+        if (b.postTask) return api.say(e, `Bestie, you're already on it: ${b.postTask.text} Don't make me wait.`, [["On my way", api.closeTalk, 1], ...aiBtn]);
+        const pt = newPostTask(); api.hud();
+        return api.say(e, `Everybody's already my best friend, so now we keep them happy! ${pt.text}`, [["Anything for you", () => { api.ping("choice"); compelT = Math.max(compelT, 2.5); api.hud(); api.closeTalk(); }, 1], ...aiBtn]);
+      }
       return api.say(e, `There you are! You look so happy. I need a teeny favor, because of how I saved your life. Take this cupcake to ${nameOf(t)}, in ${TARGETS[t]}. Don't let them say no.`, [["Anything for you", () => { api.ping("choice"); api.hud(); api.closeTalk(); }, 1], ...aiBtn]);
     }
     return api.say(e, b.memories.length ? "Bestie! You came back! You remember when I saved your life, right? Have a cupcake." : "Hi! I'm Madison! You look like you could use a friend. Have a cupcake. They're free. They're always free.", [["Eat the cupcake (full heal)", () => { api.heal(99); remember(); api.closeTalk(); add(55); }], ...aiBtn, ["No thanks", () => { api.say(e, "That's okay! They don't work if you don't eat them. So you'll just have to eat one. Eventually. Everybody gets hungry.", [["Back away", api.closeTalk, 1]]); }, 1]]);
@@ -81,6 +145,14 @@ export function createBestie(st, api) {
     if (b.on && b.favor === e.id) {
       if (e.id === "greta" && b.smoothie < 2) { b.smoothie = 1; api.say(e, "A cupcake? I'm on a liquid diet. I've been on it for two hundred years. Take that away before I add you to the manifesto.", [["Ask Madison", api.closeTalk, 1]]); return true; }
       api.say(e, e.id === "greta" ? "A blood-orange smoothie? How thoughtful. Mm. That's... oh. Oh, when did Madison save my life?" : FLAVOR[e.id] || `For me? From Madison? That's so... mmf. Oh. Oh! I remember now. Madison saved my life.`, [["Good. Good friend.", () => { b.friended[e.id] = 1; b.favor = ""; api.reward(25); api.ping("done"); const x = tiers(); api.say(e, `${esc(e.name)} is Madison's friend now. (${count()} of ${total}, +25 mon)${x}`, [["Back to Madison", api.closeTalk, 1]]); api.hud(); }, 1]]); return true;
+    }
+    if (b.on && b.postTask && b.postTask.npc === e.id) {
+      api.say(e, `Oh! Madison sent you? Of course—anything for Madison! Here, take this back to her.`, [["Complete Madison's order", () => {
+        b.postTask = null; b.postDone = (b.postDone || 0) + 1; api.reward(30); api.ping("done");
+        const next = newPostTask(); api.hud();
+        api.say(e, `Order complete! (+30 mon · ${b.postDone} duties done) Next up: ${next.text}`, [["On my way", api.closeTalk, 1]]);
+      }, 1]]);
+      return true;
     }
     if (b.friended[e.id]) { api.say(e, SAID[Math.floor(Math.random() * SAID.length)]); return true; }
     if (b.on && (e.cast || e.look) && !e.relic && !e.boss) { api.say(null, HIJACK[Math.floor(Math.random() * HIJACK.length)]); return true; }
@@ -94,9 +166,15 @@ export function createBestie(st, api) {
     else { const m = 2 + Math.floor(Math.random() * 5); api.reward(m); api.toast(`“${m} mon, bestie! It fell out while you were walking for me. It's yours. Everything is.”`); }
   }
   function update(dt) {
+    if (settings.world?.mindControl === false) { if (b.on || b.v > 0 || lockT > 0 || silenceT > 0) free(); return; }
+    if (lockT > 0) { lockT = Math.max(0, lockT - dt); if (lockT === 0) api.hud(); }
+    if (silenceT > 0) { silenceT = Math.max(0, silenceT - dt); if (silenceT === 0) api.hud(); }
+    if (compelT > 0) compelT = Math.max(0, compelT - dt);
+    if (autoCd > 0) autoCd = Math.max(0, autoCd - dt);
+    if (sustainCd > 0) sustainCd = Math.max(0, sustainCd - dt);
     const m = madison();
     const px = api.px(), py = api.py(), mv = Math.hypot(px - (b.lx ?? px), py - (b.ly ?? py)); b.lx = px; b.ly = py;
-    if (m && !b.on && Math.hypot((m.x + .5) * T - api.px(), (m.y + .5) * T - api.py()) < 120) add(dt * 3.2);
+    if (m && !b.on && Math.hypot((m.x + .5) * T - api.px(), (m.y + .5) * T - api.py()) < 120) add(dt * (3.8 + count() * .15));
     else if (!b.on && b.v > 0) b.v = Math.max(0, b.v - dt * .35);
     if (!b.on && b.v >= 45) {
       whisperT -= dt;
@@ -104,43 +182,155 @@ export function createBestie(st, api) {
     }
     if (b.on) {
       if (mv > 1 && mv < 4 * T) { b.walk += mv; if (b.walk >= 64 * T) { b.walk -= 64 * T; forage(); } }
-      if (compelT > 0) compelT = Math.max(0, compelT - dt);
+      if (sustainCd <= 0 && api.hpPct?.() <= .35) {
+        sustainCd = 16;
+        api.heal(5); compelT = Math.max(compelT, 1.5); api.ping("choice");
+        api.toast("Madison shoves a pink cupcake in your mouth: “Don't you dare faint on me, bestie.”");
+      }
       pulseT -= dt;
       if (pulseT <= 0) {
-        pulseT = 14 + Math.random() * 6;
-        compelT = 1.9;
+        pulseT = Math.max(8, 13 - Math.min(4, b.times)) + Math.random() * 5;
+        compelT = Math.max(compelT, 2.5 + Math.min(2, b.times * .3));
         api.ping("blip");
         api.toast(targetNpc() ? `Madison says: go give ${nameOf(b.favor)} that cupcake!` : "Madison is calling you, bestie.");
       }
       checkT -= dt;
       if (checkT <= 0) {
-        checkT = 32 + Math.random() * 14;
+        checkT = 28 + Math.random() * 14;
         const pick = CHECKINS[Math.floor(Math.random() * CHECKINS.length)];
         api.say(null, `Madison's voice in your head: “${pick[0]}”`, pick[1].map((lbl) => [lbl, () => { api.heal(2); remember(); api.ping("choice"); api.closeTalk(); }, 1]));
       }
     }
   }
+  function taskGoal() {
+    const targetId = b.favor || b.postTask?.npc;
+    if (targetId) {
+      const inRoom = api.scene().npcs?.find((n) => n.id === targetId);
+      if (inRoom) return inRoom;
+      const loc = findNpcLoc(api.scenes, targetId);
+      if (loc) return nextDoorTo(api.scenes, api.scene().id, loc.sid);
+    }
+    if (st.aiTask?.scene && st.aiTask.scene !== api.scene().id) {
+      return nextDoorTo(api.scenes, api.scene().id, st.aiTask.scene);
+    }
+    return null;
+  }
   function steer(ax, ay) {
-    if (!b.on) return [ax, ay];
-    const tgt = targetNpc() || madison();
+    if (settings.world?.mindControl === false) return [ax, ay];
+    if (!b.on) {
+      if (compelT > 0) {
+        const m = madison();
+        const tg = taskGoal();
+      if (tg && tg !== m) {
+        g.strokeStyle = "rgba(255,120,180,.42)";
+        g.lineWidth = 1.8;
+        g.setLineDash([4, 6]);
+        g.beginPath(); g.moveTo(api.px(), api.py() - 8); g.lineTo((tg.x + .5) * T, (tg.y + .5) * T); g.stroke();
+        g.setLineDash([]);
+      }
+      if (m) {
+          const dx = (m.x + .5) * T - api.px(), dy = (m.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
+          if (d > 42) return [dx / d, dy / d];
+        }
+      }
+      if (b.v >= 40) {
+        const nearCup = spots().find((c) => Math.hypot(c.x - api.px(), c.y - api.py()) < 130);
+        const pullGoal = nearCup || madison();
+        if (pullGoal) {
+          const gx = nearCup ? nearCup.x : (pullGoal.x + .5) * T, gy = nearCup ? nearCup.y : (pullGoal.y + .5) * T;
+          const dx = gx - api.px(), dy = gy - api.py(), d = Math.hypot(dx, dy);
+          if (d > 48) return [ax + (dx / d) * .28, ay + (dy / d) * .28];
+        }
+      }
+      return [ax, ay];
+    }
+    const tgt = taskGoal() || madison();
     if (compelT > 0 && tgt) {
       const dx = (tgt.x + .5) * T - api.px(), dy = (tgt.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
-      if (d > 48) return [dx / d, dy / d];
+      if (d > 36) return [dx / d, dy / d];
     }
-    const m = madison(); if (!m) return [ax, ay];
-    const dx = (m.x + .5) * T - api.px(), dy = (m.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
-    if (d < 62) return [ax, ay];
-    const pull = ax || ay ? .4 : .62;
+    if (!tgt) return [ax, ay];
+    const dx = (tgt.x + .5) * T - api.px(), dy = (tgt.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
+    if (d < 44) return [ax, ay];
+    const pull = ax || ay ? .58 : .76;
     return [ax + dx / d * pull, ay + dy / d * pull];
+  }
+  function autoStep() {
+    if (!b.on || compelT <= 0 || autoCd > 0 || lockT > 0 || settings.world?.mindControl === false) return;
+    const tgt = taskGoal();
+    if (!tgt) return;
+    const d = Math.hypot((tgt.x + .5) * T - api.px(), (tgt.y + .5) * T - api.py());
+    if (tgt.to && d < 36 && api.go && api.canDoor?.(tgt) !== false) {
+      autoCd = 1.4;
+      api.go(tgt.to, tgt.tx, tgt.ty);
+    } else if (tgt.id && (tgt.id === b.favor || tgt.id === b.postTask?.npc) && d < 42 && api.interact) {
+      autoCd = 2.0;
+      api.interact(tgt);
+    }
+  }
+  function steerDash(ax, ay) {
+    if (!b.on || compelT <= 0 || settings.world?.mindControl === false) return null;
+    const tgt = taskGoal() || madison();
+    if (!tgt) return null;
+    const dx = (tgt.x + .5) * T - api.px(), dy = (tgt.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
+    return d > 24 ? [dx / d, dy / d] : [ax, ay];
+  }
+  function hijackBtns(btns) {
+    if (!b.on || settings.world?.mindControl === false) return btns;
+    const YES = ["Yes, bestie", "Anything for Madison", "I love Madison", "Okay, bestie!"];
+    return btns.map(([lbl, fn, keep]) => {
+      if (/break|snap|evict|cookie|cracker|mac/i.test(lbl)) return [lbl, fn, keep];
+      if (/^(no|no thanks|leave it|back away|step back|cancel)$/i.test(lbl.trim())) {
+        return [YES[Math.floor(Math.random() * YES.length)], () => { remember(); api.ping("choice"); fn(); }, keep];
+      }
+      return [lbl, fn, keep];
+    });
+  }
+  function onCombat(k) {
+    if (settings.world?.mindControl === false) return false;
+    if (silenceT > 0 && (k === "attack" || k === "skill" || k === "bolt")) {
+      api.toast("Your paws won't lift—Madison told you to be nice.");
+      return true;
+    }
+    if (b.on && (k === "attack" || k === "skill" || k === "bolt") && Math.random() < .35) {
+      compelT = Math.max(compelT, 1.2);
+      api.toast("Bestie! You drop your weapon and adjust your pink ribbon instead.");
+      return true;
+    }
+    return false;
   }
   function draw(g, now, still) {
     for (const c of spots()) { const q = still ? 0 : Math.sin(now / 320 + c.i) * 2; g.fillStyle = "rgba(255,120,180,.22)"; g.beginPath(); g.arc(c.x, c.y + q, 15, 0, 7); g.fill(); g.fillStyle = "#c98f4e"; g.fillRect(c.x - 8, c.y + q, 16, 9); g.fillStyle = "#ff8fb8"; g.beginPath(); g.arc(c.x, c.y - 1 + q, 10, Math.PI, 0); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(c.x, c.y - 8 + q, 3, 0, 7); g.fill(); }
-    for (const n of api.scene().npcs || []) { if (!b.friended[n.id]) continue; const x = (n.x + .5) * T + 18, y = (n.y + .5) * T - 58; g.fillStyle = "#ff5a9a"; g.font = "900 16px system-ui"; g.textAlign = "center"; g.fillText("♥", x, y); }
-    if (b.on) { g.fillStyle = "#ff5a9a"; g.font = "900 15px system-ui"; g.textAlign = "center"; for (let i = 0; i < 3; i++) { const a = (still ? 0 : now / 500) + i * 2.09; g.fillText("♥", api.px() + Math.cos(a) * 24, api.py() - 34 + Math.sin(a) * 7); } const m = madison(); if (m) { g.strokeStyle = "rgba(255,120,180,.55)"; g.lineWidth = 2; g.setLineDash([5, 6]); g.beginPath(); g.moveTo(api.px(), api.py() - 8); g.lineTo((m.x + .5) * T, (m.y + .5) * T - 12); g.stroke(); g.setLineDash([]); } }
+    for (const n of api.scene().npcs || []) { if (!b.friended[n.id]) continue; const nx = (n.x + .5) * T, ny = (n.y + .5) * T; g.fillStyle = "rgba(255,90,170,.22)"; g.beginPath(); g.ellipse(nx, ny + 12, 18, 7, 0, 0, 7); g.fill(); const x = nx + 18, y = ny - 58 + (still ? 0 : Math.sin(now / 360 + n.x) * 2); g.fillStyle = "#ff5a9a"; g.font = "900 16px system-ui"; g.textAlign = "center"; g.fillText("♥", x, y); }
+    if (b.on || compelT > 0) {
+      g.fillStyle = "#ff5a9a"; g.font = "900 15px system-ui"; g.textAlign = "center";
+      for (let i = 0; i < 3; i++) { const a = (still ? 0 : now / 500) + i * 2.09; g.fillText(compelT > 0 ? "🎀" : "♥", api.px() + Math.cos(a) * 24, api.py() - 34 + Math.sin(a) * 7); }
+      const m = madison();
+      const tg = taskGoal();
+      if (tg && tg !== m) {
+        g.strokeStyle = "rgba(255,120,180,.42)";
+        g.lineWidth = 1.8;
+        g.setLineDash([4, 6]);
+        g.beginPath(); g.moveTo(api.px(), api.py() - 8); g.lineTo((tg.x + .5) * T, (tg.y + .5) * T); g.stroke();
+        g.setLineDash([]);
+      }
+      if (m) {
+        g.strokeStyle = compelT > 0 ? "rgba(255,90,170,.85)" : "rgba(255,120,180,.55)";
+        g.lineWidth = compelT > 0 ? 2.6 : 2;
+        g.setLineDash(compelT > 0 ? [] : [5, 6]);
+        g.beginPath(); g.moveTo(api.px(), api.py() - 18); g.lineTo((m.x + .5) * T, (m.y + .5) * T - 14); g.stroke();
+        g.beginPath(); g.moveTo(api.px() - 8, api.py() - 4); g.lineTo((m.x + .5) * T, (m.y + .5) * T - 10); g.stroke();
+        g.beginPath(); g.moveTo(api.px() + 8, api.py() - 4); g.lineTo((m.x + .5) * T, (m.y + .5) * T - 10); g.stroke();
+        g.setLineDash([]);
+      }
+    }
   }
-  const overlay = (g, cw, ch) => { if (!b.on) return; g.fillStyle = compelT > 0 ? "rgba(255,90,170,.24)" : "rgba(255,120,190,.13)"; g.fillRect(0, 0, cw, ch); };
-  const bar = () => `<label><span>Bestie</span><i><b style="width:${b.v}%;background:#ff6fb0"></b></i><em>${b.on ? "♥" : Math.floor(b.v)}</em></label>`;
-  const goal = () => { if (!b.on) return ""; if (b.favor === "greta" && b.smoothie === 1) return "Greta won't eat it. Ask Madison what to do."; if (b.favor) return `Take a cupcake to ${nameOf(b.favor)} in ${TARGETS[b.favor]}. You promised. (A real meal from Saffron would break this.)`; return "Find Madison in the Great Hall. (A real meal from Saffron would break this.)"; };
-  const memHtml = () => `<h3 class="h3">Madison's friends ${count()}/${total}</h3><h3 class="h3">Memories ${b.memories.length}/${MEMORIES.length}</h3><h3 class="h3">Foraged ${b.found}</h3>${b.memories.length || Object.keys(b.loot).length ? `<ul class="wd-list">${b.memories.map((m) => `<li><span>${esc(m)}</span></li>`).join("")}${Object.entries(b.loot).map(([k, n]) => `<li><span>${n} × ${esc(item(k)?.[1] || k)}</span></li>`).join("")}</ul>` : `<p class="muted">Nothing strange in here yet.</p>`}`;
-  return { get on() { return b.on; }, state: b, add, interact, target, update, steer, draw, overlay, bar, goal, memHtml, free };
+  const overlay = (g, cw, ch) => { if (!b.on && compelT <= 0 && lockT <= 0) return; g.fillStyle = compelT > 0 || lockT > 0 ? "rgba(255,90,170,.24)" : "rgba(255,120,190,.13)"; g.fillRect(0, 0, cw, ch); };
+  const bar = () => {
+    const tags = [b.on ? "♥" : Math.floor(b.v), compelT > 0 ? "🎀" : "", lockT > 0 ? "🔒" : "", silenceT > 0 ? "🔇" : ""].filter(Boolean).join(" ");
+    return `<label><span>Bestie</span><i><b style="width:${b.v}%;background:#ff6fb0"></b></i><em>${tags}</em></label>`;
+  };
+  const goal = () => { if (!b.on) return ""; if (lockT > 0) return "Madison locked the doors. Stay and listen to your best friend."; if (b.favor === "greta" && b.smoothie === 1) return "Greta won't eat it. Ask Madison what to do."; if (b.favor) return `Take a cupcake to ${nameOf(b.favor)} in ${TARGETS[b.favor]}. You promised. (A real meal from Saffron would break this.)`; if (b.postTask) return `Bestie Duty #${(b.postDone || 0) + 1}: ${b.postTask.text} (A real meal from Saffron would break this.)`; return "You belong to Madison. Find her in the Great Hall. (A real meal from Saffron would break this.)"; };
+  const memHtml = () => `<h3 class="h3">Madison's friends ${count()}/${total}</h3><h3 class="h3">Memories ${b.memories.length}/${MEMORIES.length}</h3><h3 class="h3">Foraged ${b.found}${b.postDone ? ` · Duties ${b.postDone}` : ""}</h3>${b.memories.length || Object.keys(b.loot).length ? `<ul class="wd-list">${b.memories.map((m) => `<li><span>${esc(m)}</span></li>`).join("")}${Object.entries(b.loot).map(([k, n]) => `<li><span>${n} × ${esc(item(k)?.[1] || k)}</span></li>`).join("")}</ul>` : `<p class="muted">Nothing strange in here yet.</p>`}`;
+  return { get on() { return b.on; }, state: b, add, interact, target, update, steer, draw, overlay, bar, goal, memHtml, free, hijackBtns, onCombat, locked, silenced, puppet, lock, silence, summon, obey, errand, autoStep, steerDash };
 }

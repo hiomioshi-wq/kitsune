@@ -14,6 +14,14 @@ async function getJSON(url) {
   catch { const v = await api("feed?as=json&url=" + enc(url)); return typeof v === "string" ? JSON.parse(v) : v; }
 }
 
+async function wikimediaSearch(project, q) {
+  const url = `https://en.${project}.org/w/api.php?` + new URLSearchParams({ action: "query", list: "search", srsearch: q, srnamespace: "0", srlimit: "8", format: "json", origin: "*" });
+  const r = await fetch(url, { signal: AbortSignal.timeout(12_000) });
+  if (!r.ok) throw new Error(`${project} answered ${r.status}`);
+  const d = await r.json();
+  return (d.query?.search || []).map((x) => row(`#wikimedia/${project}/` + enc(x.title), x.title, String(x.snippet || "").replace(/<[^>]+>/g, "")));
+}
+
 // Each source: how to search it, how to show a result, and where "See all" goes.
 const SOURCES = [
   { key: "library", name: "Your library", icon: "shelf", grid: true,
@@ -28,6 +36,18 @@ const SOURCES = [
   { key: "wikisource", name: "Wikisource", icon: "globe",
     run: async (q) => { const { searchWikisource } = await import("../wikisource.js"); return (await searchWikisource(q)).results.slice(0, 6).map((r) => row("#books/wikisource/" + enc(r.work), r.work, r.snippet)); },
     all: (q) => "books/wikisource/" + enc(q) },
+  { key: "openlibrary", name: "Open Library full text", icon: "book", grid: true,
+    run: async (q) => {
+      const p = new URLSearchParams({ q, ebook_access: "public", has_fulltext: "true", page: "1", limit: "8", fields: "key,title,author_name,first_publish_year,ia,cover_i" });
+      const r = await fetch("https://openlibrary.org/search.json?" + p, { signal: AbortSignal.timeout(12_000) });
+      if (!r.ok) throw new Error(`Open Library answered ${r.status}`);
+      const d = await r.json();
+      return (d.docs || []).filter((b) => b.ia?.length).slice(0, 8).map((b) => card("#scan/" + enc(b.ia[0]), b.cover_i ? `https://covers.openlibrary.org/b/id/${Number(b.cover_i)}-M.jpg` : "", b.title, [b.author_name?.[0], b.first_publish_year, "Read scan in Kitsune"].filter(Boolean).join(" · ")));
+    }, all: (q) => ["books/scans/" + enc(q), { scanSrc: "ol" }] },
+  { key: "wikibooks", name: "Wikibooks textbooks", icon: "book", run: (q) => wikimediaSearch("wikibooks", q), all: (q) => "books/wikibooks/" + enc(q) },
+  { key: "wikivoyage", name: "Wikivoyage guides", icon: "globe", run: (q) => wikimediaSearch("wikivoyage", q), all: (q) => "books/wikivoyage/" + enc(q) },
+  { key: "wikiquote", name: "Wikiquote source texts", icon: "type", run: (q) => wikimediaSearch("wikiquote", q), all: (q) => "books/wikiquote/" + enc(q) },
+  { key: "wiktionary", name: "Wiktionary entries", icon: "search", run: (q) => wikimediaSearch("wiktionary", q), all: (q) => "books/wiktionary/" + enc(q) },
   { key: "scans", name: "Scanned books · Internet Archive", icon: "pages", grid: true,
     run: async (q) => (await api("scans?kind=books&q=" + enc(q))).results.slice(0, 12).map((s) => card("#scan/" + enc(s.id), s.cover, s.title, [s.creator.split(",")[0], s.year].filter(Boolean).join(" · "))),
     all: (q) => ["books/scans/" + enc(q), { scanSrc: "ia", scanShelf: "books" }] },
@@ -72,7 +92,7 @@ export async function render(view, _name, params) {
   const sources = SOURCES.filter((s) => !(kids && s.adult));
   view.innerHTML = `
     <div class="page-head"><div><p class="eyebrow">Every source at once</p><h1 class="h1">Search everywhere</h1>
-      <p class="lede">One search across your library, ebooks, scans, museums, audiobooks, manga, Wikipedia, poems and textbooks.</p></div>
+      <p class="lede">One search across your shelf, full-text libraries, Wikisource, Wikibooks, travel guides, quotations, dictionaries, scans, museums, audiobooks, manga, poems and textbooks.</p></div>
       <form class="search" id="se-form" role="search">${icon("search")}<input class="field" type="search" placeholder="Title, author, subject…" value="${esc(q0)}" aria-label="Search everywhere" autofocus><button class="btn btn-accent">Search</button></form></div>
     <div class="chips" id="se-jump" style="margin-bottom:12px"></div>
     <div id="se-out">${q0 ? "" : `<div class="empty"><p class="muted">Try “Hokusai”, “Dracula”, “fairy tales” or “chemistry”.</p></div>`}</div>`;

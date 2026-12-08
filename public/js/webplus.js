@@ -176,6 +176,178 @@ export function items(c) {
     const p = pool[Math.floor(Math.random() * pool.length)]; toast(`Taking you to ${p.title || host(p.url)}.`); go(p.url);
   };
 
+  // ---- reading list ----
+  const saveReadingList = async () => {
+    const t = T(); if (!t.url) return toast("Open a page first.");
+    const cur = (await kvGet("webReadingList", [])) || [];
+    if (cur.some((x) => x.url === t.url)) return toast("That page is already on your reading list.");
+    await kvSet("webReadingList", [{ url: t.url, title: t.title || host(t.url), saved: Date.now() }, ...cur].slice(0, 300));
+    toast("Saved to your Kitsune reading list.");
+  };
+
+  const readingList = async () => {
+    const cur = (await kvGet("webReadingList", [])) || [];
+    if (!cur.length) return toast("Your reading list is empty.");
+    const m = modal({ title: `Reading list (${cur.length})`, wide: true, body: `<div class="kb-list">${cur.map((x, i) => `<div class="kb-li" style="display:flex;gap:8px;align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.title || x.url)}</b><br><small class="muted">${esc(x.url)}</small></span><button class="btn" data-open="${i}">Open</button><button class="btn" data-remove="${i}">Remove</button></div>`).join("")}</div>`, actions: `<button class="btn" type="button" id="rl-export">Export</button><button class="btn btn-accent" type="button" data-close>Done</button>` });
+    m.root.addEventListener("click", async (e) => {
+      const open = e.target.closest("[data-open]"), remove = e.target.closest("[data-remove]");
+      if (open) { const item = cur[+open.dataset.open]; if (item) { m.close(); await go(item.url); } }
+      if (remove) { cur.splice(+remove.dataset.remove, 1); await kvSet("webReadingList", cur); m.close(); toast("Removed from reading list."); }
+    });
+    $("#rl-export", m.root).onclick = () => download("kitsune-reading-list.json", JSON.stringify(cur, null, 2), "application/json");
+  };
+
+  const markdownExport = () => {
+    const r = needPage(); if (!r) return;
+    const t = T(), title = t.title || host(t.url), text = pageText(r);
+    const md = `# ${title}\n\nSource: ${t.url || ""}\n\n${text}`;
+    download(`${slug(title)}.md`, md, "text/markdown"); toast("Markdown export downloaded.");
+  };
+
+  const backupTabs = () => {
+    const tabs = B.tabs.filter((t) => t.url).map((t) => ({ title: t.title || "", url: t.url, pinned: !!t.pinned }));
+    if (!tabs.length) return toast("There are no open pages to back up.");
+    download(`kitsune-tabs-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ version: 1, active: B.active, tabs }, null, 2), "application/json");
+    toast(`Backed up ${plural(tabs.length, "tab")}.`);
+  };
+
+  const importReadingList = () => {
+    const input = document.createElement("input"); input.type = "file"; input.accept = ".json,application/json";
+    input.onchange = async () => {
+      const file = input.files?.[0]; if (!file) return;
+      try {
+        const incoming = JSON.parse(await file.text());
+        if (!Array.isArray(incoming)) throw new Error("format");
+        const cur = (await kvGet("webReadingList", [])) || [], have = new Set(cur.map((x) => x.url));
+        const add = incoming.filter((x) => x?.url && /^https?:/i.test(x.url) && !have.has(x.url)).slice(0, 300 - cur.length).map((x) => ({ url: x.url, title: x.title || x.url, saved: x.saved || Date.now() }));
+        await kvSet("webReadingList", [...cur, ...add]); toast(`Imported ${plural(add.length, "reading-list page")}.`);
+      } catch { toast("That reading-list file is not valid JSON."); }
+    }; input.click();
+  };
+
+  const restoreTabs = () => {
+    const input = document.createElement("input"); input.type = "file"; input.accept = ".json,application/json";
+    input.onchange = async () => {
+      const file = input.files?.[0]; if (!file) return;
+      try {
+        const data = JSON.parse(await file.text()), incoming = Array.isArray(data) ? data : data.tabs;
+        if (!Array.isArray(incoming)) throw new Error("format");
+        const valid = incoming.filter((x) => x?.url && /^https?:/i.test(x.url)).slice(0, 30);
+        if (!valid.length) return toast("No restorable tabs found.");
+        valid.slice(1).forEach((x) => B.tabs.push({ ...newTab(x.url), title: x.title || x.url, pinned: !!x.pinned }));
+        await go(valid[0].url, { newTab: true }); persistTabs(); toast(`Restored ${plural(valid.length, "tab")}.`);
+      } catch { toast("That tab backup is not valid JSON."); }
+    }; input.click();
+  };
+
+  const frequency = () => {
+    const r = needPage(); if (!r) return;
+    const freq = new Map(); words(pageText(r).toLowerCase()).forEach((w) => { if (w.length > 3 && !STOP.has(w)) freq.set(w, (freq.get(w) || 0) + 1); });
+    const top = [...freq].sort((a, b) => b[1] - a[1]).slice(0, 30), max = top[0]?.[1] || 1;
+    modal({ title: "Page word frequency", wide: true, body: top.length ? top.map(([w, n]) => `<div class="kb-bar"><span>${esc(w)}</span><i style="width:${Math.round(n / max * 100)}%"></i><em>${n}</em></div>`).join("") : `<p class="muted">No repeated words found.</p>`, actions: `<button class="btn btn-accent" type="button" data-close>Done</button>`, });
+  };
+
+  const openReadingList = async () => {
+    const list = (await kvGet("webReadingList", [])) || [];
+    if (!list.length) return toast("Your reading list is empty.");
+    const m = modal({ title: "Open reading-list pages", body: `<p class="muted">Choose how many saved pages to open in new tabs.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${[3, 5, 10, 20].map((n) => `<button class="btn" data-open-count="${Math.min(n, list.length)}">${Math.min(n, list.length)} pages</button>`).join("")}</div>` });
+    m.root.addEventListener("click", async (e) => { const b = e.target.closest("[data-open-count]"); if (!b) return; const n = +b.dataset.openCount; const chosen = list.slice(0, n); chosen.slice(1).forEach((x) => B.tabs.push({ ...newTab(x.url), title: x.title || x.url })); m.close(); await go(chosen[0].url, { newTab: true }); persistTabs(); toast(`Opened ${plural(n, "reading-list page")}.`); });
+  };
+
+  const clearSnapshot = async () => { await kvSet("webLastSnapshot", null); toast("Saved page comparison cleared."); };
+
+  const exportFrequency = () => {
+    const r = needPage(); if (!r) return;
+    const freq = new Map(); words(pageText(r).toLowerCase()).forEach((w) => { if (w.length > 3 && !STOP.has(w)) freq.set(w, (freq.get(w) || 0) + 1); });
+    const csv = ["word,count", ...[...freq].sort((a, b) => b[1] - a[1]).map(([w, n]) => `${csvCell(w)},${n}`)].join("\n");
+    download(`${slug(T().title || "page")}-word-frequency.csv`, csv, "text/csv"); toast("Word-frequency CSV downloaded.");
+  };
+
+  const exportLinks = () => {
+    const r = needPage(); if (!r) return;
+    const links = [...r.querySelectorAll("a[href]")].map((a) => ({ text: a.textContent.replace(/\s+/g, " ").trim(), url: a.href })).filter((x) => /^https?:/i.test(x.url));
+    const unique = [...new Map(links.map((x) => [x.url, x])).values()];
+    if (!unique.length) return toast("No web links found on this page.");
+    download(`${slug(T().title || "page")}-links.csv`, ["label,url", ...unique.map((x) => `${csvCell(x.text)},${csvCell(x.url)}`)].join("\n"), "text/csv"); toast(`Exported ${plural(unique.length, "link")}.`);
+  };
+
+  const exportImages = () => {
+    const r = needPage(); if (!r) return;
+    const images = [...r.querySelectorAll("img[src]")].map((img) => ({ alt: img.alt || "", url: img.currentSrc || img.src })).filter((x) => x.url);
+    const unique = [...new Map(images.map((x) => [x.url, x])).values()];
+    if (!unique.length) return toast("No images found on this page.");
+    download(`${slug(T().title || "page")}-images.json`, JSON.stringify({ page: T().url, images: unique }, null, 2), "application/json"); toast(`Exported ${plural(unique.length, "image")}.`);
+  };
+
+  const copyPageCard = () => { const t = T(); if (!t.url) return toast("Open a page first."); copy(`${t.title || host(t.url)}\n${t.url}`, "Title and link copied."); };
+
+  const saveClip = async () => {
+    const selection = (root()?.getRootNode?.().getSelection?.() || getSelection())?.toString().replace(/\s+/g, " ").trim() || getSelection()?.toString().replace(/\s+/g, " ").trim();
+    const t = T(); if (!selection) return toast("Select some text first.");
+    const clips = (await kvGet("webClips", [])) || [];
+    await kvSet("webClips", [{ text: selection.slice(0, 5000), title: t.title || host(t.url), url: t.url, saved: Date.now() }, ...clips].slice(0, 200));
+    toast("Clip saved with its source.");
+  };
+
+  const clips = async () => {
+    const list = (await kvGet("webClips", [])) || [];
+    if (!list.length) return toast("No saved clips yet.");
+    const m = modal({ title: `Saved clips (${list.length})`, wide: true, body: `<div class="kb-list">${list.map((x, i) => `<article class="kb-li" style="display:block"><b>${esc(x.title || "Untitled page")}</b><p style="margin:6px 0">“${esc(x.text)}”</p><small class="muted">${esc(x.url || "")}</small><br><button class="btn" data-clip-copy="${i}">Copy</button> <button class="btn" data-clip-remove="${i}">Remove</button></article>`).join("")}</div>`, actions: `<button class="btn" type="button" id="clips-export">Export</button><button class="btn btn-accent" type="button" data-close>Done</button>` });
+    m.root.addEventListener("click", async (e) => { const cp = e.target.closest("[data-clip-copy]"), rm = e.target.closest("[data-clip-remove]"); if (cp) { const x = list[+cp.dataset.clipCopy]; copy(`“${x.text}”\n— ${x.title}, ${x.url}`, "Clip copied."); } if (rm) { list.splice(+rm.dataset.clipRemove, 1); await kvSet("webClips", list); m.close(); toast("Clip removed."); } });
+    $("#clips-export", m.root).onclick = () => download("kitsune-clips.json", JSON.stringify(list, null, 2), "application/json");
+  };
+
+  const printPage = () => { const r = needPage(); if (!r) return; const t = T(), body = pageText(r); const w = window.open("", "_blank", "noopener,noreferrer"); if (!w) return toast("Allow pop-ups to print this page."); w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(t.title || "Kitsune page")}</title><style>body{max-width:760px;margin:36px auto;padding:0 22px;font:18px/1.65 Georgia,serif}h1{font:700 30px/1.2 system-ui}small{color:#666}pre{white-space:pre-wrap;font:inherit}</style><h1>${esc(t.title || "Kitsune page")}</h1><small>${esc(t.url || "")}</small><hr><pre>${esc(body)}</pre>`); w.document.close(); w.focus(); setTimeout(() => w.print(), 250); };
+
+  const searchSaved = async () => {
+    const clipsList = (await kvGet("webClips", [])) || [], readList = (await kvGet("webReadingList", [])) || [];
+    const all = [...clipsList.map((x) => ({ ...x, kind: "Clip", hay: `${x.title} ${x.text} ${x.url}` })), ...readList.map((x) => ({ ...x, kind: "Reading list", hay: `${x.title} ${x.url}` }))];
+    if (!all.length) return toast("There are no saved clips or reading-list pages.");
+    const m = modal({ title: "Search saved research", wide: true, body: `<input class="field" id="saved-q" placeholder="Search titles, URLs, and clip text" autofocus><div id="saved-results" class="kb-list" style="margin-top:10px"></div>`, actions: `<button class="btn btn-accent" type="button" data-close>Done</button>` });
+    const draw = () => { const q = $("#saved-q", m.root).value.trim().toLowerCase(), rows = all.filter((x) => !q || x.hay.toLowerCase().includes(q)).slice(0, 80); $("#saved-results", m.root).innerHTML = rows.length ? rows.map((x) => `<div class="kb-li"><b>${esc(x.kind)}</b> · ${esc(x.title || x.url)}<br><small>${esc(x.text?.slice(0, 180) || x.url || "")}</small></div>`).join("") : `<p class="muted">No matches.</p>`; };
+    $("#saved-q", m.root).addEventListener("input", draw); draw();
+  };
+
+  const clearClips = async () => { const list = (await kvGet("webClips", [])) || []; if (!list.length) return toast("No saved clips to clear."); if (!confirm(`Delete all ${list.length} saved clips?`)) return; await kvSet("webClips", []); toast("Saved clips cleared."); };
+  const clearReadingList = async () => { const list = (await kvGet("webReadingList", [])) || []; if (!list.length) return toast("Your reading list is already empty."); if (!confirm(`Delete all ${list.length} reading-list pages?`)) return; await kvSet("webReadingList", []); toast("Reading list cleared."); };
+
+  const markdownQuote = () => {
+    const selection = (root()?.getRootNode?.().getSelection?.() || getSelection())?.toString().replace(/\s+/g, " ").trim() || getSelection()?.toString().replace(/\s+/g, " ").trim();
+    const t = T(); if (!selection) return toast("Select some text first.");
+    copy(`> ${selection.replace(/\n+/g, "\n> ")}\n>\n> — [${t.title || host(t.url)}](${t.url})`, "Markdown quote copied.");
+  };
+
+  const metadataExport = () => {
+    const t = T(); if (!t.url) return toast("Open a page first.");
+    const meta = {}; ["description", "author", "keywords", "article:published_time", "og:image", "og:site_name"].forEach((name) => { const el = document.querySelector(`meta[name="${name}"],meta[property="${name}"]`); if (el?.content) meta[name] = el.content; });
+    download(`${slug(t.title || "page")}-metadata.json`, JSON.stringify({ title: t.title || "", url: t.url, ...meta }, null, 2), "application/json"); toast("Page metadata exported.");
+  };
+
+  const readingCard = () => {
+    const r = needPage(); if (!r) return;
+    const t = T(), n = words(pageText(r)).length, mins = Math.max(1, Math.ceil(n / 238));
+    modal({ title: "Reading card", body: `<div class="kb-statrow"><b>${n.toLocaleString()}</b> words</div><div class="kb-statrow"><b>${mins}</b> minute read at a steady pace</div><div class="kb-statrow"><b>${plural(r.querySelectorAll("h1,h2,h3,h4,h5,h6").length, "heading")}</b> · <b>${plural(r.querySelectorAll("a[href]").length, "link")}</b> · <b>${plural(r.querySelectorAll("img").length, "image")}</b></div><p class="muted" style="margin-top:12px">${esc(t.title || t.url || "Current page")}</p>`, actions: `<button class="btn btn-accent" type="button" data-close>Done</button>` });
+  };
+
+  // ---- page snapshot ----
+  const snapshot = () => {
+    const r = needPage(); if (!r) return;
+    const t = T(), title = t.title || host(t.url), text = pageText(r);
+    const html = `<!doctype html><meta charset="utf-8"><title>${esc(title)}</title><style>body{max-width:760px;margin:40px auto;padding:0 20px;font:18px/1.65 system-ui;color:#222}h1{line-height:1.2}small{color:#666}pre{white-space:pre-wrap;font:inherit}</style><h1>${esc(title)}</h1><small>${esc(t.url || "")}</small><hr><pre>${esc(text)}</pre>`;
+    download(`${slug(title)}-snapshot.html`, html, "text/html"); toast("Page snapshot downloaded.");
+  };
+
+  // ---- page diff ----
+  const pageDiff = async () => {
+    const r = needPage(); if (!r) return;
+    const t = T(), current = pageText(r), prior = await kvGet("webLastSnapshot", null);
+    await kvSet("webLastSnapshot", { url: t.url, title: t.title, text: current, at: Date.now() });
+    if (!prior || prior.url !== t.url) return toast("Saved this page as a baseline. Run the tool again after it changes.");
+    const a = new Set(words(prior.text).map((x) => x.toLowerCase())), b = new Set(words(current).map((x) => x.toLowerCase()));
+    const added = [...b].filter((x) => !a.has(x)).sort(), removed = [...a].filter((x) => !b.has(x)).sort();
+    modal({ title: "What changed", wide: true, body: `<p class="muted">Compared with the last saved snapshot of this page.</p><div class="kb-li"><b>${added.length}</b> new unique words<br><small>${esc(added.slice(0, 120).join(", ") || "None")}</small></div><div class="kb-li"><b>${removed.length}</b> removed unique words<br><small>${esc(removed.slice(0, 120).join(", ") || "None")}</small></div>`, actions: `<button class="btn btn-accent" type="button" data-close>Done</button>` });
+  };
+
   // ---- headings to markdown outline ----
   const outlineCopy = () => {
     const r = needPage(); if (!r) return; const hs = [...r.querySelectorAll("h1,h2,h3,h4")];
@@ -205,5 +377,29 @@ export function items(c) {
     { label: "Export bookmarks (HTML)", icon: "download", run: exportMarks },
     { label: "Import bookmarks (HTML)…", icon: "download", run: importMarks },
     { label: "Surprise me: random saved page", icon: "play", run: surprise },
+    { label: "Save this page to reading list", icon: "bookmark", run: saveReadingList },
+    { label: "Open reading list", icon: "bookmark", run: readingList },
+    { label: "Export this page as Markdown", icon: "download", run: markdownExport },
+    { label: "Back up open tabs as JSON", icon: "download", run: backupTabs },
+    { label: "Import a reading-list backup", icon: "download", run: importReadingList },
+    { label: "Restore tabs from JSON backup", icon: "download", run: restoreTabs },
+    { label: "Show page word frequency", icon: "list", run: frequency },
+    { label: "Open several reading-list pages", icon: "plus", run: openReadingList },
+    { label: "Clear saved page comparison", icon: "x", run: clearSnapshot },
+    { label: "Export word frequency as CSV", icon: "download", run: exportFrequency },
+    { label: "Export page links as CSV", icon: "link", run: exportLinks },
+    { label: "Export page image manifest", icon: "download", run: exportImages },
+    { label: "Copy page title and link", icon: "link", run: copyPageCard },
+    { label: "Save selected text as a clip", icon: "bookmark", run: saveClip },
+    { label: "Open saved clips", icon: "bookmark", run: clips },
+    { label: "Print a clean reading copy", icon: "download", run: printPage },
+    { label: "Search saved clips and reading list", icon: "search", run: searchSaved },
+    { label: "Clear all saved clips", icon: "x", run: clearClips },
+    { label: "Clear reading list", icon: "x", run: clearReadingList },
+    { label: "Copy selection as Markdown quote", icon: "edit", run: markdownQuote },
+    { label: "Export page metadata as JSON", icon: "download", run: metadataExport },
+    { label: "Show reading-time card", icon: "clock", run: readingCard },
+    { label: "Download a clean page snapshot", icon: "download", run: snapshot },
+    { label: "Compare this page with last snapshot", icon: "list", run: pageDiff },
   ];
 }

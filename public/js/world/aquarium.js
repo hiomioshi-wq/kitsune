@@ -52,6 +52,8 @@ export function createAquarium(o) {
   let tab = "tank"; // "tank" | "gallery" | "shop" | "quiz"
   let round = null;
   let raf = 0;
+  let focusQuizResult = false, focusQuizClue = false;
+  let shopNotice = "", focusShopNotice = false;
 
   const catalog = () => [
     ...FISH.map((f) => ({ key: `w:${f[0]}`, name: f[1], src: "World Waters", worth: f[3] || 5, caught: !!(s.fish?.[f[0]]) })),
@@ -71,6 +73,8 @@ export function createAquarium(o) {
     const pick = SPECIMENS[Math.floor(Math.random() * SPECIMENS.length)];
     const others = SPECIMENS.filter((x) => x.name !== pick.name).sort(() => Math.random() - 0.5).slice(0, 2);
     round = { pick, opts: [pick, ...others].sort(() => Math.random() - 0.5), done: false };
+    focusQuizClue = true;
+    focusQuizResult = false;
     open("quiz");
   }
 
@@ -79,6 +83,7 @@ export function createAquarium(o) {
     if (!canvas) return;
     const g = canvas.getContext("2d");
     const W = canvas.width, H = canvas.height;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const biome = BIOMES.find((b) => b.id === st.biome) || BIOMES[0];
     const all = catalog();
     const activeFish = Object.keys(st.display)
@@ -200,9 +205,10 @@ export function createAquarium(o) {
         g.beginPath(); g.arc(b.x + Math.sin(now / 300 + b.y * 0.05) * 3, b.y, b.r, 0, 7); g.fill();
       }
 
-      raf = requestAnimationFrame(frame);
+      if (!reduceMotion) raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
+    if (reduceMotion) frame(performance.now());
+    else raf = requestAnimationFrame(frame);
   }
 
   function open(nextTab = tab) {
@@ -219,16 +225,20 @@ export function createAquarium(o) {
       ["gallery", `Species (${caughtCount}/${all.length})`],
       ["shop", "Decor & Biomes"],
       ["quiz", "Specimen Quiz"],
-    ].map(([k, l]) => `<button type="button" class="chip${tab === k ? " on" : ""}" data-tab="${k}">${l}</button>`).join("");
+    ].map(([k, l]) => `<button type="button" class="chip${tab === k ? " on" : ""}" data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("");
 
     let body = "";
     const foodRef = { list: [] };
 
     if (tab === "tank") {
       const undonated = all.filter((x) => x.caught && !st.display[x.key]);
+      const displayed = all.filter((x) => st.display[x.key]);
       body = `
-        <canvas id="aq-canvas" width="560" height="200" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.15);cursor:pointer;display:block;margin-bottom:10px" title="Click the water to drop food!"></canvas>
-        <p class="muted">Tank Appeal: <strong>${appeal()}</strong> · Displayed Species: <strong>${dispCount}</strong> · Click the water to feed your fish!</p>
+        <canvas id="aq-canvas" aria-hidden="true" width="560" height="200" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.15);display:block;margin-bottom:10px"></canvas>
+        <p class="muted">Tank Appeal: <strong>${appeal()}</strong> · Displayed Species: <strong>${dispCount}</strong></p>
+        <p id="aq-display-list">${displayed.length ? `Swimming in the tank: ${displayed.map((f) => esc(f.name)).join(", ")}.` : "Your sanctuary's starter fish are swimming in the tank."}</p>
+        <p id="aq-food-status" role="status" aria-live="polite">${foodRef.list.length ? "Food is in the water." : "No food in the water."}</p>
+        <button type="button" class="btn" id="aq-drop-food">Drop food into the tank</button>
         <div class="px-row" style="margin-bottom:10px">
           <button type="button" class="btn btn-accent" id="aq-feed" ${canFeed ? "" : "disabled"}>${canFeed ? "Daily Tank Feeding (+25 mon)" : "Fed Today ✓"}</button>
           <button type="button" class="btn btn-accent" id="aq-ticket" ${canTicket ? "" : "disabled"}>${canTicket ? `Collect Ticket Box (+${ticketPay} mon)` : "Tickets Collected ✓"}</button>
@@ -237,39 +247,43 @@ export function createAquarium(o) {
     } else if (tab === "gallery") {
       body = `
         <p class="muted">Caught <strong>${caughtCount}</strong> of <strong>${all.length}</strong> aquatic &amp; sky species across all realms. Donate caught fish to watch them swim in your Live Tank!</p>
-        <div class="se-mkt">${all.map((f) => {
+        <div class="se-mkt" role="list" aria-label="Fish species gallery">${all.map((f) => {
           const inTank = !!st.display[f.key];
-          return `<div class="se-good${inTank ? " cheap" : ""}"><span><strong>${f.caught ? esc(f.name) : "???"}</strong><small>${esc(f.src)}${f.caught ? ` · Worth ${f.worth} mon` : " · Not caught yet"}</small></span>${inTank ? `<button class="btn btn-sm" type="button" data-rem="${esc(f.key)}">In Tank ✓</button>` : f.caught ? `<button class="btn btn-sm btn-accent" type="button" data-add="${esc(f.key)}">Add to Tank</button>` : `<span class="pill">Uncaught</span>`}</div>`;
+          return `<div class="se-good${inTank ? " cheap" : ""}" role="listitem"><span><strong>${f.caught ? esc(f.name) : "Unknown species"}</strong><small>${esc(f.src)}${f.caught ? ` · Worth ${f.worth} mon` : " · Not caught yet"}</small></span>${inTank ? `<button class="btn btn-sm" type="button" data-rem="${esc(f.key)}" aria-label="Remove ${esc(f.name)} from tank" aria-pressed="true">In tank</button>` : f.caught ? `<button class="btn btn-sm btn-accent" type="button" data-add="${esc(f.key)}" aria-label="Add ${esc(f.name)} to tank" aria-pressed="false">Add to tank</button>` : `<span class="pill" aria-label="Not caught">Uncaught</span>`}</div>`;
         }).join("")}</div>`;
     } else if (tab === "shop") {
       body = `
+        ${shopNotice ? `<p id="aq-shop-status" class="hint" role="status" aria-live="polite" tabindex="-1" ${focusShopNotice ? "data-refocus" : ""}>${esc(shopNotice)}</p>` : ""}
         <h4>Tank Biomes</h4>
-        <div class="se-mkt" style="margin-bottom:12px">${BIOMES.map((b) => {
+        <div class="se-mkt" role="list" aria-label="Tank biomes" style="margin-bottom:12px">${BIOMES.map((b) => {
           const own = !!st.biomes[b.id], on = st.biome === b.id;
-          return `<div class="se-good${on ? " cheap" : ""}"><span><strong>${esc(b.name)}</strong><small>${b.id === "fresh" ? "Included" : "+12 Tank Appeal when active"}</small></span>${own ? `<button class="btn btn-sm${on ? "" : " btn-accent"}" type="button" data-bio="${b.id}">${on ? "Active ✓" : "Use"}</button>` : `<button class="btn btn-sm btn-accent" type="button" data-buybio="${b.id}" ${s.mon >= b.cost ? "" : "disabled"}>${b.cost} mon</button>`}</div>`;
+          return `<div class="se-good${on ? " cheap" : ""}" role="listitem"><span><strong>${esc(b.name)}</strong><small>${b.id === "fresh" ? "Included" : `Costs ${b.cost} mon`}; adds 12 Tank Appeal when active.</small></span>${own ? `<button class="btn btn-sm${on ? "" : " btn-accent"}" type="button" data-bio="${b.id}" aria-label="${on ? "Active biome:" : "Use biome:"} ${esc(b.name)}" aria-pressed="${on}">${on ? "Active" : "Use"}</button>` : `<button class="btn btn-sm btn-accent" type="button" data-buybio="${b.id}" aria-label="Buy ${esc(b.name)} biome for ${b.cost} mon" ${s.mon >= b.cost ? "" : "disabled"}>Buy for ${b.cost} mon</button>`}</div>`;
         }).join("")}</div>
         <h4>Tank Decorations</h4>
-        <div class="se-mkt">${DECOR.map((d) => {
+        <div class="se-mkt" role="list" aria-label="Tank decorations">${DECOR.map((d) => {
           const own = !!st.decor[d.id];
-          return `<div class="se-good${own ? " cheap" : ""}"><span><strong>${esc(d.name)}</strong><small>${esc(d.desc)} (+${d.appeal} Appeal)</small></span>${own ? `<span class="pill pill-done">Placed ✓</span>` : `<button class="btn btn-sm btn-accent" type="button" data-buydec="${d.id}" ${s.mon >= d.cost ? "" : "disabled"}>${d.cost} mon</button>`}</div>`;
+          return `<div class="se-good${own ? " cheap" : ""}" role="listitem"><span><strong>${esc(d.name)}</strong><small>${esc(d.desc)}; adds ${d.appeal} Appeal.</small></span>${own ? `<span class="pill pill-done" role="status">Placed in tank</span>` : `<button class="btn btn-sm btn-accent" type="button" data-buydec="${d.id}" aria-label="Buy ${esc(d.name)} for ${d.cost} mon" ${s.mon >= d.cost ? "" : "disabled"}>Buy for ${d.cost} mon</button>`}</div>`;
         }).join("")}</div>`;
     } else {
       body = !round
         ? `<p class="muted">Test your aquatic knowledge across all 12 specimen clues! Quizzes solved: <strong>${st.trivia}</strong>.</p><button type="button" class="btn btn-accent" id="aq-go">Guess the Specimen (+45 mon)</button>`
-        : `<div class="se-mkt" style="margin-bottom:12px"><div class="se-good"><span><strong>🐠 Tank Clue (${esc(round.pick.zone)})</strong><small>${esc(round.pick.clue)}</small></span></div></div><div class="px-row">${round.opts.map((sp) => `<button type="button" class="btn btn-accent" data-aq="${esc(sp.name)}" ${round.done ? "disabled" : ""}>${esc(sp.name)}</button>`).join("")}</div>${round.done ? `<div style="margin-top:10px"><button type="button" class="btn btn-accent" id="aq-go">Next Specimen</button></div>` : ""}`;
+        : `<div class="se-mkt" style="margin-bottom:12px"><div class="se-good"><span><strong id="aq-clue" tabindex="-1" ${focusQuizClue ? "data-refocus" : ""}>Tank clue from ${esc(round.pick.zone)}</strong><small>${esc(round.pick.clue)}</small></span></div></div><div class="px-row">${round.opts.map((sp) => `<button type="button" class="btn btn-accent" data-aq="${esc(sp.name)}" ${round.done ? "disabled" : ""}>${esc(sp.name)}</button>`).join("")}</div>${round.done ? `<p id="aq-answer-feedback" class="hint" role="status" aria-live="polite" tabindex="-1" ${focusQuizResult ? "data-refocus" : ""}>${round.correct ? `Correct. The specimen is ${esc(round.pick.name)}.` : `That is incorrect. The specimen is ${esc(round.pick.name)}.`} ${esc(round.pick.clue)} Found in ${esc(round.pick.zone)}.</p><div style="margin-top:10px"><button type="button" class="btn btn-accent" id="aq-go">Next Specimen</button></div>` : ""}`;
     }
 
-    panel("Moonwake Sanctuary Aquarium", `<div class="chips" style="margin-bottom:10px">${tabs}</div>${body}`, (e) => {
+    panel("Moonwake Sanctuary Aquarium", `<div class="chips" role="group" aria-label="Aquarium sections" style="margin-bottom:10px">${tabs}</div>${body}`, (e) => {
+      focusQuizClue = false;
+      focusQuizResult = false;
+      focusShopNotice = false;
       e.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => open(b.dataset.tab)));
 
       const canvas = e.querySelector("#aq-canvas");
       if (canvas) {
         startTankCanvas(canvas, foodRef);
-        canvas.onclick = (ev) => {
-          const r = canvas.getBoundingClientRect();
-          foodRef.list.push({ x: (ev.clientX - r.left) * (canvas.width / r.width), y: (ev.clientY - r.top) * (canvas.height / r.height) });
+        e.querySelector("#aq-drop-food")?.addEventListener("click", () => {
+          for (let i = 0; i < 3; i++) foodRef.list.push({ x: 150 + i * 110, y: 20 + i * 12 });
+          e.querySelector("#aq-food-status").textContent = "Food dropped into the tank. The fish will swim toward it.";
           ping("blip");
-        };
+        });
       }
 
       e.querySelector("#aq-feed")?.addEventListener("click", () => {
@@ -297,16 +311,18 @@ export function createAquarium(o) {
 
       e.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => { st.display[b.dataset.add] = 1; ping("done"); save(); open("gallery"); }));
       e.querySelectorAll("[data-rem]").forEach((b) => (b.onclick = () => { delete st.display[b.dataset.rem]; ping("blip"); save(); open("gallery"); }));
-      e.querySelectorAll("[data-bio]").forEach((b) => (b.onclick = () => { st.biome = b.dataset.bio; ping("choice"); save(); open("shop"); }));
-      e.querySelectorAll("[data-buybio]").forEach((b) => (b.onclick = () => { const bi = BIOMES.find((x) => x.id === b.dataset.buybio); if (!bi || st.biomes[bi.id] || s.mon < bi.cost) return; s.mon -= bi.cost; st.biomes[bi.id] = 1; st.biome = bi.id; ping("done"); save(); hud(); open("shop"); }));
-      e.querySelectorAll("[data-buydec]").forEach((b) => (b.onclick = () => { const dc = DECOR.find((x) => x.id === b.dataset.buydec); if (!dc || st.decor[dc.id] || s.mon < dc.cost) return; s.mon -= dc.cost; st.decor[dc.id] = 1; ping("done"); toast(`Placed ${dc.name} in the tank!`); save(); hud(); open("shop"); }));
+      e.querySelectorAll("[data-bio]").forEach((b) => (b.onclick = () => { const bi = BIOMES.find((x) => x.id === b.dataset.bio); if (!bi) return; st.biome = bi.id; shopNotice = `${bi.name} is now the active tank biome.`; focusShopNotice = true; ping("choice"); save(); open("shop"); }));
+      e.querySelectorAll("[data-buybio]").forEach((b) => (b.onclick = () => { const bi = BIOMES.find((x) => x.id === b.dataset.buybio); if (!bi || st.biomes[bi.id] || s.mon < bi.cost) return; s.mon -= bi.cost; st.biomes[bi.id] = 1; st.biome = bi.id; shopNotice = `${bi.name} purchased and activated for ${bi.cost} mon.`; focusShopNotice = true; ping("done"); save(); hud(); open("shop"); }));
+      e.querySelectorAll("[data-buydec]").forEach((b) => (b.onclick = () => { const dc = DECOR.find((x) => x.id === b.dataset.buydec); if (!dc || st.decor[dc.id] || s.mon < dc.cost) return; s.mon -= dc.cost; st.decor[dc.id] = 1; shopNotice = `${dc.name} purchased and placed in the tank for ${dc.cost} mon.`; focusShopNotice = true; ping("done"); toast(`Placed ${dc.name} in the tank!`); save(); hud(); open("shop"); }));
 
       e.querySelector("#aq-go")?.addEventListener("click", startQuiz);
       e.querySelectorAll("[data-aq]").forEach((btn) => {
         btn.onclick = () => {
           if (!round || round.done) return;
           round.done = true;
-          if (btn.dataset.aq === round.pick.name) {
+          round.correct = btn.dataset.aq === round.pick.name;
+          focusQuizResult = true;
+          if (round.correct) {
             st.trivia++; s.mon += 45; addRenown?.(20); ping("done");
             toast(`Correct — ${round.pick.name}! +45 mon & +20 Renown.`);
             save(); hud();

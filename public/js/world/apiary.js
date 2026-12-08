@@ -18,6 +18,7 @@ export function createApiary(o) {
   st.harvested ??= 0;
   st.sold ??= 0;
   st.tended ||= {};
+  let focusControl = "";
 
   function rollDay() {
     const d = today();
@@ -105,15 +106,16 @@ export function createApiary(o) {
     rollDay();
     const cards = st.hives.map((h, i) => {
       const flower = FLOWERS.find((f) => f.id === h.flower);
+      const preferred = FLOWERS.find((f) => f.id === h.queen) || FLOWERS[0];
       const ready = h.fill >= 100;
       return `<div class="se-good" style="display:block">
-        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><strong>${esc(h.name)}</strong><span class="pill">${Math.round(h.fill)}/100</span></div>
-        <div class="hint" style="height:8px;background:rgba(0,0,0,.25);border-radius:4px;margin:6px 0;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100, h.fill)}%;background:${flower ? flower.color : "#e8c46a"}"></i></div>
-        <small>${flower ? `Flowers: ${esc(flower.name)}` : "No flowers planted"}</small>
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><strong>${esc(h.name)}</strong><span class="pill" role="status" aria-live="polite">${Math.round(h.fill)} of 100 fill${ready ? ", ready to harvest" : ""}</span></div>
+        <div class="hint" aria-hidden="true" style="height:8px;background:rgba(0,0,0,.25);border-radius:4px;margin:6px 0;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100, h.fill)}%;background:${flower ? flower.color : "#e8c46a"}"></i></div>
+        <small>${flower ? `Flowers planted: ${esc(flower.name)}` : "No flowers planted"}. Queen prefers ${esc(preferred.name)} today.</small>
         <div class="chips" style="margin-top:8px">
-          <button type="button" class="btn" data-tend="${i}" ${st.tended[i] ? "disabled" : ""}>Tend${st.tended[i] ? " (done)" : ""}</button>
-          <button type="button" class="btn btn-accent" data-harvest="${i}" ${ready ? "" : "disabled"}>Harvest</button>
-          ${FLOWERS.map((f) => `<button type="button" class="btn" data-plant="${i}:${f.id}" ${s.mon < 8 ? "disabled" : ""}>${esc(f.name)} 8</button>`).join("")}
+          <button type="button" class="btn" data-tend="${i}" ${focusControl === `tend-${i}` ? "data-refocus" : ""} ${st.tended[i] ? "disabled" : ""}>Tend ${esc(h.name)}${st.tended[i] ? " (done today)" : ""}</button>
+          <button type="button" class="btn btn-accent" data-harvest="${i}" ${focusControl === `harvest-${i}` ? "data-refocus" : ""} ${ready ? "" : "disabled"}>Harvest ${esc(h.name)}</button>
+          ${FLOWERS.map((f) => `<button type="button" class="btn" data-plant="${i}:${f.id}" ${focusControl === `plant-${i}-${f.id}` ? "data-refocus" : ""} ${s.mon < 8 ? "disabled" : ""}>Plant ${esc(f.name)} at ${esc(h.name)} (8 mon)</button>`).join("")}
         </div>
       </div>`;
     }).join("");
@@ -127,9 +129,10 @@ export function createApiary(o) {
         <button type="button" class="btn" id="ap-craft" ${st.wax >= 2 && s.mon >= 12 ? "" : "disabled"}>Craft lucky candle (2 wax + 12 mon)</button>
       </div>
     `, (e) => {
-      e.querySelectorAll("[data-plant]").forEach((b) => (b.onclick = () => { const [i, id] = b.dataset.plant.split(":"); plant(+i, id); }));
-      e.querySelectorAll("[data-tend]").forEach((b) => (b.onclick = () => tend(+b.dataset.tend)));
-      e.querySelectorAll("[data-harvest]").forEach((b) => (b.onclick = () => harvest(+b.dataset.harvest)));
+      focusControl = "";
+      e.querySelectorAll("[data-plant]").forEach((b) => (b.onclick = () => { const [i, id] = b.dataset.plant.split(":"); focusControl = `plant-${i}-${id}`; plant(+i, id); }));
+      e.querySelectorAll("[data-tend]").forEach((b) => (b.onclick = () => { focusControl = `tend-${b.dataset.tend}`; tend(+b.dataset.tend); }));
+      e.querySelectorAll("[data-harvest]").forEach((b) => (b.onclick = () => { focusControl = `harvest-${b.dataset.harvest}`; harvest(+b.dataset.harvest); }));
       e.querySelector("#ap-sell").onclick = sell;
       e.querySelector("#ap-craft").onclick = craft;
     });

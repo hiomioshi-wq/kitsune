@@ -21,6 +21,20 @@ export const FEEDS = [
   { id: "smbc", name: "SMBC", by: "Zach Weinersmith", url: "https://www.smbc-comics.com/comic/rss", site: "https://www.smbc-comics.com", blurb: "Science, philosophy and dark jokes.", hue: 0, mature: true },
   { id: "explosm", name: "Cyanide & Happiness", by: "Explosm", url: "https://explosm.net/rss.xml", site: "https://explosm.net", blurb: "Stick figures, very dark humour.", hue: 15, mature: true },
   { id: "warandpeas", name: "War and Peas", by: "Elizabeth Pich & Jonathan Kunz", url: "https://warandpeas.com/feed/", site: "https://warandpeas.com", blurb: "Grim, absurd and adult.", hue: 100, mature: true },
+  { id: "dinosaurcomics", name: "Dinosaur Comics", by: "Ryan North", url: "https://www.qwantz.com/rssfeed.php", site: "https://www.qwantz.com", blurb: "Same six panels, different existential philosophy every day.", hue: 85 },
+  { id: "poorlydrawnlines", name: "Poorly Drawn Lines", by: "Reza Farazmand", url: "https://poorlydrawnlines.com/feed/", site: "https://poorlydrawnlines.com", blurb: "Deadpan animals and surreal slice-of-life.", hue: 200 },
+  { id: "lunarbaboon", name: "Lunarbaboon", by: "Christopher Grady", url: "https://www.lunarbaboon.com/comics/rss.xml", site: "https://www.lunarbaboon.com", blurb: "Warm family comics about anxiety and kindness.", hue: 170 },
+  { id: "awkwardyeti", name: "The Awkward Yeti", by: "Nick Seluk", url: "https://theawkwardyeti.com/feed/", site: "https://theawkwardyeti.com", blurb: "Heart and Brain arguing over everyday choices.", hue: 225 },
+  { id: "phdcomics", name: "PHD Comics", by: "Jorge Cham", url: "https://phdcomics.com/gradfeed.php", site: "https://phdcomics.com", blurb: "Piled Higher and Deeper: life in academia.", hue: 260 },
+  { id: "abstrusegoose", name: "Abstruse Goose", by: "Abstruse Goose", url: "https://abstrusegoose.com/feed.xml", site: "https://abstrusegoose.com", blurb: "Math, physics, computers, and quiet wonder.", hue: 295 },
+  { id: "fowllanguage", name: "Fowl Language", by: "Brian Gordon", url: "https://www.fowllanguagecomics.com/feed/", site: "https://www.fowllanguagecomics.com", blurb: "Ducks surviving parenthood and coffee.", hue: 35 },
+  { id: "catversushuman", name: "Cat vs Human", by: "Yasmine Surovec", url: "https://www.catversushuman.com/feeds/posts/default?alt=rss", site: "https://www.catversushuman.com", blurb: "Life ruled by housecats.", hue: 315 },
+  { id: "gunnerkrigg", name: "Gunnerkrigg Court", by: "Tom Siddell", url: "https://www.gunnerkrigg.com/rss.xml", site: "https://www.gunnerkrigg.com", blurb: "Science, folklore, and mysterious boarding school.", hue: 150 },
+  { id: "questionablecontent", name: "Questionable Content", by: "Jeph Jacques", url: "https://www.questionablecontent.net/QCRSS.xml", site: "https://www.questionablecontent.net", blurb: "Indie music, AI roommates, and coffee shops.", hue: 240 },
+  { id: "wondermark", name: "Wondermark", by: "David Malki !", url: "https://wondermark.com/feed/", site: "https://wondermark.com", blurb: "Victorian collage comics with sharp wit.", hue: 40 },
+  { id: "catandgirl", name: "Cat and Girl", by: "Dorothy Gambrell", url: "https://catandgirl.com/feed/", site: "https://catandgirl.com", blurb: "Art, culture, and existential snacks.", hue: 260 },
+  { id: "existential", name: "Existential Comics", by: "Corey Mohler", url: "https://existentialcomics.com/rss.xml", site: "https://existentialcomics.com", blurb: "A philosophy webcomic about the inevitable anguish of living.", hue: 220 },
+  { id: "pbf", name: "The Perry Bible Fellowship", by: "Nicholas Gurewitch", url: "https://pbfcomics.com/feed/", site: "https://pbfcomics.com", blurb: "Surreal, darkly funny strips with shifting art styles.", hue: 315 },
 ];
 const DEFAULT_FOLLOW = ["xkcd", "oatmeal", "webcomicname", "sarah", "loadingartist", "exocomics", "savagechickens", "buttersafe"];
 const TABS = [["", "Webcomics"], ["xkcd", "xkcd"], ["pepper", "Pepper&Carrot"], ["favs", "Favourites"]];
@@ -33,8 +47,10 @@ export async function render(view, _n, params = []) {
   const tab = params[0] || "";
   setCrumbs([["Comics", "comics"], ...(tab ? [[TABS.find((t) => t[0] === tab)?.[1] || "", ""]] : [])]);
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Read free, from the artists</p><h1 class="h1 feature-logo-heading"><img class="feature-logo" width="512" height="222" src="/originals/feature-logos/comics.png" alt="Comics"></h1>
-      <p class="lede">Webcomics straight from their creators' feeds, all of xkcd, and Pepper&amp;Carrot in dozens of languages. Every strip links back to its artist. Support the ones you love.</p></div></div>
+    <header class="lib-head">
+      <div class="lib-head-title"><h1 class="h1">Comics</h1>
+        <p class="lede">Webcomics from creators' feeds, all of xkcd, and Pepper&amp;Carrot.</p></div>
+    </header>
     <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" type="button" data-ctab="${k}" aria-selected="${tab === k}">${l}</button>`).join("")}</div>
     <div id="cx"></div>`;
   $$("[data-ctab]", view).forEach((b) => (b.onclick = () => (location.hash = "comics" + (b.dataset.ctab ? "/" + b.dataset.ctab : ""))));

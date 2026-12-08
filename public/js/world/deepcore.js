@@ -24,6 +24,17 @@ export const DEEP_ZONES = [
   { id: "saltlantern_deep", name: "Submerged Encore Pit", cx: 30, cy: 14, rx: 8, ry: 6, base: DTILE.ruin, accent: DTILE.coral },
   { id: "tealine_deep", name: "Sunken Kettle Spring", cx: 60, cy: 24, rx: 8, ry: 6, base: DTILE.kelp, accent: DTILE.vent },
   { id: "moonrepair_deep", name: "Crater Tide Basin", cx: 32, cy: 38, rx: 8, ry: 6, base: DTILE.coral, accent: DTILE.ruin },
+  { id: "waiting_lake_trench", name: "Waiting-List Lake Trench", cx: 88, cy: 26, rx: 7, ry: 5, base: DTILE.sand, accent: DTILE.kelp },
+  { id: "smalldoors_kelp_vault", name: "Peony Key Kelp Vault", cx: 44, cy: 30, rx: 7, ry: 5, base: DTILE.kelp, accent: DTILE.coral },
+  { id: "postcat_sunken_pier", name: "Postcat Harbor Trench", cx: 72, cy: 38, rx: 7, ry: 5, base: DTILE.ruin, accent: DTILE.sand },
+  { id: "calypso_drowned_trench", name: "Calypso Drowned Trench", cx: 10, cy: 44, rx: 7, ry: 5, base: DTILE.ruin, accent: DTILE.coral },
+  { id: "sleeping_boats_abyss", name: "Sleeping Boats Deep Basin", cx: 10, cy: 26, rx: 7, ry: 5, base: DTILE.sand, accent: DTILE.kelp },
+  { id: "stationery_whale_deep", name: "Postcard Whale Hollow", cx: 36, cy: 58, rx: 7, ry: 5, base: DTILE.kelp, accent: DTILE.vent },
+  { id: "sevenwindow_deep", name: "Seven-Window Trench", cx: 36, cy: 22, rx: 6, ry: 4, base: DTILE.kelp, accent: DTILE.vent },
+  { id: "inkembers_deep", name: "Ink-Embers Grotto", cx: 106, cy: 36, rx: 6, ry: 5, base: DTILE.vent, accent: DTILE.kelp },
+  { id: "sirenarchive_deep", name: "Siren Archive Vault", cx: 60, cy: 36, rx: 6, ry: 4, base: DTILE.kelp, accent: DTILE.sand },
+  { id: "nightintake_deep", name: "Night-Intake Basin", cx: 74, cy: 12, rx: 6, ry: 4, base: DTILE.sand, accent: DTILE.vent },
+  { id: "amberclub_deep", name: "Amber Teacup Reef", cx: 48, cy: 40, rx: 6, ry: 4, base: DTILE.kelp, accent: DTILE.vent },
 ];
 
 export const DEEP_SPAWN = [22, 34];
@@ -51,6 +62,17 @@ export const DEEP_BUILDINGS = [
   { id: "deepsaltstage", x: 27, y: 9, w: 6, h: 4, roof: "#5a2838", name: "Flooded Orchestra Pit" },
   { id: "deepteahouse", x: 57, y: 19, w: 6, h: 4, roof: "#345646", name: "Thermal Kettle Cavern" },
   { id: "deepmoonloft", x: 29, y: 33, w: 6, h: 4, roof: "#2f406a", name: "Sunken Crescent Vat" },
+  { id: "deepwaitlake", x: 85, y: 21, w: 6, h: 4, roof: "#263c52", name: "Waiting Lake Dive Hall" },
+  { id: "deepsmalldoors", x: 41, y: 25, w: 6, h: 4, roof: "#2f5a3e", name: "Sunken Peony Lock" },
+  { id: "deeppostcats", x: 69, y: 33, w: 6, h: 4, roof: "#4c324a", name: "Postcat Harbor Lock" },
+  { id: "deepcalypso", x: 7, y: 39, w: 6, h: 4, roof: "#1c4a6e", name: "Calypso Drowned Door" },
+  { id: "deepsleepingboats", x: 7, y: 21, w: 6, h: 4, roof: "#244c64", name: "Quiet Buoy Deep Lock" },
+  { id: "deepstationery", x: 33, y: 53, w: 6, h: 4, roof: "#264e74", name: "Postcard Whale Vault" },
+  { id: "deepsevenwindow", x: 33, y: 17, w: 6, h: 4, roof: "#2d4b5e", name: "Seven-Window Bellhouse" },
+  { id: "deepinkembers", x: 103, y: 31, w: 6, h: 4, roof: "#4a2736", name: "Ink-Embers Kiln" },
+  { id: "deepsirenarchive", x: 57, y: 31, w: 6, h: 4, roof: "#2a4e5a", name: "Siren Archive Rotunda" },
+  { id: "deepnightintake", x: 71, y: 7, w: 6, h: 4, roof: "#1f2e4d", name: "Night-Intake Desk" },
+  { id: "deepamberclub", x: 45, y: 35, w: 6, h: 4, roof: "#7c5228", name: "Amber Teacup Parlor" },
 ];
 
 const L = (c, a, st, sk, h, f) => ({ c, a, st, sk, h, e: "#222", f });
@@ -226,6 +248,94 @@ export const DEEP_NPCS = [
       "Collect 95 Sea Pearls to light the Crater Tide Basin Lantern!",
     ],
   },
+  {
+    id: "deep_bw_yuki", key: "Yuki-Deep", name: "Queue Diver Yuki (Deep)", x: 88, y: 27,
+    look: L("#263c52", "#bfe8ff", 4, 2, "#221828", "coat"),
+    lines: [
+      "Half of Blackwood's numbered Waiting-List pond slips sank clear through to the eastern kelp shelf.",
+      "Catch 17 Abyssal Fish to awaken the Waiting-List Trench Lantern!",
+    ],
+  },
+  {
+    id: "deep_gsd_fern", key: "Fern-Deep", name: "Lock-Keeper Fern (Deep)", x: 44, y: 31,
+    look: L("#2f5a3e", "#d8ffe8", 4, 2, "#2a4024", "apron"),
+    lines: [
+      "Three-inch brass fountain doors open straight down here along the sunken peony beds.",
+      "Gather 105 Sea Pearls to light the Peony Key Kelp Lantern!",
+    ],
+  },
+  {
+    id: "deep_lpc_bramble", key: "Bramble-Deep", name: "Courier Bramble (Dive)", x: 72, y: 39,
+    look: L("#4c324a", "#ffd27a", 4, 2, "#281c28", "coat"),
+    lines: [
+      "Waterproof bronze collar-bells ring clearly between sunk chimneys and pearl beds.",
+      "Gather 115 Sea Pearls to awaken the Postcat Harbor Trench Lantern!",
+    ],
+  },
+  {
+    id: "deep_cal_cantor", key: "Cantor-Deep", name: "Diver Sena (Drowned Choir)", x: 10, y: 45,
+    look: L("#1c4a6e", "#5ce1e6", 4, 2, "#1d3852", "coat"),
+    lines: [
+      "The third beacon bell rings right below this basalt arch at flood tide.",
+      "Gather 125 Sea Pearls to awaken the Calypso Drowned Trench Lantern!",
+    ],
+  },
+  {
+    id: "deep_sb_nessa", key: "Nessa-Deep", name: "Watch Nessa (Deep Basin)", x: 10, y: 27,
+    look: L("#244c64", "#92e8ff", 4, 2, "#142434", "coat"),
+    lines: [
+      "Even sunken buoys settle calmly once someone returns Quiet Buoy's bronze clapper.",
+      "Catch 19 Abyssal Fish to light the Sleeping Boats Deep Basin Lantern!",
+    ],
+  },
+  {
+    id: "deep_ss_pip", key: "Pip-Deep", name: "Post-Diver Pip (Whale Hollow)", x: 36, y: 59,
+    look: L("#264e74", "#7fd8ff", 4, 2, "#142034", "coat"),
+    lines: [
+      "Every waterproof blue envelope sunk beneath yesterday's tide rings here for reply.",
+      "Gather 135 Sea Pearls to awaken the Postcard Whale Hollow Lantern!",
+    ],
+  },
+  {
+    id: "deep_sw_jonas", key: "Jonas-Deep", name: "Sextant Diver Jonas (Seven-Window)", x: 36, y: 23,
+    look: L("#2d4b5e", "#9ce6ff", 2, 1, "#182430", "coat"),
+    lines: [
+      "Seven portholes open onto seven different tides at midnight.",
+      "Gather 145 Sea Pearls to light the Seven-Window Trench Lantern!",
+    ],
+  },
+  {
+    id: "deep_ie_mara", key: "Mara-Deep", name: "Kiln Diver Mara (Ink-Embers)", x: 106, y: 37,
+    look: L("#4a2736", "#ff9e7d", 3, 2, "#24141c", "apron"),
+    lines: [
+      "Thermal vents here glaze sumi ink into fireproof slate.",
+      "Gather 155 Sea Pearls to ignite the Ink-Embers Grotto Lantern!",
+    ],
+  },
+  {
+    id: "deep_sa_sera", key: "Sera-Deep", name: "Archivist Sera (Siren Vault)", x: 60, y: 37,
+    look: L("#2a4e5a", "#8fe8d8", 1, 3, "#14262c", "robe"),
+    lines: [
+      "Every sea-shanty ever hummed to a compass needle is filed by depth.",
+      "Gather 165 Sea Pearls to chime the Siren Archive Vault Lantern!",
+    ],
+  },
+  {
+    id: "deep_ni_orlov", key: "Orlov-Deep", name: "Night Clerk Orlov (Night-Intake)", x: 74, y: 13,
+    look: L("#1f2e4d", "#b5c8ff", 4, 1, "#10182a", "vest"),
+    lines: [
+      "Lost drift-bottles clock in here before the abyssal currents sort them.",
+      "Gather 175 Sea Pearls to brighten the Night-Intake Basin Lantern!",
+    ],
+  },
+  {
+    id: "deep_ac_lin", key: "Lin-Deep", name: "Steeper Lin (Amber Teacup Reef)", x: 48, y: 41,
+    look: L("#7c5228", "#ffd68a", 2, 3, "#362210", "apron"),
+    lines: [
+      "We steep kelp-amber oolong inside pressurized porcelain bells.",
+      "Gather 185 Sea Pearls to warm the Amber Teacup Reef Lantern!",
+    ],
+  },
 ];
 
 export const DEEP_LANTERNS = [
@@ -250,6 +360,17 @@ export const DEEP_LANTERNS = [
   { id: "saltlantern_deep", name: "Submerged Encore Lantern", x: 34, y: 14, need: "15 Abyssal Fish", check: (d) => (d.caught || 0) >= 15, desc: "Catch 15 Abyssal Fish from any deep-sea trench." },
   { id: "tealine_deep", name: "Kettle Spring Lantern", x: 64, y: 24, need: "85 Sea Pearls", check: (d) => (d.pearls || 0) >= 85, desc: "Collect 85 Sea Pearls across the Sunken Deep." },
   { id: "moonrepair_deep", name: "Crater Basin Lantern", x: 36, y: 38, need: "95 Sea Pearls", check: (d) => (d.pearls || 0) >= 95, desc: "Collect 95 Sea Pearls across the Sunken Deep." },
+  { id: "waiting_lake_trench", name: "Waiting-List Trench Lantern", x: 92, y: 26, need: "17 Abyssal Fish", check: (d) => (d.caught || 0) >= 17, desc: "Catch 17 Abyssal Fish from any deep-sea trench." },
+  { id: "smalldoors_kelp_vault", name: "Peony Key Kelp Lantern", x: 48, y: 30, need: "105 Sea Pearls", check: (d) => (d.pearls || 0) >= 105, desc: "Collect 105 Sea Pearls across the Sunken Deep." },
+  { id: "postcat_sunken_pier", name: "Postcat Harbor Lantern", x: 76, y: 38, need: "115 Sea Pearls", check: (d) => (d.pearls || 0) >= 115, desc: "Collect 115 Sea Pearls across the Sunken Deep." },
+  { id: "calypso_drowned_trench", name: "Calypso Drowned Trench Lantern", x: 14, y: 44, need: "125 Sea Pearls", check: (d) => (d.pearls || 0) >= 125, desc: "Collect 125 Sea Pearls across the Sunken Deep." },
+  { id: "sleeping_boats_abyss", name: "Sleeping Boats Deep Lantern", x: 14, y: 26, need: "19 Abyssal Fish", check: (d) => (d.caught || 0) >= 19, desc: "Catch 19 Abyssal Fish from any deep-sea trench." },
+  { id: "stationery_whale_deep", name: "Postcard Whale Hollow Lantern", x: 40, y: 58, need: "135 Sea Pearls", check: (d) => (d.pearls || 0) >= 135, desc: "Collect 135 Sea Pearls across the Sunken Deep." },
+  { id: "sevenwindow_deep", name: "Seven-Window Trench Lantern", x: 40, y: 22, need: "145 Sea Pearls", check: (d) => (d.pearls || 0) >= 145, desc: "Collect 145 Sea Pearls across the Sunken Deep." },
+  { id: "inkembers_deep", name: "Ink-Embers Grotto Lantern", x: 110, y: 36, need: "155 Sea Pearls", check: (d) => (d.pearls || 0) >= 155, desc: "Collect 155 Sea Pearls across the Sunken Deep." },
+  { id: "sirenarchive_deep", name: "Siren Archive Vault Lantern", x: 64, y: 36, need: "165 Sea Pearls", check: (d) => (d.pearls || 0) >= 165, desc: "Collect 165 Sea Pearls across the Sunken Deep." },
+  { id: "nightintake_deep", name: "Night-Intake Basin Lantern", x: 78, y: 12, need: "175 Sea Pearls", check: (d) => (d.pearls || 0) >= 175, desc: "Collect 175 Sea Pearls across the Sunken Deep." },
+  { id: "amberclub_deep", name: "Amber Teacup Reef Lantern", x: 52, y: 40, need: "185 Sea Pearls", check: (d) => (d.pearls || 0) >= 185, desc: "Collect 185 Sea Pearls across the Sunken Deep." },
 ];
 
 export const DEEP_FISH = [
@@ -299,6 +420,24 @@ export const DEEP_FISH = [
   ["velvette_ribbonfish", "Curfew Portrait Eel", 118, 0.02],
   ["twelvebell_seadragon", "Twelve-Bell Trench Dragon", 126, 0.02],
   ["solstice_leviathan", "Midnight Solstice Whale", 145, 0.02],
+  ["waitlist_eel", "Queue-Ticket Abyssal Eel", 116, 0.03],
+  ["vow_pearl_ray", "Two-Margin Pearl Ray", 122, 0.02],
+  ["weather_barometer_fish", "Barometer Mercury Skate", 128, 0.02],
+  ["bluehour_gnomon_crab", "Twilight Gnomon Crab", 134, 0.02],
+  ["smalldoors_acorn_pike", "Acorn-Hinge Kelp Pike", 140, 0.02],
+  ["postcat_bell_whale", "Sunken Collar-Bell Whale", 160, 0.02],
+  ["calypso_trench_serpent", "Drowned Choir Ribbon-Ray", 170, 0.03],
+  ["calypso_first_silence_eel", "First Silence Trench Eel", 185, 0.02],
+  ["sleeping_buoy_crab", "Quiet Buoy Pearl Crab", 165, 0.03],
+  ["lostmaps_cobalt_squid", "Escaped Cobalt Ink-Squid", 175, 0.02],
+  ["stationery_postcard_ray", "Postcard Whale Calf", 190, 0.02],
+  ["smalllights_lantern_gar", "River-Lantern Abyssal Gar", 180, 0.02],
+  ["sevenwindow_octant_eel", "Seven-Window Octant Eel", 145, 0.04],
+  ["inkembers_slate_ray", "Ink-Embers Slate Ray", 160, 0.03],
+  ["sirenarchive_chorus_nautilus", "Siren Chorus Nautilus", 175, 0.025],
+  ["nightintake_bottle_pike", "Night-Intake Bottle Pike", 150, 0.035],
+  ["amberclub_teacup_jelly", "Amber Teacup Moon Jelly", 165, 0.03],
+  ["abyssal_crown_leviathan", "Abyssal Crown Coelacanth", 210, 0.015],
 ];
 
 export const DEEP_GOODS = [
@@ -397,6 +536,17 @@ export function buildDeepMap() {
   bridge([26, 24], [28, 17]);
   bridge([54, 17], [58, 22]);
   bridge([28, 34], [32, 36]);
+  bridge([94, 24], [88, 26]);
+  bridge([48, 20], [44, 30]);
+  bridge([66, 44], [72, 38]);
+  bridge([24, 52], [10, 44]);
+  bridge([22, 32], [10, 26]);
+  bridge([24, 52], [36, 58]);
+  bridge([22, 32], [36, 22]);
+  bridge([102, 46], [106, 36]);
+  bridge([62, 48], [60, 36]);
+  bridge([83, 10], [74, 12]);
+  bridge([48, 52], [48, 40]);
 
   for (let x = DEEP_BELL[0] - 2; x <= DEEP_BELL[0] + 4; x++) {
     for (let y = DEEP_BELL[1] - 1; y <= DEEP_BELL[1] + 1; y++) put(x, y, DTILE.bridge);

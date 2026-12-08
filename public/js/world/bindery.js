@@ -38,11 +38,19 @@ const dayNum = (d = today()) => Math.floor(Date.parse(d) / 86400000);
 
 export function createBindery(o) {
   const { s, panel, toast, ping, save, hud, giveHat, giveFurn, addRenown } = o;
-  const st = (s.bindery ||= {});
-  st.bound ??= 0;
-  st.sold ??= 0;
-  st.best ??= 0;
-  st.done ||= {};
+  let st = s.bindery;
+  if (!st || typeof st !== "object" || Array.isArray(st)) st = s.bindery = {};
+  for (const key of ["bound", "sold", "best"]) {
+    if (!Number.isSafeInteger(st[key]) || st[key] < 0) st[key] = 0;
+  }
+  st.bound = Math.min(st.bound, 100000);
+  st.sold = Math.min(st.sold, 100000);
+  st.best = Math.min(st.best, 100);
+  if (!st.done || typeof st.done !== "object" || Array.isArray(st.done)) st.done = {};
+  st.done = Object.fromEntries(Object.entries(st.done).filter(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && value === 1));
+  if (!Array.isArray(st.history)) st.history = [];
+  st.history = st.history.filter((entry) => entry && typeof entry === "object" && typeof entry.title === "string"
+    && typeof entry.day === "string" && Number.isFinite(entry.quality)).slice(-12);
   let last = "";
 
   const orderFor = (day) => ORDERS[((dayNum(day) % ORDERS.length) + ORDERS.length) % ORDERS.length];
@@ -77,6 +85,8 @@ export function createBindery(o) {
     const first = !st.done[day];
     st.bound++;
     st.best = Math.max(st.best, quality);
+    st.history.push({ day, title: order.title, quality, cover, paper, thread });
+    st.history = st.history.slice(-12);
     let pay = 0;
     if (first) {
       st.done[day] = 1;
@@ -97,6 +107,7 @@ export function createBindery(o) {
     const day = today();
     const order = orderFor(day);
     const first = !st.done[day];
+    const history = st.history.slice().reverse().map((entry) => `<li><strong>${esc(entry.title)}</strong><span>${esc(entry.day)} · ${Math.round(entry.quality)}%</span></li>`).join("");
     const opt = (list, sel, id) => list.map((x) => `<option value="${x.id}" ${x.id === sel ? "selected" : ""}>${esc(x.name)}</option>`).join("");
 
     panel(`Foxhold Bindery · ${st.bound} books`, `
@@ -110,6 +121,9 @@ export function createBindery(o) {
         <label style="display:flex;gap:8px;align-items:center"><span style="width:70px">Thread</span><select class="field" id="bd-thread">${opt(THREADS, order.thread)}</select></label>
       </div>
       <p><strong>Cloth:</strong> ${cloth()} bolts · <strong>Wax:</strong> ${wax()} cakes · <strong>Best binding:</strong> ${st.best}%</p>
+      <details><summary>Binding shelf · ${st.history.length} recent copies</summary>
+        ${history ? `<ol class="wd-list">${history}</ol>` : '<p class="muted">Your completed bindings will be recorded here.</p>'}
+      </details>
       <div class="chips">
         <button type="button" class="btn btn-accent" id="bd-go">Bind the book</button>
         <button type="button" class="btn" data-buy="cloth" ${s.mon >= 45 ? "" : "disabled"}>Buy cloth (45 mon)</button>

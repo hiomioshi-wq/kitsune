@@ -202,6 +202,7 @@ export async function manager({ url = "", go = null } = {}) {
         <button class="btn btn-sm" type="button" data-new="counter">Example: visit counter</button>
         ${url ? `<button class="btn btn-sm" type="button" id="us-find">${icon("search")}Find scripts for ${esc(host.replace(/^www\./, ""))}</button>` : ""}
         <button class="btn btn-sm" type="button" id="us-paste">Install from a link</button>
+        <a class="btn btn-sm" href="#store/userscript" data-close>${icon("store")}Browse App Store</a>
       </div>
       ${url ? `<p class="hint" style="margin:0 0 10px">${here.length ? `${plural(here.length, "script")} ${here.length === 1 ? "matches" : "match"} this page.` : "Nothing you have runs on this page yet."} Scripts run in Live mode; styles run in every mode.</p>` : ""}
       <div id="us-found"></div>

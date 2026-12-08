@@ -52,7 +52,7 @@ export function createWildPets({ map, W, H, T, blocked, count = 90, s, save, hud
     return {
       id: i,
       sp,
-      variant: rollPetVariant(sp[0]),
+      variant: rollPetVariant(sp[0], Math.random, s?.charmedBy || ""),
       x: ((idx % W) + 0.5) * T,
       y: (Math.floor(idx / W) + 0.5) * T,
       vx: 0,

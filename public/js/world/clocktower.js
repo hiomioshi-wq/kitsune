@@ -7,9 +7,10 @@ export function createClocktower(o) {
   st.solves ||= 0;
   st.chimeDay ||= "";
 
-  let puzzle = null;
+  let puzzle = null, focusRotation = "";
 
   function startPuzzle() {
+    focusRotation = "";
     puzzle = {
       gears: [0, 1, 2].map(() => Math.floor(Math.random() * 6)),
       target: [0, 1, 2].map(() => Math.floor(Math.random() * 6)),
@@ -38,15 +39,15 @@ export function createClocktower(o) {
         `<div class="se-good">
           <span><strong>Gear ${i + 1}</strong><small>Position ${puzzle.gears[i]}, target ${puzzle.target[i]}. ${puzzle.gears[i] === puzzle.target[i] ? "Aligned." : "Needs adjustment."}</small></span>
           <div style="display:flex;gap:6px">
-            <button type="button" class="btn btn-sm" data-rot="${i}:-1" aria-label="Turn gear ${i + 1} back" aria-describedby="ct-status" ${newPuzzle && i === 0 ? "data-refocus" : ""} ${puzzle.over ? "disabled" : ""}>−1</button>
-            <button type="button" class="btn btn-sm btn-accent" data-rot="${i}:1" aria-label="Turn gear ${i + 1} forward" aria-describedby="ct-status" ${puzzle.over ? "disabled" : ""}>+1</button>
+            <button type="button" class="btn btn-sm" data-rot="${i}:-1" aria-label="Turn gear ${i + 1} back" aria-describedby="ct-status" ${newPuzzle && i === 0 || focusRotation === `${i}:-1` ? "data-refocus" : ""} ${puzzle.over ? "disabled" : ""}>−1</button>
+            <button type="button" class="btn btn-sm btn-accent" data-rot="${i}:1" aria-label="Turn gear ${i + 1} forward" aria-describedby="ct-status" ${focusRotation === `${i}:1` ? "data-refocus" : ""} ${puzzle.over ? "disabled" : ""}>+1</button>
           </div>
         </div>`
       ).join("");
 
       body = `
         <p class="muted">Moves: <strong>${puzzle.moves}/12</strong> · Rotating Gear 1 nudges Gear 2; rotating Gear 2 nudges Gear 3.</p>
-        <p id="ct-status" tabindex="0" ${puzzle.over ? "data-refocus" : ""}>
+        <p id="ct-status" role="status" aria-live="polite" aria-atomic="true" tabindex="0" ${puzzle.over ? "data-refocus" : ""}>
           ${puzzle.result || puzzle.gears.map((position, i) => `Gear ${i + 1}: ${position} of target ${puzzle.target[i]}.`).join(" ")}
         </p>
         <div class="se-mkt" role="group" aria-label="Clock gears" style="margin:10px 0">${rows}</div>
@@ -54,6 +55,7 @@ export function createClocktower(o) {
     }
 
     panel("Brask Clocktower", body, (e) => {
+      focusRotation = "";
       const go = e.querySelector("#ct-go");
       if (go) go.onclick = startPuzzle;
 
@@ -72,6 +74,7 @@ export function createClocktower(o) {
         b.onclick = () => {
           if (!puzzle || puzzle.over) return;
           const [idx, dir] = b.dataset.rot.split(":").map(Number);
+          focusRotation = b.dataset.rot;
           puzzle.moves++;
           puzzle.gears[idx] = (puzzle.gears[idx] + dir + 6) % 6;
           if (idx === 0) puzzle.gears[1] = (puzzle.gears[1] + dir + 6) % 6;

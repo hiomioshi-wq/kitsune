@@ -112,19 +112,37 @@ const kb={fetch:u=>call("fetch",u),notify:t=>call("notify",String(t)),get:k=>cal
 }
 
 let timer = 0;
+let running = false;
 export function start() {
   clearInterval(timer);
   const tick = async () => {
+    // Background checks can wait until the app is visible again. Avoid waking
+    // the page and starting network requests while it is in a background tab.
+    if (document.hidden || running) return;
+    running = true;
+    try {
     const now = Date.now();
     for (const d of await all()) if (d.enabled && now - (d.lastRun || 0) >= Math.max(5, d.every || 30) * 60_000) await runOne(d);
     try {
-      const A = await import("./alerts.js");
-      await A.runDuePageWatches(false);
-      await A.checkScheduledBriefing();
-      await A.runDueMissions();
+      const [alerts, missions, priv] = await Promise.all([
+        kvGet("customAlerts", null),
+        kvGet("autoMissions", null),
+        kvGet("alertsPrivacy", null),
+      ]);
+      const hasWatches = Array.isArray(alerts) && alerts.some((a) => a.enabled && a.kind === "page-watch");
+      const hasMissions = Array.isArray(missions) && missions.some((m) => m.enabled);
+      const hasBriefing = !!priv?.autoBriefing;
+      if (hasWatches || hasMissions || hasBriefing) {
+        const A = await import("./alerts.js");
+        if (hasWatches) await A.runDuePageWatches(false);
+        if (hasBriefing) await A.checkScheduledBriefing();
+        if (hasMissions) await A.runDueMissions();
+      }
     } catch {}
+    } finally { running = false; }
   };
   setTimeout(tick, 15_000); timer = setInterval(tick, 60_000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 }
 
 export async function manager(prefillUrl = "") {

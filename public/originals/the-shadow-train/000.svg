@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>The Shadow Train · Cover</title>
+      <rect width="1000" height="1500" fill="#fff4da"/><rect width="1000" height="1500" fill="#293846"/><circle cx="235" cy="420.00000000000006" r="44" fill="#f2d7a3" opacity=".75"/>
+    <path d="M0 1080Q250 555 500 1155T1000 900V1500H0Z" fill="#657681"/>
+    <g transform="translate(550 854.9999999999999) scale(1.23)" fill="#20213a" stroke="#20213a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-112 143V30l28-52v-106H80l36 45v226Z" fill="#a05484"/><rect x="-64" y="-100" width="131" height="92" rx="12" fill="#93dfcb"/><path d="M-86 31h174M38 30V3" fill="none"/><circle cx="38" cy="2" r="12" fill="#ee6488"/><rect x="-19" y="62" width="39" height="24" fill="#512c50"/><text x="-56" y="-45" fill="#20213a" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">07</text></g>
+    <rect x="55" y="60" width="890" height="270" fill="#20213a"/>
+    <text x="92" y="124" fill="#f6cb78" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">KITSUNE ORIGINALS</text>
+    <text x="88" y="224" fill="#fff4da" font-size="80" font-family="Trebuchet MS, sans-serif" font-weight="bold">The Shadow Train</text>
+    <text x="92" y="287" fill="#fff4da" font-size="37" font-family="Trebuchet MS, sans-serif" font-weight="bold">01 / Carriage for the Unlit</text>
+    </svg>

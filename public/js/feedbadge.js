@@ -29,7 +29,7 @@ export async function refreshSoon() {
     const mins = Number(prefs.refreshMinutes ?? 30);
     if (!mins) return;
     const last = (await kvGet("feedsLastRefresh", 0)) || 0; if (Date.now() - last < mins * 60_000) return;
-    const subs = await F.getSubs(); if (!subs.length || (navigator.onLine === false)) return;
+    const subs = (await F.getSubs()).filter((s) => !s.paused); if (!subs.length || (navigator.onLine === false)) return;
     const items = await F.getItems(); let i = 0, changed = false; const work = subs.slice(0, 16);
     const run = async () => { while (i < work.length) { const s = work[i++]; try { const f = await F.loadFeed(s.url); items[s.id] = F.mergeFeedItems(items[s.id], f.items); s.checked = Date.now(); changed = true; } catch {} } };
     await Promise.all([run(), run(), run()]);

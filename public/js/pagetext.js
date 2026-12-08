@@ -131,10 +131,17 @@ export async function indexedCount(id) { return Object.keys((await book(id)).pag
 export async function forgetVolume(id) { store.set(id, { pages: {} }); flush(id); }
 
 // ---------- the on-page layer ----------
-const PT = { ctx: null, on: false, tr: false, auto: false, lang: "eng", psm: "11", to: "en", batch: null, mo: null };
+const PT = { ctx: null, on: false, tr: false, auto: false, lang: "eng", psm: "11", to: "en", rate: 0.95, voiceURI: "", batch: null, mo: null };
 let prefsLoaded = false;
-const savePrefs = () => kvSet("pagetextPrefs", { lang: PT.lang, psm: PT.psm, to: PT.to, auto: PT.auto });
+const savePrefs = () => kvSet("pagetextPrefs", { lang: PT.lang, psm: PT.psm, to: PT.to, auto: PT.auto, rate: PT.rate, voiceURI: PT.voiceURI });
 const reader = () => $("#reader");
+function refreshVoiceChoices() {
+  const select = $("#pt-voice"); if (!select) return;
+  const voices = window.speechSynthesis?.getVoices?.() || [];
+  select.innerHTML = `<option value="">System default voice</option>` + voices.map((voice) => `<option value="${esc(voice.voiceURI)}">${esc(voice.name)} · ${esc(voice.lang || "language unspecified")}${voice.default ? " · default" : ""}</option>`).join("");
+  select.value = voices.some((voice) => voice.voiceURI === PT.voiceURI) ? PT.voiceURI : "";
+}
+if (window.speechSynthesis) window.speechSynthesis.addEventListener?.("voiceschanged", refreshVoiceChoices);
 
 function fit(el) {
   let lo = 5, hi = 44;
@@ -162,30 +169,57 @@ function paintAll() {
 const repaintSoon = (() => { let t; return () => { clearTimeout(t); t = setTimeout(() => { paintAll(); fillText(); }, 60); }; })();
 
 async function translatePage(i) {
-  const r = store.get(PT.ctx.item.id)?.pages[i]; if (!r) return;
-  const from = langCode(r.lang), to = PT.to; if (from === to) return setStatus("That page is already in this language. Pick a different language to translate into.");
-  const { translate } = await import("./lookup.js"); r.tr ||= {}; r.tr[to] ||= {};
+  const ctx = PT.ctx; if (!ctx) return;
+  const id = ctx.item.id, r = store.get(id)?.pages[i]; if (!r) return;
+  const from = langCode(r.lang), to = PT.to;
+  if (from === to) { setStatus("That page is already in this language. Pick a different language to translate into."); return; }
+  setStatus(`Translating page ${i + 1} into ${TO.find(([code]) => code === to)?.[1] || to}…`);
+  const { translate } = await import("./lookup.js"); if (PT.ctx !== ctx) return;
+  r.tr ||= {}; r.tr[to] ||= {};
   const todo = r.bubbles.filter((b) => !r.tr[to][b.t]); let done = 0;
-  const work = async () => { while (todo.length && PT.tr) { const b = todo.shift(); try { r.tr[to][b.t] = (await translate(b.t, from, to)).text; done++; paintAll(); } catch (e) { todo.length = 0; setStatus(e.message); } } };
-  setStatus(todo.length ? `Translating ${plural(todo.length, "bubble")}…` : ""); await Promise.all([work(), work()]);
-  flush(PT.ctx.item.id); if (done) setStatus(`Translated ${plural(done, "bubble")}. Free translation is a guide, not a polished script.`);
+  let failure = "";
+  const work = async () => { while (todo.length && PT.tr && PT.ctx === ctx) { const b = todo.shift(); try { r.tr[to][b.t] = (await translate(b.t, from, to)).text; done++; paintAll(); } catch (e) { failure = e.message; todo.length = 0; } } };
+  if (!todo.length) { setStatus(`Page ${i + 1} is already translated into ${TO.find(([code]) => code === to)?.[1] || to}.`); return; }
+  await Promise.all([work(), work()]);
+  if (PT.ctx !== ctx) return;
+  flush(id);
+  if (failure) setStatus(`Translation stopped: ${failure}`);
+  else if (done) setStatus(`Translated ${plural(done, "bubble")} on page ${i + 1}. Free translation is a guide, not a polished script.`);
 }
 
 function setStatus(t) { const s = $("#pt-status"); if (s) s.textContent = t || ""; }
+function progressReporter(format, accept = () => true) {
+  let priorStatus = "", priorPercent = -10, priorAt = 0;
+  return (m) => {
+    if (!m.status || m.progress == null || !accept(m)) return;
+    const percent = Math.round(m.progress * 100), now = Date.now();
+    if (m.status !== priorStatus || percent >= priorPercent + 10 || percent === 100 || now - priorAt >= 2000) {
+      setStatus(format(m.status, percent));
+      priorStatus = m.status; priorPercent = percent; priorAt = now;
+    }
+  };
+}
 const shown = () => PT.ctx.pages();
 async function fillText() {
   const box = $("#pt-text"); if (!box || !PT.ctx) return;
-  const b = await book(PT.ctx.item.id), pages = shown(), out = [];
-  for (const i of pages) { const r = b.pages[i]; out.push(r ? (r.bubbles.length ? r.bubbles.map((x) => `<p class="pt-line">${esc(PT.tr && r.tr?.[PT.to]?.[x.t] ? r.tr[PT.to][x.t] : x.t)}</p>`).join("") : `<p class="muted">No text found on page ${i + 1}.</p>`) : `<p class="muted">Page ${i + 1} hasn’t been read yet.</p>`); }
+  const ctx = PT.ctx, id = ctx.item.id, pages = ctx.pages(), b = await book(id), out = [];
+  if (PT.ctx !== ctx || !box.isConnected) return;
+  for (const i of pages) {
+    const r = b.pages[i], text = r
+      ? (r.bubbles.length ? r.bubbles.map((x) => `<p class="pt-line">${esc(PT.tr && r.tr?.[PT.to]?.[x.t] ? r.tr[PT.to][x.t] : x.t)}</p>`).join("") : `<p class="muted">No text found.</p>`)
+      : `<p class="muted">This page hasn’t been read yet.</p>`;
+    out.push(`<section class="pt-page-text" aria-labelledby="pt-page-${i}"><h5 id="pt-page-${i}">Page ${i + 1}</h5>${text}</section>`);
+  }
   box.innerHTML = out.join("");
-  const n = await indexedCount(PT.ctx.item.id); const c = $("#pt-count"); if (c) c.textContent = `${n} of ${PT.ctx.item.pages} pages read`;
+  const n = await indexedCount(id); if (PT.ctx !== ctx) return;
+  const c = $("#pt-count"); if (c) c.textContent = `${n} of ${ctx.item.pages} pages read`;
 }
 async function readHere(force = false) {
   const it = PT.ctx.item, pages = shown(); let any = false;
   for (const i of pages) {
     if (!force && (await book(it.id)).pages[i]) continue;
     setStatus(`Reading page ${i + 1}… the first page also downloads the engine and language.`);
-    progressCb = (m) => { if (m.status && m.progress != null) setStatus(`Page ${i + 1}: ${m.status} ${Math.round(m.progress * 100)}%`); };
+    progressCb = progressReporter((status, percent) => `Page ${i + 1}: ${status} ${percent}%`);
     try { await readPage(it, i, PT.lang, PT.psm, force); any = true; paintAll(); fillText(); } catch (e) { setStatus(e.message); toast(e.message); return; }
   }
   progressCb = null; paintAll(); fillText();
@@ -197,17 +231,18 @@ async function readHere(force = false) {
 let speaking = false;
 async function speak() {
   const btn = $("#pt-say");
-  if (speaking || speechSynthesis.speaking) { speaking = false; speechSynthesis.cancel(); if (btn) btn.textContent = "Read aloud"; return; }
+  if (speaking || speechSynthesis.speaking) { speaking = false; speechSynthesis.cancel(); if (btn) { btn.textContent = "Read aloud"; btn.setAttribute("aria-pressed", "false"); } setStatus("Read aloud stopped."); return; }
   if (!("speechSynthesis" in window)) return toast("This browser can't read text aloud.");
   const it = PT.ctx.item, pages = shown(), b = await book(it.id), parts = [];
   for (const i of pages) { const r = b.pages[i]; if (!r) continue; for (const x of r.bubbles) parts.push({ t: (PT.tr && r.tr?.[PT.to]?.[x.t]) || x.t, i, orig: x.t, lang: PT.tr && r.tr?.[PT.to]?.[x.t] ? PT.to : langCode(r.lang) }); }
   if (!parts.length) return setStatus("Read the page first, then it can be read aloud.");
-  speaking = true; btn.textContent = "Stop reading aloud";
-  const finish = () => { speaking = false; if ($("#pt-say")) $("#pt-say").textContent = "Read aloud"; $$(".pt-b.pt-now").forEach((n) => n.classList.remove("pt-now")); };
+  speaking = true; btn.textContent = "Stop reading aloud"; btn.setAttribute("aria-pressed", "true"); setStatus("Reading aloud.");
+  const finish = (message) => { if (!speaking) return; speaking = false; if ($("#pt-say")) { $("#pt-say").textContent = "Read aloud"; $("#pt-say").setAttribute("aria-pressed", "false"); } setStatus(message); $$(".pt-b.pt-now").forEach((n) => n.classList.remove("pt-now")); };
   parts.forEach((p, k) => {
-    const u = new SpeechSynthesisUtterance(p.t); u.lang = p.lang; u.rate = 0.95;
+    const u = new SpeechSynthesisUtterance(p.t); u.lang = p.lang; u.rate = PT.rate;
+    const voice = window.speechSynthesis.getVoices().find((candidate) => candidate.voiceURI === PT.voiceURI); if (voice) u.voice = voice;
     u.onstart = () => { $$(".pt-b.pt-now").forEach((n) => n.classList.remove("pt-now")); const lay = $(`.pt-layer[data-i="${p.i}"]`); const idx = store.get(it.id).pages[p.i].bubbles.findIndex((x) => x.t === p.orig); lay?.children[idx]?.classList.add("pt-now"); };
-    if (k === parts.length - 1) { u.onend = finish; u.onerror = finish; }
+    if (k === parts.length - 1) { u.onend = () => finish("Finished reading aloud."); u.onerror = () => finish("Read aloud stopped because speech playback failed."); }
     speechSynthesis.speak(u);
   });
 }
@@ -223,48 +258,66 @@ async function readAhead(from) {
 }
 
 async function readVolume() {
-  if (PT.batch) { PT.batch.stop = true; return; }
+  if (PT.batch) {
+    if (PT.batch.stop) return;
+    PT.batch.stop = true;
+    const btn = $("#pt-vol");
+    if (btn) { btn.textContent = "Stopping…"; btn.setAttribute("aria-disabled", "true"); }
+    setStatus("Stopping after the page currently being read.");
+    return;
+  }
   const it = PT.ctx.item, job = (PT.batch = { stop: false }), btn = $("#pt-vol");
   let done = 0; const bk = await book(it.id), todo = Array.from({ length: it.pages }, (_, i) => i).filter((i) => !bk.pages[i]);
   if (!todo.length) { PT.batch = null; return setStatus("Every page of this volume has been read already."); }
-  btn.textContent = "Stop reading";
+  btn.textContent = "Stop reading"; btn.setAttribute("aria-pressed", "true");
+  setStatus(`Reading ${plural(todo.length, "remaining page")} in this volume.`);
+  let failure = "";
   for (const i of todo) {
     if (job.stop || !PT.ctx || PT.ctx.item.id !== it.id) break;
-    progressCb = (m) => { if (m.status === "recognizing text" && m.progress != null) setStatus(`Reading page ${i + 1} of ${it.pages} (${done + 1} of ${todo.length}) · ${Math.round(m.progress * 100)}%`); };
-    try { await readPage(it, i, PT.lang, PT.psm); done++; if (shown().includes(i)) { paintAll(); fillText(); } } catch (e) { setStatus(e.message); break; }
+    progressCb = progressReporter((status, percent) => `Reading page ${i + 1} of ${it.pages} (${done + 1} of ${todo.length}) · ${percent}%`, (m) => m.status === "recognizing text");
+    try { await readPage(it, i, PT.lang, PT.psm); done++; if (shown().includes(i)) { paintAll(); fillText(); } } catch (e) { failure = e.message; break; }
   }
-  progressCb = null; PT.batch = null; if ($("#pt-vol")) $("#pt-vol").textContent = "Read the whole volume";
-  setStatus(job.stop ? `Stopped after ${plural(done, "page")}. They’re saved, so you can carry on later.` : `Read ${plural(done, "page")}. This volume is now searchable.`); fillText();
+  progressCb = null; PT.batch = null;
+  if ($("#pt-vol")) { $("#pt-vol").textContent = "Read the whole volume"; $("#pt-vol").setAttribute("aria-pressed", "false"); $("#pt-vol").removeAttribute("aria-disabled"); }
+  setStatus(failure ? `Stopped after ${plural(done, "page")}. ${failure}` : job.stop ? `Stopped after ${plural(done, "page")}. They’re saved, so you can carry on later.` : `Read ${plural(done, "page")}. This volume is now searchable.`); fillText();
 }
 
 // ---------- the panel ----------
 function openPanel() {
   let p = $("#pt-panel");
   if (!p) {
-    p = document.createElement("div"); p.id = "pt-panel"; p.className = "r-panel pt-panel"; p.hidden = true;
-    p.innerHTML = `<div class="pt-head"><h3 style="margin:0">Page text</h3><button class="icon-btn" type="button" id="pt-x" aria-label="Close page text">✕</button></div>
+    p = document.createElement("div"); p.id = "pt-panel"; p.className = "r-panel pt-panel"; p.setAttribute("role", "region"); p.setAttribute("aria-labelledby", "pt-title"); p.hidden = true;
+    p.innerHTML = `<div class="pt-head"><h3 id="pt-title" style="margin:0">Page text</h3><button class="icon-btn" type="button" id="pt-x" aria-label="Close page text">✕</button></div>
       <p class="r-keys" style="margin:0 0 8px">Reads the words in speech bubbles on this device. Nothing is uploaded.</p>
-      <div class="r-set"><h4>Language of the page</h4><select class="field" id="pt-lang">${LANGS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></div>
-      <div class="r-set"><h4>Layout</h4><select class="field" id="pt-psm">${PSMS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></div>
-      <div class="r-set"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-accent btn-sm" type="button" id="pt-read">Read this page</button><button class="btn btn-sm" type="button" id="pt-vol">Read the whole volume</button><button class="btn btn-sm" type="button" id="pt-say">Read aloud</button></div><p class="r-keys" id="pt-count" style="margin:6px 0 0"></p></div>
+      <div class="r-set"><h4 id="pt-lang-label">Language of the page</h4><p id="pt-lang-help" class="r-keys" style="margin:0 0 4px">Used for new OCR. Read this page again to replace text already recognized.</p><select class="field" id="pt-lang" aria-labelledby="pt-lang-label" aria-describedby="pt-lang-help">${LANGS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></div>
+      <div class="r-set"><h4 id="pt-psm-label">Text layout</h4><p id="pt-psm-help" class="r-keys" style="margin:0 0 4px">Choose scattered bubbles, one text block, or a full page of text for new OCR.</p><select class="field" id="pt-psm" aria-labelledby="pt-psm-label" aria-describedby="pt-psm-help">${PSMS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></div>
+      <div class="r-set"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-accent btn-sm" type="button" id="pt-read">Read this page</button><button class="btn btn-sm" type="button" id="pt-vol" aria-pressed="false">Read the whole volume</button><button class="btn btn-sm" type="button" id="pt-say" aria-pressed="false">Read aloud</button></div><p class="r-keys" id="pt-count" role="status" aria-live="polite" aria-atomic="true" style="margin:6px 0 0"></p></div>
+      <div class="r-set"><h4 id="pt-voice-label">Read-aloud voice</h4><p id="pt-voice-help" class="r-keys" style="margin:0 0 4px">Available voices depend on your browser and device. System default follows the speech settings on this device.</p><select class="field" id="pt-voice" aria-labelledby="pt-voice-label" aria-describedby="pt-voice-help"><option value="">System default voice</option></select><h4 id="pt-rate-label" style="margin-top:8px">Speaking rate</h4><select class="field" id="pt-rate" aria-labelledby="pt-rate-label"><option value="0.7">Slow</option><option value="0.85">Slower</option><option value="0.95">Steady</option><option value="1.1">Faster</option><option value="1.25">Fast</option></select></div>
       <div class="r-set"><label class="check"><input type="checkbox" id="pt-on"> Select text on the page (turning pages then uses keys or swipes)</label>
         <label class="check"><input type="checkbox" id="pt-tr"> Show a translation on the page</label>
-        <select class="field" id="pt-to" aria-label="Translate into">${TO.map(([v, l]) => `<option value="${v}">Translate into ${l}</option>`).join("")}</select>
+        <label for="pt-to">Translation language</label><select class="field" id="pt-to">${TO.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>
         <label class="check"><input type="checkbox" id="pt-auto"> Read each page as I turn to it</label></div>
-      <p class="status" id="pt-status" aria-live="polite" style="margin:0"></p>
+      <p class="status" id="pt-status" role="status" aria-live="polite" aria-atomic="true" style="margin:0"></p>
       <div class="pt-selbar" id="pt-sel" hidden><span id="pt-selt"></span><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-sm" type="button" id="pt-def">Look up</button><button class="btn btn-sm" type="button" id="pt-trans">Translate</button><button class="btn btn-sm" type="button" id="pt-save">Save to vocabulary</button></div><p class="r-keys" id="pt-defout" style="margin:6px 0 0"></p></div>
-      <div class="r-set"><h4>Text on this page</h4><div class="pt-text" id="pt-text"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-sm" type="button" id="pt-copy">Copy</button><button class="btn btn-sm" type="button" id="pt-dl">Save volume text</button><button class="btn btn-sm" type="button" id="pt-forget">Forget this volume’s text</button></div></div>
-      <div class="r-set"><h4>Search this volume</h4><input class="field" type="search" id="pt-q" placeholder="A word from a bubble" autocomplete="off"><div id="pt-hits" class="pt-hits"></div></div>`;
+      <div class="r-set"><h4>Text on this page</h4><div class="pt-text" id="pt-text" role="region" aria-label="Recognized text by page"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-sm" type="button" id="pt-copy">Copy</button><button class="btn btn-sm" type="button" id="pt-dl">Save volume text</button><button class="btn btn-sm" type="button" id="pt-forget">Forget this volume’s text</button></div></div>
+      <div class="r-set"><h4 id="pt-search-label">Search recognized text</h4><p id="pt-search-help" class="r-keys" style="margin:0 0 4px">Search covers pages already read by OCR. Read this page or the whole volume to add more searchable pages.</p><input class="field" type="search" id="pt-q" aria-labelledby="pt-search-label" aria-describedby="pt-search-help" placeholder="A word from a bubble" autocomplete="off"><p id="pt-search-status" class="r-keys" role="status" aria-live="polite" aria-atomic="true" style="margin:4px 0 0"></p><div id="pt-hits" class="pt-hits" role="group" aria-label="Search results"></div></div>`;
     reader().append(p); wirePanel(p);
   }
   $("#r-panel") && ($("#r-panel").hidden = true);
-  p.hidden = false; $("#pt-lang").value = PT.lang; $("#pt-psm").value = PT.psm; $("#pt-to").value = PT.to; $("#pt-auto").checked = PT.auto; $("#pt-on").checked = PT.on; $("#pt-tr").checked = PT.tr;
+  p.hidden = false; $("#pt-lang").value = PT.lang; $("#pt-psm").value = PT.psm; $("#pt-to").value = PT.to; $("#pt-rate").value = String(PT.rate); $("#pt-auto").checked = PT.auto; $("#pt-on").checked = PT.on; $("#pt-tr").checked = PT.tr;
+  refreshVoiceChoices();
   fillText(); startWatch();
 }
 function wirePanel(p) {
-  $("#pt-x").onclick = () => (p.hidden = true);
-  $("#pt-lang").onchange = (e) => { PT.lang = e.target.value; savePrefs(); };
-  $("#pt-psm").onchange = (e) => { PT.psm = e.target.value; savePrefs(); };
+  $("#pt-x").onclick = () => {
+    p.hidden = true;
+    $("#r-text")?.setAttribute("aria-expanded", "false");
+    $("#r-text")?.focus({ preventScroll: true });
+  };
+  $("#pt-lang").onchange = (e) => { PT.lang = e.target.value; savePrefs(); setStatus(`OCR language set to ${LANGS.find(([code]) => code === PT.lang)?.[1] || PT.lang}. It applies to new reads. Read this page again to replace existing text.`); };
+  $("#pt-psm").onchange = (e) => { PT.psm = e.target.value; savePrefs(); setStatus(`Text layout set to ${PSMS.find(([code]) => code === PT.psm)?.[1] || PT.psm}. It applies to new reads. Read this page again to replace existing text.`); };
+  $("#pt-voice").onchange = (e) => { PT.voiceURI = e.target.value; savePrefs(); setStatus(PT.voiceURI ? `Read-aloud voice set to ${e.target.selectedOptions[0]?.textContent}.` : "Read-aloud voice set to the system default."); };
+  $("#pt-rate").onchange = (e) => { PT.rate = Number(e.target.value); savePrefs(); setStatus(`Speaking rate set to ${e.target.selectedOptions[0]?.textContent.toLowerCase()}.`); };
   $("#pt-to").onchange = (e) => { PT.to = e.target.value; savePrefs(); if (PT.tr) { paintAll(); for (const i of shown()) translatePage(i); } fillText(); };
   $("#pt-auto").onchange = (e) => { PT.auto = e.target.checked; savePrefs(); if (PT.auto) readHere(); };
   $("#pt-read").onclick = () => readHere(true);
@@ -272,15 +325,27 @@ function wirePanel(p) {
   $("#pt-say").onclick = speak;
   $("#pt-on").onchange = (e) => { PT.on = e.target.checked; if (!PT.on) { PT.tr = false; $("#pt-tr").checked = false; } paintAll(); if (PT.on && !shown().every((i) => store.get(PT.ctx.item.id)?.pages[i])) readHere(); };
   $("#pt-tr").onchange = async (e) => { PT.tr = e.target.checked; if (PT.tr) { PT.on = true; $("#pt-on").checked = true; await readHere(); for (const i of shown()) await translatePage(i); } paintAll(); fillText(); };
-  $("#pt-copy").onclick = async () => { const t = $("#pt-text").innerText.trim(); try { await navigator.clipboard.writeText(t); toast("Copied the text on this page."); } catch { toast("Couldn't copy. Select the text and copy it."); } };
-  $("#pt-dl").onclick = async () => { const t = await volumeText(PT.ctx.item); if (!t) return toast("Read some pages first."); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain" })); a.download = PT.ctx.item.title.replace(/[^\w.-]+/g, "_") + "-text.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  $("#pt-copy").onclick = async () => { const t = $("#pt-text").innerText.trim(); try { await navigator.clipboard.writeText(t); setStatus("Copied the recognized text for this page."); } catch { setStatus("Couldn’t copy automatically. Select the text and copy it."); } };
+  $("#pt-dl").onclick = async () => { const t = await volumeText(PT.ctx.item); if (!t) { setStatus("Read some pages before saving volume text."); return; } const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain" })); a.download = PT.ctx.item.title.replace(/[^\w.-]+/g, "_") + "-text.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); setStatus("Saved the recognized volume text as a text file."); };
   $("#pt-forget").onclick = async () => { await forgetVolume(PT.ctx.item.id); paintAll(); fillText(); setStatus("This volume’s text was removed from this device."); };
-  let qT; $("#pt-q").oninput = (e) => { clearTimeout(qT); qT = setTimeout(async () => { const q = e.target.value, out = $("#pt-hits"); if (q.trim().length < 2) { out.innerHTML = ""; return; } const r = (await searchComics(q, PT.ctx.item.id))[0]; out.innerHTML = r ? r.hits.map((h) => `<button class="ft-hit" type="button" data-p="${h.page}">p. ${h.page + 1} · ${esc(h.before)}<mark>${esc(h.match)}</mark>${esc(h.after)}</button>`).join("") + (r.n > r.hits.length ? `<p class="r-keys">${r.n - r.hits.length} more</p>` : "") : `<p class="r-keys">Nothing found in the pages read so far.</p>`; }, 220); };
+  let qT, searchSeq = 0;
+  $("#pt-q").oninput = (e) => {
+    clearTimeout(qT);
+    const seq = ++searchSeq, query = e.target.value.trim(), out = $("#pt-hits"), status = $("#pt-search-status"), itemId = PT.ctx?.item.id;
+    if (query.length < 2) { out.innerHTML = ""; status.textContent = query ? "Type at least two characters to search." : ""; return; }
+    status.textContent = "Searching pages read so far…";
+    qT = setTimeout(async () => {
+      const r = (await searchComics(query, itemId))[0];
+      if (seq !== searchSeq || PT.ctx?.item.id !== itemId || p.hidden) return;
+      out.innerHTML = r ? r.hits.map((h) => `<button class="ft-hit" type="button" data-p="${h.page}">Page ${h.page + 1} · ${esc(h.before)}<mark>${esc(h.match)}</mark>${esc(h.after)}</button>`).join("") + (r.n > r.hits.length ? `<p class="r-keys">Showing ${r.hits.length} of ${r.n} matches.</p>` : "") : `<p class="r-keys">Nothing found in the pages read so far.</p>`;
+      status.textContent = r ? `${plural(r.n, "match")} found. Showing up to ${r.hits.length} results.` : "No matches found in the pages read so far.";
+    }, 220);
+  };
   $("#pt-hits").onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) PT.ctx.jump(Number(b.dataset.p)); };
   const selText = () => { const s = getSelection(); if (!s || s.isCollapsed || !s.anchorNode) return ""; const n = s.anchorNode.nodeType === 3 ? s.anchorNode.parentElement : s.anchorNode; return n?.closest?.(".pt-b, .pt-text") ? s.toString().replace(/\s+/g, " ").trim() : ""; };
   document.addEventListener("selectionchange", () => { if (p.hidden) return; const t = selText(), bar = $("#pt-sel"); if (!t) return; bar.hidden = false; $("#pt-selt").textContent = "“" + (t.length > 120 ? t.slice(0, 120) + "…" : t) + "”"; bar.dataset.t = t; });
   $("#pt-def").onclick = async () => { const t = $("#pt-sel").dataset.t || ""; const w = t.split(/\s+/)[0]; try { const { define } = await import("./lookup.js"); const d = await define(w, langCode(PT.lang).split("-")[0]); $("#pt-defout").innerHTML = `<b>${esc(d.word)}</b> — ${esc(d.senses[0].pos || "")}: ${esc(d.senses[0].defs[0] || "")}`; $("#pt-sel").dataset.def = d.senses[0].defs[0] || ""; $("#pt-sel").dataset.pos = d.senses[0].pos || ""; $("#pt-sel").dataset.w = d.word; } catch (e) { $("#pt-defout").textContent = e.message; } };
-  $("#pt-trans").onclick = async () => { const t = $("#pt-sel").dataset.t || ""; try { const { translate } = await import("./lookup.js"); $("#pt-defout").textContent = (await translate(t, langCode(PT.lang), PT.to)).text; } catch (e) { $("#pt-defout").textContent = e.message; } };
+  $("#pt-trans").onclick = async () => { const t = $("#pt-sel").dataset.t || ""; if (!t) { setStatus("Select text on the page before translating it."); return; } setStatus("Translating selected text…"); try { const { translate } = await import("./lookup.js"); $("#pt-defout").textContent = (await translate(t, langCode(PT.lang), PT.to)).text; setStatus("Selected text translated."); } catch (e) { $("#pt-defout").textContent = e.message; setStatus(`Translation failed: ${e.message}`); } };
   $("#pt-save").onclick = async () => { const s = $("#pt-sel"), t = s.dataset.t || ""; if (!t) return; try { const { saveWord } = await import("./lookup.js"); await saveWord({ word: s.dataset.w || t, def: s.dataset.def || $("#pt-defout").textContent || "", pos: s.dataset.pos || "", context: t, itemId: PT.ctx.item.id, book: PT.ctx.item.title }); toast("Saved to your vocabulary."); } catch (e) { toast(e.message); } };
 }
 
@@ -298,9 +363,17 @@ export async function togglePageText(ctx) {
   if (!prefsLoaded) { Object.assign(PT, await kvGet("pagetextPrefs", {})); prefsLoaded = true; }
   if (PT.ctx?.item.id !== ctx.item.id) { PT.on = false; PT.tr = false; PT.batch && (PT.batch.stop = true); }
   PT.ctx = ctx; const p = $("#pt-panel");
-  if (p && !p.hidden) { p.hidden = true; return; }
+  if (p && !p.hidden) {
+    p.hidden = true;
+    $("#r-text")?.setAttribute("aria-expanded", "false");
+    $("#r-text")?.focus({ preventScroll: true });
+    return;
+  }
   if (p && p.dataset.item !== ctx.item.id) { p.remove(); }
-  openPanel(); $("#pt-panel").dataset.item = ctx.item.id;
+  openPanel();
+  $("#pt-panel").dataset.item = ctx.item.id;
+  $("#r-text")?.setAttribute("aria-expanded", "true");
+  $("#pt-x")?.focus({ preventScroll: true });
 }
 export function closePageText() { PT.mo?.disconnect(); if (PT.batch) PT.batch.stop = true; PT.on = false; PT.tr = false; PT.ctx = null; $("#pt-panel")?.remove(); reader()?.classList.remove("pt-on", "pt-tr", "pt-sel"); }
 export const pageTextOpen = () => { const p = $("#pt-panel"); return !!p && !p.hidden; };

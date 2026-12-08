@@ -12,10 +12,13 @@ const CONSTELLATIONS = [
 
 export function createStargaze(o) {
   const { s, panel, toast, ping, save, hud, addRenown, kvGet, kvSet } = o;
-  const st = (s.stargaze ||= {});
-  st.done ||= {};
-  st.day ||= "";
-  st.coopMonth ||= "";
+  let st = s.stargaze;
+  if (!st || typeof st !== "object" || Array.isArray(st)) st = s.stargaze = {};
+  if (!st.done || typeof st.done !== "object" || Array.isArray(st.done)) st.done = {};
+  const validIds = new Set(CONSTELLATIONS.map(({ id }) => id));
+  st.done = Object.fromEntries(Object.entries(st.done).filter(([id, date]) => validIds.has(id) && typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)));
+  if (typeof st.day !== "string") st.day = "";
+  if (typeof st.coopMonth !== "string") st.coopMonth = "";
 
   let curIdx = 0;
   let step = 0;
@@ -27,14 +30,18 @@ export function createStargaze(o) {
     if (draftFor !== c.id) { draftFor = c.id; step = 0; }
     const aligned = !!st.done[c.id];
     const count = CONSTELLATIONS.filter((x) => st.done[x.id]).length;
-    const monthKey = new Date().toISOString().slice(0, 7);
-    const isLanternNight = new Date().getDate() === 15;
+    const monthKey = today().slice(0, 7);
+    const isLanternNight = Number(today().slice(-2)) === 15;
     let coop = { month: monthKey, total: 0 };
     if (kvGet && kvSet) {
       coop = (await kvGet("lantern-night-coop", coop)) || coop;
       if (coop.month !== monthKey) coop = { month: monthKey, total: 0 };
     }
+    if (!coop || typeof coop !== "object" || Array.isArray(coop)) coop = { month: monthKey, total: 0 };
+    coop.total = Number.isSafeInteger(coop.total) && coop.total >= 0 ? coop.total : 0;
     const foxLit = coop.total >= 50;
+    const log = Object.entries(st.done).sort((a, b) => b[1].localeCompare(a[1]))
+      .map(([id, date]) => `<li><strong>${esc(CONSTELLATIONS.find((item) => item.id === id)?.name || id)}</strong><span>${esc(date)}</span></li>`).join("");
 
     panel(`Starlight Observatory · ${count}/${CONSTELLATIONS.length}`, `
       <p class="muted">Select the numbered stars in order (1 → ${c.pts.length}) to align <strong>${esc(c.name)}</strong>. Earns <strong>+${c.mon} mon</strong>, <strong>+${c.motes} Astral Motes</strong>, and <strong>+25 Renown</strong>!</p>
@@ -48,19 +55,32 @@ export function createStargaze(o) {
         <strong id="sg-heading" tabindex="-1" ${focus === "heading" ? "data-refocus" : ""}>${esc(c.name)}${aligned ? ", aligned" : ""}</strong>
         <button type="button" class="btn" id="sg-nx">Next constellation</button>
       </div>
-      <p id="sg-progress" role="status" aria-atomic="true">${aligned ? "All stars connected." : `${step} of ${c.pts.length} stars connected. Select star ${step + 1}.`}</p>
-      ${aligned ? "" : `<div class="chips" role="group" aria-label="Connect stars">
-        ${c.pts.map((_, i) => `<button type="button" class="btn" data-star="${i}" aria-disabled="${i < step}">Star ${i + 1}</button>`).join("")}
+      <p id="sg-progress" role="status" aria-live="polite" aria-atomic="true">${aligned ? "All stars connected." : `${step} of ${c.pts.length} stars connected. Select star ${step + 1}.`}</p>
+      <details class="sg-journal"><summary>Sky journal · ${count} alignment${count === 1 ? "" : "s"}</summary>
+        ${log ? `<ol class="wd-list">${log}</ol>` : '<p class="muted">Your first alignment will be recorded here.</p>'}
+      </details>
+      ${aligned ? "" : `<div class="chips" role="group" aria-label="Connect stars" aria-describedby="sg-progress">
+        ${c.pts.map((_, i) => `<button type="button" class="btn" data-star="${i}" aria-current="${i === step ? "step" : "false"}" ${i < step ? "disabled" : ""}>Star ${i + 1}</button>`).join("")}
       </div>`}
     `, (e) => {
       const coopBtn = e.querySelector("#sg-coop");
       if (coopBtn) coopBtn.onclick = async () => {
-        if (s.mon < 15 || !kvGet || !kvSet) return;
+        if (coopBtn.disabled || s.mon < 15 || !kvGet || !kvSet) return;
+        coopBtn.disabled = true;
         s.mon -= 15;
-        const cur = (await kvGet("lantern-night-coop", { month: monthKey, total: 0 })) || { month: monthKey, total: 0 };
-        if (cur.month !== monthKey) { cur.month = monthKey; cur.total = 0; }
-        cur.total += 1;
-        await kvSet("lantern-night-coop", cur);
+        let cur;
+        try {
+          cur = (await kvGet("lantern-night-coop", { month: monthKey, total: 0 })) || { month: monthKey, total: 0 };
+          if (!cur || typeof cur !== "object" || Array.isArray(cur) || cur.month !== monthKey) cur = { month: monthKey, total: 0 };
+          cur.total = Number.isSafeInteger(cur.total) && cur.total >= 0 ? cur.total : 0;
+          cur.total += 1;
+          await kvSet("lantern-night-coop", cur);
+        } catch (error) {
+          s.mon += 15;
+          coopBtn.disabled = false;
+          toast(error?.message || "Could not add your lantern. Your mon were restored.");
+          return;
+        }
         addRenown?.(20);
         if (cur.total >= 50 && st.coopMonth !== monthKey) {
           st.coopMonth = monthKey;
@@ -139,7 +159,7 @@ export function createStargaze(o) {
           open(curIdx, "heading");
           return;
         }
-        stars[index]?.setAttribute("aria-disabled", "true");
+        stars[index]?.setAttribute("disabled", "");
         progress.textContent = `${step} of ${c.pts.length} stars connected. Select star ${step + 1}.`;
         if (keyboard) stars[step]?.focus({ preventScroll: true });
         draw();

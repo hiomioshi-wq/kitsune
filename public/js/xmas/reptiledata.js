@@ -2,6 +2,7 @@
 import { species } from "./data.js";
 import { REPTILE_ARRIVALS } from "./petrow-species.js";
 import { today } from "../util.js";
+import { EGG_ULTRA_CHASE_ID, rollUltraChase, ULTRA_CHASE_CHANCE } from "./ultra-chase.js";
 
 export const REPTILE_TIERS = {
   c: { key: "c", label: "Common", color: "#8aa0b8", pct: 55, totalPct: "55%" },
@@ -143,14 +144,47 @@ export const CHASE_REPTILES = ROWS.filter((r) => r[3] === "chase").map((r) => r[
 export const DAILY_POD_CAP = 15;
 export const DAILY_CRICKET_CAP = 3;
 
+function previousCalendarDay(day) {
+  const date = new Date(`${day}T12:00:00Z`);
+  if (!Number.isFinite(date.getTime())) return "";
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
 export function ensureSanctuary(s) {
-  const sc = (s.sanctuary ||= { day: "", plays: 0, freeDay: "", adopts: 0 });
+  if (!s || typeof s !== "object") return { day: today(), plays: 0, freeDay: "", adopts: 0 };
+  let sc = s.sanctuary;
+  if (!sc || typeof sc !== "object" || Array.isArray(sc)) {
+    sc = {};
+    s.sanctuary = sc;
+  }
+  if (!Number.isSafeInteger(sc.plays) || sc.plays < 0) sc.plays = 0;
+  if (!Number.isSafeInteger(sc.adopts) || sc.adopts < 0) sc.adopts = 0;
+  if (!Array.isArray(sc.morphStudyList)) sc.morphStudyList = [];
+  else sc.morphStudyList = [...new Set(sc.morphStudyList.filter((id) => MORPH_LAB_IDS.has(id)))];
+  if (!sc.morphStudyProgress || typeof sc.morphStudyProgress !== "object" || Array.isArray(sc.morphStudyProgress)) {
+    sc.morphStudyProgress = {};
+  } else {
+    sc.morphStudyProgress = Object.fromEntries(Object.entries(sc.morphStudyProgress)
+      .filter(([id, level]) => MORPH_LAB_IDS.has(id) && Number.isFinite(level))
+      .map(([id, level]) => [id, Math.max(0, Math.min(2, Math.floor(level)))]));
+  }
+  if (!sc.morphStudyStats || typeof sc.morphStudyStats !== "object" || Array.isArray(sc.morphStudyStats)) sc.morphStudyStats = {};
+  for (const key of ["rounds", "questions", "correct", "perfect", "streak"]) {
+    if (!Number.isSafeInteger(sc.morphStudyStats[key]) || sc.morphStudyStats[key] < 0) sc.morphStudyStats[key] = 0;
+  }
+  if (typeof sc.morphStudyStats.lastDay !== "string") sc.morphStudyStats.lastDay = "";
   if (sc.day !== today()) {
     sc.day = today();
     sc.plays = 0;
     sc.adopts = 0;
   }
   return sc;
+}
+
+export function morphStudyStreak(s, day = today()) {
+  const stats = ensureSanctuary(s).morphStudyStats;
+  return stats.lastDay === day || stats.lastDay === previousCalendarDay(day) ? stats.streak : 0;
 }
 
 export function rollReptileId(u = Math.random() * 100) {
@@ -181,15 +215,18 @@ export function rollReptileId(u = Math.random() * 100) {
 }
 
 export function rollReptilePod(X) {
-  const { id } = rollReptileId();
-  return adoptReptile(X, id);
+  const id = rollUltraChase() || rollReptileId().id;
+  const ultraMeta = id === EGG_ULTRA_CHASE_ID
+    ? ["Vulpes vulpes (storybook kitsune)", "Universal Egg Chase", "chase", ULTRA_CHASE_CHANCE, "universal"]
+    : null;
+  return adoptReptile(X, id, ultraMeta);
 }
 
-function adoptReptile(X, id) {
+function adoptReptile(X, id, suppliedMeta = null) {
   const s = X.xs();
-  const tier = REPTILE_META[id][2];
+  const meta = suppliedMeta || REPTILE_META[id];
+  const tier = meta?.[2] || "chase";
   const sp = species(id);
-  const meta = REPTILE_META[id];
   if (s.pets[id]) {
     s.pets[id].xp = (s.pets[id].xp || 0) + 60;
     s.pets[id].joy = 100;
@@ -212,6 +249,33 @@ function adoptReptile(X, id) {
 
 export const MORPH_STUDY_COST = 3;
 const studyCatalog = REPTILE_ARRIVALS.filter(({ morph, tier }) => morph && tier !== "chase");
+
+export function dailyMorphBrief(day = today()) {
+  let seed = 2166136261;
+  for (const char of day) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+  const habitats = Object.keys(HABITATS);
+  return { day, habitat: habitats[(seed >>> 0) % habitats.length], need: 3, mon: 18, bells: 12 };
+}
+
+export function morphBriefStatus(s, day = today()) {
+  const brief = dailyMorphBrief(day);
+  const sc = ensureSanctuary(s);
+  if (!sc.morphBrief || sc.morphBrief.day !== day || !Array.isArray(sc.morphBrief.ids)) {
+    sc.morphBrief = { day, ids: [], claimed: false };
+  } else {
+    sc.morphBrief.ids = [...new Set(sc.morphBrief.ids.filter((id) => MORPH_LAB_IDS.has(id) && REPTILE_META[id][4] === brief.habitat))];
+    sc.morphBrief.claimed = !!sc.morphBrief.claimed;
+  }
+  const count = sc.morphBrief.ids.length;
+  return { ...brief, count, complete: count >= brief.need, claimed: sc.morphBrief.claimed, canClaim: count >= brief.need && !sc.morphBrief.claimed };
+}
+
+export function claimMorphBrief(s, day = today()) {
+  const status = morphBriefStatus(s, day);
+  if (!status.canClaim) return null;
+  s.sanctuary.morphBrief.claimed = true;
+  return { mon: status.mon, bells: status.bells };
+}
 
 export function morphFieldwork(s, zone, day = today()) {
   const sc = ensureSanctuary(s);
@@ -307,7 +371,7 @@ export function completeMorphExhibit(s, briefId, pair, day = today()) {
   return brief;
 }
 
-export const MORPH_LAB_CATALOG = [
+const MORPH_LAB_ENTRIES = [
   ["fwc_hypo", "Hypomelanistic FWC", "Reduced black pigment; warm caramel saddles."],
   ["fwc_superhypo", "Super Hypo FWC", "Homozygous hypo; bright amber & cream bands."],
   ["fwc_truehypo", "True Hypo FWC", "Clean translucent scales & ruby-amber eyes."],
@@ -319,9 +383,20 @@ export const MORPH_LAB_CATALOG = [
   ...REPTILE_ARRIVALS.filter(({ morph }) => morph).map(({ row: [id, name, , , , , , , note] }) => [id, name, note]),
   ["eyelashviper", "Golden Eyelash Viper", "Oropel sunlit yellow phase with horned scales."],
 ];
+const MORPH_LAB_SEEN = new Set();
+export const MORPH_LAB_CATALOG = MORPH_LAB_ENTRIES.filter(([id, name, note]) => {
+  if (typeof id !== "string" || !id || typeof name !== "string" || !name.trim() ||
+      !REPTILE_META[id] || !species(id)?.[1] || MORPH_LAB_SEEN.has(id)) return false;
+  MORPH_LAB_SEEN.add(id);
+  return true;
+}).map(([id, name, note]) => [
+  id,
+  name.trim(),
+  typeof note === "string" && note.trim() ? note.trim() : "A documented Sunscale Reptile House morph.",
+]);
 const MORPH_LAB_IDS = new Set(MORPH_LAB_CATALOG.map(([id]) => id));
 
-export function dailyMorphQuiz(day = today()) {
+export function dailyMorphQuiz(day = today(), habitat = "", studyIds = null, count = 3) {
   let seed = 2166136261;
   for (const char of day) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
   const shuffle = (items) => {
@@ -333,13 +408,48 @@ export function dailyMorphQuiz(day = today()) {
     }
     return order;
   };
-  return shuffle(MORPH_LAB_CATALOG).slice(0, 3).map(([id, , note]) => {
+  const pool = MORPH_LAB_CATALOG.filter(([id]) => (!habitat || REPTILE_META[id][4] === habitat) && (!studyIds || studyIds.has(id)));
+  return shuffle(pool).slice(0, count).map(([id, , note]) => {
     const zone = REPTILE_META[id][4];
     const peers = MORPH_LAB_CATALOG.filter(([candidate]) => candidate !== id && REPTILE_META[candidate][4] === zone);
     const others = MORPH_LAB_CATALOG.filter(([candidate]) => REPTILE_META[candidate][4] !== zone);
-    const decoys = [...shuffle(peers), ...shuffle(others)].slice(0, 3);
-    return { id, zone, note, choices: shuffle([[id], ...decoys]).map(([candidate]) => candidate) };
+    const answerName = species(id)?.[1];
+    const choiceNames = new Set(answerName ? [answerName] : []);
+    const decoys = [];
+    for (const [candidate] of [...shuffle(peers), ...shuffle(others)]) {
+      const label = species(candidate)?.[1];
+      if (!label || choiceNames.has(label)) continue;
+      choiceNames.add(label);
+      decoys.push(candidate);
+      if (decoys.length === 3) break;
+    }
+    return { id, zone, note, choices: shuffle([id, ...decoys]) };
   });
+}
+
+export function recordMorphStudyRound(s, quiz, answers) {
+  if (!Array.isArray(quiz) || !quiz.length || !Array.isArray(answers) || answers.length !== quiz.length ||
+      !quiz.every((question, index) => question && MORPH_LAB_IDS.has(question.id) &&
+        Array.isArray(question.choices) && question.choices.includes(question.id) && question.choices.includes(answers[index]))) return null;
+  const sc = ensureSanctuary(s);
+  const stats = sc.morphStudyStats;
+  const score = quiz.filter(({ id }, index) => id === answers[index]).length;
+  stats.rounds++;
+  stats.questions += quiz.length;
+  stats.correct += score;
+  stats.perfect += Number(score === quiz.length);
+  const day = today();
+  if (stats.lastDay !== day) stats.streak = stats.lastDay === previousCalendarDay(day) ? stats.streak + 1 : 1;
+  stats.lastDay = day;
+  const progress = (sc.morphStudyProgress ||= {});
+  const brief = morphBriefStatus(s, day);
+  const briefIds = new Set(sc.morphBrief.ids);
+  for (const [index, { id }] of quiz.entries()) {
+    progress[id] = id === answers[index] ? Math.min(2, (progress[id] || 0) + 1) : 0;
+    if (id === answers[index] && REPTILE_META[id][4] === brief.habitat) briefIds.add(id);
+  }
+  sc.morphBrief.ids = [...briefIds];
+  return { score, total: quiz.length, perfect: score === quiz.length };
 }
 
 export function finishMorphQuiz(s, answers, day = today()) {
@@ -347,10 +457,11 @@ export function finishMorphQuiz(s, answers, day = today()) {
   if (sc.morphQuiz?.day === day) return null;
   const quiz = dailyMorphQuiz(day);
   if (answers.length !== quiz.length || !quiz.every((q, i) => q.choices.includes(answers[i]))) return null;
+  recordMorphStudyRound(s, quiz, answers);
   const score = quiz.filter((q, i) => q.id === answers[i]).length;
   const mon = [0, 12, 25, 45][score], bells = [0, 5, 10, 20][score];
   sc.morphQuiz = {
-    day, score, answers: [...answers],
+    day, score, quiz, answers: [...answers],
     attempts: (sc.morphQuiz?.attempts || 0) + 1,
     perfect: (sc.morphQuiz?.perfect || 0) + Number(score === quiz.length),
   };

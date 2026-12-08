@@ -91,7 +91,9 @@ async function fortune(b) {
   $("#omi-go", b).onclick = async (ev) => {
     ev.currentTarget.classList.add("shake"); await new Promise((r) => setTimeout(r, calm() ? 0 : 900));
     const P = await allProgress(), left = pool().filter((e) => !done(e, P[e.id])), n = Math.floor(Math.random() * LOTS.length), pick = left[Math.floor(Math.random() * left.length)], rec = { d: today(), n, id: pick?.id || "" };
-    kvSet("omikuji", rec); document.dispatchEvent(new CustomEvent("kitsune:done")); paint(rec);
+    kvSet("omikuji", rec);
+    import("../currency.js").then((c) => c.earnCurrency(n === 0 ? 20 : 10, n === 0 ? "Shrine Great Blessing" : "Shrine Daily Fortune")).catch(() => {});
+    document.dispatchEvent(new CustomEvent("kitsune:done")); paint(rec);
   };
 }
 

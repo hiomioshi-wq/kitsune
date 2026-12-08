@@ -1,6 +1,6 @@
 // Visual novels: every Kitsune story, playable with scenes, character portraits, saves, a backlog,
 // auto-play, skip, voice and chapter select. The script comes from vnparse.js and the art from vnart.js.
-import { $, esc, toast, modal, topModal } from "../util.js";
+import { $, esc, icon, toast, modal, topModal } from "../util.js";
 import { kvGet, kvSet, settings, saveSettings } from "../store.js";
 import { setCrumbs } from "../main.js";
 import { isKids } from "../profiles.js";
@@ -17,8 +17,17 @@ import { characterSvg, outfitFor, poseFor, OUTFITS, MOODS } from "../vnchar.js";
 let castDB = null;
 export const loadCast = async () => { if (!castDB) { try { const r = await fetch("/originals/vn-cast.json?v=11"); castDB = r.ok ? await r.json() : {}; } catch { return {}; } } return castDB; };
 export const castKey = (n) => String(n).replace(/^(?:Mrs?\.|Ms\.|Dr\.|Professor|Master|Captain|Old|Lady|Lord|Queen|King|Princess|Prince)\s/, "").trim();
-const brandSlug = (id, label) => ({ "the-rain-appeal": "rain-appeal", "the-vow-auditor": "vow-auditor", "the-night-bridge": "night-bridge", blackwood: "blackwood-university" }[id] || String(label || id || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+const brandSlug = (id, label) => ({ "the-rain-appeal": "rain-appeal", "the-vow-auditor": "vow-auditor", "the-night-bridge": "night-bridge", blackwood: "blackwood-university" }[id] || String(label || id || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
 const brandUrl = (id, label) => `/originals/series-logos/${brandSlug(id, label)}.png`;
+const brandFallback = (label) => {
+  const title = String(label || "Kitsune Originals").trim().slice(0, 54);
+  const xml = title.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+  const hue = [...title].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % 360;
+  const initials = title.split(/\s+/).filter((word) => !/^(the|a|an)$/i.test(word)).slice(0, 2).map((word) => word[0]).join("").toUpperCase() || "K";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${hue} 52% 28%)"/><stop offset="1" stop-color="hsl(${(hue + 48) % 360} 62% 12%)"/></linearGradient></defs><rect width="512" height="512" rx="42" fill="url(#g)"/><circle cx="256" cy="184" r="126" fill="none" stroke="#f3d79a" stroke-opacity=".78" stroke-width="3"/><path d="M256 70 280 160 370 184 280 208 256 298 232 208 142 184 232 160Z" fill="#f3d79a" fill-opacity=".2" stroke="#f3d79a" stroke-width="3"/><text x="256" y="212" text-anchor="middle" fill="#fff7e8" font-family="Georgia,serif" font-size="86">${initials}</text><path d="M52 330h408" stroke="#f3d79a" stroke-opacity=".7"/><text x="256" y="374" text-anchor="middle" fill="#fff7e8" font-family="Georgia,serif" font-size="23" letter-spacing="1">${xml}</text><text x="256" y="420" text-anchor="middle" fill="#f3d79a" font-family="sans-serif" font-size="13" letter-spacing="5">KITSUNE ORIGINALS</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+};
+const brandFallbackHandler = (label) => `this.onerror=null;this.src='${esc(brandFallback(label))}'`;
 
 export function vnCatalog() {
   const kids = isKids();
@@ -60,12 +69,24 @@ const CSS = `<style id="vn-css">
 .vnl-hero p { margin:0; color:#f2dabc; }
 .vnl-section { margin-top:clamp(22px,4vw,40px); }
 .vnl-section h2 { margin:0 0 12px; font:400 clamp(24px,3vw,36px)/1.12 var(--vn-serif); }
+.vnl-stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.vnl-goal { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--surface); color:var(--muted); font-size:12px; }
+.vnl-goal label { display:flex; align-items:center; gap:7px; color:var(--ink); }
+.vnl-goal .field { width:auto; min-height:34px; padding:4px 8px; }
+.vnl-goal progress { flex:1 1 120px; height:8px; accent-color:var(--accent); }
+.vnl-stat { display:grid; gap:2px; min-width:112px; padding:9px 12px; border:1px solid var(--line); border-radius:11px; background:var(--surface); }
+.vnl-stat strong { font:600 19px/1.1 var(--vn-serif); }
+.vnl-stat span { color:var(--muted); font-size:11px; }
 .vnl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr)); gap:clamp(10px,2vw,20px); margin-top:14px; }
+.vnl-card-wrap { position:relative; min-width:0; }
+.vnl-fav { position:absolute; z-index:2; top:8px; left:8px; display:grid; place-items:center; width:36px; height:36px; padding:0; border:1px solid #ffffffb8; border-radius:50%; color:#fff; background:#171725d9; font-size:21px; cursor:pointer; }
+.vnl-fav[aria-pressed="true"] { color:#ff789a; }
 .vnl-c { display:flex; flex-direction:column; min-width:0; overflow:hidden; color:var(--ink); text-decoration:none;
   background:var(--surface); border:1px solid var(--line); border-radius:13px; transition:border-color .18s,box-shadow .18s; }
 .vnl-c:hover, .vnl-c:focus-visible { color:var(--ink); text-decoration:none; border-color:var(--accent); box-shadow:0 5px 16px #08081d22; }
 .vnl-cover { position:relative; aspect-ratio:2/3; background:var(--surface-2); }
 .vnl-cover img { display:block; width:100%; height:100%; object-fit:cover; }
+.vnl-cover .vnl-cover-brand { position:absolute; inset:8px 8px auto auto; width:40px; height:40px; border:1px solid #ffffffb8; border-radius:10px; object-fit:cover; background:#171725d9; box-shadow:0 3px 12px #0008; }
 .vnl-branch { position:absolute; bottom:8px; left:8px; padding:3px 7px; border-radius:5px; color:#ffdb9b; background:#171725; font:600 11px/1.3 system-ui; }
 .vnl-info { flex:1; display:grid; align-content:start; gap:5px; padding:10px 11px; font-size:13px; line-height:1.3; }
 .vnl-series-mark { display:block; width:min(100%,190px); height:42px; object-fit:contain; object-position:left center; margin:2px 0; }
@@ -76,10 +97,10 @@ const CSS = `<style id="vn-css">
 .vnl-resume .vnl-cover { aspect-ratio:auto; }
 .vnl-resume .vnl-cover img { position:absolute; }
 .vnl-resume .vnl-b { grid-column:1/-1; }
-.vnl-filters { display:grid; gap:10px; }
-.vnl-filters input { width:min(100%,380px); }
-#vnl-g .chip { display:inline-flex; align-items:center; gap:7px; }
-.vnl-filter-mark { width:22px; height:22px; flex:0 0 22px; object-fit:cover; border-radius:4px; background:var(--surface-2); }
+.vnl-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); align-items:end; gap:12px; }
+.vnl-filter-field { display:grid; gap:5px; color:var(--muted); font:600 12px/1.35 system-ui; }
+.vnl-filter-field .field { width:100%; }
+.vnl-results { margin:12px 0 0; color:var(--muted); font-size:12px; }
 .vnl-series-panel { display:grid; grid-template-columns:minmax(120px,190px) minmax(0,1fr); align-items:center; gap:clamp(14px,3vw,28px); margin-top:16px; padding:clamp(14px,3vw,24px); border:1px solid var(--line); border-radius:16px; background:linear-gradient(125deg,var(--surface-2),var(--surface)); }
 .vnl-series-panel[hidden] { display:none; }
 .vnl-series-panel img { display:block; width:100%; max-height:150px; object-fit:contain; border-radius:10px; }
@@ -90,8 +111,18 @@ const CSS = `<style id="vn-css">
 #vn { --vn-gold:#ffd48d; --vn-serif:Georgia, "Times New Roman", serif; --vn-inset:clamp(12px,3vw,32px);
   position:fixed; inset:0; z-index:65; background:#101220; color:#fff5e9; overflow:hidden; user-select:none;
   -webkit-user-select:none; font-family:var(--f-body); touch-action:manipulation; }
+#vn[data-vn-theme="paper"] { --vn-gold:#8d442b; }
+#vn[data-vn-theme="paper"] .vn-box { color:#2a211d; background:linear-gradient(145deg,rgba(249,239,218,var(--vnbox,.96)),rgba(232,215,185,var(--vnbox,.96))); border-color:#79543b99; box-shadow:0 14px 48px #0006; }
+#vn[data-vn-theme="paper"] .vn-name { color:#2a211d; background:#f1e2c6; border-color:#79543b99; }
+#vn[data-vn-theme="paper"] .vn-note, #vn[data-vn-theme="paper"] .vn-pg, #vn[data-vn-theme="paper"] .vn-cap { color:#68412e; }
+#vn[data-vn-theme="paper"] .vn-foot { border-color:#79543b55; }
+#vn[data-vn-theme="high-contrast"] { --vn-gold:#ffff00; color:#fff; }
+#vn[data-vn-theme="high-contrast"] .vn-box { color:#fff; background:rgba(0,0,0,.98); border:2px solid #fff; text-shadow:none; }
+#vn[data-vn-theme="high-contrast"] .vn-name { color:#fff; background:#000; border:2px solid #fff; }
+#vn[data-vn-theme="high-contrast"] .vn-note, #vn[data-vn-theme="high-contrast"] .vn-pg, #vn[data-vn-theme="high-contrast"] .vn-cap { color:#fff; }
+#vn[data-vn-theme="high-contrast"] .vn-foot { border-color:#fff; }
 #vn .bg, .vn-vignette { position:absolute; inset:0; }
-#vn .bg { transition:opacity .7s; }
+#vn .bg { transition:opacity .7s; filter:brightness(var(--vnscene,1)); }
 #vn .bg svg { display:block; width:100%; height:100%; }
 .vn-vignette { pointer-events:none; background:linear-gradient(180deg,#0a0b1bd4,transparent 22%,transparent 55%,#0a0b1bcc),radial-gradient(ellipse at 50% 40%,transparent 38%,#0a0b1b66); }
 .vn-fx { position:absolute; inset:-10% 0 0; pointer-events:none; }
@@ -110,6 +141,7 @@ const CSS = `<style id="vn-css">
 .vn-hud { position:absolute; top:calc(10px + env(safe-area-inset-top,0px)); left:var(--vn-inset); right:var(--vn-inset); z-index:4;
   display:flex; align-items:start; justify-content:space-between; gap:10px; pointer-events:none; }
 .vn-heading { min-width:0; text-shadow:0 2px 6px #000; }
+.vn-series-wordmark { display:block; width:min(76px,18vw); height:27px; margin-bottom:3px; object-fit:contain; object-position:left center; filter:drop-shadow(0 1px 3px #0009); }
 .vn-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 clamp(16px,2.6vw,23px)/1.18 var(--vn-serif); }
 .vn-cap { margin-top:3px; color:#f6d9ae; font:500 11px/1.35 system-ui; }
 .vn-top, .vn-ctl { display:flex; gap:4px; }
@@ -204,41 +236,61 @@ export async function render(view, _n, params = []) {
   setCrumbs([["Visual novels", "vn"]]);
   const id = params[0], item = id && vnCatalog().find((x) => x.id === id);
   if (id && item) return play(view, item);
-  const branched = await branchSpecs(), all = await saves(), cat = vnCatalog(), groups = [...new Set(cat.map((x) => x.group))]; let group = "All";
+  const branched = await branchSpecs(), all = await saves(), cat = vnCatalog(), groups = [...new Set(cat.map((x) => x.group))]; let group = "All", progressFilter = "all", sortMode = "curated", shelf = "all", branchOnly = false;
+  const favorites = settings.incognito ? new Set() : new Set((await kvGet("vnFavorites", [])) || []);
+  const today = new Date().toLocaleDateString("en-CA");
+  const dailyGoal = Math.max(1, Math.min(20, Number(settings.vn?.dailyGoal) || 3));
+  const openedToday = settings.incognito ? 0 : ((await kvGet("vnDaily", {})) || {})[today] || 0;
   const groupMarks = new Map();
   for (const item of cat) if (item.seriesLogo && !groupMarks.has(item.group)) groupMarks.set(item.group, item.seriesLogo);
   view.innerHTML = `${CSS}<div class="vnl">
     <header class="vnl-hero">
       <div class="vnl-hero-art" aria-hidden="true">${sceneBackdrop("forest:night")}</div>
-      <div><h1 class="feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/novels.png" alt="Visual novels"></h1><p>${cat.length} playable stories</p></div>
+      <div><h1 class="feature-logo-heading"><img class="feature-logo" width="512" height="198" src="/originals/series-logos/vn-library-brand.png" alt="Visual novels"></h1><p>${cat.length} playable stories</p></div>
     </header>
+    <div class="vnl-stats" id="vnl-stats" aria-label="Your reading progress"></div>
+    <div class="vnl-goal" id="vnl-goal"></div>
     <div id="vnl-cont"></div>
     <section class="vnl-section" aria-labelledby="vnl-all">
       <h2 id="vnl-all">All stories</h2>
       <div class="vnl-filters">
-        <input class="field" type="search" id="vnl-q" placeholder="Search stories" aria-label="Search visual novels">
-        <div class="chips" id="vnl-g" aria-label="Story series">${["All", ...groups].map((g) =>
-          `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g === "All"}">${groupMarks.has(g) ? `<img class="vnl-filter-mark" src="${esc(groupMarks.get(g))}" alt="" loading="lazy" onerror="this.hidden=true">` : ""}<span>${esc(g)}</span></button>`).join("")}</div>
+        <label class="vnl-filter-field">Search stories<input class="field" type="search" id="vnl-q" placeholder="Title, series, or story detail"></label>
+        <label class="vnl-filter-field">Browse a series<select class="field" id="vnl-g"><option value="All">All series</option>${groups.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("")}</select></label>
+        <label class="vnl-filter-field">Reading status<select class="field" id="vnl-progress"><option value="all">All stories</option><option value="unread">Not started</option><option value="progress">In progress</option><option value="complete">Completed</option></select></label>
+        <label class="vnl-filter-field">Sort results<select class="field" id="vnl-sort"><option value="curated">Curated order</option><option value="title">Title A to Z</option><option value="recent">Recently read</option><option value="progress">Most explored</option><option value="endings">Most endings found</option></select></label>
+        <label class="vnl-filter-field">Collection<select class="field" id="vnl-shelf"><option value="all">All stories</option><option value="favorites">Favorites</option><option value="unfinished">Unfinished</option><option value="finished">Completed</option></select></label>
       </div>
+      <div class="toolbar" style="margin-top:10px"><label class="check"><input type="checkbox" id="vnl-branching"> Branching stories only</label><span class="spacer"></span><button class="btn btn-accent" type="button" id="vnl-random">${icon("star")}Surprise me from these results</button></div>
       <div class="vnl-series-panel" id="vnl-series-panel" hidden aria-live="polite"></div>
+      <p class="vnl-results" id="vnl-results" aria-live="polite"></p>
       <div class="vnl-grid" id="vnl-l"></div>
     </section>
   </div>`;
+  const progressOf = (entry) => { const save = all[entry.id]; return save?.done ? 100 : save?.total ? Math.max(0, Math.min(100, Math.round(((save.max ?? save.pos ?? 0) / save.total) * 100))) : 0; };
+  const completedCount = cat.filter((entry) => all[entry.id]?.done).length;
+  const activeCount = cat.filter((entry) => all[entry.id] && !all[entry.id].done && (all[entry.id].max > 0 || all[entry.id].pos > 0)).length;
+  $("#vnl-stats", view).innerHTML = [
+    [activeCount, "In progress"],
+    [completedCount, "Completed"],
+    [Math.max(0, cat.length - activeCount - completedCount), "Not started"],
+  ].map(([count, label]) => `<div class="vnl-stat"><strong>${count}</strong><span>${label}</span></div>`).join("");
+  const goalControl = () => { const goal = Math.max(1, Math.min(20, Number(settings.vn?.dailyGoal) || 3)); $("#vnl-goal", view).innerHTML = `<label>Daily story goal <select class="field" id="vnl-daily-goal" aria-label="Daily story goal">${[1,2,3,5,8,10,15,20].map((n) => `<option value="${n}" ${goal === n ? "selected" : ""}>${n} stories per day</option>`).join("")}</select></label><span><b>${Math.min(openedToday, goal)}</b> of ${goal} today</span><progress max="${goal}" value="${Math.min(openedToday, goal)}" aria-label="${Math.min(openedToday, goal)} of ${goal} stories toward today's goal"></progress>`; $("#vnl-daily-goal", view).onchange = (event) => { settings.vn ||= {}; settings.vn.dailyGoal = Number(event.target.value); saveSettings(); goalControl(); }; };
+  goalControl();
   const card = (item, resume = false) => {
     const save = all[item.id];
-    const progress = save?.done ? 100 : save?.total
-      ? Math.max(0, Math.min(100, Math.round(((save.max ?? save.pos ?? 0) / save.total) * 100))) : 0;
+    const progress = progressOf(item);
     const endings = Object.keys(save?.endings || {}).length;
     const details = [item.label || item.group, item.mature && "Mature",
       endings > 0 && `${endings} ending${endings === 1 ? "" : "s"} found`].filter(Boolean);
-    return `<a class="vnl-c" href="#vn/${encodeURIComponent(item.id)}">
+    return `<article class="vnl-card-wrap"><a class="vnl-c" href="#vn/${encodeURIComponent(item.id)}">
       <div class="vnl-cover">
         ${item.cover ? `<img src="${esc(item.cover)}" alt="" loading="lazy" decoding="async">` : ""}
+        ${item.seriesLogo && !resume ? `<img class="vnl-cover-brand" src="${esc(item.seriesLogo)}" alt="" aria-hidden="true" loading="lazy" onerror="${brandFallbackHandler(item.seriesName || item.group)}">` : ""}
         ${branched[item.id] && !resume ? '<span class="vnl-branch">Branching plot</span>' : ""}
       </div>
-      <div class="vnl-info"><b>${esc(item.title)}</b>${item.seriesLogo ? `<img class="vnl-series-mark" src="${esc(item.seriesLogo)}" alt="${esc(item.seriesName || item.group)} logo" loading="lazy" onerror="this.hidden=true">` : ""}<small class="muted">${esc(details.join(" · "))}</small></div>
+      <div class="vnl-info"><b>${esc(item.title)}</b>${item.seriesLogo ? `<img class="vnl-series-mark" src="${esc(item.seriesLogo)}" alt="${esc(item.seriesName || item.group)} logo" loading="lazy" onerror="${brandFallbackHandler(item.seriesName || item.group)}">` : ""}<small class="muted">${esc(details.join(" · "))}</small></div>
       ${save ? `<span class="vnl-b" role="img" aria-label="${progress}% explored"><i style="width:${progress}%"></i></span>` : ""}
-    </a>`;
+    </a><button class="vnl-fav" type="button" data-favorite="${esc(item.id)}" aria-pressed="${favorites.has(item.id)}" aria-label="${favorites.has(item.id) ? "Remove from" : "Add to"} favorites: ${esc(item.title)}">${favorites.has(item.id) ? "♥" : "♡"}</button></article>`;
   };
   const recent = cat.filter((item) => all[item.id] && !all[item.id].done)
     .sort((a, b) => all[b.id].at - all[a.id].at).slice(0, 3);
@@ -248,28 +300,43 @@ export async function render(view, _n, params = []) {
   const search = $("#vnl-q", view);
   const list = $("#vnl-l", view);
   const seriesPanel = $("#vnl-series-panel", view);
+  const resultCount = $("#vnl-results", view);
+  let matchesNow = [];
   const draw = () => {
     const query = search.value.toLowerCase().trim();
     const matches = cat.filter((item) => (group === "All" || item.group === group) &&
+      (!branchOnly || !!branched[item.id]) &&
+      (shelf === "all" || (shelf === "favorites" ? favorites.has(item.id) : shelf === "finished" ? !!all[item.id]?.done : !!all[item.id] && !all[item.id].done && (all[item.id].max > 0 || all[item.id].pos > 0))) &&
+      (progressFilter === "all" || (progressFilter === "complete" ? !!all[item.id]?.done : progressFilter === "progress" ? !!all[item.id] && !all[item.id].done && (all[item.id].max > 0 || all[item.id].pos > 0) : !all[item.id] || (!all[item.id].done && !(all[item.id].max > 0 || all[item.id].pos > 0)))) &&
       (!query || `${item.title} ${item.group} ${item.blurb || ""}`.toLowerCase().includes(query)));
+    if (sortMode !== "curated") matches.sort((a, b) => {
+      if (sortMode === "title") return a.title.localeCompare(b.title);
+      if (sortMode === "recent") return (all[b.id]?.at || 0) - (all[a.id]?.at || 0);
+      if (sortMode === "progress") return progressOf(b) - progressOf(a) || (all[b.id]?.at || 0) - (all[a.id]?.at || 0);
+      if (sortMode === "endings") return Object.keys(all[b.id]?.endings || {}).length - Object.keys(all[a.id]?.endings || {}).length || a.title.localeCompare(b.title);
+      return 0;
+    });
+    matchesNow = matches;
+    const filtered = !!query || group !== "All" || progressFilter !== "all" || shelf !== "all" || branchOnly;
+    resultCount.textContent = filtered ? `${matches.length} ${matches.length === 1 ? "story" : "stories"} found` : `${matches.length} playable stories`;
     if (group === "All") seriesPanel.hidden = true;
     else {
       const logo = groupMarks.get(group);
       const series = SERIES.find((entry) => entry.title === group);
       const description = series?.blurb || matches.find((entry) => entry.blurb)?.blurb || `Explore stories from ${group}.`;
-      seriesPanel.innerHTML = `${logo ? `<img src="${esc(logo)}" alt="${esc(group)} logo" loading="lazy" onerror="this.hidden=true">` : ""}<div><h3>${esc(group)}</h3><p>${esc(description)}</p><p class="vnl-series-count">${matches.length} ${matches.length === 1 ? "story" : "stories"}${query ? " matching your search" : " in this series"}</p></div>`;
+      seriesPanel.innerHTML = `${logo ? `<img src="${esc(logo)}" alt="${esc(group)} logo" loading="lazy" onerror="${brandFallbackHandler(group)}">` : ""}<div><h3>${esc(group)}</h3><p>${esc(description)}</p><p class="vnl-series-count">${matches.length} ${matches.length === 1 ? "story" : "stories"}${filtered ? " matching your filters" : " in this series"}</p></div>`;
       seriesPanel.hidden = false;
     }
     list.innerHTML = matches.map((item) => card(item)).join("") || '<p class="muted vnl-empty">No matching stories.</p>';
   };
   search.oninput = draw;
-  $("#vnl-g", view).onclick = (event) => {
-    const button = event.target.closest("[data-g]");
-    if (!button) return;
-    group = button.dataset.g;
-    view.querySelectorAll("[data-g]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip === button)));
-    draw();
-  };
+  $("#vnl-g", view).onchange = (event) => { group = event.target.value; draw(); };
+  $("#vnl-progress", view).onchange = (event) => { progressFilter = event.target.value; draw(); };
+  $("#vnl-sort", view).onchange = (event) => { sortMode = event.target.value; draw(); };
+  $("#vnl-shelf", view).onchange = (event) => { shelf = event.target.value; draw(); };
+  $("#vnl-branching", view).onchange = (event) => { branchOnly = event.target.checked; draw(); };
+  $("#vnl-random", view).onclick = () => { if (!matchesNow.length) return toast("No stories match these filters."); const pick = matchesNow[Math.floor(Math.random() * matchesNow.length)]; location.hash = "vn/" + encodeURIComponent(pick.id); };
+  list.addEventListener("click", (event) => { const button = event.target.closest("[data-favorite]"); if (!button) return; event.preventDefault(); event.stopPropagation(); const key = button.dataset.favorite; favorites.has(key) ? favorites.delete(key) : favorites.add(key); if (!settings.incognito) kvSet("vnFavorites", [...favorites]); draw(); });
   draw();
 }
 
@@ -291,12 +358,12 @@ async function play(view, item) {
   document.getElementById("vn")?.remove();
   const root = document.createElement("div"); root.id = "vn"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-labelledby", "vn-title"); root.tabIndex = -1; if (motionOff()) root.classList.add("still");
   root.innerHTML = `<div class="bg" id="vb1" aria-hidden="true"></div><div class="bg" id="vb2" aria-hidden="true" style="opacity:0"></div><div class="vn-fx" id="vfx" aria-hidden="true"></div><div class="vn-cast" id="vcast" aria-hidden="true"></div><img id="vpage" alt="" hidden style="position:absolute;left:50%;top:8px;transform:translateX(-50%);height:calc(100% - 196px);max-width:calc(100% - 16px);object-fit:contain;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.6);background:#fff"><div class="vn-vignette" aria-hidden="true"></div><div class="vn-fade" id="vfade" aria-hidden="true"></div>
-    <div class="vn-hud"><div class="vn-heading"><div class="vn-title" role="heading" aria-level="1" id="vn-title">${esc(item.title)}</div><div class="vn-cap" id="vcap" hidden></div></div><div class="vn-top">${CH.length ? '<button class="vn-b" data-a="journal"><img class="vn-icon" width="128" height="128" src="/originals/feature-icons/astrolabe.png" alt="">Journal</button>' : ""}<button class="vn-b" data-a="menu" aria-label="Menu (M)">Menu</button><button class="vn-b" data-a="exit" aria-label="Exit to the story list">Exit</button></div></div>
+    <div class="vn-hud"><div class="vn-heading">${item.seriesLogo ? `<img class="vn-series-wordmark" src="${esc(item.seriesLogo)}" alt="" aria-hidden="true" onerror="${brandFallbackHandler(item.seriesName || item.group)}">` : ""}<div class="vn-title" role="heading" aria-level="1" id="vn-title">${esc(item.title)}</div><div class="vn-cap" id="vcap" hidden></div></div><div class="vn-top">${CH.length ? '<button class="vn-b" data-a="journal"><img class="vn-icon" width="128" height="128" src="/originals/feature-icons/astrolabe.png" alt="">Journal</button>' : ""}<button class="vn-b" data-a="menu" aria-label="Menu (M)">Menu</button><button class="vn-b" data-a="exit" aria-label="Exit to the story list">Exit</button></div></div>
     <div class="vn-box" id="vbox"><div class="vn-name" id="vname" hidden></div><div class="vn-note" id="vnote" hidden></div><div class="vn-text" id="vtext" tabindex="0" role="region" aria-label="Current dialogue"></div><div class="vn-foot"><div class="vn-pg" id="vpg"></div><div class="vn-ctl"><button class="vn-b" data-a="back" aria-label="Back (left arrow)"><img class="vn-icon" width="128" height="128" src="/originals/feature-icons/moon.png" alt=""></button><button class="vn-b" data-a="log" aria-label="Backlog (L)"><img class="vn-icon" width="128" height="128" src="/originals/feature-icons/journal.png" alt="">Log</button><button class="vn-b" data-a="auto" aria-label="Auto-play (A)" aria-pressed="false">Auto</button><button class="vn-b" data-a="skip" aria-label="Skip to the next chapter (S)" aria-pressed="false">Skip</button><button class="vn-b" data-a="voice" aria-label="Read aloud (V)" aria-pressed="${voice}">Voice</button><button class="vn-b" data-a="save" aria-label="Quick save (Q)"><img class="vn-icon" width="128" height="128" src="/originals/feature-icons/quill.png" alt="">Save</button><button class="vn-b" data-a="hide" aria-label="Hide the text box (H)">Hide</button><button class="vn-b vn-primary" data-a="next">Continue</button></div></div></div><button class="vn-b vn-restore" data-a="hide" hidden>Show dialogue</button><div id="vlive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" role="status" aria-atomic="true"></div>`;
   document.body.append(root); document.body.style.overflow = "hidden";
   const q = (s) => root.querySelector(s);
   let gate = item.mature;
-  const applyPrefs = () => { root.style.setProperty("--vnsize", P.size + "px"); root.style.setProperty("--vnbox", P.box / 100); }; applyPrefs();
+  const applyPrefs = () => { root.style.setProperty("--vnsize", P.size + "px"); root.style.setProperty("--vnbox", P.box / 100); root.style.setProperty("--vnscene", (P.scene ?? 100) / 100); root.dataset.vnTheme = P.theme || "classic"; }; applyPrefs();
   const stopVoice = () => { try { speechSynthesis.cancel(); } catch {} };
   const speak = (text, who, done) => { try { stopVoice(); const u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, "")); if (who) { let n = 0; for (const c of who) n += c.charCodeAt(0); u.pitch = .75 + (n % 7) * .1; u.rate = 1.02; } u.onend = () => done?.(); speechSynthesis.speak(u); return true; } catch { return false; } };
   const clearAuto = () => { clearTimeout(auto); auto = 0; };
@@ -460,7 +527,7 @@ async function play(view, item) {
     const slots = [...(data.slots || [])]; while (slots.length < 4) slots.push(null);
     const slotRow = (x, k) => `<div class="vn-menu-slot"><div class="vn-menu-slot-info"><b>${k ? `Slot ${k}` : "Quick slot"}</b><br><small class="muted">${x ? `${esc(new Date(x.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} · ${esc(x.who ? x.who + ": " : "")}${esc(x.line)}` : "Empty"}</small></div><button class="btn btn-sm" type="button" data-sv="${k}">Save</button><button class="btn btn-sm" type="button" data-ld="${k}" ${x ? "" : "disabled"}>Load</button></div>`;
     const m = playerDialog({ title: item.title, body: `<div class="chips" id="vm-tabs">${[["ch", "Chapters"], ["sv", "Save and load"], ["st", "Settings"], ["cs", "Characters"], ...(CH.length ? [["rt", "Your route"]] : []), ["kb", "Keys"]].map(([k, l], i) => `<button class="chip" type="button" data-t="${k}" aria-pressed="${!i}">${l}</button>`).join("")}</div><div id="vm-b" class="vn-menu-body"></div>` }), body = $("#vm-b", m.root);
-    const tabs = { ch: () => { body.innerHTML = story.chapters.map((c) => { const k = stopOf(c.i), cur = at >= k && at < (stopOf(story.chapters[story.chapters.indexOf(c) + 1]?.i ?? Infinity) || total); return `<button class="btn" type="button" data-c="${k}" style="display:flex;width:100%;justify-content:space-between;margin-bottom:4px;${cur ? "border-color:var(--accent)" : ""}"><span>${esc(c.t)}</span><small class="muted">${Math.round((k / Math.max(1, total)) * 100)}%</small></button>`; }).join(""); }, sv: () => { body.innerHTML = slots.map(slotRow).join(""); }, st: () => { body.innerHTML = [["speed", "Text speed", 5, 100], ["auto", "Auto-play speed", 5, 100], ["size", "Text size", 14, 34], ["box", "Text box opacity", 20, 100]].map(([k, l, a, z]) => `<label style="display:grid;gap:3px;margin-bottom:10px;font-size:13px;font-weight:600">${l}<input type="range" data-p="${k}" min="${a}" max="${z}" value="${P[k]}"></label>`).join("") + `<label class="check" style="margin-bottom:8px"><input type="checkbox" id="vm-choices" ${P.choices !== false ? "checked" : ""}> Show choices</label><small class="muted" style="display:block">Text speed at maximum shows each line instantly. Turn choices off to read straight through.</small>`; const cb = $("#vm-choices", body); if (cb) cb.onchange = () => { P.choices = cb.checked; saveSettings(); }; }, cs: () => { const names = Object.keys(story.cast).filter((n) => !/ And /.test(n) && !OFFSTAGE.test(n)); const n = {}; for (const b of B) if (b.w) n[b.w] = (n[b.w] || 0) + 1; body.innerHTML = names.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px">${names.sort((x, y) => (n[y] || 0) - (n[x] || 0)).slice(0, 48).map((x) => `<div style="text-align:center;font-size:12px"><div style="height:112px;overflow:hidden;border-radius:8px;background:rgba(127,127,160,.15)">${portraitSvg(x, story.cast[x] || {}, "calm")}</div><b>${esc(x)}</b><br><small class="muted">${n[x] || 0} lines</small></div>`).join("")}</div>` : `<p class="muted">This story is told by its narrator.</p>`; }, rt: () => { const T = {}; for (const c of CH) { const o = c.opts[picks[c.at]]; if (o) { const l = o.who || ({ hope: "Hopeful", wary: "Wary", curious: "Curious", watch: "Watching" })[o.st] || o.t; T[l] = (T[l] || 0) + 1; } } const made = Object.values(T).reduce((a, x) => a + x, 0), mx = Math.max(1, ...Object.values(T)); body.innerHTML = `<p style="margin-top:0"><b>${made}</b> of ${CH.length} choices made in this playthrough · <b>${Object.keys(data.endings || {}).length}</b> of ${ENDS.length} endings found</p>` + (Object.entries(T).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="display:grid;grid-template-columns:minmax(80px,150px) 1fr 24px;gap:8px;align-items:center;font-size:13px;margin-bottom:5px"><span>${esc(k)}</span><span style="height:8px;border-radius:9px;background:var(--accent);width:${(v / mx) * 100}%"></span><span>${v}</span></div>`).join("") || `<p class="muted">Make a choice and it shows up here.</p>`); }, kb: () => { body.innerHTML = `<table style="font-size:14px">${[["Space, Enter, →, click", "Next line"], ["←, wheel up", "Back"], ["A", "Auto-play"], ["S", "Skip to next chapter"], ["V", "Read aloud"], ["L", "Backlog"], ["Q", "Quick save"], ["1–9", "Pick a choice"], ["H", "Hide the text box"], ["F", "Full screen"], ["M or Esc", "Menu"]].map(([a, b]) => `<tr><td style="padding:3px 14px 3px 0"><b>${a}</b></td><td>${b}</td></tr>`).join("")}</table>`; } };
+    const tabs = { ch: () => { body.innerHTML = story.chapters.map((c) => { const k = stopOf(c.i), cur = at >= k && at < (stopOf(story.chapters[story.chapters.indexOf(c) + 1]?.i ?? Infinity) || total); return `<button class="btn" type="button" data-c="${k}" style="display:flex;width:100%;justify-content:space-between;margin-bottom:4px;${cur ? "border-color:var(--accent)" : ""}"><span>${esc(c.t)}</span><small class="muted">${Math.round((k / Math.max(1, total)) * 100)}%</small></button>`; }).join(""); }, sv: () => { body.innerHTML = slots.map(slotRow).join(""); }, st: () => { body.innerHTML = `<label style="display:grid;gap:5px;margin-bottom:12px;font-size:13px;font-weight:600">Reading appearance<select class="field" id="vm-theme"><option value="classic" ${!P.theme || P.theme === "classic" ? "selected" : ""}>Classic</option><option value="paper" ${P.theme === "paper" ? "selected" : ""}>Warm paper</option><option value="high-contrast" ${P.theme === "high-contrast" ? "selected" : ""}>High contrast</option></select></label>` + [["speed", "Text speed", 5, 100], ["auto", "Auto-play speed", 5, 100], ["size", "Text size", 14, 34], ["box", "Text box opacity", 20, 100], ["scene", "Scene brightness", 35, 100]].map(([k, l, a, z]) => `<label style="display:grid;gap:3px;margin-bottom:10px;font-size:13px;font-weight:600">${l}<input type="range" data-p="${k}" min="${a}" max="${z}" value="${P[k]}"></label>`).join("") + `<label class="check" style="margin-bottom:8px"><input type="checkbox" id="vm-choices" ${P.choices !== false ? "checked" : ""}> Show choices</label><small class="muted" style="display:block">Text speed at maximum shows each line instantly. Turn choices off to read straight through.</small>`; const cb = $("#vm-choices", body), theme = $("#vm-theme", body); if (cb) cb.onchange = () => { P.choices = cb.checked; saveSettings(); }; if (theme) theme.onchange = () => { P.theme = theme.value; applyPrefs(); saveSettings(); }; }, cs: () => { const names = Object.keys(story.cast).filter((n) => !/ And /.test(n) && !OFFSTAGE.test(n)); const n = {}; for (const b of B) if (b.w) n[b.w] = (n[b.w] || 0) + 1; body.innerHTML = names.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px">${names.sort((x, y) => (n[y] || 0) - (n[x] || 0)).slice(0, 48).map((x) => `<div style="text-align:center;font-size:12px"><div style="height:112px;overflow:hidden;border-radius:8px;background:rgba(127,127,160,.15)">${portraitSvg(x, story.cast[x] || {}, "calm")}</div><b>${esc(x)}</b><br><small class="muted">${n[x] || 0} lines</small></div>`).join("")}</div>` : `<p class="muted">This story is told by its narrator.</p>`; }, rt: () => { const T = {}; for (const c of CH) { const o = c.opts[picks[c.at]]; if (o) { const l = o.who || ({ hope: "Hopeful", wary: "Wary", curious: "Curious", watch: "Watching" })[o.st] || o.t; T[l] = (T[l] || 0) + 1; } } const made = Object.values(T).reduce((a, x) => a + x, 0), mx = Math.max(1, ...Object.values(T)); body.innerHTML = `<p style="margin-top:0"><b>${made}</b> of ${CH.length} choices made in this playthrough · <b>${Object.keys(data.endings || {}).length}</b> of ${ENDS.length} endings found</p>` + (Object.entries(T).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="display:grid;grid-template-columns:minmax(80px,150px) 1fr 24px;gap:8px;align-items:center;font-size:13px;margin-bottom:5px"><span>${esc(k)}</span><span style="height:8px;border-radius:9px;background:var(--accent);width:${(v / mx) * 100}%"></span><span>${v}</span></div>`).join("") || `<p class="muted">Make a choice and it shows up here.</p>`); }, kb: () => { body.innerHTML = `<table style="font-size:14px">${[["Space, Enter, →, click", "Next line"], ["←, wheel up", "Back"], ["A", "Auto-play"], ["S", "Skip to next chapter"], ["V", "Read aloud"], ["L", "Backlog"], ["Q", "Quick save"], ["1–9", "Pick a choice"], ["H", "Hide the text box"], ["F", "Full screen"], ["M or Esc", "Menu"]].map(([a, b]) => `<tr><td style="padding:3px 14px 3px 0"><b>${a}</b></td><td>${b}</td></tr>`).join("")}</table>`; } };
     tabs.ch(); $("#vm-tabs", m.root).onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; m.root.querySelectorAll("[data-t]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); tabs[b.dataset.t](); };
     body.addEventListener("click", async (e) => { const c = e.target.closest("[data-c]"), sv = e.target.closest("[data-sv]"), ld = e.target.closest("[data-ld]"); if (c) { m.close(); jumpTo(+c.dataset.c); } else if (sv) { slots[+sv.dataset.sv] = slotOf(); await writeSave(item.id, { slots, pos: stops[at].i, total: canon, picks: { ...picks }, trail: [...trail], max: Math.min(canon - 1, Math.max(maxSeen, at)) }); tabs.sv(); toast("Saved."); } else if (ld) { const x = slots[+ld.dataset.ld]; if (x) { m.close(); restore(x); toast("Loaded."); } } });
     body.addEventListener("input", (e) => { const k = e.target.dataset.p; if (k) { P[k] = +e.target.value; applyPrefs(); saveSettings(); } });

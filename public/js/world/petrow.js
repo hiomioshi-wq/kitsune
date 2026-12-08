@@ -8,6 +8,7 @@ import { createPetHallActivities, PET_HALLS, HALL_W, HALL_H, HALL_EXIT, HALL_WAL
 import { HABITATS } from "./petrow-conservatory.js";
 import { awardCompanionXp, countPetRowVisits, dailyRescue, petAcquiredAt, petRowSearch, petRowState } from "./petrow-state.js";
 import { greenhouseBeds } from "./petrow-greenhouse.js";
+import { createPlazaKiosks } from "./petrow-plaza.js";
 
 const SHOP_W = 240, SHOP_H = 172, PITCH = 292, LEFT = 40;
 const ROW_TOP = [12, 326];
@@ -22,11 +23,11 @@ const HALL_DECOR = {
 };
 
 const CAT_MAP = {
-  cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry", deer: "furry", bears: "furry", sloths: "furry", otters: "furry", camelids: "furry", redpandas: "furry", savanna: "furry", platypus: "furry", lemurs: "furry", bunnies: "furry", hedgehogs: "furry",
-  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic", sharks: "aquatic", sealions: "aquatic", seahorses: "aquatic", cetaceans: "aquatic", axolotls: "aquatic", jellyfish: "aquatic", corals: "aquatic", octopuses: "aquatic",
-  birdhouse: "avian", bats: "avian", raptors: "avian", peafowl: "avian", songbirds: "avian", owls: "avian", flamingos: "avian", puffins: "avian", toucans: "avian",
-  reptilehouse: "reptile", grotto: "reptile", glow: "reptile", beetles: "reptile", chameleons: "reptile", frogs: "reptile",
-  amber: "mythic", mythic: "mythic", unicorns: "mythic", dragons: "mythic",
+  cats: "furry", pups: "furry", burrow: "furry", barn: "furry", foxes: "furry", pouch: "furry", primates: "furry", deer: "furry", bears: "furry", sloths: "furry", otters: "furry", camelids: "furry", redpandas: "furry", savanna: "furry", platypus: "furry", lemurs: "furry", bunnies: "furry", hedgehogs: "furry", raccoons: "furry", mustelids: "furry", squirrels: "furry", capybaras: "furry",
+  reef: "aquatic", turtles: "aquatic", cephalopods: "aquatic", crabs: "aquatic", penguins: "aquatic", sharks: "aquatic", sealions: "aquatic", seahorses: "aquatic", cetaceans: "aquatic", axolotls: "aquatic", jellyfish: "aquatic", corals: "aquatic", octopuses: "aquatic", koi: "aquatic", seals: "aquatic",
+  birdhouse: "avian", bats: "avian", raptors: "avian", peafowl: "avian", songbirds: "avian", owls: "avian", flamingos: "avian", puffins: "avian", toucans: "avian", butterflies: "avian", waterfowl: "avian", bees: "avian", kingfishers: "avian", hummingbirds: "avian",
+  reptilehouse: "reptile", grotto: "reptile", glow: "reptile", beetles: "reptile", chameleons: "reptile", frogs: "reptile", snails: "reptile", fireflies: "reptile",
+  amber: "mythic", mythic: "mythic", unicorns: "mythic", dragons: "mythic", sprites: "mythic", dinos: "mythic", phoenixes: "mythic",
 };
 
 const PASSPORT_MILESTONES = [
@@ -79,6 +80,18 @@ export function enterPetRow(o) {
           <button type="button" class="btn btn-sm" data-kiosk="parade">🎊 Parade</button>
           <button type="button" class="btn btn-sm" data-kiosk="badges">🎖️ Badges</button>
           <button type="button" class="btn btn-sm" data-kiosk="photo">📸 Photo</button>
+          <button type="button" class="btn btn-sm" data-kiosk="incubator">🥚 Incubator</button>
+          <button type="button" class="btn btn-sm" data-kiosk="expeditions">🧭 Expeditions</button>
+          <button type="button" class="btn btn-sm" data-kiosk="trivia">🃏 Trivia</button>
+          <button type="button" class="btn btn-sm" data-kiosk="studio">🎨 Studio</button>
+          <button type="button" class="btn btn-sm" data-kiosk="streak">🔥 Streak</button>
+          <button type="button" class="btn btn-sm" data-kiosk="milestones">🏆 Milestones</button>
+          <button type="button" class="btn btn-sm" data-kiosk="jukebox">🎶 Jukebox</button>
+          <button type="button" class="btn btn-sm" data-kiosk="picnic">🧺 Picnic</button>
+          <button type="button" class="btn btn-sm" data-kiosk="fortune">🔮 Fortune</button>
+          <button type="button" class="btn btn-sm" data-kiosk="postcards">📬 Postcards</button>
+          <button type="button" class="btn btn-sm" data-kiosk="almanac">🕰️ Almanac</button>
+          <button type="button" class="btn btn-sm" data-kiosk="carnival">🎪 Carnival</button>
           <button type="button" class="btn btn-sm" data-kiosk="gift">🎁 Gift</button>
           <button type="button" class="btn btn-sm" data-kiosk="overview">📊 Overview</button>
           <button type="button" class="btn btn-sm" data-sky>🌙 Dusk</button>
@@ -126,11 +139,23 @@ export function enterPetRow(o) {
     { id: "bakery",   x: 1460, y: 247, icon: "🥐", label: "Treat Bakery Cart", col: "#a8f08a" },
     { id: "raffle",   x: 1740, y: 247, icon: "🎟️", label: "Mystery Wheel Raffle", col: "#ffd84c" },
     { id: "photo",    x: 2020, y: 247, icon: "📸", label: "Postcard Photo Booth", col: "#c8a8ff" },
-    { id: "rescue",   x: 2300, y: 247, icon: "🏡", label: "Stray Rescue Board", col: "#9ef0a8" },
-    { id: "parade",   x: 2600, y: 247, icon: "🎊", label: "Companion Parade", col: "#ff9eb8" },
+    { id: "rescue",      x: 2300, y: 247, icon: "🏡", label: "Stray Rescue Board", col: "#9ef0a8" },
+    { id: "parade",      x: 2600, y: 247, icon: "🎊", label: "Companion Parade", col: "#ff9eb8" },
+    { id: "incubator",   x: 2920, y: 247, icon: "🥚", label: "Habitat Egg Incubator", col: "#ffe088" },
+    { id: "expeditions", x: 3240, y: 247, icon: "🧭", label: "Expedition Board", col: "#7fe0ff" },
+    { id: "trivia",      x: 3560, y: 247, icon: "🃏", label: "Daily Pet Trivia", col: "#ffb8dc" },
+    { id: "studio",      x: 3880, y: 247, icon: "🎨", label: "Coat & Mood Studio", col: "#c8a8ff" },
+    { id: "streak",      x: 4200, y: 247, icon: "🔥", label: "Daily Streak Chest", col: "#ff9858" },
+    { id: "milestones",  x: 4520, y: 247, icon: "🏆", label: "Collection Milestones", col: "#ffd84d" },
+    { id: "jukebox",     x: 4840, y: 247, icon: "🎶", label: "Promenade Jukebox", col: "#98f0c8" },
+    { id: "picnic",      x: 5160, y: 247, icon: "🧺", label: "Group Picnic Basket", col: "#ffb4a4" },
+    { id: "fortune",     x: 5480, y: 247, icon: "🔮", label: "Daily Fortune & Omikuji", col: "#d898ff" },
+    { id: "postcards",   x: 5800, y: 247, icon: "📬", label: "Postcard Exchange", col: "#88e0ff" },
+    { id: "almanac",     x: 6120, y: 247, icon: "🕰️", label: "Grand Almanac", col: "#ffe088" },
+    { id: "carnival",    x: 6440, y: 247, icon: "🎪", label: "Acorn Shell Game", col: "#ff88a8" },
   ];
 
-  // 6 glowing Golden Pawprints along the promenade (daily scavenger hunt)
+  // 9 glowing Golden Pawprints along the promenade (daily scavenger hunt)
   const PAWPRINTS = [
     { id: 0, x: 290,  y: 222 },
     { id: 1, x: 620,  y: 280 },
@@ -138,6 +163,9 @@ export function enterPetRow(o) {
     { id: 3, x: 1300, y: 280 },
     { id: 4, x: 1620, y: 222 },
     { id: 5, x: 1900, y: 280 },
+    { id: 6, x: 2180, y: 222 },
+    { id: 7, x: 2480, y: 280 },
+    { id: 8, x: 2780, y: 222 },
   ];
 
   // Ambient strolling pets on the promenade
@@ -323,7 +351,13 @@ export function enterPetRow(o) {
     const { have, total } = totalProgress();
     const pct = Math.round((have / Math.max(1, total)) * 100);
     const visits = countPetRowVisits(shops, pr.visited);
+    const weeklyVisits = countPetRowVisits(shops, pr.weeklyVisited);
     const canStamp = visits >= 3 && !pr.stampDone;
+    const routeRewards = [
+      { id: "5", need: 5, mon: 300, bells: 100, xp: 75 },
+      { id: "10", need: 10, mon: 450, bells: 160, xp: 120 },
+      { id: "20", need: 20, mon: 800, bells: 300, xp: 200 },
+    ];
     const countMastered = () => plots.filter((h) => {
       const c = h.ids.filter((id) => !!x.pets?.[id]).length;
       return h.ids.length > 0 && c >= Math.ceil(h.ids.length * 0.25);
@@ -340,6 +374,14 @@ export function enterPetRow(o) {
       <div style="padding:10px 12px;border-radius:10px;background:rgba(127,224,255,.1);border:1px solid #7fe0ff44;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <div><strong>🏅 Daily Mastered-Shop Stipend (${masteredCount}/${shops.length} shops ≥25%)</strong><div class="muted" style="font-size:12px">Earn +10 mon &amp; +5 Snowbells per shop at 25%+ completion!</div></div>
         <button type="button" class="btn btn-sm${canStipend ? " btn-accent" : ""}" id="pr-stipend" ${canStipend ? "" : "disabled"}>${pr.stipendDay === today() ? "Claimed ✓" : masteredCount ? `Claim +${stipendMon} mon!` : "Reach 25% in a shop"}</button>
+      </div>
+      <div style="padding:10px 12px;border-radius:10px;background:rgba(192,146,255,.1);border:1px solid #c092ff55;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px"><div><strong>🗺️ Weekly Grand Loop (${weeklyVisits}/${shops.length} shops)</strong><div class="muted" style="font-size:12px">Explore different Pet Row shops this week and unlock three route rewards.</div></div><span class="pill">Resets Monday</span></div>
+        <div style="display:grid;gap:6px">${routeRewards.map((reward) => {
+          const claimed = reward.id === "5" ? pr.weeklyRouteClaimed : !!pr.weeklyRouteClaims[reward.id];
+          const ready = weeklyVisits >= reward.need && !claimed;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.05)"><span><strong>${reward.need}-Shop Route</strong><small class="muted" style="display:block">+${reward.mon} mon · +${reward.bells} Bells · +${reward.xp} Active XP</small></span><button type="button" class="btn btn-sm${ready ? " btn-accent" : ""}" data-loop="${reward.id}" ${ready ? "" : "disabled"}>${claimed ? "Claimed ✓" : ready ? "Claim reward" : `${Math.min(weeklyVisits, reward.need)}/${reward.need}`}</button></div>`;
+        }).join("")}</div>
       </div>
       <div style="display:grid;gap:7px;margin-bottom:14px">
         ${PASSPORT_MILESTONES.map((m) => {
@@ -366,6 +408,21 @@ export function enterPetRow(o) {
         toast?.("Stamp Rally Complete! +120 mon & +25 Snowbells!");
         openPassport();
       };
+      el.querySelectorAll("[data-loop]").forEach((loopButton) => (loopButton.onclick = () => {
+        if (!alive || loopButton.disabled || !el.contains(loopButton)) return;
+        const current = petRowState(x);
+        const reward = routeRewards.find((item) => item.id === loopButton.dataset.loop);
+        const claimed = reward?.id === "5" ? current.weeklyRouteClaimed : !!current.weeklyRouteClaims[reward?.id];
+        if (!reward || current.week !== pr.week || claimed || countPetRowVisits(shops, current.weeklyVisited) < reward.need) return openPassport();
+        if (reward.id === "5") current.weeklyRouteClaimed = 1;
+        else current.weeklyRouteClaims[reward.id] = 1;
+        s.mon = (Number(s.mon) || 0) + reward.mon;
+        x.bells = (Number(x.bells) || 0) + reward.bells;
+        const companion = awardCompanionXp(x, x.active, reward.xp);
+        save(); saveXmas(); refreshBar(); hud?.(); ping?.("done");
+        toast?.(`Grand Loop ${reward.need}-Shop reward! +${reward.mon} mon, +${reward.bells} Snowbells${companion ? ` & +${reward.xp} Active Pet XP` : ""}!`);
+        openPassport();
+      }));
       const stB = el.querySelector("#pr-stipend");
       if (stB) stB.onclick = () => {
         if (!alive || stB.disabled || !el.contains(stB)) return;
@@ -958,7 +1015,11 @@ export function enterPetRow(o) {
     });
   }
 
-  const KIOSK_OPEN = { passport: openPassport, journal: openCollectionJournal, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, parade: openParade, badges: openBadges, photo: openPhoto, gift: openGiftBox, overview: openOverview };
+  const plaza = createPlazaKiosks({
+    ensurePR, openModal, plots, catalogIds, s, toast, ping,
+    commit() { save(); saveXmas(); refreshHeader(); refreshBar(); hud?.(); ping?.("choice"); },
+  });
+  const KIOSK_OPEN = { passport: openPassport, journal: openCollectionJournal, flock: () => openFlock(""), fountain: openFountain, salon: openSalon, stage: openStage, bakery: openBakery, raffle: openRaffle, rescue: openRescue, parade: openParade, badges: openBadges, photo: openPhoto, incubator: plaza.openIncubator, expeditions: plaza.openExpeditions, trivia: plaza.openTrivia, studio: plaza.openStudio, streak: plaza.openStreak, milestones: plaza.openMilestones, jukebox: plaza.openJukebox, picnic: plaza.openPicnic, fortune: plaza.openFortune, postcards: plaza.openPostcards, almanac: plaza.openAlmanac, carnival: plaza.openCarnival, gift: openGiftBox, overview: openOverview };
 
   const habitatGroups = new Map([
     ...["kit", "bunny", "ermine", "fawn", "cub", "cat", "arcticfox", "snowleopard", "snowhare", "caribou"].map((id) => [id, "furry"]),

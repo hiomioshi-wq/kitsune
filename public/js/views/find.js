@@ -95,6 +95,73 @@ export async function render(view, _name, params) {
     for (const x of r.filter((x) => relevant(x.title)).slice(0, 3))
       add("free", row({ cover: x.cover, title: x.title, sub: x.creator, source: `DPLA · ${x.provider}`, actions: out(x.link, "Open") }));
   }));
+  tasks.push(settle([], async () => {
+    const r = await fetch(`https://api.openalex.org/works?search=${encodeURIComponent(q)}&filter=is_oa:true&per-page=4`, { signal: AbortSignal.timeout(12_000) });
+    if (!r.ok) return;
+    const d = await r.json();
+    for (const w of (d.results || []).filter((w) => relevant(w.title)).slice(0, 3)) {
+      const pdf = w.open_access?.oa_url || w.best_oa_location?.pdf_url || w.doi || w.id;
+      const author = (w.authorships || [])[0]?.author?.display_name || "";
+      add("free", row({ cover: null, title: w.title, sub: [author, w.publication_year].filter(Boolean).join(", "), source: "OpenAlex (Open Access)", actions: out(pdf, "Read open access") }));
+    }
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("feed?as=json&url=" + encodeURIComponent("https://open.umn.edu/opentextbooks/textbooks.json?q=" + encodeURIComponent(q)));
+    for (const b of (d?.data || []).filter((b) => relevant(b.title)).slice(0, 2)) {
+      const link = (b.formats || []).find((f) => f.url && !f.price?.cents)?.url || b.url;
+      add("free", row({ cover: null, title: b.title, sub: b.copyright_year || "Open textbook", source: "Open Textbook Library", actions: out(link, "Read free") }));
+    }
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("doab?q=" + encodeURIComponent(q));
+    for (const b of (d.results || []).filter((b) => relevant(b.title + " " + b.authors.join(" "))).slice(0, 3)) {
+      const dl = b.downloads[0]?.url || b.handle;
+      if (dl) add("free", row({ cover: null, title: b.title, sub: [b.authors[0], b.year].filter(Boolean).join(", "), source: "DOAB (Open Access)", actions: out(dl, b.downloads[0]?.format || "Read free") }));
+    }
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("arxiv?q=" + encodeURIComponent(q));
+    for (const p of (d.results || []).filter((p) => relevant(p.title + " " + p.authors.join(" "))).slice(0, 3))
+      add("free", row({ cover: null, title: p.title, sub: [p.authors[0], p.published.slice(0, 4)].filter(Boolean).join(", "), source: "arXiv Preprint", actions: out(p.html, "Read HTML") + out(p.pdf, "PDF") }));
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("europepmc?q=" + encodeURIComponent(q));
+    for (const r of (d.results || []).filter((r) => relevant(r.title)).slice(0, 2))
+      if (r.fullTextUrl) add("free", row({ cover: null, title: r.title, sub: [r.authors[0], r.year].filter(Boolean).join(", "), source: "Europe PMC", actions: out(r.fullTextUrl, "Read full text") + (r.pdfUrl ? out(r.pdfUrl, "PDF") : "") }));
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("newspapers?q=" + encodeURIComponent(q));
+    for (const n of (d.results || []).slice(0, 2))
+      add("free", row({ cover: n.thumb, title: n.title, sub: [n.date, n.city, n.state].filter(Boolean).join(" · "), source: "Chronicling America", actions: (n.pdf ? out(n.pdf, "PDF") : "") + (n.url ? out(n.url, "LOC page") : "") }));
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("hal?q=" + encodeURIComponent(q));
+    for (const h of (d.results || []).filter((h) => relevant(h.title)).slice(0, 2))
+      if (h.pdfUrl || h.url) add("free", row({ cover: null, title: h.title, sub: [h.authors[0], h.year].filter(Boolean).join(", "), source: "HAL Open Archive", actions: (h.pdfUrl ? out(h.pdfUrl, "PDF") : "") + (h.url ? out(h.url, "HAL record") : "") }));
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("bookshelf?q=" + encodeURIComponent(q));
+    for (const b of (d.results || []).filter((b) => relevant(b.title)).slice(0, 2))
+      add("free", row({ cover: null, title: b.title, sub: [b.authors[0], b.year].filter(Boolean).join(", "), source: "NCBI Bookshelf", actions: out(b.url, "Read free") }));
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("plos?q=" + encodeURIComponent(q));
+    for (const p of (d.results || []).filter((p) => relevant(p.title)).slice(0, 2))
+      if (p.url) add("free", row({ cover: null, title: p.title, sub: [p.authors[0], p.journal, p.year].filter(Boolean).join(", "), source: "PLOS Open Science", actions: out(p.url, "Read article") + (p.pdfUrl ? out(p.pdfUrl, "PDF") : "") }));
+  }));
+  tasks.push(settle([], async () => {
+    const d = await api("semanticscholar?q=" + encodeURIComponent(q));
+    for (const p of (d.results || []).filter((p) => relevant(p.title)).slice(0, 2))
+      if (p.pdfUrl || p.url) add("free", row({ cover: null, title: p.title, sub: [p.authors[0], p.year].filter(Boolean).join(", "), source: "Semantic Scholar", actions: (p.pdfUrl ? out(p.pdfUrl, "PDF") : "") + (p.url ? out(p.url, "Paper") : "") }));
+  }));
+  tasks.push(settle([], async () => {
+    const p = new URLSearchParams({ action: "query", list: "search", srsearch: q, srlimit: "2", format: "json", origin: "*" });
+    const r = await fetch("https://en.wikipedia.org/w/api.php?" + p, { signal: AbortSignal.timeout(8_000) });
+    if (!r.ok) return;
+    const d = await r.json();
+    for (const x of (d.query?.search || []).slice(0, 2))
+      add("free", row({ cover: null, title: x.title, sub: "Encyclopedia article", source: "Wikipedia Reader", actions: out("#books/wikipedia/" + encodeURIComponent(x.title), "Read in Kitsune", true) }));
+  }));
   // Listen
   tasks.push(settle(["listen"], async () => {
     const d = await api("audio?q=" + encodeURIComponent(q));

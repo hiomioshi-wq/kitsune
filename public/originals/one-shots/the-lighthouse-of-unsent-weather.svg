@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img">
+  <title>The Lighthouse of Unsent Weather</title>
+  <rect width="360" height="520" fill="#131e28"/>
+  <path d="M0 296 Q70 264 134 282 T262 276 Q315 268 360 294 V520 H0 Z" fill="#1e2e3b"/>
+  <rect x="18" y="18" width="324" height="484" rx="4" fill="none" stroke="#9ec5d6" opacity=".55"/>
+  <rect x="24" y="24" width="312" height="472" rx="2" fill="none" stroke="#e2be78" stroke-width="0.6" opacity=".32"/>
+  <!-- Soft lantern glow halo -->
+  <circle cx="180" cy="176" r="98" fill="#9ec5d6" opacity=".09"/>
+  <circle cx="180" cy="144" r="46" fill="#e2be78" opacity=".1"/>
+  <!-- Lighthouse beams -->
+  <polygon points="180,126 56,88 56,144" fill="#e2be78" opacity=".11"/>
+  <polygon points="180,126 304,88 304,144" fill="#e2be78" opacity=".11"/>
+  <!-- Bespoke vector art: Lighthouse + Blown-Glass Storm Sphere -->
+  <g fill="none" stroke="#9ec5d6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lighthouse Tower -->
+    <path d="M161 274 L167 148 H193 L199 274 Z" stroke-width="2.4"/>
+    <!-- Gallery & Lantern Room -->
+    <line x1="158" y1="148" x2="202" y2="148" stroke="#e2be78" stroke-width="2.5"/>
+    <rect x="169" y="116" width="22" height="32" stroke="#e2be78" stroke-width="2"/>
+    <path d="M166 116 L180 96 L194 116 Z" stroke="#e2be78" stroke-width="2.2"/>
+    <line x1="180" y1="86" x2="180" y2="96" stroke="#e2be78" stroke-width="2"/>
+    <!-- Brass Barometer Ring framing a Blown-Glass Storm Sphere -->
+    <circle cx="180" cy="206" r="44" fill="#131e28" stroke="#e2be78" stroke-width="2.4"/>
+    <circle cx="180" cy="206" r="37" stroke="#9ec5d6" stroke-width="1.3" opacity=".8"/>
+    <!-- Miniature storm cloud & lightning inside sphere -->
+    <path d="M158 202 Q158 190 170 190 Q176 182 187 186 Q198 186 200 197 Q204 202 197 206 H162 Q156 206 158 202 Z" stroke="#fff2e3" stroke-width="1.8"/>
+    <path d="M181 206 L175 218 L183 218 L177 231" stroke="#e2be78" stroke-width="2.2"/>
+    <!-- Rain streaks inside sphere -->
+    <line x1="166" y1="212" x2="162" y2="222" stroke-width="1.4" opacity=".75"/>
+    <line x1="192" y1="212" x2="188" y2="222" stroke-width="1.4" opacity=".75"/>
+    <!-- Small corked bottle neck at top of sphere -->
+    <rect x="174" y="155" width="12" height="8" rx="1.5" fill="#e2be78" stroke="none" opacity=".9"/>
+    <!-- Subtle chalk cliff waves -->
+    <path d="M98 274 Q140 264 180 274 T262 274" stroke-width="1.6" opacity=".55"/>
+  </g>
+  <g fill="#fff2e3" text-anchor="middle" font-family="Georgia, serif" font-size="27">
+    <text x="180" y="330">The Lighthouse</text>
+    <text x="180" y="364">of Unsent</text>
+    <text x="180" y="398">Weather</text>
+  </g>
+  <text x="180" y="445" text-anchor="middle" fill="#9ec5d6" font-family="sans-serif" font-size="14">Kitsune Originals</text>
+  <text x="180" y="468" text-anchor="middle" fill="#fff2e3" font-family="sans-serif" letter-spacing="2" font-size="10">KITSUNE ORIGINALS</text>
+</svg>

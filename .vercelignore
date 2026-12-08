@@ -2,5 +2,7 @@ library
 data
 server.js
 .claude
+generated_images
+kitsune
 *.cbz
 *.zip

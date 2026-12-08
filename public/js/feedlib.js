@@ -23,7 +23,7 @@ export const getNotes = async () => (await kvGet("feedNotes", {})) || {};
 export const setNotes = (n) => kvSet("feedNotes", n);
 export const getMediaPos = async () => (await kvGet("feedMediaPos", {})) || {};
 export const setMediaPos = (m) => kvSet("feedMediaPos", m);
-export const getReaderPrefs = async () => ({ font: "serif", size: 17, width: "medium", lineHeight: 1.7, density: "comfortable", sort: "newest", theme: "auto", hideEmptyFeeds: false, refreshMinutes: 30, markOnOpen: true, markOnScroll: false, ...((await kvGet("feedReaderPrefs", {})) || {}) });
+export const getReaderPrefs = async () => ({ font: "serif", size: 17, width: "medium", lineHeight: 1.7, density: "comfortable", sort: "newest", sidebarSort: "alpha", theme: "auto", hideEmptyFeeds: false, hideImages: false, refreshMinutes: 30, markOnOpen: true, markOnScroll: false, ...((await kvGet("feedReaderPrefs", {})) || {}) });
 export const setReaderPrefs = (p) => kvSet("feedReaderPrefs", p);
 
 // ---------- reading a feed ----------
@@ -150,7 +150,9 @@ export function htmlToMarkdown(html, title = "", url = "") {
 // ---------- subscribing ----------
 export async function subscribe(input, folder = "") {
   const subs = await getSubs(), f = await discover(input);
-  if (subs.some((s) => s.url === f.url)) return { sub: subs.find((s) => s.url === f.url), items: f.items, existed: true };
+  const norm = (u) => String(u || "").replace(/\/+$/, "");
+  const dup = subs.find((s) => norm(s.url) === norm(f.url));
+  if (dup) return { sub: dup, items: f.items, existed: true };
   const sub = { id: "f" + hash(f.url), url: f.url, title: f.title || new URL(f.url).hostname.replace(/^www\./, ""), site: f.site, folder, added: Date.now(), ...(f.author && { author: f.author }), ...(f.category && { category: f.category }), ...(f.description && { description: f.description }), ...(f.icon && { icon: f.icon }) };
   subs.push(sub); await setSubs(subs);
   const items = await getItems(); items[sub.id] = f.items; await setItems(items);

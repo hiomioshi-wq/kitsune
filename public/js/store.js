@@ -7,10 +7,19 @@ import { dbName } from "./profiles.js";
 
 const DB_NAME = dbName();
 let dbp;
+let useMemDb = false;
+const memDb = { items: new Map(), kv: new Map() };
+function isStorageBlockedError(err) {
+  return !err || err.name === "SecurityError" || err.name === "InvalidStateError" || /access is denied|security|indexeddb/i.test(err.message || "");
+}
 function db() {
+  if (useMemDb) return Promise.reject(new Error("MEM_DB"));
   if (dbp) return dbp;
   const opening = new Promise((res, rej) => {
-    const r = indexedDB.open(DB_NAME, 1);
+    if (typeof indexedDB === "undefined") { useMemDb = true; return rej(new Error("MEM_DB")); }
+    let r;
+    try { r = indexedDB.open(DB_NAME, 1); }
+    catch (err) { useMemDb = true; return rej(err); }
     let blocked = false;
     r.onupgradeneeded = () => {
       r.result.createObjectStore("items", { keyPath: "id" });
@@ -27,7 +36,10 @@ function db() {
       connection.onclose = release;
       res(connection);
     };
-    r.onerror = () => rej(r.error);
+    r.onerror = () => {
+      if (isStorageBlockedError(r.error)) useMemDb = true;
+      rej(r.error);
+    };
     r.onblocked = () => {
       blocked = true;
       rej(new Error("Close other Kitsune tabs and try again."));
@@ -38,7 +50,15 @@ function db() {
   return opening;
 }
 async function tx(store, mode, fn) {
-  const d = await db();
+  let d;
+  try { d = await db(); }
+  catch (err) {
+    if (useMemDb || isStorageBlockedError(err)) {
+      useMemDb = true;
+      return null;
+    }
+    throw err;
+  }
   return new Promise((res, rej) => {
     const t = d.transaction(store, mode);
     let req;
@@ -55,12 +75,26 @@ async function tx(store, mode, fn) {
   });
 }
 export const idb = {
-  all: (s) => tx(s, "readonly", (o) => o.getAll()),
-  get: (s, k) => tx(s, "readonly", (o) => o.get(k)),
-  put: (s, v) => tx(s, "readwrite", (o) => o.put(v)),
-  del: (s, k) => tx(s, "readwrite", (o) => o.delete(k)),
-  clear: (s) => tx(s, "readwrite", (o) => o.clear()),
+  all: async (s) => useMemDb ? [...memDb[s].values()] : ((await tx(s, "readonly", (o) => o.getAll())) ?? [...memDb[s].values()]),
+  get: async (s, k) => useMemDb ? memDb[s].get(k) : (await tx(s, "readonly", (o) => o.get(k))),
+  put: async (s, v) => {
+    if (useMemDb) { memDb[s].set(v[s === "items" ? "id" : "k"], v); return v; }
+    const res = await tx(s, "readwrite", (o) => o.put(v));
+    if (useMemDb) memDb[s].set(v[s === "items" ? "id" : "k"], v);
+    return res;
+  },
+  del: async (s, k) => {
+    if (useMemDb) { memDb[s].delete(k); return; }
+    await tx(s, "readwrite", (o) => o.delete(k));
+    if (useMemDb) memDb[s].delete(k);
+  },
+  clear: async (s) => {
+    if (useMemDb) { memDb[s].clear(); return; }
+    await tx(s, "readwrite", (o) => o.clear());
+    if (useMemDb) memDb[s].clear();
+  },
 };
+export const isEphemeralStorage = () => useMemDb;
 
 // ---------- key/value with in-memory mirror ----------
 const kvCache = new Map(), missingKv = Symbol("missing kv record");
@@ -163,17 +197,20 @@ export function loadDyslexicFont() {
 export function applyTheme() {
   const root = document.documentElement;
   applyA11y();
-  import("./wallpapers.js").then((W) => W.applyWallpaper(settings)).catch(() => {});
+  if (settings.wallpaper || settings.wallpaperRotation || document.documentElement.style.getPropertyValue("--user-wallpaper")) {
+    import("./wallpapers.js").then((W) => { W.applyWallpaper(settings); W.configureWallpaperRotation(settings, (next) => { saveSettings(); W.applyWallpaper(next); }); }).catch(() => {});
+  }
   if (settings.wallpaper || (settings.uiSound && settings.uiSound !== "off") || settings.sfxOn || document.getElementById("kt-decor")) import("./decor.js").then((D) => { D.applyDecor(settings); D.applySounds(settings); }).catch(() => {});
+  const needCursor = (settings.cursor && settings.cursor !== "default") || (settings.cursorAuto && settings.cursorAuto !== "off") || document.getElementById("kt-cursor");
   // Custom and preset themes from the Theme studio ("preset:washi", "custom:<id>")
   if (/^(preset|custom):/.test(settings.theme)) {
-    import("./themes.js").then((T) => { T.applyCustomTheme(settings.theme); T.applyCursorFrom(settings, ls.get("customCursorUrl", "")); });
+    import("./themes.js").then((T) => { T.applyCustomTheme(settings.theme); if (needCursor) T.applyCursorFrom(settings, ls.get("customCursorUrl", "")); });
     ls.set("theme", [settings.theme, settings.accent]);
     return;
   }
   document.getElementById("kt-theme")?.remove();
   ls.set("themeCss", "");
-  import("./themes.js").then((T) => { T.applyCursorFrom(settings, ls.get("customCursorUrl", "")); });
+  if (needCursor) import("./themes.js").then((T) => { T.applyCursorFrom(settings, ls.get("customCursorUrl", "")); });
   const night = nightNow();
   if (night != null) root.setAttribute("data-theme", night ? "dark" : "light");
   else if (settings.theme === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", settings.theme);
@@ -548,11 +585,29 @@ export async function makeCoverBlob(src) {
 }
 
 // ---------- progress, bookmarks, highlights ----------
-export async function getProgress(id) { return (await kvGet("progress", {}))[id] || null; }
-export async function allProgress() { return kvGet("progress", {}); }
+function cleanProgressMap(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const clean = {};
+  for (const [id, value] of Object.entries(raw)) {
+    if (!id || !value || typeof value !== "object" || Array.isArray(value)) continue;
+    const { total, pos } = value;
+    if (!Number.isSafeInteger(total) || total < 1 || total > 10_000_000 || !Number.isSafeInteger(pos)) continue;
+    clean[id] = { ...value, pos: Math.max(0, Math.min(total - 1, pos)) };
+    if (!Number.isFinite(clean[id].updated) || clean[id].updated < 0) delete clean[id].updated;
+    if (Array.isArray(value.done)) clean[id].done = [...new Set(value.done.filter((n) => Number.isSafeInteger(n) && n >= 0 && n < total))];
+    else if (value.done !== undefined) delete clean[id].done;
+  }
+  return clean;
+}
+export async function getProgress(id) { return (await allProgress())[id] || null; }
+export async function allProgress() {
+  const raw = await kvGet("progress", {}), clean = cleanProgressMap(raw);
+  if (JSON.stringify(raw) !== JSON.stringify(clean)) kvSet("progress", clean);
+  return clean;
+}
 function readProgressMap(progress) {
   const latest = kvCache.get("progress");
-  return latest && latest !== missingKv ? latest : progress;
+  return cleanProgressMap(latest && latest !== missingKv ? latest : progress);
 }
 export async function setProgress(id, data, { finishedChapter = null } = {}) {
   if (settings.incognito) return; // incognito: nothing is recorded

@@ -34,5 +34,37 @@ export function bookFacts(item, blocks) {
   const f = {}; for (const w of words) { const k = w.toLowerCase(); if (k.length > 2 && !STOP.has(k)) f[k] = (f[k] || 0) + 1; } const top = Object.entries(f).sort((a, b) => b[1] - a[1]).slice(0, 14), uniq = new Set(words.map((w) => w.toLowerCase())).size;
   const names = {}; for (const m of text.matchAll(/[a-z,;] ([A-Z][a-z]{2,})/g)) names[m[1]] = (names[m[1]] || 0) + 1; const who = Object.entries(names).filter(([k]) => !STOP.has(k.toLowerCase())).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const mins = words.length / 230, stat = (k, v) => `<div style="border:1px solid rgba(127,127,160,.3);border-radius:10px;padding:10px"><div class="muted" style="font-size:12px">${k}</div><b style="font-size:18px">${v}</b></div>`;
-  modal({ title: "About this book", body: `<p class="muted" style="margin-top:0">${esc(item.title)}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${stat("Words", words.length.toLocaleString())}${stat("Reading time", mins < 60 ? Math.round(mins) + " min" : (mins / 60).toFixed(1) + " hours")}${stat("Different words", uniq.toLocaleString())}${stat("Words per sentence", wps.toFixed(1))}${stat("Reading level", "Grade " + Math.round(grade))}${stat("Read aloud", (words.length / 155 / 60).toFixed(1) + " hours")}</div>${who.length ? `<h3 class="h3" style="margin-top:14px">Most-mentioned names</h3><p>${who.map(([k, n]) => `${esc(k)} <small class="muted">${n}</small>`).join(" · ")}</p>` : ""}<h3 class="h3" style="margin-top:14px">Favourite words</h3><p>${top.map(([k, n]) => `${esc(k)} <small class="muted">${n}</small>`).join(" · ")}</p>` });
+  const pctNow = Math.max(0, Math.min(100, Math.round((+($("#b-scrub")?.value || 0)) / 10)));
+  const remWords = Math.round(words.length * (1 - pctNow / 100));
+  const fmtMins = (m) => (m < 60 ? `${Math.max(1, Math.round(m))} min` : `${(m / 60).toFixed(1)} hours`);
+  const m = modal({
+    title: "About this book",
+    body: `<p class="muted" style="margin-top:0">${esc(item.title)}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${stat("Words", words.length.toLocaleString())}${stat("Reading time", fmtMins(mins))}${stat("Different words", uniq.toLocaleString())}${stat("Words per sentence", wps.toFixed(1))}${stat("Reading level", "Grade " + Math.round(grade))}${stat("Read aloud", (words.length / 155 / 60).toFixed(1) + " hours")}</div>
+      <div style="margin-top:14px;padding:12px;border:1px solid rgba(127,127,160,.3);border-radius:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <strong>Pace &amp; finish estimator</strong>
+          <span class="muted" id="bf-rem" style="font-size:13px">${pctNow}% read · ${fmtMins(remWords / 230)} left @ 230 WPM</span>
+        </div>
+        <div class="chips" id="bf-wpm" style="margin-top:8px">${[150, 230, 320, 450].map((w) => `<button class="chip" type="button" data-wpm="${w}" aria-pressed="${w === 230}">${w} WPM</button>`).join("")}</div>
+      </div>
+      ${who.length ? `<h3 class="h3" style="margin-top:14px">Most-mentioned names</h3><p>${who.map(([k, n]) => `${esc(k)} <small class="muted">${n}</small>`).join(" · ")}</p>` : ""}
+      <h3 class="h3" style="margin-top:14px">Favourite words</h3><p>${top.map(([k, n]) => `${esc(k)} <small class="muted">${n}</small>`).join(" · ")}</p>`,
+    actions: `<button class="btn" type="button" id="bf-md">Export summary (.md)</button><button class="btn btn-accent" type="button" data-close>Close</button>`,
+  });
+  $("#bf-wpm", m.root).onclick = (e) => {
+    const b = e.target.closest("[data-wpm]"); if (!b) return;
+    const wpm = Number(b.dataset.wpm) || 230;
+    [...b.parentNode.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("#bf-rem", m.root).textContent = `${pctNow}% read · ${fmtMins(remWords / wpm)} left @ ${wpm} WPM`;
+  };
+  $("#bf-md", m.root).onclick = () => {
+    const md = `# ${item.title || "Untitled"}\n${item.author ? `by ${item.author}\n` : ""}\n- Words: ${words.length.toLocaleString()}\n- Unique words: ${uniq.toLocaleString()}\n- Reading level: Grade ${Math.round(grade)}\n- Progress: ${pctNow}%\n\n## Top Names\n${who.map(([k, n]) => `- ${k} (${n})`).join("\n") || "- None detected"}\n\n## Top Words\n${top.map(([k, n]) => `- ${k} (${n})`).join("\n")}\n`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+    a.download = `${String(item.title || "book").replace(/[^\w\s-]/g, "").trim().slice(0, 40)}-summary.md`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("Exported book summary.");
+  };
 }

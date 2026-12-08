@@ -1,19 +1,12 @@
 // Kitsune offline support. The app shell is cached on install; pages and
 // API answers you've already opened keep working without a connection.
-const VERSION = "kitsune-v71";
+const VERSION = "kitsune-v72";
 const SHELL = [
-  ...["kitsu-delivers-2", "moon-repair", "lost-frequency"].flatMap((slug) => Array.from({ length: 8 }, (_, i) => `/originals/${slug}/${String(i).padStart(3, "0")}.svg`)),
   "/", "/index.html", "/css/app.css", "/css/premium.css", "/css/novels.css", "/icon.svg", "/manifest.webmanifest",
-  "/js/main.js", "/js/util.js", "/js/store.js", "/js/palette.js", "/js/epub.js", "/js/importers.js", "/js/gutendex.js", "/js/lookup.js", "/js/focus.js", "/js/wikisource.js", "/js/profiles.js", "/js/welcome.js", "/js/themes.js", "/js/views/studio.js", "/js/views/sources.js", "/js/services.js", "/js/views/find.js", "/js/views/accounts.js", "/js/views/create.js", "/js/views/panels.js", "/js/views/wiki.js", "/js/views/search.js", "/js/views/own.js", "/js/originals.js",
-  ...Array.from({ length: 9 }, (_, i) => `/originals/kitsu-delivers-1/${String(i).padStart(3, "0")}.svg`),
-  "/originals/the-lantern-courier.txt", "/originals/the-library-under-the-lake.txt", "/originals/nine-umbrellas.txt", "/originals/page-zero.txt", "/originals/the-color-thief-of-oz.txt", "/originals/madison-of-oz.txt", "/originals/the-cephalotus-of-oz.txt", "/originals/the-hiccup-of-oz.txt", "/originals/covers/the-hiccup-of-oz.svg", "/originals/covers/the-cephalotus-of-oz.svg", "/originals/covers/madison-of-oz.svg", "/originals/covers/the-color-thief-of-oz.svg",
-  "/originals/covers/the-lantern-courier.svg", "/originals/covers/the-library-under-the-lake.svg", "/originals/covers/nine-umbrellas.svg", "/originals/covers/page-zero.svg", "/js/mediawiki.js",
-  "/js/views/novels.js", "/js/novels/engine.js", "/js/novels/originals.js", "/js/novels/player.js",
-  "/js/views/blackwood.js", "/js/blackwood/cases.js", "/js/blackwood/campaign.js",
-  "/js/views/common.js", "/js/views/home.js", "/js/views/library.js", "/js/views/discover.js", "/js/views/books.js",
-  "/js/views/link.js", "/js/views/stats.js", "/js/views/settings.js", "/js/views/notebook.js", "/js/views/list.js",
-  "/js/readers/manga.js", "/js/readers/book.js", "/js/ambience.js", "/js/nowpill.js", "/js/views/coverflow.js", "/js/wrapped.js", "/js/den.js", "/js/views/den.js", "/js/views/atlas.js", "/js/sync.js", "/js/trackers.js", "/js/privacy.js", "/js/fulltext.js", "/js/reminders.js", "/js/xray.js", "/js/recall.js", "/js/readers/audio.js",
-  "/sample/000.svg", "/sample/001.svg", "/sample/002.svg", "/sample/003.svg",
+  // Keep the initial offline path available. Route modules and images are cached
+  // on demand as the reader opens them instead of being downloaded on every install.
+  "/js/main.js", "/js/util.js", "/js/store.js", "/js/palette.js", "/js/nowpill.js", "/js/profiles.js", "/js/themes.js", "/js/privacy.js", "/js/readers/audio.js",
+  "/js/views/home.js", "/js/views/common.js", "/js/views/coverflow.js",
 ];
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com)\//;
 

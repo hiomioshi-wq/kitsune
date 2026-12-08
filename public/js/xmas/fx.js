@@ -4,12 +4,21 @@ import { esc, toast } from "../util.js";
 import { lib, getItem, allProgress, progressPct, kvGet } from "../store.js";
 import { isKids } from "../profiles.js";
 import { loadXmas, xs, isSeason, daysToXmas, onXmas, save, earn, startEarning, activePet, petLevel, petStage, petBonus, pat, todaysQuests, giftReady, adventReady } from "./core.js";
-import { petUrl, bellIcon, giftSvg } from "./art.js";
-import { SIGNATURE_BEHAVIOURS as REPTILE_BEHAVIOURS } from "./reptiledata.js";
-import { BIRD_BEHAVIOURS } from "./birddata.js";
-import { HOUSE_BEHAVIOURS } from "./houses/index.js";
 
-const SIGNATURE_BEHAVIOURS = { ...REPTILE_BEHAVIOURS, ...BIRD_BEHAVIOURS, ...HOUSE_BEHAVIOURS };
+const bellIcon = (s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M12 3a2 2 0 0 1 2 2c3 .9 5 3.6 5 7v3l2 3H3l2 -3v-3c0-3.400 2-6.100 5-7a2 2 0 0 1 2-2Z" fill="#ffc93c" stroke="#a8761a" stroke-width="1.4"/><path d="M9.500 19a2.600 2.600 0 0 0 5 0Z" fill="#c9862e"/><path d="M8 10c.4-1.400 1.300-2.300 2.500-2.800" stroke="#fff" stroke-width="1.500" fill="none" stroke-linecap="round"/></svg>`;
+const giftSvg = (a = "#e0343e", b = "#ffd27a") => `<svg viewBox="0 0 40 40"><rect x="5" y="15" width="30" height="22" rx="2" fill="${a}"/><rect x="3" y="10" width="34" height="8" rx="2" fill="${a}" stroke="#0002"/><rect x="17" y="10" width="6" height="27" fill="${b}"/><path d="M20 10C14 2 6 4 9 9C11 12 17 11 20 10C23 11 29 12 31 9C34 4 26 2 20 10Z" fill="${b}"/></svg>`;
+
+let sigBehavioursPromise = null;
+function getSignatureBehaviours() {
+  return (sigBehavioursPromise ||= Promise.all([
+    import("./reptiledata.js"),
+    import("./birddata.js"),
+    import("./houses/index.js"),
+  ]).then(([r, b, h]) => ({ ...r.SIGNATURE_BEHAVIOURS, ...b.BIRD_BEHAVIOURS, ...h.HOUSE_BEHAVIOURS })));
+}
+
+let artPromise = null;
+const getArt = () => (artPromise ||= import("./art.js"));
 const calm = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const reading = () => !document.getElementById("reader")?.hidden || !document.getElementById("book")?.hidden;
 const route = () => location.hash.slice(1).split("/")[0] || "home";
@@ -17,11 +26,46 @@ const active = () => isSeason() && xs()?.opts.on;
 
 let snow = null;
 function startSnow() {
-  if (snow || calm()) return; const c = document.createElement("canvas"); c.id = "xm-snow"; c.setAttribute("aria-hidden", "true"); document.body.append(c); const g = c.getContext("2d"); let W = 0, H = 0, raf = 0, last = 0;
-  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; size(); addEventListener("resize", size);
+  if (snow || calm()) return;
+  const c = document.createElement("canvas"); c.id = "xm-snow"; c.setAttribute("aria-hidden", "true"); document.body.append(c);
+  const g = c.getContext("2d");
+  let W = 0, H = 0, raf = 0, last = 0, alive = true;
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  size(); addEventListener("resize", size);
   const flakes = Array.from({ length: Math.min(80, Math.round(innerWidth / 16)) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .8 + Math.random() * 2.4, v: 18 + Math.random() * 34, p: Math.random() * 6.28 }));
-  const tick = (t) => { raf = requestAnimationFrame(tick); if (t - last < 33) return; const dt = Math.min(.1, (t - last) / 1000); last = t; const hide = document.hidden || reading() || ["world", "vn"].includes(route()); c.style.display = hide ? "none" : ""; if (hide) return; g.clearRect(0, 0, W, H); g.fillStyle = document.documentElement.getAttribute("data-theme") === "light" ? "rgba(150,185,225,.7)" : "rgba(255,255,255,.72)"; for (const f of flakes) { f.y += f.v * dt; f.x += Math.sin(t / 1400 + f.p) * .35; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } g.beginPath(); g.arc(f.x, f.y, f.r, 0, 7); g.fill(); } };
-  raf = requestAnimationFrame(tick); snow = () => { cancelAnimationFrame(raf); removeEventListener("resize", size); c.remove(); snow = null; };
+  const shouldPause = () => document.hidden || reading() || ["world", "vn"].includes(route());
+  const tick = (t) => {
+    raf = 0;
+    if (!alive) return;
+    if (shouldPause()) { c.style.display = "none"; return; }
+    c.style.display = "";
+    raf = requestAnimationFrame(tick);
+    if (t - last < 50) return;
+    const dt = Math.min(.1, (t - last) / 1000); last = t;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = document.documentElement.getAttribute("data-theme") === "light" ? "rgba(150,185,225,.7)" : "rgba(255,255,255,.72)";
+    for (const f of flakes) {
+      f.y += f.v * dt; f.x += Math.sin(t / 1400 + f.p) * .35;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 7); g.fill();
+    }
+  };
+  const wake = () => {
+    if (!alive || raf) return;
+    if (shouldPause()) { c.style.display = "none"; return; }
+    c.style.display = "";
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  document.addEventListener("visibilitychange", wake);
+  addEventListener("hashchange", wake);
+  wake();
+  snow = () => {
+    alive = false; cancelAnimationFrame(raf); raf = 0;
+    document.removeEventListener("visibilitychange", wake);
+    removeEventListener("hashchange", wake);
+    removeEventListener("resize", size); c.remove(); snow = null;
+  };
 }
 
 function chip() {
@@ -31,22 +75,63 @@ function chip() {
 }
 
 // ---------- the pet, who wanders along the bottom of the screen ----------
-let petEl = null, petRaf = 0, petKey = "", P = { x: 90, to: 200, dir: 1, wait: 0 };
-function petSync() {
-  const p = activePet(), s = xs(), on = p && s.opts.pet; if (!on) { petEl?.remove(); petEl = null; cancelAnimationFrame(petRaf); petRaf = 0; return; }
+let petEl = null, petRaf = 0, petKey = "", petLastTx = "", P = { x: 90, to: 200, dir: 1, wait: 0 }, petVisBound = false;
+function petHide() { return document.hidden || (reading() && !xs()?.opts.readers) || route() === "world" || route() === "vn"; }
+function startPetLoop() {
+  if (petRaf || !petEl || petHide()) return;
+  let last = performance.now(), lastDraw = 0;
+  const walk = (t) => {
+    petRaf = 0;
+    if (!petEl) return;
+    if (petHide()) { petEl.style.display = "none"; return; }
+    petEl.style.display = "";
+    petRaf = requestAnimationFrame(walk);
+    if (t - lastDraw < 33) return;
+    lastDraw = t;
+    const dt = Math.min(.1, (t - last) / 1000); last = t;
+    const max = innerWidth - 90;
+    if (!calm()) {
+      if (P.wait > 0) P.wait -= dt;
+      else {
+        const d = P.to - P.x;
+        if (Math.abs(d) < 3) { P.wait = 2 + Math.random() * 7; P.to = 24 + Math.random() * (max - 24); }
+        else { P.dir = Math.sign(d); P.x += P.dir * 34 * dt; }
+      }
+    }
+    P.x = Math.max(10, Math.min(max, P.x));
+    const bob = !calm() && P.wait <= 0 ? Math.abs(Math.sin(t / 130)) * 4 : 0;
+    const tx = `translate(${Math.round(P.x)}px,${-bob.toFixed(1)}px) scaleX(${P.dir < 0 ? -1 : 1})`;
+    if (tx !== petLastTx) { petLastTx = tx; petEl.style.transform = tx; }
+  };
+  petRaf = requestAnimationFrame(walk);
+}
+async function petSync() {
+  const p = activePet(), s = xs(), on = p && s.opts.pet;
+  if (!on) { petEl?.remove(); petEl = null; cancelAnimationFrame(petRaf); petRaf = 0; petLastTx = ""; return; }
   if (!petEl) { petEl = document.createElement("div"); petEl.id = "xm-pet"; petEl.setAttribute("aria-hidden", "true"); petEl.innerHTML = `<img alt=""><span></span>`; document.body.append(petEl); petKey = ""; }
-  const stage = petStage(petLevel(p).level), mood = p.hunger < 28 ? "sad" : p.joy > 88 ? "love" : "happy", k = `${p.sp}:${stage}:${mood}:${p.variant || 0}`; if (k !== petKey) { petKey = k; petEl.querySelector("img").src = petUrl(p.sp, stage, mood, "", p.variant); }
-  if (!petRaf) { let last = performance.now(); const walk = (t) => { petRaf = requestAnimationFrame(walk); const dt = Math.min(.1, (t - last) / 1000); last = t; const hide = (reading() && !xs().opts.readers) || route() === "world" || route() === "vn"; petEl.style.display = hide ? "none" : ""; if (hide) return; const max = innerWidth - 90; if (!calm()) { if (P.wait > 0) P.wait -= dt; else { const d = P.to - P.x; if (Math.abs(d) < 3) { P.wait = 2 + Math.random() * 7; P.to = 24 + Math.random() * (max - 24); } else { P.dir = Math.sign(d); P.x += P.dir * 34 * dt; } } } P.x = Math.max(10, Math.min(max, P.x)); const bob = !calm() && P.wait <= 0 ? Math.abs(Math.sin(t / 130)) * 4 : 0; petEl.style.transform = `translate(${Math.round(P.x)}px,${-bob}px) scaleX(${P.dir < 0 ? -1 : 1})`; }; petRaf = requestAnimationFrame(walk); }
+  const stage = petStage(petLevel(p).level), mood = p.hunger < 28 ? "sad" : p.joy > 88 ? "love" : "happy", k = `${p.sp}:${stage}:${mood}:${p.variant || 0}`;
+  if (k !== petKey) {
+    petKey = k;
+    const { petUrl } = await getArt();
+    if (petEl && petKey === k) petEl.querySelector("img").src = petUrl(p.sp, stage, mood, "", p.variant);
+  }
+  if (!petVisBound) {
+    petVisBound = true;
+    document.addEventListener("visibilitychange", startPetLoop);
+    addEventListener("hashchange", startPetLoop);
+  }
+  startPetLoop();
 }
 // The pet never sits on top of a button: a click only counts as a pat when nothing else was clicked.
 let sigTimer = 0;
-function onDocClick(e) {
+async function onDocClick(e) {
   if (!petEl || petEl.style.display === "none" || e.target.closest?.("a,button,input,select,textarea,label,[role=button],.card")) return;
   const r = petEl.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
   const p = activePet();
   if (!p) return;
-  const sig = SIGNATURE_BEHAVIOURS[p.sp];
+  const [behaviours, { petUrl }] = await Promise.all([getSignatureBehaviours(), getArt()]);
+  const sig = behaviours[p.sp];
   if (sig) {
     const stage = petStage(petLevel(p).level);
     const mood = p.hunger < 28 ? "sad" : p.joy > 88 ? "love" : "happy";
@@ -83,7 +168,10 @@ async function reads() { const { modal } = await import("../util.js"), O = await
 
 let stripSeq = 0, stripObs = null;
 export async function decorate(name) {
-  const view = document.getElementById("view"), seq = ++stripSeq; stripObs?.disconnect(); stripObs = null; view?.querySelector(":scope > .xm-strip")?.remove(); const s = xs();
+  const view = document.getElementById("view"), seq = ++stripSeq; stripObs?.disconnect(); stripObs = null; view?.querySelector(":scope > .xm-strip")?.remove();
+  // Keep Winterfest tucked into the topbar Snowbell chip instead of injecting banners across every view.
+  if (name !== "xmas") return;
+  const s = xs();
   if (!s || !active() || !s.opts.strips || s.hideStrip === s.day) return;
   const data = await stripFor(name); if (!data || seq !== stripSeq) return; const [a, b, [label, to]] = data, el = document.createElement("aside"); el.className = "xm-strip"; el.setAttribute("aria-label", "Winterfest"); el.innerHTML = `${bellIcon(22)}<div>${a}<span>${b}</span></div>${to.startsWith("#") ? `<a class="btn btn-sm" href="${to}">${esc(label)}</a>` : `<button class="btn btn-sm" type="button" data-a="${to}">${esc(label)}</button>`}<button class="xm-x" type="button" aria-label="Hide Winterfest cards for today">×</button>`;
   el.querySelector("[data-a]")?.addEventListener("click", () => (to === "santa" ? santa() : reads()));
@@ -93,7 +181,7 @@ export async function decorate(name) {
 
 export function applyXmas() {
   const s = xs(); if (!s) return; const on = active();
-  document.documentElement.classList.toggle("xm-on", !!on); document.documentElement.classList.toggle("xm-lights", !!(on && s.opts.lights));
+  document.documentElement.classList.toggle("xm-on", !!on); document.documentElement.classList.remove("xm-lights");
   if (on && s.opts.snow) startSnow(); else snow?.();
   chip(); petSync(); clearTimeout(dropT); planDrop(); decorate(route());
 }

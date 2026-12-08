@@ -35,6 +35,9 @@ export const WALLPAPERS = {
   maple: { name: "Falling maple", ...s(90, 90, [[4, 0, .95, 0], [66, 40, .85, 155], [17, 60, .75, 210]].map(([x, y, sc, r]) => `<path transform='translate(${x} ${y}) rotate(${r}) scale(${sc})' d='M17 5L19 11L24 9L22.5 15L28 16L23 20L25 24L18.5 23L18 30H16L15.5 23L9 24L11 20L6 16L11.5 15L10 9L15 11Z'/>`).join("")) },
   lanterns: { name: "Paper lanterns", ...s(64, 64, "<path d='M18 0V11M50 0V40'/><ellipse cx='18' cy='21' rx='8' ry='9'/><path d='M18 12v18M12.6 13.6c-2.6 4.3-2.6 10.6 0 14.8M23.4 13.6c2.6 4.3 2.6 10.6 0 14.8'/><path d='M14 12h8M14 30h8M18 30v5'/><ellipse cx='50' cy='49' rx='7' ry='8'/><path d='M50 41v16M45.3 42.4c-2.6 3.8-2.6 9.4 0 13.2M54.7 42.4c2.6 3.8 2.6 9.4 0 13.2'/><path d='M46.5 41h7M46.5 57h7M50 57v5'/>") },
   fireflies: { name: "Fireflies", ...s(96, 96, [[18, 20, 2, 6], [70, 14, 1.6, 5], [48, 52, 2.2, 7], [84, 70, 1.8, 5.5], [10, 78, 1.7, 5], [60, 88, 1.4, 4.5]].map(([x, y, r, ro]) => `<circle cx='${x}' cy='${y}' r='${r}' fill='#000' stroke='none'/><circle cx='${x}' cy='${y}' r='${ro}'/>`).join("")) },
+  kobancoins: { name: "Koban Coins", ...s(72, 72, "<ellipse cx='20' cy='22' rx='8' ry='11'/><path d='M17 19h6M17 25h6M20 15v14'/><ellipse cx='54' cy='52' rx='8' ry='11'/><path d='M51 49h6M51 55h6M54 45v14'/>" + star(54, 18, 3) + star(18, 56, 2.5)) },
+  torii: { name: "Shrine Torii", ...s(80, 80, "<path d='M14 22h28M18 28h20M22 22v22M34 22v22'/><path d='M48 50h24M51 55h18M54 50v18M66 50v18'/>") },
+  ninetails: { name: "Nine-Tail Crest", ...s(84, 84, "<circle cx='24' cy='24' r='10'/><path d='M19 18l5 5 5-5M24 23v8'/><circle cx='64' cy='60' r='9'/><path d='M59 55l5 5 5-5M64 60v7'/>" + star(64, 20, 3.5) + star(22, 64, 3)) },
 };
 export const STRENGTHS = { 4: "Faint", 8: "Soft", 14: "Bold" };
 

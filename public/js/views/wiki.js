@@ -6,7 +6,7 @@ import { setCrumbs } from "../main.js";
 import {
   discover, search, random, randomMany, suggest, wikiStats, recentChanges,
   backlinks, allPages, allCategories, preview, revisions, page, category, featuredFeed,
-  PRESET_WIKIS, WIKI_GROUPS, WIKI_PACKS,
+  PRESET_WIKIS, WIKI_GROUPS, WIKI_PACKS, WEBSIM_WIKI,
 } from "../mediawiki.js";
 import { isKids } from "../profiles.js";
 import { ORIGINALS, SERIES, addOriginal, addSeriesItem, getCreatorOriginals } from "../originals.js";
@@ -162,6 +162,9 @@ export async function render(view, _name, params) {
   const wikis = await getWikis();
   if (params[0]) {
     let w = wikis.find((x) => x.id === params[0] || x.id === params[0].replace(/-w$/, ""));
+    if (!w && params[0] === WEBSIM_WIKI.id) {
+      w = WEBSIM_WIKI;
+    }
     // A shared link to a wiki you haven't added yet: find it by its address and add it.
     if (!w && !isKids()) {
       const preset = PRESET_WIKIS.find((p) => p.input.replace(/\./g, "-") === params[0]);
@@ -381,6 +384,32 @@ async function hub(view, wikis) {
     <div id="wk-allres"></div>
     <section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Kitsune Story Wiki</h2><span class="muted" style="font-size:13px">${localGroups.length} series · ${localChapters} chapters</span></div>
       <a class="panel wk-pick" href="#wiki/kitsune-world"><strong>Browse every local story</strong><span class="muted">Series pages, chapter order, summaries, covers, reading progress, and one-click reader links for everything in your library.</span><span class="fmts">Open Story Wiki →</span></a></section>
+    <section class="section" style="margin-top:12px">
+      <div class="wsw-spotlight" id="wsw-hub">
+        <div class="wsw-head">
+          <div>
+            <p class="eyebrow" style="color:#5ee6ff">Live Integration · Fandom MediaWiki</p>
+            <h2 class="h2" style="margin:2px 0 4px">Websim Wiki</h2>
+            <p class="muted" style="margin:0;font-size:13.5px">Explore creators, remix lore, contests, Websaken, and platform history directly inside Kitsune's clean reader.</p>
+          </div>
+          <div class="wsw-stats" id="wsw-hub-stats">
+            <span class="wsw-stat">🌐 websim.fandom.com</span>
+          </div>
+        </div>
+        <form class="search" id="wsw-hub-search" role="search" style="margin:0">
+          ${icon("search")}<input class="field" type="search" placeholder="Search Websim Wiki (e.g. Websaken, @Trey6383, Contest, Models)…">
+          <button class="btn btn-accent">Search</button>
+        </form>
+        <div class="chips">
+          <a class="chip" href="#wiki/${esc(WEBSIM_WIKI.id)}">Open Websim Wiki</a>
+          <a class="chip" href="#wiki/${esc(WEBSIM_WIKI.id)}/Websim_Wiki">Main Page</a>
+          <button class="chip" type="button" id="wsw-hub-rand">${icon("spark")}Random Lore Page</button>
+          <a class="chip" href="#websim">✨ WebSim Celebration Hub</a>
+          ${wikis.some((w) => w.id === WEBSIM_WIKI.id) ? "" : `<button class="chip" type="button" id="wsw-hub-pin">${icon("plus")}Pin to My Wikis</button>`}
+        </div>
+        <div id="wsw-hub-out"></div>
+      </div>
+    </section>
     ${bookmarks.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Bookmarked articles</h2><span class="muted" style="font-size:13px">${plural(bookmarks.length, "article")}</span></div>
       <div class="chips" id="wk-marks">${bookmarks.map((b) => `<span class="chip wk-mark"><a href="#wiki/${esc(b.wid)}/${esc(enc(b.title))}">${icon("star")}${esc(b.title)} <span class="n">${esc(b.wiki)}</span></a><button class="wk-unmark" type="button" data-unmark="${esc(b.wid)}|${esc(b.title)}" aria-label="Remove bookmark">${icon("x")}</button></span>`).join("")}</div></section>` : ""}
     ${notes.length ? `<section class="section" style="margin-top:8px"><div class="section-head"><h2 class="h2">Your wiki notes</h2><span class="muted" style="font-size:13px">${plural(notes.length, "note")}</span></div>
@@ -583,6 +612,57 @@ async function hub(view, wikis) {
 
   // Search every wiki in your list at once. Ignore responses from an older query
   // or a result panel the user has already cleared.
+  // Wire Live WebSim Wiki Spotlight on the Wiki Hub.
+  {
+    const statsEl = $("#wsw-hub-stats", view);
+    const outEl = $("#wsw-hub-out", view);
+    wikiStats(WEBSIM_WIKI).then((st) => {
+      if (!st || !statsEl?.isConnected) return;
+      statsEl.innerHTML = `<span class="wsw-stat">📄 ${Number(st.articles || 0).toLocaleString()} articles</span><span class="wsw-stat">✏️ ${Number(st.edits || 0).toLocaleString()} edits</span><span class="wsw-stat">👥 ${Number(st.activeusers || 0).toLocaleString()} active</span>`;
+    }).catch(() => {});
+    recentChanges(WEBSIM_WIKI, 6).then((rc) => {
+      if (!rc?.length || !outEl?.isConnected || outEl.dataset.searched) return;
+      const seen = new Set();
+      const uniq = rc.filter((c) => !seen.has(c.title) && seen.add(c.title)).slice(0, 4);
+      outEl.innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Live Recent Edits on Websim Wiki</div><div class="wsw-results">${uniq.map((c) => `<article class="wsw-art"><strong>${esc(c.title)}</strong><p>${esc(c.comment || `Edited by ${c.user || "contributor"}`)}</p><div class="wsw-art-acts"><a class="btn btn-sm btn-accent" href="#wiki/${esc(WEBSIM_WIKI.id)}/${esc(enc(c.title))}">Read article</a></div></article>`).join("")}</div>`;
+    }).catch(() => {});
+    $("#wsw-hub-search", view)?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = $("#wsw-hub-search input", view).value.trim();
+      if (!q) return;
+      outEl.dataset.searched = "1";
+      outEl.innerHTML = `<p class="muted" style="margin:0">Searching Websim Wiki for “${esc(q)}”…</p>`;
+      try {
+        const res = await search(WEBSIM_WIKI, q);
+        if (!outEl.isConnected) return;
+        if (!res.results.length) {
+          outEl.innerHTML = `<p class="muted" style="margin:0">No Websim Wiki articles matched “${esc(q)}”.</p>`;
+          return;
+        }
+        outEl.innerHTML = `<div class="eyebrow" style="margin-bottom:6px">${res.total != null ? res.total.toLocaleString() : res.results.length} matches on Websim Wiki</div><div class="wsw-results">${res.results.slice(0, 6).map((r) => `<article class="wsw-art"><strong>${esc(r.title)}</strong><p>${esc(r.snippet || "Websim Wiki article")}</p><div class="wsw-art-acts"><a class="btn btn-sm btn-accent" href="#wiki/${esc(WEBSIM_WIKI.id)}/${esc(enc(r.title))}">Read in Kitsune</a></div></article>`).join("")}</div>`;
+      } catch (err) {
+        outEl.innerHTML = `<p class="muted" style="margin:0">${esc(err.message || "Could not reach Websim Wiki.")}</p>`;
+      }
+    });
+    $("#wsw-hub-rand", view)?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      try {
+        const t = await random(WEBSIM_WIKI);
+        if (t) location.hash = `wiki/${WEBSIM_WIKI.id}/${enc(t)}`;
+      } catch (err) {
+        toast(err.message || "Couldn't load a random Websim Wiki page.");
+        btn.disabled = false;
+      }
+    });
+    $("#wsw-hub-pin", view)?.addEventListener("click", async (e) => {
+      e.currentTarget.disabled = true;
+      await addDiscoveredWiki(WEBSIM_WIKI).catch(() => {});
+      toast("Pinned Websim Wiki to your wikis!");
+      render(view, "wiki", []);
+    });
+  }
+
   let allSearchRun = 0;
   $("#wk-all", view).onsubmit = async (e) => {
     e.preventDefault();
@@ -924,6 +1004,7 @@ async function article(view, w, title) {
           ${a.langs.length ? `<button class="btn btn-sm" type="button" id="wa-lang">${icon("globe")}${plural(a.langs.length, "language")}</button>` : ""}
           <button class="btn btn-sm" type="button" id="wa-find-btn">${icon("search")}Find</button>
           <button class="btn btn-sm" type="button" id="wa-rand">${icon("spark")}Random</button>
+          <button class="btn btn-sm" type="button" id="wa-card">${icon("share")}Share Card</button>
           <button class="btn btn-sm btn-ghost" type="button" id="wa-share">${icon("link")}Copy link</button>
           <a class="btn btn-sm btn-ghost" href="${esc(a.url)}" target="_blank" rel="noopener">Original ↗</a>
           <button class="icon-btn" type="button" id="wa-more" aria-label="More options">${icon("more")}</button>
@@ -1078,6 +1159,71 @@ async function article(view, w, title) {
       } },
       { label: "Print / Save PDF", run: () => window.print() },
     ]);
+  });
+
+  // Generate a 1080x1080 shareable PNG Knowledge Card for this wiki article.
+  $("#wa-card", view)?.addEventListener("click", async () => {
+    const W = 1080, H = 1080, P = 82;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    const isWebSim = w.id === WEBSIM_WIKI.id;
+    const bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, isWebSim ? "#121036" : "#14182e");
+    bg.addColorStop(0.55, isWebSim ? "#1f1244" : "#1c1f3a");
+    bg.addColorStop(1, "#0b0d1a");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+    const glow = g.createRadialGradient(W - 180, 180, 20, W - 180, 180, 420);
+    glow.addColorStop(0, isWebSim ? "rgba(94,230,255,0.28)" : "rgba(242,160,63,0.24)");
+    glow.addColorStop(1, "transparent");
+    g.fillStyle = glow;
+    g.fillRect(0, 0, W, H);
+    g.strokeStyle = isWebSim ? "rgba(94,230,255,0.38)" : "rgba(255,255,255,0.16)";
+    g.lineWidth = 3;
+    g.strokeRect(36, 36, W - 72, H - 72);
+    g.fillStyle = isWebSim ? "#6be8ff" : "#f5b942";
+    g.font = '600 26px "IBM Plex Mono", monospace';
+    g.fillText(`${w.name.toUpperCase()} · ${Math.max(1, Math.round(words / 230))} MIN READ`, P, P + 40);
+    g.fillStyle = "#f7f6ff";
+    g.font = '700 66px "Fraunces", Georgia, serif';
+    const wrap = (text, maxW, maxLines) => {
+      const out = [];
+      let cur = "";
+      for (const word of String(text || "").split(/\s+/)) {
+        const test = cur ? `${cur} ${word}` : word;
+        if (g.measureText(test).width > maxW && cur) {
+          out.push(cur);
+          cur = word;
+          if (out.length >= maxLines) break;
+        } else cur = test;
+      }
+      if (cur && out.length < maxLines) out.push(cur);
+      return out;
+    };
+    const titleLines = wrap(a.title, W - P * 2, 3);
+    let y = P + 135;
+    for (const line of titleLines) { g.fillText(line, P, y); y += 78; }
+    y += 24;
+    g.fillStyle = "rgba(232,234,255,0.84)";
+    g.font = '400 32px "Inter", system-ui, sans-serif';
+    const lead = a.text.replace(/\s+/g, " ").trim().slice(0, 420);
+    const bodyLines = wrap(lead, W - P * 2, 7);
+    for (const line of bodyLines) { g.fillText(line, P, y); y += 48; }
+    g.fillStyle = "rgba(255,255,255,0.52)";
+    g.font = '500 24px "IBM Plex Mono", monospace';
+    g.fillText("READ IN KITSUNE · WIKI KNOWLEDGE CARD", P, H - P);
+    const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+    if (!blob) return;
+    const file = new File([blob], `${a.resolved.replace(/[^\w\-]+/g, "_")}-card.png`, { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: a.title, text: `${a.title} — ${w.name}` }); return; } catch {}
+    }
+    const url = URL.createObjectURL(blob);
+    const dl = document.createElement("a");
+    dl.href = url; dl.download = file.name; dl.click();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("Wiki Knowledge Card saved as PNG!");
   });
 
   // Image lightbox for article images not wrapped in a wiki link.

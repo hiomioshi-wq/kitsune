@@ -37,6 +37,26 @@ export async function openManga(item, opts = {}) {
   r.hidden = false;
   document.body.style.overflow = "hidden";
   applyLayout();
+  if (item.origin === "Kitsune Original" && item.series && (!R.onNext || !R.onPrev)) {
+    import("../originals.js").then(({ ORIGINALS, itemOut, addOriginal }) => {
+      if (R.seq !== seq) return;
+      const list = ORIGINALS.filter((o) => o.type === "manga" && o.series === item.series && itemOut(o))
+        .sort((a, b) => (a.volume || 0) - (b.volume || 0));
+      const idx = list.findIndex((o) => o.id === item.id);
+      if (idx < 0) return;
+      if (!R.onNext && list[idx + 1]) {
+        const nx = list[idx + 1];
+        R.nextLabel = nx.title;
+        R.onNext = async () => openManga(await addOriginal(nx), { from: 0 });
+        const btn = $("#r-nextvol");
+        if (btn) { btn.hidden = false; btn.title = nx.title; btn.textContent = "Next chapter ›"; }
+      }
+      if (!R.onPrev && list[idx - 1]) {
+        const pv = list[idx - 1];
+        R.onPrev = async () => openManga(await addOriginal(pv), { from: 0 });
+      }
+    }).catch(() => {});
+  }
   $("#r-close").focus();
   R.ui = null; import("./mangaui.js").then((m) => { if (R.seq === seq) { R.ui = m.attach(plusCtx(), opts.from == null ? saved : null); } }).catch(() => {});
   navigator.wakeLock?.request?.("screen").then((l) => { if (R.seq === seq) R.wake = l; else l.release?.().catch(() => {}); }).catch(() => {});
@@ -68,34 +88,34 @@ function build() {
       <span class="r-count" id="r-count"></span>
       <button class="icon-btn" id="r-note-dot" hidden aria-label="This page has a note (K)" title="Your note on this page (K)" style="font-size:16px">📝</button>
       <button class="icon-btn" id="r-bm" aria-label="Bookmark this page (B)" title="Bookmark (B)">${icon("bookmark")}</button>
-      <button class="icon-btn" id="r-thumbs-btn" aria-label="All pages (T)" title="All pages (T)">${icon("grid")}</button>
-      <button class="icon-btn" id="r-text" aria-label="Page text: read, select and translate the words (O)" title="Page text (O)">${icon("highlight")}</button>
+      <button class="icon-btn" id="r-thumbs-btn" aria-label="All pages (T)" aria-expanded="false" aria-controls="r-thumbs" title="All pages (T)">${icon("grid")}</button>
+      <button class="icon-btn" id="r-text" aria-label="Page text: read, select and translate the words (O)" aria-expanded="false" aria-controls="pt-panel" title="Page text (O)">${icon("highlight")}</button>
       <button class="icon-btn" id="r-zoom" aria-label="Zoom (Z)" title="Zoom (Z)">${icon("zoom")}</button>
       <button class="icon-btn" id="r-guided" aria-label="Guided view, panel by panel (G)" title="Guided view (G)" aria-pressed="false">${icon("pages")}</button>
       <button class="icon-btn" id="r-full" aria-label="Full screen (F)" title="Full screen (F)">${icon("expand")}</button>
       <button class="icon-btn" id="r-quick" aria-label="Quick menu (/)" title="Quick menu (/)">${icon("search")}</button>
       <button class="icon-btn" id="r-info" aria-label="Source, license & attribution" title="Source & license">${icon("globe")}</button>
-      <button class="icon-btn" id="r-set-btn" aria-label="Reader settings (S)" aria-expanded="false" title="Settings (S)">${icon("sliders")}</button>
+      <button class="icon-btn" id="r-set-btn" aria-label="Reader settings (S)" aria-expanded="false" aria-controls="r-panel" title="Settings (S)">${icon("sliders")}</button>
     </div>
-    <div class="r-panel" id="r-panel" hidden>
-      <div class="r-set"><h4>Layout</h4><div class="seg" data-k="mode">${[["single", "Single"], ["double", "Spread"], ["scroll", "Long strip / webtoon"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
-      <div class="r-set"><h4>Direction</h4><div class="seg" data-k="dir">${[["rtl", "Right to left"], ["ltr", "Left to right"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
-      <div class="r-set"><h4>Fit</h4><div class="seg" data-k="fit">${[["height", "Screen"], ["tall", "Height"], ["width", "Width"], ["original", "Original"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
+    <div class="r-panel" id="r-panel" role="region" aria-label="Reader settings" hidden>
+      <div class="r-set"><h4 id="r-layout-label">Layout</h4><div class="seg" role="group" aria-labelledby="r-layout-label" data-k="mode">${[["single", "Single"], ["double", "Spread"], ["scroll", "Long strip / webtoon"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
+      <div class="r-set"><h4 id="r-direction-label">Direction</h4><div class="seg" role="group" aria-labelledby="r-direction-label" data-k="dir">${[["rtl", "Right to left"], ["ltr", "Left to right"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
+      <div class="r-set"><h4 id="r-fit-label">Fit</h4><div class="seg" role="group" aria-labelledby="r-fit-label" data-k="fit">${[["height", "Screen"], ["tall", "Height"], ["width", "Width"], ["original", "Original"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
       <div class="r-set"><label class="check"><input type="checkbox" id="r-offset"> Shift spreads by one page (when pairs look wrong)</label>
         <label class="check"><input type="checkbox" id="r-gap"> Gaps between pages in long strip</label>
         <label class="check"><input type="checkbox" id="r-lightbg"> Light background</label>
         <label class="check"><input type="checkbox" id="r-trim"> Crop white borders (your own files)</label>
         <label class="check"><input type="checkbox" id="r-series"> Remember layout and direction for this series</label>
         <label class="check"><input type="checkbox" id="r-enhance"> Sharpen low-resolution scans</label></div>
-      <div class="r-set"><h4>Tap zones</h4><div class="seg" id="r-zones">${[["sides", "Edges"], ["wide", "Halves"], ["off", "Off"]].map(([v, l]) => `<button type="button" data-z="${v}">${l}</button>`).join("")}</div>
+      <div class="r-set"><h4 id="r-zones-label">Tap zones</h4><div class="seg" id="r-zones" role="group" aria-labelledby="r-zones-label">${[["sides", "Edges"], ["wide", "Halves"], ["off", "Off"]].map(([v, l]) => `<button type="button" data-z="${v}">${l}</button>`).join("")}</div>
         <label class="check"><input type="checkbox" id="r-invert"> Swap the left and right taps</label>
         <p class="r-keys" style="margin:4px 0 0">Page-turner remotes and media keys turn pages too, and so do volume keys on devices that pass them to the browser.</p></div>
       <div class="r-set"><h4>Brightness <span id="r-bri-v"></span></h4><input type="range" id="r-bri" min="40" max="120" step="5"></div>
       <div class="r-set"><h4>Night warmth <span id="r-warm-v"></span></h4><input type="range" id="r-warm" min="0" max="60" step="5"></div>
-      <div class="r-set"><h4>Page turn</h4><div class="seg" id="r-anim">${[["slide", "Slide"], ["fade", "Fade"], ["none", "Instant"]].map(([v, l]) => `<button type="button" data-a="${v}" aria-pressed="${(settings.manga.anim || "slide") === v}">${l}</button>`).join("")}</div></div>
-      <div class="r-set"><h4>Colour</h4><div class="seg" id="r-color">${[["normal", "Normal"], ["invert", "Night (invert)"], ["gray", "Grayscale"], ["paper", "Paper"]].map(([v, l]) => `<button type="button" data-c="${v}" aria-pressed="${(settings.manga.color || "normal") === v}">${l}</button>`).join("")}</div></div>
+      <div class="r-set"><h4 id="r-animation-label">Page turn</h4><div class="seg" id="r-anim" role="group" aria-labelledby="r-animation-label">${[["slide", "Slide"], ["fade", "Fade"], ["none", "Instant"]].map(([v, l]) => `<button type="button" data-a="${v}" aria-pressed="${(settings.manga.anim || "slide") === v}">${l}</button>`).join("")}</div></div>
+      <div class="r-set"><h4 id="r-color-label">Colour</h4><div class="seg" id="r-color" role="group" aria-labelledby="r-color-label">${[["normal", "Normal"], ["invert", "Night (invert)"], ["gray", "Grayscale"], ["paper", "Paper"]].map(([v, l]) => `<button type="button" data-c="${v}" aria-pressed="${(settings.manga.color || "normal") === v}">${l}</button>`).join("")}</div></div>
       <div class="r-set"><button class="btn btn-sm" type="button" id="r-mag" aria-pressed="false" style="background:#2b2f55;border-color:#3a3e66;color:#fff;justify-self:start">Magnifier (M)</button></div>
-      <div class="r-set"><h4>Focus timer</h4><div class="seg" id="r-focus">${[15, 25, 45].map((n) => `<button type="button" data-min="${n}">${n} min</button>`).join("")}</div></div>
+      <div class="r-set"><h4 id="r-focus-label">Focus timer</h4><div class="seg" id="r-focus" role="group" aria-labelledby="r-focus-label">${[15, 25, 45].map((n) => `<button type="button" data-min="${n}">${n} min</button>`).join("")}</div></div>
       <div class="r-set"><h4>This volume</h4><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" type="button" id="r-cover" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Use this page as the cover</button><button class="btn btn-sm" type="button" id="r-save" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Save this page (D)</button><button class="btn btn-sm" type="button" id="r-copy" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Copy image</button><button class="btn btn-sm" type="button" id="r-clip" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Clip a panel (C)</button><button class="btn btn-sm" type="button" id="r-auto-turn" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Auto-turn pages (A)</button><button class="btn btn-sm" type="button" id="r-goto" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Go to page… (J)</button><button class="btn btn-sm" type="button" id="r-rate" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Rate this volume</button><button class="btn btn-sm" type="button" id="r-note" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Note on this page (K)</button><button class="btn btn-sm" type="button" id="r-notes" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Notes and bookmarks (L)</button><button class="btn btn-sm" type="button" id="r-pace" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Your pace (I)</button><button class="btn btn-sm" type="button" id="r-sleep" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Sleep timer</button><button class="btn btn-sm" type="button" id="r-random" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Random page you've read (R)</button><button class="btn btn-sm" type="button" id="r-fitcycle" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Cycle fit (W)</button><button class="btn btn-sm" type="button" id="r-rotate" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Rotate page (E)</button><button class="btn btn-sm" type="button" id="r-vols" style="background:#2b2f55;border-color:#3a3e66;color:#fff">All volumes (V)</button><button class="btn btn-sm" type="button" id="r-goalbtn" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Goal for this sitting (U)</button><button class="btn btn-sm" type="button" id="r-spread" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Save spread as one image (Y)</button><button class="btn btn-sm" type="button" id="r-sheet" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Contact sheet (X)</button><button class="btn btn-sm" type="button" id="r-linger" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Pages you lingered on (P)</button><button class="btn btn-sm" type="button" id="r-cast" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Cast notebook (Q)</button><button class="btn btn-sm" type="button" id="r-wheel" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Mouse wheel turns pages: ${settings.manga.wheelTurn ? "on" : "off"}</button><button class="btn btn-sm" type="button" id="r-autohide" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Auto-hide controls (H): ${settings.manga.autoHide ? "on" : "off"}</button></div></div>
       <p class="r-keys">Wide two-page drawings show on their own in Spread, so the pairs after them stay right.<br>← → turn · Space next · Home/End first/last · [ ] previous/next volume<br>T pages · B bookmark · Z zoom · F full screen · ? help · Esc close<br>Double-click to zoom · drag to pan · Ctrl+scroll zooms</p>
     </div>
@@ -122,7 +142,7 @@ function applyLayout() {
   $$("#r-panel [data-k]").forEach((g) => $$("button", g).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === ({ mode: mode(), dir: dir(), fit: m.fit })[g.dataset.k]))));
   $("#r-enhance").checked = !!m.enhance; $("#r-invert").checked = !!m.invertTaps; $("#r-series").checked = m.seriesMemory !== false;
   $$("#r-zones button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === (m.zones || "sides"))));
-  { const nx = nextVolume(); $("#r-nextvol").hidden = !nx && !R.onNext; if (nx || R.nextLabel) $("#r-nextvol").title = R.nextLabel || nx?.title || "Next"; }
+  { const nx = nextVolume(), nb = $("#r-nextvol"); nb.hidden = !nx && !R.onNext; nb.textContent = R.onNext && !nx ? "Next chapter ›" : "Next volume ›"; if (nx || R.nextLabel) nb.title = R.nextLabel || nx?.title || "Next"; }
   $("#r-offset").checked = !!m.offset; $("#r-gap").checked = !!m.gap; $("#r-lightbg").checked = !!m.lightBg; $("#r-trim").checked = !!m.trim;
   $("#r-bri").value = m.brightness; $("#r-warm").value = m.warmth;
   $("#r-bri-v").textContent = m.brightness + "%"; $("#r-warm-v").textContent = m.warmth ? m.warmth + "%" : "off";
@@ -198,15 +218,22 @@ async function trimmed(src, key) {
 
 async function setImg(img, i) {
   const item = R.item, seq = R.loadSeq;
+  const announceFailure = (message) => {
+    if (seq !== R.loadSeq) return;
+    const text = `Page ${i + 1} could not be displayed. ${message || "This page did not load."}`;
+    img.replaceWith(placeholder(i, text));
+    const live = $("#r-live");
+    if (live) live.textContent = text;
+  };
   try {
     let src = await pageSrc(item, i);
     if (seq !== R.loadSeq) return;
     if (settings.manga.trim) src = await trimmed(src, src).catch(() => src);
     if (seq !== R.loadSeq) return;
     img.onload = () => { if (seq === R.loadSeq) noteSize(i, img.naturalWidth, img.naturalHeight); };
-    img.onerror = () => { img.replaceWith(placeholder(i, "This page didn't load.")); };
+    img.onerror = () => announceFailure("This page did not load.");
     img.src = src;
-  } catch (e) { if (seq === R.loadSeq) img.replaceWith(placeholder(i, e.message)); }
+  } catch (e) { announceFailure(e?.message); }
 }
 
 async function useAsCover() {
@@ -285,7 +312,9 @@ function onPage() {
   if (R.plusOn) plus((m) => m.goalTick(plusCtx()));
   const pc = R.item.pageCredits?.[pages[0]], sub = $(".r-title span");
   if (sub) sub.textContent = pc ? [pc.title, pc.creator, pc.license].filter(Boolean).join(" · ") : [R.item.series || R.item.author, R.item.credit?.license].filter(Boolean).join(" · ");
-  $("#r-slider").value = R.i + 1;
+  const slider = $("#r-slider");
+  slider.value = R.i + 1;
+  slider.setAttribute("aria-valuetext", `Page${pages.length > 1 ? "s" : ""} ${pages.map((p) => p + 1).join(" and ")} of ${n}`);
   $("#r-bm").setAttribute("aria-pressed", String(R.marks.some((b) => pages.includes(b.pos))));
   let fresh = 0;
   for (const p of pages) if (!R.seen.has(p)) { R.seen.add(p); fresh++; }
@@ -334,18 +363,41 @@ async function showEnd() {
   const group = seriesGroups().find((g) => g.items.some((i) => i.id === R.item.id));
   const idx = group ? group.items.findIndex((i) => i.id === R.item.id) : -1;
   const next = idx >= 0 ? group.items[idx + 1] : null;
+  let nextOrig = null, origMod = null, upcomingOrig = null;
+  if (!next && !R.onNext && R.item.origin === "Kitsune Original" && R.item.series) {
+    try {
+      origMod = await import("../originals.js");
+      const seq = origMod.ORIGINALS
+        .filter((o) => o.type === "manga" && o.series === R.item.series && (o.volume || 0) > (R.item.volume || 0))
+        .sort((a, b) => (a.volume || 0) - (b.volume || 0));
+      if (seq[0]) {
+        if (origMod.itemOut(seq[0])) nextOrig = seq[0];
+        else upcomingOrig = seq[0];
+      }
+    } catch {}
+  }
+  const hasNext = !!(next || R.onNext || nextOrig);
+  const nextTitle = next ? next.title : nextOrig ? nextOrig.title : R.nextLabel || "Next chapter";
+  const nextCover = next ? coverHtml(coverSrc(next), next.title) : nextOrig ? coverHtml(nextOrig.cover, nextOrig.title) : "";
   const end = $("#r-end");
-  end.innerHTML = `<div>${next ? coverHtml(coverSrc(next), next.title) : ""}
+  end.innerHTML = `<div>${nextCover}
     <p class="eyebrow" style="color:#8c8eaa">End of ${esc(R.item.title)}</p>
-    <h3>${next ? `Next: ${esc(next.title)}` : "You finished this volume."}</h3>
+    <h3>${hasNext ? `Next: ${esc(nextTitle)}` : upcomingOrig ? `Next: ${esc(upcomingOrig.title)} (unlocks ${origMod.itemOutWhen(upcomingOrig).toLocaleDateString(undefined, { month: "short", day: "numeric" })})` : "You finished this volume."}</h3>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-      ${next ? `<button class="btn btn-accent btn-lg" type="button" id="r-next-vol">${icon("book")}Read next volume</button>` : ""}
+      ${hasNext ? `<button class="btn btn-accent btn-lg" type="button" id="r-next-vol">${icon("book")}${next ? "Read next volume" : "Read next chapter"}</button>` : ""}
       <button class="btn" type="button" id="r-end-rate">${R.item.rating ? "★".repeat(R.item.rating) + " Change rating" : "★ Rate this volume"}</button>
       <button class="btn" type="button" id="r-end-back">Back to the last page</button>
       <button class="btn" type="button" id="r-end-close">Close</button></div>
-    ${!next && R.item.link ? `<a class="btn" style="margin-top:4px" href="#manga/${R.item.link.anilistId}">See the series</a>` : ""}</div>`;
+    ${!hasNext && R.item.link ? `<a class="btn" style="margin-top:4px" href="#manga/${R.item.link.anilistId}">See the series</a>` : ""}</div>`;
   end.hidden = false;
-  $("#r-next-vol")?.addEventListener("click", () => openManga(next, { from: 0 }));
+  $("#r-next-vol")?.addEventListener("click", async () => {
+    if (next) return openManga(next, { from: 0 });
+    if (R.onNext) return R.onNext();
+    if (nextOrig && origMod) {
+      const item = await origMod.addOriginal(nextOrig);
+      return openManga(item, { from: 0 });
+    }
+  });
   $("#r-end-back").onclick = () => (end.hidden = true);
   $("#r-end-rate").onclick = () => plus((m) => m.rateVolume(R.item));
   $("#r-end-close").onclick = () => closeManga();
@@ -389,14 +441,22 @@ async function showAttribution() {
 
 function showThumbs() {
   const t = $("#r-thumbs");
-  if (!t.hidden) { t.hidden = true; return; }
+  const trigger = $("#r-thumbs-btn");
+  if (!t.hidden) {
+    t.hidden = true;
+    trigger?.setAttribute("aria-expanded", "false");
+    trigger?.focus({ preventScroll: true });
+    return;
+  }
   const n = R.item.pages;
-  t.innerHTML = `<div class="r-thumbs-grid">${Array.from({ length: n }, (_, i) => `<button type="button" data-p="${i}" class="${i === R.i ? "cur" : ""}"><span class="t"><img data-i="${i}" alt=""></span><span>${R.marks.some((b) => b.pos === i) ? `<span class="bm">★</span> ` : ""}${i + 1}</span></button>`).join("")}</div>`;
+  t.innerHTML = `<div class="r-thumbs-grid" role="group" aria-label="Pages in this volume">${Array.from({ length: n }, (_, i) => `<button type="button" data-p="${i}" class="${i === R.i ? "cur" : ""}" aria-label="Page ${i + 1}${i === R.i ? ", current page" : ""}${R.marks.some((b) => b.pos === i) ? ", bookmarked" : ""}" ${i === R.i ? 'aria-current="page"' : ""}><span class="t"><img data-i="${i}" alt=""></span><span aria-hidden="true">${R.marks.some((b) => b.pos === i) ? "★ " : ""}${i + 1}</span></button>`).join("")}</div>`;
   t.hidden = false;
+  trigger?.setAttribute("aria-expanded", "true");
   const io = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { io.unobserve(en.target); setImg(en.target, Number(en.target.dataset.i)); } }, { root: t, rootMargin: "300px" });
   $$("img", t).forEach((im) => io.observe(im));
-  t.onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) { t.hidden = true; io.disconnect(); jump(Number(b.dataset.p)); } };
+  t.onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) { t.hidden = true; trigger?.setAttribute("aria-expanded", "false"); io.disconnect(); jump(Number(b.dataset.p)); trigger?.focus({ preventScroll: true }); } };
   $(`[data-p="${R.i}"]`, t)?.scrollIntoView({ block: "center" });
+  $(`[data-p="${R.i}"]`, t)?.focus({ preventScroll: true });
 }
 
 // ---------- bookmarks ----------
@@ -574,7 +634,12 @@ function wire() {
   $("#r-text").onclick = openText;
   $("#r-zoom").onclick = () => (R.zoom > 1 ? resetZoom() : zoomAt(2));
   $("#r-info").onclick = showAttribution;
-  $("#r-set-btn").onclick = () => { const p = $("#r-panel"); p.hidden = !p.hidden; $("#r-set-btn").setAttribute("aria-expanded", String(!p.hidden)); };
+  $("#r-set-btn").onclick = () => {
+    const p = $("#r-panel"), trigger = $("#r-set-btn");
+    p.hidden = !p.hidden;
+    trigger.setAttribute("aria-expanded", String(!p.hidden));
+    if (p.hidden) trigger.focus({ preventScroll: true });
+  };
   $("#r-panel").addEventListener("click", (e) => { const b = e.target.closest("[data-k] button"); if (b) setPref(b.parentElement.dataset.k, b.dataset.v); });
   $("#r-enhance").onchange = (e) => { settings.manga.enhance = e.target.checked; saveSettings(); applyLayout(); };
   $("#r-invert").onchange = (e) => { settings.manga.invertTaps = e.target.checked; saveSettings(); };
@@ -688,13 +753,13 @@ export function closeManga(silent = false) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (el().hidden || !R.item || topModal() || e.target.matches?.("input[type=text], input[type=search], textarea")) return;
+  if (el().hidden || !R.item || topModal() || e.target.matches?.("input, textarea, select, [contenteditable='true']")) return;
   const k = e.key;
   if (e.defaultPrevented || e.isComposing || (e.target !== document && !el().contains(e.target))) return;
   if (k !== " " && k.length === 1 && settings.a11y.shortcuts === false) return;
   if (k === " " && e.target.closest?.("button, a[href], summary, [role=button]")) return;
   if (k === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); import("./mangaui.js").then((m) => m.quickMenu()); return; }
-  if (k === "Escape") { e.preventDefault(); if (!$("#r-thumbs").hidden) $("#r-thumbs").hidden = true; else if ($("#pt-panel") && !$("#pt-panel").hidden) $("#pt-panel").hidden = true; else if (!$("#r-panel").hidden) $("#r-panel").hidden = true; else if (R.zoom > 1) resetZoom(); else closeManga(); return; }
+  if (k === "Escape") { e.preventDefault(); if (!$("#r-thumbs").hidden) { $("#r-thumbs").hidden = true; $("#r-thumbs-btn")?.setAttribute("aria-expanded", "false"); $("#r-thumbs-btn")?.focus({ preventScroll: true }); } else if ($("#pt-panel") && !$("#pt-panel").hidden) { $("#pt-panel").hidden = true; $("#r-text")?.setAttribute("aria-expanded", "false"); $("#r-text")?.focus({ preventScroll: true }); } else if (!$("#r-panel").hidden) { $("#r-panel").hidden = true; $("#r-set-btn")?.setAttribute("aria-expanded", "false"); $("#r-set-btn")?.focus({ preventScroll: true }); } else if (R.zoom > 1) resetZoom(); else closeManga(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (k === "ArrowLeft") { e.preventDefault(); keyLeft(); }
   else if (k === "ArrowRight") { e.preventDefault(); keyRight(); }

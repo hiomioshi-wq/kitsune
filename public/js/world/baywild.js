@@ -17,6 +17,18 @@ export const bugName = (u) => (bug(u.sp) || BUGS[0])[1];
 // ---- Seashell School: trick training ----
 export const TRICKS = [["sit", "Sit", "🦵"], ["spin", "Spin", "🌀"], ["speak", "Speak", "💬"], ["fetch", "Fetch", "🥏"], ["dance", "Dance", "💃"], ["backflip", "Backflip", "🤸"]];
 const PRACTICE_AT = [0, 2, 5, 9, 14, 20], LESSON_COST = (lvl) => 8 + lvl * 6;
+function ensureTricks(p) {
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const saved = record(p.tricks) ? p.tricks : {}, practice = record(saved._p) ? saved._p : {}, tricks = { _p: {} };
+  for (const [id] of TRICKS) {
+    const level = Number.isFinite(saved[id]) ? Math.max(0, Math.min(5, Math.floor(saved[id]))) : 0;
+    tricks[id] = level;
+    const limit = level < 5 ? PRACTICE_AT[level + 1] - 1 : 0;
+    tricks._p[id] = Number.isFinite(practice[id]) ? Math.max(0, Math.min(limit, Math.floor(practice[id]))) : 0;
+  }
+  p.tricks = tricks;
+  return tricks;
+}
 const trickList = (p) => TRICKS.map((t) => [t, p.tricks?.[t[0]] || 0]);
 const trickSum = (p) => trickList(p).reduce((a, [t, l]) => a + l, 0);
 
@@ -24,10 +36,12 @@ export function schoolPage(ctx, pick = null) {
   const { b, page, esc, say, ping, save, pay, checkGoals } = ctx;
   const p = b.pets.find((q) => q.id === b.active);
   if (!p) return page("Seashell School", `<p>Adopt a critter first, then bring it back for lessons.</p>`);
-  p.tricks ||= {};
+  ensureTricks(p);
   const name = p.name || "Your critter";
   if (pick) {
-    const t = TRICKS.find((x) => x[0] === pick), lvl = p.tricks[pick] || 0;
+    const t = TRICKS.find((x) => x[0] === pick);
+    if (!t) return schoolPage(ctx);
+    const lvl = p.tricks[pick] || 0;
     if (lvl >= 5) return schoolPage(ctx);
     return trickLesson(ctx, p, t, lvl);
   }
@@ -51,8 +65,8 @@ export function schoolPage(ctx, pick = null) {
 
 function trickLesson(ctx, p, t, lvl) {
   const { b, page, esc, say, ping, save, pay, checkGoals } = ctx;
+  ensureTricks(p);
   const name = p.name || "Your critter";
-  p.tricks._p ||= {};
   const steps = 3 + lvl, seq = Array.from({ length: steps }, () => Math.floor(Math.random() * 4));
   const ARROWS = ["←", "↑", "→", "↓"];
   let phase = "watch", show = 0, made = 0, t0 = 0, cost = LESSON_COST(lvl);
@@ -97,15 +111,38 @@ const GIFT_WAIT = 5 * 60 * 1000;
 
 const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }, rngFor = (k) => { let h = hash(k); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
 
-export function ensureWild(b) { const w = (b.wild ||= {}); w.net ||= 0; w.bugs ||= {}; w.plush ||= {}; w.gifts ||= []; if (w.nid === undefined) w.nid = 1; const d = new Date().toDateString(); if (w.day?.d !== d) w.day = { d, done: {} }; return w; }
+export function ensureWild(b) {
+  const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const count = (v) => Number.isFinite(v) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(v))) : 0;
+  const w = record(b.wild) ? b.wild : (b.wild = {});
+  w.net = Number.isInteger(w.net) && w.net >= 0 && w.net < NETS.length ? w.net : 0;
+  w.bugs = record(w.bugs) ? w.bugs : {};
+  for (const [id] of BUGS) w.bugs[id] = count(w.bugs[id]);
+  w.plush = record(w.plush) ? w.plush : {};
+  for (const [id] of PLUSH) w.plush[id] = count(w.plush[id]);
+  w.gifts = Array.isArray(w.gifts) ? w.gifts.filter((g) => record(g) && typeof g.id === "string" && GIFT_TIERS.some((t) => t[0] === g.tier) && Number.isFinite(g.at)).slice(0, 50).map((g) => ({ id: g.id, tier: g.tier, at: Math.max(0, g.at) })) : [];
+  w.nid = Number.isSafeInteger(w.nid) && w.nid > 0 ? w.nid : 1;
+  const d = new Date().toDateString();
+  if (!record(w.day) || w.day.d !== d) w.day = { d, done: {} };
+  else if (!record(w.day.done)) w.day.done = {};
+  return w;
+}
 export const featuredBug = (day) => { const r = rngFor("wild-feature" + day), pool = BUGS.filter((x) => x[4] >= 2); return pool[Math.floor(r() * pool.length)]; };
 export const CONTEST_STEPS = [3, 5, 8, 12];
 const CONTEST_PAY = [40, 70, 110, 160], CONTEST_TIX = [4, 6, 8, 12];
 export const contestTarget = (day) => { const r = rngFor("wild-contest" + day), pool = BUGS.filter((x) => x[4] <= 2); return pool[Math.floor(r() * pool.length)]; };
-const ensureContest = (w, day) => (w.day.contest ||= { hits: 0, claimed: {} });
+const ensureContest = (w, day) => {
+  const c = w.day.contest;
+  if (!c || typeof c !== "object" || Array.isArray(c) || c.d !== day) w.day.contest = { d: day, hits: 0, claimed: {} };
+  const contest = w.day.contest;
+  contest.hits = Number.isFinite(contest.hits) ? Math.max(0, Math.floor(contest.hits)) : 0;
+  if (!contest.claimed || typeof contest.claimed !== "object" || Array.isArray(contest.claimed)) contest.claimed = {};
+  return contest;
+};
 
 // ---- the bugs themselves (per-visit, not saved) ----
 let live = [], uid = 1, spawnT = 2, swingFx = null, lastSwing = 0;
+export function resetWild() { live = []; uid = 1; spawnT = 2; swingFx = null; lastSwing = 0; }
 
 function spawnOne(day, map, px, py) {
   const r = Math.random, q = r(), rar = q < .48 ? 0 : q < .76 ? 1 : q < .9 ? 2 : q < .98 ? 3 : 4, feat = featuredBug(day);

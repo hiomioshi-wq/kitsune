@@ -12,7 +12,7 @@ import { PET_TRAITS, petVariantName, petVariantOdds } from "../xmas/variants.js"
 import { applyXmas } from "../xmas/fx.js";
 
 const SIGNATURE_BEHAVIOURS = { ...REPTILE_BEHAVIOURS, ...BIRD_BEHAVIOURS, ...HOUSE_BEHAVIOURS };
-const TABS = [["hub", "Winterfest"], ["advent", "Advent"], ["newyear", "Twelfth Night"], ["quests", "Quests"], ["pets", "Pets"], ["monitors", "Reptile House"], ["birds", "Bird House"], ["houses", "Pet Row"], ["well", "Wishing Well"], ["shop", "Shop"], ["tree", "Tree"], ["snowman", "Snowman"], ["post", "Post Office"], ["carols", "Carol Jukebox"], ["globes", "Snowglobes"], ["bakery", "Cookie Kitchen"], ["rink", "Ice Rink"], ["aurora", "Observatory"], ["exchange", "Gift Exchange"], ["parade", "Pet Parade"], ["bingo", "Bingo"], ["chronicle", "Chronicle"], ["almanac", "Almanac"], ["catch", "Snow Catch"], ["frostbound", "Frostbound"], ["arcade", "Arcade"], ["workshop", "Workshop"], ["pass", "Winter Pass"]];
+const TABS = [["hub", "Winterfest"], ["advent", "Advent"], ["newyear", "Twelfth Night"], ["quests", "Quests"], ["pets", "Pets"], ["monitors", "Reptile House"], ["birds", "Bird House"], ["houses", "Pet Row"], ["well", "Wishing Well"], ["shop", "Shop"], ["tree", "Tree"], ["snowman", "Snowman"], ["post", "Post Office"], ["carols", "Carol Jukebox"], ["globes", "Snowglobes"], ["bakery", "Cookie Kitchen"], ["rink", "Ice Rink"], ["aurora", "Observatory"], ["exchange", "Gift Exchange"], ["parade", "Pet Parade"], ["bingo", "Bingo"], ["chronicle", "Chronicle"], ["almanac", "Almanac"], ["snowflakes", "Snowflakes"], ["sleighs", "Sleigh Hangar"], ["lanterns", "Lantern Garden"], ["bells", "Bell Choir"], ["wreaths", "Wreath Workshop"], ["sculptures", "Ice Sculptures"], ["tasting", "Cocoa Tasting"], ["gingerbread", "Gingerbread"], ["wheel", "Solstice Wheel"], ["catch", "Snow Catch"], ["frostbound", "Frostbound"], ["arcade", "Arcade"], ["workshop", "Workshop"], ["pass", "Winter Pass"]];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const bells = (n) => `<span class="xm-b">${bellIcon(15)}${Number(n).toLocaleString()}</span>`;
 const ping = (n) => document.dispatchEvent(new Event("kitsune:" + n));
@@ -33,7 +33,7 @@ export async function render(view, _n, params = [], opts = {}) {
   const confetti = () => { if (calm()) return; const box = $("#xm-burst", view); if (!box) return; box.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${50 + (Math.random() - .5) * 60}%;--x:${(Math.random() - .5) * 340}px;--y:${-120 - Math.random() * 240}px;background:${["#e0343e", "#ffd27a", "#3fae6a", "#fff", "#6cc8ff"][i % 5]}"></i>`).join(""); setTimeout(() => { if (box.isConnected) box.innerHTML = ""; }, 1300); };
 
   function hub() {
-    const q = X.todaysQuests(), done = q.filter((x) => x.claimed).length, p = X.activePet(), tiles = [["advent", "Advent calendar", `Door ${Math.min(25, s.advent + (X.adventReady() ? 1 : 0))} of 25${X.adventReady() ? " is ready" : ""}`], ["newyear", "Twelfth Night", `Door ${Math.min(12, (s.nyDoors || 0) + (X.nyReady() ? 1 : 0))} of 12${X.nyReady() ? " is ready" : ""}`], ["quests", "Quests", `${done} of ${q.length} done today`], ["pets", "Pets", `${Object.keys(s.pets).length} of ${SPECIES.length} found${s.eggs.length ? `, ${s.eggs.length} in the nest` : ""}`], ["monitors", "Sunscale Reptile House", "63 reptiles, exact odds & walkable conservatory"], ["birds", "Dawn Aviary Bird House", `${BIRD_IDS.filter((id) => s.pets[id]).length} of ${BIRD_IDS.length} birds, Nest Pods & Dawn Chorus`], ["houses", "Pet Row", `${HOUSES.length} more pet shops: ${HOUSES.reduce((n, h) => n + h.ids.filter((id) => s.pets[id]).length, 0)} of ${HOUSES.reduce((n, h) => n + h.ids.length, 0)} friends found`], ["well", "Wishing Well", `${s.wishes} wishes made`], ["shop", "Shop", "Themes, cursors, eggs, treats"], ["tree", "Your tree", `${Object.keys(s.tree).length} of ${TREE_SLOTS.length} ornaments`], ["snowman", "Snowman Studio", s.snowmanCfg?.name ? `Named ${s.snowmanCfg.name}` : "Build your snowman"], ["post", "Post Office", X.postReady() ? "Ready to send a postcard" : `${(s.postcards || []).length} sent`], ["carols", "Carol Jukebox", X.carolReady() ? "Daily carol reward ready" : "4 carols & bell choir"], ["globes", "Snowglobes", `${(s.globes || ["hollowpine"]).length} of 10 collected`], ["bakery", "Cookie Kitchen", X.bakeReady() ? "Oven is warm today" : `${s.baked || 0} batches baked`], ["rink", "Ice Rink", X.rinkReady() ? "Fresh ice ready" : `${s.skates || 0} routines skated`], ["aurora", "Observatory", `${(s.stars || []).length} of 8 constellations`], ["exchange", "Gift Exchange", X.exchangeReady() ? "Mystery swap ready" : `${s.exchanges || 0} gifts traded`], ["parade", "Pet Parade", X.paradeReady() ? "Parade ready today" : `${s.parades || 0} parades marched`], ["bingo", "Winterfest Bingo", "4×4 card with Snowbell lines"], ["chronicle", "Winterfest Chronicle", `${Object.keys(s.chClaimed || {}).length} of 10 chapters read`], ["almanac", "Winterfest Almanac", "Your season progress & records"], ["catch", "Snow Catch", `${Math.max(0, 5 - s.plays)} rewarded plays left`], ["frostbound", "Frostbound", "16-act roguelike campaign"], ["arcade", "Arcade", "68 minigames"], ["workshop", "Santa's Workshop", "Build toys, fill orders"], ["pass", "Winter Pass", "600 free tiers"]];
+    const q = X.todaysQuests(), done = q.filter((x) => x.claimed).length, p = X.activePet(), tiles = [["advent", "Advent calendar", `Door ${Math.min(25, s.advent + (X.adventReady() ? 1 : 0))} of 25${X.adventReady() ? " is ready" : ""}`], ["newyear", "Twelfth Night", `Door ${Math.min(12, (s.nyDoors || 0) + (X.nyReady() ? 1 : 0))} of 12${X.nyReady() ? " is ready" : ""}`], ["quests", "Quests", `${done} of ${q.length} done today`], ["pets", "Pets", `${Object.keys(s.pets).length} of ${SPECIES.length} found${s.eggs.length ? `, ${s.eggs.length} in the nest` : ""}`], ["monitors", "Sunscale Reptile House", "63 reptiles, exact odds & walkable conservatory"], ["birds", "Dawn Aviary Bird House", `${BIRD_IDS.filter((id) => s.pets[id]).length} of ${BIRD_IDS.length} birds, Nest Pods & Dawn Chorus`], ["houses", "Pet Row", `${HOUSES.length} more pet shops: ${HOUSES.reduce((n, h) => n + h.ids.filter((id) => s.pets[id]).length, 0)} of ${HOUSES.reduce((n, h) => n + h.ids.length, 0)} friends found`], ["well", "Wishing Well", `${s.wishes} wishes made`], ["shop", "Shop", "Themes, cursors, eggs, treats"], ["tree", "Your tree", `${Object.keys(s.tree).length} of ${TREE_SLOTS.length} ornaments`], ["snowman", "Snowman Studio", s.snowmanCfg?.name ? `Named ${s.snowmanCfg.name}` : "Build your snowman"], ["post", "Post Office", X.postReady() ? "Ready to send a postcard" : `${(s.postcards || []).length} sent`], ["carols", "Carol Jukebox", X.carolReady() ? "Daily carol reward ready" : "4 carols & bell choir"], ["globes", "Snowglobes", `${(s.globes || ["hollowpine"]).length} of 10 collected`], ["bakery", "Cookie Kitchen", X.bakeReady() ? "Oven is warm today" : `${s.baked || 0} batches baked`], ["rink", "Ice Rink", X.rinkReady() ? "Fresh ice ready" : `${s.skates || 0} routines skated`], ["aurora", "Observatory", `${(s.stars || []).length} of 8 constellations`], ["exchange", "Gift Exchange", X.exchangeReady() ? "Mystery swap ready" : `${s.exchanges || 0} gifts traded`], ["parade", "Pet Parade", X.paradeReady() ? "Parade ready today" : `${s.parades || 0} parades marched`], ["bingo", "Winterfest Bingo", "4×4 card with Snowbell lines"], ["chronicle", "Winterfest Chronicle", `${Object.keys(s.chClaimed || {}).length} of 10 chapters read`], ["almanac", "Winterfest Almanac", "Your season progress & records"], ["snowflakes", "Snowflake Lab", `${(s.flakes || []).length} crystals saved`], ["sleighs", "Sleigh Hangar", s.sleighCfg?.name ? `${s.sleighCfg.name}` : "Tune your winter sleigh"], ["lanterns", "Lantern Garden", `${(s.lanterns || []).length} wishes released`], ["bells", "Bell Choir Studio", `${(s.bellChoirs || []).length} chimes saved`], ["wreaths", "Wreath Workshop", `${(s.wreaths || []).length} wreaths crafted`], ["sculptures", "Ice Sculpture Park", `${(s.sculpts || []).length} sculptures carved`], ["tasting", "Cocoa Tasting Room", `${(s.tastings || []).length} flights logged`], ["gingerbread", "Gingerbread Village", `${(s.gingerbreads || []).length} cottages built`], ["wheel", "Solstice Wheel", X.wheelReady() ? "Daily spin ready" : `${s.wheelSpins || 0} spins`], ["catch", "Snow Catch", `${Math.max(0, 5 - s.plays)} rewarded plays left`], ["frostbound", "Frostbound", "16-act roguelike campaign"], ["arcade", "Arcade", "68 minigames"], ["workshop", "Santa's Workshop", "Build toys, fill orders"], ["pass", "Winter Pass", "600 free tiers"]];
     const yest = new Date(); yest.setDate(yest.getDate() - 1);
     const nextDay = s.lastGift === today(yest) ? s.streak + 1 : 1;
     b.innerHTML = `${X.isSeason() && s.opts.on ? `<article class="xm-card xm-villagecard"><div><h2>Winterfest Village</h2><p class="muted">The arcade, workshop, well, shop, advent house and pet lodge are real places on the east side of Hollow Pine. Bracken the reindeer is waiting there too.</p><a class="btn btn-accent" href="#world/village">Walk to the village</a></div></article>` : ""}<div class="xm-hubtop"><article class="xm-card xm-gift"><div class="xm-giftart">${giftSvg()}</div><div><h2>Daily gift</h2><p class="muted">${X.giftReady() ? `Day ${nextDay}. Come back every day and it grows.` : `Collected. Your streak is ${s.streak} ${s.streak === 1 ? "day" : "days"}.`}</p><button class="btn btn-accent" type="button" id="xm-gift" ${X.giftReady() && X.isSeason() ? "" : "disabled"}>${X.giftReady() ? "Open today's gift" : "Back tomorrow"}</button></div></article>
@@ -307,6 +307,172 @@ export async function render(view, _n, params = [], opts = {}) {
     const d = $("#xm-nydoor", b); if (d) d.onclick = () => { const t = X.openNewYearDoor(); if (!t) return; ping("done"); confetti(); newyear(); $("#xm-nyres", b).textContent = `Inside Door ${opened + 1}: ${t}`; };
     $("#xm-nyform", b).onsubmit = (e) => { e.preventDefault(); if (X.addNyWish($("#xm-nyin", b).value)) { ping("choice"); newyear(); } };
   }
+  function snowflakes() {
+    const TIPS = [["diamond", "Diamond"], ["star", "Starburst"], ["fern", "Pine Fern"], ["quill", "Icicle Quill"]], COLS = [["#b8f2ff", "Glacier"], ["#ffd84d", "Starlight"], ["#ff9ac2", "Rose Ice"], ["#7dffd0", "Aurora"]];
+    let tip = "diamond", col = "#b8f2ff";
+    const flakeSvg = (t, c, sz = 140) => `<svg viewBox="-60 -60 120 120" width="${sz}" height="${sz}" style="background:#08162b;border-radius:14px">${Array.from({ length: 6 }, (_, i) => `<g transform="rotate(${i * 60})" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"><line x1="0" y1="0" x2="0" y2="-46"/>${t === "diamond" ? `<polygon points="0,-48 6,-36 0,-26 -6,-36" fill="${c}" opacity=".85"/><line x1="0" y1="-20" x2="10" y2="-28"/><line x1="0" y1="-20" x2="-10" y2="-28"/>` : t === "star" ? `<circle cx="0" cy="-42" r="5" fill="${c}"/><line x1="0" y1="-26" x2="12" y2="-34"/><line x1="0" y1="-26" x2="-12" y2="-34"/>` : t === "fern" ? `<line x1="0" y1="-16" x2="11" y2="-24"/><line x1="0" y1="-16" x2="-11" y2="-24"/><line x1="0" y1="-30" x2="9" y2="-38"/><line x1="0" y1="-30" x2="-9" y2="-38"/>` : `<polygon points="0,-50 4,-32 -4,-32" fill="${c}"/><line x1="0" y1="-20" x2="7" y2="-13"/><line x1="0" y1="-20" x2="-7" y2="-13"/>`}</g>`).join("")}<circle cx="0" cy="0" r="6" fill="#fff"/></svg>`;
+    const draw = () => {
+      const saved = s.flakes || [];
+      b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center;text-align:center">${flakeSvg(tip, col, 160)}<p class="muted" style="margin-top:8px">${X.flakeReady() ? "Daily reward ready: +12 Snowbells & +1 Frost Crystal" : "Saved today! Craft more crystals anytime."}</p></div><div><h2 class="h3" style="margin-top:0">Snowflake Lab</h2><p class="muted">Design six-fold ice crystals for the Hollow Pine archive.</p><div class="chips" style="margin-bottom:8px">${TIPS.map(([id, l]) => `<button type="button" class="chip${tip === id ? " on" : ""}" data-tip="${id}">${l}</button>`).join("")}</div><div class="chips" style="margin-bottom:10px">${COLS.map(([c, l]) => `<button type="button" class="chip${col === c ? " on" : ""}" data-col="${c}">${l}</button>`).join("")}</div><form id="xf-form" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xf-name" maxlength="40" placeholder="Name your crystal..." style="flex:1;min-width:180px"><button class="btn btn-accent" type="submit">Freeze & Save</button></form><p id="xf-res" class="xm-res" aria-live="polite"></p>${saved.length ? `<div class="xm-goods" style="margin-top:12px">${saved.slice(0, 6).map((f) => `<article style="align-items:center">${flakeSvg(f.tip, f.col, 72)}<strong>${esc(f.name || "Unnamed Crystal")}</strong></article>`).join("")}</div>` : ""}</div></div>`;
+      $$("[data-tip]", b).forEach((btn) => (btn.onclick = () => { tip = btn.dataset.tip; draw(); }));
+      $$("[data-col]", b).forEach((btn) => (btn.onclick = () => { col = btn.dataset.col; draw(); }));
+      $("#xf-form", b).onsubmit = async (e) => {
+        e.preventDefault();
+        const name = ($("#xf-name", b).value || "").trim() || "Six-Fold Crystal";
+        const bonus = X.saveFlake({ tip, col, name });
+        if (bonus) { const M = await import("../xmas/more.js"); M.addMats("frost", 1); ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xf-res", b); if (res) res.textContent = bonus ? `Saved "${name}"! +12 Snowbells & +1 Frost Crystal.` : `Saved "${name}" to your Snowflake Lab gallery.`;
+      };
+    };
+    draw();
+  }
+  function sleighs() {
+    const BODIES = [["#c8202e", "Crimson"], ["#1d4e89", "Glacier Blue"], ["#256b45", "Evergreen"], ["#4b2a78", "Starlight Plum"]], RUNNERS = [["#ffd84d", "Brass Gold"], ["#d8e4f0", "Silver Ice"], ["#5cf0c0", "Aurora"]], cur = s.sleighCfg || { body: "#c8202e", runner: "#ffd84d", lanterns: 2, name: "Hollow Pine Flyer" };
+    let body = cur.body, runner = cur.runner, lanterns = cur.lanterns ?? 2;
+    const sleighSvg = (bCol, rCol, lNum) => `<svg viewBox="0 0 220 130" width="240" height="140" style="background:linear-gradient(#0b1730,#1b335c);border-radius:14px"><path d="M26 98Q110 112 186 88Q198 84 196 72" fill="none" stroke="${rCol}" stroke-width="5" stroke-linecap="round"/><line x1="66" y1="84" x2="66" y2="100" stroke="${rCol}" stroke-width="4"/><line x1="144" y1="82" x2="144" y2="96" stroke="${rCol}" stroke-width="4"/><path d="M40 50L158 50Q170 50 170 64L162 84L48 84Q36 74 40 50Z" fill="${bCol}"/><rect x="34" y="44" width="136" height="8" rx="4" fill="${rCol}"/>${Array.from({ length: lNum }, (_, i) => `<circle cx="${64 + i * 38}" cy="40" r="6" fill="#ffd84d"/>`).join("")}</svg>`;
+    const draw = () => {
+      b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center;text-align:center">${sleighSvg(body, runner, lanterns)}<p class="muted" style="margin-top:8px">${X.sleighReady() ? "Daily tune-up ready: +15 Snowbells & +1 Wood" : "Tuned today! Customize anytime."}</p></div><div><h2 class="h3" style="margin-top:0">Sleigh Hangar</h2><p class="muted">Paint your sleigh, polish the runners, and fit brass lanterns.</p><div class="chips" style="margin-bottom:8px">${BODIES.map(([c, l]) => `<button type="button" class="chip${body === c ? " on" : ""}" data-body="${c}">${l}</button>`).join("")}</div><div class="chips" style="margin-bottom:8px">${RUNNERS.map(([c, l]) => `<button type="button" class="chip${runner === c ? " on" : ""}" data-run="${c}">${l}</button>`).join("")}</div><div class="chips" style="margin-bottom:10px">${[1, 2, 3].map((n) => `<button type="button" class="chip${lanterns === n ? " on" : ""}" data-lan="${n}">${n} Lantern${n > 1 ? "s" : ""}</button>`).join("")}</div><form id="xs-form" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xs-name" maxlength="40" value="${esc(cur.name || "")}" placeholder="Name your sleigh..." style="flex:1;min-width:180px"><button class="btn btn-accent" type="submit">Save Sleigh</button></form><p id="xs-res" class="xm-res" aria-live="polite"></p></div></div>`;
+      $$("[data-body]", b).forEach((btn) => (btn.onclick = () => { body = btn.dataset.body; draw(); }));
+      $$("[data-run]", b).forEach((btn) => (btn.onclick = () => { runner = btn.dataset.run; draw(); }));
+      $$("[data-lan]", b).forEach((btn) => (btn.onclick = () => { lanterns = Number(btn.dataset.lan); draw(); }));
+      $("#xs-form", b).onsubmit = async (e) => {
+        e.preventDefault();
+        const name = ($("#xs-name", b).value || "").trim() || "Hollow Pine Flyer";
+        const bonus = X.saveSleigh({ body, runner, lanterns, name });
+        if (bonus) { const M = await import("../xmas/more.js"); M.addMats("wood", 1); ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xs-res", b); if (res) res.textContent = bonus ? `Saved "${name}"! +15 Snowbells & +1 Wood.` : `Updated "${name}" in the Sleigh Hangar.`;
+      };
+    };
+    draw();
+  }
+  function lanterns() {
+    const COLS = [["#ffb54a", "Amber"], ["#ff6b8b", "Rose"], ["#5cf0c0", "Aurora"], ["#7fe8ff", "Glacier"]], MOTIFS = [["star", "Star"], ["fox", "Fox Crest"], ["pine", "Pine"]];
+    let col = "#ffb54a", motif = "star";
+    const lanSvg = (c, m, sz = 130) => `<svg viewBox="0 0 120 140" width="${sz}" height="${sz}" style="background:linear-gradient(#090d22,#1a1f48);border-radius:14px"><line x1="60" y1="8" x2="60" y2="28" stroke="#ffd84d" stroke-width="2"/><rect x="32" y="28" width="56" height="72" rx="16" fill="${c}" opacity=".9"/><rect x="40" y="24" width="40" height="8" rx="3" fill="#ffd84d"/><rect x="42" y="98" width="36" height="8" rx="3" fill="#ffd84d"/><text x="60" y="70" text-anchor="middle" fill="#1a1220" font-size="22" font-weight="800">${m === "star" ? "★" : m === "fox" ? "🦊" : "🌲"}</text></svg>`;
+    const draw = () => {
+      const saved = s.lanterns || [];
+      b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center;text-align:center">${lanSvg(col, motif, 150)}<p class="muted" style="margin-top:8px">${X.lanternReady() ? "Daily release ready: +15 Snowbells & +1 Stardust" : "Released today! Send more wishes anytime."}</p></div><div><h2 class="h3" style="margin-top:0">Lantern Garden</h2><p class="muted">Paint a paper sky-lantern and release it over Hollow Pine.</p><div class="chips" style="margin-bottom:8px">${COLS.map(([c, l]) => `<button type="button" class="chip${col === c ? " on" : ""}" data-lcol="${c}">${l}</button>`).join("")}</div><div class="chips" style="margin-bottom:10px">${MOTIFS.map(([m, l]) => `<button type="button" class="chip${motif === m ? " on" : ""}" data-lmot="${m}">${l}</button>`).join("")}</div><form id="xl-form" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xl-wish" maxlength="50" placeholder="Write a sky-lantern wish..." style="flex:1;min-width:180px"><button class="btn btn-accent" type="submit">Release Lantern</button></form><p id="xl-res" class="xm-res" aria-live="polite"></p>${saved.length ? `<div class="xm-goods" style="margin-top:12px">${saved.slice(0, 6).map((l) => `<article style="align-items:center">${lanSvg(l.col, l.motif, 68)}<strong>${esc(l.wish || "Winter Wish")}</strong></article>`).join("")}</div>` : ""}</div></div>`;
+      $$("[data-lcol]", b).forEach((btn) => (btn.onclick = () => { col = btn.dataset.lcol; draw(); }));
+      $$("[data-lmot]", b).forEach((btn) => (btn.onclick = () => { motif = btn.dataset.lmot; draw(); }));
+      $("#xl-form", b).onsubmit = async (e) => {
+        e.preventDefault();
+        const wish = ($("#xl-wish", b).value || "").trim() || "Bright Midwinter";
+        const bonus = X.releaseLantern({ col, motif, wish });
+        if (bonus) { const M = await import("../xmas/more.js"); M.addMats("star", 1); ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xl-res", b); if (res) res.textContent = bonus ? `Released "${wish}"! +15 Snowbells & +1 Stardust.` : `Released "${wish}" into the Lantern Garden sky.`;
+      };
+    };
+    draw();
+  }
+  function bellChoir() {
+    const NOTES = [["C5", 523.25], ["D5", 587.33], ["E5", 659.25], ["F5", 698.46], ["G5", 783.99], ["A5", 880], ["B5", 987.77], ["C6", 1046.5]];
+    let seq = [0, 2, 4, 7];
+    const playTone = (freq) => { try { const ctx = new (window.AudioContext || window.webkitAudioContext)(), o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = freq; g.gain.setValueAtTime(.14, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .38); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .4); } catch {} };
+    const draw = () => {
+      const saved = s.bellChoirs || [];
+      b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">Bell Choir Studio</h2><p class="muted">Ring the eight solstice bells to compose a chime! ${X.bellChoirReady() ? "Daily reward ready: +15 Snowbells & +1 Ribbon." : "Saved today! Compose more chimes anytime."}</p></div><div class="chips">${NOTES.map(([lbl, hz], i) => `<button type="button" class="btn btn-sm" data-note="${i}" data-hz="${hz}">🔔 ${lbl}</button>`).join("")}</div><p class="muted">Current sequence: <strong>${seq.map((i) => NOTES[i][0]).join(" · ") || "Empty"}</strong></p><form id="xb-form" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="xb-play">Play Sequence</button><button type="button" class="btn" id="xb-clear">Clear</button><input class="field" id="xb-name" maxlength="40" placeholder="Name your chime..." style="flex:1;min-width:160px"><button class="btn btn-accent" type="submit">Save Chime</button></form><p id="xb-res" class="xm-res" aria-live="polite"></p>${saved.length ? `<ul class="xm-jar">${saved.slice(0, 6).map((c) => `<li><strong>${esc(c.name || "Solstice Chime")}:</strong> ${(c.seq || []).map((i) => NOTES[i]?.[0] || "C5").join(" · ")}</li>`).join("")}</ul>` : ""}</div>`;
+      $$("[data-note]", b).forEach((btn) => (btn.onclick = () => { playTone(Number(btn.dataset.hz)); seq = [...seq, Number(btn.dataset.note)].slice(-8); draw(); }));
+      $("#xb-clear", b).onclick = () => { seq = []; draw(); };
+      $("#xb-play", b).onclick = () => seq.forEach((n, idx) => setTimeout(() => playTone(NOTES[n]?.[1] || 523.25), idx * 240));
+      $("#xb-form", b).onsubmit = async (e) => {
+        e.preventDefault();
+        const name = ($("#xb-name", b).value || "").trim() || "Solstice Chime";
+        const bonus = X.saveBellChoir({ name, seq: [...seq] });
+        if (bonus) { const M = await import("../xmas/more.js"); M.addMats("ribbon", 1); ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xb-res", b); if (res) res.textContent = bonus ? `Saved "${name}"! +15 Snowbells & +1 Ribbon.` : `Saved "${name}" to your Bell Choir Studio.`;
+      };
+    };
+    draw();
+  }
+  function wreaths() {
+    const BASES = [["#22663c", "Evergreen Pine"], ["#1c4e48", "Silver Fir"], ["#2d5a27", "Holly Bough"]], BOWS = [["#e0343e", "Crimson"], ["#ffd84d", "Gold"], ["#5cf0c0", "Aurora"], ["#ff8fb8", "Sugarplum"]];
+    let base = "#22663c", bow = "#e0343e";
+    const wreathSvg = (bCol, rCol, sz = 140) => `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" style="background:linear-gradient(#0b1824,#162f42);border-radius:14px"><circle cx="60" cy="58" r="34" fill="none" stroke="${bCol}" stroke-width="16"/><circle cx="60" cy="58" r="34" fill="none" stroke="#ffd84d" stroke-width="2" stroke-dasharray="4 10"/><path d="M44 90L60 76L76 90L68 98L60 88L52 98Z" fill="${rCol}"/><circle cx="60" cy="80" r="6" fill="${rCol}"/></svg>`;
+    const draw = () => {
+      const saved = s.wreaths || [];
+      b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center;text-align:center">${wreathSvg(base, bow, 156)}<p class="muted" style="margin-top:8px">${X.wreathReady() ? "Daily reward ready: +15 Snowbells & +1 Ribbon" : "Crafted today! Design more wreaths anytime."}</p></div><div><h2 class="h3" style="margin-top:0">Wreath Workshop</h2><p class="muted">Braided pine, silver fir, and hand-tied holiday ribbons.</p><div class="chips" style="margin-bottom:8px">${BASES.map(([c, l]) => `<button type="button" class="chip${base === c ? " on" : ""}" data-wbase="${c}">${l}</button>`).join("")}</div><div class="chips" style="margin-bottom:10px">${BOWS.map(([c, l]) => `<button type="button" class="chip${bow === c ? " on" : ""}" data-wbow="${c}">${l}</button>`).join("")}</div><form id="xw-form" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xw-name" maxlength="40" placeholder="Name your wreath..." style="flex:1;min-width:180px"><button class="btn btn-accent" type="submit">Hang Wreath</button></form><p id="xw-res" class="xm-res" aria-live="polite"></p>${saved.length ? `<div class="xm-goods" style="margin-top:12px">${saved.slice(0, 6).map((w) => `<article style="align-items:center">${wreathSvg(w.base, w.bow, 68)}<strong>${esc(w.name || "Evergreen Wreath")}</strong></article>`).join("")}</div>` : ""}</div></div>`;
+      $$("[data-wbase]", b).forEach((btn) => (btn.onclick = () => { base = btn.dataset.wbase; draw(); }));
+      $$("[data-wbow]", b).forEach((btn) => (btn.onclick = () => { bow = btn.dataset.wbow; draw(); }));
+      $("#xw-form", b).onsubmit = async (e) => {
+        e.preventDefault();
+        const name = ($("#xw-name", b).value || "").trim() || "Evergreen Wreath";
+        const bonus = X.saveWreath({ base, bow, name });
+        if (bonus) { const M = await import("../xmas/more.js"); M.addMats("ribbon", 1); ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xw-res", b); if (res) res.textContent = bonus ? `Crafted "${name}"! +15 Snowbells & +1 Ribbon.` : `Saved "${name}" in the Wreath Workshop.`;
+      };
+    };
+    draw();
+  }
+  function sculptures() {
+    const SHAPES = [["fox", "Fox"], ["stag", "Stag"], ["crown", "Crown"], ["castle", "Castle"]], TINTS = [["#84f2ff", "Glacier Blue"], ["#5cf0c0", "Aurora Mint"], ["#ff9ac2", "Rose Quartz"], ["#eef8ff", "Starlight Clear"]];
+    let shape = "fox", tint = "#84f2ff";
+    const iceSvg = (sh, tCol, sz = 140) => `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" style="background:linear-gradient(#061324,#122d4e);border-radius:14px"><rect x="24" y="92" width="72" height="14" rx="4" fill="#3a6a8c"/><text x="60" y="68" text-anchor="middle" fill="${tCol}" font-size="44" font-weight="800">${sh === "fox" ? "🦊" : sh === "stag" ? "🦌" : sh === "crown" ? "👑" : "🏰"}</text><circle cx="34" cy="28" r="2" fill="#fff"/><circle cx="88" cy="34" r="2.5" fill="${tCol}"/></svg>`;
+    const draw = () => {
+      const saved = s.sculpts || [];
+      b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center;text-align:center">${iceSvg(shape, tint, 156)}<p class="muted" style="margin-top:8px">${X.sculptReady() ? "Daily carving ready: +15 Snowbells & +1 Frost Crystal" : "Carved today! Sculpt more ice anytime."}</p></div><div><h2 class="h3" style="margin-top:0">Ice Sculpture Park</h2><p class="muted">Chisel translucent glacier blocks for the village square.</p><div class="chips" style="margin-bottom:8px">${SHAPES.map(([id, l]) => `<button type="button" class="chip${shape === id ? " on" : ""}" data-ishape="${id}">${l}</button>`).join("")}</div><div class="chips" style="margin-bottom:10px">${TINTS.map(([c, l]) => `<button type="button" class="chip${tint === c ? " on" : ""}" data-itint="${c}">${l}</button>`).join("")}</div><form id="xi-form" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xi-name" maxlength="40" placeholder="Title your ice sculpture..." style="flex:1;min-width:180px"><button class="btn btn-accent" type="submit">Carve & Display</button></form><p id="xi-res" class="xm-res" aria-live="polite"></p>${saved.length ? `<div class="xm-goods" style="margin-top:12px">${saved.slice(0, 6).map((sc) => `<article style="align-items:center">${iceSvg(sc.shape, sc.tint, 68)}<strong>${esc(sc.name || "Ice Sculpture")}</strong></article>`).join("")}</div>` : ""}</div></div>`;
+      $$("[data-ishape]", b).forEach((btn) => (btn.onclick = () => { shape = btn.dataset.ishape; draw(); }));
+      $$("[data-itint]", b).forEach((btn) => (btn.onclick = () => { tint = btn.dataset.itint; draw(); }));
+      $("#xi-form", b).onsubmit = async (e) => {
+        e.preventDefault();
+        const name = ($("#xi-name", b).value || "").trim() || "Glacier Sculpture";
+        const bonus = X.saveSculpture({ shape, tint, name });
+        if (bonus) { const M = await import("../xmas/more.js"); M.addMats("frost", 1); ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xi-res", b); if (res) res.textContent = bonus ? `Carved "${name}"! +15 Snowbells & +1 Frost Crystal.` : `Displayed "${name}" in the Ice Sculpture Park.`;
+      };
+    };
+    draw();
+  }
+  function tasting() {
+    const DRINKS = ["Velvet Cocoa", "Spiced Apple Cider", "Pine Matcha", "Chai Eggnog"], TOPS = ["Marshmallow Stars", "Cinnamon Stick", "Peppermint Whip", "Honey Drizzle"];
+    let drink = DRINKS[0], top = TOPS[0];
+    const draw = () => {
+      const saved = s.tastings || [];
+      b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">Cocoa & Tea Tasting Room</h2><p class="muted">Pair a steaming winter cup with a seasonal garnish. ${X.tastingReady() ? "Daily flight ready: +15 Snowbells & +5 Egg Warmth." : "Flight logged today! Mix more pairings anytime."}</p></div><div class="chips">${DRINKS.map((d) => `<button type="button" class="chip${drink === d ? " on" : ""}" data-tdrink="${esc(d)}">${esc(d)}</button>`).join("")}</div><div class="chips">${TOPS.map((t) => `<button type="button" class="chip${top === t ? " on" : ""}" data-ttop="${esc(t)}">${esc(t)}</button>`).join("")}</div><form id="xt-form" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xt-note" maxlength="60" placeholder="Tasting note (e.g. Cozy fireside spice)..." style="flex:1;min-width:180px"><button class="btn btn-accent" type="submit">Log Tasting Flight</button></form><p id="xt-res" class="xm-res" aria-live="polite"></p>${saved.length ? `<ul class="xm-jar">${saved.slice(0, 6).map((t) => `<li><strong>${esc(t.drink)} + ${esc(t.top)}:</strong> ${esc(t.note || "Warm & bright")}</li>`).join("")}</ul>` : ""}</div>`;
+      $$("[data-tdrink]", b).forEach((btn) => (btn.onclick = () => { drink = btn.dataset.tdrink; draw(); }));
+      $$("[data-ttop]", b).forEach((btn) => (btn.onclick = () => { top = btn.dataset.ttop; draw(); }));
+      $("#xt-form", b).onsubmit = (e) => {
+        e.preventDefault();
+        const note = ($("#xt-note", b).value || "").trim() || "Cozy midwinter warmth";
+        const bonus = X.saveTasting({ drink, top, note });
+        if (bonus) { ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xt-res", b); if (res) res.textContent = bonus ? `Logged ${drink} with ${top}! +15 Snowbells & +5 Egg Warmth.` : `Added ${drink} + ${top} to your tasting journal.`;
+      };
+    };
+    draw();
+  }
+  function gingerbread() {
+    const WALLS = [["#b86a38", "Spiced Ginger"], ["#8a4824", "Dark Molasses"], ["#d28c4e", "Honey Biscuit"]], ROOFS = [["#fff4f0", "Sugar Icing"], ["#e0343e", "Peppermint"], ["#5cf0c0", "Mint Frost"]];
+    let wall = "#b86a38", roof = "#fff4f0";
+    const houseSvg = (w, r, sz = 140) => `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" style="background:linear-gradient(#0b1628,#1b3254);border-radius:14px"><rect x="26" y="54" width="68" height="48" rx="4" fill="${w}"/><polygon points="18,56 60,22 102,56" fill="${r}"/><rect x="50" y="72" width="20" height="30" rx="10" fill="#5a2e18"/><circle cx="40" cy="70" r="6" fill="#ffd84d"/><circle cx="80" cy="70" r="6" fill="#ffd84d"/></svg>`;
+    const draw = () => {
+      const saved = s.gingerbreads || [];
+      b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center;text-align:center">${houseSvg(wall, roof, 156)}<p class="muted" style="margin-top:8px">${X.gingerReady() ? "Daily build ready: +15 Snowbells & +1 Wood" : "Built today! Bake more cottages anytime."}</p></div><div><h2 class="h3" style="margin-top:0">Gingerbread Village Architect</h2><p class="muted">Bake and frost custom cottages for Hollow Pine.</p><div class="chips" style="margin-bottom:8px">${WALLS.map(([c, l]) => `<button type="button" class="chip${wall === c ? " on" : ""}" data-gwall="${c}">${l}</button>`).join("")}</div><div class="chips" style="margin-bottom:10px">${ROOFS.map(([c, l]) => `<button type="button" class="chip${roof === c ? " on" : ""}" data-groof="${c}">${l}</button>`).join("")}</div><form id="xg-form" style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" id="xg-name" maxlength="40" placeholder="Name your cottage..." style="flex:1;min-width:180px"><button class="btn btn-accent" type="submit">Frost & Place</button></form><p id="xg-res" class="xm-res" aria-live="polite"></p>${saved.length ? `<div class="xm-goods" style="margin-top:12px">${saved.slice(0, 6).map((g) => `<article style="align-items:center">${houseSvg(g.wall, g.roof, 68)}<strong>${esc(g.name || "Gingerbread Cottage")}</strong></article>`).join("")}</div>` : ""}</div></div>`;
+      $$("[data-gwall]", b).forEach((btn) => (btn.onclick = () => { wall = btn.dataset.gwall; draw(); }));
+      $$("[data-groof]", b).forEach((btn) => (btn.onclick = () => { roof = btn.dataset.groof; draw(); }));
+      $("#xg-form", b).onsubmit = async (e) => {
+        e.preventDefault();
+        const name = ($("#xg-name", b).value || "").trim() || "Sugarplum Cottage";
+        const bonus = X.saveGingerbread({ wall, roof, name });
+        if (bonus) { const M = await import("../xmas/more.js"); M.addMats("wood", 1); ping("done"); confetti(); } else ping("choice");
+        draw();
+        const res = $("#xg-res", b); if (res) res.textContent = bonus ? `Built "${name}"! +15 Snowbells & +1 Wood.` : `Added "${name}" to your Gingerbread Village.`;
+      };
+    };
+    draw();
+  }
+  function wheel() {
+    const svg = `<svg viewBox="0 0 140 140" width="150" height="150" style="border-radius:50%;background:#18102c;border:4px solid #ffd84d"><circle cx="70" cy="70" r="58" fill="#2a1c48" stroke="#5cf0c0" stroke-width="4"/><line x1="70" y1="12" x2="70" y2="128" stroke="#ffd84d" stroke-width="2"/><line x1="12" y1="70" x2="128" y2="70" stroke="#ffd84d" stroke-width="2"/><line x1="29" y1="29" x2="111" y2="111" stroke="#ffd84d" stroke-width="2"/><line x1="111" y1="29" x2="29" y2="111" stroke="#ffd84d" stroke-width="2"/><circle cx="70" cy="70" r="16" fill="#ffd84d"/></svg>`;
+    b.innerHTML = `<div class="xm-treegrid"><div style="justify-self:center">${svg}</div><div><h2 class="h3" style="margin-top:0">Winter Solstice Fortune Wheel</h2><p class="muted">Spin once a day for Snowbells, treats, or egg warmth. Total spins: <strong>${s.wheelSpins || 0}</strong>.</p><button class="btn btn-accent" type="button" id="xw-spin" ${X.wheelReady() ? "" : "disabled"}>${X.wheelReady() ? "Spin the Solstice Wheel" : "Spun today — back tomorrow"}</button><p id="xw-wres" class="xm-res" aria-live="polite"></p></div></div>`;
+    const btn = $("#xw-spin", b);
+    if (btn) btn.onclick = () => { const got = X.spinWinterWheel(); if (got) { ping("done"); confetti(); wheel(); const res = $("#xw-wres", b); if (res) res.textContent = `You won: ${got}!`; } };
+  }
   function parade() {
     const marchers = Object.values(s.pets).slice(0, 5);
     b.innerHTML = `<div class="xm-card" style="display:grid;gap:12px"><div><h2 style="margin-top:0">Winterfest Pet Parade</h2><p class="muted">March up to 5 of your Winterfest companions across Hollow Pine once a day for <b>+20 Snowbells</b>, <b>+10 joy</b>, and <b>+5 XP</b> each. Parades marched: <strong>${s.parades || 0}</strong>.</p></div>${marchers.length ? `<div class="xm-goods">${marchers.map((p) => `<article><div class="xm-art">${petSvg(p.sp, X.petStage(X.petLevel(p).level), "love", { variant: p.variant })}</div><strong>${esc(p.name)}</strong><small class="muted">Lv ${X.petLevel(p).level}</small></article>`).join("")}</div>` : `<p class="muted">Hatch a Winterfest pet first to lead the parade!</p>`}<div><button class="btn btn-accent" type="button" id="xp-parade" ${X.paradeReady() ? "" : "disabled"}>${X.paradeReady() ? "Start Parade Float (+20 Snowbells, +5 XP)" : "Marched today — back tomorrow"}</button></div><p id="xp-pres" class="xm-res" aria-live="polite"></p></div>`;
@@ -367,6 +533,6 @@ export async function render(view, _n, params = [], opts = {}) {
     if (house) return later(async () => { const M = await import("../xmas/petshop.js"); if (!b.isConnected) return; const stop = await M.mountShop(house, b, ui); if (b.isConnected) off.push(stop); else stop?.(); });
     b.innerHTML = `<p class="muted">Every shop on Pet Row has its own residents, exact odds, a mini-game and a walkable interior.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><a class="btn btn-accent" href="#world/petrow">Walk down Pet Row</a></div><div class="xm-tiles">${HOUSES.map((h) => `<a class="xm-tile" href="#xmas/houses/${h.slug}"><strong>${h.icon} ${esc(h.name)}</strong><span>${h.ids.filter((id) => s.pets[id]).length} of ${h.ids.length} ${esc(h.noun)}</span></a>`).join("")}<a class="xm-tile" href="#xmas/birds"><strong>🐦 Dawn Aviary Bird House</strong><span>${BIRD_IDS.filter((id) => s.pets[id]).length} of ${BIRD_IDS.length} birds</span></a><a class="xm-tile" href="#xmas/monitors"><strong>🦎 Sunscale Reptile House</strong><span>63 reptiles</span></a></div>`;
   };
-  ({ hub, advent, newyear, quests, pets: () => pets(), monitors, birds, houses, well: () => well(), shop: () => shop(), tree: () => tree(), snowman, post, carols, globes, bakery, rink, aurora, exchange, parade, bingo, chronicle, almanac, catch: snowCatch, frostbound, arcade, workshop: workshopTab, pass: passTab })[tab]();
+  ({ hub, advent, newyear, quests, pets: () => pets(), monitors, birds, houses, well: () => well(), shop: () => shop(), tree: () => tree(), snowman, post, carols, globes, bakery, rink, aurora, exchange, parade, bingo, chronicle, almanac, snowflakes, sleighs, lanterns, bells: bellChoir, wreaths, sculptures, tasting, gingerbread, wheel, catch: snowCatch, frostbound, arcade, workshop: workshopTab, pass: passTab })[tab]();
   return () => off.splice(0).forEach((f) => f());
 }

@@ -15,7 +15,12 @@ export function ensureDaycare(b) {
   const record = (v) => v && typeof v === "object" && !Array.isArray(v);
   const d = record(b.daycare) ? b.daycare : (b.daycare = { slots: 1, board: [] });
   d.slots = Number.isFinite(d.slots) ? Math.max(1, Math.min(SLOTS.length, Math.floor(d.slots))) : 1;
-  d.board = Array.isArray(d.board) ? d.board.filter((x) => record(x) && b.pets.some((p) => p.id === x.id)).slice(0, d.slots).map((x) => ({ id: x.id, at: Number.isFinite(x.at) ? Math.max(0, x.at) : Date.now(), fish: typeof x.fish === "string" ? x.fish : null })) : [];
+  const boarded = new Set();
+  d.board = Array.isArray(d.board) ? d.board.filter((x) => {
+    if (!record(x) || !b.pets.some((p) => p.id === x.id) || boarded.has(x.id)) return false;
+    boarded.add(x.id);
+    return true;
+  }).slice(0, d.slots).map((x) => ({ id: x.id, at: Number.isFinite(x.at) ? Math.max(0, x.at) : Date.now(), fish: typeof x.fish === "string" ? x.fish : null })) : [];
   d.dreams = Array.isArray(d.dreams) ? d.dreams.filter(record).slice(0, 12) : [];
   d.recipes = Array.isArray(d.recipes) ? [...new Set(d.recipes.filter((x) => typeof x === "string"))] : [];
   return d;

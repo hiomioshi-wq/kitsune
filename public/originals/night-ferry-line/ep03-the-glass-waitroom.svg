@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="skyGrad3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050c14"/>
+      <stop offset="45%" stop-color="#0c1d2a"/>
+      <stop offset="76%" stop-color="#152e3b"/>
+      <stop offset="100%" stop-color="#07111a"/>
+    </linearGradient>
+    <linearGradient id="waterGrad3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#091721"/>
+      <stop offset="55%" stop-color="#050e16"/>
+      <stop offset="100%" stop-color="#03070c"/>
+    </linearGradient>
+    <radialGradient id="seaGreenGlow" cx="50%" cy="52%" r="52%">
+      <stop offset="0%" stop-color="#7ef0cb" stop-opacity="0.48"/>
+      <stop offset="42%" stop-color="#359c82" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0c1d2a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberPaneGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffda8e" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#e59e42" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#c9792b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c179"/>
+      <stop offset="50%" stop-color="#b88940"/>
+      <stop offset="100%" stop-color="#7c5620"/>
+    </linearGradient>
+    <linearGradient id="fogWall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8cb3be" stop-opacity="0.32"/>
+      <stop offset="35%" stop-color="#5d8491" stop-opacity="0.14"/>
+      <stop offset="70%" stop-color="#5d8491" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8cb3be" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background sky -->
+  <rect width="360" height="520" fill="url(#skyGrad3)"/>
+
+  <!-- Shelf-fog walls flanking Pier Nine -->
+  <rect x="0" y="155" width="360" height="190" fill="url(#fogWall)"/>
+  <path d="M0 198 Q70 185 112 204 L112 330 L0 330 Z" fill="#2c4e5c" opacity="0.42"/>
+  <path d="M360 192 Q290 182 248 202 L248 330 L360 330 Z" fill="#2c4e5c" opacity="0.42"/>
+
+  <!-- Harbor water -->
+  <rect x="0" y="330" width="360" height="190" fill="url(#waterGrad3)"/>
+
+  <!-- Sea-green atmospheric halo behind pavilion -->
+  <circle cx="180" cy="274" r="118" fill="url(#seaGreenGlow)"/>
+
+  <!-- Arched Iron-and-Glass Waitroom Pavilion -->
+  <g transform="translate(68, 198)">
+    <!-- Vaulted roof arch -->
+    <path d="M8 52 Q112 -8 216 52 L222 58 L2 58 Z" fill="#0d1c27" stroke="#365c6b" stroke-width="1.2"/>
+    <path d="M22 52 Q112 4 202 52" fill="none" stroke="#6294a3" stroke-width="0.9" opacity="0.55"/>
+    <!-- Suspended clock in arch -->
+    <circle cx="112" cy="36" r="10.5" fill="#102530" stroke="url(#brassGrad3)" stroke-width="1.3"/>
+    <circle cx="112" cy="36" r="8.2" fill="#e6f5ee" opacity="0.88"/>
+    <!-- Clock hands frozen at 11:52 -->
+    <line x1="112" y1="36" x2="108.5" y2="30.5" stroke="#162933" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="112" y1="36" x2="105.5" y2="33.5" stroke="#162933" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="112" cy="36" r="1.2" fill="#7c5620"/>
+
+    <!-- Glass facade backing -->
+    <rect x="10" y="58" width="204" height="74" fill="#173a3c" stroke="#2c5361" stroke-width="1.2"/>
+
+    <!-- Tall frosted sea-green glass panes -->
+    <g fill="#5fcbb0" opacity="0.48">
+      <rect x="16" y="64" width="24" height="62" rx="1"/>
+      <rect x="46" y="64" width="24" height="62" rx="1"/>
+      <rect x="76" y="64" width="24" height="62" rx="1"/>
+      <rect x="136" y="64" width="24" height="62" rx="1"/>
+      <rect x="166" y="64" width="24" height="62" rx="1"/>
+      <rect x="196" y="64" width="12" height="62" rx="1"/>
+    </g>
+
+    <!-- One cleared amber glass pane revealing warm lantern / ferry glow -->
+    <rect x="106" y="64" width="24" height="62" rx="1" fill="#242019"/>
+    <circle cx="118" cy="95" r="24" fill="url(#amberPaneGlow)"/>
+    <rect x="108" y="66" width="20" height="58" rx="1" fill="#f7c46c" opacity="0.52"/>
+    <!-- Silhouette of Rhea's lantern in cleared pane -->
+    <rect x="115" y="92" width="6" height="9" rx="1" fill="#fff4d2" stroke="#9e7232" stroke-width="0.9"/>
+
+    <!-- Seated commuter silhouettes behind frosted panes -->
+    <g fill="#0c2026" opacity="0.72">
+      <!-- 1938 Fedora silhouette -->
+      <ellipse cx="28" cy="98" rx="7" ry="2.2"/>
+      <circle cx="28" cy="95" r="4"/>
+      <path d="M20 126 Q21 104 28 104 Q35 104 36 126 Z"/>
+      <!-- 1957 Pillbox hat silhouette -->
+      <rect x="54" y="91" width="8" height="3.2" rx="1"/>
+      <circle cx="58" cy="97" r="4"/>
+      <path d="M51 126 Q52 105 58 105 Q64 105 65 126 Z"/>
+      <!-- 1979 Blueprint commuter -->
+      <circle cx="148" cy="96" r="4.2"/>
+      <path d="M140 126 Q141 104 148 104 Q155 104 156 126 Z"/>
+      <line x1="142" y1="114" x2="157" y2="108" stroke="#08151a" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- 1996 Resident silhouette -->
+      <circle cx="178" cy="97" r="4"/>
+      <path d="M170 126 Q171 105 178 105 Q185 105 186 126 Z"/>
+    </g>
+
+    <!-- Riveted iron vertical mullions -->
+    <g stroke="#11222e" stroke-width="2.4">
+      <line x1="43" y1="58" x2="43" y2="132"/>
+      <line x1="73" y1="58" x2="73" y2="132"/>
+      <line x1="103" y1="58" x2="103" y2="132"/>
+      <line x1="133" y1="58" x2="133" y2="132"/>
+      <line x1="163" y1="58" x2="163" y2="132"/>
+      <line x1="193" y1="58" x2="193" y2="132"/>
+    </g>
+    <!-- Horizontal transom bar -->
+    <line x1="10" y1="84" x2="214" y2="84" stroke="#11222e" stroke-width="2"/>
+  </g>
+
+  <!-- Stone pier deck & broken causeway rails -->
+  <polygon points="34,330 326,330 344,348 16,348" fill="#0d1923" stroke="#284252" stroke-width="1"/>
+  <!-- Rusted rail tracks ending abruptly over water -->
+  <line x1="86" y1="334" x2="54" y2="392" stroke="#4f3c2c" stroke-width="2.2" opacity="0.8"/>
+  <line x1="118" y1="334" x2="96" y2="392" stroke="#4f3c2c" stroke-width="2.2" opacity="0.8"/>
+  <g stroke="#291f18" stroke-width="2" opacity="0.7">
+    <line x1="76" y1="348" x2="112" y2="348"/>
+    <line x1="69" y1="362" x2="108" y2="362"/>
+    <line x1="61" y1="377" x2="103" y2="377"/>
+  </g>
+  <!-- Broken timber pilings in foreground water -->
+  <rect x="46" y="376" width="8" height="44" fill="#08121a" stroke="#1e3442" stroke-width="0.7"/>
+  <rect x="92" y="382" width="8" height="36" fill="#08121a" stroke="#1e3442" stroke-width="0.7"/>
+
+  <!-- Water reflections (sea-green + single warm amber column) -->
+  <g opacity="0.62">
+    <ellipse cx="145" cy="364" rx="44" ry="2.2" fill="#4cb59c" opacity="0.38"/>
+    <ellipse cx="220" cy="374" rx="38" ry="2" fill="#4cb59c" opacity="0.32"/>
+    <ellipse cx="186" cy="358" rx="18" ry="2.4" fill="#f5bc62" opacity="0.7"/>
+    <ellipse cx="186" cy="372" rx="14" ry="2" fill="#e59e42" opacity="0.52"/>
+    <ellipse cx="186" cy="388" rx="10" ry="1.6" fill="#cf8a39" opacity="0.34"/>
+    <ellipse cx="186" cy="404" rx="7" ry="1.2" fill="#b5742c" opacity="0.22"/>
+  </g>
+
+  <!-- Split-flap departure board emblem -->
+  <g transform="translate(106, 404)">
+    <rect x="0" y="0" width="148" height="30" rx="2.5" fill="#09131c" stroke="url(#brassGrad3)" stroke-width="1"/>
+    <line x1="4" y1="15" x2="144" y2="15" stroke="#1b3040" stroke-width="0.8"/>
+    <text x="74" y="11.5" text-anchor="middle" font-family="Courier New, monospace" font-size="7.5" letter-spacing="1.4" fill="#d9efe7">11:55 EXPRESS · TRK 9</text>
+    <text x="74" y="24.5" text-anchor="middle" font-family="Courier New, monospace" font-size="8.2" letter-spacing="2.2" fill="#f3c46b" font-weight="bold">CANCELLED</text>
+  </g>
+
+  <!-- Decorative brass frame border -->
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#c89c56" stroke-width="1" opacity="0.45"/>
+  <rect x="19" y="19" width="322" height="482" fill="none" stroke="#c89c56" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- Header -->
+  <text x="180" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="4.2" fill="#d8b473">THE NIGHT FERRY LINE</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#c89c56" stroke-width="0.7" opacity="0.55"/>
+
+  <!-- Episode Title -->
+  <text x="180" y="118" text-anchor="middle" font-family="Georgia, serif" font-size="31" fill="#f5ead4" letter-spacing="0.8">The Glass Waitroom</text>
+  <text x="180" y="144" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#9fc4be" letter-spacing="0.6">Pier Nine · 11:52 P.M.</text>
+
+  <!-- Footer -->
+  <line x1="118" y1="464" x2="242" y2="464" stroke="#c89c56" stroke-width="0.7" opacity="0.5"/>
+  <text x="180" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4.5" fill="#d8b473">EPISODE THREE</text>
+</svg>
