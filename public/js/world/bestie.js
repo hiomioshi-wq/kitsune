@@ -31,7 +31,7 @@ export function createBestie(st, api) {
   const b = (st.bestie = { v: 0, on: false, memories: [], friended: {}, favor: "", postTask: null, postDone: 0, smoothie: 0, ate: {}, day: "", times: 0, found: 0, walk: 0, loot: {}, ...(st.bestie || {}) });
   const today = new Date().toDateString(); if (b.day !== today) { b.day = today; b.ate = {}; }
   let pulseT = 9, compelT = 0, checkT = 22, whisperT = 10, lockT = 0, silenceT = 0, autoCd = 0, sustainCd = 0, stuckT = 0, lastX = 0, lastY = 0;
-  const madisonIds = new Set(["madison", "bw-madison-road", "bw-madison-final", "dbw_interstate_madison", "dbw_om_madison_99"]);
+  const madisonIds = new Set(["madison", "madison_memory", "bw-madison-road", "bw-madison-final", "dbw_interstate_madison", "dbw_om_madison_99"]);
   const findMadisonLoc = () => {
     for (const [sid, sc] of Object.entries(api.scenes || {})) {
       const n = sc.npcs?.find((x) => madisonIds.has(x.id));
@@ -41,7 +41,17 @@ export function createBestie(st, api) {
   };
   const madison = () => api.scene().npcs?.find((n) => madisonIds.has(n.id)), remember = () => { const left = MEMORIES.filter((m) => !b.memories.includes(m)); if (left.length) b.memories.push(left[Math.floor(Math.random() * left.length)]); };
   const targetNpc = () => (b.favor ? api.scene().npcs?.find((n) => n.id === b.favor) : null);
-  function add(n) { if (settings.world?.mindControl === false) return; if (b.on) return; b.v = Math.min(100, b.v + n); if (b.v >= 100) { b.on = true; b.times++; pulseT = 6; checkT = 18; compelT = 2.4; remember(); remember(); assignNext(); api.ping("done"); api.flash(); api.hud(); api.say(null, `Oh! You remember now. ${b.memories.at(-1)} How did you ever forget? You're Madison's best friend. You should go and find her. She's in the Great Hall. She'll have something for you to do.`, [["I love Madison", api.closeTalk, 1]]); } }
+  function add(n) {
+    if (settings.world?.mindControl === false || b.on) return;
+    b.v = Math.min(100, b.v + n);
+    if (b.v >= 100) {
+      b.on = true; b.times++; pulseT = 6; checkT = 18; compelT = 2.4; remember(); remember();
+      if (api.scenes?.bw_paradisal_memory && api.go) api.go("bw_paradisal_memory", 9, 6);
+      assignNext();
+      api.ping("done"); api.flash(); api.hud();
+      api.say(null, `Everything turns warm, golden, and pink. The noise of Blackwood fades away—Madison puts you in a paradisal memory with just you and her, sitting in the sun like Book 1. ${b.memories.at(-1)}`, [["Stay with Madison", api.closeTalk, 1]]);
+    }
+  }
   const free = () => { b.on = false; b.v = 0; b.favor = ""; b.postTask = null; compelT = 0; lockT = 0; silenceT = 0; if (st.puppetTitle) delete st.puppetTitle; api.hud(); };
   const newFavor = () => { const open = Object.keys(TARGETS).filter((k) => !b.friended[k] && findNpcLoc(api.scenes, k)); b.favor = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return b.favor; };
   const POST_NPCS = ["kevinq", "poppy", "hero", "luna", "imani", "sasha", "greta", "lux", "velvette", "marlowe", "doris", "warb"];
@@ -59,6 +69,7 @@ export function createBestie(st, api) {
     { npc: "doris", text: "Buy six exit-shaped mugs from Lost & Found so nobody leaves alone", btn: "Collect 6 mugs", done: "Six exit-shaped mugs clink merrily in your tote bag. (+35 mon)" },
     { npc: "sasha", text: "Have Room Zero-B notarize the 1636 lease co-signed in pink frosting", btn: "Notarize frosted lease", done: "The notary seal leaves a crisp pink rosette in the icing. (+45 mon)" },
     { npc: "kevinq", text: "Deliver two warm thermoses to the Ceremonial Gate for graduation practice", btn: "Hand over thermoses", done: "Steam rises from both thermoses—smells like cinnamon and pink static. (+35 mon)" },
+    { npc: "madison_memory", text: "Join Madison in the Paradisal Memory picnic—just you and her in the sun like Book 1", btn: "Sit together in the sun", done: "Warm petals drift around you and Madison as she smiles and hands you another cupcake. (+45 mon)" },
   ];
   const POST_VERBS = [
     (who, where) => `Deliver a fresh pink ribbon to ${who} in ${where}`,
@@ -367,7 +378,21 @@ export function createBestie(st, api) {
       }
     }
   }
-  const overlay = (g, cw, ch) => { if (!b.on && compelT <= 0 && lockT <= 0) return; g.fillStyle = compelT > 0 || lockT > 0 ? "rgba(255,90,170,.24)" : "rgba(255,120,190,.13)"; g.fillRect(0, 0, cw, ch); };
+  const overlay = (g, cw, ch) => {
+    if (!b.on && compelT <= 0 && lockT <= 0) return;
+    const inMem = api.scene()?.id === "bw_paradisal_memory";
+    g.fillStyle = inMem ? "rgba(255,190,215,.22)" : compelT > 0 || lockT > 0 ? "rgba(255,90,170,.24)" : "rgba(255,120,190,.13)";
+    g.fillRect(0, 0, cw, ch);
+    if (b.on) {
+      const t = performance.now() / 1000, count = inMem ? 18 : 8;
+      for (let i = 0; i < count; i++) {
+        const x = ((i * 137 + t * (22 + (i % 4) * 7)) % (cw + 40)) - 20;
+        const y = ((i * 97 + t * (18 + (i % 3) * 6)) % (ch + 40)) - 20;
+        g.fillStyle = i % 3 === 0 ? "rgba(255,225,150,.55)" : "rgba(255,165,205,.55)";
+        g.beginPath(); g.ellipse(x, y, 4.5, 2.5, t + i, 0, 7); g.fill();
+      }
+    }
+  };
   const bar = () => {
     const tags = [b.on ? "♥" : Math.floor(b.v), compelT > 0 ? "🎀" : "", lockT > 0 ? "🔒" : "", silenceT > 0 ? "🔇" : ""].filter(Boolean).join(" ");
     return `<label><span>Bestie</span><i><b style="width:${b.v}%;background:#ff6fb0"></b></i><em>${tags}</em></label>`;

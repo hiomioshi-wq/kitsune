@@ -190,6 +190,23 @@ const BW = {
     hall: { name: "The Great Hall", room: 1, w: 22, h: 11, base: "carpet", r: [[1, 1, 20, 2, "stone"]], props: [["bench", 4, 4], ["bench", 4, 6], ["bench", 17, 4], ["bench", 17, 6], ["table", 8, 2], ["table", 13, 2], ["armor", 2, 2], ["armor", 19, 2]],
       npcs: [npc("madison", "Madison", "Madison", 7, 7, "bw-oneshot", ["Bestie! Have a cupcake! You remember when I saved your life, right? You will.", "I'm home. I say it every day. Someone told me to.", "They don't work on me. They've never worked on me. Isn't that funny?"]), npc("greta", "Greta", "Greta Vance", 15, 7, "bw-ep04", ["Three terms as Student Council President. Two hundred years old. I have a four-hundred-slide manifesto and I will fucking use it.", "I'm on a liquid diet. Cupcakes don't work on me. Smoothies, it turns out, are another matter."])],
       doors: [{ x: 21, y: 5, to: "stairs", tx: 1, ty: 4, label: "Open the east stairwell" }, { x: 10, y: 0, to: "panopticon", tx: 7, ty: 8, label: "Climb the spire" }, { x: 0, y: 5, to: "belltower", tx: 13, ty: 5, label: "Climb the Bell Tower" }] },
+    bw_paradisal_memory: { name: "Madison's Paradisal Memory · Book 1", room: 1, w: 18, h: 12, base: "lawn", bg: "#ffdfe9", tint: "rgba(255, 190, 215, .20)",
+      r: [[8, 6, 2, 5, "path"], [6, 3, 6, 4, "gold"]],
+      props: [["tree", 2, 2], ["tree", 15, 2], ["tree", 2, 9], ["tree", 15, 9], ["lampost", 5, 3], ["lampost", 12, 3], ["bench", 5, 7], ["bench", 12, 7]],
+      npcs: [
+        npc("madison_memory", "Madison", "Madison (Paradisal Memory)", 9, 4, "bw-oneshot", [
+          "Everything's warm and quiet here, bestie. Just you and me in the sun, like Book 1.",
+          "Remember when I pulled you out of the east stairwell? You never have to be scared again.",
+          "Stay as long as you want. The cupcakes are still warm, and nobody else can bother us here.",
+        ]),
+        npc("bw_mem_stairwell", null, "Sunlit Stairwell Memory", 4, 5, "bw-oneshot", [
+          "A golden memory: Madison caught your collar before the east stairwell closed, smiling like nothing could touch you.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_pond", null, "Duck Pond Picnic Memory", 13, 5, "bw-oneshot", [
+          "A warm memory: her pink ribbon upside down against a cloudless sky as she pulled you onto the sunlit grass.",
+        ], { art: "table", verb: "Remember" }),
+      ],
+      doors: [{ x: 9, y: 11, to: "hall", tx: 7, ty: 8, label: "Step out to The Great Hall" }] },
     stairs: { name: "The East Stairwell", room: 1, w: 28, h: 9, base: "stone", bg: "#07060a", tint: "rgba(70,0,10,.2)", toothLine: "The east stairwell opened its steps and ate you. It has had freshmen, faculty and a canoe. It was the 1952 dean.", teeth: [5, 8, 11, 14, 17, 20, 23].flatMap((x) => [1, 2, 3, 4, 5, 6, 7].map((y) => [x, y])),
       doors: [{ x: 0, y: 4, to: "hall", tx: 20, ty: 5, label: "Back to the Great Hall" }, { x: 27, y: 4, to: "lost", tx: 1, ty: 5, label: "Open the Lost & Found" }] },
     lost: { name: "Lost & Found", room: 1, w: 18, h: 11, base: "wood", props: [["shelf", 3, 1], ["shelf", 4, 1], ["shelf", 5, 1], ["shelf", 10, 1], ["shelf", 11, 1], ["shelf", 12, 1], ["canoe", 14, 7], ["armor", 15, 2], ["owl", 7, 1]],
