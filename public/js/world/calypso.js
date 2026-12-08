@@ -85,6 +85,19 @@ export function createSong(st, api) {
     return s.errand;
   };
   const POST_NPCS = ["mark", "brad", "dolly", "ivy", "noor", "pia", "lastcook", "encorelead", "cafe_kid", "vince_adored", "devon_krause", "tyler_brandt"];
+  // Book-accurate Calypso tasks beyond converting other people.
+  const BOOK_TASKS = [
+    { npc: "cal_lounge_flyer", text: "Issue three-part harmony boarding passes at Terminal C Lounge", btn: "Stamp boarding pass", done: "Every boarding pass hums in crisp C-sharp as travelers smile and board. (+40 mon)" },
+    { npc: "cal_terms_counsel", text: "Notarize Calypso's fine-print love letter past paragraph eighty at Terms Pavilion", btn: "Initial clause 81", done: "Clause 81 through 400 initialed—complimentary for the next 40,000 years. (+40 mon)" },
+    { npc: "cal_manifest_purser", text: "Check complimentary 40,000-year luggage at the Siren Passenger Desk", btn: "Tag suitcase", done: "The boardwalk turnstile clicks open by itself with a warm chord. (+40 mon)" },
+    { npc: "encorelead", text: "Soundcheck the 4:45 a.m. Under-Tide bassline on the Encore Stage", btn: "Tune C-sharp chord", done: "The stage lights pulse gold and four hundred voices lock into harmony. (+45 mon)" },
+    { npc: "lastcook", text: "Pour Suite 444 sparkling water at the 24-hour diner counter (bill deferred to season nine)", btn: "Pour sparkling water", done: "Sparkling water poured; the locked stairwell swings open on the first hum. (+40 mon)" },
+    { npc: "cafe_kid", text: "Deliver 1973 lake-ghost s'mores from Cabin Four to Halcyon High Cafeteria", btn: "Serve s'mores", done: "Even the 1973 lake ghost gives a polite thumbs-up from the rafters. (+35 mon)" },
+    { npc: "inc_quay_piper", text: "Sync the Salt Soundings Pier foghorn to Calypso's three bright notes", btn: "Tune foghorn", done: "Three warm C-sharp notes roll cleanly across the harbor. (+40 mon)" },
+    { npc: "inc_bowl_cook", text: "Leave a complimentary espresso tray at Empty Bowl Kitchen so nobody fights over it", btn: "Set espresso tray", done: "Four hundred doorbusters hum peacefully in line for espresso. (+35 mon)" },
+    { npc: "inc_trophy_curator", text: "Polish Calypso's 40,000-year Zero Character Growth trophy in Halcyon Trophy Hall", btn: "Polish trophy", done: "The brass plaque gleams—Calypso laughs warmly inside your skull. (+40 mon)" },
+    { npc: "mark", text: "Leave three bright humming notes on the Tanner Barn rafters", btn: "Hum three notes", done: "The barn timber resonates softly in C-sharp. (+35 mon)" },
+  ];
   const POST_VERBS = [
     (who, where) => `Tune ${who}'s three-note harmony in ${where}`,
     (who, where) => `Collect a Siren tribute from ${who} in ${where}`,
@@ -92,6 +105,12 @@ export function createSong(st, api) {
     (who, where) => `Check that ${who} in ${where} hasn't stopped humming`,
   ];
   const newPostTask = () => {
+    const bookPool = BOOK_TASKS.filter((t) => findNpcLoc(api.scenes, t.npc));
+    if (bookPool.length && Math.random() < 0.78) {
+      const pick = bookPool[Math.floor(Math.random() * bookPool.length)];
+      s.postTask = { npc: pick.npc, text: pick.text, btn: pick.btn, done: pick.done, pay: 40 };
+      return s.postTask;
+    }
     let pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
     if (!pool.length) pool = allRealmNpcs();
     const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : (findCalypsoLoc()?.n?.id || "calypso");
@@ -100,6 +119,11 @@ export function createSong(st, api) {
     const text = calypsoIds.has(npc) ? "Sing the encore for Calypso." : POST_VERBS[Math.floor(Math.random() * POST_VERBS.length)](nameOf(npc), where);
     s.postTask = { npc, text };
     return s.postTask;
+  };
+  const assignNext = () => {
+    s.errand = ""; s.postTask = null;
+    if (Math.random() < 0.5) { newPostTask(); return; }
+    if (!newErrand()) newPostTask();
   };
   const nameOf = (id) => { for (const sc of Object.values(api.scenes)) { const n = sc.npcs?.find((x) => x.id === id); if (n) return n.name; } return id; };
 
@@ -206,19 +230,20 @@ export function createSong(st, api) {
   function interact(e) {
     if (s.on && s.errand === e.id) {
       api.say(e, `Wait—why am I humming? Oh. Oh, Calypso wants to know what I want?`, [["Share the song", () => {
-        s.enthralled[e.id] = 1; s.errand = ""; api.reward(30); api.ping("done");
+        s.enthralled[e.id] = 1; assignNext(); api.reward(30); api.ping("done");
         const x = tiers();
-        const next = newErrand() || newPostTask()?.npc;
-        api.say(e, `${esc(e.name)} starts humming along. (${count()} of ${total}, +30 mon)${x}`, [[next ? "Next target" : "Back to Calypso", api.closeTalk, 1]]);
+        api.say(e, `${esc(e.name)} starts humming along. (${count()} of ${total}, +30 mon)${x}`, [["Next verse", api.closeTalk, 1]]);
         api.hud();
       }, 1]]);
       return true;
     }
     if (s.on && s.postTask && s.postTask.npc === e.id) {
-      api.say(e, `Hmm-hmm-hmm... Calypso sent you for the encore? Here—take this for her.`, [["Complete Calypso's encore", () => {
-        s.postTask = null; s.postDone = (s.postDone || 0) + 1; api.reward(35); api.ping("done");
-        const next = newPostTask(); api.hud();
-        api.say(e, `Chorus tuned! (+35 mon · ${s.postDone} encores done) Next up: ${next.text}`, [["Back to the song", api.closeTalk, 1]]);
+      const pt = s.postTask;
+      api.say(e, `Calypso's order: ${pt.text}`, [[pt.btn || "Complete Calypso's encore", () => {
+        s.postDone = (s.postDone || 0) + 1; api.reward(pt.pay || 35); api.ping("done");
+        assignNext(); api.hud();
+        const nextTxt = s.postTask ? s.postTask.text : s.errand ? `Share the song with ${nameOf(s.errand)}` : "Sing for Calypso";
+        api.say(e, `${pt.done || `Chorus tuned! (+${pt.pay || 35} mon · ${s.postDone} encores done)`} Next up: ${nextTxt}`, [["Back to the song", api.closeTalk, 1]]);
       }, 1]]);
       return true;
     }

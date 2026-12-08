@@ -43,8 +43,23 @@ export function createBestie(st, api) {
   const targetNpc = () => (b.favor ? api.scene().npcs?.find((n) => n.id === b.favor) : null);
   function add(n) { if (settings.world?.mindControl === false) return; if (b.on) return; b.v = Math.min(100, b.v + n); if (b.v >= 100) { b.on = true; b.times++; pulseT = 6; checkT = 18; compelT = 2.4; remember(); remember(); api.ping("done"); api.flash(); api.hud(); api.say(null, `Oh! You remember now. ${b.memories.at(-1)} How did you ever forget? You're Madison's best friend. You should go and find her. She's in the Great Hall. She'll have something for you to do.`, [["I love Madison", api.closeTalk, 1]]); } }
   const free = () => { b.on = false; b.v = 0; b.favor = ""; b.postTask = null; compelT = 0; lockT = 0; silenceT = 0; if (st.puppetTitle) delete st.puppetTitle; api.hud(); };
-  const newFavor = () => { const open = Object.keys(TARGETS).filter((k) => !b.friended[k]); b.favor = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return b.favor; };
+  const newFavor = () => { const open = Object.keys(TARGETS).filter((k) => !b.friended[k] && findNpcLoc(api.scenes, k)); b.favor = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return b.favor; };
   const POST_NPCS = ["kevinq", "poppy", "hero", "luna", "imani", "sasha", "greta", "lux", "velvette", "marlowe", "doris", "warb"];
+  // Book-accurate Madison tasks beyond converting other people.
+  const BOOK_TASKS = [
+    { npc: "bw_bake_judge", text: "Smuggle Madison's smoking 12-tier friendship sponge onto the Bake-Off table", btn: "Set down pink cake", done: "The smoke alarm chirps twice and the Steward politely applauds. (+40 mon)" },
+    { npc: "bw_sasha_cake", text: "Carry Sasha's three-tier wedding cake across Sub-Floor B with Madison's frosting note", btn: "Deliver frosting note", done: "You tuck a pink ribbon into the buttercream without smudging a tier. (+40 mon)" },
+    { npc: "bw_wbrk_dj", text: "Bribe the WBRK 13.5 DJ to dedicate two hours of static to your friendship", btn: "Queue friendship static", done: "WBRK 13.5 broadcasts two solid hours of warm pink static across campus. (+40 mon)" },
+    { npc: "bw_parents_sasha", text: "File Sasha's Parents' Night emergency guardian form (co-signed in frosting)", btn: "File frosted form", done: "The clipboard sticks to your paws—form filed in triplicate. (+40 mon)" },
+    { npc: "bw_smuggler_vendor", text: "Offer the Night Market Alderman a cupcake instead of collateralized Tuesdays", btn: "Pay in cupcakes", done: "The Alderman inspects the sprinkles and stamps your receipt PAID. (+40 mon)" },
+    { npc: "bw_hp_realtor", text: "Trim Hell's Peak lawn to exactly 2.500 inches with eyebrow scissors while smiling", btn: "Trim to 2.500 inches", done: "Every single blade measures 2.500 inches on the HOA caliper. (+45 mon)" },
+    { npc: "vendm", text: "Bring extra quarters to Vending Machine #4's funeral director", btn: "Deposit quarters", done: "Coil B4 chimes softly in gratitude for the memorial quarters. (+35 mon)" },
+    { npc: "bw_east_porter", text: "Reserve a front-row cushion on the Two-Way Bridge before the chimes ring", btn: "Place pink cushion", done: "The cushion is fluffed and centered right where Madison likes to sit. (+35 mon)" },
+    { npc: "greta", text: "Hand out fresh pink ribbons for the Choir Loft walkout", btn: "Tie pink ribbons", done: "Everyone in the Great Hall now matches Madison's exact shade of pink. (+35 mon)" },
+    { npc: "doris", text: "Buy six exit-shaped mugs from Lost & Found so nobody leaves alone", btn: "Collect 6 mugs", done: "Six exit-shaped mugs clink merrily in your tote bag. (+35 mon)" },
+    { npc: "sasha", text: "Have Room Zero-B notarize the 1636 lease co-signed in pink frosting", btn: "Notarize frosted lease", done: "The notary seal leaves a crisp pink rosette in the icing. (+45 mon)" },
+    { npc: "kevinq", text: "Deliver two warm thermoses to the Ceremonial Gate for graduation practice", btn: "Hand over thermoses", done: "Steam rises from both thermoses—smells like cinnamon and pink static. (+35 mon)" },
+  ];
   const POST_VERBS = [
     (who, where) => `Deliver a fresh pink ribbon to ${who} in ${where}`,
     (who, where) => `Remind ${who} in ${where} that Madison saved their life`,
@@ -52,12 +67,23 @@ export function createBestie(st, api) {
     (who, where) => `Check ${who}'s cupcake supply in ${where}`,
   ];
   const newPostTask = () => {
+    const bookPool = BOOK_TASKS.filter((t) => findNpcLoc(api.scenes, t.npc));
+    if (bookPool.length && Math.random() < 0.78) {
+      const pick = bookPool[Math.floor(Math.random() * bookPool.length)];
+      b.postTask = { npc: pick.npc, text: pick.text, btn: pick.btn, done: pick.done, pay: 40 };
+      return b.postTask;
+    }
     const pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
     const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "madison";
     const where = TARGETS[npc] || "the Great Hall";
     const text = npc === "madison" ? "Report back to Madison in the Great Hall." : POST_VERBS[Math.floor(Math.random() * POST_VERBS.length)](nameOf(npc), where);
     b.postTask = { npc, text };
     return b.postTask;
+  };
+  const assignNext = () => {
+    b.favor = ""; b.postTask = null;
+    if (Math.random() < 0.5) { newPostTask(); return; }
+    if (!newFavor()) newPostTask();
   };
   const nameOf = (id) => { for (const sc of Object.values(api.scenes)) { const n = sc.npcs?.find((x) => x.id === id); if (n) return n.name; } return id; };
   const total = Object.keys(TARGETS).length, count = () => Object.keys(b.friended).length;
@@ -144,13 +170,15 @@ export function createBestie(st, api) {
     if (b.on && ["saffron", "lunch", "marlowe"].includes(e.id)) { api.say(e, e.id === "saffron" ? "Oh, sweet pea, look at you. Pink round the eyes. When did you last eat something real? Sit. Being properly fed closes the connection. It won't take the memories, those are yours now, but you'll stop carrying her bags." : e.id === "marlowe" ? "Pink pupils, zero pulse, humming about cupcakes? Here—saltine crackers and tap water. Evict her out of your head right now." : "Baby, that child has been feeding you sugar! Sit down. Nutmeg in the mac and cheese. Eat every bite. You'll still think she saved your life. You just won't care so much.", [["Break the compulsion", () => { free(); api.ping("done"); api.say(e, `You blink. The pink goes out of everything. You don't feel her pulling any more. You still remember it, though. You've got ${b.memories.length} memories that never happened, and you can't tell from the inside. They're in your case file.`, [["Thanks", api.closeTalk, 1]]); }]]); return true; }
     if (b.on && b.favor === e.id) {
       if (e.id === "greta" && b.smoothie < 2) { b.smoothie = 1; api.say(e, "A cupcake? I'm on a liquid diet. I've been on it for two hundred years. Take that away before I add you to the manifesto.", [["Ask Madison", api.closeTalk, 1]]); return true; }
-      api.say(e, e.id === "greta" ? "A blood-orange smoothie? How thoughtful. Mm. That's... oh. Oh, when did Madison save my life?" : FLAVOR[e.id] || `For me? From Madison? That's so... mmf. Oh. Oh! I remember now. Madison saved my life.`, [["Good. Good friend.", () => { b.friended[e.id] = 1; b.favor = ""; api.reward(25); api.ping("done"); const x = tiers(); api.say(e, `${esc(e.name)} is Madison's friend now. (${count()} of ${total}, +25 mon)${x}`, [["Back to Madison", api.closeTalk, 1]]); api.hud(); }, 1]]); return true;
+      api.say(e, e.id === "greta" ? "A blood-orange smoothie? How thoughtful. Mm. That's... oh. Oh, when did Madison save my life?" : FLAVOR[e.id] || `For me? From Madison? That's so... mmf. Oh. Oh! I remember now. Madison saved my life.`, [["Good. Good friend.", () => { b.friended[e.id] = 1; assignNext(); api.reward(25); api.ping("done"); const x = tiers(); api.say(e, `${esc(e.name)} is Madison's friend now. (${count()} of ${total}, +25 mon)${x}`, [["Next task", api.closeTalk, 1]]); api.hud(); }, 1]]); return true;
     }
     if (b.on && b.postTask && b.postTask.npc === e.id) {
-      api.say(e, `Oh! Madison sent you? Of course—anything for Madison! Here, take this back to her.`, [["Complete Madison's order", () => {
-        b.postTask = null; b.postDone = (b.postDone || 0) + 1; api.reward(30); api.ping("done");
-        const next = newPostTask(); api.hud();
-        api.say(e, `Order complete! (+30 mon · ${b.postDone} duties done) Next up: ${next.text}`, [["On my way", api.closeTalk, 1]]);
+      const pt = b.postTask;
+      api.say(e, `Madison's order: ${pt.text}`, [[pt.btn || "Complete Madison's order", () => {
+        b.postDone = (b.postDone || 0) + 1; api.reward(pt.pay || 30); api.ping("done");
+        assignNext(); api.hud();
+        const nextTxt = b.postTask ? b.postTask.text : b.favor ? `Take a cupcake to ${nameOf(b.favor)}` : "Report back to Madison";
+        api.say(e, `${pt.done || `Order complete! (+${pt.pay || 30} mon · ${b.postDone} duties done)`} Next up: ${nextTxt}`, [["On my way", api.closeTalk, 1]]);
       }, 1]]);
       return true;
     }

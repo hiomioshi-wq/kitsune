@@ -60,8 +60,21 @@ export function createAmbiance(st, api) {
   const nameOf = (id) => { for (const sc of Object.values(api.scenes || {})) { const n = sc.npcs?.find((x) => x.id === id); if (n) return n.name; } return id; };
 
   const free = () => { l.on = false; l.v = 0; l.errand = ""; l.postTask = null; glareT = 0; lockT = 0; silenceT = 0; if (st.puppetTitle) delete st.puppetTitle; api.hud(); };
-  const newErrand = () => { const open = Object.keys(TARGETS).filter((k) => !l.charmed[k]); l.errand = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return l.errand; };
+  const newErrand = () => { const open = Object.keys(TARGETS).filter((k) => !l.charmed[k] && findNpcLoc(api.scenes, k)); l.errand = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return l.errand; };
   const POST_NPCS = ["kevinq", "poppy", "hero", "luna", "greta", "doris", "finch", "bw_hp_realtor", "bw_market_broker"];
+  // Book-accurate Lux & Velvette tasks beyond converting other people.
+  const BOOK_TASKS = [
+    { npc: "bw_hp_realtor", text: "Issue Velvette's 2.5-inch hedge citation at Hell's Peak Open House (no saying 'please')", btn: "Serve HOA citation", done: "The realtor freezes mid-sentence before 'please' can escape. Citation logged! (+40 mon)" },
+    { npc: "bw_appeal_clerk", text: "File Lux's Mandatory Gratitude waiver at The Appeal Window", btn: "Stamp gratitude waiver", done: "The clerk signs twice under a perfectly angled golden spotlight. (+40 mon)" },
+    { npc: "bw_sasha_cake", text: "Inspect the Guest List Parlor dessert tray—nobody leaves the zip code until dessert", btn: "Approve dessert lighting", done: "The silver platters gleam at 3,200 Kelvin. Lux approves. (+40 mon)" },
+    { npc: "bw_market_broker", text: "Collect Lux's Panopticon ambiance surcharge from the Under-Quad Night Market", btn: "Collect ambiance fee", done: "The broker hands over a neat pouch of mon without daring to ask for a receipt. (+45 mon)" },
+    { npc: "editor83", text: "Replace The Blackwood Gazette's front-page photo with Lux's approved lighting", btn: "Swap front page", done: "Every copy on campus now glows with immaculate Panopticon rim-lighting. (+40 mon)" },
+    { npc: "finch", text: "Calibrate the Panopticon overhead camera in Exam Hall 2B", btn: "Align spotlight", done: "The golden beam snaps dead-center onto the podium. (+35 mon)" },
+    { npc: "doris", text: "Deliver Velvette's decorative emergency teaspoons to Lost & Found", btn: "Stock teaspoons", done: "Six sharpened teaspoons lined up in pristine silver rows. (+35 mon)" },
+    { npc: "greta", text: "Audit the Great Hall chandelier wattage for Lux's evening broadcast", btn: "Boost wattage", done: "The Great Hall shimmers like a velvet gala. (+35 mon)" },
+    { npc: "ringer", text: "Tune the Bell Tower chimes to match the Panopticon intercom jingle", btn: "Tune intercom chime", done: "The campus bells ring out in Lux's signature three-note cue. (+40 mon)" },
+    { npc: "briar", text: "Prune the Botany Greenhouse orchids to match Lux's loft centerpiece", btn: "Trim orchids", done: "Not a single petal out of frame—Velvette puts Gerald away. (+35 mon)" },
+  ];
   const POST_VERBS = [
     (who, where) => `Adjust the Panopticon spotlight for ${who} in ${where}`,
     (who, where) => `Collect Lux's HOA ambiance fee from ${who} in ${where}`,
@@ -69,12 +82,23 @@ export function createAmbiance(st, api) {
     (who, where) => `Have ${who} in ${where} sign Lux's Mandatory Gratitude waiver`,
   ];
   const newPostTask = () => {
+    const bookPool = BOOK_TASKS.filter((t) => findNpcLoc(api.scenes, t.npc));
+    if (bookPool.length && Math.random() < 0.78) {
+      const pick = bookPool[Math.floor(Math.random() * bookPool.length)];
+      l.postTask = { npc: pick.npc, text: pick.text, btn: pick.btn, done: pick.done, pay: 40 };
+      return l.postTask;
+    }
     const pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
     const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "lux";
     const where = TARGETS[npc] || "the Panopticon";
     const text = npc === "lux" ? "Report back to Lux in the Panopticon." : POST_VERBS[Math.floor(Math.random() * POST_VERBS.length)](nameOf(npc), where);
     l.postTask = { npc, text };
     return l.postTask;
+  };
+  const assignNext = () => {
+    l.errand = ""; l.postTask = null;
+    if (Math.random() < 0.5) { newPostTask(); return; }
+    if (!newErrand()) newPostTask();
   };
 
   function add(n) {
@@ -173,17 +197,19 @@ export function createAmbiance(st, api) {
     }
     if (l.on && l.errand === e.id) {
       api.say(e, `Wait—why is the lighting suddenly so flattering? Oh. Oh, Lux wants me to sign the ambiance waiver?`, [["Set the spotlight", () => {
-        l.charmed[e.id] = 1; l.errand = ""; api.reward(30); api.ping("done");
-        api.say(e, `${esc(e.name)} steps into Lux's spotlight. (${count()} of ${total}, +30 mon)`, [["Back to Lux", api.closeTalk, 1]]);
+        l.charmed[e.id] = 1; assignNext(); api.reward(30); api.ping("done");
+        api.say(e, `${esc(e.name)} steps into Lux's spotlight. (${count()} of ${total}, +30 mon)`, [["Next order", api.closeTalk, 1]]);
         api.hud();
       }, 1]]);
       return true;
     }
     if (l.on && l.postTask && l.postTask.npc === e.id) {
-      api.say(e, `Oh! Lux and Velvette sent you? Don't tell Velvette I almost said 'please'—here!`, [["Complete VIP duty", () => {
-        l.postTask = null; l.postDone = (l.postDone || 0) + 1; api.reward(35); api.ping("done");
-        const next = newPostTask(); api.hud();
-        api.say(e, `VIP duty complete! (+35 mon · ${l.postDone} done) Next up: ${next.text}`, [["On my way", api.closeTalk, 1]]);
+      const pt = l.postTask;
+      api.say(e, `Lux & Velvette's VIP order: ${pt.text}`, [[pt.btn || "Complete VIP duty", () => {
+        l.postDone = (l.postDone || 0) + 1; api.reward(pt.pay || 35); api.ping("done");
+        assignNext(); api.hud();
+        const nextTxt = l.postTask ? l.postTask.text : l.errand ? `Bring ${nameOf(l.errand)} into the spotlight` : "Report back to Lux";
+        api.say(e, `${pt.done || `VIP duty complete! (+${pt.pay || 35} mon · ${l.postDone} done)`} Next up: ${nextTxt}`, [["On my way", api.closeTalk, 1]]);
       }, 1]]);
       return true;
     }

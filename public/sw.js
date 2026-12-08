@@ -1,6 +1,6 @@
 // Kitsune offline support. The app shell is cached on install; pages and
 // API answers you've already opened keep working without a connection.
-const VERSION = "kitsune-v547";
+const VERSION = "kitsune-v548";
 const SHELL = [
   "/", "/index.html", "/css/app.css", "/css/premium.css", "/css/interface.css", "/css/store.css", "/css/overhaul.css", "/icon.svg", "/manifest.webmanifest",
   "/js/main.js", "/js/util.js", "/js/store.js", "/js/palette.js", "/js/nowpill.js", "/js/profiles.js", "/js/themes.js", "/js/privacy.js", "/js/readers/audio.js", "/js/plus/shell.js",
