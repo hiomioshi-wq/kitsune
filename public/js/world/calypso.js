@@ -2,7 +2,7 @@
 // Hear enough of her song and you stop saying no—until Juniper Vance, Ena, or Kaina breaks the spell.
 import { esc } from "../util.js";
 import { settings } from "../store.js";
-import { speakAs, execVoiceCmds, askChatLine, findNpcLoc, nextDoorTo } from "./mindai.js";
+import { speakAs, execVoiceCmds, askChatLine, findNpcLoc, nextDoorTo, steerTo } from "./mindai.js";
 
 const T = 32;
 const WANTS = [
@@ -290,12 +290,10 @@ export function createSong(st, api) {
       }
       return [ax, ay];
     }
-    // Full autoplay when mind controlled: walk straight to the current objective (or Calypso).
+    // Full autoplay when mind controlled: pathfind around walls to the current objective (or Calypso).
     const tgt = taskGoal() || calypso();
     if (!tgt) return [ax, ay];
-    const dx = (tgt.x + .5) * T - api.px(), dy = (tgt.y + .5) * T - api.py(), d = Math.hypot(dx, dy);
-    if (d > 28) return [dx / d, dy / d];
-    return [0, 0];
+    return steerTo(api.scene(), api.px(), api.py(), tgt.x, tgt.y, tgt.to ? 18 : 28);
   }
 
   function autoStep() {

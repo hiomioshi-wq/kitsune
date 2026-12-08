@@ -613,3 +613,78 @@ export async function speakAs(who, userText, stateSummary = "") {
   const list = FALLBACKS[key] || [`${typeof who === "object" && who?.lines?.[0] ? who.lines[0] : "Good luck out there."}`];
   return { ...parseVoiceCmds(list[Math.floor(Math.random() * list.length)]), provider: "offline" };
 }
+
+// Fast grid BFS pathfinder for mind-controlled autoplay inside a room.
+// Routes around walls, pillars, and furniture using sc.solid, and keeps the player's
+// foot hitbox centered in open tiles so they never snag on corners.
+const _pathCache = { key: "", wx: 0, wy: 0 };
+export function steerTo(sc, px, py, gx, gy, stopDist = 28) {
+  const T = 32;
+  const tx = (gx + 0.5) * T, ty = (gy + 0.5) * T;
+  const dx = tx - px, dy = ty - py, d = Math.hypot(dx, dy);
+  if (d <= stopDist) return [0, 0];
+  if (!sc?.solid || !sc.w || !sc.h) return [dx / d, dy / d];
+
+  const w = sc.w, h = sc.h, solid = sc.solid;
+  const sx = Math.max(0, Math.min(w - 1, Math.floor(px / T)));
+  const sy = Math.max(0, Math.min(h - 1, Math.floor((py + 8) / T)));
+  const ex = Math.max(0, Math.min(w - 1, Math.floor(gx)));
+  const ey = Math.max(0, Math.min(h - 1, Math.floor(gy)));
+  if (sx === ex && sy === ey) return [dx / d, dy / d];
+
+  const key = `${sc.id || ""}:${sx},${sy}->${ex},${ey}`;
+  if (_pathCache.key === key) {
+    const wx = _pathCache.wx - px, wy = _pathCache.wy - py, wd = Math.hypot(wx, wy);
+    if (wd > 4) return [wx / wd, wy / wd];
+  }
+
+  const start = sy * w + sx, goal = ey * w + ex;
+  const prev = new Int32Array(w * h).fill(-1);
+  const q = new Int32Array(w * h);
+  let head = 0, tail = 0;
+  q[tail++] = start;
+  prev[start] = start;
+
+  const isOpen = (x, y) => x >= 0 && y >= 0 && x < w && y < h && !solid[y * w + x];
+  let best = -1, bestDist = Infinity;
+
+  while (head < tail) {
+    const cur = q[head++];
+    const cx = cur % w, cy = (cur - cx) / w;
+    const dist = Math.abs(cx - ex) + Math.abs(cy - ey);
+    if (dist < bestDist) { bestDist = dist; best = cur; }
+    if (cur === goal || (solid[goal] && dist === 1)) { best = cur; break; }
+
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (let i = 0; i < 4; i++) {
+      const nx = cx + dirs[i][0], ny = cy + dirs[i][1];
+      if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+      const ni = ny * w + nx;
+      if (prev[ni] !== -1) continue;
+      if (ni !== goal && solid[ni]) continue;
+      prev[ni] = cur;
+      q[tail++] = ni;
+    }
+    const diags = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+    for (let i = 0; i < 4; i++) {
+      const ox = diags[i][0], oy = diags[i][1];
+      const nx = cx + ox, ny = cy + oy;
+      if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+      const ni = ny * w + nx;
+      if (prev[ni] !== -1) continue;
+      if (ni !== goal && solid[ni]) continue;
+      if (!isOpen(cx + ox, cy) || !isOpen(cx, cy + oy)) continue;
+      prev[ni] = cur;
+      q[tail++] = ni;
+    }
+  }
+
+  if (best === -1 || best === start) return [dx / d, dy / d];
+  let step = best;
+  while (prev[step] !== start && prev[step] !== -1) step = prev[step];
+  const nx = step % w, ny = (step - nx) / w;
+  const wx = (nx + 0.5) * T, wy = (ny + 0.5) * T - 6;
+  _pathCache.key = key; _pathCache.wx = wx; _pathCache.wy = wy;
+  const rx = wx - px, ry = wy - py, rd = Math.hypot(rx, ry);
+  return rd > 1 ? [rx / rd, ry / rd] : [dx / d, dy / d];
+}
