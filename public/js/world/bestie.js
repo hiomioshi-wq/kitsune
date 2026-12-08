@@ -166,9 +166,7 @@ export function createBestie(st, api) {
     return api.say(e, b.memories.length ? "Bestie! You came back! You remember when I saved your life, right? Have a cupcake." : "Hi! I'm Madison! You look like you could use a friend. Have a cupcake. They're free. They're always free.", [["Eat the cupcake (full heal)", () => { api.heal(99); remember(); api.closeTalk(); add(55); }], ...aiBtn, ["No thanks", () => { api.say(e, "That's okay! They don't work if you don't eat them. So you'll just have to eat one. Eventually. Everybody gets hungry.", [["Back away", api.closeTalk, 1]]); }, 1]]);
   }
   function interact(e) {
-    if (e.id === "madison") { talkMadison(e); return true; }
-    if (b.on && ["saffron", "lunch", "marlowe"].includes(e.id)) { api.say(e, e.id === "saffron" ? "Oh, sweet pea, look at you. Pink round the eyes. When did you last eat something real? Sit. Being properly fed closes the connection. It won't take the memories, those are yours now, but you'll stop carrying her bags." : e.id === "marlowe" ? "Pink pupils, zero pulse, humming about cupcakes? Here—saltine crackers and tap water. Evict her out of your head right now." : "Baby, that child has been feeding you sugar! Sit down. Nutmeg in the mac and cheese. Eat every bite. You'll still think she saved your life. You just won't care so much.", [["Break the compulsion", () => { free(); api.ping("done"); api.say(e, `You blink. The pink goes out of everything. You don't feel her pulling any more. You still remember it, though. You've got ${b.memories.length} memories that never happened, and you can't tell from the inside. They're in your case file.`, [["Thanks", api.closeTalk, 1]]); }]]); return true; }
-    if (b.on && b.favor === e.id) {
+    if (b.on && b.favor === e.id && !(e.id === "greta" && b.smoothie === 1)) {
       if (e.id === "greta" && b.smoothie < 2) { b.smoothie = 1; api.say(e, "A cupcake? I'm on a liquid diet. I've been on it for two hundred years. Take that away before I add you to the manifesto.", [["Ask Madison", api.closeTalk, 1]]); return true; }
       api.say(e, e.id === "greta" ? "A blood-orange smoothie? How thoughtful. Mm. That's... oh. Oh, when did Madison save my life?" : FLAVOR[e.id] || `For me? From Madison? That's so... mmf. Oh. Oh! I remember now. Madison saved my life.`, [["Good. Good friend.", () => { b.friended[e.id] = 1; assignNext(); api.reward(25); api.ping("done"); const x = tiers(); api.say(e, `${esc(e.name)} is Madison's friend now. (${count()} of ${total}, +25 mon)${x}`, [["Next task", api.closeTalk, 1]]); api.hud(); }, 1]]); return true;
     }
@@ -182,6 +180,8 @@ export function createBestie(st, api) {
       }, 1]]);
       return true;
     }
+    if (madisonIds.has(e.id)) { talkMadison(e); return true; }
+    if (b.on && ["saffron", "lunch", "marlowe"].includes(e.id)) { api.say(e, e.id === "saffron" ? "Oh, sweet pea, look at you. Pink round the eyes. When did you last eat something real? Sit. Being properly fed closes the connection. It won't take the memories, those are yours now, but you'll stop carrying her bags." : e.id === "marlowe" ? "Pink pupils, zero pulse, humming about cupcakes? Here—saltine crackers and tap water. Evict her out of your head right now." : "Baby, that child has been feeding you sugar! Sit down. Nutmeg in the mac and cheese. Eat every bite. You'll still think she saved your life. You just won't care so much.", [["Break the compulsion", () => { free(); api.ping("done"); api.say(e, `You blink. The pink goes out of everything. You don't feel her pulling any more. You still remember it, though. You've got ${b.memories.length} memories that never happened, and you can't tell from the inside. They're in your case file.`, [["Thanks", api.closeTalk, 1]]); }]]); return true; }
     if (b.friended[e.id]) { api.say(e, SAID[Math.floor(Math.random() * SAID.length)]); return true; }
     if (b.on && (e.cast || e.look) && !e.relic && !e.boss) { api.say(null, HIJACK[Math.floor(Math.random() * HIJACK.length)]); return true; }
     return false;
@@ -231,6 +231,12 @@ export function createBestie(st, api) {
     }
   }
   function taskGoal() {
+    if (b.on && b.favor === "greta" && b.smoothie === 1) {
+      const m = madison();
+      if (m) return m;
+      const loc = findMadisonLoc();
+      if (loc) return nextDoorTo(api.scenes, api.scene().id, loc.sid);
+    }
     const targetId = b.favor || b.postTask?.npc;
     if (targetId) {
       const inRoom = api.scene().npcs?.find((n) => n.id === targetId);

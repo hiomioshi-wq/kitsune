@@ -186,15 +186,6 @@ export function createAmbiance(st, api) {
   }
 
   function interact(e) {
-    if (luxIds.has(e.id)) { talkLux(e); return true; }
-    if (l.on && ["sasha", "sasha_216", "marg", "ashdown_port", "imani", "imani2"].includes(e.id)) {
-      const line = e.id.startsWith("sasha") ? "Footnote thirty-one, Lux. You don't own their voice—and that waiver isn't notarized." : e.id === "marg" || e.id === "ashdown_port" ? "I've tried to buy Lux since she was twenty-three. Snap out of her spotlight before she bills you for the lighting." : "Step out of the glare. Take a breath—you don't owe them applause.";
-      api.say(e, line, [["Break Lux's Ambiance", () => {
-        free(); api.ping("done");
-        api.say(e, "The golden spotlight clicks off. The cameras stop humming.", [["Thank you", api.closeTalk, 1]]);
-      }]]);
-      return true;
-    }
     if (l.on && l.errand === e.id) {
       api.say(e, `Wait—why is the lighting suddenly so flattering? Oh. Oh, Lux wants me to sign the ambiance waiver?`, [["Set the spotlight", () => {
         l.charmed[e.id] = 1; assignNext(); api.reward(30); api.ping("done");
@@ -211,6 +202,15 @@ export function createAmbiance(st, api) {
         const nextTxt = l.postTask ? l.postTask.text : l.errand ? `Bring ${nameOf(l.errand)} into the spotlight` : "Report back to Lux";
         api.say(e, `${pt.done || `VIP duty complete! (+${pt.pay || 35} mon · ${l.postDone} done)`} Next up: ${nextTxt}`, [["On my way", api.closeTalk, 1]]);
       }, 1]]);
+      return true;
+    }
+    if (luxIds.has(e.id)) { talkLux(e); return true; }
+    if (l.on && ["sasha", "sasha_216", "marg", "ashdown_port", "imani", "imani2"].includes(e.id)) {
+      const line = e.id.startsWith("sasha") ? "Footnote thirty-one, Lux. You don't own their voice—and that waiver isn't notarized." : e.id === "marg" || e.id === "ashdown_port" ? "I've tried to buy Lux since she was twenty-three. Snap out of her spotlight before she bills you for the lighting." : "Step out of the glare. Take a breath—you don't owe them applause.";
+      api.say(e, line, [["Break Lux's Ambiance", () => {
+        free(); api.ping("done");
+        api.say(e, "The golden spotlight clicks off. The cameras stop humming.", [["Thank you", api.closeTalk, 1]]);
+      }]]);
       return true;
     }
     if (l.charmed[e.id]) { api.say(e, ADORING[Math.floor(Math.random() * ADORING.length)]); return true; }
