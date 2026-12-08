@@ -143,7 +143,7 @@ export function openRealm(host, id, ctx) {
           if (alive && !talkEl.hidden && cid === conversation && (bestie?.on || song?.on || ambiance?.on)) {
             list[idx][1]();
           }
-        }, 350);
+        }, 100);
       }
     }
   }
@@ -380,7 +380,7 @@ export function openRealm(host, id, ctx) {
     if (powers && !busy()) { powers.update(dt); [ax, ay] = powers.steer(ax, ay, dt); }
     if (!busy() && performance.now() < rpg.S.dashEnd) { ax = rpg.S.dashX; ay = rpg.S.dashY; }
     const modName = R.endless ? STAIR_MODS[st.mod || 0][0] : "";
-    moving = !!(ax || ay); if (moving) { const autoFast = settings.world?.mindControl !== false && (bestie?.on || song?.on || ambiance?.on); const m = Math.max(1, Math.hypot(ax, ay)), v = (autoFast ? 320 : keys.has("Shift") ? 300 : 185) * rpg.speedMul() * (settings.world?.walkSpeed || 1) * (powers ? powers.speedMul() : 1) * (modName === "Nimble" || modName === "Featherfoot" ? 1.18 : 1) * dt, nx = st.x + ax / m * v, ny = st.y + ay / m * v; if (!blocked(nx, st.y)) st.x = nx; if (!blocked(st.x, ny)) st.y = ny; dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down"; step += dt * 13; }
+    moving = !!(ax || ay); if (moving) { const autoFast = settings.world?.mindControl !== false && (bestie?.on || song?.on || ambiance?.on); const m = Math.max(1, Math.hypot(ax, ay)), v = (autoFast ? 760 : keys.has("Shift") ? 300 : 185) * rpg.speedMul() * (settings.world?.walkSpeed || 1) * (powers ? powers.speedMul() : 1) * (modName === "Nimble" || modName === "Featherfoot" ? 1.18 : 1) * dt, sub = autoFast ? Math.max(1, Math.ceil(v / 10)) : 1, sx = (ax / m) * (v / sub), sy = (ay / m) * (v / sub); for (let i = 0; i < sub; i++) { if (!blocked(st.x + sx, st.y)) st.x += sx; if (!blocked(st.x, st.y + sy)) st.y += sy; } dir = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? "left" : "right") : ay < 0 ? "up" : "down"; step += dt * (autoFast ? 24 : 13); }
     if (settings.world?.autoHeal && !busy() && (healT += dt) >= 8) { healT = 0; if (rpg.S.hp < rpg.maxHp()) rpg.S.hp++; }
     if (!busy()) {
       if (sc.boiler) {

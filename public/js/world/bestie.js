@@ -252,11 +252,11 @@ export function createBestie(st, api) {
     const tgt = taskGoal() || madison();
     if (!tgt) return;
     const d = Math.hypot((tgt.x + .5) * T - api.px(), (tgt.y + .5) * T - api.py());
-    if (tgt.to && d < 44 && api.go && api.canDoor?.(tgt) !== false) {
-      autoCd = 0.35;
+    if (tgt.to && d < 52 && api.go && api.canDoor?.(tgt) !== false) {
+      autoCd = 0.12;
       api.go(tgt.to, tgt.tx, tgt.ty);
-    } else if (tgt.id && (tgt.id === b.favor || tgt.id === b.postTask?.npc || madisonIds.has(tgt.id)) && d < 52 && api.interact) {
-      autoCd = 0.55;
+    } else if (tgt.id && (tgt.id === b.favor || tgt.id === b.postTask?.npc || madisonIds.has(tgt.id)) && d < 60 && api.interact) {
+      autoCd = 0.18;
       api.interact(tgt);
     }
   }
