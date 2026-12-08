@@ -60,7 +60,21 @@ export function createAmbiance(st, api) {
   const nameOf = (id) => { for (const sc of Object.values(api.scenes || {})) { const n = sc.npcs?.find((x) => x.id === id); if (n) return n.name; } return id; };
 
   const free = () => { l.on = false; l.v = 0; l.errand = ""; l.postTask = null; glareT = 0; lockT = 0; silenceT = 0; if (st.puppetTitle) delete st.puppetTitle; api.hud(); };
-  const newErrand = () => { const open = Object.keys(TARGETS).filter((k) => !l.charmed[k] && findNpcLoc(api.scenes, k)); l.errand = open.length ? open[Math.floor(Math.random() * open.length)] : ""; return l.errand; };
+  const allRealmNpcs = () => {
+    const out = [];
+    for (const sc of Object.values(api.scenes || {})) {
+      for (const n of sc.npcs || []) {
+        if (n.id && !luxIds.has(n.id) && !velIds.has(n.id) && !n.boss && !n.relic) out.push(n.id);
+      }
+    }
+    return [...new Set(out)];
+  };
+  const newErrand = () => {
+    const open = Object.keys(TARGETS).filter((k) => !l.charmed[k] && findNpcLoc(api.scenes, k));
+    const fallback = open.length ? open : allRealmNpcs().filter((k) => !l.charmed[k]);
+    l.errand = fallback.length ? fallback[Math.floor(Math.random() * fallback.length)] : "";
+    return l.errand;
+  };
   const POST_NPCS = ["kevinq", "poppy", "hero", "luna", "greta", "doris", "finch", "bw_hp_realtor", "bw_market_broker"];
   // Book-accurate Lux & Velvette tasks beyond converting other people.
   const BOOK_TASKS = [
@@ -88,8 +102,9 @@ export function createAmbiance(st, api) {
       l.postTask = { npc: pick.npc, text: pick.text, btn: pick.btn, done: pick.done, pay: 40 };
       return l.postTask;
     }
-    const pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
-    const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "lux";
+    let pool = POST_NPCS.filter((id) => findNpcLoc(api.scenes, id));
+    if (!pool.length) pool = allRealmNpcs();
+    const npc = pool.length ? pool[Math.floor(Math.random() * pool.length)] : (findLuxLoc()?.n?.id || "lux");
     const where = TARGETS[npc] || "the Panopticon";
     const text = npc === "lux" ? "Report back to Lux in the Panopticon." : POST_VERBS[Math.floor(Math.random() * POST_VERBS.length)](nameOf(npc), where);
     l.postTask = { npc, text };
@@ -105,7 +120,7 @@ export function createAmbiance(st, api) {
     if (settings.world?.mindControl === false || l.on) return;
     l.v = Math.min(100, l.v + n);
     if (l.v >= 100) {
-      l.on = true; l.times++; pulseT = 7; glareT = 2.4; checkT = 18; remember();
+      l.on = true; l.times++; pulseT = 7; glareT = 2.4; checkT = 18; remember(); assignNext();
       api.ping("done"); api.flash(); api.hud();
       api.say(null, `A golden Panopticon spotlight locks onto you. ${l.notes.at(-1) || ""} You're part of Lux's ambiance now. Go find her in the Panopticon.`, [["Yes, darling", api.closeTalk, 1]]);
     }

@@ -132,7 +132,7 @@ export function createSong(st, api) {
     if (s.on) return;
     s.v = Math.min(100, s.v + n);
     if (s.v >= 100) {
-      s.on = true; s.times++; pulseT = 7; pullT = 2.4; checkT = 18; remember();
+      s.on = true; s.times++; pulseT = 7; pullT = 2.4; checkT = 18; remember(); assignNext();
       api.ping("done"); api.flash(); api.hud();
       api.say(null, `Three bright notes lock into place behind your eyes. ${s.wants.at(-1) || ""} You're humming Calypso's song now. Go find her in Halcyon High.`, [["Yes, bestie", api.closeTalk, 1]]);
     }
