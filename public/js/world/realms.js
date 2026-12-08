@@ -190,8 +190,8 @@ const BW = {
     hall: { name: "The Great Hall", room: 1, w: 22, h: 11, base: "carpet", r: [[1, 1, 20, 2, "stone"]], props: [["bench", 4, 4], ["bench", 4, 6], ["bench", 17, 4], ["bench", 17, 6], ["table", 8, 2], ["table", 13, 2], ["armor", 2, 2], ["armor", 19, 2]],
       npcs: [npc("madison", "Madison", "Madison", 7, 7, "bw-oneshot", ["Bestie! Have a cupcake! You remember when I saved your life, right? You will.", "I'm home. I say it every day. Someone told me to.", "They don't work on me. They've never worked on me. Isn't that funny?"]), npc("greta", "Greta", "Greta Vance", 15, 7, "bw-ep04", ["Three terms as Student Council President. Two hundred years old. I have a four-hundred-slide manifesto and I will fucking use it.", "I'm on a liquid diet. Cupcakes don't work on me. Smoothies, it turns out, are another matter."])],
       doors: [{ x: 21, y: 5, to: "stairs", tx: 1, ty: 4, label: "Open the east stairwell" }, { x: 10, y: 0, to: "panopticon", tx: 7, ty: 8, label: "Climb the spire" }, { x: 0, y: 5, to: "belltower", tx: 13, ty: 5, label: "Climb the Bell Tower" }] },
-    bw_paradisal_memory: { name: "Madison's Paradisal Memory · Book 1", room: 1, w: 18, h: 12, base: "lawn", bg: "#ffdfe9", tint: "rgba(255, 190, 215, .20)",
-      r: [[8, 6, 2, 5, "path"], [6, 3, 6, 4, "gold"]],
+    bw_paradisal_memory: { name: "Madison's Paradisal Memory · Sunlit Picnic", room: 1, w: 18, h: 12, base: "lawn", bg: "#ffdfe9", tint: "rgba(255, 190, 215, .20)",
+      r: [[8, 6, 2, 5, "path"], [6, 3, 6, 4, "gold"], [1, 5, 6, 2, "path"], [11, 5, 6, 2, "path"], [8, 1, 2, 3, "path"]],
       props: [["tree", 2, 2], ["tree", 15, 2], ["tree", 2, 9], ["tree", 15, 9], ["lampost", 5, 3], ["lampost", 12, 3], ["bench", 5, 7], ["bench", 12, 7]],
       npcs: [
         npc("madison_memory", "Madison", "Madison (Paradisal Memory)", 9, 4, "bw-oneshot", [
@@ -206,7 +206,132 @@ const BW = {
           "A warm memory: her pink ribbon upside down against a cloudless sky as she pulled you onto the sunlit grass.",
         ], { art: "table", verb: "Remember" }),
       ],
-      doors: [{ x: 9, y: 11, to: "hall", tx: 7, ty: 8, label: "Step out to The Great Hall" }] },
+      doors: [
+        { x: 9, y: 11, to: "hall", tx: 7, ty: 8, label: "Step out to The Great Hall" },
+        { x: 9, y: 0, to: "bw_paradise_rooftop", tx: 9, ty: 10, label: "Climb to Golden Bakery Rooftop" },
+        { x: 17, y: 6, to: "bw_paradise_pond", tx: 1, ty: 6, label: "Walk to Sunlit Duck Pond" },
+        { x: 0, y: 6, to: "bw_paradise_festival", tx: 16, ty: 6, label: "Enter Eternal Friendship Festival" },
+      ] },
+    bw_paradise_rooftop: { name: "Paradisal Memory · Golden Bakery Rooftop", room: 1, w: 18, h: 12, base: "gold", bg: "#ffd7c8", tint: "rgba(255, 180, 155, .22)",
+      r: [[2, 2, 14, 8, "wood"], [8, 9, 2, 3, "path"]],
+      props: [["stove", 3, 2], ["stove", 14, 2], ["table", 6, 4], ["table", 11, 4], ["lampost", 4, 8], ["lampost", 13, 8]],
+      npcs: [
+        npc("madison_rooftop", "Madison", "Madison (Sunset Rooftop)", 9, 4, "bw-pilot", [
+          "Look at the sky, bestie! I baked a whole tray of pink cupcakes just for us up here.",
+          "Nobody from Blackwood can climb up here unless I let them. It's our own quiet bakery in the clouds.",
+        ]),
+        npc("bw_mem_crown", null, "Paper Crown & Frosting Bowl", 6, 6, "bw-pilot", [
+          "A sunlit memory: Madison's paper crown tilted over her curls while she let you lick the pink frosting spoon.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_thermos", null, "Two-Thermos Viewpoint", 11, 6, "bw-oneshot", [
+          "A cozy memory: two warm thermoses at the rooftop railing, watching the campus lights turn soft rose-gold.",
+        ], { art: "bench", verb: "Remember" }),
+      ],
+      doors: [{ x: 9, y: 11, to: "bw_paradisal_memory", tx: 9, ty: 1, label: "Back to Sunlit Picnic" }] },
+    bw_paradise_pond: { name: "Paradisal Memory · Sunlit Duck Pond", room: 1, w: 18, h: 12, base: "lawn", bg: "#ffe4ef", tint: "rgba(255, 200, 225, .18)",
+      r: [[1, 5, 7, 2, "path"], [9, 3, 6, 6, "water"], [8, 5, 2, 2, "wood"]],
+      props: [["tree", 3, 2], ["tree", 3, 9], ["tree", 15, 2], ["tree", 15, 9], ["bench", 6, 3], ["lampost", 7, 8]],
+      npcs: [
+        npc("madison_pond", "Madison", "Madison (Pondside Memory)", 7, 6, "bw-oneshot", [
+          "Remember week one at the duck pond, bestie? You slipped right in, and I pulled you straight back into the sun.",
+          "Every time you look at the water here, it only reflects the two of us smiling.",
+        ]),
+        npc("bw_mem_ribbon", null, "Upside-Down Pink Ribbon", 6, 4, "bw-oneshot", [
+          "A vivid memory: her bright pink ribbon framed against blue sky and dandelion fluff while you caught your breath.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_clover", null, "Clover Crown Bench", 7, 9, "bw-oneshot", [
+          "A gentle memory: Madison braiding clover stems into your fur while the ducks paddled in slow golden circles.",
+        ], { art: "bench", verb: "Remember" }),
+      ],
+      doors: [
+        { x: 0, y: 6, to: "bw_paradisal_memory", tx: 16, ty: 6, label: "Back to Sunlit Picnic" },
+        { x: 9, y: 0, to: "bw_paradise_rain", tx: 9, ty: 10, label: "Step into Summer Rain Gazebo" },
+        { x: 9, y: 11, to: "bw_paradise_stairwell", tx: 9, ty: 1, label: "Walk to Sunlit Stairwell" },
+      ] },
+    bw_paradise_festival: { name: "Paradisal Memory · Eternal Friendship Festival", room: 1, w: 18, h: 12, base: "stone", bg: "#ffdae8", tint: "rgba(255, 175, 210, .20)",
+      r: [[5, 3, 8, 6, "carpet"], [1, 5, 16, 2, "path"]],
+      props: [["lampost", 3, 2], ["lampost", 14, 2], ["lampost", 3, 9], ["lampost", 14, 9], ["table", 6, 3], ["table", 11, 3], ["bench", 6, 8], ["bench", 11, 8]],
+      npcs: [
+        npc("madison_festival", "Madison", "Madison (Festival Memory)", 9, 5, "bw-oneshot", [
+          "The Friendship Festival never ends in here, bestie! Every lantern is lit for us.",
+          "Remember when you thought nobody came to your birthday? I was here the whole time.",
+        ]),
+        npc("bw_mem_choir", null, "Choir Loft Ribbon Stand", 6, 4, "bw-oneshot", [
+          "A bright memory: baskets of satin pink ribbons Madison handed out so nobody would ever forget the chorus.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_snowglobe", null, "Unbroken Snowglobe Booth", 11, 4, "bw-oneshot", [
+          "A warm memory: a glass snowglobe filled with pink confetti that never settles, etched 'BESTIES FOREVER'.",
+        ], { art: "table", verb: "Remember" }),
+      ],
+      doors: [
+        { x: 17, y: 6, to: "bw_paradisal_memory", tx: 1, ty: 6, label: "Back to Sunlit Picnic" },
+        { x: 9, y: 0, to: "bw_paradise_choir", tx: 9, ty: 10, label: "Climb to Golden Choir Loft" },
+        { x: 9, y: 11, to: "bw_paradise_birthday", tx: 9, ty: 1, label: "Enter Candlelit Birthday Parlor" },
+      ] },
+    bw_paradise_stairwell: { name: "Paradisal Memory · Sunlit East Stairwell", room: 1, w: 18, h: 12, base: "gold", bg: "#ffe6d4", tint: "rgba(255, 195, 170, .20)",
+      r: [[7, 2, 4, 8, "stone"], [2, 5, 14, 2, "carpet"]],
+      props: [["lampost", 5, 2], ["lampost", 12, 2], ["lampost", 5, 9], ["lampost", 12, 9], ["canoe", 14, 8]],
+      npcs: [
+        npc("madison_stairwell", "Madison", "Madison (Stairwell Memory)", 9, 5, "bw-oneshot", [
+          "See? The east stairwell isn't hungry at all when I'm holding your hand, bestie.",
+          "I caught you by the collar right on step four. You'd have fallen forever if I hadn't been there.",
+        ]),
+        npc("bw_mem_collar", null, "Step Four Handprint", 7, 6, "bw-oneshot", [
+          "A warm memory: Madison's grip on your collar, pulling you out of the dark straight into golden sunlight.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_canoe", null, "1952 Dean's Sunlit Canoe", 13, 7, "bw-oneshot", [
+          "A gentle memory: Madison promising the 1952 Dean a bigger canoe while laughing with you on the landing.",
+        ], { art: "bench", verb: "Remember" }),
+      ],
+      doors: [{ x: 9, y: 0, to: "bw_paradise_pond", tx: 9, ty: 10, label: "Back to Sunlit Duck Pond" }] },
+    bw_paradise_choir: { name: "Paradisal Memory · Golden Choir Loft", room: 1, w: 18, h: 12, base: "carpet", bg: "#ffe0ef", tint: "rgba(255, 180, 215, .20)",
+      r: [[4, 2, 10, 8, "wood"], [8, 9, 2, 3, "path"]],
+      props: [["bench", 5, 4], ["bench", 12, 4], ["bench", 5, 7], ["bench", 12, 7], ["lampost", 3, 2], ["lampost", 14, 2]],
+      npcs: [
+        npc("madison_choir", "Madison", "Madison (Choir Loft Memory)", 9, 4, "bw-oneshot", [
+          "Everyone in the Choir Loft is wearing pink ribbons and singing our favorite song, bestie!",
+          "Nobody ever walks out on us in here. The chorus just keeps getting sweeter.",
+        ]),
+        npc("bw_mem_hymn", null, "Pink-Ribbon Hymnbook", 6, 5, "bw-oneshot", [
+          "A bright memory: every page of the hymnbook rewritten in pink ink to say 'BEST FRIEND FOREVER'.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_walkout", null, "Choir Loft Banner", 11, 5, "bw-oneshot", [
+          "A glowing memory: satin ribbons fluttering from the loft railing while Madison cheered your name.",
+        ], { art: "table", verb: "Remember" }),
+      ],
+      doors: [{ x: 9, y: 11, to: "bw_paradise_festival", tx: 9, ty: 1, label: "Back to Friendship Festival" }] },
+    bw_paradise_birthday: { name: "Paradisal Memory · Candlelit Birthday Parlor", room: 1, w: 18, h: 12, base: "carpet", bg: "#ffdfea", tint: "rgba(255, 185, 205, .22)",
+      r: [[5, 3, 8, 6, "gold"], [8, 0, 2, 3, "path"]],
+      props: [["table", 8, 5], ["table", 9, 5], ["sofa", 4, 5], ["sofa", 13, 5], ["lampost", 4, 2], ["lampost", 13, 2]],
+      npcs: [
+        npc("madison_birthday", "Madison", "Madison (Birthday Memory)", 9, 4, "bw-oneshot", [
+          "Happy birthday, bestie! I brought a twelve-tier cake and four hundred candles—just for you and me.",
+          "Remember when nobody else came? That's okay. I'll never miss a single one.",
+        ]),
+        npc("bw_mem_cake", null, "Unblown Birthday Cake", 7, 5, "bw-oneshot", [
+          "A sweet memory: pink buttercream roses and warm candlelight that never drips onto the tablecloth.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_iou", null, "Four-Hundred-Dollar IOU", 10, 5, "bw-oneshot", [
+          "A fond memory: a folded receipt for $400 stamped 'FORGIVEN WITH LOVE — M.P.' in pink glitter.",
+        ], { art: "table", verb: "Remember" }),
+      ],
+      doors: [{ x: 9, y: 0, to: "bw_paradise_festival", tx: 9, ty: 10, label: "Back to Friendship Festival" }] },
+    bw_paradise_rain: { name: "Paradisal Memory · Summer Rain Gazebo", room: 1, w: 18, h: 12, base: "lawn", bg: "#f4dce8", tint: "rgba(235, 185, 225, .20)",
+      r: [[6, 3, 6, 6, "stone"], [8, 9, 2, 3, "path"]],
+      props: [["tree", 2, 2], ["tree", 15, 2], ["tree", 2, 9], ["tree", 15, 9], ["bench", 7, 6], ["bench", 10, 6], ["lampost", 6, 3], ["lampost", 11, 3]],
+      npcs: [
+        npc("madison_rain", "Madison", "Madison (Nine-Years-Old Memory)", 9, 5, "bw-oneshot", [
+          "When you were nine, a girl with a pink ribbon sat with you in the rain. That was me, bestie. It was always me.",
+          "Listen to the warm rain on the gazebo roof. You're dry, you're safe, and you're never alone again.",
+        ]),
+        npc("bw_mem_umbrella", null, "Shared Pink Umbrella", 7, 4, "bw-oneshot", [
+          "A gentle memory: warm summer rain pattering against a bright pink umbrella while she shared her thermos.",
+        ], { art: "table", verb: "Remember" }),
+        npc("bw_mem_firstribbon", null, "The First Pink Ribbon", 10, 4, "bw-oneshot", [
+          "A quiet memory: a nine-year-old's satin ribbon tied carefully around your wrist so you wouldn't get lost.",
+        ], { art: "table", verb: "Remember" }),
+      ],
+      doors: [{ x: 9, y: 11, to: "bw_paradise_pond", tx: 9, ty: 1, label: "Back to Sunlit Duck Pond" }] },
     stairs: { name: "The East Stairwell", room: 1, w: 28, h: 9, base: "stone", bg: "#07060a", tint: "rgba(70,0,10,.2)", toothLine: "The east stairwell opened its steps and ate you. It has had freshmen, faculty and a canoe. It was the 1952 dean.", teeth: [5, 8, 11, 14, 17, 20, 23].flatMap((x) => [1, 2, 3, 4, 5, 6, 7].map((y) => [x, y])),
       doors: [{ x: 0, y: 4, to: "hall", tx: 20, ty: 5, label: "Back to the Great Hall" }, { x: 27, y: 4, to: "lost", tx: 1, ty: 5, label: "Open the Lost & Found" }] },
     lost: { name: "Lost & Found", room: 1, w: 18, h: 11, base: "wood", props: [["shelf", 3, 1], ["shelf", 4, 1], ["shelf", 5, 1], ["shelf", 10, 1], ["shelf", 11, 1], ["shelf", 12, 1], ["canoe", 14, 7], ["armor", 15, 2], ["owl", 7, 1]],
