@@ -1,8 +1,8 @@
 // Kitsune offline support. The app shell is cached on install; pages and
 // API answers you've already opened keep working without a connection.
-const VERSION = "kitsune-v555";
+const VERSION = "kitsune-v564";
 const SHELL = [
-  "/", "/index.html", "/css/app.css", "/css/premium.css", "/css/interface.css", "/css/store.css", "/css/overhaul.css", "/icon.svg", "/manifest.webmanifest",
+  "/", "/index.html", "/css/app.css", "/css/premium.css", "/css/interface.css", "/css/store.css", "/css/overhaul.css", "/css/overhaul-v2.css", "/css/overhaul-v3.css", "/icon.svg", "/manifest.webmanifest",
   "/js/main.js", "/js/util.js", "/js/store.js", "/js/palette.js", "/js/nowpill.js", "/js/profiles.js", "/js/themes.js", "/js/privacy.js", "/js/readers/audio.js", "/js/plus/shell.js",
   "/js/views/home.js", "/js/views/common.js", "/js/views/coverflow.js",
 ];
@@ -21,7 +21,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((key) => key.startsWith("kitsune-") &&
-      key !== VERSION && key !== "kitsune-api" && key !== "kitsune-share" && key !== STATIC_CACHE).map((key) => caches.delete(key)));
+      key !== VERSION && key !== "kitsune-api" && key !== "kitsune-share").map((key) => caches.delete(key)));
     if (keys.includes("kitsune-api")) {
       const api = await caches.open("kitsune-api");
       await Promise.all((await api.keys()).filter((req) => isBrowserRoute(new URL(req.url).pathname)).map((req) => api.delete(req)));

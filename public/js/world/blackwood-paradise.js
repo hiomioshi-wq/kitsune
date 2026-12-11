@@ -1,6 +1,7 @@
 // Madison's Book 1 Paradisal Memory Mega-Expansion:
-// 10 additional interconnected Paradise rooms (18 total), 36 Memory Keepsakes,
-// 18 Madison Memory variants, 6 Milestone ranks, and 20 Book 1 Paradise tasks.
+// 30 interconnected Paradise rooms, 60 Memory Keepsakes,
+// 30 Madison Memory variants, 8 Milestone ranks, and 32 Book 1 Paradise tasks.
+import { PARADISE_ROOM_IDS_2, PARADISE_MADISON_IDS_2, PARADISE_KEEPSAKES_2, PARADISE_TASKS_2, addParadiseExpansionWave2 } from "./blackwood-paradise-2.js";
 
 export const PARADISE_ROOM_IDS = [
   "bw_paradisal_memory", "bw_paradise_rooftop", "bw_paradise_pond", "bw_paradise_festival",
@@ -8,6 +9,7 @@ export const PARADISE_ROOM_IDS = [
   "bw_paradise_library", "bw_paradise_cafe", "bw_paradise_bridge", "bw_paradise_studio",
   "bw_paradise_bakeoff", "bw_paradise_market", "bw_paradise_lawn", "bw_paradise_vending",
   "bw_paradise_zerob", "bw_paradise_sanctum",
+  ...PARADISE_ROOM_IDS_2,
 ];
 
 export const PARADISE_MADISON_IDS = [
@@ -16,6 +18,7 @@ export const PARADISE_MADISON_IDS = [
   "madison_library", "madison_cafe", "madison_bridge", "madison_studio",
   "madison_bakeoff", "madison_market", "madison_lawn", "madison_vending",
   "madison_zerob", "madison_sanctum",
+  ...PARADISE_MADISON_IDS_2,
 ];
 
 export const PARADISE_KEEPSAKES = {
@@ -55,6 +58,7 @@ export const PARADISE_KEEPSAKES = {
   bw_mem_guardian: ["Parents' Night Guardian Form", "A neatly folded slip naming Sasha your emergency guardian while Madison brought cupcakes for the lounge."],
   bw_mem_mirror: ["The Unforgetting Mirror", "A tall golden-framed mirror that reflects only you and Madison laughing in endless afternoon light."],
   bw_mem_fountain: ["Eternal Cupcake Fountain", "Warm shimmering pink frosting cascading over golden tiers in the heart of Madison's forever."],
+  ...PARADISE_KEEPSAKES_2,
 };
 
 export const PARADISE_TASKS = [
@@ -78,15 +82,18 @@ export const PARADISE_TASKS = [
   { npc: "madison_sanctum", text: "Look into the Unforgetting Mirror with Madison in the Forever Crown Conservatory", btn: "Stay in forever", done: "Golden petals swirl around you both—nobody else in Blackwood exists here. (+60 mon)", pay: 60 },
   { npc: "bw_mem_crown", text: "Relive the Paper Crown & Frosting memory on the Golden Bakery Rooftop", btn: "Remember together", done: "You taste sweet vanilla frosting and hear Madison laughing in the sun. (+40 mon)", pay: 40 },
   { npc: "bw_mem_fountain", text: "Dip a cupcake into the Eternal Cupcake Fountain in the Forever Conservatory", btn: "Taste eternal frosting", done: "Warm sugar-light fills your paws—you've never felt safer. (+55 mon)", pay: 55 },
+  ...PARADISE_TASKS_2,
 ];
 
 export const PARADISE_MILESTONES = [
   { at: 4, reward: 100, label: "Sunlit Picnic", title: "" },
   { at: 8, reward: 150, label: "Keeper of the Ribbon", title: "Keeper of the Ribbon" },
   { at: 12, reward: 225, label: "Candlelit Forever", title: "" },
-  { at: 18, reward: 350, label: "Halfway to Forever", title: "Madison's Forever Bestie" },
+  { at: 18, reward: 350, label: "Madison's Forever Bestie", title: "Madison's Forever Bestie" },
   { at: 26, reward: 500, label: "Golden Memory Archivist", title: "" },
-  { at: 36, reward: 1000, label: "ALL 36 PARADISAL MEMORIES CHERISHED", title: "Eternal Sovereign of Madison's Paradise" },
+  { at: 36, reward: 750, label: "Sovereign of the Conservatory", title: "Sovereign of Madison's Paradise" },
+  { at: 48, reward: 1200, label: "Keeper of the Endless Afternoon", title: "Keeper of the Endless Afternoon" },
+  { at: 60, reward: 2000, label: "ALL 60 PARADISAL MEMORIES CHERISHED", title: "Empress of the Endless Afternoon" },
 ];
 
 export function addParadiseExpansion(world, npc) {
@@ -269,4 +276,6 @@ export function addParadiseExpansion(world, npc) {
     ],
     doors: [{ x: 10, y: 12, to: "bw_paradise_library", tx: 9, ty: 1, label: "Back to Sunlit Ribbon Library" }],
   };
+
+  addParadiseExpansionWave2(world, npc);
 }
