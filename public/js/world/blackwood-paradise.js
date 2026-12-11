@@ -1,9 +1,10 @@
 // Madison's Book 1 Paradisal Memory Mega-Expansion:
-// 54 interconnected Paradise rooms, 108 Memory Keepsakes,
-// 54 Madison Memory variants, 12 Milestone ranks, and 56 Book 1 Paradise tasks.
+// 66 interconnected Paradise rooms, 132 Memory Keepsakes,
+// 66 Madison Memory variants, 14 Milestone ranks, and 68 Book 1 Paradise tasks.
 import { PARADISE_ROOM_IDS_2, PARADISE_MADISON_IDS_2, PARADISE_KEEPSAKES_2, PARADISE_TASKS_2, addParadiseExpansionWave2 } from "./blackwood-paradise-2.js";
 import { PARADISE_ROOM_IDS_3, PARADISE_MADISON_IDS_3, PARADISE_KEEPSAKES_3, PARADISE_TASKS_3, addParadiseExpansionWave3 } from "./blackwood-paradise-3.js";
 import { PARADISE_ROOM_IDS_4, PARADISE_MADISON_IDS_4, PARADISE_KEEPSAKES_4, PARADISE_TASKS_4, addParadiseExpansionWave4 } from "./blackwood-paradise-4.js";
+import { PARADISE_ROOM_IDS_5, PARADISE_MADISON_IDS_5, PARADISE_KEEPSAKES_5, PARADISE_TASKS_5, addParadiseExpansionWave5 } from "./blackwood-paradise-5.js";
 
 export const PARADISE_ROOM_IDS = [
   "bw_paradisal_memory", "bw_paradise_rooftop", "bw_paradise_pond", "bw_paradise_festival",
@@ -14,6 +15,7 @@ export const PARADISE_ROOM_IDS = [
   ...PARADISE_ROOM_IDS_2,
   ...PARADISE_ROOM_IDS_3,
   ...PARADISE_ROOM_IDS_4,
+  ...PARADISE_ROOM_IDS_5,
 ];
 
 export const PARADISE_MADISON_IDS = [
@@ -25,6 +27,7 @@ export const PARADISE_MADISON_IDS = [
   ...PARADISE_MADISON_IDS_2,
   ...PARADISE_MADISON_IDS_3,
   ...PARADISE_MADISON_IDS_4,
+  ...PARADISE_MADISON_IDS_5,
 ];
 
 export const PARADISE_KEEPSAKES = {
@@ -67,6 +70,7 @@ export const PARADISE_KEEPSAKES = {
   ...PARADISE_KEEPSAKES_2,
   ...PARADISE_KEEPSAKES_3,
   ...PARADISE_KEEPSAKES_4,
+  ...PARADISE_KEEPSAKES_5,
 };
 
 export const PARADISE_TASKS = [
@@ -93,6 +97,7 @@ export const PARADISE_TASKS = [
   ...PARADISE_TASKS_2,
   ...PARADISE_TASKS_3,
   ...PARADISE_TASKS_4,
+  ...PARADISE_TASKS_5,
 ];
 
 export const PARADISE_MILESTONES = [
@@ -107,7 +112,9 @@ export const PARADISE_MILESTONES = [
   { at: 72, reward: 3200, label: "Arch-Sovereign of Book One", title: "Arch-Sovereign of Book One" },
   { at: 84, reward: 5000, label: "Eternal Crown of Madison's Paradise", title: "Eternal Crown of Madison's Paradise" },
   { at: 96, reward: 7500, label: "Radiant Heart of Forever", title: "Radiant Heart of Forever" },
-  { at: 108, reward: 10000, label: "ALL 108 PARADISAL MEMORIES CHERISHED", title: "Eternal Architect of Book One" },
+  { at: 108, reward: 10000, label: "Eternal Architect of Book One", title: "Eternal Architect of Book One" },
+  { at: 120, reward: 13500, label: "Forevermore Ribbon Sovereign", title: "Forevermore Ribbon Sovereign" },
+  { at: 132, reward: 20000, label: "ALL 132 PARADISAL MEMORIES CHERISHED", title: "Immortal Bestie of Book One" },
 ];
 
 export function addParadiseExpansion(world, npc) {
@@ -294,4 +301,5 @@ export function addParadiseExpansion(world, npc) {
   addParadiseExpansionWave2(world, npc);
   addParadiseExpansionWave3(world, npc);
   addParadiseExpansionWave4(world, npc);
+  addParadiseExpansionWave5(world, npc);
 }
