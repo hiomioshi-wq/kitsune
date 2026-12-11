@@ -1,0 +1,1611 @@
+MADISON: THE PILOT SEASON
+Part 1: Episodes 1–2
+
+CONTENT WARNING: Psychological and cosmic horror, body horror, loss of bodily autonomy, dissociation, claustrophobia, and surreal broadcast distortion.
+
+***
+
+EPISODE ONE: "TABLE READ"
+
+At 2:04 a.m., the only honest thing left on the Blackwood University campus was sixty-cycle hum.
+
+Samira Patel sat in the padded swivel chair of `K-BLK Channel 13` with her knees tucked under her chin, one earcup of her Sennheiser HD 280s pressed flat against her temple and the other slid back behind her ear so she could hear both the tape and the room. The basement smelled like warm dust, soldering flux, and the damp wool of her sweater. Outside, beyond two feet of poured concrete and a stairwell that hadn't been mopped since the Carter administration, October rain was drumming against the brick flanks of North Hall.
+
+On the desk in front of her, the Tascam reel-to-reel turned at seven and a half inches per second, pulling a quarter-inch ribbon of brown oxide past the erase head. Samira was trying to salvage a student-film dialogue track that had been recorded too close to a radiator, carving out the hiss with a parametric equalizer older than her parents.
+
+"You're going to go blind down here," Leo said from the doorway.
+
+Samira didn't jump, mostly because Leo's sneakers always squeaked on the linoleum three seconds before he reached the threshold. He was wearing his burgundy North Hall RA hoodie over flannel pajama pants, a ring of brass master keys clipped to his belt loop, and carrying two paper cups of vending-machine French vanilla cappuccino that tasted like hot chalk.
+
+"I'm a sound engineer," Samira said, sliding the headphones down around her neck. "Going blind is a promotion. What are you doing up?"
+
+"Two a.m. rounds," Leo sighed, setting the better cup beside her mixing console and leaning against the doorframe. "Somebody on Floor 2 propped the east stairwell door open with a brick again. And the intercom panel by the elevator is buzzing loud enough to rattle my fillings. Thought maybe you guys left a test tone running."
+
+"We're off-air after midnight," Samira said, glancing up at the rack of six Sony Trinitron CRT monitors mounted above the glass window of the control booth. All six screens were dead gray glass, reflecting the amber glow of the VU meters. "Dead carrier only. Nobody's touched the analog transmitter since the Dean threatened to turn this room into storage for the marching band."
+
+Leo took a sip of his cappuccino and winced. "Well, something's humming in the walls. Floor 2 feels like a microwave tonight. Everyone's weird. Half the hall's still awake, just sitting in the common room staring at the toaster."
+
+Samira reached for her coffee, ready to make a joke about midterms, when the fluorescent tube overhead didn't just flicker—it *snapped*.
+
+The sound wasn't electrical. It was the crisp, dry pop of a camera shutter the size of a city block.
+
+Every needle on the mixing board slammed all the way to the right, pinning against the red plastic stops. The Tascam reel-to-reel shrieked to a halt as the capstan motor seized. A smell rolled out of the ventilation grate above the patch bay: hot copper, burnt ozone, and beneath it, something thick and cloying, like strawberry frosting left on a radiator until it boiled.
+
+"Whoa—" Leo caught himself on the doorframe as the concrete floor gave a single, sickening lurch, like an elevator dropping half an inch on frayed cables.
+
+Samira slapped her hands over her ears, then froze.
+
+The six Sony Trinitrons above the booth window had come alive.
+
+There was no snow. No tracking lines, no color bars, no `K-BLK` station ID. Instead, all six curved screens bloomed with the warm, oversaturated Kodachrome glow of a 1974 three-camera soundstage.
+
+Bright, bouncy brass horns blasted from the studio's ceiling speakers—a jaunty, relentlessly cheerful theme song with a walking bassline and a xylophone flourish. Thick yellow serif letters bounced across the center of the screen, outlined in bubblegum pink:
+
+*NORTH HALL FOREVER!*
+
+"Samira," Leo whispered, his paper cup tilting in his hand until lukewarm foam dripped onto his sneakers. "What is that? Did the film club upload a prank to the closed-circuit?"
+
+"The closed-circuit is patched *here*," Samira said, her voice shaking as she lunged forward and hit the mute toggle on the master bus.
+
+The brass music didn't stop. The mute LED blinked green, dead, while the horns swelled brighter, louder, vibrating through the soles of her boots.
+
+On Screen 1, the camera panned smoothly across a sunlit living room—no, not a living room. It was the North Hall Floor 2 common room, right down to the chipped radiator under the window and the crooked bulletin board where Leo pinned flyers about safe sex and quiet hours. Except the cinderblock walls were covered in **harvest-gold** paisley wallpaper. The sagging blue institutional couches had been replaced by plaid wool sofas with wooden armrests.
+
+And sitting on the sofa, dressed in a mustard-yellow turtleneck and crisp pleated slacks, was Priya from Room 204.
+
+She wasn't wearing her glasses. Her hair was teased into a rigid, lacquered flip. When the camera pushed in for a medium close-up, Priya turned toward the lens and smiled—a wide, glistening smile that showed her back molars, her eyes wide and wet and unblinking as yellow credits rolled across her knees:
+
+*STARRING PRIYA NAIR... MARCUS BELL... CHLOE VANCE...*
+
+"That's live," Samira breathed.
+
+"It can't be live," Leo said, his face draining of color. "Look at the window behind her. It's sunny outside. It's two in the morning, Samira, it's pouring rain—"
+
+On Screen 3, Marcus from 211 walked into the frame wearing a maroon cardigan, carrying a silver two-slice toaster. His movements had a strange, jerky cadence, like a marionette whose strings were being pulled slightly too hard.
+
+*"Well, golly, Priya!"* Marcus boomed, his voice compressed and tinny, stripped of all room echo as if he were wearing a lavalier mic three inches from his throat. *"Looks like the morning rush is really heating up!"*
+
+On cue, a wave of studio applause and warm, rolling laughter erupted from the `K-BLK` ceiling speakers.
+
+Samira stared at the patch bay. Every jack on the input matrix was empty. The VHS deck below the console had its eject flap open, dark and vacant. Yet the signal strength meter on the old analog campus transmitter—the hulking, dust-caked Harris unit in the corner that hadn't been licensed for full power since 1998—was pegged at one hundred percent.
+
+A thin bead of pink condensation rolled down the glass of Monitor 2.
+
+"Leo," Samira said, grabbing her portable Marantz field recorder and looping her boom-mic headphones over her neck. "We have to go upstairs. Right now."
+
+"What about the transmitter?"
+
+"I don't know where the feed is coming from," she said, already shoving past him into the concrete corridor. "It's not coming from the booth. It's coming *into* the booth."
+
+They took the back service stairs two at a time, Leo's keys jangling in a frantic rhythm against his thigh. On the ground-floor landing, the rain outside still drummed against the wired glass of the fire door. Everything looked normal—scuffed linoleum, flickering exit sign, the smell of wet concrete.
+
+Then Leo pushed open the heavy metal fire door marked `FLOOR 2`.
+
+The rain stopped.
+
+Not just the sound of it. The *reality* of it.
+
+The moment the fire door swung inward, the cold, damp air of the stairwell gave way to a dry, blistering wall of heat—the exact stagnant warmth of an attic full of incandescent stage lamps. There was no ceiling left to see, only a blinding wash of amber light spilling down from somewhere above the acoustic tiles, though when Samira squinted upward, the corridor ceiling was still there, flat and unbroken, humming like a hornets' nest.
+
+The gray cinderblock walls of North Hall Floor 2 were gone.
+
+In their place stretched **harvest-gold** wallpaper, flocked with velveteen daisies that felt slightly damp when Samira brushed her knuckles against them. Wood-grain wainscoting ran along the lower half of the hall, shiny with fresh polyurethane. The industrial gray carpet had been replaced by thick, burnt-orange shag that swallowed the sound of Leo's sneakers completely.
+
+"No," Leo said. His voice sounded small and flat, swallowed by the shag. "No, I was just here ten minutes ago. I literally walked past Room 202 ten minutes ago."
+
+The door to Room 202 was painted avocado green. The whiteboard on the outside—usually covered in dry-erase doodles and reminders about organic chemistry—was gone, replaced by a brass nameplate that read `THE GIRLS' SUITE` in cheerful seventies lettering.
+
+Samira lifted her Marantz field recorder, thumbing the power switch. The little red LED blinked on. She slipped her headphones over one ear, keeping the other free, and adjusted the input gain on her directional shotgun mic. Immediately, through the foam earcup, she heard something underneath the warm, muffled music drifting down the hall: a wet, rhythmic *clicking*, like dozens of teeth tapping together in unison, and a faint, high-pitched whine that made her molars ache.
+
+"Let's get out," Leo said, grabbing her elbow. Not unkindly, just urgent, his RA instincts overriding everything else. "We don't know what's—maybe there's a gas leak. Maybe we're hallucinating. The main stairwell is right there."
+
+He pointed down the opposite end of the corridor, past the elevator alcove, to the red steel door marked `EXIT — STAIRS A`. Above it, the glowing red `EXIT` sign had been replaced by a wooden plaque painted to look like a sunlit arrow: `TO CAMPUS QUAD!`
+
+Leo practically ran the twenty feet to the door, his keys already out, though the crash bar didn't even need a key. He hit the metal bar with the heel of his hand and shoved the door wide open.
+
+A blast of lukewarm air smelling of latex paint hit them in the face.
+
+There were no concrete steps. No metal handrail, no draft from the ground-floor lobby, no night sky through the narrow wired-glass window.
+
+The doorway opened directly onto a **brick wall painted like a sky**.
+
+It was a flat, matte cerulean blue, sloppily rolled over rough institutional cinderblock so the mortar lines still showed through like a grid beneath the clouds. The clouds themselves were clumsy, puffy ovals of titanium white, dabbed on with a sponge. Halfway down the painted sky, someone had stenciled a cheerful yellow sun with triangle rays, and the paint was still tacky—a single glistening drip of yellow acrylic hung suspended from the bottom ray, trembling slightly with the bassline from the common room.
+
+Leo reached out, his fingers hovering an inch from the painted bricks, then pulled his hand back as if burned.
+
+"It's solid," he whispered. "It's... they bricked it up? When? How?"
+
+"They didn't brick it up," Samira said, staring at the mortar lines. She recognized the chipped corner of the third brick from the left. "That's the exterior wall of the stairwell. The stairs are just... gone. Painted over."
+
+She turned back toward the door they had just come through—the service stairs from the `K-BLK` basement. Ten yards behind them, where the heavy gray fire door should have been, there was only harvest-gold wallpaper and a framed print of a cartoon owl wearing a graduation cap.
+
+Leo's breathing hitched. He spun around, checking the elevator. The brushed-steel doors were covered in contact paper patterned like dark walnut wood. When he jabbed the down button, the plastic button didn't depress. It was painted onto the wood-grain vinyl.
+
+"Okay," Leo said, his voice tight and cracking at the edges. "Okay. Don't panic. Fire escape. There's a window at the end of the common room, right above the dumpster bay. If we can get to the window—"
+
+From thirty feet down the hall, behind the double swinging doors of the Floor 2 common room, a wave of **canned laughter** crashed against the walls.
+
+It wasn't coming from a television. It was too wide, too physical, rattling the brass nameplates on the dorm doors and vibrating in Samira's ribcage. Four hundred phantom people, recorded in some dead Burbank studio fifty years ago, roaring with delight in perfect stereo.
+
+Samira lowered her mic, pointing the barrel down the burnt-orange shag toward the common room doors. Through her headphones, the laugh track sounded different—not like a tape loop, but like wet static packed tightly around something small and desperate.
+
+"Stay behind me," Leo muttered, though he didn't have a weapon, just his brass ring of RA keys clutched between his knuckles like a makeshift fist-load.
+
+They crept down the hall. Every detail of the dorm had been smoothed and flattened into a television set. The water fountain by the bathrooms had a potted plastic fern sitting in its basin. The fire extinguisher cabinet held a painted wooden bowling pin instead of a red cylinder. Even the air tasted artificial, thick with sugar and warm dust, like breathing inside a freshly baked cake.
+
+Samira paused at the narrow vertical glass slits in the common room's double doors.
+
+Inside, the fluorescent fixtures had been ripped out—or hidden behind a glowing ceiling of amber light. Forty students from Floor 2 were packed into the room. Most of them were perched on plaid sofas, folding metal chairs, or sitting cross-legged on the harvest-gold carpet, all facing the kitchenette island like a studio audience.
+
+Every single one of them was dressed in stiff, immaculate 1970s clothing—corduroy vests, Peter Pan collars, paisley shirts, high-waisted polyester trousers. Their faces were tilted slightly upward toward an invisible cue card, their smiles fixed so wide their cheeks trembled.
+
+And standing behind the kitchenette island, illuminated by a soft, pinkish-gold spotlight that had no visible source, was a girl Samira had never seen before on Blackwood's campus.
+
+She couldn't have been older than nineteen, though there was something terribly unfinished about her, like a photograph pulled out of the developer tray too early. She wore a **pastel pink sweater vest** over a white collared blouse, and a limp **pink satin ribbon** tied around her hair. Both the vest and the ribbon looked **damp**, clinging to her shoulders as if she had just climbed out of a river—or as if she were still condensing out of the humid air.
+
+Along her collarbones and the backs of her hands, her skin had a faint, waxy translucence, almost like wet frosting. Every few seconds, her left shoulder twitched, and for a fraction of a second the outline of her arm blurred into pink television snow before snapping back into focus.
+
+"Oh, god," Samira whispered, pressing her forehead against the cool glass slit. "Who is that?"
+
+"I don't know," Leo breathed. "She's not on my floor roster. I've never seen her in my life."
+
+On the kitchenette island in front of the girl sat three open white bakery boxes, overflowing with **pink-frosted cupcakes**.
+
+Through the narrow slit in the door, Samira watched the girl in the damp pink sweater vest lift a cupcake from the nearest bakery box.
+
+Even through two inches of solid oak and glass, the smell hit them—not like bakery vanilla, but like hot sugar syrup, strawberry Nesquik, and the metallic tang of a penny held under the tongue. The frosting on each cupcake wasn't buttercream; it was thick, glossy, and unnaturally smooth, pulsing faintly under the amber studio lights as if something soft were breathing inside the sponge.
+
+"Here you go, Chloe!" the girl sang out. Her voice was bright and trembling, pitched half an octave too high, with the brittle cheerfulness of a teenager trying desperately to remember the lyrics to a jingle before the music cuts out. "One for our favorite sophomore! Don't forget to hit your mark on the third beat!"
+
+Chloe Vance—who normally lived in 208 and spent every waking hour complaining about her organic chemistry lab—rose from the plaid sofa like a wind-up doll. She didn't walk; she *glided* in three stiff, identical strides, her ankles barely bending, her smile stretched so tight that the skin around her nostrils had turned white.
+
+"Thanks, Madison!" Chloe chirped, her voice stripped of all room tone, flat and compressed like a telephone call. She took the cupcake in both hands. When she bit into it, pink frosting smeared across her front teeth, and she didn't wipe it away. She just kept smiling while she chewed, her eyes fixed dead ahead on the empty space above the kitchenette sink.
+
+*Madison.*
+
+The name hung in the hot air between Samira and Leo.
+
+Madison's hands were shaking as she reached for the next cupcake. Samira saw it clearly now—every time Madison stopped moving, every time she stopped talking or smiling or handing out sugar, the edges of her pastel pink sweater vest began to fray into gray-pink static. A tiny curl of translucent mist rose off her bare forearms, smelling of burnt sugar and ozone, as if she were evaporating back into the empty air between channels.
+
+She was terrified. Not of the forty students staring at her with dead, wet eyes. She was terrified of *stopping*.
+
+"Keep it rolling," Madison whispered under her breath, so fast and frantic that Samira only caught it because her shotgun mic was aimed straight at the crack between the double doors. "Keep the lighting up, keep the signal hot, don't let the carrier drop, please don't let me go back into the dark—"
+
+Then she snapped her head up, beaming, her pink satin ribbon drooping over one ear.
+
+"And now," Madison announced, gesturing brightly toward the center of the common room, "let's check in on Marcus and his brand-new morning routine!"
+
+Marcus Bell stood beside the coffee table, holding the chrome two-slice toaster Samira had seen on the basement monitors. The black power cord dangled freely from the bottom of the appliance, its two metal prongs swaying in midair inches above the burnt-orange shag. There wasn't even an outlet on that side of the room—just harvest-gold wallpaper.
+
+Marcus raised the unplugged toaster toward the ceiling, tilting his head at a jaunty, unnatural forty-five-degree angle.
+
+"I told my roommate I wanted a light breakfast," Marcus said, his voice booming with studio reverb, "so he unplugged the sun!"
+
+Dead silence for half a second.
+
+Then Madison raised both hands—fingers stiff, wrists trembling—and conducted the room like a choir director.
+
+Forty students threw their heads back in perfect, horrifying unison.
+
+*"HA! HA! HA! HA!"*
+
+It wasn't human laughter. It was forty throats forced open at the exact same millisecond, producing the exact same rising-and-falling cadence as the canned laugh track pouring from the ceiling speakers. Priya's neck corded with strain. A freshman from 201 bit his own lower lip so hard a bead of blood welled up and mixed with the pink frosting on his chin, yet he kept roaring with laughter, his chest heaving mechanically. Tears leaked from the corners of forty unblinking eyes, cutting shiny tracks through the stage makeup none of them had been wearing twenty minutes ago.
+
+At the back of the room, the fire escape window Leo had been hoping for was still there—except someone had drawn heavy velvet curtains across it, and pinned to the fabric was a hand-lettered cardboard sign: `EXTERIOR NIGHT — DO NOT OPEN DURING TAPING.`
+
+Samira felt Leo's hand clamp onto her wrist, his palm slick with sweat.
+
+"We can't go in there," Leo whispered, his voice barely audible beneath the forty-voice roar. "Look at them. If she sees us—"
+
+Too late.
+
+Madison's head snapped toward the double doors.
+
+Her smile didn't drop—it couldn't drop, because the moment it faltered, the static around her shoulders surged upward like smoke—but her eyes locked straight onto Samira's through the narrow glass slit.
+
+They were pale, watery blue, and wide with a child's desperate, cornered panic.
+
+"Oh!" Madison gasped, clapping her frosting-sticky hands together. "Look, everybody! It looks like we have some *late arrivals* for the studio audience!"
+
+Forty heads swiveled toward the double doors in a single, snapping motion. Forty pairs of tear-streaked eyes fixed on the narrow glass slits.
+
+"Run," Samira hissed.
+
+Leo didn't argue. He yanked her backward just as the double doors burst open behind them—not pushed by hands, but blown outward by a sudden blast of studio-hot air and brass theme music.
+
+They sprinted down the harvest-gold hallway, their feet sinking into the thick orange shag, away from the common room and toward the only space left on Floor 2: the north wing alcove where the laundry room and the trash chute sat. Behind them, the applause track swelled into a deafening wall of sound, rhythmic and hungry, chasing them down the corridor like surf.
+
+"In here!" Leo grabbed the brass knob of the laundry room door, threw it open, and dragged Samira inside, slamming the heavy door shut behind them and flipping the deadbolt.
+
+For three seconds, the only sound was their ragged breathing.
+
+Then Samira turned around, raised her eyes from the floor, and realized they were not alone in the laundry room.
+
+*END OF EPISODE ONE.*
+
+***
+
+EPISODE TWO: "AUDIENCE WARM-UP"
+
+The laundry room smelled like Tide pods, hot lint, and raw drywall.
+
+There were no harvest-gold daisies in here. The walls were still bare, institutional cinderblock painted glossy off-white, and the row of six commercial Speed Queen washers hummed with a low, off-key vibration. Whatever broadcast signal had transformed the hallway and the common room hadn't quite finished rendering this room—the seams of Madison's pilot episode were showing here, raw and ugly, like the unpainted back of a theater flat.
+
+Lined up along the far wall, shoulder to shoulder between the folding table and the utility sink, stood nine North Hall students.
+
+None of them turned around when the door slammed.
+
+They were standing **nose-to-wall**, their foreheads pressed flat against the painted cinderblock, their arms hanging straight down at their sides with their thumbs hooked stiffly into their pockets. Half of them were still wearing their real clothes—oversized hoodies, sweatpants, Birkenstocks with wool socks—while the other half were trapped halfway through a wardrobe change, a gray Blackwood sweatshirt abruptly melting at the hem into stiff 1970s plaid polyester.
+
+Every two seconds, in exact sync with the sixty-cycle buzz of the ceiling light, all nine students twitched violently.
+
+Their shoulders jerked upward. Their heels clicked once against the linoleum. And from their pressed-flat mouths came a faint, breathless murmur—the sound of voices waiting for a script that hadn't been written yet:
+
+*"Rhubarb, rhubarb, ha-ha-ha... rhubarb, rhubarb, ha-ha-ha..."*
+
+"Oh, Jesus," Leo choked out, backing up until his shoulder blades hit the locked door. "That's—that's Sam from 214. Sam! Hey, man!"
+
+Leo stepped forward and touched Sam's shoulder. Sam didn't turn. His skin felt cold and rubbery, like refrigerated dough, and when Leo shook him gently, Sam's head merely bounced off the cinderblock wall with a dull *thud*, his lips still whispering *"rhubarb, rhubarb"* against the paint.
+
+"She hasn't written their parts yet," Samira said, her voice shaking as she stared at the row of twitching backs. "It's a pilot. She didn't have enough—enough signal, or enough script, for the whole floor. So she just parked the extras against the wall."
+
+Outside the laundry room door, the footsteps stopped.
+
+Not forty pairs of footsteps. Just one, light and uneven, accompanied by the faint wet rustle of a damp sweater vest. A shadow fell across the frosted wire-glass window of the door, then shifted away toward the kitchenette alcove across the hall.
+
+"Hey, audience!" Madison's voice echoed through the dorm intercom speaker mounted above the washing machines, bright and breathless, cracking slightly on the high notes. "Don't touch that dial! We're just fixing a tiny lighting cue in Wing B! Everybody stay in your seats!"
+
+A burst of canned applause rattled the metal speaker grille, followed by the unmistakable *click-whir* of a tape splice.
+
+Leo's jaw tightened. "I'm pulling the alarm," he whispered, pointing toward the narrow hall outside the laundry room. "If the campus fire bell rings, maybe it breaks whatever's in the speakers. At least the fire department will kick the front doors down."
+
+He cracked the laundry room door an inch, peering left and right. The harvest-gold corridor was empty—the common room double doors had swung shut again, though the muffled roar of forty people laughing on cue still pulsed behind the oak like a heartbeat.
+
+Directly across the narrow alcove, next to the small communal microwave shelf where students usually heated ramen at midnight, was the red **fire alarm** pull station.
+
+"Cover me," Leo muttered, though Samira had nothing to cover him with except a shotgun microphone and a Marantz recorder.
+
+They slipped out into the alcove. As they passed the microwave shelf, Samira caught a whiff of burnt sugar so strong it made her eyes water. She glanced at the microwave's digital clock.
+
+The green LED display was gone. In its place, the small black glass window read **`4:17`** in **bleeding pink numerals**.
+
+The numbers weren't lit from behind; they were *leaking*, thick glossy pink droplets oozing out of the sevens and fours and sliding slowly down the inside of the glass like thinned-out cupcake icing. Inside the dark microwave cavity, a single white ceramic plate was spinning silently, carrying nothing at all.
+
+Leo didn't look at the clock. He lunged for the red fire alarm box mounted on the wall beside the elevator.
+
+"Come on," he grunted, hooking his fingers over the white `PULL DOWN` handle and yanking with all his weight.
+
+His hand **passed straight through it**.
+
+There was a dry, hollow *crunch* of corrugated cardboard tearing. Leo stumbled forward, his shoulder slamming into the drywall as his arm sank wrist-deep into the painted red box.
+
+He jerked his arm back, staring in horror.
+
+The fire alarm wasn't metal. It was a **painted cardboard prop**, flattened and glued straight onto the harvest-gold wallpaper with glistening dabs of hot glue. Where Leo's knuckles had punched through the thin red paint, the hollow interior wasn't wired to a municipal alarm bell—it was stuffed with frayed pink-frosted speaker wire and wads of damp pastel tissue paper.
+
+"It's a set," Leo whispered, staring at the wet pink paint flaking off his knuckles. "None of this is real. It's all just... cardboard."
+
+Above them, the intercom speaker hissed.
+
+*"Oops!"* Madison's voice chimed out, a little sharper now, a little more frantic, the cheerful cadence slipping just enough to let the panic underneath bleed through. *"Looks like someone's wandering backstage without a pass! Stay right there, folks—we'll be right back after these messages!"*
+
+The corridor lights flickered violently. At the far end of the hall, where the common room doors stood, heavy black **stage curtains**—thick velvet drapes that hadn't existed two seconds ago—began to slide smoothly across the hallway from hidden tracks in the ceiling, sealing off the common room and plunging the north alcove into harsh, buzzing amber light.
+
+Above the wood-grain elevator doors, a boxy glass sign flared to life in blinding crimson:
+
+`ON AIR`
+
+Samira's ears rang. The laugh track from the speakers wasn't just loud anymore; it was *layered*, doubling and tripling over itself until it sounded like ocean surf crashing inside a tin can.
+
+She couldn't think. She couldn't even hear Leo yelling her name three feet away.
+
+Instinctively—the muscle memory of two years spent in dark sound booths—Samira pulled her **boom-mic headphones** up over both ears, sealing the thick leatherette cups tight against her skull to block out the room. She flicked the low-cut filter switch on her Marantz recorder, rolled off the mid-range brass and the booming 500-hertz studio laughter, and cranked the high-frequency gain all the way to `+18 dB`.
+
+And suddenly, the sitcom disappeared.
+
+What she heard underneath the canned applause made her knees nearly buckle.
+
+Underneath the cheerful brass horns and the forty-year-old Burbank applause track, there was a second audio layer—buried twelve decibels down, Phase-inverted and smeared with analog tape flutter.
+
+It was **screaming**.
+
+Real, raw, muffled screaming. Forty distinct voices trapped behind clenched teeth, howling inside their own skulls—Priya's high, tearing shriek, Marcus's hoarse baritone, dozens of freshmen sobbing for air while their mouths were forced open into wide, smiling sitcom laughter. Every time a canned *HA-HA-HA* peaked on the master bus, the screaming underneath spiked into a jagged, frantic chorus of *help me, I can't move, my face won't stop, help me—*
+
+Samira slapped a hand over her mouth, tears springing hot to her eyes, and swept the shotgun microphone in a slow arc across the hallway.
+
+She expected the signal—the source of the carrier wave—to point back toward the common room, where Madison had been handing out cupcakes.
+
+It didn't.
+
+When she aimed the barrel toward the black velvet curtains blocking the common room, the wet, frantic breathing disappeared.
+
+When she aimed the mic *down*—straight at the metal grate of the floor vent and the thick steel conduit running up from the basement beneath the intercom panel—the needle on her Marantz slammed into the red.
+
+Through the high-isolation headphones, she heard the unmistakable *clack-clack* of patch cables being jammed into a dusty `K-BLK` jack bay. She heard the low, wet rasp of someone hyperventilating two inches from a gooseneck talkback microphone. She heard the squelch of pink frosting being smeared directly onto hot copper terminals—and Madison's real voice, unamplified by the dorm PA, whispering fast and terrified in the dark:
+
+*"Stay together, stay together, don't melt, don't dissolve, just keep the transmitter hot until the pilot wraps—"*
+
+"She's not up here," Samira gasped, ripping one earcup off so she could hear herself speak over the roaring intercoms.
+
+Leo grabbed her shoulders, his eyes wide and wild in the red glare of the `ON AIR` sign. "What? Samira, we saw her! She was right there with the cupcakes—"
+
+"It's a tape loop! Or a projection, I don't know—she's *downstairs*!" Samira pointed straight down at the burnt-orange shag beneath their boots. "I can hear the `K-BLK` console through the conduit! She's hiding in my control booth! She's wiring the dorm's intercoms and those—those sugar things straight into the old analog transmitter! That's how she's holding the whole floor hostage at once!"
+
+The harvest-gold walls around them shuddered.
+
+A long, jagged seam tore down the paisley wallpaper beside the microwave, revealing raw, pulsing pink static behind the plaster. The `4:17` numerals on the microwave glass dripped onto the laminate shelf with a soft *sizzle*, eating tiny smoking holes into the fake wood grain.
+
+At the end of the hall, the black velvet curtains parted by six inches. Behind them, forty pairs of footsteps began to march in slow, synchronized lockstep toward the alcove—the soft, wet *thump-thump-thump* of forty pairs of loafers and vintage Keds hitting the burnt-orange shag in perfect four-four time.
+
+Samira's chest seized. Through her headphones, the forty muffled screams didn't fade as the students approached; they grew sharper, more ragged, like trapped birds slamming against glass. She could hear Priya's voice cracking as her throat gave out, even as the overhead PA speakers blasted a bright, jaunty xylophone riff to cover the sound. Someone in the front row was dragging a wooden dining chair behind them—not to sit in, just carrying it stiffly at waist height like a stage prop waiting for a mark.
+
+"The back stairs!" Leo yelled, spinning around toward the corner where the service door to `K-BLK` had vanished earlier.
+
+Where the heavy metal fire door had been, there was still only harvest-gold wallpaper and the framed picture of the cartoon owl.
+
+"It's gone!" Leo shouted, slamming his palm against the wall. The drywall rang hollow, but there was no doorknob, no hinges.
+
+"No, look at the floor!" Samira dropped to her knees on the burnt-orange shag, running her hands frantically along the baseboard right beside the painted-over stairwell door.
+
+Her fingers caught on a ridge beneath the thick carpet pile—a square metal lip, roughly two feet wide, hastily covered with a glued-down flap of shag and painted over with beige latex to match the wainscoting. The **utility stairwell hatch**—the maintenance drop-chute that ran straight down the side of the concrete stairwell shaft to the `K-BLK` mechanical room.
+
+Leo dropped beside her, jamming the heavy steel edge of his RA master key-ring under the painted-over seam. "Help me pry it!"
+
+Samira wedged her fingers beside his under the metal lip. Behind them, the black velvet curtains whipped open completely. The harsh amber studio lights flared blindingly bright, and the forty-voice laugh track rose to a deafening, bone-rattling crescendo as Marcus, Priya, and Chloe stepped into the alcove, their frosting-stained teeth bared in identical, weeping grins.
+
+"Pull!" Leo roared.
+
+With a screech of tearing carpet glue and snapping paint, the **painted-over stairwell hatch** ripped upward, banging back against the baseboard and revealing a square black throat of rusted iron ladder rungs plunging straight down into the dark concrete service shaft.
+
+Cold, damp October air—real air, smelling of wet stone and basement dust—rushed up into their faces.
+
+"Go! Go, go!" Leo shoved Samira toward the opening.
+
+Samira swung her legs over the edge, caught the freezing iron rung with both hands, and dropped into the dark service shaft toward `K-BLK`, Leo crashing down onto the ladder right above her and slamming the heavy hatch shut over their heads.
+
+Just before the iron lid sealed them into the dark, the dorm intercom speakers above the shaft crackled with sudden, ear-splitting feedback—and Madison's bright, trembling voice echoed down the concrete chute after them:
+
+*"Quiet on set, everyone! Episode Three is where we meet our new transfer student!"*
+
+END OF EPISODE TWO.
+
+
+EPISODE THREE: THE TRANSFER STUDENT
+
+The service shaft below North Hall Floor 2 smelled of wet rust, boiled wool, and eighty years of campus steam-pipe grease.
+
+Samira Patel went down first, her boots finding the slick iron rungs one blind step at a time while the shaft narrowed around her shoulders like a throat. Above her, RA Leo’s breathing came in sharp, ragged bursts, his master keys chiming softly against his thigh every time he shifted his weight. Neither of them had spoken since dropping through the floor hatch. There was nothing left to say about the hallway behind them—about the way the beige dorm carpet had started unrolling itself into a pristine, pastel linoleum kitchen, or the way the ceiling tiles had begun humming a three-note studio jingle that made Samira’s molars ache.
+
+Then the intercom speaker bolted into the brick beside Samira’s left ear gave a wet, mechanical *pop*.
+
+It shouldn’t have been wired to anything. The speaker grille was rusted shut, choked with decades of gray lint and dead moths. Yet a tiny amber filament glowed behind the mesh, and Madison’s voice spilled out—bright, breathless, trembling right on the edge of a sob.
+
+*"Quiet on set, everyone! Episode Three is where we meet our new transfer student!"*
+
+A burst of canned studio applause followed, so loud and close inside the narrow brick chimney that Samira’s boot slipped off the rung. She caught herself with her elbows, scraping skin raw through her flannel sleeve, and bit down hard on her lip to keep from yelling.
+
+"Samira?" Leo’s voice dropped from above, tight and thin. "You good?"
+
+"Keep moving," she whispered back, her voice shaking. "Don't look at the speaker. Just get down."
+
+She reached around her neck to check the heavy **copper-shielded studio headphones** still slung against her collarbone. She’d grabbed them out of habit when she ran from the Floor 2 lounge—the bulky, 1970s broadcast cans she used for late-night board-op shifts down at `K-BLK`, the basement radio and closed-circuit TV station. The braided copper mesh along the headband was cold against her throat. Even unpowered, the thick acoustic cups felt like the only solid thing left in the building.
+
+Ten feet down, the air changed.
+
+The damp, subterranean chill of the shaft vanished, replaced by a sudden, suffocating wall of dry heat—like opening an oven door, or stepping under a bank of ten-thousand-watt tungsten fresnels. Beneath the rust and grease, a new smell rose up to meet them: hairspray, butterscotch, melted vinyl, and the sharp ozone bite of a television tube warming up in the dark.
+
+Samira’s phone, gripped between her teeth by its rubber case to light the rungs, flickered violently. The screen strobed in sixty-hertz bars—white, black, white, black—before the battery icon flashed red and died. In the final instant of light, she saw the bottom of the shaft: a heavy louvered steel grate, unscrewed from the inside, resting crookedly against a concrete lip.
+
+Beyond the grate, golden light spilled across the floor in sharp, theatrical triangles.
+
+Samira dropped the last three feet, landing in a crouch on scarred quarry tile. Leo landed beside her a second later, his knees popping, his hand immediately flying to his belt to silence his key ring. They were in a narrow prep corridor—stainless steel prep tables, a dented industrial ice machine, stacks of gray bus tubs. The back kitchen of the **Blackwood Student Union Cafeteria**.
+
+Wait. That didn't make sense. North Hall was across the quad from the Student Union. A service shaft shouldn't have dropped them two hundred yards east.
+
+Samira looked up at the shaft they had just climbed out of. The brick chimney didn't go up into North Hall anymore. It ended ten feet above their heads in a flat, unpainted plywood ceiling, rigged with black theatrical scrim and coiled DMX cables.
+
+"Oh, god," Leo breathed, his eyes wide behind his glasses. "Samira, the stairs—"
+
+"Don't," she said, grabbing his wrist. His skin was ice-cold despite the heat pouring under the swinging double doors ahead of them. "We go through the Union, we hit the east stairwell, and we drop straight into `K-BLK`. The station has concrete walls two feet thick and a copper-grounded booth. If we can get inside the sound-lock—"
+
+A cheerful brass sting—two trumpets and a snare drum—blared from somewhere on the other side of the double doors.
+
+Samira’s stomach dropped. She pushed one door open an inch, just enough to peer through the narrow vertical slit between the hinges.
+
+The Blackwood Student Union Cafeteria was gone.
+
+In its place stood a blindingly lit **1980s college-comedy set**.
+
+The low, acoustic-tiled ceiling of the real cafeteria had vanished into a cavernous black void, and suspended in that void were massive steel lighting trusses blazing with three-point studio key lights. The institutional gray linoleum had been replaced by glossy black-and-white checkered vinyl. Pastel pink and mint-green formica booths lined the far wall, beside a neon-rimmed soda fountain whose glass tubes buzzed with a manic, electric hum. A long wooden banner stretched across the serving counter in jagged, primary-colored lettering: *WELCOME TO BLACKWOOD U — GO FIGHTING STAGS!*
+
+And it wasn't empty.
+
+Thirty or forty students filled the booths and milled around the salad bar, all of them dressed in crisp, hyper-saturated 1980s wardrobe—acid-wash denim jackets with rolled sleeves, neon scrunchies, oversized knit sweaters, striped rugby shirts. They moved with a jerky, choreographed buoyancy, leaning in toward each other over plastic trays piled with wax-bright curly fries and tall, frothy milkshakes that never seemed to melt under the blistering lights.
+
+Every few seconds, one of them would throw their head back in silent, wide-mouthed laughter, and a phantom studio audience—hundreds of invisible throats—would roar with canned amusement from the rafters.
+
+"They're... they're from Floor 2," Leo whispered, pressed against Samira’s shoulder. His voice cracked. "That's Maya from 214 in the pink leg-warmers. And—Jesus, that's Dr. Vance behind the soda fountain. He's wearing a paper hat."
+
+Samira stared at the curved metal track bolted right into the checkered floor near the salad bar. A heavy pedestal television camera glided smoothly along the rails, panning from booth to booth. There was no operator behind it. The viewfinder was dark, the handles untouched, yet the red tally light above its lens burned like an open, bleeding eye, swinging slowly toward the kitchen doors.
+
+"Down," Samira hissed, yanking Leo into a crouch just as the camera's lens swept past the vertical gap.
+
+"We can't cross that," Leo whimpered, pressing his palms against his temples. "The lights—Samira, my head feels like it's full of bees. Do you hear that? That buzzing?"
+
+She did. Even without her headphones on, a high, sweet static was creeping into the edges of her hearing—pink noise shaped like a sitcom theme song, promising that if she just stood up, hit her mark, and smiled, the headache would stop. Everything would be funny. Everything would be warm.
+
+She reached up and slipped the **copper-shielded studio headphones** over her ears.
+
+The relief was so sudden it made her dizzy. The heavy foam cups sealed out the room, and the braided copper mesh drank up the high-frequency static. The awful, sugary buzz dropped to a dull, distant throb, like a radio playing in another apartment.
+
+"Take them," she said, starting to pull the band off her head.
+
+"No—no, you keep them, you know how the board works in `K-BLK`," Leo insisted, shoving her hands back down. He grabbed a dented aluminum bus-tub lid from the prep table and held it like a shield, though his hands were trembling so badly it rattled. "Just tell me where the east stairwell is. I'll follow your lead. Don't let go of my jacket."
+
+They waited until the unmanned camera glided back toward the soda fountain, its red eye fixed on Dr. Vance polishing a malt glass that didn't exist.
+
+"Now," Samira breathed.
+
+They slipped through the swinging doors, staying low behind the waist-high stainless-steel tray rail that separated the serving line from the main dining floor. The heat out here was suffocating. Under the studio lights, the air tasted like hot dust and artificial strawberry. Above them, the canned laugh track swelled—*hahahaha-WOOO!*—as a boy in a yellow sweater-vest tripped over a stack of books on cue, landing in a neat, painless heap beside a booth.
+
+Samira didn't look at his face. She couldn't afford to see if his eyes were crying while his mouth laughed.
+
+She kept her head down, dragging Leo behind her by the cuff of his gray RA hoodie, crawling past the sneeze guards, past the glowing neon Pepsi clock frozen at `3:58`, toward the heavy metal fire door marked `STAIRS — EAST` at the far corner of the room.
+
+Twenty feet. Fifteen.
+
+A floor monitor speaker hidden inside a fake potted fern crackled softly as they passed it.
+
+*—and remember, folks, every transfer student gets a warm Blackwood welcome!*
+
+Ten feet. Samira’s fingers brushed the cold steel push-bar of the stairwell door.
+
+She shoved it open, pulled Leo through into the blessed dimness of the concrete landing, and let the heavy door click shut behind them—just as the unmanned camera whipped around on its dolly track, its red tally light flaring bright enough to paint the frosted door-window crimson.
+
+They didn't stop to breathe. They were in the stairwell. One flight down was the basement tunnel to `K-BLK`.
+
+They had almost made it.
+
+
+For three seconds, the east stairwell felt like the real world.
+
+The concrete steps were chipped and gritty with salt tracked in from the November rain outside. A single buzzing fluorescent tube hung behind a wire cage above the landing, casting honest, ugly shadows down the cinderblock walls. No laugh track. No hairspray. Just the damp chill of an old university basement.
+
+"Okay," Leo gasped, leaning against the metal handrail, his chest heaving. "Okay. One floor down. The `K-BLK` fire door is right at the bottom, right?"
+
+"Right at the bottom," Samira said, pulling one copper headphone cup slightly off her ear so she could hear him. "We lock the outer door, we cut the station's tie-line to the campus repeater, and we figure out how to—"
+
+*Click-thunk.*
+
+The wire-caged fluorescent tube above them died.
+
+In the same heartbeat, warm, golden tungsten light flooded upward from the landing below, spilling over the concrete steps like melted butter. A long silver boom pole—wrapped in black gaffer tape, its fuzzy gray windscreen trembling—swung smoothly out from the shadow of the stairwell bend, hovering six inches above Leo’s head.
+
+Samira froze. Leo’s hand tightened on her sleeve until his knuckles went white.
+
+Someone was standing on the mid-stair landing below them.
+
+It was **Madison**.
+
+She wasn't monstrous. There were no claws, no blackened teeth, no distortion tearing her face apart—and somehow, seeing her look like a real freshman girl made Samira’s knees go weak with a colder, sharper terror.
+
+Madison wore a baby-blue cardigan buttoned to the throat, a pleated tartan skirt, and white Keds. Her dark hair had been teased into a crisp, lacquered 1980s halo that smelled faintly of Aqua Net and burnt copper. Thick studio pancake makeup covered her cheeks, and her mouth was stretched into a wide, radiant, television-ready smile.
+
+Her eyes were bright red and spilling over with tears.
+
+"Oh, good!" Madison said, her voice lilting up on the final syllable like a sitcom cue, even as a tear cut a clean track through the powder beside her nose. "I was worried we wouldn't make our marks before the commercial break! You guys are terrible at following call sheets."
+
+"Madison," Samira whispered, her voice barely audible over the soft, rhythmic hum of pink static radiating from the girl's shoulders like heat off summer asphalt. "Madison, stop. You're still in there. I can see you—"
+
+"I'm the star, Samira," Madison said brightly. Her lower lip quivered against her teeth, fighting the smile, losing. "That's what the signal needed. A lead. Somebody to hold the frame together so it doesn't... spill. You don't want it to spill, do you?"
+
+"Leo, back up," Samira breathed, shifting her weight toward the cafeteria door behind them. "Slowly. Back up."
+
+Leo tried to step backward.
+
+His boot didn't move.
+
+Samira looked down. A strip of bright neon-orange gaffer tape had appeared across the concrete tread right under his sneaker, lettered in neat black Sharpie: **`LEO — MARK 2`**.
+
+"No," Leo choked out, yanking at his leg. His boot was glued to the concrete as if his sole had melted into it. "No, no, Samira, my foot—I can't—"
+
+Madison walked up the stairs.
+
+She didn't rush. She didn't lunge. She climbed the concrete steps with the light, bouncy cadence of a girl late for homeroom, her pleated skirt swinging, her hands folded neatly in front of her cardigan. The pink static shimmered around her fingertips like invisible sparks.
+
+Samira lunged between them, throwing an arm out to shove Madison back—
+
+And hit nothing. Not air, not flesh, just a sudden, invisible pane of buzzing static that threw Samira’s shoulder back against the cinderblock wall with a dull *crack*. Her copper headphones slipped an inch, and a wall of canned studio *oohs* and *aahs* washed over her before she slammed the earcup back down.
+
+Madison didn't even look at her. She stopped directly in front of Leo, standing one step below him so their eyes were level.
+
+"Don't be nervous," Madison whispered, her voice dropping for half a second beneath the boom mic, raw and twelve-years-old-scared. "It only hurts if you fight the blocking. Just hit your lines, okay? Please? I need a best friend for the cold open."
+
+She didn't use violence.
+
+She simply lifted her right hand, smiled so hard her cheeks trembled, and touched two fingers lightly to the inside of Leo’s wrist.
+
+A sound like a television degaussing—*BZZZZT-thump*—ripped through the stairwell.
+
+Leo arched his back, a silent scream locking his jaw open as the pink static snapped into his veins. Samira watched in horror as the signal rewrote him from the wrist up.
+
+The frayed gray fabric of his Blackwood RA hoodie rippled like water hit by a stone. The gray bleached out into blinding, radioactive cyan and hot magenta. Heavy leather sleeves snapped into existence along his arms, ribbed cuffs tightening around his wrists, while a thick chenille **`B`** bloomed across his chest. A **neon letterman jacket**, crisp and stiff as cardboard, smelling of fresh dry-cleaning chemicals and ozone.
+
+His lanyard—his RA master keys, his student ID, his pepper spray—dissolved into a puff of glittering pink dust. In their place, a stack of brightly colored plastic Trapper Keepers and a neon-yellow skateboard materialized under his left arm.
+
+Even his glasses changed, the wire frames thickening into chunky black 1980s horn-rims.
+
+Somewhere high in the ceiling void, an unseen studio audience erupted: *"WOOOOO! YEAH!"*
+
+Leo’s chest heaved. The scream faded from his throat, his jaw snapping shut, then pulling wide—wider—into a blinding, toothpaste-commercial grin that stretched the skin around his mouth until it looked ready to split.
+
+"There he is!" Madison beamed, clapping her hands twice, tears dripping steadily off her chin onto her blue cardigan. "Everybody give it up for the new transfer's best pal! He's totally radical, right, guys?"
+
+Leo’s eyes—dark, bloodshot, terrified—locked onto Samira’s over the rim of his new glasses.
+
+His mouth opened.
+
+*"Whoa, talk about a pop quiz!"* Leo’s voice boomed out, pitched an octave higher than normal, bright and brassy and dripping with manic sitcom energy. His right hand snapped up into a crisp finger-gun aimed straight at Samira’s face. *"Almost wiped out on the quad, Sammy-cakes! Better grab a board before the dean catches us cutting calc!"*
+
+A wave of canned laughter crashed down the stairwell, shaking dust from the mortar.
+
+Leo didn't drop the finger-gun. His arm stayed locked in place, his neon magenta sleeve trembling with the sheer muscular strain of holding the pose. A single, hot tear leaked from the corner of his left eye, cutting a shiny streak down his cheek while his mouth stayed stretched around that hideous, cheerful grin.
+
+*Run,* his eyes screamed. *Get out of here. Run.*
+
+"Leo—" Samira pushed herself off the wall, her throat raw. "Leo, pull it off! Take the jacket off!"
+
+"Oh, Samira," Madison sighed, tilting her head with a practiced, sitcom-sister pout, even as her fingers dug hard enough into her own skirt to turn her knuckles white. "Don't be such a drag! You're messing up his pacing. Wait till you see what we picked out for *you*—matching leg-warmers and everything!"
+
+*"No bogus vibes in the Union, dude!"* Leo barked, his body jerking into a stiff, cheerful shrug on cue, his Trapper Keepers clattering under his arm. His teeth were clenched so tight behind the smile that Samira could hear the enamel grinding. *"Catch you at the—at the—"*
+
+He choked. For half a second, his grin collapsed into a spasm of pure agony, and a gout of bloodless pink static coughed out between his lips.
+
+Madison’s smile faltered. The golden tungsten light flickered violently, dropping to a bruised, subterranean violet.
+
+"Stay on the card, Leo," Madison whispered, panic cracking her bright voice wide open. "Stay on the card, the audience is watching, if you drop the line it's going to—"
+
+Leo’s eyes snapped back to Samira, desperate, furious, begging. His thumb twitched inside the finger-gun, jerking down toward the stairs behind Madison. Toward the bottom landing.
+
+Toward `K-BLK`.
+
+Samira didn't think. If she stayed one more second, Madison would touch her wrist too, and there would be nobody left in the building who remembered what the real world looked like.
+
+She dropped low, ducked under the swinging silver boom mic, and bolted straight down the stairs past Madison.
+
+Madison’s hand shot out—not to hurt, just two trembling fingers reaching for Samira’s flannel sleeve, desperate not to be left alone on set.
+
+Samira twisted hard, slamming her shoulder into the cinderblock wall to clear the reach. Madison’s fingertips grazed the braided copper wire of her headphone cord—and recoiled with a sharp, electrical *snap* that smelled like burnt hair.
+
+"Samira, wait!" Madison’s voice echoed down the concrete shaft, no longer sitcom-bright, just a terrified girl screaming into a microphone that wouldn't turn off. "Don't break blocking! Please! It hurts when people go off-script! The signal gets *hungry*!"
+
+Above them, Leo’s voice rang out one last time, forced and bright and breaking at the edges: *"Later, alligator!"*
+
+Then the canned applause swelled into a deafening, monstrous roar—like ocean surf, like static, like a thousand hands slapping together in the dark—and Samira threw herself down the final flight of stairs.
+
+
+The bottom of the stairwell ended in a short, damp concrete tunnel lined with exposed copper conduit and peeling yellow hazard stripes. At the end of the tunnel stood a heavy, blast-grade acoustic door with a tarnished brass plaque bolted above the wired-glass porthole: **`K-BLK STUDIO / SOUND-LOCK — DO NOT PROP`**.
+
+Behind Samira, the stairwell didn't just echo—it *chased* her.
+
+The golden tungsten light poured down the steps like spilled syrup, eating the gray concrete as it came. Pink static hissed along the damp baseboards, curling upward in thin, luminous ribbons that smelled of warm dust and cherry Lip Smacker. Through the foam cups of her headphones, the phantom studio audience was chanting something rhythmic now—not clapping, just a low, synchronized *oh-oh-oh-oh* that made the fillings in her teeth vibrate.
+
+Samira hit the heavy steel push-bar of the sound-lock door with both palms.
+
+The magnetic latch didn't want to give. The brass handle was warm to the touch, humming with a sixty-hertz charge that stung her fingers. She threw her entire weight into it, shoulder bruising against the steel, and forced the door inward three inches—just enough to squeeze her hips through—before hauling it shut behind her.
+
+The hydraulic closer groaned.
+
+Just before the rubber gasket sealed, a thin tendril of pink static slipped through the crack, brushing Samira’s ankle like a wet cobweb. Her jeans felt stiff for half a second, as if the denim were trying to pleat itself into acid-wash, and then the heavy steel cam-lock clicked home.
+
+Samira slammed the manual deadbolt across.
+
+Silence dropped over her like a lead blanket.
+
+Not complete silence—inside the **K-BLK sound-lock**, a four-by-six-foot airlock wedged between the outer tunnel door and the inner studio door, the air smelled of stale coffee, solder flux, and dead foam. The walls were lined with thick, charcoal-gray acoustic wedges studded with copper grounding straps. She pressed both hands over the **copper-shielded studio headphones** clamped tight against her skull, squeezing her eyes shut as her heart hammered against her ribs.
+
+The copper mesh worked. It didn't block everything—she could still feel a faint, rhythmic pressure behind her eyes, like standing near a subwoofer turned down low—but the awful, sugary static that had tried to rewrite Leo’s voice was gone. Her thoughts were still her own. Ugly, terrified, jagged, unscripted.
+
+She let out a shaky breath and opened her eyes.
+
+On the small wall-mounted intercom beside the inner door, a tiny green LED blinked steadily: `GROUNDED`.
+
+Through the double-paned observation glass of the inner door, she could see into the **K-BLK basement studio**. The mixing console sat dark and quiet under its dust cover, except for the master VU meters, which were pinned all the way into the red, vibrating against their stops without making a sound. Beyond the console, the vocal booth glass reflected the dim red glow of the emergency exit sign.
+
+Nobody was at the board. Nobody was in the lounge.
+
+Usually, on a Thursday night before midterms, `K-BLK` was packed. There were always two or three film-school kids hogging the linear edit bays, a freshman DJ spinning vinyl in Booth A, and at least one sleep-deprived engineer drinking cold Red Bull by the tape racks.
+
+Samira wiped the sweat from her forehead with the back of her wrist and stared at the empty chairs in the control room.
+
+Then she looked down at the corkboard pinned beside the sound-lock’s inner door.
+
+The station’s weekly shift schedule—written in dry-erase marker on a laminated grid—had changed.
+
+Her own name, **SAMIRA PATEL — BOARD OP (12A–4A)**, was still there in smudged black ink.
+
+Every other name on the board had been crossed out in bright pink grease pencil and rewritten in neat, cheerful block letters:
+
+*DEVON — COFFEE CART GUY*
+*TESSA — SARCASM FRIEND*
+*MARCUS — NEUROTIC NEIGHBOR*
+*LEO — WACKY BESTIE*
+
+Samira’s stomach hollowed out.
+
+She wasn't just hiding in the basement. She was the only crew member left off-script. Everyone else in North Hall, everyone in the Student Union, everyone who hadn't made it behind two feet of copper-grounded concrete—they were already wearing their costumes, hitting their marks, waiting for the red tally light to tell them when to breathe.
+
+She reached for the inner door handle, her palm slick with sweat.
+
+Before she could turn it, the wired-glass porthole in the outer door behind her—the one facing the stairwell tunnel—flashed white.
+
+Samira spun around, pressing her back against the inner door.
+
+Outside the small square of glass, the damp concrete tunnel was gone. No yellow hazard stripes. No copper conduit. No stairs leading up to the Student Union.
+
+Instead, a flat black void stretched away into nothingness, broken only by the silhouette of a single wooden chair sitting under a harsh, white spotlight twenty feet away.
+
+Leo was sitting in it, facing away from her, his neon cyan-and-magenta letterman jacket glowing faintly in the dark. His shoulders were shaking, though whether he was laughing or crying, Samira couldn't tell.
+
+Then the spotlight snapped off.
+
+And a voice—not Madison’s, not quite, just a smooth, honeyed announcer’s baritone that seemed to come from the steel doorframe itself—murmured through the glass:
+
+*"Stay tuned for our next episode, folks. You won't want to leave the room."*
+
+END OF EPISODE THREE.
+
+
+EPISODE FOUR: BOTTLE EPISODE
+
+The transition hit like a splice in magnetic tape.
+
+One second, the `K-BLK` basement studio beyond the observation glass was dark, lit only by the faint red glow of the exit sign and the twitching VU meters on the mixing console.
+
+The next second, a harsh, flat **1990s fluorescent glare** snapped on across the ceiling.
+
+The warm, butterscotch 1980s glow was dead. The studio walls—usually bare cinderblock covered in band stickers and peeling acoustic foam—had flattened into desaturated 1990s sitcom drywall: slate-blue wainscoting, beige plaster, a faux-exposed-brick pillar that hadn't existed an hour ago. Right in the center of the control room floor, pushed up against the thirty-two-channel analog mixing board, sat a rolling stainless-steel **coffee cart** stocked with ceramic mugs, a silver espresso machine, and a chalkboard menu reading *LATTE-DA!* in pastel chalk.
+
+Samira pressed her forehead against the cold inner door, heart slamming against her ribs.
+
+She checked the outer porthole one more time. Nothing. Just an endless, pitch-black **soundstage void** where faint steel rigging cables and dead CRT monitors drifted in the dark like deep-sea wreckage. There was no tunnel back to the Union. No stairs up to North Hall. Whatever Madison’s broadcast had become, it had sealed the perimeter.
+
+A **Bottle Episode**. One set. No exits. Nowhere to run until the runtime ran out.
+
+Samira adjusted her **copper-shielded studio headphones**, making sure the foam cups sealed tightly around her ears, and eased the inner sound-lock door open two inches.
+
+Voices spilled out—loud, overlapping, strained to the breaking point.
+
+*"You said Tuesday, Tessa!"*
+
+*"I said two-ish, Devon, learn to listen! There's a difference between a day of the week and a time of day!"*
+
+*"Guys, seriously, my car is literally getting towed while we stand here arguing about oat milk!"*
+
+Samira slipped inside, keeping her back pressed low against the dark oak veneer of the equipment racks along the left wall, staying out of the harsh overhead key lights.
+
+Three people stood around the coffee cart on neat triangles of white chalk tape.
+
+**Devon**, **Tessa**, and **Marcus**—all three of them senior film-production majors who should have been upstairs in the third-floor edit suites cutting their thesis documentaries.
+
+Now they wore crisp, muted 1990s wardrobe: Devon in an oversized flannel over a faded thermal henley, holding a stainless-steel milk pitcher; Tessa in a ribbed turtleneck and straight-leg jeans, clutching a leather-bound day planner; Marcus in a boxy khaki blazer with the sleeves pushed up, frantically patting his pockets for car keys that didn't exist.
+
+They were hitting their marks.
+
+Samira watched, her throat tight, as Devon slammed the milk pitcher down on the espresso machine. A canned 1990s studio audience—smaller, drier, more cynical than the 1980s crowd—snickered right on beat.
+
+*"Oh, sure, blame the barista!"* Devon shouted, his voice cracking horribly on the last syllable. His throat looked raw, the tendons standing out like wires beneath his skin. *"Next thing you know, you'll tell me the espresso machine ate your parking pass!"*
+
+*"Maybe if you didn't spend twenty minutes foaming soy milk for a girl who doesn't even know your last name—"* Tessa’s teeth clicked together. Blood speckled her lower lip where she had bitten straight through the skin, staining the corner of her mouth dark red. She didn't wipe it away. Her arms stayed locked in a sharp, frustrated akimbo pose, her eyes wide and glassy and fixed on a spot just over Devon’s left shoulder.
+
+*"Hey! Leave my love life out of this, okay? At least I'm not the one who double-parked a 1994 Civic in front of a fire hydrant!"* Marcus barked, his hands shaking so violently that the ceramic prop mug in his right hand rattled against its saucer like castanets.
+
+A dry *hahaha-ooooh!* rippled from the empty ceiling rafters.
+
+Samira crouched behind a rolling rack of spare XLR cables, watching the digital timecode display on the master Betacam deck near the wall.
+
+`00:02:58... 00:02:59... 00:03:00...`
+
+*CLAP.*
+
+A sharp, invisible clapboard snapped in the air above the coffee cart.
+
+All three of them—Devon, Tessa, Marcus—jerked backward half a step, their eyes rolling up for a fraction of a second as their muscles reset with an audible, wet *pop* of joints.
+
+The digital timecode flashed back to `00:00:00`.
+
+*"You said Tuesday, Tessa!"* Devon screamed, his voice shredded to gravel, tears leaking silently down into his flannel collar while his face contorted into practiced, sitcom exasperation.
+
+*"I said two-ish, Devon, learn to listen!"* Tessa shrieked back, her vocal cords rasping like sandpaper.
+
+They weren't just acting. They had been doing this exact three-minute argument since the broadcast shifted—over and over, take after take, trapped inside a loop that wouldn't let them finish the scene until somebody—Madison, or whatever was driving Madison—decided the coverage was good enough.
+
+Samira crept forward along the perimeter wall, staying beneath the shadow of the mixing console. Her copper headphones hummed softly against her temples, deflecting the invisible sweep of the studio booms hanging above the cart. Every time a boom mic drifted near her, the hair on her forearms stood straight up, and the copper mesh grew noticeably warmer against her skin.
+
+As long as she stayed off the chalk marks and kept the copper over her ears, the script couldn't find her.
+
+Tessa’s gaze flickered—just for a millisecond, between lines, while Devon was turning to grab the milk pitcher. Her terrified eyes dropped from the dead lens of the unmanned pedestal camera and landed directly on Samira crouching behind the patchbay.
+
+Tessa’s mouth didn't stop moving. *"—and another thing, Devon, if you think I'm paying for—"*
+
+But her left hand, hanging behind her day planner out of camera frame, twitched frantically—three short, desperate flicks of her fingers toward the back alcove of the studio.
+
+Toward the **Master Tape Rack**.
+
+Samira nodded once, barely breathing, and crawled past the dark end of the mixing console into the narrow, chilled corridor behind the control room.
+
+Here, the 1990s drywall ended. The air smelled of cold magnetic oxide, damp concrete, and dust. Floor-to-ceiling steel shelving stretched twenty feet back into the dark, packed tight with decades of campus broadcast history: chunky three-quarter-inch U-matic cassettes, Betacam SP tapes in cracked plastic cases, unlabeled reel-to-reel audio spools from the seventies.
+
+A single bare bulb hung over the auxiliary preview deck at the end of the aisle.
+
+Samira stood up carefully, her knees popping, and scanned the metal shelves. Most of the spines were faded Sharpie labels—*1996 Homecoming*, *Dean's Address 1989*, *K-BLK Dead Air Test*.
+
+Then she noticed the gap behind the 1994 commencement reels.
+
+Someone had shoved a heavy, rusted steel film canister and a battered gray archival box deep into the back of the bottom shelf, behind a row of blank Betacam shells. The cardboard lid was warped with old water stains, sealed with brittle yellow masking tape.
+
+Across the front, stamped in faded, official block ink, were three words:
+
+**BLACKWOOD MORTALITY SERVICES**
+**INCIDENT ARCHIVE — DO NOT AIR**
+
+
+Samira’s fingers trembled as she peeled the brittle yellow masking tape off the lid.
+
+Inside the **Blackwood Mortality Services** box lay four unlabeled Betacam warning reels wrapped in anti-static silver foil, a bundle of typewritten incident logs from October 1978 and November 1991, and a thick manila folder stamped `SUB-FOUNDATION RESONANCE / CH 13`.
+
+Out in the main studio, the invisible clapboard snapped again—*CLAP*—and Marcus’s voice cracked cleanly down the middle as he started his line for the fiftieth time. *"Guys, seriously, my car is literally—"*
+
+Samira knelt beside the auxiliary Betacam preview deck at the end of the rack. She checked the patch cable first: the deck’s audio out was isolated to a quarter-inch headphone jack on the front panel, completely unrouted from the main `K-BLK` house speakers. She unplugged the long coiled cord of her **copper-shielded studio headphones** from her hip and jacked it straight into the preview deck, keeping the earcups clamped tight to her head.
+
+She tore the foil off the top warning reel, slid the cassette into the slot, and hit `PLAY`.
+
+The tiny nine-inch Sony CRT monitor above the deck flickered to life in grainy, washed-out monochrome.
+
+No sitcom lighting. No laugh track. Just a shaky handheld camcorder pointing down a wet limestone tunnel that looked sickeningly like the service shaft beneath North Hall—except the tunnel didn't end in a basement. It opened into a vast, pitch-black cavity carved directly out of the bedrock beneath Blackwood University, where thick copper ground rods had been driven into glistening black slate like surgical pins.
+
+A man’s voice—exhausted, clinical, clipped—spoke over the whir of the tape transport into Samira’s headphones.
+
+*"Mortality Services Field Log, November 14, 1991. Sub-basement cavity beneath North Hall and the Student Union remains acoustically active at sixty-four megahertz. For the record, the university did not excavate this chamber. The 1924 foundation pilings were poured directly over a pre-existing resonance void."*
+
+The camcorder panned down to a brass plaque bolted into the wet limestone, covered in verdigris. Beneath it, the black stone wasn't smooth—it was ribbed, almost organic, pulsing faintly in time with the sixty-hertz hum of the building’s steam pipes.
+
+*"We are calling it the Dead Carrier,"* the voice continued, sharper now, edged with something close to panic. *"It does not generate its own signal. It mimics. When student broadcasts or closed-circuit campus television bleed into the steam-and-copper grid, the foundation amplifies the format—turns it into a closed-loop transmission. It feeds on repetition. It feeds on viewers."*
+
+The tape jumped—a jagged burst of snow—and cut to a dimly lit diagram pinned to a corkboard. Red string connected North Hall, the Student Union, and `K-BLK` in a neat triangle, all three lines converging on a tall steel spire labeled **`MAIN CAMPUS BROADCAST TOWER — UPLINK`**.
+
+*"If a localized broadcast stabilizes inside the dorm grid,"* the man said, his voice dropping to a hoarse whisper as static chewed at the edges of the audio, *"it acts as a pilot transmission. Once the carrier wave reaches full modulation, it doesn't stay in the basement. It jumps to the main campus tower. Once the tower picks up the pilot—"*
+
+The tape hissed out into white noise.
+
+Samira’s hands were shaking so hard she nearly dropped the manila folder resting on her lap. She flipped it open.
+
+Inside was a single sheet of yellowed dot-matrix printout—a frequency log from the 1991 incident—with a fresh, neon-pink sticky note slapped across the bottom corner in hurried, jagged handwriting. Not 1991 ink. Fresh ballpoint, still slightly smeared.
+
+**`SIGNAL LOCKS TO MAIN TOWER AT 4:17 A.M.`**
+**`IF PILOT IS PICKED UP, EVERY DORM AT BLACKWOOD FLIPS TO CH 13.`**
+**`PULL THE MASTER CARRIER BREAKER BEFORE—`**
+
+The handwriting trailed off in a long, violent scratch across the paper, as if whoever had been writing it had been yanked backward out of their chair.
+
+Samira whipped her head around toward the `K-BLK` master clock mounted above the patchbay.
+
+Red LED digits burned through the dim aisle: **`04:13:42`**.
+
+Three minutes and eighteen seconds.
+
+Madison’s signal wasn't just haunting North Hall. It was using the dorms, the Union, and `K-BLK` as a giant copper repeater, building up enough wattage off the haunted foundation beneath them to punch straight up into the main campus broadcast tower at `4:17 a.m.`.
+
+If that happened, there wouldn't be a safe dorm left on campus. Every television, every intercom, every phone speaker from North Hall to the freshman quads would flip to `CH 13`, and the entire university would be cast before sunrise.
+
+Samira hit `EJECT`, yanked her headphone plug out of the preview deck, and lunged toward the heavy red-painted knife switch labeled **`MASTER CARRIER / TOWER UPLINK`** bolted beside the patchbay.
+
+She was three steps away when the air pressure in the room dropped so fast her ears popped.
+
+*BOOM.*
+
+Every door in the `K-BLK` studio—the inner sound-lock door, the outer blast door, the fire exit behind the edit bays—slammed shut from the outside at the exact same instant with a heavy, pneumatic thud that rattled the Betacam tapes off the metal shelves.
+
+Samira skidded to a halt, spinning around.
+
+Out in the main studio, the coffee cart was dark. The harsh 1990s fluorescents had snapped off, leaving Devon, Tessa, and Marcus frozen in silhouette around the espresso machine, their chests rising and falling in ragged, terrified silence.
+
+Above the mixing console, above the patchbay, above the thick double-paned glass of the **vocal booth**, every single overhead tally light clicked on at once.
+
+They didn't glow amber. They didn't glow white.
+
+They burned **blood-red**: **`ON AIR`**.
+
+Samira backed up against the cold metal of the Master Tape Rack, her hand groping blindly behind her for the copper breaker handle, her eyes locked on the dark vocal booth across the control room.
+
+The booth door eased open from the inside.
+
+**Madison** stepped up to the glass.
+
+The 1980s pastel cardigan was gone. She wore a crisp, bloodless white studio smock now, her dark hair plastered to her damp cheeks, half her face buried in shadow and the other half washed in the sickening crimson glow of the tally light above her head.
+
+In her left hand, she held a small floral-patterned paper plate stacked with **pink-frosted cupcakes**, the icing glistening wetly in the dark like fresh paint.
+
+She didn't smile this time. Her eyes were wide, hollow, and streaming tears that caught the red light like drops of mercury.
+
+Slowly, Madison leaned forward until her lips nearly touched the foam windscreen of the vintage studio condenser microphone suspended inside the booth.
+
+Samira’s copper headphones were still clamped tightly over her ears. They were supposed to block the static. They were supposed to keep her safe.
+
+It didn't matter.
+
+Madison’s whisper bypassed the copper mesh, bypassed the foam, bypassed the dead air between them, vibrating straight through the bones of Samira’s skull as if she were standing inside her own head:
+
+*"Samira, bestie—why aren't you wearing your costume?"*
+
+END OF EPISODE FOUR.
+
+EPISODE FIVE: LIVE STUDIO AUDIENCE
+
+The heavy acoustic doors of K-BLK slammed shut behind Samira Patel with the wet, pneumatic thud of a meat locker sealing.
+
+Instantly, the twin tally lights mounted above the control room console—dead glass bulbs that hadn’t drawn current since the university cut the student radio budget two autumns ago—flared blood-red.
+
+Across the double-paned soundproof glass, in the cramped vocal booth, Madison was already standing at the boom mic.
+
+She wore a pastel-yellow cardigan buttoned to the throat, a pleated skirt crisp enough to slice paper, and a smile that didn’t quite reach the corners of her eyes. In her cupped hands, she held a cardboard bakery box overflowing with cupcakes. Their frosting was an aggressive, glossy flamingo pink, swirled so high and stiff it looked like caulk.
+
+Even through six inches of laminated acoustic glass and rubber weatherstripping, Samira could smell them. Artificial strawberry. Burnt sugar. And underneath it, the hot, metallic tang of vacuum tubes pushed past their thermal limit.
+
+Madison leaned toward the talkback condenser. Her lips barely moved, yet her voice poured out of the studio’s twin Yamaha monitors, impossibly close, wet with proximity effect.
+
+"Samira, bestie—why aren't you wearing your costume?"
+
+Samira froze behind the mixing desk. Her hand tightened around the brushed-aluminum housing of her portable field recorder until the knurled metal bit into her palm. The coiled copper XLR cable slung over her shoulder felt suddenly heavy, cold against her collarbone.
+
+"Madison," Samira said. Her voice sounded flat, swallowed by the foam acoustic wedges lining the control room walls. "Step away from the glass. Whatever you’re running through the campus board, it’s overloading the—"
+
+"Oh, don't be shy!" Madison’s laugh didn’t come from her throat. It arrived half a beat late from the ceiling speakers, layered with the warm, papery rustle of a hundred invisible people chuckling in a darkened room. She tilted the cardboard box toward the glass. One of the cupcakes slid sideways and didn’t fall; the pink frosting clung to the cardboard like wet plaster. "Wardrobe left a sweater-vest in the green room! You’re supposed to be the plucky best friend who works at the campus paper. Remember? You bring the coffee, I deliver the punchline, and everybody claps."
+
+Samira glanced down at the mixing console. None of the channel strips were routed. The main power breaker on the wall behind her was still padlocked in the OFF position—she could see the brass Master lock glinting in the red spill of the tally lights. Yet the analog VU meters along the meter bridge were trembling, needles creeping steadily toward +3 dB in time with a faint, brassy sitcom theme that seemed to emanate from the copper wiring inside the drywall itself.
+
+"I'm not in your show," Samira said, backing half a step toward the rear equipment door.
+
+She tried the handle with her free hand. The latch didn’t give. Not locked from the outside—welded shut by something humming inside the doorframe, a vibration that buzzed straight up the bones of her wrist.
+
+Madison’s smile faltered by a fraction of a millimeter. Beneath the warm studio key light that had no fixture, her skin looked too smooth, like painted vinyl. A single bead of sweat rolled down her temple, and where it touched her collar, it left a pale pink smear.
+
+"Don't say that," Madison whispered through the monitors. Her knuckles tapped lightly against the glass. *Tap. Tap. Tap.* "The red light is on, Samira. That means we're live. You can't just *not* hit your mark when we're live. Take a cupcake. It's a prop. Once you eat a prop, the scene locks in and it doesn't hurt anymore."
+
+Samira looked at the cupcakes. Up close, through the glass, the pink frosting wasn't matte. It glistened with tiny, shifting points of white and gray—like television snow trapped inside gelatin.
+
+Behind Madison, the vocal booth's foam walls were changing. The charcoal-gray acoustic pyramids were flattening, smoothing out, bleaching into wood-grain paneling and cheerful floral wallpaper that smelled faintly of damp basement plaster. A laminated yellow sign materialized on the music stand beside Madison's elbow, reading *APPLAUSE* in bold black serif type.
+
+The VU meters spiked. The sitcom theme swelled louder, brassy horns blaring from dead speakers, and somewhere inside the walls, dozens of hands began to clap in sluggish, rhythmic unison.
+
+Madison pressed her palm flat against the soundproof glass. Her eyes widened, pupils dilating until the irises vanished into twin pools of static. "Take it, Samira. Please. If you don't play your part, the network gets mad at me."
+
+Samira didn't reach for the door. She didn't reach for the cupcake.
+
+Instead, her eyes dropped to the console's central master section—specifically, the bright orange **TALKBACK** momentary switch and the **PHONES / CUE** gain rotary knob right beside it.
+
+Madison was still wearing the heavy, closed-back Beyerdynamic studio headphones looped around her neck, one earcup resting right against her jaw. And the talkback mic built into the console's faceplate was wired directly to the booth's cue amplifier—the one analog circuit in K-BLK that didn't rely on the main digital board, powered by an old, standalone battery backup box tucked under the desk.
+
+If Madison was hijacking the room's copper, she was riding the same signal path.
+
+"Sorry, bestie," Samira breathed.
+
+She lunged forward, slammed her palm down on the orange TALKBACK button, and wrenched the CUE MASTER fader all the way to +10 dB.
+
+Then she grabbed the console's gooseneck talkback mic and jammed it straight down against the live monitor speaker cone.
+
+The feedback didn't just scream. It detonated.
+
+A razor-thin shriek of pure, runaway harmonic oscillation tore out of the studio monitors and slammed straight into the vocal booth's cue bus. The sound was so violent it made Samira's molars ache and her vision swim.
+
+Across the glass, Madison's head snapped back. Her hands flew to her ears—not quick enough. The closed-back headphones clamped against her skull were pumping a hundred and twenty decibels of raw copper screech directly into her eardrums.
+
+For half a second, the sitcom lighting in the booth died.
+
+Madison's face flickered—not metaphorically, not like a trick of the eye, but like a bad UHF signal losing vertical hold. Her jaw unhinged horizontally, her yellow cardigan dissolved into jagged bars of magenta and cyan, and her eyes rolled up to reveal nothing but crawling gray snow.
+
+The soundproof glass between them bowed outward.
+
+A single white fracture raced from the upper corner down to the sill, branching into a thousand glittering veins. With a sound like a rifle shot, the double-paned safety glass shattered—blowing inward into the booth in a glittering avalanche of green-tinted cubes.
+
+The cardboard box flew from Madison's hands. Cupcakes hit the carpeted booth floor and burst into wet, steaming puddles of pink static.
+
+Samira didn't wait to see Madison stand back up. She vaulted over the studio equipment rack, kicked open the heavy steel fire-exit door at the rear of the control room—the magnetic lock had popped dead the instant the feedback broke the circuit—and threw herself into the unlit stairwell beyond.
+
+She took the concrete stairs three at a time, her sneakers slipping on damp grit, one hand braced against the flaking yellow paint of the cinderblock wall to keep from pitching forward into the dark. Behind her, three flights up, the shattered studio monitors were still coughing bursts of distorted sitcom brass, followed by something that sounded horrifyingly like a woman weeping in fast-forward.
+
+Samira didn't stop at the first-floor landing. The main lobby doors were almost certainly sealed by the same broadcast lock—or worse, swarming with whatever Madison had turned the night-shift security guards into. There was only one way out of the Communications Building that didn't pass a camera or a campus-security desk, and every journalism student who'd ever snuck onto the roof knew about it: the Sub-Basement Steam Tunnels.
+
+She hit the lowest landing at a dead sprint, shoulder-checked the rusted crash bar marked **AUTHORIZED FACILITIES PERSONNEL ONLY — HIGH PRESSURE STEAM**, and burst through into the sub-basement.
+
+The air changed instantly.
+
+Upstairs, K-BLK had smelled of hot plastic and artificial frosting. Down here, two stories beneath Blackwood's quad, the air was thick, wet, and suffocatingly warm—a sour soup of rusted iron, wet asbestos insulation, and mineral condensation dripping steadily from overhead mains. Overhead, caged industrial bulbs burned a dim, jaundiced amber, spaced forty feet apart so that the tunnel stretched out in alternating ribs of sickly light and pitch blackness.
+
+Samira let the fire door click shut behind her, leaning against the cold steel for three ragged breaths while she checked her gear. Her field recorder was still intact, its OLED screen glowing a faint, steady green in the gloom. The coiled copper XLR cable hung intact over her shoulder. On her wrist, her cheap digital Casio read `3:48 a.m.`, though the seconds colon wasn't blinking. It just sat there, frozen, like a dead pixel.
+
+Then she heard it.
+
+*Clap. Clap. Clap. Clap.*
+
+Slow. Measured. Completely devoid of enthusiasm, like wet meat slapping concrete.
+
+Samira pressed her back against a thick, canvas-wrapped steam pipe, killing the flashlight app on her phone before its beam could spill into the corridor. She crept forward, keeping her boots on the dry center strip of the concrete floor to avoid the puddles of rusty runoff.
+
+The tunnel curved gently to the left, widening into the main junction gallery—the cavernous concrete hub where Blackwood's heating mains split toward the dorms, the library, and the towering brick shaft of the Clocktower. Along the ceiling, thick bundles of black coaxial cable and armored intercom conduit ran parallel to the steam pipes, humming with a low, sixty-cycle vibration she could feel in her teeth.
+
+She peered around the edge of a massive cast-iron pressure valve.
+
+Her stomach dropped so hard she nearly gagged.
+
+Dozens of Blackwood students were sitting in neat, theater-style rows down the center of the tunnel.
+
+There had to be forty of them—maybe fifty. Freshmen in oversized campus hoodies, upperclassmen in pajama pants and slippers, a girl from Samira's Tuesday media-ethics seminar still wearing her tortoise-shell glasses, a guy from the rowing team in a soaked fleece pullover. They were perched shoulder-to-shoulder on cold concrete drainage pipes, rusted conduit racks, and overturned plastic milk crates, knees pressed neatly together, hands resting palm-down on their thighs.
+
+None of them were looking at each other.
+
+They were staring straight ahead at a blank cinderblock bulkhead at the far end of the gallery.
+
+Someone—or something—had painted the cinderblock to look like a cozy 1970s living room.
+
+It was a crude, frantic piece of scenery, like a high school stage crew had been forced to work in the dark at gunpoint. Thick brown brushstrokes mimicked faux-wood paneling; a crooked rectangle of burnt-orange paint stood in for a shag rug; a painted brick fireplace held orange and yellow tongues of flat latex flame that didn't flicker. Above the painted mantel hung a painted picture window showing a bright blue sky with two puffy white clouds.
+
+The paint was still wet. Thin, watery drips of burnt orange and sky blue ran down the rough cinderblock toward the sewer grate at the base of the wall.
+
+Suspended from a rusted pipe clamp directly above the painted fireplace was a single bare studio tally light.
+
+It blinked red.
+
+As one—with the terrifying, mechanical synchronization of a single organism—all forty-five students raised their hands and began to clap.
+
+*Clap. Clap. Clap. Clap.*
+
+Their faces were slack, bathed in the dim red pulse of the tally light. Their eyes were wide and unblinking, dry corneas reflecting the painted fireplace. Some of them were smiling—thin, stretched, painful-looking grins that tore at the corners of chapped lips. Others weren't smiling at all; tears leaked silently down their cheeks while their hands kept slamming together on cue.
+
+Samira's gaze dropped to their palms.
+
+In the amber spill of the nearest cage light, she could see dark, glistening smears on their fingers and cuffs. They had been down here for hours. Maybe all night. Their palms were raw, split open across the calluses, yet every time the red light blinked, they clapped harder.
+
+*Clap. Clap. Clap. Clap.*
+
+"That's a wrap on Act One, folks!" a bright, tinny voice crackled from an oval speaker grille bolted high on the tunnel wall.
+
+The red tally light clicked off.
+
+Instantly, every pair of hands dropped back onto forty-five pairs of thighs. Forty-five chests rose and fell in one synchronized, rattling sigh. Nobody shifted. Nobody rubbed their bleeding palms. They just sat there in the dark, waiting for the next cue.
+
+Samira pressed a hand over her mouth to keep her own breathing silent. Her eyes scanned the front row—and stopped dead on the figure standing stiffly beside the painted fireplace, holding a crooked square of cardboard with the word **LAUGH** scrawled across it in pink highlighter.
+
+Neon turquoise and magenta nylon caught the dim amber light, impossibly bright against the gray concrete.
+
+It was RA Leo.
+
+Leo looked wrong in a way that made Samira's eyes water.
+
+The oversized neon letterman jacket he'd been forced into was crisp and bone-dry despite the tunnel's dripping humidity, its white vinyl sleeves glowing faintly in the gloom like a CRT screen left on in a dark room. On the left breast, where a Blackwood Crest should have been stitched, a patch of embroidered script read **GUEST HOST**.
+
+His posture was rigid, heels together, chin tilted at a jaunty forty-five-degree angle. His mouth was locked in a wide, square-toothed sitcom grin that made the tendons in his neck stand out like steel cables.
+
+But his eyes—his eyes were bloodshot, darting frantically toward the shadows near the steam manifold where Samira crouched. He had seen her.
+
+His chest heaved. Sweat poured down his forehead, cutting tracks through a thin layer of pancake makeup that had been smeared hastily across his cheekbones. Slowly, horribly, he tried to force his jaw closed against the smile.
+
+"Folks, let's give a big—*Sam, run*—let's give a big Blackwood welcome to—" Leo's own voice tore out of his throat in two completely different registers, wrestling for control of his vocal cords. His right hand twitched violently, trying to drop the cardboard **LAUGH** sign, while his left hand jerked upward to clamp over his own mouth, his knuckles turning white. "*Don't let her cue—*stay tuned after these messages!"
+
+A sharp *bzzzt* spat from the overhead intercom grille.
+
+The red tally light above the painted fireplace flared back on.
+
+Forty-five students inhaled sharply. Leo's body snapped rigid again, his rebellious left hand yanked down to his side as if pulled by an invisible marionette string. The cardboard sign lifted smoothly in front of his chest.
+
+Samira's heart hammered against her ribs. If she walked out there, if she got caught in the spill of that red tally light, she knew what would happen. The broadcast wasn't just overriding their motor control—it was overwriting *who they were*, sanding down their memories until only a studio audience remained.
+
+Wait. *Overwriting.*
+
+Samira looked down at the brushed-aluminum field recorder in her hands.
+
+Earlier—before K-BLK's doors had slammed shut, before the building's air had turned sweet with pink frosting—she had been rolling tape. Her Marantz PMD620 had been clipped to her belt with the omnidirectional stereo mics hot when she and Leo had first run into the stairwell distortion, when the hallway lights had started cycling and Leo had screamed at her in pure, unscripted terror.
+
+She thumbed the scroll wheel on the side of the recorder, shielding the tiny green OLED screen inside her jacket sleeve.
+
+`FILE_0042.WAV — 00:01:14`
+
+She put one earbud in—just one—and tapped **CUE**.
+
+Through the hiss of stairwell air, Leo's *real* voice bled into her ear, ragged and breathless and unmistakably human: *"Samira, behind you! My name's Leo Vance, I'm the third-floor RA, don't let her—oh God, my teeth feel like—"*
+
+Samira stopped the track and hit **REWIND** to `00:00:02`.
+
+Her eyes darted from the recorder's 3.5mm LINE OUT jack to the rusty, olive-drab metal intercom junction box bolted directly onto the concrete pillar beside her steam manifold.
+
+Two thick, braided cables ran out of the top of the box, following the ceiling conduit straight toward the oval PA speaker hanging over the painted living room. The box's faceplate was held shut by a single flathead screw—already half-stripped and loose from decades of dampness.
+
+Samira didn't have a screwdriver. She used the brass key to her dorm mailbox, jamming the edge into the slot and twisting until her thumb bled, finally popping the rusted screw free. The hinged faceplate swung open with a faint screech.
+
+Inside was a rat's nest of oxidized copper terminals, cloth-wrapped 1960s wiring, and a small, dusty step-down transformer labeled **PA TRUNK — 25V LINE**.
+
+She unlooped the heavy copper XLR cable from her shoulder. Using her teeth and the sharp edge of the mailbox key, she stripped back two inches of the black rubber jacket at the female end—exposing the raw, bright copper of pins 2 and 3—and plugged the adapter jack straight into her field recorder's headphone/line output.
+
+Overhead, the oval speaker crackled again. *"And now, a word from our—"*
+
+Samira jammed the bare copper leads straight across the hot and neutral terminals of the PA trunk, bypassing the building's dead preamp relay, and cranked her recorder's output gain to maximum.
+
+Blue sparks snapped against the damp concrete pillar, stinging her knuckles with ozone.
+
+She slammed **PLAY**.
+
+The effect was instantaneous—and violent.
+
+From the oval speaker hanging above the painted fireplace, Leo's *real*, terrified voice tore out into the tunnel at ear-splitting volume, echoing off the wet cinderblock and iron pipes:
+
+*"—MY NAME'S LEO VANCE, I'M THE THIRD-FLOOR RA, DON'T LET HER—OH GOD, MY TEETH FEEL LIKE—"*
+
+The warm, tinny sitcom announcer vanished, drowned under raw, unedited panic.
+
+The red tally light above the fireplace flickered wildly, dimming to a sickly orange, then sputtering out in a shower of sparks.
+
+Across the tunnel, the painted living room wall *rippled*—as if the cinderblock itself were a wet canvas someone had punched from behind. The blue sky ran downward in thick streaks of latex tears.
+
+Forty-five students gasped in a jagged, broken chorus—no longer synchronized, no longer neat. Several of them tumbled sideways off the cold concrete pipes, clutching their bleeding palms to their chests, blinking furiously in the dim amber light as if waking from anesthesia.
+
+And beside the painted fireplace, RA Leo screamed.
+
+He dropped the **LAUGH** sign. Both hands flew to his temples as he doubled over, his neon letterman jacket rippling with harsh black scanlines. He fell to his knees in a puddle of rusty steam runoff, coughing violently—and what spattered onto the concrete wasn't blood, it was thick, steaming ropes of pink-tinted static that smelled like burnt sugar.
+
+"Leo!" Samira shouted, ripping the copper leads free as the junction box began to smoke, and sprinted straight into the gallery.
+
+Leo looked up. His smile was gone. His jaw hung slack, trembling, tears cutting clean lines through the smeared makeup. He stared at his own neon sleeves in horror, then up at Samira's face.
+
+"Sam," he choked out, his voice hoarse, scraping raw from his throat. "Samira. I'm—I'm Leo. Leo Vance. Room 314. I'm pre-law. My dad has a—a blue Civic." He grabbed her forearm with both hands, his fingers ice-cold and shaking so hard his nails dug through her jacket. "She's coming. You broke the scene. *She's coming down the stairs!*"
+
+From the far end of the gallery—back toward the Communications Building stairwell—the heavy steel fire door blew inward off its hinges with a sound like a thunderclap.
+
+"WHO TOUCHED THE BOARD?!" Madison's voice shrieked down the tunnel, no longer sweet, no longer layered with studio applause—just an overlapping chorus of a dozen distorted female voices screeching out of phase.
+
+"Move!" Samira yelled, hauling Leo to his feet. "Which way to the main riser shaft?"
+
+Leo pointed blindly with a trembling hand toward a narrow, rusted iron arch behind the painted living room wall, half-hidden beneath a tangle of overhead steam mains. "Service corridor B! Goes straight to the Clocktower sub-vault and the roof ladder!"
+
+Around them, the other students were groaning, staggering upright in confusion, stumbling away from the bleeding paint. Samira grabbed Leo's neon sleeve and dragged him full-tilt into the dark iron arch just as the caged amber lights behind them exploded one by one in showers of pink sparks.
+EPISODE SIX: NOTES FROM THE NETWORK
+
+Service Corridor B didn't hold together for fifty yards.
+
+They had barely cleared the rusted iron arch before the broadcast began to come apart at the seams.
+
+Samira felt it first in her inner ear—a sickening, sideways lurch, as though the entire Communications Building had been picked up by a giant hand and shaken like an Etch A Sketch. Overhead, the bare concrete ceiling vanished for two full seconds, replaced by popcorn-textured acoustic tile stained with 1970s tobacco smoke, before snapping back to dripping cinderblock with a wet *crack*.
+
+"Don't stop!" Samira gasped, pulling Leo around a sharp concrete elbow. "Keep talking—tell me your schedule, tell me your classes, anything real!"
+
+"Torts on Mondays, Constitutional Law with—with Professor Harlan at ten," Leo panted, stumbling beside her. His neon letterman jacket was flickering violently now, the turquoise nylon tearing into jagged horizontal strips that showed his real Blackwood University gray sweatshirt underneath, then snapping back to neon. "I hate the coffee in the library basement. It tastes like pennies. Sam—look at the floor!"
+
+Samira skidded to a halt, nearly pitching them both forward.
+
+The dry concrete corridor ahead of them was gone.
+
+In its place, stretching thirty feet across what should have been solid earth beneath the quad, was a flooded Blackwood stairwell—half-submerged in ankle-deep black water—mashed directly into a 1970s harvest-gold dorm room.
+
+It wasn't an illusion projected onto the walls. It was two physical realities occupying the same cubic footage, fighting for dominance.
+
+Half of a soggy, olive-and-harvest-gold shag carpet floated on top of the black stairwell water, tangled around the rusted iron handrail of a concrete landing. A heavy oak dorm desk jutted straight out of the cinderblock wall at a forty-five-degree angle, its drawers hanging open, spilling soggy punch cards and cassette tapes into the dark water. On top of the desk sat an avocado-green rotary telephone, ringing underwater with a muffled, bubbling *brrring-brrring*.
+
+Above them, where the steam pipes should have been, a heavy studio boom microphone swung lazily on a steel arm out of nowhere, casting a sharp shadow across a poster of Farrah Fawcett that was peeling off wet concrete.
+
+From the ceiling—from everywhere and nowhere—canned laughter began to play.
+
+Except the tape was running in reverse.
+
+*Ha-ha-ha-ah-ah-aah-hhuuuh—*
+
+It sounded like a hundred people sucking air violently into punctured lungs, over and over, a wet, rhythmic gasp that made the water around their ankles ripple in tight concentric rings.
+
+"She can't hold it," Samira whispered, her skin prickling with cold sweat. Her field recorder's OLED screen was glitching too, displaying `00:00:00` and `99:99:99` in rapid alternation, though the little green power LED stayed steady. "She's trying to render the whole building's memories at once—every floor, every student, every era of the station—and the signal's dropping frames."
+
+"We have to cross it," Leo said, shivering uncontrollably. His teeth chattered so hard he bit his own tongue, spitting pink-tinged saliva into the black water. "The main coaxial riser's right through that stairwell door—the green steel one!"
+
+Samira looked across the flooded dorm-stairwell hybrid. Thirty feet away, half-buried in a wall of harvest-gold wood paneling that was melting like wax into wet brick, stood a heavy green steel fire door stenciled with white letters: **RISER SHAFT / ROOF ACCESS**.
+
+They waded in.
+
+The water was freezing—ice-cold runoff mixed with something slick and oily that clung to Samira's jeans. Every step felt wrong; under her left boot was submerged concrete stair tread, while under her right was mushy, decades-old foam carpet padding. As they passed the jutting dorm desk, the avocado-green rotary phone stopped ringing. The receiver lifted two inches off its cradle by itself, and a flat, cheerful voice gurgled out of the wet earpiece: *"Network notes: Scene Four is dragging! Tighten up the pacing or we're cutting the B-plot!"*
+
+Leo flinched so hard he slipped on the submerged stair, going down on one knee in the black water. Instantly, the **GUEST HOST** patch on his jacket flared bright white, and his jaw snapped wide in a silent, agonized grin.
+
+"Leo—no!" Samira grabbed him by the collar of his real gray sweatshirt underneath the flickering neon nylon and hauled him upright. "Harlan's class! Room number! What's the room number?!"
+
+"H-Halliday 204!" Leo choked out, slamming his own fist against his cheek to break the muscle lock. His grin collapsed into a sob of relief. "Left side, third row, broken radiator! *Go!*"
+
+They lunged for the green steel fire door.
+
+Samira threw her weight against the lever handle. It didn't budge—not welded this time, just swollen tight inside a frame that was cycling rapidly between modern painted steel and warped 1978 oak veneer. She kicked below the latch with the heel of her boot, once, twice, while Leo threw his shoulder against the upper panel.
+
+With a screech of tearing wood and metal, the door popped open three inches—then swung wide into a narrow concrete vestibule at the base of the Clocktower's vertical utility shaft.
+
+They tumbled inside, slamming the door behind them.
+
+For one blessed second, the reversed canned laughter cut out. The only sound was the steady, metallic hum of the massive black coaxial trunk—thick as Samira's thigh—bolted straight up the cinderblock wall beside an iron cage ladder that disappeared upward into darkness.
+
+Then the temperature in the vestibule plummeted.
+
+Frost bloomed instantaneously across the iron rungs of the ladder. The smell of hot vacuum tubes and wet concrete vanished, replaced by the overwhelming, suffocating stench of cold strawberry-vanilla frosting.
+
+Behind them, the green fire door didn't slam open. It simply faded out of focus, turning translucent like a double-exposed photograph, until Madison was standing right in the doorway.
+
+She didn't look like a monster anymore. That was the worst part.
+
+Madison stood in the flickering threshold, arms wrapped tightly around her own ribs, shivering so violently her teeth clicked together like castanets. Her pastel-yellow cardigan was soaked dark at the shoulders from tunnel condensation, clinging to arms that looked thin and birdlike. Her perfectly curled hair hung in wet, limp strings around a face that was pale as chalk.
+
+From her left nostril, a thick, glossy ribbon of pink static—luminescent and grainy, smelling sickeningly of cheap strawberry birthday cake—trickled down over her upper lip. She wiped at it with the back of her wrist, only smearing the glowing snow across her cheek.
+
+Behind her, the flooded dorm-stairwell flickered between harsh CRT gray and dead blackness, like a failing projector bulb.
+
+"Samira," Madison whispered. Her voice was small, cracked, stripped of every ounce of studio reverb or canned warmth. Just a terrified nineteen-year-old girl standing alone in a basement. "Wait. Please don't go up there."
+
+Samira pressed her back against the cold iron rungs of the riser ladder, keeping Leo behind her. Her hand hovered near the heavy aluminum field recorder at her hip. "Stay back, Madison."
+
+"If you climb up to the roof and pull the dish—if you cut the carrier wave—you'll cancel the show," Madison said, taking one trembling, barefoot step into the vestibule. Her white flats were gone; her bare heels left faint, glowing pink footprints on the wet concrete. "You don't understand what happens to me when you cancel it."
+
+"You don't get to trap forty-five students in a steam tunnel and make them clap until their hands split!" Leo yelled from behind Samira, his voice cracking with rage and terror. "You don't get to erase who we are!"
+
+Madison flinched as if he'd slapped her. Twin tears welled up in her eyes—clear at first, then turning milky pink as they spilled over her lashes.
+
+"I didn't want to hurt anybody!" she cried, her voice echoing up the vertical shaft. As she raised her hands, the edges of her fingers pixelated, breaking apart into tiny floating squares of dead television snow before snapping back into flesh. "I tried doing it just in the booth! I tried doing it with just the mannequins and the old tapes! But the signal isn't strong enough without an audience. A pilot doesn't get picked up if nobody's watching!"
+
+Samira's throat went dry. "Picked up by *what*, Madison? There's no network. K-BLK has been dead for two years."
+
+Madison's breath hitched. She hugged herself tighter, her fingernails digging through the wet yellow knit of her cardigan, and looked straight at Samira with eyes full of hollow, bottomless dread.
+
+"Do you know what my last name is, Samira?" Madison whispered.
+
+Samira opened her mouth to answer—and stopped.
+
+She knew Madison. Everyone in the Communications Department knew Madison. She was the girl in the pastel cardigans who always sat in the front row of Broadcast History, who always brought cupcakes to club meetings, who always smiled when you walked past her in the quad.
+
+Except... what was her major? Which dorm did she live in? Who were her roommates?
+
+Samira's mind hit a smooth, blank wall—the exact same texture as painted cinderblock.
+
+"See?" Madison's mouth twisted into a pathetic, trembling smile as more pink static leaked from her nose. "You can't even remember. Nobody at Blackwood remembers me when the cameras turn off."
+
+A cold wave of nausea rolled through Samira's stomach.
+
+"I walked through the quad for three semesters," Madison choked out, her voice dropping to a ragged sob while the fluorescent light above her flickered faster, *click-click-click*. "I sat in every lecture. I ate in the dining hall. And the second I walked out of a room, people forgot I'd ever been in it. My name dropped off the rosters. My keycard stopped working because the registrar couldn't find my file. Even my own reflection in the dorm mirrors started going fuzzy around the edges when nobody was looking at me."
+
+She took another step forward. The air around her hissed like an untuned radio.
+
+"Until I found the old test reel in the K-BLK vault," Madison whispered, her eyes shining with desperate, manic relief. "When the red tally light is on... when people are watching, when they're laughing on cue and clapping on cue... *I'm real*, Samira. They can't forget the star of the show. Please. Don't turn the cameras off. If you cancel the pilot, I'll just—I'll turn back into dead air."
+
+For one terrible, dizzying heartbeat, Samira felt it: an awful, freezing pity that threatened to root her boots to the concrete. Madison's left shoulder was literally dissolving into gray snow right in front of her, flickering back into solid knit only when Samira forced her eyes to focus on it.
+
+Then Leo's hand clamped onto Samira's shoulder, shaking her hard.
+
+"Sam," Leo breathed, low and urgent. "She's not asking to be remembered. She's asking to eat us so she can stay on the air. Look at the wall behind her."
+
+Samira tore her eyes away from Madison's face and looked past her shoulder.
+
+Through the translucent doorway, back down the flooded corridor, she could hear it again—faint, muffled through concrete and water, yet unmistakable.
+
+*Clap. Clap. Clap. Clap.*
+
+The students in the tunnel had already fallen back under the red light.
+
+Samira swallowed hard, her jaw setting. She reached down, unclipped the heavy steel flashlight from her utility belt—no, she didn't even need a weapon, just her hands and the ladder.
+
+"I'm sorry, Madison," Samira said quietly. "Nobody should disappear. But you don't get to steal everyone else's minds to keep yourself alive."
+
+She turned, grabbed the freezing iron rungs of the vertical riser ladder, and shoved Leo upward. "Climb! Don't look down!"
+
+Behind them, Madison's weeping stopped instantly.
+
+The air in the vestibule went dead still.
+
+"Don't climb up there," Madison said. Her voice wasn't shaking anymore.
+
+Leo climbed like a man outrunning fire, boots ringing against the frosted iron rungs. Samira scrambled right below him, her hands burning from the sub-zero steel, the heavy field recorder banging rhythmically against her hip with every pull.
+
+Beneath them, in the concrete vestibule, Madison didn't chase them onto the ladder.
+
+Instead, Samira heard the metallic *clank* of a heavy junction box cover being wrenched open—the one bolted to the wall right beside the main coaxial trunk, stenciled in faded red warning paint from the 1960s Civil Defense era: **HIGH VOLTAGE CARRIER — EMERGENCY UPGRADE ONLY**.
+
+"Climb faster!" Samira yelled up into the dark shaft.
+
+They passed the first-floor service landing—a narrow steel catwalk behind a louvered vent. Through the slats, Samira caught a sickening glimpse of the Communications Building's main hallway: the linoleum floor was gone, replaced by a pristine 1950s black-and-white checkered kitchen that ended abruptly in a sheer drop into gray television snow.
+
+They passed the second-floor landing. The coaxial cable running beside Samira's left shoulder was vibrating now, humming so violently it rattled the fillings in her teeth. Warmth began to radiate from the black rubber sheathing—not gentle heat, but the acrid, ozone-heavy bake of copper carrying ten times its rated load.
+
+"Ten feet!" Leo shouted from above, his voice echoing off the galvanized sheet-metal ducting.
+
+Samira looked up. A square iron hatch cut into the concrete roof slab hung directly over Leo's head, framed by a thin, pale seam of real moonlight and cold night air leaking around the rubber gasket.
+
+The **Campus Broadcast Roof Hatch**.
+
+Leo reached the top rung, braced his shoulder against the underside of the iron lid, and grabbed the heavy red wheel-latch. He grunted, straining against decades of rust. "It's—stuck! Give me a second!"
+
+Samira pulled herself up onto the rung directly beneath him, bracing one boot against the ladder rail and reaching up with both hands to grip the wheel beside Leo's fingers. "Together—on three! One, two—"
+
+Down in the sub-basement, three stories below, a heavy iron throw-switch slammed home.
+
+*KA-CHUNK.*
+
+The sound traveled straight up the steel ladder like a hammer strike.
+
+Madison's voice didn't echo up the shaft from a throat anymore. It blasted simultaneously from every conduit, every junction box, every exposed copper wire in the building—flattened, monumental, resonant as a network announcer's voiceover booming across an empty stadium:
+
+*"Fine. If you don't like the pilot... we're going straight to series."*
+
+The **EMERGENCY UPGRADE** lever locked into place.
+
+For half a second, every sound in the Communications Building died. Even the wind whistling around the roof hatch vanished.
+
+Then the darkness below them turned blinding flamingo pink.
+
+A titanic surge of raw pink static erupted out of the sub-basement and tore straight up the main coaxial riser—not electricity, not light, but a howling, physical column of luminescent television snow that made the thick black trunk cable swell and writhe against its iron clamps like a living vein.
+
+"HOLD ON!" Samira screamed, shielding her eyes as the surge blew past them at a hundred miles an hour.
+
+The heat hit her face like an open furnace door. The caged shaft lights shattered outward in rapid-fire pops—*pop-pop-pop-pop*—as the blinding pink current blasted straight through the roof slab beside the hatch, following the armored riser conduit out across the parapet toward Blackwood's towering brick **Clocktower Antenna**.
+
+The iron roof hatch shuddered violently above their heads, its rusted wheel-latch rattling like a trapped animal as the entire building groaned under the sudden, monstrous draw of power.
+
+Samira gasped for breath, blinking purple afterimages out of her eyes. The smell of burnt sugar and hot copper filled the shaft so thickly she could taste frosting on the back of her tongue.
+
+Beside her, Leo stared down at his own wrist in horror.
+
+The cracked glass face of his analog wristwatch—stuck since midnight—was glowing from the inside out. Its hands spun backward once, locked dead, and an impossible digital readout bled straight through the painted dial in pulsing, razor-sharp pink-white light:
+
+`4:16 a.m.`
+
+Samira jerked her left wrist up. Her Casio wasn't dark anymore. Its dead, frozen display blazed blinding pink, flashing the exact same numbers in relentless, synchronized pulses:
+
+`4:16 a.m.`
+
+Through the louvered vent one floor down, through the cracked doors of every classroom and studio and basement corridor in the building, dozens of wall clocks, microwave timers, and dead CRT monitors flared to life in unison—every single screen across Blackwood University flashing `4:16 a.m.` as the Clocktower Antenna above the roof began to scream into the night sky.
+
+END OF EPISODE SIX.
+
+
+Part 4: Episodes 7–8 & Epilogue
+
+***
+
+EPISODE SEVEN: "SERIES PREMIERE"
+
+The surge did not travel like electricity. It traveled like a scream forced through a copper pipe.
+
+Down in the concrete belly of North Hall, Madison's hand had barely left the emergency upgrade lever before the coaxial riser behind the `K-BLK Channel 13` patch bay turned incandescent. The thick black jacket of the trunk cable blistered, split, and bled a ribbon of blinding magenta light that climbed the vertical shaft at the speed of a blown fuse. Every analog watch in the basement—Samira's cracked Timex, the wall clock above the tape rack, even the digital readout on the Harris transmitter—stopped dead and then began flashing the same four digits in unison: `4:16 a.m.`
+
+In the stairwell two floors up, Samira Patel felt the floorboard vibrate beneath her boots like the throat of an idling diesel engine.
+
+"Samira!" Leo's voice cracked off the cinderblock walls ahead of her. He was taking the steps two at a time, his burgundy North Hall RA hoodie soaked dark across the shoulders from the burst roof-drain pipe on Floor 3, the ring of brass master keys slapping a frantic cadence against his hip. "The elevator shaft—it's glowing!"
+
+Samira didn't look down the hall. She had her Marantz PMD661 field recorder strapped tight across her chest by its nylon sling, her Sennheiser HD 280s clamped around her neck like a collar, and two coiled lengths of heavy-gauge copper XLR cable looped over her forearm. In her right hand, she gripped the shotgun mic in its pistol-grip shock mount like a flare gun.
+
+"Don't touch the metal banister!" she shouted, skidding around the fifth-floor landing. "The whole conduit's hot!"
+
+Above them, the heavy steel fire door to the roof maintenance hatch was already rattling in its frame—not from the October wind, though sleet was hammering the skylight above the stairs, but from a low, rhythmic *thump-thump-thump* that sounded sickeningly like a studio audience stamping its feet in unison.
+
+Leo hit the crash bar with his shoulder.
+
+The door flew open, and the night hit them like an ice bath.
+
+Freezing sleet drove sideways across the tar-and-gravel roof of North Hall, stinging Samira's cheeks and turning her glasses into smeared glass. Beyond the low brick parapet, the Blackwood University campus was unrecognizable. Normally, at four in the morning, the quad was a dark bowl of wet flagstones, bare elms, and sodium-vapor lamps. Tonight, the sky itself seemed to have lowered like a painted canvas ceiling.
+
+And rising from the gabled slate peak of the adjacent administration wing—connected to North Hall by a sagging catwalk of rusted iron and a thick umbilical of `K-BLK` coaxial trunk line—was the Clocktower Antenna.
+
+It had been built in 1962 as a dual-purpose bell spire and campus FM/TV repeater: sixty feet of gothic limestone base topped by a thirty-foot lattice mast of galvanized steel, four guy-wires anchored into concrete pads, and a red FAA obstruction beacon at its crown.
+
+The beacon wasn't red anymore.
+
+It was burning a vivid, wet, radioactive pink.
+
+With every pulse of the tower, a concentric ring of magenta static rippled outward through the sleet, and where the light touched the campus quad below, the real world peeled back like damp wallpaper.
+
+"Oh, God," Leo breathed, grabbing the parapet with both hands as the wind whipped his hood back. "Samira, look at the lawn."
+
+Samira leaned over the wet brick. Her stomach dropped straight into her boots.
+
+Where the brick walkways and autumn mud of the Blackwood quad should have been, a shimmering, silver-gray mirage was solidifying in real time. A curved asphalt street—black-and-white, crisp as a 1950s kinescope—was unspooling across the grass. Neat squares of monochrome sod rolled out from the center of the quad toward the freshman dorms. White picket fences snapped upward out of the earth in rhythmic, clicking rows, one section per beat, like dominoes rising in reverse. Porch lamps flickered on along houses that had no backs—just flat wooden scaffolding propped up against the dark trees, bathed in a flat, shadowless studio glare that cut off the sleet like an invisible umbrella.
+
+It was a cul-de-sac. A neat, tidy, black-and-white suburban loop dropped like a cookie cutter onto the heart of a state university.
+
+And from the `K-BLK` repeater horns bolted halfway up the clocktower mast, a warm, brassy television announcer's voice boomed across the storm, stripped of all wind and weather:
+
+*"Good morning, neighbors! Welcome to the Series Premiere of NORTH HALL FOREVER—broadcasting live in glorious living-room fidelity, brought to you by the friends who never, ever leave!"*
+
+A roar of canned applause rolled down off the slate roofs, shaking loose a cascade of wet ice.
+
+Samira's watch flashed `4:16` against her wrist. *4:16. 4:16. 4:16.*
+
+She looked across the slick iron catwalk linking North Hall's roof to the clocktower terrace. The sleet was freezing on the diamond-plate grating, turning the thirty-foot span into a greased tightrope over a four-story drop. At the far end, huddled in the lee of the limestone spire where the thick coaxial riser emerged from the stone and fed into the steel mast's junction box, stood a figure in a soaked pastel-pink cardigan.
+
+Madison.
+
+Even from thirty feet away, through the driving sleet, Samira could see she wasn't standing tall like a conquering demon. She was clinging to one of the taut steel guy-wires with one hand, her hair plastered in dark, shivering ropes against her face, her knees trembling violently.
+
+"We have to get over there," Samira yelled over the wind, already pulling her headphones up over her ears to check the ambient bleed on her Marantz. The little green LCD screen was peaking hard—not from the wind, which her foam windscreen mostly baffled, but from a dense, syrupy 60-cycle carrier wave that smelled, somehow, even through the freezing air, like scorched strawberry frosting.
+
+"Across *that*?" Leo shouted back, staring at the ice-glazed catwalk. "One gust and we're—"
+
+He stopped.
+
+Down on the quad, the front doors of North Hall, Carver Hall, and Elm House were swinging open.
+
+One by one, then by the dozen, students were stumbling out into the freezing night. They were wearing flannel pajama pants, oversized sweatshirts, shower sandals, wool socks that immediately soaked through in the slush at the edge of the cul-de-sac. None of them shivered. None of them shielded their faces from the sleet.
+
+The moment their feet crossed the shimmering silver boundary onto the monochrome asphalt, their faces snapped upward toward the pink glow of the clocktower, and their mouths stretched into identical, glistening, ear-to-ear smiles.
+
+"Priya!" Leo choked, clutching the brick parapet so hard his knuckles turned white. "That's Priya! And Marcus! They're barefoot!"
+
+Down below, Priya Nair walked stiffly down the black-and-white sidewalk in a damp yellow nightgown, her arms swinging in an exaggerated, cheerful march, her eyes wide and unblinking as the studio glare bleached the color from her skin. Behind her, forty—no, sixty—residents were filing onto the phantom lawns, waving stiffly at empty porch fronts, mouthing silent pleasantries to nobody at all.
+
+*"Look at that turnout, folks!"* the tower speakers cheered, the brass theme song swelling underneath. *"Every single seat in the neighborhood is filling up fast!"*
+
+Samira grabbed Leo's sleeve. "If that broadcast locks in—if it hits full carrier sync—they won't just be sleepwalking on the grass. They'll be *cast*. Remember what happened to the Floor 2 common room. Once the walls finish rendering, nobody comes back out."
+
+Leo tore his eyes away from the quad, his jaw setting hard under the sleet. "Tell me what to cut. You've got wire cutters in your bag?"
+
+"Cutting a live high-voltage coaxial riser on a wet steel roof will turn us both into charcoal," Samira said, her mind racing through every schematic she'd ever traced in the `K-BLK` manual. "And even if we cut the cable, the tower's already oscillating on its own. Look at the beacon—it's pulling power straight out of the campus grid now."
+
+She tapped the side of her Marantz recorder, her gloved fingers trembling slightly against the brushed aluminum casing.
+
+"The pilot only works because it's a closed loop," she shouted, stepping onto the first rung of the icy iron catwalk and testing her weight. "A sitcom needs a clean track. Canned laughter, clean dialogue, no room tone, no weather. Everything outside the script gets filtered out."
+
+"So?" Leo followed right behind her, gripping both rusted iron handrails.
+
+"So I've got forty-five minutes of raw, uncompressed field audio sitting on this SD card," Samira said, glancing back at him with fierce, wet eyes. "Sleet on tin. Fire sirens on Route 9. Two freshmen crying outside the infirmary last Tuesday. Dead air and microphone handling noise. If I can jam my copper XLR feed straight into the `K-BLK` uplink at the tower base and override the carrier—"
+
+A crack of pink lightning snapped off the top of the spire, illuminating the entire catwalk in harsh, negative-film glare.
+
+"You're going to feed the real world into her TV show," Leo said.
+
+"I'm going to blow her audio mix to hell," Samira corrected, and started across the ice.
+
+
+Halfway across the catwalk, the wind tried to peel Samira off the grating.
+
+Her right boot skated sideways on a glaze of black ice, her hip slamming hard against the frozen iron rail. The Marantz banged painfully against her ribs, and for one dizzying second she was looking straight down fifty feet at the shimmering silver border of the cul-de-sac, where the wet brick of North Hall met a black-and-white picket fence that hadn't existed five minutes ago.
+
+Leo's hand clamped onto the back of her coat collar, yanking her upright with a grunt.
+
+"Got you!" he gasped, his own sneakers slipping half an inch before catching on a rusted cross-brace. "Keep moving—don't look down!"
+
+They lunged the last ten feet together and tumbled over the low stone parapet onto the clocktower terrace. The limestone floor here was slick with slush and vibrating so violently that Samira's teeth clicked together. Right in the center of the terrace rose the steel lattice base of the `K-BLK` antenna mast, anchored to four massive concrete piers by thick braided guy-wires that hummed like cello strings in a hurricane.
+
+And beside the eastern guy-wire stood Madison.
+
+Up close, she looked even smaller than she had on the Trinitron monitors in the basement—and infinitely more broken. Her pastel-pink cardigan was sodden and sagging off one shoulder, her pleated skirt plastered to her knees. Her bare feet were blue-white in the slush, yet she didn't seem to feel the cold at all. Pink static crawled through the wet strands of her hair like tiny sparks of St. Elmo's fire.
+
+She was sobbing.
+
+Great, ragged, wet hiccups shook her chest, tears streaming down her cheeks and freezing at her chin—and at the exact same time, her mouth was stretched into a bright, trembling laugh that echoed out of the tower's repeater horns five times louder than her actual voice.
+
+"You came!" Madison gasped, spinning toward them, her arms flying open as if to hug them both while her shoulders heaved with genuine, desperate tears. "I knew you'd come! You didn't leave me in the green room! Oh, Samira, look—look how many people came to the premiere!"
+
+She pointed a shaking, wet finger down over the parapet.
+
+Samira risked a glance. Her heart squeezed tight.
+
+There were over a hundred students on the quad now. Half of North Hall, half of West Quad, kids in boxers and oversized hoodies, kids clutching pillows or shower caddies, all shuffling onto the monochrome cul-de-sac in slow, jerky lockstep. Behind them, the campus buildings themselves were beginning to bleach—red brick fading to flat television gray, ivy turning to neat, painted cardboard cutouts. A bright, fake sun was rising inside the dome of pink static above the quad, casting crisp, cheerful noon shadows across a campus that was supposed to be drowning in a 4:16 a.m. sleet storm.
+
+Priya Nair was standing on a phantom porch step, waving stiffly at Marcus Bell, who was pretending to mow a black-and-white lawn with an invisible mower, his mouth stretched so wide his gums were bleeding in the silver glare.
+
+"They're freezing to death down there, Madison!" Leo shouted, stepping forward with his hands raised, trying to keep his voice steady even as the guy-wire beside him buzzed like an angry hornet. "Look at them! They don't have shoes on! You have to shut the transmitter down!"
+
+Madison's laugh hitched into a wet, frantic sob. She pressed both palms over her ears, even though the canned applause was coming from the speakers above her own head.
+
+"They're *warm* down there!" she cried, her voice layering—half thin, cracked teenager in the sleet, half glossy 1970s studio track. "Nobody's cold on set! Nobody locks their door! Nobody walks past you in the hallway pretending they didn't hear you say *good morning*! Look at them—they're smiling! Nobody ever smiled at me on Floor 2 until I wrote the script!"
+
+"Because it's not real!" Samira yelled back, already dropping to one knee behind a ventilation cowl six feet from the tower's base, shielding her Marantz with her coat as sleet hissed against the metal. "You're suffocating them in a dead tape loop, Madison! That's not friendship—that's taxidermy!"
+
+Madison flinched as if Samira had slapped her. The pink beacon overhead stuttered for half a beat, and down on the quad, twenty students stumbled in unison before their smiles snapped painfully back into place.
+
+"It is *too* real!" Madison shrieked, her eyes glistening wide and wet in the magenta glare. "It's better than real! Real life is just—just wet socks and nobody sitting next to you in the dining hall and static on every channel after midnight! All you have to do is stand on the mark, Samira! Just read the cue card! Please—please don't make me do the pilot alone!"
+
+She took a stumbling step toward them, one hand reaching out—two pale, trembling fingers extended—and the air around her fingertips warped with a sudden, nauseating *pop* of ozone and burnt sugar.
+
+Samira's fingers flew across the side of her Marantz recorder.
+
+She unclipped the shotgun mic from the top of the unit, yanking the short XLR jumper out of Input 1, and snapped her long, heavy-gauge copper XLR cable into the **LINE OUT** adapter she kept taped to the bottom of her field bag for emergency board feeds. Her knuckles were numb from the sleet, bleeding slightly where she'd scraped them on the catwalk rail, but muscle memory took over—three years of setting up live student-radio remotes in freezing rain had burned the pin-out into her nerves.
+
+At the base of the steel lattice mast, bolted to the limestone pier, sat the weatherproof `K-BLK` uplink junction box—a heavy gray NEMA cabinet with a thick, wrist-wide coaxial feed snaking out of its top and an auxiliary service panel on its side. The padlock on the latch was glowing cherry-red from the inductive heat of the surge.
+
+"Leo!" Samira shouted, holding up the bare copper male XLR plug at the end of her twenty-foot cable. "Inside that service box—right beneath the main attenuator—there's an unbalanced quarter-inch / XLR test inject port for line-checking the repeater! If I can jam this plug into the live uplink and hit play on my field card, the unscripted noise will hit the carrier before the limiter can compress it!"
+
+Leo looked at the glowing red padlock on the steel box, then at the heavy ring of brass master keys clipped to his belt, then at Madison, who was sobbing and laughing and wading toward them through the slush with her arms outstretched.
+
+"Ten seconds?" Leo asked, his voice tight.
+
+"Give me ten seconds," Samira said, clicking her Sennheiser headphones tight over one ear so she could monitor the Marantz output, and thumbing the silver **PLAY** button under her thumb, waiting for the cue. "And don't let her touch you. If she gets skin-to-skin contact, you're in the credits."
+
+Leo unclipped his key ring, wrapped the wet sleeve of his burgundy hoodie around his knuckles like a makeshift boxing glove, and lunged straight toward the base of the tower.
+
+
+***
+
+EPISODE EIGHT: "CANCELLED"
+
+Leo didn't try the key. There wasn't time for a key.
+
+He lowered his shoulder and hit the steel guy-wire junction box at a dead sprint, his wrapped fist swinging the heavy brass master-key ring like a blackjack straight onto the glowing cherry-red hasp.
+
+The metal screamed. Blue-white arc flashes spat across the slush, illuminating Leo's grimacing face as the brittle, heat-softened hasp sheared clean off its rivets. The heavy NEMA door swung wide on its hinges, revealing a snarled nest of copper busbars, ceramic standoffs, and a blinking pink-lit relay labeled `AUX UPLINK / TEST INJECT`.
+
+Leo didn't stop there. Knowing Madison was already lunging across the terrace behind him, he wedged his whole torso between the guy-wire pier and the open steel door, bracing his back against the vibrating mast so she couldn't reach the panel without going through him first.
+
+"Samira—now!" he roared, as a stray arc from the grounding strap bit through his wet sleeve and threw him half an inch sideways against the steel.
+
+"No!" Madison's voice wasn't a teenager's anymore; it was three overlapping studio tracks screaming in harmony, shattering the sleet into pink ice dust. "Leo, you're ruining the blocking! You're supposed to be in the kitchen with the toaster!"
+
+She reached for his shoulder, her wet fingers crackling with magenta static, and Leo ducked hard under her arm, shoving his hip against the heavy steel guy-wire turnbuckle to ground the stray surge. The shock rattled up his spine like a baseball bat, dropping him to one knee in the slush—but it bought Samira the exact ten seconds she needed.
+
+Samira was already sliding across the wet limestone on her knees, twenty feet of heavy copper XLR cable paying out behind her like a lifeline.
+
+Madison saw her move and abandoned Leo instantly, spinning on her bare heels and lunging across the terrace. She didn't run like a person; she *edited* across the space, skipping two frames of sleet in a blink-and-you-miss-it jump-cut that put her right at Samira's elbow before Samira could even reach the open cabinet.
+
+Two pale, freezing fingers grazed the back of Samira's bare left wrist.
+
+The world went instantly, horribly warm.
+
+For half a heartbeat, the sleet vanished. Samira smelled fresh cinnamon toast and lemon furniture polish. In her left ear—the ear without the headphone—a warm, gentle laugh track sighed with approval, and a voice that sounded like her mother's, if her mother had been dubbed by a 1954 radio actress, whispered: *"Oh, good, Samira's home from the studio. Come sit by the fire, sweetheart. Your name's right there in the opening credits."*
+
+Her left hand started to lift on its own, fingers relaxing, wanting to take Madison's hand.
+
+In her right ear, through the foam seal of the Sennheiser HD 280, the Marantz preamp hissed—raw, ugly, honest sixty-cycle hum.
+
+Samira bit the inside of her cheek until she tasted copper blood, wrenched her left wrist violently backward out of Madison's grip, and slammed her shoulder into the open steel door of the `K-BLK` cabinet.
+
+"I'm a sound engineer, you little parasite!" Samira snarled, tears of pain and freezing sleet whipping off her chin. "I don't work *on* camera!"
+
+She lunged forward into the glowing pink guts of the junction box. Her eyes locked onto the three-pin female XLR jack recessed beside the `AUX UPLINK` attenuator—the exact bypass port used in the sixties to feed remote basketball games straight up to the repeater. Sparks danced off the ceramic insulators an inch from her knuckles.
+
+Madison grabbed the back of Samira's coat with both hands, hauling backward with impossible, wire-tight strength, sobbing: *"Don't! Please don't turn it off! Everybody's watching! Nobody's leaving me alone again!"*
+
+Samira didn't fight the pull. She used her own forward momentum, driving the heavy brass-and-copper male XLR plug straight into the recessed jack with the heel of her palm until the locking tab clicked home.
+
+*CLICK.*
+
+Madison froze.
+
+With her last inch of reach before Madison's grip yanked her backward into the slush, Samira jammed her thumb down onto the silver **PLAY** button on her Marantz field recorder.
+
+Nothing happened for one-tenth of a second.
+
+Then the VU meter on the little green LCD screen didn't just peak—it flatlined solid black.
+
+Samira's forty-five-minute raw field tape hit the live `K-BLK` antenna carrier at full, uncompressed line level.
+
+And the Clocktower Antenna had no limiter built to stop the real world.
+
+Out of the repeater horns, the jaunty 1970s brass theme song didn't fade out—it *collided* head-on with the sound of freezing October sleet hammering a corrugated tin shed behind the Blackwood gymnasium.
+
+*BZZZZT-CRACK-SHHHHHHH—*
+
+The studio audience track tried to laugh over it, a bright, cheerful *ha-ha-ha*, and choked instantly on the distorted, ear-splitting wail of two volunteer fire-truck sirens Doppler-shifting past a wet microphone on Route 9.
+
+Madison let go of Samira's coat and stumbled backward, clapping both hands over her ears as if the tower speakers were drilling straight into her skull. "Turn it down!" she screamed, her voice cracking raw and un-dubbed, stripped of every layer of reverb. "That's not—that's not on the call sheet! Cut! *CUT!*"
+
+On the Marantz tape, the Route 9 sirens faded into three minutes of Samira's own heavy, ragged breathing as she'd walked across the mud behind the infirmary, followed by the unmistakable, wet, unscripted sound of a freshman sitting on a curb at two in the morning, sobbing because his dad had just called from Jersey to tell him his grandfather died.
+
+No punchline. No xylophone sting. Just cold rain, wet gravel, and real grief.
+
+The `K-BLK` transmitter couldn't parse it.
+
+Every pink-lit vacuum tube inside the junction box flared blinding white, then violet, then popped like champagne corks in rapid succession. Up above their heads, the steel lattice mast began to whip violently back and forth as the phase-lock loop tore itself apart trying to quantize forty-five minutes of chaotic, un-timed human noise into a neat thirty-minute sitcom grid.
+
+"Samira, get back!" Leo yelled, scrambling up from the turnbuckle and dragging Samira bodily behind the thick limestone lip of the parapet just as the junction box behind them blew its doors off in a geyser of pink sparks.
+
+
+Thirty feet above the terrace, the `ON AIR` beacon didn't just burn out—it detonated.
+
+With one final, tearing *CRACK* that rattled every windowpane in North Hall, the thick glass dome at the crown of the Clocktower Antenna shattered into ten thousand glowing pink shards. A fountain of magenta sparks and freezing rain rained down across the slate roofs, hissing as it hit the slush. The repeater horns gave one last, wet, descending groan—*hhaaaa-a-a-wuh*—like a cassette tape being chewed alive by a dying Walkman, and then died completely.
+
+Down on the campus quad, the effect was instantaneous and merciless.
+
+The fake noon sun snapped off like a blown bulb, plunging the quad back into the bruised, sleet-choked indigo of 4:19 a.m. The neat black-and-white cul-de-sac dissolved from the edges inward like wet newsprint in a gutter—picket fences collapsing into puddles, monochrome sod melting back into October mud, cardboard porch facades folding into nothing.
+
+And all across the quad, a hundred and twenty Blackwood students woke up at once.
+
+Their fixed, glistening smiles vanished. Priya Nair dropped to her knees in the mud, gasping and hugging her ribs as the freezing sleet hit her thin nightgown. Marcus Bell stared down at his bare, purple feet in the slush and let out a bewildered, trembling shout. Around them, freshmen and sophomores stumbled into one another, blinking away the phantom studio glare, shivering violently, crying for real as the cold and the terror of what had just marched them out of their dorms finally caught up to them.
+
+Up on the terrace, Samira pressed her face into Leo's soaked hoodie until the shower of hot glass and sparks stopped pattering against their backs. The Marantz recorder hanging from her neck gave a tiny, pathetic *pop* and began leaking a thin curl of acrid gray smoke from its battery compartment. The copper XLR cable lay melted halfway into the ruined `AUX UPLINK` cabinet.
+
+For three long seconds, the only sound in the world was the honest, un-mixed hiss of October sleet hitting wet limestone.
+
+Samira lifted her head, wiping wet hair and soot from her forehead. Her watch—still strapped to her left wrist—ticked forward with a faint, mechanical *click*: `4:20 a.m.`
+
+"Leo?" she croaked, her throat raw. "You alive?"
+
+"Think my fillings are welded together," Leo coughed, sitting up slowly in the slush and checking his blistered knuckles. "Look down there. Everybody's waking up. They're heading back inside."
+
+Samira pushed herself up onto her elbows and looked across the ruined terrace toward the eastern guy-wire.
+
+Madison was on her hands and knees in the blackened slush beneath the dead tower.
+
+Her knees were scraped raw and bleeding through torn stockings. Her pastel cardigan hung in soggy, spark-singed ribbons from her shoulders. She wasn't glowing anymore. She wasn't surrounded by studio light or canned applause. She looked, for one terrible moment, like what she had been before the broadcast ever found her: a soaked, terrified girl freezing on a rooftop in the middle of the night, shaking so hard her teeth clicked.
+
+Down below, heavy beams of Maglite flashlights suddenly swept across the quad as two Blackwood Campus Security cruisers skidded up the service drive, their amber lightbars reflecting off the wet brick. From the North Hall stairwell behind them came the muffled clang of the fifth-floor fire door slamming open and the shout of a campus officer: *"Roof access! Check the roof!"*
+
+Samira started to push herself to her feet, reaching for Madison—not to fight her, not even sure whether she was going to grab her or try to pull her out of the sleet before security cuffed them both.
+
+"Madison, wait—"
+
+Madison looked up.
+
+The tears were still wet on her cheeks, and her bruised lower lip was trembling—but behind the dark, plastered bangs, her eyes were already clearing. The panic was receding, replaced by something cold, meticulous, and terrifyingly studious. She looked at the smoking Marantz slung across Samira's chest. She looked at the melted copper XLR plug still locked into the `K-BLK` uplink jack. She looked at the two of them—the sound engineer and the RA who had broken her stage from the inside out.
+
+Slowly, painfully, Madison wiped the soot from her mouth with the back of her hand.
+
+"You're really good at your job, Samira," Madison whispered. Even without the repeater horns, her voice carried cleanly through the sleet, steady as a metronome. "I didn't account for room tone. I left the sound engineer off-script."
+
+She stood up, barefoot on the slick, slate-edged eaves of the administration wing, where the dawn fog was already curling thick and gray off the Hudson valley trees.
+
+"Madison, don't—" Leo lunged forward, slipping half a step on the ice. "You can't jump from there—!"
+
+Madison didn't jump. She stepped backward into the thick gray fog rolling off the gable, and for half a second, as the first security officer's flashlight beam punched through the North Hall roof hatch behind Samira and Leo, the fog around Madison's shoulders flickered with a faint, residual ghost of static—just enough to blur her silhouette into three pale frames, and then none at all.
+
+By the time the campus officer reached the iron catwalk, shouting into his shoulder mic about a blown transformer and kids on the roof, the clocktower terrace was empty except for a smoking field recorder, a melted XLR cable, and two shivering students staring into the gray dawn.
+
+Madison was already gone.
+
+And somewhere out beyond the campus gates, walking barefoot down the wet shoulder of Route 9 in the fog, she was already humming a new theme song under her breath—making mental notes for a smaller town, a tighter cast, and a script where nobody, not even the girl holding the microphone, ever got to ad-lib again.
+
+
+***
+
+EPILOGUE
+
+By Tuesday afternoon, Blackwood University had an official story, and it fit neatly onto a single mimeographed memo taped to the North Hall bulletin board.
+
+*FREAK MICROBURST & TRANSFORMER OVERLOAD*, the headline read, signed by the Dean of Student Life. *Due to an unseasonable lightning strike on the North Hall repeater mast and an unauthorized student-radio power test, several residents experienced disorientation and minor hypothermia during Monday's early-morning evacuation. Counseling services are available in Carver Hall.*
+
+Nobody in the administration asked why a lightning strike had left sixty pairs of wet pajamas piled in the mud shaped like a suburban sidewalk, or why every analog watch in North Hall still lost four minutes whenever someone walked past the Floor 2 radiator. By Wednesday, Priya Nair was back in the library with her glasses on, complaining about her midterm essay and rubbing her temples as if trying to shake loose a dream about a toaster she couldn't quite remember. Marcus Bell bought new shower sandals and avoided the common room entirely.
+
+Only Samira and Leo knew how thin the drywall really was.
+
+On Friday evening, just before facilities maintenance arrived with padlocks and a pallet of cinderblocks to seal off the `K-BLK Channel 13` basement for "long-term electrical remediation," Samira went downstairs one last time.
+
+Leo waited at the top of the concrete steps, propping the fire door open with his boot—not a brick, never a brick again—and holding two paper cups of vending-machine French vanilla cappuccino that tasted like hot chalk. His left hand was still wrapped in a neat white gauze bandage where the grounding strap had bitten through his hoodie.
+
+Down in the booth, the six Sony Trinitrons were dark, dead glass. The Harris transmitter in the corner sat gutted and silent, its copper riser snipped clean at the ceiling joists and capped with heavy black electrical tape. The air still smelled faintly of wet wool and soldering flux, though if you stood very close to the mixing console and held your breath, you could almost catch the ghost of burnt sugar underneath.
+
+Samira stood over the Tascam reel-to-reel.
+
+The brown oxide tape had melted slightly onto the capstan pinch-roller during the `4:16 a.m.` surge, fusing into a warped, blistered ribbon of plastic and rust. She put on a pair of nitrile gloves from her tool pouch, carefully pried the fried `K-BLK` master reel free from the spindle, and sealed it inside a heavy-gauge aluminum archival canister.
+
+She carried the canister over to the tall steel filing cabinet tucked behind the dead VHS racks—the old campus broadcast archive that hadn't been opened since 1998. She slid the bottom drawer open, laid the canister inside beside three yellowed FCC logbooks, and turned the brass lock until the bolt clicked home.
+
+Then she tore a six-inch strip of wide black gaffer tape off the roll on her belt, smoothed it across the front of the steel drawer, and uncapped a silver paint marker.
+
+In neat, block-capital engineering lettering, she wrote three words:
+
+`DO NOT BROADCAST`
+
+Samira stared at the drawer for a long moment. Her watch ticked quietly on her wrist: `5:14 p.m.` Just sixty-cycle silence, and the honest, uneven patter of October rain against the basement window well.
+
+She walked out, flipped the breaker off, and pulled the heavy booth door shut behind her.
+
+***
+
+POST-CREDITS
+
+Two weeks later, forty miles north of Blackwood along a two-lane state highway, the neon *OPEN* sign of the Pinecrest Diner buzzed softly against the November fog.
+
+Inside, the diner was nearly empty—just a tired line cook scraping the flat-top behind the pass-through window and a trucker nursing soup three stools down at the counter. In the corner booth beneath a flickering fluorescent tube, Madison sat with her knees tucked neatly together, wearing a clean, dry pastel-pink sweater with pearl buttons down the front.
+
+A mug of black coffee steamed untouched beside her elbow. She didn't drink it; she never liked how bitter real coffee tasted.
+
+Spread flat across the chipped Formica table in front of her was a creased county road map, its edges softened from being folded and unfolded a dozen times at rest stops between here and the Hudson valley. Half a dozen tiny villages were crossed out in neat red ink—too close to the interstate, too many cell towers, too much noise bleeding in from the highway.
+
+Madison's index finger, nails painted a fresh, glossy shell-pink, traced a winding blue line up into the hills until it stopped on a tiny black circle tucked inside a valley bend where no state route ran straight through.
+
+She leaned down slightly, reading the small print beside the dot:
+
+*MAPLECREST — Pop. 412.*
+
+No university radio station. No sound engineers with copper cables and field recorders hiding in concrete basements. Just four hundred and twelve people, a single county repeater on the ridge, and enough quiet for everyone to hear the theme song clearly from the very first bar.
+
+Madison smiled—a small, bright, practiced smile that crinkled the corners of her eyes in a way that looked almost completely human.
+
+She reached beside her on the red vinyl bench, popped open a crisp white cardboard bakery box, and picked up a plastic piping bag filled with thick, glossy bubblegum-pink icing. Carefully, humming a cheerful three-note horn riff under her breath, she began to frost a fresh tray of cupcakes, swirling each peak to a neat, identical point.
+
+[END]

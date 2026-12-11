@@ -79,6 +79,7 @@ import { createCartography } from "../world/cartography.js";
 import { createAquarium } from "../world/aquarium.js";
 import { createLanternPress } from "../world/lanternpress.js";
 import { createWindvane } from "../world/windvane.js";
+import { createAstral } from "../world/astral.js";
 import { createApiary } from "../world/apiary.js";
 import { createAviary } from "../world/aviary.js";
 import { createLoom } from "../world/loom.js";
@@ -141,8 +142,8 @@ export async function render(view, _n, params = []) {
   setCrumbs([["Kitsune World", "world"]]);
   view.innerHTML = `<h1 class="feature-logo-heading world-brand"><img class="feature-logo" width="512" height="198" src="/originals/feature-logos/world.png" alt="Kitsune World"></h1><div class="world" id="wd" role="region" tabindex="0" aria-label="Kitsune World map" aria-describedby="wd-help"><canvas id="wd-c" aria-hidden="true"></canvas>
     <p class="visually-hidden" id="wd-help">Use the arrow keys to move and Enter to interact. Tab to the map, location and activity controls.</p><div class="visually-hidden" id="wd-status" role="status" aria-atomic="true"></div>
-    <div class="wd-hud"><div class="wd-stats"><span title="Mon"><b class="wd-coin"></b><span class="visually-hidden">Mon: </span><strong id="wd-mon">0</strong></span><span title="Foxfire"><b class="wd-orb"></b><span class="visually-hidden">Foxfire: </span><strong id="wd-orbs">0</strong></span><span title="Lanterns"><b class="wd-lamp"></b><span class="visually-hidden">Lanterns: </span><strong id="wd-lit">0</strong>/9</span></div><p id="wd-obj"></p><p id="wd-sq" hidden></p></div>
-    <div class="wd-btns"><button type="button" data-p="journal"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/journal.png" alt="">Journal <kbd>J</kbd></button><button type="button" data-p="map"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Map <kbd>M</kbd></button><button type="button" id="wd-location"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Location</button><button type="button" id="wd-bag"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/satchel.png" alt="">Bag <kbd>B</kbd></button><button type="button" id="wd-ride"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/lantern.png" alt="">Ride <kbd>R</kbd></button><details class="wd-travel"><summary>Travel</summary><div class="wd-destinations"><button type="button" id="wd-nexus">Nexus</button><button type="button" id="wd-desert">Glass Desert</button><button type="button" id="wd-world2">World 2</button><button type="button" id="wd-world2b">World 2B</button><button type="button" id="wd-cyber">Cyber Monday</button><button type="button" id="wd-thanks">Thanksgiving</button></div></details><button type="button" id="wd-play"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/arcade.png" alt="">Activities <kbd>K</kbd></button><button type="button" id="wd-time">Time</button><button type="button" id="wd-full" aria-label="Full screen">⛶</button></div>
+    <div class="wd-hud"><div class="wd-hud-top"><span class="wd-brand-pill">🦊 Kitsune World</span><span class="wd-region-pill" id="wd-reg">Foxhold</span></div><div class="wd-stats"><span title="Mon"><b class="wd-coin"></b><span class="visually-hidden">Mon: </span><strong id="wd-mon">0</strong></span><span title="Foxfire"><b class="wd-orb"></b><span class="visually-hidden">Foxfire: </span><strong id="wd-orbs">0</strong></span><span title="Lanterns"><b class="wd-lamp"></b><span class="visually-hidden">Lanterns: </span><strong id="wd-lit">0</strong>/9</span><span title="Astral Dust"><b class="wd-dust"></b><span class="visually-hidden">Astral Dust: </span><strong id="wd-dust">0</strong></span><span id="wd-shower" hidden title="Meteor Shower active">🌠 <strong id="wd-shower-t">0s</strong></span></div><p id="wd-obj"></p><p id="wd-sq" hidden></p></div>
+    <div class="wd-btns" role="toolbar" focusgroup="toolbar wrap" aria-label="World controls"><button type="button" data-p="journal"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/journal.png" alt="">Journal <kbd>J</kbd></button><button type="button" data-p="map"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Map <kbd>M</kbd></button><button type="button" id="wd-location"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/map.png" alt="">Location</button><button type="button" id="wd-bag"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/satchel.png" alt="">Bag <kbd>B</kbd></button><button type="button" id="wd-ride"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/lantern.png" alt="">Ride <kbd>R</kbd></button><button type="button" id="wd-astral" title="Starlight Spire & Astral Expedition">✦ Astral</button><details class="wd-travel"><summary>✦ Travel</summary><div class="wd-destinations"><button type="button" id="wd-nexus"><span>Nexus</span><small style="opacity:.7">Central hub</small></button><button type="button" id="wd-desert"><span>Glass Desert</span><small style="opacity:.7">Dunes &amp; ruins</small></button><button type="button" id="wd-world2"><span>World 2</span><small style="opacity:.7">Outer realm</small></button><button type="button" id="wd-world2b"><span>World 2B</span><small style="opacity:.7">Neon cyber</small></button><button type="button" id="wd-cyber"><span>Cyber Monday</span><small style="opacity:.7">Arcade plaza</small></button><button type="button" id="wd-thanks"><span>Thanksgiving</span><small style="opacity:.7">Harvest grove</small></button></div></details><button type="button" id="wd-play"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/arcade.png" alt="">Activities <kbd>K</kbd></button><button type="button" id="wd-time">Time</button><button type="button" id="wd-full" aria-label="Full screen" title="Full screen">⛶</button></div>
     <canvas id="wd-mini" width="240" height="180" aria-hidden="true"></canvas><div class="wd-banner" id="wd-banner" hidden></div><button type="button" class="wd-prompt" id="wd-prompt" hidden></button>
     <div class="wd-steps" id="wd-steps" role="group" aria-label="World step controls" aria-describedby="wd-step-help" hidden>
       <p class="visually-hidden" id="wd-step-help">Each button moves one tile in its named direction. Activate with Enter or Space.</p>
@@ -152,13 +153,14 @@ export async function render(view, _n, params = []) {
     <div class="wd-talk" id="wd-talk" tabindex="-1" hidden role="dialog" aria-modal="true" aria-label="World conversation" aria-describedby="wd-dialogue"></div><div class="wd-panel" id="wd-panel" tabindex="-1" hidden role="dialog" aria-modal="true" aria-labelledby="wd-panel-title"></div><div class="wd-load" id="wd-load">Lighting the lamps…</div></div>`;
   const root = $("#wd", view), c = $("#wd-c", root), g = c.getContext("2d"), talkEl = $("#wd-talk", root), panelEl = $("#wd-panel", root), promptEl = $("#wd-prompt", root), bannerEl = $("#wd-banner", root);
   const worldStatus = $("#wd-status", root), stepControls = $("#wd-steps", root);
-  const [saved, cast, den, progMap, histRaw] = await Promise.all([kvGet("world", null), loadCast(), denState().catch(() => ({ level: 1, fur: ["amber", "Amber", "#e0782c"] })), allProgress().catch(() => ({})), kvGet("save-history", [])]);
+  const withTimeout = (p, ms, fb) => Promise.race([Promise.resolve(p).catch(() => fb), new Promise((r) => setTimeout(() => r(fb), ms))]);
+  const [saved, cast, den, progMap, histRaw] = await Promise.all([withTimeout(kvGet("world", null), 400, null), withTimeout(loadCast(), 400, {}), withTimeout(denState(), 400, { level: 1, fur: ["amber", "Amber", "#e0782c"] }), withTimeout(allProgress(), 400, {}), withTimeout(kvGet("save-history", []), 400, [])]);
   if (!root.isConnected) return;
-  await loadXmas().catch(() => {});
+  await withTimeout(loadXmas(), 400, null);
   if (!root.isConnected) return;
   const winter = !!(isSeason() && xs()?.opts.on), s = { ...fresh(), ...(saved || {}) }, map = buildMap(), tiles = tileSprites(winter), fur = String(den.fur?.[2] || "#e0782c");
   const tailInfo = tailStatus(lib.items, progMap, s), tailsN = Math.max(tailInfo.tails, s.final ? 9 : 1), ink = inkWeather(lib.items);
-  const marginalia = await loadMarginaliaGhosts(kvGet, lib.items, { x: s.x, y: s.y });
+  const marginalia = await withTimeout(loadMarginaliaGhosts(kvGet, lib.items, { x: s.x, y: s.y }), 400, []);
   if (!root.isConnected) return;
   const saveHistory = Array.isArray(histRaw) ? histRaw : [];
   if (!saveHistory.some((h) => h.date === today())) { saveHistory.push({ date: today(), fur, hat: s.hat || "", label: saveHistory.length ? today() : "1 Year Ago" }); if (saveHistory.length > 12) saveHistory.shift(); kvSet("save-history", saveHistory); }
@@ -176,7 +178,7 @@ export async function render(view, _n, params = []) {
     return { title: it.title, color, x: (tx + 0.5) * T, y: (ty + 0.5) * T };
   });
   const leafPiles = realSeason === "autumn" ? [0, 1, 2, 3].map((i) => ({ id: i, x: (45 + i * 3) * T, y: (46 + (i % 2) * 2) * T, taken: false })) : [];
-  const civicSpot = { x: 47 * T, y: 42 * T }, monitorSpot = { x: 53 * T, y: 46 * T }, petRowSpot = { x: 69.5 * T, y: 47 * T }, cyberSpot = { x: 56.5 * T, y: 50.5 * T };
+  const civicSpot = { x: 47 * T, y: 42 * T }, astralSpot = { x: 63 * T, y: 44 * T }, monitorSpot = { x: 53 * T, y: 46 * T }, petRowSpot = { x: 69.5 * T, y: 47 * T }, cyberSpot = { x: 56.5 * T, y: 50.5 * T };
   // Puzzle Walk: four stalls in the meadow south of the village, each with its own daily puzzle.
   const puzzleSpots = [
     { id: "locksmith", sign: "LOCKSMITH", name: "Foxhold Locksmith", icon: "🔑", roof: "#46568a", wall: "#d8c8a8", x: 47.5 * T, y: 61.5 * T },
@@ -290,7 +292,7 @@ export async function render(view, _n, params = []) {
   const keys = new Set(), overlay = document.createElement("canvas"), og = overlay.getContext("2d"), busy = () => !!realm || !talkEl.hidden || !panelEl.hidden;
 
   const questLine = () => { try { return quests.tracked(); } catch { return ""; } };
-  const hud = () => { const mc = settings.world?.mindControl !== false; $("#wd-mon", root).textContent = s.mon; $("#wd-orbs", root).textContent = `${orbCount(s)}`; $("#wd-lit", root).textContent = litCount(s); $("#wd-obj", root).textContent = mc && s.puppetTitle ? s.puppetTitle : mc && s.charmedBy ? (s.charmedBy === "calypso" ? "♫ Calypso's Song: humming along" : s.charmedBy === "lux" ? "★ Lux's Ambiance: in the spotlight" : "🎀 Madison's Bestie: pulled toward her") : objective(s); const sqEl = $("#wd-sq", root), tr = questLine(); if (sqEl) { sqEl.hidden = !tr; sqEl.textContent = tr; } };
+  const hud = () => { const mc = settings.world?.mindControl !== false; $("#wd-mon", root).textContent = s.mon; $("#wd-orbs", root).textContent = `${orbCount(s)}`; $("#wd-lit", root).textContent = litCount(s); const dustEl = $("#wd-dust", root); if (dustEl) dustEl.textContent = String(s.astral?.dust || 0); const regEl = $("#wd-reg", root); if (regEl) regEl.textContent = regionAt(s.x / T, s.y / T)?.[0] || "Foxhold"; $("#wd-obj", root).textContent = mc && s.puppetTitle ? s.puppetTitle : mc && s.charmedBy ? (s.charmedBy === "calypso" ? "♫ Calypso's Song: humming along" : s.charmedBy === "lux" ? "★ Lux's Ambiance: in the spotlight" : "🎀 Madison's Bestie: pulled toward her") : objective(s); const sqEl = $("#wd-sq", root), tr = questLine(); if (sqEl) { sqEl.hidden = !tr; sqEl.textContent = tr; } };
   let zoomMul = 1;
   const resize = () => { const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cw = Math.max(1, r.width); ch = Math.max(1, r.height); c.width = Math.max(1, Math.round(cw * dpr)); c.height = Math.max(1, Math.round(ch * dpr)); g.setTransform(dpr, 0, 0, dpr, 0, 0); overlay.width = Math.max(1, Math.ceil(cw / 2)); overlay.height = Math.max(1, Math.ceil(ch / 2)); zoom = (cw < 700 ? 1 : cw > 1500 ? 1.75 : 1.4) * zoomMul * (settings.world?.worldZoom || 1); };
   const ro = new ResizeObserver(resize); ro.observe(root); resize();
@@ -468,7 +470,10 @@ export async function render(view, _n, params = []) {
   }
   function bigMap() {
     const here = regKey(Math.floor(s.x / T), Math.floor(s.y / T));
-    panel("Map", `<p>Current location: <strong>${esc(locationName())}</strong></p><div class="wd-bigmap" aria-hidden="true"><img src="${miniUrl()}" alt="Map of the country">${Object.entries(REGS).map(([k, r]) => `<span style="left:${(r[1] / W) * 100}%;top:${(r[2] / H) * 100}%" class="${s.visited[k] ? "seen" : ""}">${s.visited[k] ? esc(r[0]) : "?"}</span>`).join("")}<i style="left:${(s.x / T / W) * 100}%;top:${(s.y / T / H) * 100}%"></i></div><p class="muted">Fast travel to anywhere you've been.</p><div class="chips">${Object.entries(REGS).filter(([k]) => s.visited[k] && k !== here).map(([k, r]) => `<button class="chip" type="button" data-go="${k}">${esc(r[0])}</button>`).join("") || `<span class="muted">Explore to unlock.</span>`}</div>`, (p) => $$("[data-go]", p).forEach((b) => (b.onclick = () => { const r = REGS[b.dataset.go]; let best = null, d = 1e9; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (map.reach[y * W + x] && !blocked((x + .5) * T, (y + .5) * T)) { const q = (x - r[1]) ** 2 + (y - r[2]) ** 2; if (q < d) { d = q; best = [x, y]; } } if (best) { s.x = (best[0] + .5) * T; s.y = (best[1] + .5) * T; save(); } closePanel(); })));
+    panel("Map", `<p>Current location: <strong>${esc(locationName())}</strong></p><div class="wd-bigmap" aria-hidden="true"><img src="${miniUrl()}" alt="Map of the country">${Object.entries(REGS).map(([k, r]) => `<span style="left:${(r[1] / W) * 100}%;top:${(r[2] / H) * 100}%" class="${s.visited[k] ? "seen" : ""}">${s.visited[k] ? esc(r[0]) : "?"}</span>`).join("")}<i style="left:${(s.x / T / W) * 100}%;top:${(s.y / T / H) * 100}%"></i></div><p class="muted">Fast travel to anywhere you've been.</p><div class="chips"><button class="chip" type="button" id="wd-go-astral" style="border-color:color-mix(in srgb,#7fe8ff 55%,var(--line))">✦ Starlight Spire</button>${Object.entries(REGS).filter(([k]) => s.visited[k] && k !== here).map(([k, r]) => `<button class="chip" type="button" data-go="${k}">${esc(r[0])}</button>`).join("") || `<span class="muted">Explore to unlock.</span>`}</div>`, (p) => {
+      $("#wd-go-astral", p)?.addEventListener("click", () => { s.x = astralSpot.x; s.y = astralSpot.y + T; petX = s.x - 30; petY = s.y + 6; save(); closePanel(); });
+      $$("[data-go]", p).forEach((b) => (b.onclick = () => { const r = REGS[b.dataset.go]; let best = null, d = 1e9; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (map.reach[y * W + x] && !blocked((x + .5) * T, (y + .5) * T)) { const q = (x - r[1]) ** 2 + (y - r[2]) ** 2; if (q < d) { d = q; best = [x, y]; } } if (best) { s.x = (best[0] + .5) * T; s.y = (best[1] + .5) * T; save(); } closePanel(); }));
+    });
   }
   async function shop(tab = "hats") {
     const st = await kvGet("stats", { days: {}, finished: [] }), pages = Object.values(st.days || {}).reduce((a, d) => a + (d.pages || 0), 0), earned = Math.floor(pages / 5) + (st.finished || []).length * 40, due = Math.max(0, earned - s.bank);
@@ -768,6 +773,7 @@ export async function render(view, _n, params = []) {
       return { label: `Pay Tanuki Tax Spirit (${due} mon)`, go: () => say(null, `Tanuki Collector: “Quite a heavy purse, fox! Pay ${due} mon to fund ${nextUp.name}.”`, [[`Pay ${due} mon`, () => { if (s.mon < due) return; s.mon -= due; s.taxSettledDay = today(); s.taxUpgrades = [...new Set([...doneUps, nextUp.id])]; tale?.addRenown?.(50); fireworks = 5; save(); hud(); ping("done"); toast(`Paid ${due} mon! Town upgraded: ${nextUp.name} (+50 Renown)!`); }], ["Dodge him", () => { addRumour(s, "tax_dodge"); save(); closeTalk(); toast("Tanuki Collector narrows his eyes and keeps following you..."); }]]) };
     }
     if (Math.hypot(civicSpot.x - s.x, civicSpot.y - s.y) < 46) return { label: "Foxhold Civic Center (Renovate / Statue / Festival)", go: () => civic.open() };
+    if (Math.hypot(astralSpot.x - s.x, astralSpot.y - s.y) < 48) return { label: "Starlight Spire & Astral Expedition", go: () => astral?.open() };
     if (Math.hypot(cyberSpot.x - s.x, cyberSpot.y - s.y) < 46) return { label: "Enter Cyber Monday Neon Bazaar (Up to 85% Off!)", go: () => { save(); kvFlush(); location.hash = "cybermonday"; } };
     if (Math.hypot(monitorSpot.x - s.x, monitorSpot.y - s.y) < 46) return { label: "Enter Sunscale Reptile House (63 Reptiles)", go: enterReptile };
     if (Math.hypot(petRowSpot.x - s.x, petRowSpot.y - s.y) < 46) return { label: `Stroll down Pet Row (${HOUSES.length + 2} pet shops)`, go: () => enterPetRow() };
@@ -799,6 +805,8 @@ export async function render(view, _n, params = []) {
   const act = () => { if (fishing?.hit) return fishing.hit(); if (!busy() && target) target.go(); };
 
   const mini = $("#wd-mini", root), mg = mini.getContext("2d"), mapColors = { [TILE.grass]: "#6fae5a", [TILE.path]: "#d9bb8a", [TILE.water]: "#3d8fc4", [TILE.sand]: "#ecd29a", [TILE.tree]: "#3f8a48", [TILE.flower]: "#7fbe68", [TILE.snow]: "#eef4fa", [TILE.bridge]: "#a4733f", [TILE.moss]: "#5f9e50", [TILE.rock]: "#a9b4c0", [TILE.brick]: "#f1cf52", [TILE.plaza]: "#c6c3d2", [TILE.emerald]: "#58b888", [TILE.market]: "#7a699e", [TILE.pine]: "#2f6b58", [TILE.rail]: "#6b5f52", ...FAR_MINI };
+  mini.title = "Click to open full map & fast travel (M)";
+  mini.addEventListener("click", () => bigMap());
   const base = document.createElement("canvas"); base.width = W; base.height = H; { const b = base.getContext("2d"); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { b.fillStyle = mapColors[map.g[y * W + x]]; b.fillRect(x, y, 1, 1); } b.fillStyle = "#3a2c44"; for (const q of BUILDINGS) b.fillRect(q[1], q[2], q[3], q[4]); }
   const miniUrl = () => base.toDataURL();
   const drawMini = () => { if (mini) mini.hidden = settings.world?.showMinimap === false; if (settings.world?.showMinimap === false) return; mg.drawImage(base, 0, 0); for (const a of lamps) { mg.fillStyle = (a.l === FINAL_LANTERN ? s.final : s.lit[a.l.id]) ? "#ffb74d" : "#23233a"; mg.fillRect(a.l.x - 1, a.l.y - 1, 3, 3); } mg.fillStyle = "#fff"; mg.fillRect(s.x / T - 2, s.y / T - 2, 4, 4); mg.fillStyle = "#e0482c"; mg.fillRect(s.x / T - 1, s.y / T - 1, 2, 2); };
@@ -836,12 +844,12 @@ export async function render(view, _n, params = []) {
   const derby = createDerby({ s, map, W, H, T, REGIONS, TILE, blocked, people, root, panel, closePanel, toast, ping, save, hud, burst, calm, esc, kvGet, kvSet, drawFox, giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); } });
   const siege = createSiege({ s, map, W, H, T, REGIONS, root, panel, closePanel, toast, ping, save, hud, burst, calm, esc, busyDerby: () => derby.active, giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); } });
   const sea = createSea({ s, map, W, H, T, TILE, REGIONS, root, panel, closePanel, toast, ping, save, hud, burst, calm, esc, giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); } });
-  let arena = null, codex = null, roulette = null, tavern = null, badges = null, keno = null, auction = null, jukebox = null, exchange = null, quiz = null, tarot = null, museumW = null, petArena = null, stargaze = null, postOffice = null, tidepool = null, photoClub = null, smithy = null, bakery = null, weatherBell = null, raffle = null, lounge = null, wishing = null, memory = null, express = null, arcade = null, teahouse = null, bulletinW = null, botanical = null, pyro = null, luckySpin = null, clocktower = null, beaconW = null, origami = null, observatory = null, bellFoundry = null, cartography = null, aquarium = null, lanternPress = null, windvane = null;
+  let arena = null, codex = null, roulette = null, tavern = null, badges = null, keno = null, auction = null, jukebox = null, exchange = null, quiz = null, tarot = null, museumW = null, petArena = null, stargaze = null, postOffice = null, tidepool = null, photoClub = null, smithy = null, bakery = null, weatherBell = null, raffle = null, lounge = null, wishing = null, memory = null, express = null, arcade = null, teahouse = null, bulletinW = null, botanical = null, pyro = null, luckySpin = null, clocktower = null, beaconW = null, origami = null, observatory = null, bellFoundry = null, cartography = null, aquarium = null, lanternPress = null, windvane = null, astral = null;
   let apiary = null, aviary = null, loom = null, perfumery = null, hedgeMaze = null, bindery = null, locksmith = null, mosaic = null, canalLock = null, stainedGlass = null;
   const openPuzzle = (id) => ({ locksmith, mosaic, canallock: canalLock, stainedglass: stainedGlass })[id]?.open();
   const openActivity = (k) => {
     closePanel();
-    const mapAct = { nexus: enterNexus, cards: enterCards, derby: () => derby.board(), siege: () => siege.board(), sea: () => sea.log(), bay: enterBay, sky: enterSky, deep: enterDeep, guild: () => guild.board(), mine: enterMine, carnival: enterCarnival, desert: enterDesert, darwin: darwinBoard, arena: () => arena?.board(), codex: () => codex?.open(), roulette: () => roulette?.open(), tavern: () => tavern?.open(), keno: () => keno?.open(), auction: () => auction?.open(), jukebox: () => jukebox?.open(), exchange: () => exchange?.open(), quiz: () => quiz?.open(), tarot: () => tarot?.open(), inventory: () => inventory?.open(), museum: () => museumW?.open(), petarena: () => petArena?.open(), stargaze: () => stargaze?.open(), postoffice: () => postOffice?.open(), tidepool: () => tidepool?.open(), photoclub: () => photoClub?.open(), smithy: () => smithy?.open(), bakery: () => bakery?.open(), weatherbell: () => weatherBell?.open(), raffle: () => raffle?.open(), lounge: () => lounge?.open(), wishing: () => wishing?.open(), memory: () => memory?.open(), express: () => express?.open(), arcade: () => arcade?.open(), teahouse: () => teahouse?.open(), bulletin_w: () => bulletinW?.open(), botanical: () => botanical?.open(), fireworks: () => pyro?.open(), luckyspin: () => luckySpin?.open(), clocktower: () => clocktower?.open(), beacon_w: () => beaconW?.open(), origami: () => origami?.open(), observatory: () => observatory?.open(), bellfoundry: () => bellFoundry?.open(), cartography: () => cartography?.open(), aquarium: () => aquarium?.open(), lanternpress: () => lanternPress?.open(), windvane: () => windvane?.open(), apiary: () => apiary?.open(), aviary: () => aviary?.open(), loom: () => loom?.open(), perfumery: () => perfumery?.open(), hedgemaze: () => hedgeMaze?.open(), bindery: () => bindery?.open(), locksmith: () => openPuzzle("locksmith"), mosaic: () => openPuzzle("mosaic"), canallock: () => openPuzzle("canallock"), stainedglass: () => openPuzzle("stainedglass"), badges: () => badges?.open(), events: () => events.log(), life: () => life.almanac(), square: () => square.hub(), agency: () => agency.board(), apo: () => apothecary.board(), plus: () => { location.hash = "plus"; } };
+    const mapAct = { astral: () => astral?.open(), nexus: enterNexus, cards: enterCards, derby: () => derby.board(), siege: () => siege.board(), sea: () => sea.log(), bay: enterBay, sky: enterSky, deep: enterDeep, guild: () => guild.board(), mine: enterMine, carnival: enterCarnival, desert: enterDesert, darwin: darwinBoard, arena: () => arena?.board(), codex: () => codex?.open(), roulette: () => roulette?.open(), tavern: () => tavern?.open(), keno: () => keno?.open(), auction: () => auction?.open(), jukebox: () => jukebox?.open(), exchange: () => exchange?.open(), quiz: () => quiz?.open(), tarot: () => tarot?.open(), inventory: () => inventory?.open(), museum: () => museumW?.open(), petarena: () => petArena?.open(), stargaze: () => stargaze?.open(), postoffice: () => postOffice?.open(), tidepool: () => tidepool?.open(), photoclub: () => photoClub?.open(), smithy: () => smithy?.open(), bakery: () => bakery?.open(), weatherbell: () => weatherBell?.open(), raffle: () => raffle?.open(), lounge: () => lounge?.open(), wishing: () => wishing?.open(), memory: () => memory?.open(), express: () => express?.open(), arcade: () => arcade?.open(), teahouse: () => teahouse?.open(), bulletin_w: () => bulletinW?.open(), botanical: () => botanical?.open(), fireworks: () => pyro?.open(), luckyspin: () => luckySpin?.open(), clocktower: () => clocktower?.open(), beacon_w: () => beaconW?.open(), origami: () => origami?.open(), observatory: () => observatory?.open(), bellfoundry: () => bellFoundry?.open(), cartography: () => cartography?.open(), aquarium: () => aquarium?.open(), lanternpress: () => lanternPress?.open(), windvane: () => windvane?.open(), apiary: () => apiary?.open(), aviary: () => aviary?.open(), loom: () => loom?.open(), perfumery: () => perfumery?.open(), hedgemaze: () => hedgeMaze?.open(), bindery: () => bindery?.open(), locksmith: () => openPuzzle("locksmith"), mosaic: () => openPuzzle("mosaic"), canallock: () => openPuzzle("canallock"), stainedglass: () => openPuzzle("stainedglass"), badges: () => badges?.open(), events: () => events.log(), life: () => life.almanac(), square: () => square.hub(), agency: () => agency.board(), apo: () => apothecary.board(), plus: () => { location.hash = "plus"; } };
     mapAct[k]?.();
   };
   tale = createChronicle({ s, people, say, panel, closeTalk, toast, ping, save, hud, esc, enterFinale, regionName: (p) => (p ? REGS[regKey(Math.floor(p.x / T), Math.floor(p.y / T))]?.[0] || "the World" : "the World"), giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); }, open: openActivity });
@@ -928,6 +936,26 @@ export async function render(view, _n, params = []) {
   guild = createGuild({ s, people, extras, panel, closePanel, toast, ping, save, hud, giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); }, giveFurn: (f) => { s.furn[f] = (s.furn[f] || 0) + 1; save(); } });
   events = createEvents({ s, map, W, H, T, people, root, panel, closePanel, toast, ping, save, hud, burst, calm, esc, blocked, drawFox, addRenown: (n) => tale.addRenown(n), giveHat: (h) => { if (!s.hats.includes(h)) s.hats.push(h); s.hat = h; save(); } });
   $("#wd-play", root).onclick = () => tale.hub();
+  let showerT = 0, starDrops = [];
+  const spawnStarDrop = () => {
+    for (let tries = 0; tries < 18; tries++) {
+      const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 240;
+      const sx = s.x + Math.cos(ang) * dist, sy = s.y + Math.sin(ang) * dist;
+      if (!blocked(sx, sy)) { starDrops.push({ x: sx, y: sy, p: Math.random() * 6 }); return; }
+    }
+  };
+  const triggerShower = () => {
+    closePanel();
+    showerT = 45;
+    starDrops = [];
+    for (let i = 0; i < 6; i++) spawnStarDrop();
+    fireworks = 3;
+    ping("done");
+    toast("🌠 Starlight Meteor Shower! Walk over fallen Star-Drops to collect Astral Dust & Mon.");
+    root.focus({ preventScroll: true });
+  };
+  astral = createAstral({ s, panel, toast, ping, save, hud, addRenown: (n) => tale.addRenown(n), triggerShower, openHouse: (id) => house(id) });
+  $("#wd-astral", root).onclick = () => astral.open();
   $("#wd-nexus", root).onclick = () => enterNexus();
   $("#wd-desert", root).onclick = () => enterDesert();
   $("#wd-world2", root).onclick = () => enterWorld2();
@@ -1098,6 +1126,32 @@ export async function render(view, _n, params = []) {
         weather = [];
       } else if (!calm()) { const rw = realWeather(), kind = rw === "snow" ? "snow" : rw === "rain" ? "rain" : rw === "clear" || rw === "cloudy" || rw === "fog" ? "" : winter || reg === "peaks" || reg === "whiteback" ? "snow" : reg === "lake" || reg === "market" || reg === "mire" ? "rain" : ""; if (kind && weather.length < (effects === "reduced" ? 24 : 90)) weather.push({ x: Math.random() * cw, y: -10, s: kind === "snow" ? 40 + Math.random() * 50 : 480 + Math.random() * 200, k: kind, p: Math.random() * 6 }); for (const w of weather) { w.y += w.s * dt; if (w.k === "snow") w.x += Math.sin(now / 700 + w.p) * .5; else w.x -= 60 * dt; } weather = weather.filter((w) => w.y < ch + 10 && (w.k === (kind || "none") || w.y < ch)); }
     }
+    const showerEl = $("#wd-shower", root), showerTEl = $("#wd-shower-t", root);
+    if (showerT > 0) {
+      showerT = Math.max(0, showerT - dt);
+      if (showerEl) showerEl.hidden = false;
+      if (showerTEl) showerTEl.textContent = `${Math.ceil(showerT)}s`;
+      const dropRate = s.astral?.constellations?.sleeper ? 0.65 : 0.35;
+      if (starDrops.length < 6 && Math.random() < dt * dropRate) spawnStarDrop();
+      for (let i = starDrops.length - 1; i >= 0; i--) {
+        const sd = starDrops[i];
+        if (Math.hypot(sd.x - s.x, sd.y - s.y) < 30) {
+          starDrops.splice(i, 1);
+          s.astral ||= {};
+          const dustGain = 2;
+          const monGain = s.astral.constellations?.ninetail ? 18 : 15;
+          s.astral.dust = (s.astral.dust || 0) + dustGain;
+          s.astral.dropsCaught = (s.astral.dropsCaught || 0) + 1;
+          s.mon += monGain;
+          burst({ x: sd.x, y: sd.y }, 14);
+          ping("choice");
+          hud();
+          toast(`✨ Collected Fallen Star-Drop! +${dustGain} Astral Dust & +${monGain} Mon`);
+        }
+      }
+    } else if (showerEl && !showerEl.hidden) {
+      showerEl.hidden = true;
+    }
     if ((saveT += dt) > 6) { saveT = 0; save(); }
   }
   const groundFor = (v, x, y) => { const far = x >= 120 || y >= 90; if (v === TILE.tree) return tiles[far && regionAt(x, y) === "mire" ? TILE.marsh : TILE.grass]; if (v === TILE.pine) return tiles[TILE.snow]; if (v === TILE.rock) { if (!far) return tiles[TILE.snow]; const r = regionAt(x, y); return tiles[r === "caldera" ? TILE.ash : r === "dunes" ? TILE.dune : TILE.snow]; } return tiles[v]; };
@@ -1114,6 +1168,7 @@ export async function render(view, _n, params = []) {
     for (const b of BUILDINGS) if (b[1] * T < camX + vw + 40 && (b[1] + b[3]) * T > camX - 40 && (b[2] - 2) * T < camY + vh && (b[2] + b[4]) * T > camY) things.push([(b[2] + b[4]) * T - 1, () => drawBuilding(g, b, night, now)]);
     for (const a of lamps) if (Math.abs(a.x - s.x) < vw && Math.abs(a.y - s.y) < vh) { const on = a.l === FINAL_LANTERN ? s.final : s.lit[a.l.id]; things.push([a.y + 16, () => drawLantern(g, a.x, a.y, on, now)]); }
     for (const o of map.orbs) if (!s.orbs[o.id]) { const px = (o.x + .5) * T, py = (o.y + .5) * T; if (px > camX - 20 && px < camX + vw + 20 && py > camY - 20 && py < camY + vh + 20) things.push([py, () => { const b = calm() ? 0 : Math.sin(now / 340 + o.id) * 3; g.fillStyle = "rgba(95,190,255,.26)"; g.beginPath(); g.arc(px, py + b, 12, 0, 7); g.fill(); g.fillStyle = "#6cc8ff"; g.beginPath(); g.moveTo(px, py - 10 + b); g.quadraticCurveTo(px + 8, py + b, px, py + 6 + b); g.quadraticCurveTo(px - 8, py + b, px, py - 10 + b); g.fill(); g.fillStyle = "#eaf8ff"; g.beginPath(); g.arc(px, py + 1 + b, 2.5, 0, 7); g.fill(); }]); }
+    for (const sd of starDrops) { things.push([sd.y, () => { const bob = calm() ? 0 : Math.sin(now / 260 + sd.p) * 3; g.fillStyle = "rgba(255,210,122,.28)"; g.beginPath(); g.arc(sd.x, sd.y + bob, 14, 0, Math.PI * 2); g.fill(); g.fillStyle = "#ffd27a"; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 4 : 10, a = i * Math.PI / 4; i ? g.lineTo(sd.x + Math.cos(a) * r, sd.y + bob + Math.sin(a) * r) : g.moveTo(sd.x + Math.cos(a) * r, sd.y + bob + Math.sin(a) * r); } g.closePath(); g.fill(); }]); }
     for (const p of people) if (tale?.mark(p.id) && Math.abs(p.x - s.x) < vw && Math.abs(p.y - s.y) < vh) things.push([p.y + 14, () => { const X = p.x + 20, Y = p.y - 62 + (calm() ? 0 : Math.sin(now / 260) * 3), rd = tale.mark(p.id) === "ready"; g.fillStyle = rd ? "#7dff8a" : "#39d0e6"; g.strokeStyle = "#0b2030"; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 4.5 : 10.5, a = -Math.PI / 2 + i * Math.PI / 5; i ? g.lineTo(X + Math.cos(a) * r, Y + Math.sin(a) * r) : g.moveTo(X + Math.cos(a) * r, Y + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); }]);
     for (const p of people) if (Math.abs(p.x - s.x) < vw && Math.abs(p.y - s.y) < vh) things.push([p.y + 13, () => { const b = (calm() ? 0 : Math.sin(now / 620 + p.tw) * 1.2) - (p.moving && !calm() ? Math.abs(Math.sin(p.walkT * 9)) * 3 : 0), quest = LANTERNS.find((l) => l.who === p.id && !s.lit[l.id]); g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(p.x, p.y + 14, 14, 5, 0, 0, 7); g.fill(); if (p.img.complete && p.img.naturalWidth) g.drawImage(p.img, p.x - 25, p.y - 54 + b, 50, 70); { const qm = quests.mark(p.id); if (qm) { const X = p.x - 18, Y = p.y - 60 + b; g.fillStyle = qm === "ready" ? "#7dff8a" : "#6cc8ff"; g.strokeStyle = "#111"; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 8, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#111"; g.font = "900 12px system-ui"; g.textAlign = "center"; g.fillText(qm === "ready" ? "?" : "!", X, Y + 4); } } if (wantsGift(p.id)) { const X = p.x + 17, Y = p.y - 58 + b; g.fillStyle = "#e0343e"; g.fillRect(X - 8, Y - 7, 16, 14); g.fillStyle = "#ffd27a"; g.fillRect(X - 2, Y - 7, 4, 14); g.fillRect(X - 8, Y - 2, 16, 3); } if (quest || (s.mail >= 0 && MAIL[s.mail]?.[0] === p.id)) { g.fillStyle = "#ffd27a"; g.strokeStyle = "#1b1d33"; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y - 64 + b, 9, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#1b1d33"; g.font = "900 13px system-ui"; g.textAlign = "center"; g.fillText(quest && s.took[quest.id] ? "?" : "!", p.x, p.y - 59 + b); } }]);
     if (winter) { for (const o of presents) if (!s.gifts[o.id]) { const px = (o.x + .5) * T, py = (o.y + .5) * T; if (px > camX - 30 && px < camX + vw + 30 && py > camY - 30 && py < camY + vh + 30) things.push([py + 10, () => { if (giftImg.complete && giftImg.naturalWidth) g.drawImage(giftImg, px - 18, py - 22 + (calm() ? 0 : Math.sin(now / 420 + o.id) * 2), 36, 36); }]); }
@@ -1150,6 +1205,28 @@ export async function render(view, _n, params = []) {
     }
     if (Math.abs(civicSpot.x - s.x) < vw && Math.abs(civicSpot.y - s.y) < vh) {
       things.push([civicSpot.y + 12, () => { g.fillStyle = "#5a3c22"; g.fillRect(civicSpot.x - 14, civicSpot.y - 24, 28, 28); g.fillStyle = "#ffd84d"; g.font = "800 9.5px system-ui"; g.textAlign = "center"; g.fillText("CIVIC", civicSpot.x, civicSpot.y - 6); }]);
+    }
+    if (Math.abs(astralSpot.x - s.x) < vw && Math.abs(astralSpot.y - s.y) < vh) {
+      things.push([astralSpot.y + 12, () => {
+        const pulse = calm() ? 0.5 : (Math.sin(now / 380) + 1) / 2;
+        g.fillStyle = `rgba(127,232,255,${0.18 + pulse * 0.22})`;
+        g.beginPath(); g.arc(astralSpot.x, astralSpot.y - 16, 22 + pulse * 4, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#1d2248";
+        g.fillRect(astralSpot.x - 12, astralSpot.y - 30, 24, 30);
+        g.strokeStyle = "#7fe8ff";
+        g.lineWidth = 2;
+        g.strokeRect(astralSpot.x - 12, astralSpot.y - 30, 24, 30);
+        g.fillStyle = "#ffd27a";
+        g.font = "800 9px system-ui";
+        g.textAlign = "center";
+        g.fillText("ASTRAL", astralSpot.x, astralSpot.y - 10);
+        const sw = g.measureText("Starlight Spire").width + 10;
+        g.fillStyle = "rgba(15,14,24,.92)";
+        g.fillRect(astralSpot.x - sw / 2, astralSpot.y - 48, sw, 14);
+        g.fillStyle = "#7fe8ff";
+        g.font = "800 9.5px system-ui";
+        g.fillText("Starlight Spire", astralSpot.x, astralSpot.y - 38);
+      }]);
     }
     if (Math.abs(cyberSpot.x - s.x) < vw && Math.abs(cyberSpot.y - s.y) < vh) {
       things.push([cyberSpot.y + 12, () => {
@@ -1283,6 +1360,21 @@ export async function render(view, _n, params = []) {
       for (let i = 0; i < 14; i++) { const lx = ((i * 193 + now * 0.02) % cw), ly = ch - ((now * 0.03 + i * 97) % (ch + 40)); g.fillStyle = "rgba(255,196,90,.75)"; g.beginPath(); g.roundRect(lx, ly, 10, 14, 3); g.fill(); }
     }
     for (const w of weather) { if (w.k === "snow") { g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(w.x, w.y, 3, 3); } else { g.strokeStyle = "rgba(190,220,255,.5)"; g.lineWidth = 1; g.beginPath(); g.moveTo(w.x, w.y); g.lineTo(w.x - 2, w.y + 11); g.stroke(); } }
+    if (showerT > 0 && !calm()) {
+      g.fillStyle = "rgba(14, 18, 52, .22)";
+      g.fillRect(0, 0, cw, ch);
+      for (let i = 0; i < 6; i++) {
+        const t = ((now * 0.28 + i * 210) % (cw + ch + 120)) - 60;
+        const sx = (i * 197) % cw - t * 0.45 + 140;
+        const sy = (t * 0.7) % (ch + 80) - 40;
+        g.strokeStyle = i % 2 ? "rgba(127,232,255,.78)" : "rgba(255,210,122,.82)";
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(sx, sy);
+        g.lineTo(sx + 26, sy - 18);
+        g.stroke();
+      }
+    }
     if (now - miniT > 180) { miniT = now; drawMini(); }
     raf = requestAnimationFrame(frame);
   }

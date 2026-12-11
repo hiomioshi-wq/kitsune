@@ -18,10 +18,17 @@ export async function render(view) {
   setCrumbs([["Create", "create"]]);
   const works = lib.items.filter((i) => i.work).sort((a, b) => (b.added || 0) - (a.added || 0));
   const W = await import("./write.js"), I = await import("../ink.js");
-  const [projects, drawings, log, panelDraft] = await Promise.all([W.allProjects(), I.listDocs(), W.writeLog(), (await import("../store.js")).kvGet("panelDraft", null)]);
+  const [projects, drawings, log, mangaProDraft, panelDraft] = await Promise.all([
+    W.allProjects(),
+    I.listDocs(),
+    W.writeLog(),
+    (await import("../store.js")).kvGet("mangaProDraft", null),
+    (await import("../store.js")).kvGet("panelDraft", null),
+  ]);
+  const activeMangaDraft = mangaProDraft?.pages?.length ? mangaProDraft : panelDraft;
   const week = Object.entries(log).filter(([d]) => Date.now() - new Date(d).getTime() < 7 * 86400_000).reduce((a, [, n]) => a + n, 0);
   const words = (p) => p.chapters.reduce((a, c) => a + (c.words || 0), 0);
-  const pages = panelDraft?.pages?.length || 0;
+  const pages = activeMangaDraft?.pages?.length || 0;
   view.innerHTML = `
     <section class="cs-hero">
       <div class="cs-hero-txt"><p class="eyebrow">Creator studio</p><h1 class="h1">Make something only you could make.</h1>
@@ -36,14 +43,14 @@ export async function render(view) {
     <div class="cs-tools">
       <button class="cs-tool cs-write" type="button" data-cs="write"><span class="cs-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cs-tt"><small>Writing studio</small><strong>Write a story</strong><em>Chapters, outline corkboard, story bible, goals, sprints and snapshots.</em></span></button>
       <button class="cs-tool cs-draw" type="button" data-cs="draw"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M8 62 C 30 10, 52 12, 60 40 S 96 70, 112 18" /><circle cx="112" cy="18" r="5"/></svg></span><span class="cs-tt"><small>Ink studio</small><strong>Draw</strong><em>Pressure brushes, layers, screentones, speed lines and symmetry.</em></span></button>
-      <a class="cs-tool cs-panels" href="#panels"><span class="cs-art" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span class="cs-tt"><small>Panel studio</small><strong>Lay out a comic</strong><em>Panel layouts, lettering and bubbles. Draw right inside a panel.</em></span></a>
+      <a class="cs-tool cs-panels" href="#panels"><span class="cs-art" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span class="cs-tt"><small>Manga Creator Pro</small><strong>Create a manga</strong><em>12+ layouts, custom panel splitting, screentones, SFX, script notes & Ink Studio.</em></span></a>
       <button class="cs-tool cs-pub" type="button" id="cr-new"><span class="cs-art" aria-hidden="true">${icon("upload")}</span><span class="cs-tt"><small>Publish</small><strong>Add finished work</strong><em>Pages you drew elsewhere, a PDF, an EPUB or a text file.</em></span></button>
     </div>
     ${projects.length || drawings.length || pages ? `<section class="section"><div class="section-head"><h2 class="h2">Drafts</h2><span class="muted" style="font-size:13px">Saved on this device</span></div>
       <div class="cs-drafts">
         ${projects.map((p) => `<a class="cs-draft cs-d-write" href="#write/${encodeURIComponent(p.id)}" style="--h:${p.hue ?? 20}"><span class="cs-dart"><b>${esc(p.title.slice(0, 1).toUpperCase())}</b></span><span class="cs-dt"><strong>${esc(p.title)}</strong><small>${words(p).toLocaleString()} words · ${plural(p.chapters.length, "chapter")}</small>${p.target ? `<span class="wr-bar"><i style="width:${Math.min(100, Math.round((words(p) / p.target) * 100))}%"></i></span>` : ""}</span></a>`).join("")}
         ${drawings.map((d) => `<div class="cs-draft cs-d-draw"><button type="button" class="cs-dopen" data-ink="${esc(d.id)}" aria-label="Open ${esc(d.title)}">${d.thumb ? `<img src="${d.thumb}" alt="">` : ""}</button><span class="cs-dt"><strong>${esc(d.title)}</strong><small>${d.w}×${d.h} · ${new Date(d.updated).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</small></span><button class="icon-btn cs-ddel" type="button" data-inkdel="${esc(d.id)}" aria-label="Delete ${esc(d.title)}" title="Delete drawing">${icon("trash")}</button></div>`).join("")}
-        ${pages ? `<a class="cs-draft cs-d-panel" href="#panels"><span class="cs-dart">${icon("grid")}</span><span class="cs-dt"><strong>${esc(panelDraft.title || "Comic in progress")}</strong><small>${plural(pages, "page")} in Panel studio</small></span></a>` : ""}
+        ${pages ? `<a class="cs-draft cs-d-panel" href="#panels"><span class="cs-dart">${icon("grid")}</span><span class="cs-dt"><strong>${esc(activeMangaDraft.title || "Manga in progress")}</strong><small>${plural(pages, "page")} in Manga Creator Pro</small></span></a>` : ""}
       </div></section>` : ""}
     <section class="section"><div class="section-head"><h2 class="h2">Published</h2>${works.length ? `<span class="muted" style="font-size:13px">${plural(works.length, "work")}</span>` : ""}</div>
     ${works.length ? `<div class="list">${works.map((w) => `<div class="row" style="grid-template-columns:52px minmax(0,1fr) auto;cursor:default">
@@ -63,7 +70,7 @@ export async function render(view) {
     if (e.target.closest("#cr-new, [data-new]")) return editWork(view, null);
     const r = e.target.closest("[data-read]"); if (r) return openItem(lib.items.find((i) => i.id === r.dataset.read));
     const ed = e.target.closest("[data-edit]"); if (ed) return editWork(view, lib.items.find((i) => i.id === ed.dataset.edit));
-    const sh = e.target.closest("[data-share]"); if (sh) return shareWork(lib.items.find((i) => i.id === sh.dataset.share));
+    const sh = e.target.closest("[data-share]"); if (sh) { const { openShareHub } = await import("../sharehub.js"); return openShareHub(lib.items.find((i) => i.id === sh.dataset.share)); }
   };
 }
 

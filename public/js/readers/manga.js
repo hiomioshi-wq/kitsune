@@ -82,22 +82,26 @@ async function warmNext() {
 function build() {
   const it = R.item;
   el().innerHTML = `
-    <div class="r-bar">
-      <button class="icon-btn" id="r-close" aria-label="Close reader">${icon("back")}</button>
+    <div class="r-bar" role="toolbar" focusgroup="toolbar wrap" aria-label="Manga reader controls">
+      <button class="icon-btn" id="r-close" aria-label="Close reader" title="Close reader">${icon("back")}</button>
       <div class="r-title"><strong>${esc(it.title)}</strong><span>${esc([it.series || it.author, it.credit?.license].filter(Boolean).join(" · "))}</span></div>
       <span class="r-count" id="r-count"></span>
+      <span class="r-toolbar-sep" role="separator" aria-orientation="vertical"></span>
       <button class="icon-btn" id="r-note-dot" hidden aria-label="This page has a note (K)" title="Your note on this page (K)" style="font-size:16px">📝</button>
       <button class="icon-btn" id="r-bm" aria-label="Bookmark this page (B)" title="Bookmark (B)">${icon("bookmark")}</button>
       <button class="icon-btn" id="r-thumbs-btn" aria-label="All pages (T)" aria-expanded="false" aria-controls="r-thumbs" title="All pages (T)">${icon("grid")}</button>
-      <button class="icon-btn" id="r-text" aria-label="Page text: read, select and translate the words (O)" aria-expanded="false" aria-controls="pt-panel" title="Page text (O)">${icon("highlight")}</button>
+      <button class="icon-btn" id="r-text" aria-label="Page text: read, select and translate the words (O)" aria-expanded="false" aria-controls="pt-panel" title="Page text OCR & Translate (O)">${icon("highlight")}</button>
+      <span class="r-toolbar-sep" role="separator" aria-orientation="vertical"></span>
       <button class="icon-btn" id="r-zoom" aria-label="Zoom (Z)" title="Zoom (Z)">${icon("zoom")}</button>
-      <button class="icon-btn" id="r-guided" aria-label="Guided view, panel by panel (G)" title="Guided view (G)" aria-pressed="false">${icon("pages")}</button>
+      <button class="icon-btn" id="r-guided" aria-label="Guided view, panel by panel (G)" title="Guided panel view (G)" aria-pressed="false">${icon("pages")}</button>
       <button class="icon-btn" id="r-full" aria-label="Full screen (F)" title="Full screen (F)">${icon("expand")}</button>
-      <button class="icon-btn" id="r-quick" aria-label="Quick menu (/)" title="Quick menu (/)">${icon("search")}</button>
+      <span class="r-toolbar-sep" role="separator" aria-orientation="vertical"></span>
+      <button class="icon-btn" id="r-quick" aria-label="Quick menu (/)" title="Quick menu (/)" >${icon("spark")}</button>
       <button class="icon-btn" id="r-info" aria-label="Source, license & attribution" title="Source & license">${icon("globe")}</button>
-      <button class="icon-btn" id="r-set-btn" aria-label="Reader settings (S)" aria-expanded="false" aria-controls="r-panel" title="Settings (S)">${icon("sliders")}</button>
+      <button class="icon-btn" id="r-set-btn" aria-label="Reader settings (S)" aria-expanded="false" aria-controls="r-panel" title="Settings & Tools (S)">${icon("sliders")}</button>
     </div>
     <div class="r-panel" id="r-panel" role="region" aria-label="Reader settings" hidden>
+      <div class="r-set"><h4>Smart Reader Tools</h4><div class="kr-feat-grid"><button class="kr-feat-btn" type="button" onclick="document.getElementById('r-guided').click()"><strong>Guided View</strong><small>Panel-by-panel (G)</small></button><button class="kr-feat-btn" type="button" onclick="document.getElementById('r-text').click()"><strong>Page Text &amp; OCR</strong><small>Select &amp; translate (O)</small></button><button class="kr-feat-btn" type="button" onclick="document.getElementById('r-clip').click()"><strong>Clip Panel</strong><small>Save any panel (C)</small></button><button class="kr-feat-btn" type="button" onclick="document.getElementById('r-mag').click()"><strong>Magnifier Loupe</strong><small>Inspect fine art (M)</small></button></div></div>
       <div class="r-set"><h4 id="r-layout-label">Layout</h4><div class="seg" role="group" aria-labelledby="r-layout-label" data-k="mode">${[["single", "Single"], ["double", "Spread"], ["scroll", "Long strip / webtoon"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
       <div class="r-set"><h4 id="r-direction-label">Direction</h4><div class="seg" role="group" aria-labelledby="r-direction-label" data-k="dir">${[["rtl", "Right to left"], ["ltr", "Left to right"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
       <div class="r-set"><h4 id="r-fit-label">Fit</h4><div class="seg" role="group" aria-labelledby="r-fit-label" data-k="fit">${[["height", "Screen"], ["tall", "Height"], ["width", "Width"], ["original", "Original"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>

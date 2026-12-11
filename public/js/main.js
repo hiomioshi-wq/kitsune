@@ -24,6 +24,7 @@ const NAV_ALL = [
   ["cybermonday", "Cyber Monday", "spark"],
   ["websim", "WebSim Celebration", "spark"],
   ["world", "Kitsune World", "atlas"],
+  ["clubs", "Clubs & Club Wars", "fire"],
   ["shrine", "Fox Shrine", "tails"],
   ["lore", "Originals wiki", "list"],
   ["find", "Where to read", "search"],
@@ -43,11 +44,11 @@ const NAV_ALL = [
 ];
 const NAV_GROUPS = [
   ["Reading", ["home", "library", "books", "sessions", "manga", "discover", "comics", "find"]],
-  ["Stories & world", ["world", "vn", "story", "lore", "den", "treasury", "atlas", "shrine", "websim", "xmas", "cybermonday"]],
+  ["Stories & world", ["world", "clubs", "vn", "story", "lore", "den", "treasury", "atlas", "shrine", "websim", "xmas", "cybermonday"]],
   ["Workspace", ["link", "create", "notebook", "stats", "tools", "ai", "web", "feeds", "wiki", "store"]],
   ["Preferences", ["studio", "plus", "settings"]],
 ];
-const TABBAR_ALL = ["home", "library", "books", "world"];
+const TABBAR_ALL = ["home", "library", "books", "web", "world"];
 
 const ROUTE_MODS = {
   home: "./views/home.js",
@@ -73,6 +74,7 @@ const ROUTE_MODS = {
   shrine: "./views/shrine.js",
   plus: "./views/plus.js",
   world: "./views/world.bundle.js",
+  clubs: "./views/clubs.js",
   town: "./views/town.js",
   xmas: "./views/xmas.js",
   den: "./views/den.js",
@@ -86,7 +88,8 @@ const ROUTE_MODS = {
   accounts: "./views/accounts.js",
   create: "./views/create.js",
   ai: "./views/ai.js",
-  panels: "./views/panels.js",
+  panels: "./views/mangacreator.js",
+  "manga-studio": "./views/mangacreator.js",
   write: "./views/write.js",
   wiki: "./views/wiki.js",
   lore: "./views/lore.js",
@@ -143,7 +146,7 @@ function renderNav() {
   const available = NAV_ALL.filter(([r]) => shown.has(r) && !(isKids() && KIDS_HIDDEN.has(r)));
   const byRoute = new Map(available.map((entry) => [entry[0], entry]));
   const pins = [...new Set(navPins())].filter((r) => byRoute.has(r));
-  const CORE_ROUTES = ["home", "library", "books", "manga", "world", "den"];
+  const CORE_ROUTES = ["home", "library", "books", "manga", "web", "world", "den"];
   const coreList = CORE_ROUTES.filter((r) => byRoute.has(r) && !pins.includes(r));
   const prefList = ["studio", "plus", "settings"].filter((r) => byRoute.has(r) && !pins.includes(r));
   const used = new Set([...pins, ...coreList, ...prefList]);
@@ -225,7 +228,7 @@ async function updateSideMomentum() {
 }
 
 export const refreshNav = () => renderNav();
-const SECTION_OF = { own: "link", panels: "create", write: "create", studio: "settings", sources: "link", accounts: "link", item: "library", series: "library", gutenberg: "books", scan: "books", loc: "books", audiobook: "books" };
+const SECTION_OF = { own: "link", panels: "create", "manga-studio": "create", write: "create", studio: "settings", sources: "link", accounts: "link", item: "library", series: "library", gutenberg: "books", scan: "books", loc: "books", audiobook: "books" };
 function markNav() {
   const r = (location.hash.slice(1).split("?")[0]).split("/")[0] || "home";
   const sec = Object.hasOwn(SECTION_OF, r) ? SECTION_OF[r] : r;
@@ -531,6 +534,7 @@ async function start() {
   document.addEventListener("kitsune:stat", () => updateSideMomentum().catch(() => {}));
   document.addEventListener("kitsune:done", () => updateSideMomentum().catch(() => {}));
   import("./currency.js").then((c) => c.startCurrency().then(paintCurrencyPill)).catch(() => {});
+  import("./clubs-data.js").then((c) => c.startClubs()).catch(() => {});
   const STICKER_ROUTES = new Set(["notebook", "den", "tools"]);
   const stickers = () => {
     const r = (location.hash.slice(1) || "home").split("/")[0];

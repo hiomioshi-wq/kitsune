@@ -44,6 +44,13 @@ function db() {
       blocked = true;
       rej(new Error("Close other Kitsune tabs and try again."));
     };
+    setTimeout(() => {
+      if (dbp === opening && r.readyState !== "done") {
+        blocked = true;
+        useMemDb = true;
+        rej(new Error("MEM_DB"));
+      }
+    }, 1200);
   });
   dbp = opening;
   opening.catch(() => { if (dbp === opening) dbp = undefined; });

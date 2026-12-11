@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="berlinSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070d"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#06080f"/>
+    </linearGradient>
+    <radialGradient id="searchlight" cx="0.5" cy="0.56" r="0.5">
+      <stop offset="0" stop-color="#5ad8ff" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#fb7185" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#05070d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wallConcrete" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="0.3" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0b1120"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#berlinSky)"/>
+  <rect width="360" height="520" fill="url(#searchlight)"/>
+
+  <!-- Crossing floodlight beams from behind the Wall -->
+  <polygon points="90,340 16,180 78,180" fill="#5ad8ff" opacity="0.10"/>
+  <polygon points="270,340 282,180 344,180" fill="#fde68a" opacity="0.10"/>
+  <polygon points="180,320 130,175 230,175" fill="#5ad8ff" opacity="0.14"/>
+
+  <!-- Distant East Berlin TV Tower silhouette -->
+  <line x1="180" y1="182" x2="180" y2="290" stroke="#475569" stroke-width="2" opacity="0.55"/>
+  <circle cx="180" cy="222" r="9" fill="#1e293b" stroke="#64748b" stroke-width="1" opacity="0.7"/>
+  <circle cx="180" cy="222" r="2.2" fill="#fb7185" opacity="0.85"/>
+
+  <!-- Berlin Wall concrete panels -->
+  <rect x="24" y="294" width="312" height="122" fill="url(#wallConcrete)" stroke="#475569" stroke-width="1"/>
+  <!-- Concrete cylindrical top coping -->
+  <rect x="20" y="286" width="320" height="14" rx="7" fill="#475569" stroke="#64748b" stroke-width="0.9"/>
+
+  <!-- Panel seams -->
+  <line x1="102" y1="300" x2="102" y2="416" stroke="#0f172a" stroke-width="2"/>
+  <line x1="180" y1="300" x2="180" y2="416" stroke="#0f172a" stroke-width="2"/>
+  <line x1="258" y1="300" x2="258" y2="416" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Jagged cyan &amp; rose crack breaking through the center panel -->
+  <polyline points="180,294 170,320 190,344 166,374 186,396 174,416" fill="none" stroke="#5ad8ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="180,294 170,320 190,344 166,374 186,396 174,416" fill="none" stroke="#e0f2fe" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Graffiti accents on the West side -->
+  <path d="M 46 346 Q 68 326 88 348" fill="none" stroke="#fb7185" stroke-width="2.5" opacity="0.75"/>
+  <path d="M 272 356 Q 294 334 316 352" fill="none" stroke="#fde68a" stroke-width="2.2" opacity="0.7"/>
+  <circle cx="136" cy="364" r="10" fill="none" stroke="#5ad8ff" stroke-width="1.5" opacity="0.55"/>
+
+  <!-- Resonant cyan soundwave rings above the Wall -->
+  <circle cx="180" cy="272" r="22" fill="none" stroke="#5ad8ff" stroke-width="1.2" opacity="0.65"/>
+  <circle cx="180" cy="272" r="38" fill="none" stroke="#5ad8ff" stroke-width="0.9" opacity="0.35"/>
+  <circle cx="180" cy="272" r="56" fill="none" stroke="#fb7185" stroke-width="0.7" opacity="0.22"/>
+
+  <!-- Calypso silhouette perched on the Wall coping -->
+  <polygon points="180,248 172,272 188,272" fill="#05070d" stroke="#5ad8ff" stroke-width="0.9"/>
+  <circle cx="180" cy="242" r="5" fill="#05070d" stroke="#5ad8ff" stroke-width="0.9"/>
+  <!-- Trench coat flare -->
+  <polygon points="172,272 166,288 194,288 188,272" fill="#05070d" stroke="#fb7185" stroke-width="0.8"/>
+
+  <!-- Champagne sparks &amp; hammer/confetti flecks below -->
+  <circle cx="142" cy="428" r="2" fill="#fde68a" opacity="0.85"/>
+  <circle cx="218" cy="432" r="2.2" fill="#5ad8ff" opacity="0.85"/>
+  <circle cx="164" cy="442" r="1.6" fill="#fb7185" opacity="0.8"/>
+  <circle cx="198" cy="424" r="1.8" fill="#fde68a" opacity="0.75"/>
+
+  <!-- Header -->
+  <text x="180" y="62" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#5ad8ff">CALYPSO</text>
+  <line x1="120" y1="78" x2="240" y2="78" stroke="#5ad8ff" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#f8fafc">Midnight</text>
+  <text x="180" y="164" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#5ad8ff">Wall</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#5ad8ff" stroke-width="0.8" opacity="0.4"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">1989 · BERLIN</text>
+</svg>

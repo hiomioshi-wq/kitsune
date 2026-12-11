@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05040d"/>
+      <stop offset="0.55" stop-color="#140c24"/>
+      <stop offset="1" stop-color="#060710"/>
+    </linearGradient>
+    <radialGradient id="projectorBeam" cx="0.5" cy="0.56" r="0.48">
+      <stop offset="0" stop-color="#5ad8ff" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#fb7185" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#05040d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screenGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#sky)"/>
+  <rect width="360" height="520" fill="url(#projectorBeam)"/>
+
+  <!-- Margin stars -->
+  <circle cx="52" cy="215" r="1.4" fill="#fde68a" opacity="0.55"/>
+  <circle cx="308" cy="220" r="1.5" fill="#5ad8ff" opacity="0.6"/>
+  <circle cx="90" cy="242" r="1.1" fill="#fb7185" opacity="0.5"/>
+  <circle cx="272" cy="202" r="1.2" fill="#fde68a" opacity="0.45"/>
+
+  <!-- Projector beam cone from bottom-right booth to screen -->
+  <polygon points="82,250 278,250 245,356 115,356" fill="#5ad8ff" opacity="0.09"/>
+
+  <!-- Drive-in storm-cloud screen frame -->
+  <rect x="74" y="232" width="212" height="114" rx="4" fill="url(#screenGlow)" stroke="#5ad8ff" stroke-width="1.5" opacity="0.95"/>
+  <rect x="82" y="240" width="196" height="98" rx="2" fill="#090d1a" stroke="#fb7185" stroke-width="0.9" opacity="0.85"/>
+  <!-- Support legs -->
+  <line x1="108" y1="346" x2="108" y2="388" stroke="#475569" stroke-width="4"/>
+  <line x1="252" y1="346" x2="252" y2="388" stroke="#475569" stroke-width="4"/>
+
+  <!-- Storm cloud & film strip motif inside screen -->
+  <path d="M 110 296 Q 124 274 150 280 Q 168 260 198 272 Q 224 266 238 286 Q 252 292 246 308 L 112 308 Z" fill="#1e1b38" stroke="#5ad8ff" stroke-width="1.1" opacity="0.85"/>
+  <path d="M 176 286 L 166 304 L 180 304 L 170 322" fill="none" stroke="#fde68a" stroke-width="1.8" opacity="0.9"/>
+
+  <!-- Film reel silhouettes flanking screen -->
+  <circle cx="48" cy="306" r="18" fill="#0b0916" stroke="#fb7185" stroke-width="1.3" opacity="0.85"/>
+  <circle cx="48" cy="306" r="5" fill="#fb7185" opacity="0.7"/>
+  <circle cx="312" cy="306" r="18" fill="#0b0916" stroke="#5ad8ff" stroke-width="1.3" opacity="0.85"/>
+  <circle cx="312" cy="306" r="5" fill="#5ad8ff" opacity="0.7"/>
+
+  <!-- Drive-in lot & Country Squire silhouette -->
+  <path d="M 20 388 L 340 388 L 352 455 L 8 455 Z" fill="#090a14" stroke="#283149" stroke-width="0.8"/>
+  <!-- Station wagon headlights -->
+  <ellipse cx="145" cy="422" rx="12" ry="5.5" fill="#fef08a" opacity="0.85"/>
+  <ellipse cx="215" cy="422" rx="12" ry="5.5" fill="#fef08a" opacity="0.85"/>
+  <path d="M 134 418 L 142 404 L 218 404 L 226 418 Z" fill="#1a1829" stroke="#94a3b8" stroke-width="1"/>
+  <!-- Drive-in speaker pole -->
+  <line x1="94" y1="382" x2="94" y2="424" stroke="#64748b" stroke-width="2"/>
+  <rect x="86" y="376" width="16" height="10" rx="2" fill="#1e293b" stroke="#fb7185" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="180" y="64" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#fb7185">CALYPSO</text>
+  <line x1="120" y1="80" x2="240" y2="80" stroke="#fb7185" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#f8fafc">Midnight</text>
+  <text x="180" y="168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#fde68a">Matinee</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#fb7185" stroke-width="0.8" opacity="0.4"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">ENCORE TOUR · PART 5</text>
+</svg>

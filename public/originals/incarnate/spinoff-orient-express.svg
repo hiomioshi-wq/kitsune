@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050811"/>
+      <stop offset="0.55" stop-color="#0d1829"/>
+      <stop offset="1" stop-color="#070a12"/>
+    </linearGradient>
+    <radialGradient id="trainGlow" cx="0.5" cy="0.62" r="0.46">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#d97706"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#nightSky)"/>
+  <rect width="360" height="520" fill="url(#trainGlow)"/>
+
+  <!-- Balkan snowdrift & mountain silhouettes -->
+  <polygon points="0,350 64,272 132,328 210,254 294,322 360,278 360,440 0,440" fill="#09111e" opacity="0.9"/>
+  <path d="M 0 398 Q 90 374 180 392 T 360 382 L 360 455 L 0 455 Z" fill="#111c2d"/>
+
+  <!-- Falling snow specks -->
+  <circle cx="48" cy="214" r="1.4" fill="#e2e8f0" opacity="0.65"/>
+  <circle cx="96" cy="248" r="1.1" fill="#bae6fd" opacity="0.55"/>
+  <circle cx="142" cy="204" r="1.6" fill="#f8fafc" opacity="0.7"/>
+  <circle cx="232" cy="222" r="1.2" fill="#e2e8f0" opacity="0.6"/>
+  <circle cx="288" cy="208" r="1.5" fill="#bae6fd" opacity="0.7"/>
+  <circle cx="316" cy="256" r="1.1" fill="#f8fafc" opacity="0.5"/>
+  <circle cx="66" cy="312" r="1.2" fill="#e2e8f0" opacity="0.45"/>
+  <circle cx="298" cy="316" r="1.4" fill="#bae6fd" opacity="0.5"/>
+
+  <!-- Orient Express Locomotive & Car 4 silhouette -->
+  <g transform="translate(38,296)">
+    <!-- Steam plume -->
+    <ellipse cx="42" cy="-16" rx="22" ry="9" fill="#38bdf8" opacity="0.12"/>
+    <ellipse cx="74" cy="-26" rx="34" ry="11" fill="#e2e8f0" opacity="0.09"/>
+    <ellipse cx="118" cy="-34" rx="44" ry="12" fill="#94a3b8" opacity="0.07"/>
+
+    <!-- Engine body -->
+    <rect x="20" y="16" width="84" height="36" rx="3" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+    <rect x="14" y="22" width="10" height="26" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
+    <rect x="34" y="2" width="12" height="16" rx="1" fill="#1e293b" stroke="#64748b" stroke-width="0.8"/>
+    <!-- Headlamp -->
+    <circle cx="14" cy="32" r="4" fill="#fde68a"/>
+    <polygon points="10,32 -28,16 -28,48" fill="#fde68a" opacity="0.14"/>
+
+    <!-- Car 4 Dining Car -->
+    <rect x="110" y="12" width="174" height="40" rx="2" fill="#161f33" stroke="url(#brass)" stroke-width="1.2"/>
+    <line x1="110" y1="20" x2="284" y2="20" stroke="#d97706" stroke-width="0.8" opacity="0.7"/>
+    <!-- Glowing mahogany windows -->
+    <rect x="122" y="24" width="22" height="14" rx="1" fill="#fbbf24" opacity="0.82"/>
+    <rect x="152" y="24" width="22" height="14" rx="1" fill="#f59e0b" opacity="0.75"/>
+    <rect x="182" y="24" width="22" height="14" rx="1" fill="#38bdf8" opacity="0.78"/>
+    <rect x="212" y="24" width="22" height="14" rx="1" fill="#fbbf24" opacity="0.8"/>
+    <rect x="242" y="24" width="22" height="14" rx="1" fill="#f59e0b" opacity="0.72"/>
+
+    <!-- Wheels -->
+    <circle cx="34" cy="56" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+    <circle cx="56" cy="56" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+    <circle cx="78" cy="56" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+    <circle cx="132" cy="56" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.1"/>
+    <circle cx="152" cy="56" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.1"/>
+    <circle cx="242" cy="56" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.1"/>
+    <circle cx="262" cy="56" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.1"/>
+  </g>
+
+  <!-- Snow-buried rail track -->
+  <line x1="18" y1="360" x2="342" y2="360" stroke="#475569" stroke-width="1.6"/>
+  <path d="M 10 364 Q 88 352 164 366 T 348 358 L 360 390 L 0 390 Z" fill="#cbd5e1" opacity="0.18"/>
+
+  <!-- Art Deco magnifying glass & cyan aura motif -->
+  <g transform="translate(180,408)">
+    <circle cx="0" cy="0" r="18" fill="#081224" stroke="#38bdf8" stroke-width="1.3" opacity="0.9"/>
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#fde68a" stroke-width="0.7" opacity="0.65"/>
+    <line x1="13" y1="13" x2="27" y2="27" stroke="url(#brass)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Header -->
+  <text x="180" y="64" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#38bdf8">CALYPSO</text>
+  <line x1="120" y1="80" x2="240" y2="80" stroke="#38bdf8" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#f8fafc">Night</text>
+  <text x="180" y="168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#fde68a">Train</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#38bdf8" stroke-width="0.8" opacity="0.4"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">1934 · ISTANBUL</text>
+</svg>

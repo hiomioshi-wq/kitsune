@@ -13,7 +13,7 @@ const PAGES = [
   ["Ebooks (Project Gutenberg)", "books", "book"], ["Scanned books (Internet Archive)", "books/scans", "book"], ["Audiobooks (LibriVox)", "books/audio", "headphones"],
   ["Originals & free: Release calendar", "books/free", "clock"], ["Library tools: Release radar", "tools/radar", "clock"],
   ["Link & import", "link", "link"], ["Up next", "library/queue", "clock"], ["Notebook: highlights & notes", "notebook", "highlight"],
-  ["Stats & achievements", "stats", "chart"], ["Den: your nine-tailed fox", "den", "tails"], ["WebSim Celebration: history, simulator & rewards", "websim", "spark"], ["WebSim Plaza (Kitsune World)", "world/websim", "atlas"], ["Atlas: your library as a star map", "atlas", "atlas"], ["App Store: browse & install extensions", "store", "store"], ["App Store: submit an extension", "store/submit", "plus"], ["Settings", "settings", "gear"], ["Embed & Iframe generator", "embed", "browser"], ["Backup & restore", "settings/data", "download"],
+  ["Stats & achievements", "stats", "chart"], ["Clubs & Club Wars", "clubs", "fire"], ["Club Wars: battle rival clubs", "clubs/war", "fire"], ["Den: your nine-tailed fox", "den", "tails"], ["WebSim Celebration: history, simulator & rewards", "websim", "spark"], ["WebSim Plaza (Kitsune World)", "world/websim", "atlas"], ["Atlas: your library as a star map", "atlas", "atlas"], ["App Store: browse & install extensions", "store", "store"], ["App Store: submit an extension", "store/submit", "plus"], ["Settings", "settings", "gear"], ["Embed & Iframe generator", "embed", "browser"], ["Backup & restore", "settings/data", "download"],
 ];
 
 const ACTIONS = [

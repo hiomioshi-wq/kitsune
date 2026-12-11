@@ -65,14 +65,16 @@ export async function render(view) {
 
   const draw = async () => {
     await syncReadingRewards({ silent: true });
-    const [st, balances, currentFurId, bounties, milestones, wager] = await Promise.all([
+    const [st, balances, currentFurId, bounties, milestones, wager, clubSt] = await Promise.all([
       loadCurrency(),
       crossBalances(),
       kvGet("denFur", "amber"),
       bountiesStatus(),
       milestonesStatus(),
       wagerStatus(),
+      import("../clubs-data.js").then((m) => m.loadClubsState()).catch(() => null),
     ]);
+    const myClub = clubSt?.clubs?.find((c) => c.id === clubSt.myClubId) || null;
     const claimedToday = st.lastDailyClaim === today();
     const boostActive = st.boostDay === today();
     const activeTitle = SHOP_TITLES.find((t) => t.id === st.equippedTitle);
@@ -173,6 +175,14 @@ export async function render(view) {
                 <p class="hint"><a href="#xmas">Winterfest</a> currency</p>
               </div>
               <strong class="mono treasury-realm-val">${fmt(balances.bells)}</strong>
+            </article>
+            <article class="panel treasury-realm">
+              <span class="treasury-realm-icon" aria-hidden="true">${myClub ? esc(myClub.emblem) : "⚔️"}</span>
+              <div>
+                <strong>${myClub ? `[${esc(myClub.tag)}] Treasury` : "Club Treasury"}</strong>
+                <p class="hint"><a href="#clubs">${myClub ? esc(myClub.name) : "Join a Club"}</a></p>
+              </div>
+              <strong class="mono treasury-realm-val">${myClub ? fmt(myClub.treasury || 0) : "—"}</strong>
             </article>
           </div>
         </section>

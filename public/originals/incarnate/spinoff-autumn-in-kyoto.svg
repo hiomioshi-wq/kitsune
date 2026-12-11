@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a070b"/>
+      <stop offset="50%" stop-color="#1a0d12"/>
+      <stop offset="100%" stop-color="#07080e"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="0.5" cy="0.45" r="0.46">
+      <stop offset="0%" stop-color="#ff7b3b" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#5ad8ff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="torii" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9483b"/>
+      <stop offset="100%" stop-color="#7a1f1b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <circle cx="180" cy="245" r="175" fill="url(#lanternGlow)"/>
+
+  <!-- Subtle misty moon / halo -->
+  <circle cx="180" cy="215" r="95" fill="none" stroke="#5ad8ff" stroke-width="0.9" opacity="0.28"/>
+  <circle cx="180" cy="215" r="82" fill="none" stroke="#ff9d5c" stroke-width="0.6" opacity="0.25" stroke-dasharray="3 6"/>
+
+  <!-- Torii Gate Silhouette -->
+  <g fill="url(#torii)" opacity="0.92">
+    <!-- Top curved kasagi beam -->
+    <path d="M 68 148 Q 180 162 292 148 L 286 160 Q 180 172 74 160 Z"/>
+    <!-- Second nuki beam -->
+    <rect x="92" y="178" width="176" height="9" rx="2"/>
+    <!-- Left & Right pillars -->
+    <rect x="112" y="156" width="14" height="170" rx="2"/>
+    <rect x="234" y="156" width="14" height="170" rx="2"/>
+    <!-- Center strut -->
+    <rect x="174" y="162" width="12" height="20"/>
+    <!-- Pillar bases -->
+    <rect x="108" y="318" width="22" height="12" rx="2" fill="#2b262e"/>
+    <rect x="230" y="318" width="22" height="12" rx="2" fill="#2b262e"/>
+  </g>
+
+  <!-- Glowing Cyan Ring / Lantern Spirit Center -->
+  <circle cx="180" cy="244" r="34" fill="#08070d" stroke="#5ad8ff" stroke-width="2.2" opacity="0.9"/>
+  <circle cx="180" cy="244" r="22" fill="none" stroke="#5ad8ff" stroke-width="1" opacity="0.5"/>
+  <!-- Stylized Fox Eyes (Amber & Cyan) -->
+  <path d="M 164 242 Q 170 237 175 244 Q 169 247 164 242 Z" fill="#ffb347"/>
+  <path d="M 196 242 Q 190 237 185 244 Q 191 247 196 242 Z" fill="#ffb347"/>
+
+  <!-- Falling Autumn Maple Leaves -->
+  <g fill="#d9483b" opacity="0.85">
+    <path d="M 88 210 L 93 203 L 96 209 L 103 207 L 97 213 L 100 219 L 93 216 L 87 220 L 90 214 L 84 211 Z"/>
+    <path d="M 268 195 L 272 189 L 275 194 L 281 192 L 276 198 L 279 203 L 272 200 L 267 204 L 270 198 L 265 196 Z"/>
+    <path d="M 145 302 L 149 297 L 151 301 L 156 300 L 152 305 L 154 309 L 149 307 L 144 310 L 147 305 L 142 303 Z" fill="#ff7b3b"/>
+    <path d="M 218 286 L 222 281 L 224 285 L 229 284 L 225 289 L 227 293 L 222 291 L 217 294 L 220 289 L 215 287 Z" fill="#ff7b3b"/>
+  </g>
+
+  <!-- Stone steps -->
+  <rect x="86" y="330" width="188" height="6" rx="2" fill="#231f29"/>
+  <rect x="74" y="340" width="212" height="7" rx="2" fill="#1a1720"/>
+
+  <!-- Header -->
+  <text x="180" y="54" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="13" font-weight="700" fill="#5ad8ff" letter-spacing="8">CALYPSO</text>
+  <line x1="115" y1="66" x2="245" y2="66" stroke="#d9483b" stroke-width="0.9" opacity="0.65"/>
+
+  <!-- Title -->
+  <text x="180" y="405" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#f7eedc" letter-spacing="0.5">Autumn in Kyoto</text>
+  <text x="180" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" fill="#e09f7d" opacity="0.9">Under the Cedar Torii</text>
+
+  <!-- Footer Label -->
+  <line x1="95" y1="464" x2="265" y2="464" stroke="#5ad8ff" stroke-width="0.6" opacity="0.4"/>
+  <text x="180" y="486" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="600" fill="#ff9d5c" letter-spacing="4">1994 · KYOTO</text>
+</svg>

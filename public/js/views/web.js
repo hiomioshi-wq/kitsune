@@ -158,10 +158,10 @@ async function siteSearchUrl(siteHost, q) {
 // ---------- the view ----------
 export async function render(view, _n, params = []) {
   setCrumbs([["Browser", "web"]]);
-  if (!settings.incognito) await WCache.restore();
+  if (!settings.incognito) await Promise.race([WCache.restore().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
   B.view = view;
   if (!B.tabs.length) {
-    const saved = (await kvGet("webTabs", null)) || null;
+    const saved = (await Promise.race([kvGet("webTabs", null).catch(() => null), new Promise((r) => setTimeout(() => r(null), 300))])) || null;
     B.tabs = saved?.tabs?.length ? saved.tabs.map((t) => Object.assign(newTab(t.url), { pinned: !!t.pinned, color: t.color || "", custom: t.custom || "" })) : [newTab(null)];
     B.active = Math.min(saved?.active || 0, B.tabs.length - 1);
   }
@@ -169,7 +169,7 @@ export async function render(view, _n, params = []) {
   view.innerHTML = `
     <div class="kb" id="kb">
       <div class="kb-tabs" id="kb-tabs" role="tablist" aria-label="Tabs"></div>
-      <div class="kb-bar">
+      <div class="kb-bar" role="toolbar" focusgroup="toolbar wrap" aria-label="Browser navigation and tools">
         <button class="icon-btn" type="button" data-b="back" aria-label="Back" title="Back (Alt ←)">${icon("back")}</button>
         <button class="icon-btn" type="button" data-b="fwd" aria-label="Forward" title="Forward (Alt →)">${icon("next")}</button>
         <button class="icon-btn" type="button" data-b="reload" aria-label="Reload" title="Reload">${svgReload}</button>
@@ -668,25 +668,37 @@ async function importFile(url, name, retried = false) {
 
 // ---------- start page ----------
 async function startPage() {
-  const [hist, marks, engines] = await Promise.all([store.history(), store.marks(), store.engines()]);
+  const wt = (p, fb) => Promise.race([Promise.resolve(p).catch(() => fb), new Promise((r) => setTimeout(() => r(fb), 350))]);
+  const [hist, marks, engines] = await Promise.all([wt(store.history(), []), wt(store.marks(), []), wt(store.engines(), {})]);
   const eng = defaultEngine(), learned = Object.values(engines || {}).sort((a, b) => b.learned - a.learned);
-  const dial0 = (await (await import("../webplus5.js")).customDial()) || DIAL;
+  const dial0 = (await wt(import("../webplus5.js").then((m) => m.customDial()), null)) || DIAL;
   const dial = isKids() ? dial0.filter(([, u]) => KIDS_HOSTS.test(host(u))) : DIAL;
   const body = mainBody();
-  body.innerHTML = `<div class="kb-start">
-    <div class="kb-hero"><span class="kb-fox" aria-hidden="true"><svg><use href="#fox"/></svg></span><h2>Where to?</h2>
-      <form class="kb-big" id="kb-big"><input id="kb-bigq" type="search" placeholder="Search the web, or try “dickens @standardebooks.org”" aria-label="Search" autofocus><button class="btn btn-accent" type="submit">${icon("search")}Search</button></form>
-      <div class="kb-engines" role="radiogroup" aria-label="Search with">${Object.entries(ENGINES).map(([k, e]) => `<button type="button" role="radio" data-engine="${k}" aria-checked="${k === eng}" title="${esc(e.blurb)}">${esc(e.name)}</button>`).join("")}</div></div>
+  body.innerHTML = `<div class="kb-start"><div class="kb-start-in">
+    <div class="kb-start-hero"><div style="display:flex;align-items:center;gap:12px"><span class="kb-fox" aria-hidden="true" style="margin:0"><svg><use href="#fox"/></svg></span><div><h2>Where to?</h2><p class="muted" style="margin:2px 0 0;font-size:13.5px">Private, script-free reading browser with Reader Mode, Split View &amp; @site search.</p></div></div>
+      <form class="kb-start-search" id="kb-big"><input id="kb-bigq" type="search" placeholder="Search the web, enter a URL, or try “dickens @standardebooks.org”" aria-label="Search" autofocus><button class="btn btn-accent" type="submit">${icon("search")}Search</button></form>
+      <div class="kb-engine-pills" role="radiogroup" aria-label="Search with">${Object.entries(ENGINES).map(([k, e]) => `<button type="button" class="kb-eng-pill" role="radio" data-engine="${k}" aria-checked="${k === eng}" aria-pressed="${k === eng}" title="${esc(e.blurb)}">${esc(e.name)}</button>`).join("")}</div></div>
+    <div class="kb-powers" aria-label="Browser superpowers">
+      <button type="button" class="kb-power" data-b="split"><span class="kb-power-ico">${svgSplit}</span><span><strong>Split View</strong><small>Read two pages side-by-side (Alt+S)</small></span></button>
+      <button type="button" class="kb-power" data-power="reader-tip"><span class="kb-power-ico">${icon("book")}</span><span><strong>1-Click Reader Mode</strong><small>Strip clutter &amp; highlight any article</small></span></button>
+      <button type="button" class="kb-power" data-power="site-focus"><span class="kb-power-ico">${icon("search")}</span><span><strong>Search @site</strong><small>Type “words @wikipedia.org” anytime</small></span></button>
+      <button type="button" class="kb-power" data-b="alltabs"><span class="kb-power-ico">${icon("grid")}</span><span><strong>Tab Search</strong><small>Jump across open tabs (⌘⇧A)</small></span></button>
+    </div>
     ${CLOSED.length && !settings.incognito ? `<section><h3>Recently closed</h3><div class="kb-closed-strip">${CLOSED.slice(0, 6).map((c, i) => `<button type="button" class="kb-closed-chip" data-reopen="${i}" title="${esc(c.url)}"><span>${esc(c.title || host(c.url))}</span></button>`).join("")}</div></section>` : ""}
     <section><h3>Places to read <button class="link-btn" type="button" data-b="editdial">Edit</button></h3><div class="kb-dial">${dial.map(([n, u, h]) => `<button type="button" class="kb-tile" data-go="${esc(u)}" style="--h:${h}"><span><img src="${esc(favicon(u))}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${esc(n[0])}'}))"></span><strong>${esc(n)}</strong></button>`).join("")}</div></section>
-    <section><h3>Search any site</h3><p class="hint">Type <kbd>words @site.com</kbd> in the address bar. Kitsune looks for the site's OpenSearch description (the open standard sites publish so browsers can search them), then its own search box, and remembers it. If a site has neither, it searches the web for that site only.</p>
+    <section><h3>Search any site</h3><p class="hint">Type <kbd>words @site.com</kbd> in the address bar. Kitsune looks for the site's OpenSearch description, then its own search box, and remembers it.</p>
       <form class="kb-site-form" id="kb-sitef"><input class="field" id="kb-site-h" placeholder="site.com" aria-label="Site" required><input class="field" id="kb-site-q" placeholder="What to look for" aria-label="Words" required><button class="btn" type="submit">${icon("search")}Search that site</button></form>
       ${learned.length ? `<div class="kb-learned">${learned.map((e) => `<button type="button" class="kb-eng" data-engine-host="${esc(e.host)}" title="${esc(e.kind)} · ${esc(e.template)}"><img src="${esc(e.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span><strong>${esc(e.name)}</strong><small>type <kbd>${esc(e.keyword)} …</kbd></small></span><i class="kb-forget" data-forget="${esc(e.host)}" role="button" aria-label="Forget ${esc(e.name)}" title="Forget">×</i></button>`).join("")}</div>` : ""}</section>
     <section id="kb-following" hidden></section>
     <section id="kb-laters" hidden></section>
     ${(marks || []).length ? `<section><h3>Bookmarks</h3>${marks.length > 6 ? `<div class="kb-filter-row"><input class="field" id="kb-bm-filter" type="search" placeholder="Filter bookmarks…"></div>` : ""}<div class="kb-links" id="kb-bm-list">${marks.map((m) => `<button type="button" data-go="${esc(m.url)}"><img src="${esc(favicon(m.url))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>${esc(m.title)}</span><small>${esc(host(m.url))}</small></button>`).join("")}</div></section>` : ""}
     ${(hist || []).length ? `<section><h3>Recently visited <button class="link-btn" type="button" data-b="clearhist">Clear</button></h3><div class="kb-links">${hist.slice(0, 12).map((m) => `<button type="button" data-go="${esc(m.url)}"><img src="${esc(favicon(m.url))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>${esc(m.title)}</span><small>${esc(host(m.url))}</small></button>`).join("")}</div></section>` : ""}
-    <p class="hint kb-note">Kitsune's browser shows pages without their scripts, so it's fast, private and quiet, but sign-ins, shops and apps won't work here. Open those in your usual browser.</p></div>`;
+    <p class="hint kb-note">Kitsune's browser shows pages without their scripts, so it's fast, private and quiet. Switch to Live mode anytime for interactive web apps.</p></div></div>`;
+  body.querySelectorAll("[data-power]").forEach((btn) => btn.addEventListener("click", () => {
+    const p = btn.dataset.power;
+    if (p === "site-focus") { $("#kb-site-h", body)?.focus(); }
+    if (p === "reader-tip") { go("https://en.wikipedia.org/wiki/Kitsune"); }
+  }));
   $("#kb-big", B.view).onsubmit = (e) => { e.preventDefault(); const q = $("#kb-bigq", B.view).value.trim(); if (q) go(q); };
   $("#kb-bm-filter", body)?.addEventListener("input", (e) => {
     const q = e.target.value.trim().toLowerCase();

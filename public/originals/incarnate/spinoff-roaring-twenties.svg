@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="baySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050814"/>
+      <stop offset="0.55" stop-color="#0d1b2a"/>
+      <stop offset="1" stop-color="#040710"/>
+    </linearGradient>
+    <radialGradient id="greenBeacon" cx="0.78" cy="0.62" r="0.38">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanAura" cx="0.35" cy="0.66" r="0.45">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#0284c7" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#baySky)"/>
+  <rect width="360" height="520" fill="url(#greenBeacon)"/>
+  <rect width="360" height="520" fill="url(#cyanAura)"/>
+
+  <!-- Art Deco geometric frame -->
+  <rect x="18" y="18" width="324" height="484" fill="none" stroke="#d4af37" stroke-width="0.9" opacity="0.4"/>
+  <rect x="24" y="24" width="312" height="472" fill="none" stroke="#38bdf8" stroke-width="0.6" opacity="0.25"/>
+
+  <!-- Distant green dock light across the bay -->
+  <circle cx="282" cy="316" r="5" fill="#34d399"/>
+  <circle cx="282" cy="316" r="14" fill="#34d399" opacity="0.32"/>
+  <circle cx="282" cy="316" r="28" fill="#10b981" opacity="0.14"/>
+  <!-- Green reflection on water -->
+  <line x1="282" y1="330" x2="282" y2="412" stroke="#34d399" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+  <line x1="276" y1="342" x2="288" y2="342" stroke="#34d399" stroke-width="1" opacity="0.45"/>
+  <line x1="272" y1="364" x2="292" y2="364" stroke="#34d399" stroke-width="0.9" opacity="0.35"/>
+
+  <!-- Horizon & bay water -->
+  <line x1="24" y1="324" x2="336" y2="324" stroke="#1e293b" stroke-width="1.2"/>
+  <path d="M 24 324 L 336 324 L 336 440 L 24 440 Z" fill="#07111e" opacity="0.72"/>
+
+  <!-- Wooden dock & silhouetted mansion balustrade on left -->
+  <polygon points="24,356 175,356 195,430 24,430" fill="#090d16" stroke="#334155" stroke-width="1"/>
+  <line x1="50" y1="356" x2="50" y2="430" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="100" y1="356" x2="100" y2="430" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="150" y1="356" x2="150" y2="430" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Champagne coupe + cyan smoke/song swirl -->
+  <g transform="translate(120,255)">
+    <path d="M -26 0 L 26 0 C 24 22 10 30 0 32 C -10 30 -24 22 -26 0 Z" fill="#0f172a" stroke="#d4af37" stroke-width="1.4"/>
+    <line x1="0" y1="32" x2="0" y2="76" stroke="#d4af37" stroke-width="1.6"/>
+    <ellipse cx="0" cy="76" rx="18" ry="4" fill="none" stroke="#d4af37" stroke-width="1.4"/>
+    <!-- Glowing cyan liquid & rising song -->
+    <path d="M -20 8 L 20 8 C 18 22 8 28 0 29 C -8 28 -18 22 -20 8 Z" fill="#38bdf8" opacity="0.55"/>
+    <path d="M -6 2 C -18 -20 14 -34 2 -54" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.75"/>
+    <path d="M 8 4 C 22 -16 -10 -30 6 -48" fill="none" stroke="#7dd3fc" stroke-width="1" opacity="0.55"/>
+  </g>
+
+  <!-- Floating cyan eyes in the dark -->
+  <g opacity="0.85">
+    <ellipse cx="212" cy="240" rx="5" ry="2.2" fill="#38bdf8"/>
+    <ellipse cx="228" cy="240" rx="5" ry="2.2" fill="#38bdf8"/>
+    <ellipse cx="246" cy="264" rx="4.5" ry="2" fill="#38bdf8" opacity="0.65"/>
+    <ellipse cx="260" cy="264" rx="4.5" ry="2" fill="#38bdf8" opacity="0.65"/>
+  </g>
+
+  <!-- Header -->
+  <text x="180" y="64" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#38bdf8">CALYPSO</text>
+  <line x1="120" y1="80" x2="240" y2="80" stroke="#d4af37" stroke-width="0.8" opacity="0.55"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#f8fafc">Gatsby's</text>
+  <text x="180" y="168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#34d399">Lawn</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#d4af37" stroke-width="0.8" opacity="0.45"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">1922 · MONTAUK</text>
+</svg>

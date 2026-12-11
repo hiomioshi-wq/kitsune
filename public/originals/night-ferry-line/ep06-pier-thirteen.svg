@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="skyGrad6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050910"/>
+      <stop offset="48%" stop-color="#0e1722"/>
+      <stop offset="100%" stop-color="#17232e"/>
+    </linearGradient>
+    <linearGradient id="basinWater6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1c26"/>
+      <stop offset="42%" stop-color="#061018"/>
+      <stop offset="100%" stop-color="#02060a"/>
+    </linearGradient>
+    <radialGradient id="boothGlow6" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffdf94" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e39c44" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#8a551c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassGrad6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edd192"/>
+      <stop offset="50%" stop-color="#be8e44"/>
+      <stop offset="100%" stop-color="#764f1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark ironworks interior & night sky -->
+  <rect width="360" height="520" fill="url(#skyGrad6)"/>
+
+  <!-- Iron roof trusses & brick archway framing the dry-dock -->
+  <g stroke="#1d2b38" stroke-width="1.2" fill="none" opacity="0.75">
+    <path d="M18 192 L180 148 L342 192"/>
+    <line x1="18" y1="192" x2="342" y2="192"/>
+    <line x1="98" y1="170" x2="98" y2="192"/>
+    <line x1="180" y1="148" x2="180" y2="192"/>
+    <line x1="262" y1="170" x2="262" y2="192"/>
+  </g>
+
+  <!-- Brick archway walls (left & right) -->
+  <path d="M0 185 L44 185 L44 318 L0 318 Z" fill="#091119" stroke="#263847" stroke-width="0.9"/>
+  <path d="M316 185 L360 185 L360 318 L316 318 Z" fill="#091119" stroke="#263847" stroke-width="0.9"/>
+  <!-- Arch curve -->
+  <path d="M44 260 Q180 170 316 260" fill="none" stroke="#2b4052" stroke-width="2" opacity="0.6"/>
+
+  <!-- Flooded granite dry-dock basin water -->
+  <rect x="0" y="314" width="360" height="206" fill="url(#basinWater6)"/>
+  <line x1="0" y1="314" x2="360" y2="314" stroke="#315269" stroke-width="0.9" opacity="0.6"/>
+
+  <!-- Stepped granite dry-dock walls underwater -->
+  <g fill="#07121b" stroke="#1e3647" stroke-width="0.8" opacity="0.9">
+    <polygon points="18,314 58,314 58,342 78,342 78,370 98,370 98,396 18,396"/>
+    <polygon points="342,314 302,314 302,342 282,342 282,370 262,370 262,396 342,396"/>
+  </g>
+
+  <!-- Octagonal flake-green 1904 Shipwright's Time-Office (left on Pier 13) -->
+  <g transform="translate(46, 250)">
+    <rect x="0" y="16" width="44" height="48" fill="#102523" stroke="#3a635d" stroke-width="0.9"/>
+    <polygon points="-4,16 22,2 48,16" fill="#0b1a18" stroke="#3a635d" stroke-width="0.9"/>
+    <rect x="20" y="-4" width="4" height="6" fill="#2c4a46"/>
+    <!-- Warm clove-scented lamp window -->
+    <circle cx="22" cy="34" r="18" fill="url(#boothGlow6)" opacity="0.7"/>
+    <rect x="13" y="25" width="18" height="18" rx="1" fill="#ffe199" stroke="#8a6229" stroke-width="1"/>
+    <line x1="22" y1="25" x2="22" y2="43" stroke="#63451b" stroke-width="0.8"/>
+    <line x1="13" y1="34" x2="31" y2="34" stroke="#63451b" stroke-width="0.8"/>
+  </g>
+
+  <!-- Pier Thirteen timber deck -->
+  <rect x="34" y="310" width="96" height="6" fill="#182733" stroke="#375166" stroke-width="0.8"/>
+
+  <!-- M.V. Halcyon floating inside the dry-dock (right-center) -->
+  <g transform="translate(148, 252)">
+    <rect x="52" y="10" width="11" height="24" rx="1" fill="#0b1722" stroke="#355066" stroke-width="0.8"/>
+    <rect x="52" y="15" width="11" height="3" fill="#c8974a" opacity="0.8"/>
+    <rect x="37" y="24" width="30" height="14" rx="1.5" fill="#0f1e2c" stroke="#3b586e" stroke-width="0.8"/>
+    <rect x="42" y="27" width="7" height="5" rx="0.5" fill="#ffd27d" opacity="0.9"/>
+    <rect x="52" y="27" width="7" height="5" rx="0.5" fill="#ffd27d" opacity="0.9"/>
+    <rect x="16" y="37" width="94" height="16" rx="2" fill="#0c1b28" stroke="#2f4b61" stroke-width="0.8"/>
+    <g fill="#f7c46c">
+      <rect x="24" y="41" width="9" height="6" rx="0.8" opacity="0.9"/>
+      <rect x="38" y="41" width="9" height="6" rx="0.8" opacity="0.95"/>
+      <rect x="52" y="41" width="9" height="6" rx="0.8" opacity="0.88"/>
+      <rect x="66" y="41" width="9" height="6" rx="0.8" opacity="0.95"/>
+      <rect x="80" y="41" width="9" height="6" rx="0.8" opacity="0.9"/>
+      <rect x="94" y="41" width="9" height="6" rx="0.8" opacity="0.82"/>
+    </g>
+    <path d="M6 53 L126 53 L118 65 L14 65 Z" fill="#060f17" stroke="#284256" stroke-width="1"/>
+    <line x1="10" y1="58" x2="122" y2="58" stroke="#c8974a" stroke-width="1" opacity="0.72"/>
+  </g>
+
+  <!-- Submerged 1904 Keel No. 1 resting on oak blocks below the hull -->
+  <g transform="translate(154, 344)" opacity="0.82">
+    <!-- Oak keel-blocks -->
+    <rect x="14" y="16" width="12" height="8" fill="#0e1e29" stroke="#2e4d63" stroke-width="0.8"/>
+    <rect x="46" y="16" width="12" height="8" fill="#0e1e29" stroke="#2e4d63" stroke-width="0.8"/>
+    <rect x="78" y="16" width="12" height="8" fill="#0e1e29" stroke="#2e4d63" stroke-width="0.8"/>
+    <!-- 1904 iron-and-oak keel spine with midships fish-plate fracture -->
+    <path d="M2 8 L112 8 L106 16 L8 16 Z" fill="#091722" stroke="#5c829c" stroke-width="1.1"/>
+    <rect x="48" y="6" width="14" height="12" fill="none" stroke="#c89c56" stroke-width="1" stroke-dasharray="2 1"/>
+    <!-- Faint underwater shimmer -->
+    <line x1="10" y1="12" x2="104" y2="12" stroke="#8bb4cf" stroke-width="0.6" opacity="0.5"/>
+  </g>
+
+  <!-- Bespoke 1904 Brass Keel-Plate & Crescent Emblem (lower center) -->
+  <g transform="translate(180, 418)">
+    <rect x="-58" y="-18" width="116" height="36" rx="4" fill="#08111a" stroke="url(#brassGrad6)" stroke-width="1.8"/>
+    <rect x="-53" y="-13" width="106" height="26" rx="2" fill="none" stroke="#8a6734" stroke-width="0.6" opacity="0.6"/>
+    <!-- Corner rivets -->
+    <circle cx="-48" cy="-8" r="1.6" fill="url(#brassGrad6)"/>
+    <circle cx="48" cy="-8" r="1.6" fill="url(#brassGrad6)"/>
+    <circle cx="-48" cy="8" r="1.6" fill="url(#brassGrad6)"/>
+    <circle cx="48" cy="8" r="1.6" fill="url(#brassGrad6)"/>
+    <!-- Stamped text & crescent notch -->
+    <text x="0" y="-2" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" letter-spacing="1.6" fill="#edd192">KEEL NO. 1</text>
+    <text x="0" y="9" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.8" fill="#a88a58">NOV · 1904</text>
+  </g>
+
+  <!-- Decorative brass frame border -->
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#c89c56" stroke-width="1" opacity="0.45"/>
+  <rect x="19" y="19" width="322" height="482" fill="none" stroke="#c89c56" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- Header -->
+  <text x="180" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="4.2" fill="#d8b473">THE NIGHT FERRY LINE</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#c89c56" stroke-width="0.7" opacity="0.55"/>
+
+  <!-- Episode Title -->
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="31" fill="#f5ead4" letter-spacing="0.8">Pier Thirteen</text>
+  <text x="180" y="140" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#9fbdb8" letter-spacing="0.6">Dry-Dock No. 1 · 1904</text>
+
+  <!-- Footer -->
+  <line x1="118" y1="464" x2="242" y2="464" stroke="#c89c56" stroke-width="0.7" opacity="0.5"/>
+  <text x="180" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4.5" fill="#d8b473">EPISODE SIX</text>
+</svg>

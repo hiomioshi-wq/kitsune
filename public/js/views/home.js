@@ -101,6 +101,69 @@ export async function render(view) {
       </div>
       </div>
 
+      <section class="kt-spotlight" aria-label="Kitsune flagships">
+        <article class="kt-spot-card" style="--spot-accent:#f0884a;--spot-grad:radial-gradient(ellipse 90% 75% at 95% 0%, rgb(240 136 74 / .22), transparent 68%)">
+          <div>
+            <div class="kt-spot-head">
+              <span class="kt-spot-kicker">${icon("highlight")}Smart Readers</span>
+              <span class="kt-spot-stat" id="spot-hl-stat">4-color highlights</span>
+            </div>
+            <h2 class="kt-spot-title" style="margin-top:10px">Read, Highlight &amp; Deep-Dive</h2>
+            <p class="kt-spot-desc">Select any passage to highlight in 4 colors, generate Quote Cards, trigger X-Ray &amp; Dictionary, or use Guided Panel View &amp; Page Text OCR in manga.</p>
+          </div>
+          <div class="kt-spot-pills">
+            <a class="kt-spot-pill" href="#notebook">Notebook &amp; Highlights</a>
+            <a class="kt-spot-pill" href="#books/free">Book Reader</a>
+            ${!kids ? `<a class="kt-spot-pill" href="#manga">Manga Reader</a>` : ""}
+          </div>
+          <div class="kt-spot-foot">
+            <span class="kt-spot-stat">${hero ? `Up next: ${esc(hero.title.slice(0, 26))}${hero.title.length > 26 ? "…" : ""}` : "EPUB · CBZ · PDF · TTS"}</span>
+            <button class="btn btn-sm btn-accent" type="button" id="spot-read-btn">${hero ? "Resume" : "Try Reader"} ${icon("next")}</button>
+          </div>
+        </article>
+
+        <article class="kt-spot-card" style="--spot-accent:#49b6ff;--spot-grad:radial-gradient(ellipse 90% 75% at 95% 0%, rgb(73 182 255 / .22), transparent 68%)">
+          <div>
+            <div class="kt-spot-head">
+              <span class="kt-spot-kicker">${icon("browser")}Kitsune Browser</span>
+              <span class="kt-spot-stat">Sealed Shadow</span>
+            </div>
+            <h2 class="kt-spot-title" style="margin-top:10px">Reading-First Web Browser</h2>
+            <p class="kt-spot-desc">Browse distraction-free with 1-click Reader Mode, side-by-side Split View, @site search, Privacy Shield, and instant Save-to-Library.</p>
+          </div>
+          <div class="kt-spot-pills">
+            <a class="kt-spot-pill" href="#web">New Tab &amp; Dial</a>
+            <a class="kt-spot-pill" href="#feeds">Feeds &amp; Alerts</a>
+            <a class="kt-spot-pill" href="#wiki">Wikis</a>
+          </div>
+          <div class="kt-spot-foot">
+            <span class="kt-spot-stat">Page · Reader · Live</span>
+            <a class="btn btn-sm btn-accent" href="#web">Open Browser ${icon("next")}</a>
+          </div>
+        </article>
+
+        <article class="kt-spot-card" style="--spot-accent:#a970ff;--spot-grad:radial-gradient(ellipse 90% 75% at 95% 0%, rgb(169 112 255 / .24), transparent 68%)">
+          <div>
+            <div class="kt-spot-head">
+              <span class="kt-spot-kicker">${icon("atlas")}Kitsune World</span>
+              <span class="kt-spot-stat" id="spot-world-stat">9 Lanterns</span>
+            </div>
+            <h2 class="kt-spot-title" style="margin-top:10px">Walkable Story Country</h2>
+            <p class="kt-spot-desc">Explore Foxhold, Saltwick &amp; 6+ realms, chat with NPCs, adopt pets, fish, race at the Derby, and relight the Nine Lanterns as you read.</p>
+          </div>
+          <div class="kt-spot-pills">
+            <a class="kt-spot-pill" href="#world">Enter World</a>
+            <a class="kt-spot-pill" href="#clubs" id="home-clubs-pill">Clubs &amp; Wars</a>
+            <a class="kt-spot-pill" href="#den">Your Den</a>
+            <a class="kt-spot-pill" href="#treasury">Treasury</a>
+          </div>
+          <div class="kt-spot-foot">
+            <span class="kt-spot-stat">Quests · Pets · Realms</span>
+            <a class="btn btn-sm btn-accent" href="#world">Play World ${icon("next")}</a>
+          </div>
+        </article>
+      </section>
+
       ${(() => { const m = new Date().getMonth(); if (m < 10 && m > 0) return ""; const y = m === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear();
         return `<button class="wr-banner" type="button" id="home-wrapped" data-year="${y}"><span class="wr-banner-glow" aria-hidden="true"></span><span class="wr-banner-k">Kitsune Wrapped</span><strong>Your ${y} in reading is ready</strong><span class="wr-banner-s">Pages, hours, your book of the year and the reader you turned out to be.</span><span class="wr-banner-go">${icon("play")} Play</span></button>`; })()}
 
@@ -124,6 +187,7 @@ export async function render(view) {
         <a href="#vn"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/film.png" alt=""><span>Visual novels</span></a>
         ${!isKids() ? `<a href="#manga"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/manga.png" alt=""><span>Manga</span></a>` : ""}
         <a href="#plus/chat"><img class="feature-glyph" width="128" height="128" src="/originals/feature-icons/chat.png" alt=""><span>Live chatroom</span></a>
+        <a href="#clubs"><span class="feature-glyph-badge" aria-hidden="true">${icon("fire")}</span><span>Clubs &amp; Wars</span></a>
         <a href="#sessions"><span class="feature-glyph-badge" aria-hidden="true">${icon("clock")}</span><span>Reading sessions</span></a>
       </nav>
       <div id="home-plans"></div>
@@ -171,11 +235,29 @@ export async function render(view) {
       else if (lib.items[0]) openItem(lib.items[0]);
       else location.hash = "books/free";
     });
+    $("#spot-read-btn", view)?.addEventListener("click", () => {
+      if (hero) openItem(hero);
+      else if (lib.items[0]) openItem(lib.items[0]);
+      else location.hash = "books/free";
+    });
+    kvGet("highlights", {}).then((hls) => {
+      const n = Object.values(hls || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
+      const el = $("#spot-hl-stat", view);
+      if (el && n > 0) el.textContent = `${n} ${n === 1 ? "highlight" : "highlights"}`;
+    }).catch(() => {});
+    kvGet("world", null).then((w) => {
+      const el = $("#spot-world-stat", view);
+      if (!el || !w) return;
+      const lit = Array.isArray(w.lit) ? w.lit.length : Object.keys(w.lit || {}).length;
+      const dust = Number(w.astral?.dust || 0);
+      el.textContent = `${lit}/9 Lanterns · ${Number(w.mon || 0).toLocaleString()} Mon${dust ? ` · ${dust} Dust` : ""}`;
+    }).catch(() => {});
     ["#r-continue", "#r-recent", "#r-queue"].forEach((s) => { const el = $(s, view); if (el) wireItems(el, draw); });
     $("#r-shelf", view)?.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) openItem(getItem(b.dataset.id)); });
     $("#home-wrapped", view)?.addEventListener("click", async (e) => (await import("../wrapped.js")).openWrapped(Number(e.currentTarget.dataset.year)));
     import("../den.js").then(async (D) => { const st = await D.denState(); const art = $("#home-fox", view); if (!art) return; art.innerHTML = D.foxSvg(st.level, st.fur, { size: 92, wisps: false }); $("#home-fox-rank", view).textContent = st.rank[0]; $("#home-fox-sub", view).textContent = `Level ${st.level} · ${st.quests.filter((q) => q.done).length} of ${st.quests.length} quests today`; }).catch(() => {});
     import("../currency.js").then(async (C) => { const [st, b] = await Promise.all([C.loadCurrency(), C.bountiesStatus()]); const el = $("#home-koban", view), sub = $("#home-koban-sub", view); if (!el || !sub) return; el.textContent = `🪙 ${Number(st.balance || 0).toLocaleString()}${st.goldBalance ? ` · ✨ ${Number(st.goldBalance).toLocaleString()}` : ""}`; const ready = b.filter((x) => x.done && !x.claimed).length; sub.textContent = st.lastDailyClaim !== today() ? "Daily Koban ready to claim" : ready ? `${ready} ${ready === 1 ? "bounty" : "bounties"} ready to claim` : "Unlock themes, coats & boosts"; }).catch(() => {});
+    import("../clubs-data.js").then(async (CL) => { const st = await CL.loadClubsState(); const c = CL.getClub(st); const pill = $("#home-clubs-pill", view); if (!pill || !c) return; pill.textContent = st.activeWar ? `${c.emblem} [${c.tag}] · War LIVE` : `${c.emblem} [${c.tag}] Lv.${c.level || 1}`; }).catch(() => {});
     import("../recall.js").then((R) => { const h = $("#recall", view); if (h) R.homeCard(h); }).catch(() => {});
     if (!kids) {
       Promise.all([kvGet("alertInbox", []), kvGet("feedSpaces", [])]).then(async ([inbox, spaces]) => {

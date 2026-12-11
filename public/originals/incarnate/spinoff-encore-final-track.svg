@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="plantBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060811"/>
+      <stop offset="0.55" stop-color="#111629"/>
+      <stop offset="1" stop-color="#05070e"/>
+    </linearGradient>
+    <radialGradient id="vinylGlow" cx="0.5" cy="0.6" r="0.46">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#060811" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#plantBg)"/>
+  <rect width="360" height="520" fill="url(#vinylGlow)"/>
+
+  <!-- 12-inch Vinyl Record -->
+  <g transform="translate(180,300)">
+    <circle cx="0" cy="0" r="112" fill="#090b12" stroke="#334155" stroke-width="1.5"/>
+    <!-- Cyan & amber grooves -->
+    <circle cx="0" cy="0" r="100" fill="none" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.45"/>
+    <circle cx="0" cy="0" r="76" fill="none" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.55"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#f59e0b" stroke-width="0.8" opacity="0.35"/>
+    <!-- Cream center label -->
+    <circle cx="0" cy="0" r="36" fill="#f8fafc"/>
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="'Courier New', monospace" font-size="8" font-weight="700" fill="#0f172a">SIDE B</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Courier New', monospace" font-size="7" font-weight="700" fill="#0284c7">END-OF-LINE</text>
+    <!-- Spindle hole -->
+    <circle cx="0" cy="0" r="5" fill="#060811"/>
+  </g>
+
+  <!-- Tonearm / Cutting Lathe Stylus -->
+  <g transform="translate(278,205)">
+    <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="5" fill="#38bdf8"/>
+    <line x1="-4" y1="10" x2="-62" y2="118" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="-68,114 -56,122 -64,132" fill="#38bdf8"/>
+    <circle cx="-63" cy="128" r="6" fill="#38bdf8" opacity="0.45"/>
+  </g>
+
+  <!-- Soundwave / Highway Horizon at bottom -->
+  <path d="M 32 436 Q 80 422 120 436 T 208 436 T 296 436 L 328 436" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.55"/>
+
+  <!-- Header -->
+  <text x="180" y="64" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#38bdf8">CALYPSO</text>
+  <line x1="120" y1="80" x2="240" y2="80" stroke="#38bdf8" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#f8fafc">The Last</text>
+  <text x="180" y="168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#38bdf8">Track</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#38bdf8" stroke-width="0.8" opacity="0.4"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">ENCORE TOUR · PART 8</text>
+</svg>

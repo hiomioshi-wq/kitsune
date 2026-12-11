@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22142b"/>
+      <stop offset="55%" stop-color="#5a2652"/>
+      <stop offset="100%" stop-color="#e37a8c"/>
+    </linearGradient>
+    <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b1d36"/>
+      <stop offset="50%" stop-color="#9e436d"/>
+      <stop offset="100%" stop-color="#ff9eb5"/>
+    </linearGradient>
+    <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd9ec"/>
+      <stop offset="100%" stop-color="#f3b6cf"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="900" fill="url(#sky)"/>
+
+  <!-- Stars & pink glitter motes -->
+  <circle cx="75" cy="70" r="2.2" fill="#ffd9ec" opacity="0.85"/>
+  <circle cx="165" cy="48" r="1.6" fill="#fff" opacity="0.7"/>
+  <circle cx="295" cy="65" r="2.5" fill="#ffb3d9" opacity="0.9"/>
+  <circle cx="435" cy="54" r="1.8" fill="#fff" opacity="0.75"/>
+  <circle cx="525" cy="88" r="2.4" fill="#ffd9ec" opacity="0.85"/>
+  <circle cx="55" cy="180" r="1.8" fill="#ffb3d9" opacity="0.65"/>
+  <circle cx="548" cy="172" r="2.1" fill="#ffb3d9" opacity="0.7"/>
+
+  <!-- Diner window frame at 4:17 golden hour -->
+  <rect x="70" y="95" width="460" height="250" rx="14" fill="url(#windowGlow)" stroke="#1b1420" stroke-width="6"/>
+  <circle cx="300" cy="215" r="78" fill="#ff9eb5" opacity="0.25"/>
+  <circle cx="300" cy="215" r="50" fill="#ffd1dc" opacity="0.9"/>
+  <!-- Distant lake / road horizon in window -->
+  <path d="M 73 275 L 527 275 L 527 342 L 73 342 Z" fill="#3b1d36"/>
+  <line x1="73" y1="275" x2="527" y2="275" stroke="#ffd166" stroke-width="2" opacity="0.55"/>
+  <!-- Neon diner sign in window corner -->
+  <rect x="92" y="114" width="96" height="34" rx="8" fill="#22142b" stroke="#ff7eb6" stroke-width="3"/>
+  <text x="140" y="137" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#ffd166" letter-spacing="1">4:17 PM</text>
+
+  <!-- Diner booth seats (left & right vinyl) -->
+  <path d="M 30 355 L 155 355 C 175 355 185 370 185 390 L 185 595 L 30 595 Z" fill="#6b2d5c" stroke="#1b1420" stroke-width="5"/>
+  <line x1="75" y1="360" x2="75" y2="590" stroke="#471a3d" stroke-width="3"/>
+  <line x1="125" y1="360" x2="125" y2="590" stroke="#471a3d" stroke-width="3"/>
+
+  <path d="M 570 355 L 445 355 C 425 355 415 370 415 390 L 415 595 L 570 595 Z" fill="#6b2d5c" stroke="#1b1420" stroke-width="5"/>
+  <line x1="525" y1="360" x2="525" y2="590" stroke="#471a3d" stroke-width="3"/>
+  <line x1="475" y1="360" x2="475" y2="590" stroke="#471a3d" stroke-width="3"/>
+
+  <!-- Diner Formica table -->
+  <polygon points="145,455 455,455 535,610 65,610" fill="url(#tableTop)" stroke="#1b1420" stroke-width="5"/>
+  <polygon points="65,610 535,610 535,626 65,626" fill="#d9e2ec" stroke="#1b1420" stroke-width="4"/>
+
+  <!-- Left Milkshake -->
+  <g transform="translate(215 415)">
+    <!-- Straw -->
+    <line x1="-12" y1="-58" x2="-4" y2="-10" stroke="#ff3b7f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="-12" y1="-58" x2="-4" y2="-10" stroke="#fff6e6" stroke-width="2" stroke-dasharray="6,6"/>
+    <!-- Glass -->
+    <polygon points="-28,-12 28,-12 18,58 -18,58" fill="#ff9eb5" stroke="#1b1420" stroke-width="4"/>
+    <rect x="-20" y="58" width="40" height="8" rx="3" fill="#fff6e6" stroke="#1b1420" stroke-width="3"/>
+    <!-- Whipped cream & cherry -->
+    <path d="M -26 -12 C -26 -30 -10 -38 0 -38 C 10 -38 26 -30 26 -12 Z" fill="#fff6e6" stroke="#1b1420" stroke-width="3.5"/>
+    <circle cx="4" cy="-42" r="7" fill="#c8283a" stroke="#1b1420" stroke-width="2.5"/>
+  </g>
+
+  <!-- Right Milkshake -->
+  <g transform="translate(385 415)">
+    <!-- Straw -->
+    <line x1="14" y1="-58" x2="5" y2="-10" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+    <line x1="14" y1="-58" x2="5" y2="-10" stroke="#fff6e6" stroke-width="2" stroke-dasharray="6,6"/>
+    <!-- Glass -->
+    <polygon points="-28,-12 28,-12 18,58 -18,58" fill="#ffb3d9" stroke="#1b1420" stroke-width="4"/>
+    <rect x="-20" y="58" width="40" height="8" rx="3" fill="#fff6e6" stroke="#1b1420" stroke-width="3"/>
+    <!-- Whipped cream & cherry -->
+    <path d="M -26 -12 C -26 -30 -10 -38 0 -38 C 10 -38 26 -30 26 -12 Z" fill="#fff6e6" stroke="#1b1420" stroke-width="3.5"/>
+    <circle cx="-4" cy="-42" r="7" fill="#c8283a" stroke="#1b1420" stroke-width="2.5"/>
+  </g>
+
+  <!-- Center Pink Sugar-Heart Cupcake on small plate -->
+  <g transform="translate(300 475)">
+    <ellipse cx="0" cy="48" rx="52" ry="12" fill="#fff6e6" stroke="#1b1420" stroke-width="3.5"/>
+    <path d="M -28 14 L -20 46 L 20 46 L 28 14 Z" fill="#fff6e6" stroke="#1b1420" stroke-width="3.5"/>
+    <path d="M -34 14 C -34 -12 -16 -24 0 -26 C 16 -24 34 -12 34 14 Z" fill="#ff7eb6" stroke="#1b1420" stroke-width="3.5"/>
+    <!-- Sugar heart topper -->
+    <path d="M 0 -38 C -5 -44 -14 -41 -12 -33 C -10 -25 0 -19 0 -19 C 0 -19 10 -25 12 -33 C 14 -41 5 -44 0 -38 Z" fill="#ff3b7f" stroke="#1b1420" stroke-width="2.8"/>
+  </g>
+
+  <!-- Tilted Polaroid on table -->
+  <g transform="translate(155 545) rotate(-14)">
+    <rect x="-44" y="-52" width="88" height="104" rx="4" fill="#fff6e6" stroke="#1b1420" stroke-width="3.5"/>
+    <rect x="-35" y="-43" width="70" height="62" fill="#5a2652" stroke="#1b1420" stroke-width="2"/>
+    <circle cx="0" cy="-14" r="18" fill="#ff9eb5" opacity="0.85"/>
+    <path d="M -35 5 L -10 -10 L 12 4 L 35 -6 L 35 19 L -35 19 Z" fill="#22142b"/>
+    <text x="0" y="40" text-anchor="middle" font-size="11" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="800" fill="#6b2d5c">BESTIES &lt;3</text>
+  </g>
+
+  <!-- Title plaque -->
+  <rect x="30" y="640" width="540" height="210" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="50" y="715" font-size="50" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33">Besties Forever</text>
+  <text x="50" y="762" font-size="23" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#6b2d5c">A Madison Spinoff Novella · His POV</text>
+  <text x="50" y="822" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#c8283a" font-weight="700">A KITSUNE ORIGINAL · JULIAN MERCER</text>
+</svg>

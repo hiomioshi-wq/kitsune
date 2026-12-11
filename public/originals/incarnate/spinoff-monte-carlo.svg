@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#040814"/>
+      <stop offset="0.55" stop-color="#0b1730"/>
+      <stop offset="1" stop-color="#040a16"/>
+    </linearGradient>
+    <radialGradient id="harborGlow" cx="0.5" cy="0.68" r="0.48">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#040814" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071e36"/>
+      <stop offset="1" stop-color="#030914"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#sky)"/>
+  <rect width="360" height="520" fill="url(#harborGlow)"/>
+
+  <!-- Riviera stars -->
+  <circle cx="58" cy="208" r="1.3" fill="#fde68a" opacity="0.55"/>
+  <circle cx="302" cy="214" r="1.4" fill="#5ad8ff" opacity="0.6"/>
+  <circle cx="112" cy="230" r="1.1" fill="#fde68a" opacity="0.45"/>
+  <circle cx="248" cy="196" r="1.2" fill="#5ad8ff" opacity="0.5"/>
+
+  <!-- Monaco cliffside silhouette -->
+  <path d="M 0 326 L 44 282 L 96 296 L 140 278 L 220 278 L 266 294 L 316 280 L 360 324 L 360 356 L 0 356 Z" fill="#091122" stroke="#1e3a5f" stroke-width="0.9"/>
+
+  <!-- Casino de Monte-Carlo dome & arches silhouette -->
+  <path d="M 142 278 L 142 252 Q 180 232 218 252 L 218 278 Z" fill="#0d182d" stroke="#f59e0b" stroke-width="1" opacity="0.85"/>
+  <circle cx="180" cy="238" r="3" fill="#fde68a" opacity="0.8"/>
+  <line x1="160" y1="278" x2="160" y2="256" stroke="#fde68a" stroke-width="0.8" opacity="0.5"/>
+  <line x1="200" y1="278" x2="200" y2="256" stroke="#fde68a" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- Harbor water -->
+  <rect x="0" y="356" width="360" height="106" fill="url(#water)"/>
+  <!-- Midnight cyan waltz ripples -->
+  <ellipse cx="180" cy="404" rx="135" ry="22" fill="none" stroke="#22d3ee" stroke-width="1.2" opacity="0.5"/>
+  <ellipse cx="180" cy="404" rx="95" ry="14" fill="none" stroke="#5ad8ff" stroke-width="1" opacity="0.65"/>
+  <ellipse cx="180" cy="404" rx="52" ry="7" fill="none" stroke="#fde68a" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Superyacht silhouettes in waltz formation -->
+  <path d="M 68 386 L 128 386 L 118 396 L 76 396 Z" fill="#e2e8f0" opacity="0.85"/>
+  <path d="M 84 386 L 90 376 L 114 376 L 120 386 Z" fill="#94a3b8" opacity="0.85"/>
+  <circle cx="96" cy="381" r="1.5" fill="#22d3ee"/>
+
+  <path d="M 224 390 L 292 390 L 282 400 L 234 400 Z" fill="#e2e8f0" opacity="0.88"/>
+  <path d="M 240 390 L 246 378 L 274 378 L 280 390 Z" fill="#94a3b8" opacity="0.88"/>
+  <circle cx="258" cy="384" r="1.5" fill="#fde68a"/>
+
+  <!-- Floating sapphire-gold cufflink motif -->
+  <polygon points="180,318 192,326 192,338 180,346 168,338 168,326" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="180" cy="332" r="5" fill="#38bdf8" stroke="#bae6fd" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="180" y="64" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#5ad8ff">CALYPSO</text>
+  <line x1="120" y1="80" x2="240" y2="80" stroke="#5ad8ff" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#f8fafc">Monte</text>
+  <text x="180" y="168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#fde68a">Carlo</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#5ad8ff" stroke-width="0.8" opacity="0.4"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">1968 · MONACO</text>
+</svg>

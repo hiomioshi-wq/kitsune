@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14091b"/>
+      <stop offset="52%" stop-color="#2c1233"/>
+      <stop offset="100%" stop-color="#5d2043"/>
+    </linearGradient>
+    <radialGradient id="crtGlow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#ff8ec4" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#9e3168" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#14091b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cupcakeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd4ea" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ff65a3" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff65a3" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="screenClip">
+      <rect x="92" y="144" width="356" height="270" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <!-- Dark plum & bleeding pastel-pink background -->
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#crtGlow)"/>
+
+  <!-- Atmospheric static speckles & pastel pink bleed drips -->
+  <g opacity="0.55">
+    <rect x="44" y="54" width="18" height="2" fill="#ffb8d9"/>
+    <rect x="492" y="88" width="46" height="2" fill="#ffd9ec"/>
+    <rect x="76" y="492" width="32" height="2" fill="#ff7eb6"/>
+    <rect x="442" y="514" width="58" height="2" fill="#ffb8d9"/>
+    <rect x="28" y="250" width="22" height="2" fill="#e0a3c2"/>
+    <rect x="546" y="310" width="26" height="2" fill="#ff8ec4"/>
+    <circle cx="94" cy="76" r="1.8" fill="#ffd9ec"/>
+    <circle cx="515" cy="145" r="2.2" fill="#ff8ec4"/>
+    <circle cx="62" cy="390" r="1.6" fill="#ffd9ec"/>
+    <circle cx="538" cy="435" r="2.0" fill="#ffb8d9"/>
+  </g>
+
+  <!-- Rabbit-ear antennas -->
+  <line x1="250" y1="108" x2="176" y2="28" stroke="#c89bb4" stroke-width="5" stroke-linecap="round"/>
+  <line x1="350" y1="108" x2="432" y2="22" stroke="#c89bb4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="176" cy="28" r="7" fill="#ff8ec4" stroke="#14091b" stroke-width="3"/>
+  <circle cx="432" cy="22" r="7" fill="#ff8ec4" stroke="#14091b" stroke-width="3"/>
+  <ellipse cx="300" cy="108" rx="46" ry="12" fill="#3e2038" stroke="#14091b" stroke-width="4"/>
+
+  <!-- Retro CRT television cabinet -->
+  <rect x="64" y="108" width="472" height="354" rx="28" fill="#331a2f" stroke="#14091b" stroke-width="6"/>
+  <rect x="76" y="120" width="448" height="330" rx="22" fill="#462441" stroke="#6f3964" stroke-width="2"/>
+
+  <!-- CRT Screen bezel & screen -->
+  <rect x="88" y="140" width="364" height="278" rx="24" fill="#170a1c" stroke="#14091b" stroke-width="5"/>
+
+  <g clip-path="url(#screenClip)">
+    <!-- SMPTE-inspired pastel & plum test bars -->
+    <rect x="92" y="144" width="51" height="190" fill="#e8d6df"/>
+    <rect x="143" y="144" width="51" height="190" fill="#f7c8dc"/>
+    <rect x="194" y="144" width="51" height="190" fill="#9dd9d2"/>
+    <rect x="245" y="144" width="51" height="190" fill="#ff8ec4"/>
+    <rect x="296" y="144" width="51" height="190" fill="#7c3e66"/>
+    <rect x="347" y="144" width="51" height="190" fill="#c8284a"/>
+    <rect x="398" y="144" width="50" height="190" fill="#2c1233"/>
+
+    <!-- Lower test strip -->
+    <rect x="92" y="334" width="89" height="80" fill="#240e29"/>
+    <rect x="181" y="334" width="89" height="80" fill="#fff6e6"/>
+    <rect x="270" y="334" width="89" height="80" fill="#4a1942"/>
+    <rect x="359" y="334" width="89" height="80" fill="#14091b"/>
+
+    <!-- Dark static overlay -->
+    <rect x="92" y="144" width="356" height="270" fill="#14091b" opacity="0.48"/>
+
+    <!-- Scanlines & glitch tears -->
+    <g stroke="#0d0512" stroke-width="2" opacity="0.45">
+      <line x1="92" y1="156" x2="448" y2="156"/>
+      <line x1="92" y1="168" x2="448" y2="168"/>
+      <line x1="92" y1="180" x2="448" y2="180"/>
+      <line x1="92" y1="192" x2="448" y2="192"/>
+      <line x1="92" y1="204" x2="448" y2="204"/>
+      <line x1="92" y1="216" x2="448" y2="216"/>
+      <line x1="92" y1="228" x2="448" y2="228"/>
+      <line x1="92" y1="240" x2="448" y2="240"/>
+      <line x1="92" y1="252" x2="448" y2="252"/>
+      <line x1="92" y1="264" x2="448" y2="264"/>
+      <line x1="92" y1="276" x2="448" y2="276"/>
+      <line x1="92" y1="288" x2="448" y2="288"/>
+      <line x1="92" y1="300" x2="448" y2="300"/>
+      <line x1="92" y1="312" x2="448" y2="312"/>
+      <line x1="92" y1="324" x2="448" y2="324"/>
+      <line x1="92" y1="336" x2="448" y2="336"/>
+      <line x1="92" y1="348" x2="448" y2="348"/>
+      <line x1="92" y1="360" x2="448" y2="360"/>
+      <line x1="92" y1="372" x2="448" y2="372"/>
+      <line x1="92" y1="384" x2="448" y2="384"/>
+      <line x1="92" y1="396" x2="448" y2="396"/>
+    </g>
+
+    <!-- Glowing pink sugar-heart cupcake inside static -->
+    <circle cx="270" cy="272" r="95" fill="url(#cupcakeGlow)"/>
+    <g transform="translate(270 278)">
+      <path d="M -32 16 L -24 52 L 24 52 L 32 16 Z" fill="#fff6e6" stroke="#14091b" stroke-width="3.5"/>
+      <line x1="-16" y1="20" x2="-12" y2="48" stroke="#e0b8cc" stroke-width="2"/>
+      <line x1="0" y1="19" x2="0" y2="49" stroke="#e0b8cc" stroke-width="2"/>
+      <line x1="16" y1="20" x2="12" y2="48" stroke="#e0b8cc" stroke-width="2"/>
+      <path d="M -39 16 C -39 -12 -18 -26 0 -28 C 18 -26 39 -12 39 16 Z" fill="#ff7eb6" stroke="#14091b" stroke-width="3.5"/>
+      <path d="M -22 -4 C -14 -16 14 -16 22 -4" fill="none" stroke="#ffd4ea" stroke-width="3" stroke-linecap="round"/>
+      <!-- Sugar heart -->
+      <path d="M 0 -42 C -6 -50 -16 -46 -14 -36 C -12 -28 0 -20 0 -20 C 0 -20 12 -28 14 -36 C 16 -46 6 -50 0 -42 Z" fill="#ff2e74" stroke="#14091b" stroke-width="3"/>
+    </g>
+
+    <!-- PLEASE STAND BY banner -->
+    <rect x="148" y="346" width="244" height="34" rx="4" fill="#14091b" stroke="#ff8ec4" stroke-width="2"/>
+    <text x="270" y="369" text-anchor="middle" font-size="18" font-family="'Courier New',monospace" font-weight="900" letter-spacing="2.5" fill="#fff6e6">PLEASE STAND BY</text>
+
+    <!-- Static horizontal glitch bars -->
+    <rect x="92" y="218" width="128" height="4" fill="#ffd9ec" opacity="0.65"/>
+    <rect x="332" y="294" width="116" height="3" fill="#ff7eb6" opacity="0.7"/>
+  </g>
+
+  <!-- TV Dials & Speaker Grille -->
+  <circle cx="484" cy="184" r="21" fill="#231021" stroke="#c89bb4" stroke-width="3"/>
+  <line x1="484" y1="184" x2="496" y2="171" stroke="#ff8ec4" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="484" cy="244" r="21" fill="#231021" stroke="#c89bb4" stroke-width="3"/>
+  <line x1="484" y1="244" x2="471" y2="233" stroke="#ffd9ec" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#14091b" stroke-width="3.5" stroke-linecap="round">
+    <line x1="464" y1="296" x2="504" y2="296"/>
+    <line x1="464" y1="310" x2="504" y2="310"/>
+    <line x1="464" y1="324" x2="504" y2="324"/>
+    <line x1="464" y1="338" x2="504" y2="338"/>
+    <line x1="464" y1="352" x2="504" y2="352"/>
+    <line x1="464" y1="366" x2="504" y2="366"/>
+    <line x1="464" y1="380" x2="504" y2="380"/>
+  </g>
+
+  <!-- Bleeding pastel-pink drip from CRT cabinet -->
+  <path d="M 164 462 L 164 510 C 164 518 176 518 176 510 L 176 462 Z" fill="#ff65a3" opacity="0.8"/>
+  <path d="M 388 462 L 388 494 C 388 501 398 501 398 494 L 398 462 Z" fill="#ff8ec4" opacity="0.75"/>
+
+  <!-- Picket-fence silhouette along the lower horizon -->
+  <g fill="#14091b">
+    <rect x="0" y="576" width="600" height="84"/>
+    <rect x="0" y="556" width="600" height="10"/>
+    <path d="M 18 590 L 18 518 L 36 498 L 54 518 L 54 590 Z"/>
+    <path d="M 74 590 L 74 518 L 92 498 L 110 518 L 110 590 Z"/>
+    <path d="M 130 590 L 130 518 L 148 498 L 166 518 L 166 590 Z"/>
+    <path d="M 186 590 L 186 522 L 204 504 L 222 522 L 222 590 Z"/>
+    <path d="M 242 590 L 242 518 L 260 498 L 278 518 L 278 590 Z"/>
+    <path d="M 298 590 L 298 528 L 316 512 L 334 528 L 334 590 Z"/>
+    <path d="M 354 590 L 354 518 L 372 498 L 390 518 L 390 590 Z"/>
+    <path d="M 410 590 L 410 518 L 428 498 L 446 518 L 446 590 Z"/>
+    <path d="M 466 590 L 466 520 L 484 500 L 502 520 L 502 590 Z"/>
+    <path d="M 522 590 L 522 518 L 540 498 L 558 518 L 558 590 Z"/>
+    <path d="M 578 590 L 578 518 L 596 498 L 600 502 L 600 590 Z"/>
+  </g>
+
+  <!-- Cream bottom title plaque -->
+  <rect x="30" y="640" width="540" height="210" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="50" y="715" font-size="56" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33">Maplecrest</text>
+  <text x="50" y="762" font-size="23" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#6b2d5c">A Madison Broadcast Novel</text>
+  <text x="50" y="822" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#c8283a" font-weight="700">A KITSUNE ORIGINAL · CHANNEL 412</text>
+</svg>

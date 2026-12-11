@@ -104,21 +104,24 @@ async function contentGate(item, seq) {
 function shell() {
   const it = B.item;
   return `
-  <div class="b-bar">
+  <div class="b-bar" role="toolbar" focusgroup="toolbar wrap" aria-label="Book reader controls">
     <button class="icon-btn" id="b-close" aria-label="Close book" title="Close book">${icon("back")}</button>
     <div class="r-title"><strong>${esc(it.title)}</strong><span>${esc(it.author || "")}</span></div>
     <span class="r-count" id="b-pct">0%</span>
+    <span class="b-toolbar-sep" role="separator" aria-orientation="vertical"></span>
     <button class="icon-btn" id="b-speak" aria-label="Read aloud (R)" title="Read aloud (R)">${icon("speak")}</button>
     <button class="icon-btn sm-hide" id="b-auto" aria-label="Auto-scroll (A)" title="Auto-scroll at your reading speed (A)">${icon("play")}</button>
+    <span class="b-toolbar-sep sm-hide" role="separator" aria-orientation="vertical"></span>
     <button class="icon-btn" id="b-bm" aria-label="Bookmark (B)" title="Bookmark (B)">${icon("bookmark")}</button>
     <button class="icon-btn" data-panel="toc" aria-label="Contents (T)" title="Contents (T)">${icon("toc")}</button>
     <button class="icon-btn sm-hide" data-panel="search" aria-label="Search in book (/)" title="Search (/)">${icon("search")}</button>
-    <button class="icon-btn sm-hide" data-panel="notes" aria-label="Bookmarks and highlights" title="Notes">${icon("highlight")}</button>
+    <button class="icon-btn sm-hide" data-panel="notes" aria-label="Bookmarks and highlights" title="Highlights & Notes" style="position:relative">${icon("highlight")}<span class="b-hl-badge" id="b-hl-badge" hidden></span></button>
     <button class="icon-btn sm-hide" data-panel="lookup" aria-label="Look up a word (D)" title="Dictionary & Wikipedia (D)">${icon("globe")}</button>
     <button class="icon-btn sm-hide" data-panel="xray" aria-label="X-Ray: people and places (X)" title="X-Ray: people and places (X)">${icon("xray")}</button>
     <button class="icon-btn sm-only" id="b-more" aria-label="More" title="More">${icon("more")}</button>
-    <button class="icon-btn" id="b-quick" aria-label="Quick menu (K)" title="Quick menu (K)">${icon("search")}</button>
-    <button class="icon-btn" data-panel="style" aria-label="Text and theme" title="Text and theme">${icon("type")}</button>
+    <span class="b-toolbar-sep" role="separator" aria-orientation="vertical"></span>
+    <button class="icon-btn" id="b-quick" aria-label="Quick menu (K)" title="Quick menu & Sprint Read (K)">${icon("spark")}</button>
+    <button class="icon-btn" data-panel="style" aria-label="Text and theme" title="Text and theme (Aa)">${icon("type")}</button>
   </div>
   <div class="b-prog"><i id="b-bar"></i></div>
   <div class="b-body">
@@ -852,17 +855,36 @@ function placeRuler(y) {
 }
 function relayout() { if (paged()) { const p = B.pos; layout(); requestAnimationFrame(() => goTo(p, false)); } }
 
-function drawNotes() {
+function drawNotes(filterColor = "all") {
   const side = $("#b-side");
-  side.innerHTML = `<h4>Bookmarks</h4>${B.marks.length ? B.marks.map((m, i) => `<button class="b-note" type="button" data-bm="${i}"><q>${esc(B.blocks[m.pos]?.textContent.slice(0, 140) || "")}</q><span>${B.totalWords ? Math.round((B.cum[m.pos] / B.totalWords) * 100) : 0}% · ${new Date(m.created * 1000).toLocaleDateString()}</span></button>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">Press B or the bookmark button to save your place.</p>`}
-    <h4>Highlights</h4>${B.hls.length ? B.hls.map((h, i) => `<button class="b-note" type="button" data-hl="${i}"><q style="border-color:${{ yellow: "#e8c34a", green: "#6fbf6f", blue: "#6f9fe0", pink: "#e07aa5" }[h.color] || "#e8c34a"}">${esc(h.text)}</q>${h.note ? `<span style="font-family:var(--f-body);color:var(--bk-ink);font-size:13px">${esc(h.note)}</span>` : ""}<span>${new Date(h.created * 1000).toLocaleDateString()}</span></button>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">Select text to highlight it or add a note.</p>`}
-    ${B.hls.length ? `<button class="btn btn-sm" type="button" id="b-export" style="justify-self:start">Copy all highlights</button>` : ""}
-    ${B.hls.length || B.marks.length ? `<button class="btn btn-sm" type="button" id="b-notes-download" style="justify-self:start">Download reading notes</button>` : ""}`;
+  const colors = { yellow: "#e8c34a", green: "#6fbf6f", blue: "#6f9fe0", pink: "#e07aa5" };
+  const colorNames = { yellow: "Amber", green: "Sage", blue: "Sky", pink: "Rose" };
+  const filteredHls = B.hls.map((h, i) => ({ h, i })).filter(({ h }) => filterColor === "all" || (h.color || "yellow") === filterColor);
+  side.innerHTML = `<h4>Bookmarks (${B.marks.length})</h4>${B.marks.length ? B.marks.map((m, i) => `<button class="b-note" type="button" data-bm="${i}"><q>${esc(B.blocks[m.pos]?.textContent.slice(0, 140) || "")}</q><span>${B.totalWords ? Math.round((B.cum[m.pos] / B.totalWords) * 100) : 0}% · ${new Date(m.created * 1000).toLocaleDateString()}</span></button>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">Press B or the bookmark button to save your place.</p>`}
+    <h4>Highlights (${B.hls.length})</h4>
+    ${B.hls.length ? `<div class="b-hl-filters" role="group" aria-label="Filter highlights by color">
+      <button type="button" class="b-hl-filter" data-hf="all" aria-pressed="${filterColor === "all"}">All (${B.hls.length})</button>
+      ${Object.entries(colors).map(([c, hex]) => {
+        const cnt = B.hls.filter((h) => (h.color || "yellow") === c).length;
+        return cnt ? `<button type="button" class="b-hl-filter" data-hf="${c}" aria-pressed="${filterColor === c}"><i class="b-hl-dot" style="background:${hex}"></i>${colorNames[c]} (${cnt})</button>` : "";
+      }).join("")}
+    </div>` : ""}
+    ${filteredHls.length ? filteredHls.map(({ h, i }) => `<div class="b-note" style="display:grid;gap:6px"><button type="button" data-hl="${i}" style="all:unset;cursor:pointer;display:grid;gap:4px"><q style="border-color:${colors[h.color] || "#e8c34a"}">${esc(h.text)}</q>${h.note ? `<span style="font-family:var(--f-body);color:var(--bk-ink);font-size:13px">${esc(h.note)}</span>` : ""}<span>${new Date(h.created * 1000).toLocaleDateString()}</span></button><button type="button" class="btn btn-sm" data-hl-edit="${i}" style="justify-self:start;font-size:11.5px;padding:3px 9px">Edit note</button></div>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">${B.hls.length ? "No highlights in this color." : "Select any text in the book to highlight it in 4 colors, add a note, or make a Quote Card."}</p>`}
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+      ${B.hls.length ? `<button class="btn btn-sm btn-accent" type="button" id="b-hl-ai">${icon("spark")}Summarize highlights</button><button class="btn btn-sm" type="button" id="b-hl-sheet">Highlights sheet (H)</button><button class="btn btn-sm" type="button" id="b-export">Copy all</button>` : ""}
+      ${B.hls.length || B.marks.length ? `<button class="btn btn-sm" type="button" id="b-notes-download">Export .md</button>` : ""}
+    </div>`;
   side.onclick = (e) => {
+    const hf = e.target.closest("[data-hf]");
+    if (hf) { drawNotes(hf.dataset.hf); return; }
+    const ed = e.target.closest("[data-hl-edit]");
+    if (ed) { editHighlight(Number(ed.dataset.hlEdit)); return; }
     const bm = e.target.closest("[data-bm]"), hl = e.target.closest("[data-hl]");
     if (bm) goTo(B.marks[Number(bm.dataset.bm)].pos);
     if (hl) goTo(B.hls[Number(hl.dataset.hl)].p);
   };
+  $("#b-hl-ai")?.addEventListener("click", () => aiChapter("hls"));
+  $("#b-hl-sheet")?.addEventListener("click", () => bookUi((m) => m.highlightsSheet(uiCtx())));
   $("#b-export")?.addEventListener("click", async () => {
     const text = `${B.item.title}${B.item.author ? " — " + B.item.author : ""}\n\n` + B.hls.map((h) => `“${h.text}”${h.note ? `\n  Note: ${h.note}` : ""}`).join("\n\n");
     try { await navigator.clipboard.writeText(text); toast("Highlights copied."); } catch { toast("Couldn't copy. Your browser blocked the clipboard."); }
@@ -989,6 +1011,8 @@ function wrapText(block, text, attrs) {
 function renderHighlights() {
   $$("mark[data-h]", $("#b-text")).forEach((m) => m.replaceWith(...m.childNodes));
   B.hls.forEach((h, i) => { const blk = B.blocks[h.p]; if (blk) wrapText(blk, h.text, { "data-h": i, class: h.color && h.color !== "yellow" ? "c-" + h.color : "" }); });
+  const badge = $("#b-hl-badge");
+  if (badge) { badge.hidden = !B.hls.length; badge.textContent = B.hls.length > 99 ? "99+" : String(B.hls.length); }
 }
 function selectionPopup() {
   document.querySelector(".sel-pop")?.remove();
@@ -1000,9 +1024,11 @@ function selectionPopup() {
   if (!text || !blk || !$("#b-text").contains(blk) || text.length > 1500) return;
   const rect = range.getBoundingClientRect();
   const pop = document.createElement("div");
-  pop.className = "sel-pop";
-  pop.innerHTML = `${[["yellow", "#ffe08a"], ["green", "#8fd18f"], ["blue", "#8fb8f2"], ["pink", "#f29ac0"]].map(([c, hex]) => `<button type="button" data-c="${c}" aria-label="Highlight ${c}"><span class="dot" style="background:${hex}"></span></button>`).join("")}
-    <button type="button" data-a="note">${icon("edit")}Note</button><button type="button" data-a="define">${icon("search")}${/\s/.test(text) ? "Look up" : "Define"}</button><button type="button" data-a="ai">${icon("spark")}Ask AI</button><button type="button" data-a="copy">Copy</button>${text.length <= 600 ? `<button type="button" data-a="card" aria-label="Make a quote card image">Card</button>` : ""}${text.length >= 30 ? `<button type="button" data-a="pic" aria-label="Picture this passage">${icon("star")}</button>` : ""}<button type="button" data-a="speak" aria-label="Read aloud from here">${icon("speak")}</button>`;
+  pop.className = "sel-pop hl-pop";
+  pop.setAttribute("role", "toolbar");
+  pop.setAttribute("aria-label", "Highlight and passage actions");
+  pop.innerHTML = `${[["yellow", "#ffe08a", "Amber"], ["green", "#8fd18f", "Sage"], ["blue", "#8fb8f2", "Sky"], ["pink", "#f29ac0", "Rose"]].map(([c, hex, label]) => `<button type="button" class="hl-swatch" data-c="${c}" aria-label="Highlight ${label}" title="Highlight ${label}" style="background:${hex}"></button>`).join("")}
+    <button type="button" class="hl-act" data-a="note" title="Highlight & add a note">${icon("edit")}Note</button><button type="button" class="hl-act" data-a="define" title="Dictionary & Wikipedia">${icon("search")}${/\s/.test(text) ? "Look up" : "Define"}</button><button type="button" class="hl-act" data-a="ai" title="Explain this passage with AI">${icon("spark")}Ask AI</button><button type="button" class="hl-act" data-a="copy">Copy</button><button type="button" class="hl-act" data-a="cite" title="Copy quote with book citation">Cite</button>${text.length <= 600 ? `<button type="button" class="hl-act" data-a="card" aria-label="Make a quote card image" title="Export Quote Card PNG">Card</button>` : ""}${text.length >= 30 ? `<button type="button" class="hl-act" data-a="pic" aria-label="Picture this passage" title="Illustrate passage">${icon("star")}</button>` : ""}<button type="button" class="hl-act" data-a="speak" aria-label="Read aloud from here" title="Read aloud from here">${icon("speak")}</button>`;
   document.body.append(pop);
   pop.style.left = clamp(rect.left + rect.width / 2 - pop.offsetWidth / 2, 8, innerWidth - pop.offsetWidth - 8) + "px";
   pop.style.top = (rect.top > 60 ? rect.top - pop.offsetHeight - 8 : rect.bottom + 8) + "px";
@@ -1019,6 +1045,7 @@ function selectionPopup() {
     if (c) { await add(c.dataset.c); toast("Highlighted."); }
     if (a === "note") editHighlight(await add("yellow"));
     if (a === "copy") { try { await navigator.clipboard.writeText(text); toast("Copied."); } catch { toast("Couldn't copy."); } pop.remove(); }
+    if (a === "cite") { pop.remove(); copyQuoteWithCitation(); }
     if (a === "pic") { pop.remove(); sel.removeAllRanges(); (await import("../ai.js")).illustrate(text, { title: B.item.title }); }
     if (a === "speak") { pop.remove(); sel.removeAllRanges(); speak(Number(blk.dataset.p)); }
     if (a === "define") { pop.remove(); lookUp(text, blk.textContent); }

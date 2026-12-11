@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="skyGrad8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050912"/>
+      <stop offset="42%" stop-color="#0f1c2b"/>
+      <stop offset="76%" stop-color="#223240"/>
+      <stop offset="100%" stop-color="#3c3a44"/>
+    </linearGradient>
+    <linearGradient id="dawnHorizon8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192838" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#b57d62" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f2c480" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="seaGrad8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142636"/>
+      <stop offset="45%" stop-color="#07121c"/>
+      <stop offset="100%" stop-color="#02060b"/>
+    </linearGradient>
+    <radialGradient id="lampGlow8" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe5a3" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#e39c44" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8a551c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassGrad8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edd192"/>
+      <stop offset="50%" stop-color="#be8e44"/>
+      <stop offset="100%" stop-color="#764f1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pre-dawn night sky -->
+  <rect width="360" height="314" fill="url(#skyGrad8)"/>
+  <rect x="0" y="210" width="360" height="104" fill="url(#dawnHorizon8)"/>
+
+  <!-- Subtle stars at zenith -->
+  <g fill="#e8dfc8" opacity="0.55">
+    <circle cx="68" cy="176" r="0.9"/>
+    <circle cx="292" cy="182" r="0.8"/>
+    <circle cx="114" cy="196" r="0.7"/>
+    <circle cx="246" cy="192" r="0.9"/>
+  </g>
+
+  <!-- Mirror-black harbor water -->
+  <rect x="0" y="314" width="360" height="206" fill="url(#seaGrad8)"/>
+  <line x1="0" y1="314" x2="360" y2="314" stroke="#d49e6a" stroke-width="0.9" opacity="0.55"/>
+
+  <!-- Thirteen aligned pier lamps receding in perspective -->
+  <g>
+    <!-- Perspective corridor lines -->
+    <line x1="180" y1="314" x2="36" y2="386" stroke="#2f4d63" stroke-width="0.8" opacity="0.45"/>
+    <line x1="180" y1="314" x2="324" y2="386" stroke="#2f4d63" stroke-width="0.8" opacity="0.45"/>
+
+    <!-- Left-side aligned pier pilings & amber lamps -->
+    <g fill="#ffe194">
+      <circle cx="166" cy="306" r="1.4" opacity="0.55"/>
+      <circle cx="152" cy="305" r="1.6" opacity="0.65"/>
+      <circle cx="135" cy="303" r="1.8" opacity="0.75"/>
+      <circle cx="114" cy="301" r="2.1" opacity="0.85"/>
+      <circle cx="88" cy="298" r="2.5" opacity="0.92"/>
+      <circle cx="56" cy="294" r="3" opacity="0.98"/>
+    </g>
+    <!-- Right-side aligned pier pilings & amber lamps -->
+    <g fill="#ffe194">
+      <circle cx="194" cy="306" r="1.4" opacity="0.55"/>
+      <circle cx="208" cy="305" r="1.6" opacity="0.65"/>
+      <circle cx="225" cy="303" r="1.8" opacity="0.75"/>
+      <circle cx="246" cy="301" r="2.1" opacity="0.85"/>
+      <circle cx="272" cy="298" r="2.5" opacity="0.92"/>
+      <circle cx="304" cy="294" r="3" opacity="0.98"/>
+    </g>
+    <!-- Distant 13th Pier Archway glow on horizon -->
+    <circle cx="180" cy="306" r="16" fill="url(#lampGlow8)" opacity="0.65"/>
+    <circle cx="180" cy="306" r="2" fill="#fff0c2"/>
+  </g>
+
+  <!-- M.V. Halcyon centered on the aligned corridor -->
+  <g transform="translate(115, 260)">
+    <rect x="59" y="6" width="12" height="24" rx="1" fill="#0b1722" stroke="#3c586e" stroke-width="0.9"/>
+    <rect x="59" y="11" width="12" height="3" fill="#d49e52" opacity="0.85"/>
+    <rect x="44" y="21" width="42" height="14" rx="1.5" fill="#0f1e2c" stroke="#42627a" stroke-width="0.9"/>
+    <rect x="50" y="24" width="8" height="5" rx="0.5" fill="#ffd98a"/>
+    <rect x="61" y="24" width="8" height="5" rx="0.5" fill="#ffd98a"/>
+    <rect x="72" y="24" width="8" height="5" rx="0.5" fill="#ffd98a"/>
+    <rect x="20" y="34" width="90" height="16" rx="2" fill="#0c1b28" stroke="#345269" stroke-width="0.9"/>
+    <g fill="#f7c46c">
+      <rect x="28" y="38" width="9" height="6" rx="0.8" opacity="0.9"/>
+      <rect x="42" y="38" width="9" height="6" rx="0.8" opacity="0.95"/>
+      <rect x="56" y="38" width="9" height="6" rx="0.8" opacity="0.92"/>
+      <rect x="70" y="38" width="9" height="6" rx="0.8" opacity="0.95"/>
+      <rect x="84" y="38" width="9" height="6" rx="0.8" opacity="0.9"/>
+      <rect x="98" y="38" width="9" height="6" rx="0.8" opacity="0.85"/>
+    </g>
+    <path d="M8 50 L122 50 L114 62 L16 62 Z" fill="#071018" stroke="#2d4a61" stroke-width="1"/>
+    <line x1="12" y1="55" x2="118" y2="55" stroke="#d49e52" stroke-width="1" opacity="0.78"/>
+  </g>
+
+  <!-- Brass Watch & Crescent Seal (lower center: 04:12 A.M.) -->
+  <g transform="translate(180, 408)">
+    <circle cx="0" cy="0" r="30" fill="#08111a" stroke="url(#brassGrad8)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#8a6734" stroke-width="0.7" opacity="0.7"/>
+    <!-- Clock hands at 4:12 -->
+    <line x1="0" y1="0" x2="11" y2="7" stroke="#edd192" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="14" y2="-11" stroke="#edd192" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#edd192"/>
+    <text x="0" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.4" fill="#d8b473">04:12</text>
+  </g>
+
+  <!-- Decorative brass frame border -->
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#c89c56" stroke-width="1" opacity="0.45"/>
+  <rect x="19" y="19" width="322" height="482" fill="none" stroke="#c89c56" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- Header -->
+  <text x="180" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="4.2" fill="#d8b473">THE NIGHT FERRY LINE</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#c89c56" stroke-width="0.7" opacity="0.55"/>
+
+  <!-- Episode Title -->
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="31" fill="#f5ead4" letter-spacing="0.8">Morning Watch</text>
+  <text x="180" y="140" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#9fbdb8" letter-spacing="0.6">Season Two Finale · 04:12 A.M.</text>
+
+  <!-- Footer -->
+  <line x1="118" y1="464" x2="242" y2="464" stroke="#c89c56" stroke-width="0.7" opacity="0.5"/>
+  <text x="180" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4.5" fill="#d8b473">EPISODE EIGHT</text>
+</svg>

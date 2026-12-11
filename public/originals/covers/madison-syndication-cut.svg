@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14091b"/>
+      <stop offset="52%" stop-color="#2c1233"/>
+      <stop offset="100%" stop-color="#5d2043"/>
+    </linearGradient>
+    <radialGradient id="crtGlow" cx="50%" cy="40%" r="52%">
+      <stop offset="0%" stop-color="#ff8ec4" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#9e3168" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#14091b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dishPulse" cx="50%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#ffd4ea" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ff2e74" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#14091b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="screenLeft">
+      <rect x="66" y="258" width="142" height="122" rx="12"/>
+    </clipPath>
+    <clipPath id="screenMid">
+      <rect x="229" y="218" width="142" height="142" rx="12"/>
+    </clipPath>
+    <clipPath id="screenRight">
+      <rect x="392" y="258" width="142" height="122" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <!-- Dark plum & bleeding pastel-pink background -->
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#crtGlow)"/>
+  <rect width="600" height="900" fill="url(#dishPulse)"/>
+
+  <!-- Atmospheric static speckles -->
+  <g opacity="0.55">
+    <rect x="38" y="64" width="24" height="2" fill="#ffb8d9"/>
+    <rect x="498" y="82" width="52" height="2" fill="#ffd9ec"/>
+    <rect x="52" y="486" width="38" height="2" fill="#ff7eb6"/>
+    <rect x="448" y="508" width="66" height="2" fill="#ffb8d9"/>
+    <rect x="22" y="210" width="26" height="2" fill="#e0a3c2"/>
+    <rect x="548" y="228" width="28" height="2" fill="#ff8ec4"/>
+    <circle cx="88" cy="96" r="1.8" fill="#ffd9ec"/>
+    <circle cx="518" cy="148" r="2.2" fill="#ff8ec4"/>
+    <circle cx="58" cy="432" r="1.6" fill="#ffd9ec"/>
+    <circle cx="544" cy="446" r="2.0" fill="#ffb8d9"/>
+  </g>
+
+  <!-- Satellite broadcast dish & transmission arcs -->
+  <g fill="none" stroke="#ff8ec4" stroke-linecap="round">
+    <path d="M 244 82 A 76 76 0 0 1 356 82" stroke-width="3" opacity="0.45"/>
+    <path d="M 222 60 A 104 104 0 0 1 378 60" stroke-width="2.5" opacity="0.32"/>
+    <path d="M 198 38 A 132 132 0 0 1 402 38" stroke-width="2" opacity="0.2"/>
+  </g>
+  <g>
+    <!-- Dish pedestal & parabolic bowl -->
+    <path d="M 278 214 L 290 164 L 310 164 L 322 214 Z" fill="#231021" stroke="#14091b" stroke-width="4"/>
+    <path d="M 218 112 Q 300 186 382 112 Q 344 148 300 148 Q 256 148 218 112 Z" fill="#462441" stroke="#14091b" stroke-width="4.5"/>
+    <path d="M 226 112 Q 300 174 374 112" fill="none" stroke="#c89bb4" stroke-width="3"/>
+    <!-- Feed horn struts -->
+    <line x1="252" y1="128" x2="300" y2="82" stroke="#c89bb4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="348" y1="128" x2="300" y2="82" stroke="#c89bb4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="300" y1="146" x2="300" y2="82" stroke="#c89bb4" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="300" cy="80" r="7" fill="#ff2e74" stroke="#14091b" stroke-width="3"/>
+  </g>
+
+  <!-- Left CRT Monitor: CH 412 -->
+  <rect x="52" y="244" width="170" height="176" rx="18" fill="#331a2f" stroke="#14091b" stroke-width="5"/>
+  <rect x="62" y="254" width="150" height="130" rx="14" fill="#170a1c" stroke="#14091b" stroke-width="4"/>
+  <g clip-path="url(#screenLeft)">
+    <rect x="66" y="258" width="142" height="122" fill="#2c1233"/>
+    <rect x="66" y="258" width="36" height="84" fill="#e8d6df" opacity="0.55"/>
+    <rect x="102" y="258" width="36" height="84" fill="#ff8ec4" opacity="0.65"/>
+    <rect x="138" y="258" width="35" height="84" fill="#7c3e66" opacity="0.65"/>
+    <rect x="173" y="258" width="35" height="84" fill="#c8284a" opacity="0.55"/>
+    <rect x="66" y="258" width="142" height="122" fill="#14091b" opacity="0.45"/>
+    <g stroke="#0d0512" stroke-width="2" opacity="0.5">
+      <line x1="66" y1="270" x2="208" y2="270"/>
+      <line x1="66" y1="284" x2="208" y2="284"/>
+      <line x1="66" y1="298" x2="208" y2="298"/>
+      <line x1="66" y1="312" x2="208" y2="312"/>
+      <line x1="66" y1="326" x2="208" y2="326"/>
+      <line x1="66" y1="340" x2="208" y2="340"/>
+      <line x1="66" y1="354" x2="208" y2="354"/>
+      <line x1="66" y1="368" x2="208" y2="368"/>
+    </g>
+    <rect x="66" y="294" width="84" height="3" fill="#ffd9ec" opacity="0.7"/>
+    <text x="137" y="324" text-anchor="middle" font-size="30" font-family="'Courier New',monospace" font-weight="900" fill="#fff6e6">412</text>
+    <rect x="86" y="344" width="102" height="22" rx="3" fill="#14091b" stroke="#ff8ec4" stroke-width="1.5"/>
+    <text x="137" y="359" text-anchor="middle" font-size="11" font-family="'Courier New',monospace" font-weight="900" fill="#ffb8d9">MAPLECREST</text>
+  </g>
+  <circle cx="84" cy="402" r="7" fill="#231021" stroke="#c89bb4" stroke-width="2"/>
+  <circle cx="108" cy="402" r="7" fill="#231021" stroke="#c89bb4" stroke-width="2"/>
+
+  <!-- Right CRT Monitor: CH 414 -->
+  <rect x="378" y="244" width="170" height="176" rx="18" fill="#331a2f" stroke="#14091b" stroke-width="5"/>
+  <rect x="388" y="254" width="150" height="130" rx="14" fill="#170a1c" stroke="#14091b" stroke-width="4"/>
+  <g clip-path="url(#screenRight)">
+    <rect x="392" y="258" width="142" height="122" fill="#2c1233"/>
+    <rect x="392" y="258" width="36" height="84" fill="#9dd9d2" opacity="0.5"/>
+    <rect x="428" y="258" width="36" height="84" fill="#ff7eb6" opacity="0.65"/>
+    <rect x="464" y="258" width="35" height="84" fill="#c8284a" opacity="0.6"/>
+    <rect x="499" y="258" width="35" height="84" fill="#4a1942" opacity="0.7"/>
+    <rect x="392" y="258" width="142" height="122" fill="#14091b" opacity="0.45"/>
+    <g stroke="#0d0512" stroke-width="2" opacity="0.5">
+      <line x1="392" y1="270" x2="534" y2="270"/>
+      <line x1="392" y1="284" x2="534" y2="284"/>
+      <line x1="392" y1="298" x2="534" y2="298"/>
+      <line x1="392" y1="312" x2="534" y2="312"/>
+      <line x1="392" y1="326" x2="534" y2="326"/>
+      <line x1="392" y1="340" x2="534" y2="340"/>
+      <line x1="392" y1="354" x2="534" y2="354"/>
+      <line x1="392" y1="368" x2="534" y2="368"/>
+    </g>
+    <rect x="444" y="302" width="90" height="3" fill="#ff7eb6" opacity="0.75"/>
+    <text x="463" y="324" text-anchor="middle" font-size="30" font-family="'Courier New',monospace" font-weight="900" fill="#fff6e6">414</text>
+    <rect x="412" y="344" width="102" height="22" rx="3" fill="#14091b" stroke="#ff8ec4" stroke-width="1.5"/>
+    <text x="463" y="359" text-anchor="middle" font-size="11" font-family="'Courier New',monospace" font-weight="900" fill="#ffb8d9">UPLINK LIVE</text>
+  </g>
+  <circle cx="492" cy="402" r="7" fill="#231021" stroke="#c89bb4" stroke-width="2"/>
+  <circle cx="516" cy="402" r="7" fill="#231021" stroke="#c89bb4" stroke-width="2"/>
+
+  <!-- Center Hero CRT Monitor: CH 413 -->
+  <rect x="208" y="198" width="184" height="236" rx="20" fill="#462441" stroke="#14091b" stroke-width="6"/>
+  <rect x="218" y="208" width="164" height="216" rx="14" fill="#331a2f" stroke="#6f3964" stroke-width="2"/>
+  <rect x="225" y="214" width="150" height="150" rx="14" fill="#170a1c" stroke="#14091b" stroke-width="4.5"/>
+  <g clip-path="url(#screenMid)">
+    <rect x="229" y="218" width="28" height="106" fill="#e8d6df"/>
+    <rect x="257" y="218" width="28" height="106" fill="#ff8ec4"/>
+    <rect x="285" y="218" width="28" height="106" fill="#9dd9d2"/>
+    <rect x="313" y="218" width="28" height="106" fill="#ff2e74"/>
+    <rect x="341" y="218" width="30" height="106" fill="#4a1942"/>
+    <rect x="229" y="218" width="142" height="142" fill="#14091b" opacity="0.5"/>
+    <g stroke="#0d0512" stroke-width="2" opacity="0.52">
+      <line x1="229" y1="230" x2="371" y2="230"/>
+      <line x1="229" y1="242" x2="371" y2="242"/>
+      <line x1="229" y1="254" x2="371" y2="254"/>
+      <line x1="229" y1="266" x2="371" y2="266"/>
+      <line x1="229" y1="278" x2="371" y2="278"/>
+      <line x1="229" y1="290" x2="371" y2="290"/>
+      <line x1="229" y1="302" x2="371" y2="302"/>
+      <line x1="229" y1="314" x2="371" y2="314"/>
+      <line x1="229" y1="326" x2="371" y2="326"/>
+      <line x1="229" y1="338" x2="371" y2="338"/>
+      <line x1="229" y1="350" x2="371" y2="350"/>
+    </g>
+    <!-- Pink static tear & channel number -->
+    <rect x="229" y="260" width="142" height="4" fill="#ffd9ec" opacity="0.72"/>
+    <text x="300" y="286" text-anchor="middle" font-size="38" font-family="'Courier New',monospace" font-weight="900" fill="#fff6e6">413</text>
+    <rect x="242" y="324" width="116" height="24" rx="4" fill="#14091b" stroke="#ff2e74" stroke-width="2"/>
+    <text x="300" y="340" text-anchor="middle" font-size="11.5" font-family="'Courier New',monospace" font-weight="900" fill="#fff6e6">SIGNAL LOCK 99%</text>
+  </g>
+  <!-- Center CRT dials -->
+  <circle cx="258" cy="392" r="12" fill="#231021" stroke="#c89bb4" stroke-width="2.5"/>
+  <line x1="258" y1="392" x2="265" y2="384" stroke="#ff8ec4" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="300" cy="392" r="12" fill="#231021" stroke="#c89bb4" stroke-width="2.5"/>
+  <line x1="300" y1="392" x2="292" y2="385" stroke="#ffd9ec" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="342" cy="392" r="12" fill="#231021" stroke="#c89bb4" stroke-width="2.5"/>
+  <line x1="342" y1="392" x2="350" y2="399" stroke="#ff2e74" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Bleeding pastel-pink static drips from monitor stack -->
+  <path d="M 118 420 L 118 478 C 118 486 130 486 130 478 L 130 420 Z" fill="#ff65a3" opacity="0.8"/>
+  <path d="M 272 434 L 272 512 C 272 522 286 522 286 512 L 286 434 Z" fill="#ff2e74" opacity="0.85"/>
+  <path d="M 326 434 L 326 488 C 326 496 338 496 338 488 L 338 434 Z" fill="#ff8ec4" opacity="0.75"/>
+  <path d="M 468 420 L 468 468 C 468 475 478 475 478 468 L 478 420 Z" fill="#ff65a3" opacity="0.75"/>
+
+  <!-- Dark winter pine & rooftop horizon silhouette -->
+  <g fill="#14091b">
+    <rect x="0" y="576" width="600" height="84"/>
+    <path d="M 0 580 L 28 524 L 46 544 L 68 504 L 94 552 L 116 516 L 146 576 Z"/>
+    <path d="M 136 576 L 172 518 L 198 548 L 222 508 L 254 562 L 280 576 Z"/>
+    <path d="M 328 576 L 362 512 L 386 546 L 414 502 L 444 554 L 472 576 Z"/>
+    <path d="M 458 576 L 494 514 L 520 544 L 548 506 L 580 550 L 600 526 L 600 580 Z"/>
+  </g>
+
+  <!-- Cream bottom title plaque -->
+  <rect x="30" y="640" width="540" height="210" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="50" y="715" font-size="48" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33">The Syndication Cut</text>
+  <text x="50" y="762" font-size="23" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="700" fill="#6b2d5c">A Madison Broadcast Novel</text>
+  <text x="50" y="822" font-size="20" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#c8283a" font-weight="700">A KITSUNE ORIGINAL · CHANNELS 412–414</text>
+</svg>

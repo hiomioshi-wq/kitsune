@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="spaceBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030712"/>
+      <stop offset="0.55" stop-color="#0c1930"/>
+      <stop offset="1" stop-color="#050814"/>
+    </linearGradient>
+    <radialGradient id="cyanOrbit" cx="0.5" cy="0.58" r="0.46">
+      <stop offset="0" stop-color="#5ad8ff" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#818cf8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#spaceBg)"/>
+  <rect width="360" height="520" fill="url(#cyanOrbit)"/>
+
+  <!-- Starfield -->
+  <circle cx="48" cy="204" r="1.3" fill="#e0f2fe" opacity="0.7"/>
+  <circle cx="312" cy="218" r="1.5" fill="#5ad8ff" opacity="0.75"/>
+  <circle cx="78" cy="264" r="1.1" fill="#fde68a" opacity="0.6"/>
+  <circle cx="288" cy="272" r="1.2" fill="#e0f2fe" opacity="0.55"/>
+  <circle cx="62" cy="392" r="1.4" fill="#5ad8ff" opacity="0.6"/>
+  <circle cx="298" cy="384" r="1.1" fill="#fb7185" opacity="0.6"/>
+
+  <!-- Centrifuge outer ring &amp; spinning orbital tracks -->
+  <ellipse cx="180" cy="322" rx="116" ry="44" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <ellipse cx="180" cy="322" rx="94" ry="88" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <ellipse cx="180" cy="322" rx="94" ry="88" fill="none" stroke="#5ad8ff" stroke-width="1" opacity="0.55"/>
+
+  <!-- Tilted cyan orbital ring -->
+  <ellipse cx="180" cy="322" rx="112" ry="34" transform="rotate(-22 180 322)" fill="none" stroke="#5ad8ff" stroke-width="1.4" opacity="0.75"/>
+  <ellipse cx="180" cy="322" rx="112" ry="34" transform="rotate(22 180 322)" fill="none" stroke="#818cf8" stroke-width="1.1" opacity="0.5"/>
+
+  <!-- Central centrifuge hub / glowing cyan eye core -->
+  <circle cx="180" cy="322" r="34" fill="#060d1f" stroke="#5ad8ff" stroke-width="2"/>
+  <circle cx="180" cy="322" r="21" fill="none" stroke="#5ad8ff" stroke-width="3.5" opacity="0.85"/>
+  <circle cx="180" cy="322" r="10" fill="#030712"/>
+  <circle cx="176" cy="318" r="3" fill="#e0f2fe" opacity="0.9"/>
+
+  <!-- Floating astronaut-cadet helmet &amp; headset silhouette -->
+  <g transform="translate(92,232) rotate(-14)">
+    <rect x="0" y="0" width="26" height="24" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+    <rect x="4" y="6" width="18" height="10" rx="4" fill="#5ad8ff" opacity="0.7"/>
+  </g>
+
+  <!-- Floating freeze-dried ice cream packet / star -->
+  <g transform="translate(244,242) rotate(18)">
+    <rect x="0" y="0" width="20" height="26" rx="2" fill="#1e293b" stroke="#fb7185" stroke-width="1.1"/>
+    <line x1="4" y1="8" x2="16" y2="8" stroke="#fde68a" stroke-width="1.4"/>
+    <line x1="4" y1="14" x2="16" y2="14" stroke="#5ad8ff" stroke-width="1.4"/>
+  </g>
+
+  <!-- Tiny Saturn V rocket rising in center-bottom -->
+  <polygon points="180,382 175,404 185,404" fill="#f8fafc"/>
+  <rect x="176" y="404" width="8" height="22" fill="#cbd5e1"/>
+  <rect x="176" y="414" width="8" height="4" fill="#0f172a"/>
+  <polygon points="176,426 171,432 176,432" fill="#fb7185"/>
+  <polygon points="184,426 189,432 184,432" fill="#fb7185"/>
+  <!-- Cyan exhaust plume -->
+  <polygon points="177,426 183,426 180,444" fill="#5ad8ff" opacity="0.85"/>
+
+  <!-- Header -->
+  <text x="180" y="62" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#5ad8ff">CALYPSO</text>
+  <line x1="120" y1="78" x2="240" y2="78" stroke="#5ad8ff" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#f8fafc">Zero</text>
+  <text x="180" y="164" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#5ad8ff">Gravity</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#5ad8ff" stroke-width="0.8" opacity="0.4"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">JULY · HUNTSVILLE</text>
+</svg>

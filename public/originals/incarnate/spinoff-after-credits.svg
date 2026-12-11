@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07050f"/>
+      <stop offset="0.55" stop-color="#170e26"/>
+      <stop offset="1" stop-color="#080912"/>
+    </linearGradient>
+    <radialGradient id="seamGlow" cx="0.5" cy="0.6" r="0.48">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#5ad8ff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#07050f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="portal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#040711"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#sky)"/>
+  <rect width="360" height="520" fill="url(#seamGlow)"/>
+
+  <!-- Margin stars -->
+  <circle cx="54" cy="212" r="1.4" fill="#fde68a" opacity="0.55"/>
+  <circle cx="306" cy="216" r="1.5" fill="#5ad8ff" opacity="0.6"/>
+  <circle cx="88" cy="240" r="1.1" fill="#fb7185" opacity="0.5"/>
+  <circle cx="274" cy="204" r="1.2" fill="#fde68a" opacity="0.45"/>
+
+  <!-- Archive filing cabinet pillars flanking the torn exit -->
+  <rect x="34" y="240" width="44" height="170" rx="2" fill="#0d0b1a" stroke="#334155" stroke-width="1"/>
+  <rect x="42" y="254" width="28" height="16" rx="1" fill="#151226" stroke="#475569" stroke-width="0.7"/>
+  <rect x="42" y="280" width="28" height="16" rx="1" fill="#151226" stroke="#475569" stroke-width="0.7"/>
+  <rect x="42" y="306" width="28" height="16" rx="1" fill="#151226" stroke="#475569" stroke-width="0.7"/>
+
+  <rect x="282" y="240" width="44" height="170" rx="2" fill="#0d0b1a" stroke="#334155" stroke-width="1"/>
+  <rect x="290" y="254" width="28" height="16" rx="1" fill="#151226" stroke="#475569" stroke-width="0.7"/>
+  <rect x="290" y="280" width="28" height="16" rx="1" fill="#151226" stroke="#475569" stroke-width="0.7"/>
+  <rect x="290" y="306" width="28" height="16" rx="1" fill="#151226" stroke="#475569" stroke-width="0.7"/>
+
+  <!-- Torn red-and-cyan highway exit portal -->
+  <polygon points="104,238 256,238 242,410 118,410" fill="url(#portal)" stroke="#fb7185" stroke-width="1.6"/>
+  <polygon points="112,246 248,246 236,402 124,402" fill="none" stroke="#5ad8ff" stroke-width="0.9" opacity="0.8"/>
+
+  <!-- Highway perspective lines inside portal -->
+  <line x1="180" y1="308" x2="128" y2="402" stroke="#475569" stroke-width="1"/>
+  <line x1="180" y1="308" x2="232" y2="402" stroke="#475569" stroke-width="1"/>
+  <line x1="180" y1="316" x2="180" y2="396" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.8"/>
+
+  <!-- Snapped Red Pencil motif floating across the center -->
+  <g transform="translate(142,276) rotate(-18)">
+    <rect x="0" y="0" width="42" height="8" rx="1" fill="#fb7185" stroke="#fecdd3" stroke-width="0.7"/>
+    <polygon points="42,0 52,4 42,8" fill="#fde68a"/>
+    <polygon points="49,2.8 52,4 49,5.2" fill="#e11d48"/>
+  </g>
+  <g transform="translate(192,262) rotate(22)">
+    <rect x="0" y="0" width="34" height="8" rx="1" fill="#fb7185" stroke="#fecdd3" stroke-width="0.7"/>
+    <rect x="34" y="0" width="7" height="8" fill="#94a3b8"/>
+    <rect x="41" y="0" width="6" height="8" rx="1" fill="#fda4af"/>
+  </g>
+  <!-- Cyan static spark at the snap point -->
+  <path d="M 180 258 L 183 268 L 192 266 L 184 273 L 188 282 L 179 275 L 171 281 L 176 272 L 168 265 L 177 267 Z" fill="#5ad8ff" opacity="0.9"/>
+
+  <!-- Loose-leaf rejected pages -->
+  <rect x="92" y="392" width="22" height="14" rx="1" transform="rotate(-14 92 392)" fill="#1e293b" stroke="#64748b" stroke-width="0.7" opacity="0.8"/>
+  <rect x="246" y="388" width="22" height="14" rx="1" transform="rotate(12 246 388)" fill="#1e293b" stroke="#64748b" stroke-width="0.7" opacity="0.8"/>
+
+  <!-- Header -->
+  <text x="180" y="64" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#fb7185">CALYPSO</text>
+  <line x1="120" y1="80" x2="240" y2="80" stroke="#fb7185" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Georgia serif title -->
+  <text x="180" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#f8fafc">After</text>
+  <text x="180" y="168" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#fde68a">Credits</text>
+
+  <!-- Label footer -->
+  <line x1="80" y1="468" x2="280" y2="468" stroke="#fb7185" stroke-width="0.8" opacity="0.4"/>
+  <text x="180" y="492" text-anchor="middle" font-family="'Trebuchet MS', sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#94a3b8">ENCORE TOUR · PART 6</text>
+</svg>
