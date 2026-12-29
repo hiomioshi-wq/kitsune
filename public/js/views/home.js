@@ -130,6 +130,7 @@ async function openDailySpin() {
     draw();
     const slots = [...wrap.querySelectorAll(".ds-slot")];
     for (let i = 0; i < 10; i++) {
+      if (!m.root.isConnected) { spinning = false; return; }
       slots.forEach((s) => s.classList.remove("is-lit"));
       slots[i % slots.length]?.classList.add("is-lit");
       await new Promise((r) => setTimeout(r, 65 + i * 12));
@@ -364,11 +365,10 @@ async function renderLiteHome(view) {
     ${lib.items.length ? `<section>
       <div class="lite-toolbar">
         <input class="lite-search" id="lite-q" type="search" value="${esc4(liteQuery)}" placeholder="Filter your library instantly… (Esc clears)" aria-label="Filter library">
-        <select class="field" id="lite-sort" aria-label="Sort library" style="width:auto;border-radius:8px">
-          <option value="recent"${liteSort === "recent" ? " selected" : ""}>Recent</option>
-          <option value="title"${liteSort === "title" ? " selected" : ""}>Title A–Z</option>
-          <option value="progress"${liteSort === "progress" ? " selected" : ""}>Progress</option>
-        </select>
+        <div class="lite-pref-group" role="group" aria-label="Sort library">
+          <span>Sort</span>
+          ${[["recent", "Recent"], ["title", "A–Z"], ["progress", "Progress"]].map(([k, l]) => `<button type="button" class="lite-pref-btn" data-lite-sort="${k}" aria-pressed="${liteSort === k}">${l}</button>`).join("")}
+        </div>
         <div class="lite-chips" role="tablist" aria-label="Filter by type">
           ${FILTERS.map(([k, l]) => `<button type="button" class="lite-chip${liteFilter === k ? " is-on" : ""}" data-lite-filter="${k}" aria-pressed="${liteFilter === k}">${l}</button>`).join("")}
         </div>
@@ -426,9 +426,12 @@ async function renderLiteHome(view) {
       paintGrid();
     }
   });
-  $2("#lite-sort", view)?.addEventListener("change", (e) => {
-    liteSort = e.target.value;
-    paintGrid();
+  view.querySelectorAll("[data-lite-sort]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      liteSort = btn.dataset.liteSort;
+      view.querySelectorAll("[data-lite-sort]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      paintGrid();
+    });
   });
   $2("#lite-more-btn", view)?.addEventListener("click", () => {
     liteLimit += 48;
@@ -876,8 +879,8 @@ async function todayPicks(view) {
     <span class="today-img">${img ? `<img src="${esc4(img)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="today-ico">${icon3("type")}</span>`}</span>
     <span class="today-txt"><span class="eyebrow">${esc4(kind)}</span><strong>${esc4(title)}</strong><span class="muted">${esc4(text)}</span><span class="link-btn">${esc4(cta)} ${icon3("next")}</span></span></a>`;
   const jobs = [
-    fetch(`https://en.wikipedia.org/api/rest_v1/feed/featured/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`, { signal: AbortSignal.timeout(1e4) }).then((r) => r.json()).then((f) => {
-      const t = f.tfa;
+    fetch(`https://en.wikipedia.org/api/rest_v1/feed/featured/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`, { signal: AbortSignal.timeout(1e4) }).then((r) => (r.ok ? r.json() : null)).then((f) => {
+      const t = f?.tfa;
       if (t) cards[0] = tile("Wikipedia's featured article", `#wiki/en-wikipedia-org/${encodeURIComponent(t.titles.canonical)}`, t.thumbnail?.source, t.titles.normalized, (t.extract || "").slice(0, 150) + "\u2026", "Read it here");
     }),
     isKids() ? null : api("scans?kind=manga").then((r) => {

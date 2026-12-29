@@ -66,9 +66,10 @@ function resolveSpec(modelId) {
   return KITSUNE_AUDIO_MODELS[modelId] || KITSUNE_AUDIO_MODELS["kitsune-audio"];
 }
 
+const _TE = new TextEncoder();
 function fnv1a(str) {
   let h = 2166136261 >>> 0;
-  const bytes = new TextEncoder().encode(str);
+  const bytes = _TE.encode(str);
   for (let i = 0; i < bytes.length; i++) {
     h ^= bytes[i];
     h = Math.imul(h, 16777619) >>> 0;

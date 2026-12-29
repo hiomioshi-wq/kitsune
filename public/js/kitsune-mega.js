@@ -4,16 +4,17 @@
 
 import { loadModelBuffer, loadSuiteModel, hashVec } from "./kitsune-suite.js";
 
+const _TE = new TextEncoder();
 function fnv1a(s) {
   let h = 2166136261 >>> 0;
-  const b = new TextEncoder().encode(s);
+  const b = _TE.encode(s);
   for (let i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 16777619) >>> 0; }
   return h;
 }
 
 export function hashVecUnicode(text, dim = 128) {
   const v = new Float32Array(dim);
-  const bs = new TextEncoder().encode(String(text || "").toLowerCase().trim());
+  const bs = _TE.encode(String(text || "").toLowerCase().trim());
   for (let k = 0; k < bs.length - 1; k++) {
     const h = fnv1a(`b:${bs[k]}:${bs[k + 1]}`);
     v[h % dim] += ((h >>> 8) & 1) === 0 ? 1 : -1;

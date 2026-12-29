@@ -262,7 +262,7 @@ async function edit(rec, after) {
     metaEl.textContent = meta.name ? `${meta.name}${meta.version ? " v" + meta.version : ""} · runs on ${[...meta.match, ...meta.include].join(", ") || "nothing yet (add @match)"} · ${meta.runAt}` : "Needs a header with at least @name and @match.";
   };
   ta.addEventListener("input", debounce(paint, 120));
-  ta.addEventListener("scroll", () => (gut.scrollTop = ta.scrollTop));
+  ta.addEventListener("scroll", () => (gut.scrollTop = ta.scrollTop), { passive: true });
   ta.addEventListener("keydown", (e) => {
     if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); paint(); }
     if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); $("#us-save", m.root).click(); }

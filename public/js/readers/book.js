@@ -624,6 +624,7 @@ function toggleAuto(force) {
   B.autoRaf = setInterval(() => {
     if (!B.autoOn || !B.item) return clearInterval(B.autoRaf);
     const t = performance.now(), sc = $("#b-scroll");
+    if (!sc) return clearInterval(B.autoRaf);
     const pxPerWord = (sc.scrollHeight - sc.clientHeight) / Math.max(1, B.totalWords);
     carry += ((t - last) / 1000) * (wpm() / 60) * pxPerWord * B.autoMul;
     last = t;

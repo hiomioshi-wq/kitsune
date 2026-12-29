@@ -247,9 +247,10 @@ function parseModelBinary(arrayBuffer) {
 }
 
 // ---------- Byte-Level BPE Tokenizer ----------
+const _TE = new TextEncoder();
 function buildTokenizer(tokMeta) {
   const { special, mergeStart, merges } = tokMeta;
-  const encoder = new TextEncoder();
+  const encoder = _TE;
   const decoder = new TextDecoder("utf-8", { fatal: false });
 
   // Precompute byte expansion table for fast decoding
@@ -523,16 +524,32 @@ function forwardToken(model, rt, tokenId, pos) {
   return logits;
 }
 
-// ---------- Sampling ----------
+// ---------- Sampling (reusable scratch buffers to avoid per-token GC) ----------
+let _sampBuf = { n: 0, adj: null, idx: null, probs: null, seen: null, gen: 0 };
 function sampleToken(logits, recentIds, { temperature = 0.72, topK = 32, topP = 0.9, repetitionPenalty = 1.12 } = {}) {
   const n = logits.length;
-  const adj = new Float32Array(logits);
+  if (_sampBuf.n !== n) {
+    _sampBuf = {
+      n,
+      adj: new Float32Array(n),
+      idx: new Int32Array(n),
+      probs: new Float32Array(n),
+      seen: new Uint32Array(n),
+      gen: 0,
+    };
+  }
+  const { adj, idx, probs, seen } = _sampBuf;
+  adj.set(logits);
 
-  // Repetition penalty
+  // Repetition penalty (zero-allocation generation stamp instead of new Set + slice)
   if (repetitionPenalty > 1.0 && recentIds.length) {
-    const seen = new Set(recentIds.slice(-32));
-    for (const id of seen) {
-      if (id >= 0 && id < n) {
+    let g = ++_sampBuf.gen;
+    if (g >= 0xffffffff) { seen.fill(0); g = _sampBuf.gen = 1; }
+    const start = Math.max(0, recentIds.length - 32);
+    for (let i = start; i < recentIds.length; i++) {
+      const id = recentIds[i];
+      if (id >= 0 && id < n && seen[id] !== g) {
+        seen[id] = g;
         adj[id] = adj[id] > 0 ? adj[id] / repetitionPenalty : adj[id] * repetitionPenalty;
       }
     }
@@ -545,19 +562,19 @@ function sampleToken(logits, recentIds, { temperature = 0.72, topK = 32, topP = 
   }
 
   // Sort candidate indices by logit descending
-  const idx = Array.from({ length: n }, (_, i) => i);
+  for (let i = 0; i < n; i++) idx[i] = i;
   idx.sort((a, b) => adj[b] - adj[a]);
   const k = Math.min(n, Math.max(1, topK));
 
   const maxLogit = adj[idx[0]] / temperature;
-  const probs = new Float32Array(k);
   let sum = 0;
   for (let i = 0; i < k; i++) {
     const p = Math.exp(adj[idx[i]] / temperature - maxLogit);
     probs[i] = p;
     sum += p;
   }
-  for (let i = 0; i < k; i++) probs[i] /= sum;
+  const invSum = sum > 0 ? 1 / sum : 0;
+  for (let i = 0; i < k; i++) probs[i] *= invSum;
 
   // Nucleus (top-p) cutoff
   let cum = 0;
@@ -630,7 +647,7 @@ export async function generate(promptText, opts = {}) {
     logits = forwardToken(model, rt, promptIds[i], pos++);
   }
 
-  const genIds = [];
+  const recentIds = promptIds.slice();
   const decoder = new TextDecoder("utf-8", { fatal: false });
   let pendingBytes = [];
   let emitted = "";
@@ -645,10 +662,10 @@ export async function generate(promptText, opts = {}) {
     logits[tokenizer.special.assistant] = -1e9;
     logits[tokenizer.special.system] = -1e9;
 
-    const nextId = sampleToken(logits, promptIds.concat(genIds), { temperature, topK, topP, repetitionPenalty });
+    const nextId = sampleToken(logits, recentIds, { temperature, topK, topP, repetitionPenalty });
     if (stopAtEos && nextId === tokenizer.special.eos) break;
 
-    genIds.push(nextId);
+    recentIds.push(nextId);
     if (!specialSet.has(nextId)) {
       const tb = tokenizer.tokenBytes[nextId];
       if (tb && tb.length) {

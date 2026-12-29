@@ -96,9 +96,10 @@ export const OMNI_CATALOG = {
 // ---------------- Deep Omni Pro Router (KOM2) ----------------
 let omniPro = null;
 
+const _TE = new TextEncoder();
 function fnv1a(s) {
   let h = 2166136261 >>> 0;
-  const b = new TextEncoder().encode(s);
+  const b = _TE.encode(s);
   for (let i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 16777619) >>> 0; }
   return h;
 }

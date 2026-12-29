@@ -125,9 +125,10 @@ function resolveImageSpec(modelId) {
   return KITSUNE_IMAGE_MODELS[modelId] || KITSUNE_IMAGE_MODELS["kitsune-image"];
 }
 
+const _TE = new TextEncoder();
 function fnv1a(str) {
   let h = 2166136261 >>> 0;
-  const bytes = new TextEncoder().encode(str);
+  const bytes = _TE.encode(str);
   for (let i = 0; i < bytes.length; i++) {
     h ^= bytes[i];
     h = Math.imul(h, 16777619) >>> 0;
