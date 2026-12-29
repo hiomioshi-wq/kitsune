@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Hawthorn Bridge · 02 / Brook Bend · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#192920"/>
+    <circle cx="372" cy="272" r="1.4" fill="#d4f7b0" opacity="0.28"/><circle cx="439" cy="325" r="2.4" fill="#d4f7b0" opacity="0.44"/><circle cx="506" cy="378" r="3.4" fill="#d4f7b0" opacity="0.60"/><circle cx="573" cy="431" r="1.4" fill="#d4f7b0" opacity="0.76"/><circle cx="640" cy="484" r="2.4" fill="#d4f7b0" opacity="0.28"/><circle cx="707" cy="537" r="3.4" fill="#d4f7b0" opacity="0.44"/><circle cx="774" cy="50" r="1.4" fill="#d4f7b0" opacity="0.60"/><circle cx="841" cy="103" r="2.4" fill="#d4f7b0" opacity="0.76"/><circle cx="48" cy="156" r="3.4" fill="#d4f7b0" opacity="0.28"/><circle cx="115" cy="209" r="1.4" fill="#d4f7b0" opacity="0.44"/><circle cx="182" cy="262" r="2.4" fill="#d4f7b0" opacity="0.60"/><circle cx="249" cy="315" r="3.4" fill="#d4f7b0" opacity="0.76"/><circle cx="316" cy="368" r="1.4" fill="#d4f7b0" opacity="0.28"/><circle cx="383" cy="421" r="2.4" fill="#d4f7b0" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 419.2V323.2L476.32 251.2L571.3199999999999 323.2V419.2Z" fill="#cc7d7d" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="339.2" width="68" height="46" rx="6" fill="#d4f7b0" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 419.2V385.2h40v34" fill="#191a28"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Clouds drifted slowly over the dark hills,</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">leaving bright stars reflected in the canal.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#304f3e"/>
+    <circle cx="415" cy="303" r="1.4" fill="#d4f7b0" opacity="0.28"/><circle cx="482" cy="356" r="2.4" fill="#d4f7b0" opacity="0.44"/><circle cx="549" cy="409" r="3.4" fill="#d4f7b0" opacity="0.60"/><circle cx="616" cy="462" r="1.4" fill="#d4f7b0" opacity="0.76"/><circle cx="683" cy="47" r="2.4" fill="#d4f7b0" opacity="0.28"/><circle cx="750" cy="100" r="3.4" fill="#d4f7b0" opacity="0.44"/><circle cx="817" cy="153" r="1.4" fill="#d4f7b0" opacity="0.60"/><circle cx="884" cy="206" r="2.4" fill="#d4f7b0" opacity="0.76"/><circle cx="91" cy="259" r="3.4" fill="#d4f7b0" opacity="0.28"/><circle cx="158" cy="312" r="1.4" fill="#d4f7b0" opacity="0.44"/><circle cx="225" cy="365" r="2.4" fill="#d4f7b0" opacity="0.60"/><circle cx="292" cy="418" r="3.4" fill="#d4f7b0" opacity="0.76"/><circle cx="359" cy="471" r="1.4" fill="#d4f7b0" opacity="0.28"/><circle cx="426" cy="56" r="2.4" fill="#d4f7b0" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="314.48" r="60" fill="#cc7d7d" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 280.48L448.32 226.48000000000002L472.32 262.48M522.3199999999999 280.48L504.32 226.48000000000002L480.32 262.48" fill="#cc7d7d" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="306.48" r="6" fill="#191a28"/><circle cx="494.32" cy="306.48" r="6" fill="#191a28"/>
+        <path d="M464.32 330.48Q476.32 342.48 488.32 330.48" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Before closing up, they paused by the door:</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">tomorrow would be another bright beginning.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

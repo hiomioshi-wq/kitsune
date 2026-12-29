@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kitsune Origami — Paper-Folding Sanctuary &amp; Crease Studio</title>
+  <meta name="description" content="Fold 6 classic origami models with 8 artisanal washi paper patterns, crisp paper-crease audio, a mirrored crease-pattern designer, and a personal shelf.">
+  <meta name="theme-color" content="#18121a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/origami/styles.css">
+</head>
+<body>
+  <header class="og-header">
+    <div class="og-brand">
+      <div class="og-mark" aria-hidden="true">鶴</div>
+      <div>
+        <span class="og-brand-name">Kitsune Origami</span>
+        <span class="og-brand-sub">Washi Folding &amp; Crease Studio</span>
+      </div>
+    </div>
+
+    <div class="mode-bar" role="tablist">
+      <button class="mode-btn active" data-mode="guide" type="button" role="tab">Guided Fold</button>
+      <button class="mode-btn" data-mode="crease" type="button" role="tab">Crease Lab</button>
+      <button class="mode-btn" data-mode="shelf" type="button" role="tab">Shelf</button>
+    </div>
+
+    <div class="og-right">
+      <div class="hud-pill"><span id="hud-folded">鶴 <b>0</b> folded</span></div>
+      <nav class="og-nav">
+        <a href="/teahouse/">Tea House</a>
+        <a href="/hub/">Hub</a>
+        <a href="/">Kitsune</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="og-main">
+    <!-- Guided Fold View -->
+    <section id="view-guide" class="og-grid">
+      <aside class="panel">
+        <div class="section-label">Models</div>
+        <div id="model-list" class="model-list"></div>
+        <div class="section-label" style="margin-top:16px">Washi Paper</div>
+        <div id="paper-grid" class="paper-grid"></div>
+      </aside>
+
+      <div class="panel stage-panel">
+        <div class="stage-head">
+          <div>
+            <h1 id="model-title">Orizuru (Crane)</h1>
+            <p id="step-caption">Start with a crisp square sheet of washi paper.</p>
+          </div>
+          <span id="step-badge" class="step-badge">Step 1 / 6</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="fold-canvas" width="520" height="420"></canvas>
+        </div>
+
+        <div class="stage-controls">
+          <button id="btn-prev" class="btn" type="button">← Back</button>
+          <div id="step-dots" class="step-dots"></div>
+          <button id="btn-next" class="btn primary" type="button">Fold Step →</button>
+          <button id="btn-save-fold" class="btn accent" type="button" hidden>★ Place on Shelf</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crease Lab View -->
+    <section id="view-crease" class="panel" hidden>
+      <div class="stage-head">
+        <div>
+          <h1>Crease Pattern Lab</h1>
+          <p>Click &amp; drag on the square sheet to sketch symmetric mountain or valley folds.</p>
+        </div>
+        <div class="crease-tools">
+          <button class="chip-btn active" data-fold="mountain" type="button">— Mountain</button>
+          <button class="chip-btn" data-fold="valley" type="button">┄ Valley</button>
+          <select id="sym-select" class="sym-select" aria-label="Symmetry">
+            <option value="1">1× Free</option>
+            <option value="2">2× Mirror</option>
+            <option value="4" selected>4× Radial</option>
+            <option value="8">8× Snowflake</option>
+          </select>
+          <button id="btn-clear-crease" class="chip-btn" type="button">Clear</button>
+          <button id="btn-export-crease" class="chip-btn primary" type="button">📷 Save PNG</button>
+        </div>
+      </div>
+      <div class="canvas-wrap crease-wrap">
+        <canvas id="crease-canvas" width="460" height="460"></canvas>
+      </div>
+    </section>
+
+    <!-- Shelf View -->
+    <section id="view-shelf" class="panel" hidden>
+      <div class="stage-head">
+        <div>
+          <h1>Your Paper Shelf</h1>
+          <p>Every completed origami fold resting quietly in your sanctuary.</p>
+        </div>
+        <button id="btn-clear-shelf" class="chip-btn" type="button">Tidy Shelf</button>
+      </div>
+      <div id="shelf-grid" class="shelf-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/origami/app.js"></script>
+</body>
+</html>

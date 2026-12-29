@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Kelp Garden · 03 / Ribbon Forest · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#12262e"/>
+    <circle cx="602" cy="430" r="1.4" fill="#88ffe0" opacity="0.28"/><circle cx="673" cy="49" r="2.4" fill="#88ffe0" opacity="0.44"/><circle cx="744" cy="108" r="3.4" fill="#88ffe0" opacity="0.60"/><circle cx="815" cy="167" r="1.4" fill="#88ffe0" opacity="0.76"/><circle cx="886" cy="226" r="2.4" fill="#88ffe0" opacity="0.28"/><circle cx="97" cy="285" r="3.4" fill="#88ffe0" opacity="0.44"/><circle cx="168" cy="344" r="1.4" fill="#88ffe0" opacity="0.60"/><circle cx="239" cy="403" r="2.4" fill="#88ffe0" opacity="0.76"/><circle cx="310" cy="462" r="3.4" fill="#88ffe0" opacity="0.28"/><circle cx="381" cy="81" r="1.4" fill="#88ffe0" opacity="0.44"/><circle cx="452" cy="140" r="2.4" fill="#88ffe0" opacity="0.60"/><circle cx="523" cy="199" r="3.4" fill="#88ffe0" opacity="0.76"/><circle cx="594" cy="258" r="1.4" fill="#88ffe0" opacity="0.28"/><circle cx="665" cy="317" r="2.4" fill="#88ffe0" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 368.2V272.2L476.32 200.2L571.3199999999999 272.2V368.2Z" fill="#f0a06e" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="288.2" width="68" height="46" rx="6" fill="#88ffe0" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 368.2V334.2h40v34" fill="#191a28"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The wind shifted across the open harbor,</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">carrying faint chimes from the distant hill.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#224a59"/>
+    <circle cx="643" cy="459" r="1.4" fill="#88ffe0" opacity="0.28"/><circle cx="714" cy="518" r="2.4" fill="#88ffe0" opacity="0.44"/><circle cx="785" cy="577" r="3.4" fill="#88ffe0" opacity="0.60"/><circle cx="856" cy="68" r="1.4" fill="#88ffe0" opacity="0.76"/><circle cx="67" cy="127" r="2.4" fill="#88ffe0" opacity="0.28"/><circle cx="138" cy="186" r="3.4" fill="#88ffe0" opacity="0.44"/><circle cx="209" cy="245" r="1.4" fill="#88ffe0" opacity="0.60"/><circle cx="280" cy="304" r="2.4" fill="#88ffe0" opacity="0.76"/><circle cx="351" cy="363" r="3.4" fill="#88ffe0" opacity="0.28"/><circle cx="422" cy="422" r="1.4" fill="#88ffe0" opacity="0.44"/><circle cx="493" cy="481" r="2.4" fill="#88ffe0" opacity="0.60"/><circle cx="564" cy="540" r="3.4" fill="#88ffe0" opacity="0.76"/><circle cx="635" cy="31" r="1.4" fill="#88ffe0" opacity="0.28"/><circle cx="706" cy="90" r="2.4" fill="#88ffe0" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="365.48" r="60" fill="#f0a06e" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 331.48L448.32 277.48L472.32 313.48M522.3199999999999 331.48L504.32 277.48L480.32 313.48" fill="#f0a06e" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="357.48" r="6" fill="#191a28"/><circle cx="494.32" cy="357.48" r="6" fill="#191a28"/>
+        <path d="M464.32 381.48Q476.32 393.48 488.32 381.48" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Every shelf stood tidy and welcoming,</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">packed with stories ready to be discovered.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

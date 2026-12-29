@@ -316,7 +316,7 @@ export async function render(view) {
           <h1 class="h1">Mythic Pets &amp; App-Wide Buffs</h1>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn" href="#xmas">Winterfest</a>
+          <a class="btn" href="#world">Winterfest</a>
           <a class="btn" href="#world">Kitsune World</a>
         </div>
       </div>

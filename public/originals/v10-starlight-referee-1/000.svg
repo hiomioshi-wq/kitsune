@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#131b36"/>
+  <svg x="42" y="190" width="916" height="600" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#131b36"/><path d="M120 460 L660 150 L690 190 Z" fill="#06d6a0" opacity=".45"/><circle cx="675" cy="170" r="38" fill="#fff4da"/><circle cx="675" cy="170" r="22" fill="#ffd166"/><g fill="#fff4da" opacity=".8"><circle cx="170" cy="130" r="4"/><circle cx="290" cy="95" r="3"/><circle cx="420" cy="160" r="5"/><circle cx="810" cy="270" r="4"/><circle cx="770" cy="400" r="3"/><circle cx="210" cy="310" r="3"/></g><path d="M0 490 Q458 410 916 500 V600 H0Z" fill="#181f33"/>
+    <rect x="4" y="4" width="908" height="592" fill="none" stroke="#fff4da" stroke-width="8"/>
+  </svg>
+  <text x="500" y="128" fill="#06d6a0" font-size="30" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">KITSUNE ORIGINAL · SPORTS</text>
+  <text x="500" y="915" fill="#fff4da" font-size="62" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">Starlight Referee</text>
+  <text x="500" y="985" fill="#ffd166" font-size="36" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">Chapter 1: First Light</text>
+  <line x1="220" y1="1038" x2="780" y2="1038" stroke="#06d6a0" stroke-width="4" opacity=".6"/>
+  <text x="500" y="1110" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">A rookie umpire keeps peace during rooftop zero-wind bas</text>
+  <text x="500" y="1152" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">eball tournaments after sunset.</text>
+  <text x="500" y="1418" fill="#9aa5c4" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">CC BY 4.0 · Kitsune Manga Pack 10</text>
+</svg>

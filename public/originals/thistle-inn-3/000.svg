@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241d2e"/><stop offset="1" stop-color="#453759"/></linearGradient></defs>
+      <rect width="1000" height="1500" fill="url(#g)"/>
+      <circle cx="500" cy="860" r="300" fill="#f2c68f" opacity="0.16"/>
+      <circle cx="520" cy="735" r="88" fill="#f2c68f" opacity="0.18"/>
+        <rect x="482" y="689" width="76" height="98" rx="22" fill="#f2c68f" stroke="#191a28" stroke-width="5"/>
+        <path d="M496 689v-20h48v20M520 787v42" stroke="#191a28" stroke-width="5" fill="none"/>
+      <rect x="52" y="56" width="896" height="284" rx="16" fill="#161726" stroke="#f2c68f" stroke-width="4"/>
+      <text x="96" y="128" fill="#f2c68f" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold" letter-spacing="5">KITSUNE ORIGINALS</text>
+      <text x="96" y="222" fill="#fff7ea" font-size="64" font-family="Trebuchet MS, sans-serif" font-weight="bold">Thistle Inn</text>
+      <text x="96" y="290" fill="#f2c68f" font-size="34" font-family="Trebuchet MS, sans-serif" font-weight="bold">03 / Clear Trail</text>
+      <text x="500" y="1430" text-anchor="middle" fill="#fff7ea" font-size="26" font-family="Trebuchet MS, sans-serif" opacity="0.8">CC BY 4.0 · Kitsune Originals</text>
+    </svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Salt &amp; Compass · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f7f3eb"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-203671"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-203671-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#18334a"/>
+          <stop offset="1" stop-color="#316885"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-203671)">
+        <rect width="912" height="620" fill="url(#cp-203671-g)"/>
+        <ellipse cx="154.4" cy="3.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.77" transform="rotate(14 154.4 3.2)"/><ellipse cx="212.7" cy="397.9" rx="9" ry="4.5" fill="#ffe08c" opacity="0.59" transform="rotate(31 212.7 397.9)"/><ellipse cx="25.3" cy="107.8" rx="9" ry="4.5" fill="#ffe08c" opacity="0.45" transform="rotate(199 25.3 107.8)"/><ellipse cx="838.1" cy="329.9" rx="9" ry="4.5" fill="#ffe08c" opacity="0.67" transform="rotate(191 838.1 329.9)"/><ellipse cx="710.7" cy="108.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.47" transform="rotate(119 710.7 108.1)"/><ellipse cx="822.7" cy="281.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.57" transform="rotate(131 822.7 281.4)"/><ellipse cx="477.6" cy="230.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.66" transform="rotate(184 477.6 230.2)"/><ellipse cx="27.3" cy="450.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.82" transform="rotate(68 27.3 450.4)"/><ellipse cx="159.4" cy="579.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.78" transform="rotate(197 159.4 579.1)"/><ellipse cx="812.4" cy="13.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.80" transform="rotate(192 812.4 13.4)"/><ellipse cx="471.9" cy="355.0" rx="9" ry="4.5" fill="#ffe08c" opacity="0.73" transform="rotate(270 471.9 355.0)"/><ellipse cx="480.8" cy="391.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.63" transform="rotate(115 480.8 391.2)"/><ellipse cx="69.9" cy="518.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.76" transform="rotate(70 69.9 518.2)"/><ellipse cx="876.2" cy="183.3" rx="9" ry="4.5" fill="#ffe08c" opacity="0.41" transform="rotate(238 876.2 183.3)"/><ellipse cx="728.5" cy="603.9" rx="9" ry="4.5" fill="#ffe08c" opacity="0.85" transform="rotate(327 728.5 603.9)"/><ellipse cx="483.5" cy="371.3" rx="9" ry="4.5" fill="#ffe08c" opacity="0.83" transform="rotate(348 483.5 371.3)"/><ellipse cx="498.4" cy="224.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.51" transform="rotate(136 498.4 224.2)"/><ellipse cx="38.2" cy="571.5" rx="9" ry="4.5" fill="#ffe08c" opacity="0.63" transform="rotate(129 38.2 571.5)"/>
+        
+        <circle cx="456" cy="260.4" r="95" fill="#ffe08c" opacity=".4"/>
+        <circle cx="456" cy="260.4" r="58" fill="#f7f3eb" opacity=".85"/>
+        <rect x="0" y="347.20000000000005" width="912" height="272.8" fill="#316885" opacity=".75"/>
+        <line x1="182.4" y1="384.4" x2="729.6" y2="384.4" stroke="#f7f3eb" stroke-width="3" opacity="0.5"/><line x1="255.36" y1="415.40000000000003" x2="656.6400000000001" y2="415.40000000000003" stroke="#f7f3eb" stroke-width="3" opacity="0.4"/><line x1="328.32" y1="446.4" x2="583.6800000000001" y2="446.4" stroke="#f7f3eb" stroke-width="3" opacity="0.3"/><line x1="401.28000000000003" y1="477.40000000000003" x2="510.72" y2="477.40000000000003" stroke="#f7f3eb" stroke-width="3" opacity="0.19999999999999996"/>
+        <g transform="translate(346 347.20000000000005)">
+          <path d="M -80 0 Q 0 38 80 0 L 60 -20 L -60 -20 Z" fill="#12212e"/>
+          <line x1="0" y1="-20" x2="0" y2="-160" stroke="#12212e" stroke-width="6"/>
+          <path d="M 4 -154 L 78 -42 L 4 -34 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+        </g>
+        <g transform="translate(729.6 347.20000000000005)">
+          <path d="M -28 0 L -18 -170 L 18 -170 L 28 0 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+          <rect x="-24" y="-60" width="48" height="28" fill="#e06d53"/>
+          <rect x="-20" y="-130" width="40" height="24" fill="#e06d53"/>
+          <rect x="-20" y="-196" width="40" height="26" fill="#ffe08c" stroke="#12212e" stroke-width="4"/>
+          <path d="M -20 -183 L -220 -230 L -220 -140 Z" fill="#ffe08c" opacity=".18"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#12212e" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-203672"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-203672-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#18334a"/>
+          <stop offset="1" stop-color="#316885"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-203672)">
+        <rect width="912" height="736" fill="url(#cp-203672-g)"/>
+        <circle cx="154.7" cy="45.8" r="2.2" fill="#f7f3eb" opacity="0.73"/><circle cx="820.6" cy="186.4" r="1.7" fill="#f7f3eb" opacity="0.44"/><circle cx="489.2" cy="110.7" r="0.6" fill="#f7f3eb" opacity="0.69"/><circle cx="817.0" cy="231.5" r="2.3" fill="#f7f3eb" opacity="0.28"/><circle cx="850.4" cy="90.7" r="2.0" fill="#f7f3eb" opacity="0.28"/><circle cx="541.0" cy="8.0" r="0.7" fill="#f7f3eb" opacity="0.50"/><circle cx="584.7" cy="389.0" r="0.8" fill="#f7f3eb" opacity="0.44"/><circle cx="765.8" cy="164.4" r="2.3" fill="#f7f3eb" opacity="0.30"/><circle cx="126.0" cy="258.6" r="2.7" fill="#f7f3eb" opacity="0.67"/><circle cx="681.6" cy="403.6" r="1.5" fill="#f7f3eb" opacity="0.27"/><circle cx="228.0" cy="221.1" r="1.3" fill="#f7f3eb" opacity="0.41"/><circle cx="119.6" cy="301.5" r="2.2" fill="#f7f3eb" opacity="0.39"/><circle cx="341.5" cy="90.8" r="1.5" fill="#f7f3eb" opacity="0.61"/><circle cx="10.2" cy="36.9" r="1.6" fill="#f7f3eb" opacity="0.49"/><circle cx="696.8" cy="257.6" r="1.1" fill="#f7f3eb" opacity="0.60"/><circle cx="161.5" cy="75.4" r="2.7" fill="#f7f3eb" opacity="0.31"/><circle cx="794.5" cy="9.5" r="0.8" fill="#f7f3eb" opacity="0.51"/><circle cx="743.6" cy="283.5" r="0.7" fill="#f7f3eb" opacity="0.26"/><circle cx="690.3" cy="71.4" r="2.0" fill="#f7f3eb" opacity="0.63"/><circle cx="180.7" cy="390.2" r="1.5" fill="#f7f3eb" opacity="0.75"/><circle cx="512.2" cy="270.6" r="1.1" fill="#f7f3eb" opacity="0.43"/><circle cx="397.3" cy="357.3" r="2.5" fill="#f7f3eb" opacity="0.54"/><circle cx="34.5" cy="459.9" r="1.0" fill="#f7f3eb" opacity="0.40"/><circle cx="265.0" cy="182.5" r="2.6" fill="#f7f3eb" opacity="0.78"/><circle cx="133.3" cy="396.3" r="1.6" fill="#f7f3eb" opacity="0.31"/><circle cx="50.0" cy="91.2" r="2.7" fill="#f7f3eb" opacity="0.45"/><circle cx="650.9" cy="6.4" r="2.4" fill="#f7f3eb" opacity="0.31"/><circle cx="446.3" cy="159.3" r="0.7" fill="#f7f3eb" opacity="0.72"/><circle cx="140.6" cy="41.9" r="2.0" fill="#f7f3eb" opacity="0.65"/><circle cx="753.0" cy="325.9" r="1.1" fill="#f7f3eb" opacity="0.76"/><circle cx="229.6" cy="252.9" r="1.3" fill="#f7f3eb" opacity="0.33"/><circle cx="757.4" cy="315.7" r="1.6" fill="#f7f3eb" opacity="0.74"/><circle cx="5.8" cy="341.5" r="1.0" fill="#f7f3eb" opacity="0.48"/><circle cx="850.8" cy="428.2" r="0.6" fill="#f7f3eb" opacity="0.76"/><circle cx="494.5" cy="348.1" r="0.6" fill="#f7f3eb" opacity="0.67"/><circle cx="376.9" cy="324.3" r="1.8" fill="#f7f3eb" opacity="0.39"/>
+        
+        <circle cx="456" cy="309.12" r="95" fill="#ffe08c" opacity=".4"/>
+        <circle cx="456" cy="309.12" r="58" fill="#f7f3eb" opacity=".85"/>
+        <rect x="0" y="412.16" width="912" height="323.84" fill="#316885" opacity=".75"/>
+        <line x1="182.4" y1="456.32" x2="729.6" y2="456.32" stroke="#f7f3eb" stroke-width="3" opacity="0.5"/><line x1="255.36" y1="493.12" x2="656.6400000000001" y2="493.12" stroke="#f7f3eb" stroke-width="3" opacity="0.4"/><line x1="328.32" y1="529.92" x2="583.6800000000001" y2="529.92" stroke="#f7f3eb" stroke-width="3" opacity="0.3"/><line x1="401.28000000000003" y1="566.72" x2="510.72" y2="566.72" stroke="#f7f3eb" stroke-width="3" opacity="0.19999999999999996"/>
+        <g transform="translate(346 412.16)">
+          <path d="M -80 0 Q 0 38 80 0 L 60 -20 L -60 -20 Z" fill="#12212e"/>
+          <line x1="0" y1="-20" x2="0" y2="-160" stroke="#12212e" stroke-width="6"/>
+          <path d="M 4 -154 L 78 -42 L 4 -34 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+        </g>
+        <g transform="translate(729.6 412.16)">
+          <path d="M -28 0 L -18 -170 L 18 -170 L 28 0 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+          <rect x="-24" y="-60" width="48" height="28" fill="#e06d53"/>
+          <rect x="-20" y="-130" width="40" height="24" fill="#e06d53"/>
+          <rect x="-20" y="-196" width="40" height="26" fill="#ffe08c" stroke="#12212e" stroke-width="4"/>
+          <path d="M -20 -183 L -220 -230 L -220 -140 Z" fill="#ffe08c" opacity=".18"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 5: Harbor Home. Next chapter ready in</text><text x="46" y="96" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#12212e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Salt &amp; Compass · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

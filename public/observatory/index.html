@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-sky="twilight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Observatory — Celestial Dome &amp; Star Atlas</title>
+  <meta name="description" content="Explore the interactive night sky over Foxhold. Trace 12 Kitsune constellations, catch shooting stars, send wish comets, view real moon phases, and play the pentatonic star-harp.">
+  <meta name="theme-color" content="#070b1a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Observatory — Celestial Dome &amp; Star Atlas">
+  <meta property="og:description" content="Explore the interactive night sky over Foxhold. Trace 12 Kitsune constellations, catch shooting stars, send wish comets, view real moon phases, and play the pentatonic star-harp.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Observatory — Celestial Dome &amp; Star Atlas — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Observatory — Celestial Dome &amp; Star Atlas">
+  <meta name="twitter:description" content="Explore the interactive night sky over Foxhold. Trace 12 Kitsune constellations, catch shooting stars, send wish comets, view real moon phases, and play the pentatonic star-harp.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Observatory — Celestial Dome &amp; Star Atlas — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/observatory/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <canvas id="sky-canvas" class="sky-canvas" aria-label="Interactive celestial dome. Click linked stars to trace constellations, click shooting stars to catch them, or drag to pan the sky."></canvas>
+
+  <header class="ob-header">
+    <div class="ob-brand">
+      <div class="ob-mark" aria-hidden="true">星</div>
+      <div>
+        <span class="ob-brand-name">Kitsune Observatory</span>
+        <span class="ob-brand-sub">Celestial Dome &amp; Star Atlas</span>
+      </div>
+    </div>
+
+    <div class="sky-moods" role="group" aria-label="Sky atmosphere">
+      <button class="mood-btn active" data-sky="twilight" type="button">Twilight</button>
+      <button class="mood-btn" data-sky="midnight" type="button">Midnight</button>
+      <button class="mood-btn" data-sky="aurora" type="button">Aurora</button>
+      <button class="mood-btn" data-sky="eclipse" type="button">Eclipse</button>
+      <button class="mood-btn" data-sky="newyear" type="button">✨ 2027</button>
+    </div>
+
+    <div class="ob-top-right">
+      <div class="hud-pill" aria-live="polite">
+        <span id="hud-const"><b>0</b>/12</span>
+        <span id="hud-meteors">☄ <b>0</b></span>
+        <span id="hud-moon">🌑</span>
+      </div>
+      <button id="drawer-toggle" class="icon-chip" type="button" aria-expanded="true" aria-controls="ob-drawer">Atlas</button>
+      <nav class="ob-nav" aria-label="Kitsune suite">
+        <a href="/hub/">Hub</a>
+        <a href="/">Kitsune</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside id="ob-drawer" class="ob-drawer" aria-label="Observatory panel">
+    <div class="drawer-tabs" role="tablist">
+      <button class="dtab active" data-tab="atlas" type="button" role="tab">Atlas</button>
+      <button class="dtab" data-tab="sky" type="button" role="tab">Sky Today</button>
+      <button class="dtab" data-tab="wishes" type="button" role="tab">Comets</button>
+      <button class="dtab" data-tab="controls" type="button" role="tab">Controls</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="ob-hint" class="ob-hint">Click any glowing star to begin tracing a constellation. Drag to pan, scroll to zoom, or click shooting stars mid-flight.</div>
+
+  <nav class="ob-dock" aria-label="Quick actions">
+    <button id="btn-shower" class="dock-btn" type="button">☄ Meteor Shower</button>
+    <button id="btn-hint" class="dock-btn" type="button">✨ Hint Line</button>
+    <button id="btn-wish" class="dock-btn" type="button">🌠 Send Wish</button>
+    <button id="btn-sound" class="dock-btn active" type="button">🔊 Harp</button>
+    <button id="btn-center" class="dock-btn" type="button">◎ Center</button>
+    <button id="btn-export" class="dock-btn" type="button">⤓ PNG</button>
+  </nav>
+
+  <div id="ob-toast" class="ob-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/observatory/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="observatory" data-ny-pos="bl"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

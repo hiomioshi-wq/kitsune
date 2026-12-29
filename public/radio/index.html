@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Radio — Global Live Radio &amp; Vinyl Deck</title>
+  <meta name="description" content="Stream live global Lo-Fi, Jazz, Ambient, Classical, and Tokyo internet radio on a tactile vinyl deck spun off from Kitsune.">
+  <meta name="theme-color" content="#0b0c12">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Radio — Global Live Radio &amp; Vinyl Deck">
+  <meta property="og:description" content="Stream live global Lo-Fi, Jazz, Ambient, Classical, and Tokyo internet radio on a tactile vinyl deck spun off from Kitsune.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Radio — Global Live Radio &amp; Vinyl Deck — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Radio — Global Live Radio &amp; Vinyl Deck">
+  <meta name="twitter:description" content="Stream live global Lo-Fi, Jazz, Ambient, Classical, and Tokyo internet radio on a tactile vinyl deck spun off from Kitsune.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Radio — Global Live Radio &amp; Vinyl Deck — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/radio/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <header class="rd-header">
+    <div class="rd-brand">
+      <div class="brand-mark" aria-hidden="true">◉</div>
+      <div>
+        <span class="brand-name">Kitsune Radio</span>
+        <span class="brand-sub">Live Global Vinyl Deck</span>
+      </div>
+    </div>
+    <nav class="rd-nav" aria-label="Kitsune suite">
+      <a href="/hub/">Hub</a>
+      <a href="/reader/">Folio</a>
+      <a href="/ambient/">Sound</a>
+      <a href="/studio/">Studio</a>
+      <a href="/browser/">Browser</a>
+      <a href="/">Kitsune</a>
+    </nav>
+  </header>
+
+  <main class="rd-main">
+    <!-- Left: Tactile Vinyl Deck -->
+    <section class="deck-card">
+      <div class="vinyl-wrap">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-label">
+            <span id="vinyl-tag">FM</span>
+            <strong>KITSUNE</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="now-playing">
+        <span class="live-badge" id="live-status">READY</span>
+        <h1 id="np-title">Select a Station</h1>
+        <p id="np-meta">Powered by Radio Browser open API</p>
+      </div>
+
+      <!-- Visualizer Bars -->
+      <div class="vu-bars" id="vu-bars" aria-hidden="true"></div>
+
+      <!-- Transport Controls -->
+      <div class="transport">
+        <button id="prev-btn" class="ctrl-btn" type="button" title="Previous station" aria-label="Previous station">⏮</button>
+        <button id="play-btn" class="ctrl-btn play" type="button" title="Play / Pause" aria-label="Play or Pause">▶</button>
+        <button id="next-btn" class="ctrl-btn" type="button" title="Next station" aria-label="Next station">⏭</button>
+        <button id="fav-btn" class="ctrl-btn" type="button" title="Save to Favorites" aria-label="Favorite station">☆</button>
+      </div>
+
+      <div class="vlc-bar">
+        <button id="vlc-open-btn" class="vlc-btn primary" type="button" title="Launch stream in VLC media player (vlc://)">Open in VLC</button>
+        <button id="m3u-one-btn" class="vlc-btn" type="button" title="Download .m3u playlist for VLC">Save .m3u</button>
+        <button id="copy-url-btn" class="vlc-btn" type="button" title="Copy raw stream URL for VLC">Copy URL</button>
+      </div>
+
+      <div class="deck-sliders">
+        <label class="vol-row">
+          <span>Vol</span>
+          <input id="vol-range" type="range" min="0" max="100" value="75" aria-label="Volume">
+          <strong id="vol-val">75%</strong>
+        </label>
+        <div class="sleep-row">
+          <span>Sleep</span>
+          <button class="sleep-chip active" data-sleep="0" type="button">Off</button>
+          <button class="sleep-chip" data-sleep="15" type="button">15m</button>
+          <button class="sleep-chip" data-sleep="30" type="button">30m</button>
+          <button class="sleep-chip" data-sleep="60" type="button">60m</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Station Discovery -->
+    <section class="dial-panel">
+      <div class="dial-top">
+        <form id="rd-search-form" class="rd-search">
+          <input id="rd-search" type="search" placeholder="Search global stations (e.g. tokyo, jazz, ambient)…" autocomplete="off">
+          <button class="pill-btn" type="submit">Tune</button>
+        </form>
+        <div class="genre-row" id="genre-row"></div>
+        <div class="dial-sub-actions">
+          <button id="export-all-m3u-btn" class="vlc-btn" type="button" title="Export all visible stations as a VLC .m3u playlist">Export List (.m3u)</button>
+        </div>
+      </div>
+      <div class="station-list" id="station-list"></div>
+    </section>
+  </main>
+
+  <audio id="radio-audio" crossorigin="anonymous" preload="none"></audio>
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script type="module" src="/radio/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="radio"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

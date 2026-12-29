@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Vellum Bell Tower · Ch. 5: Sunset Sketch (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262338"/><stop offset="1" stop-color="#50476e"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="576.8" cy="1298.5" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.61" transform="rotate(264 576.8 1298.5)"/><ellipse cx="865.6" cy="340.0" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.82" transform="rotate(116 865.6 340.0)"/><ellipse cx="421.6" cy="1149.0" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.45" transform="rotate(211 421.6 1149.0)"/><ellipse cx="175.9" cy="49.6" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.64" transform="rotate(264 175.9 49.6)"/><ellipse cx="6.6" cy="150.0" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.55" transform="rotate(208 6.6 150.0)"/><ellipse cx="225.2" cy="919.8" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.81" transform="rotate(203 225.2 919.8)"/><ellipse cx="631.8" cy="1080.5" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.65" transform="rotate(238 631.8 1080.5)"/><ellipse cx="589.5" cy="1146.5" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.68" transform="rotate(262 589.5 1146.5)"/><ellipse cx="823.2" cy="1327.1" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.45" transform="rotate(59 823.2 1327.1)"/><ellipse cx="895.5" cy="1374.6" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.64" transform="rotate(344 895.5 1374.6)"/><ellipse cx="561.1" cy="340.7" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.55" transform="rotate(142 561.1 340.7)"/><ellipse cx="456.0" cy="576.3" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.63" transform="rotate(30 456.0 576.3)"/><ellipse cx="821.2" cy="1185.9" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.46" transform="rotate(24 821.2 1185.9)"/><ellipse cx="216.9" cy="1022.7" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.66" transform="rotate(43 216.9 1022.7)"/><ellipse cx="428.3" cy="184.9" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.50" transform="rotate(202 428.3 184.9)"/><ellipse cx="17.0" cy="1349.5" rx="9" ry="4.5" fill="#fbf5ee" opacity="0.64" transform="rotate(60 17.0 1349.5)"/>
+    <path d="M 0 1500 L 0 1080 Q 500 900 1000 1080 L 1000 1500 Z" fill="#50476e" opacity=".7"/>
+        <g transform="translate(500 1080)">
+          <rect x="-66" y="-260" width="132" height="270" fill="#fbf5ee" stroke="#171424" stroke-width="5"/>
+          <polygon points="-86,-260 0,-360 86,-260" fill="#bf5b6e" stroke="#171424" stroke-width="5"/>
+          <circle cx="0" cy="-180" r="46" fill="#f7d486" stroke="#171424" stroke-width="5"/>
+          <line x1="0" y1="-180" x2="0" y2="-212" stroke="#171424" stroke-width="6" stroke-linecap="round"/>
+          <line x1="0" y1="-180" x2="22" y2="-172" stroke="#171424" stroke-width="5" stroke-linecap="round"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fbf5ee" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#171424" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#f7d486" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fbf5ee" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Vellum Bell Tower</text>
+    <text x="500" y="300" text-anchor="middle" fill="#f7d486" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 5: Sunset Sketch</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fbf5ee" stroke="#171424" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#171424" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 5 · CC BY 4.0</text>
+  </svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Orbit Drift Academy · Ch. 3: The Quiet Moon · Page 5</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="640" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#10162d"/>
+    <g fill="#fff4da" opacity=".8">
+      <circle cx="95" cy="92" r="2.5"/><circle cx="220" cy="145" r="2"/><circle cx="380" cy="65" r="3"/><circle cx="610" cy="110" r="2"/>
+      <circle cx="765" cy="80" r="3"/><circle cx="840" cy="190" r="2"/><circle cx="145" cy="310" r="2"/><circle cx="720" cy="360" r="2.5"/>
+    </g>
+    <circle cx="690" cy="240" r="120" fill="#ffae66" opacity=".85"/>
+    <ellipse cx="690" cy="240" rx="190" ry="30" fill="none" stroke="#fff4da" stroke-width="7" opacity=".6" transform="rotate(-14 690 240)"/>
+    <g transform="translate(340 290) rotate(-18)">
+      <path d="M-120 18 L40 -26 L130 0 L40 26 Z" fill="#8cb3ff" stroke="#20213a" stroke-width="5"/>
+      <ellipse cx="20" cy="-6" rx="34" ry="13" fill="#fff4da" opacity=".85"/>
+      <path d="M-120 18 L-195 36 L-145 0 Z" fill="#ffcf73"/>
+    </g>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Closing note.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Orbit Drift Academy · Ch. 3: The Quiet Moon</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="698" width="916" height="728" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#10162d"/>
+    <g fill="#fff4da" opacity=".8">
+      <circle cx="95" cy="92" r="2.5"/><circle cx="220" cy="145" r="2"/><circle cx="380" cy="65" r="3"/><circle cx="610" cy="110" r="2"/>
+      <circle cx="765" cy="80" r="3"/><circle cx="840" cy="190" r="2"/><circle cx="145" cy="310" r="2"/><circle cx="720" cy="360" r="2.5"/>
+    </g>
+    <circle cx="690" cy="240" r="120" fill="#8cb3ff" opacity=".85"/>
+    <ellipse cx="690" cy="240" rx="190" ry="30" fill="none" stroke="#fff4da" stroke-width="7" opacity=".6" transform="rotate(-14 690 240)"/>
+    <g transform="translate(340 290) rotate(-18)">
+      <path d="M-120 18 L40 -26 L130 0 L40 26 Z" fill="#ffae66" stroke="#20213a" stroke-width="5"/>
+      <ellipse cx="20" cy="-6" rx="34" ry="13" fill="#fff4da" opacity=".85"/>
+      <path d="M-120 18 L-195 36 L-145 0 Z" fill="#ffcf73"/>
+    </g>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">A calm frame before the next chapter unfolds.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">End of chapter · Kitsune Originals (CC BY 4.0)</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">5</text>
+</svg>

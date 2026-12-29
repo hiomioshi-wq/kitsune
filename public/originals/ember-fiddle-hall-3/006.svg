@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Ember Fiddle Hall · Ch. 3 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff5ee"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2646657"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2646657-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1c1f"/><stop offset="1" stop-color="#63383f"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2646657)">
+        <rect width="912" height="620" fill="url(#cp4-2646657-g)"/>
+        <ellipse cx="870.4" cy="20.8" rx="9" ry="4.5" fill="#ffcf78" opacity="0.53" transform="rotate(274 870.4 20.8)"/><ellipse cx="885.1" cy="509.7" rx="9" ry="4.5" fill="#ffcf78" opacity="0.53" transform="rotate(188 885.1 509.7)"/><ellipse cx="890.7" cy="24.4" rx="9" ry="4.5" fill="#ffcf78" opacity="0.70" transform="rotate(346 890.7 24.4)"/><ellipse cx="225.1" cy="408.5" rx="9" ry="4.5" fill="#ffcf78" opacity="0.72" transform="rotate(148 225.1 408.5)"/><ellipse cx="342.7" cy="200.0" rx="9" ry="4.5" fill="#ffcf78" opacity="0.43" transform="rotate(137 342.7 200.0)"/><ellipse cx="665.7" cy="262.6" rx="9" ry="4.5" fill="#ffcf78" opacity="0.61" transform="rotate(161 665.7 262.6)"/><ellipse cx="467.8" cy="416.1" rx="9" ry="4.5" fill="#ffcf78" opacity="0.63" transform="rotate(350 467.8 416.1)"/><ellipse cx="591.0" cy="487.1" rx="9" ry="4.5" fill="#ffcf78" opacity="0.66" transform="rotate(345 591.0 487.1)"/><ellipse cx="849.3" cy="128.1" rx="9" ry="4.5" fill="#ffcf78" opacity="0.78" transform="rotate(221 849.3 128.1)"/><ellipse cx="144.3" cy="595.5" rx="9" ry="4.5" fill="#ffcf78" opacity="0.69" transform="rotate(168 144.3 595.5)"/><ellipse cx="162.3" cy="46.2" rx="9" ry="4.5" fill="#ffcf78" opacity="0.58" transform="rotate(34 162.3 46.2)"/><ellipse cx="68.9" cy="111.7" rx="9" ry="4.5" fill="#ffcf78" opacity="0.67" transform="rotate(291 68.9 111.7)"/><ellipse cx="856.8" cy="121.2" rx="9" ry="4.5" fill="#ffcf78" opacity="0.82" transform="rotate(312 856.8 121.2)"/><ellipse cx="832.9" cy="140.5" rx="9" ry="4.5" fill="#ffcf78" opacity="0.73" transform="rotate(18 832.9 140.5)"/><ellipse cx="445.2" cy="49.8" rx="9" ry="4.5" fill="#ffcf78" opacity="0.57" transform="rotate(235 445.2 49.8)"/><ellipse cx="215.9" cy="16.9" rx="9" ry="4.5" fill="#ffcf78" opacity="0.56" transform="rotate(93 215.9 16.9)"/>
+        <g transform="translate(456 334.8) rotate(-12)">
+        <rect x="-12" y="-210" width="24" height="190" rx="6" fill="#1c1113"/>
+        <ellipse cx="0" cy="-20" rx="68" ry="62" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <ellipse cx="0" cy="68" rx="88" ry="74" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <rect x="-10" y="-120" width="20" height="210" fill="#ffcf78" opacity=".6"/>
+        <line x1="-130" y1="60" x2="130" y2="-20" stroke="#fff5ee" stroke-width="7" stroke-linecap="round"/>
+      </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fff5ee" stroke="#1c1113" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Golden morning spilled across the rooftops.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1c1113" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2646658"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2646658-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1c1f"/><stop offset="1" stop-color="#63383f"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2646658)">
+        <rect width="912" height="736" fill="url(#cp4-2646658-g)"/>
+        <circle cx="870.8" cy="59.4" r="1.6" fill="#ffcf78" opacity="0.43"/><circle cx="580.9" cy="272.6" r="2.7" fill="#ffcf78" opacity="0.36"/><circle cx="442.6" cy="46.3" r="1.5" fill="#ffcf78" opacity="0.44"/><circle cx="204.0" cy="292.1" r="2.0" fill="#ffcf78" opacity="0.34"/><circle cx="482.4" cy="161.6" r="2.1" fill="#ffcf78" opacity="0.77"/><circle cx="384.0" cy="471.8" r="0.9" fill="#ffcf78" opacity="0.55"/><circle cx="574.8" cy="54.0" r="1.9" fill="#ffcf78" opacity="0.40"/><circle cx="417.5" cy="192.7" r="1.8" fill="#ffcf78" opacity="0.65"/><circle cx="815.8" cy="388.9" r="0.6" fill="#ffcf78" opacity="0.67"/><circle cx="13.5" cy="374.3" r="1.4" fill="#ffcf78" opacity="0.68"/><circle cx="830.3" cy="461.2" r="2.0" fill="#ffcf78" opacity="0.78"/><circle cx="619.7" cy="85.8" r="1.0" fill="#ffcf78" opacity="0.44"/><circle cx="216.4" cy="262.9" r="0.7" fill="#ffcf78" opacity="0.69"/><circle cx="878.9" cy="3.9" r="2.5" fill="#ffcf78" opacity="0.33"/><circle cx="413.5" cy="308.5" r="2.7" fill="#ffcf78" opacity="0.27"/><circle cx="806.0" cy="280.3" r="1.2" fill="#ffcf78" opacity="0.53"/><circle cx="699.9" cy="174.5" r="1.8" fill="#ffcf78" opacity="0.36"/><circle cx="94.0" cy="470.7" r="2.2" fill="#ffcf78" opacity="0.56"/><circle cx="175.4" cy="59.0" r="2.7" fill="#ffcf78" opacity="0.60"/><circle cx="580.9" cy="93.5" r="2.6" fill="#ffcf78" opacity="0.43"/><circle cx="257.0" cy="98.4" r="1.6" fill="#ffcf78" opacity="0.30"/><circle cx="110.0" cy="293.3" r="1.0" fill="#ffcf78" opacity="0.54"/><circle cx="391.0" cy="312.6" r="1.2" fill="#ffcf78" opacity="0.41"/><circle cx="582.8" cy="392.4" r="2.6" fill="#ffcf78" opacity="0.43"/><circle cx="662.9" cy="220.9" r="2.6" fill="#ffcf78" opacity="0.42"/><circle cx="108.9" cy="332.3" r="2.1" fill="#ffcf78" opacity="0.70"/><circle cx="359.8" cy="42.3" r="2.6" fill="#ffcf78" opacity="0.62"/><circle cx="261.2" cy="394.2" r="2.3" fill="#ffcf78" opacity="0.42"/><circle cx="694.1" cy="132.7" r="1.5" fill="#ffcf78" opacity="0.43"/><circle cx="164.0" cy="112.6" r="2.2" fill="#ffcf78" opacity="0.49"/><circle cx="743.4" cy="92.0" r="0.9" fill="#ffcf78" opacity="0.49"/><circle cx="213.7" cy="208.0" r="2.2" fill="#ffcf78" opacity="0.31"/><circle cx="289.1" cy="413.5" r="2.5" fill="#ffcf78" opacity="0.78"/><circle cx="841.2" cy="364.8" r="1.1" fill="#ffcf78" opacity="0.40"/><circle cx="429.9" cy="455.6" r="2.0" fill="#ffcf78" opacity="0.27"/><circle cx="874.8" cy="27.6" r="2.2" fill="#ffcf78" opacity="0.50"/><circle cx="150.0" cy="389.6" r="1.8" fill="#ffcf78" opacity="0.39"/><circle cx="64.0" cy="304.7" r="1.3" fill="#ffcf78" opacity="0.29"/>
+        <g transform="translate(456 397.44000000000005) rotate(-12)">
+        <rect x="-12" y="-210" width="24" height="190" rx="6" fill="#1c1113"/>
+        <ellipse cx="0" cy="-20" rx="68" ry="62" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <ellipse cx="0" cy="68" rx="88" ry="74" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <rect x="-10" y="-120" width="20" height="210" fill="#ffcf78" opacity=".6"/>
+        <line x1="-130" y1="60" x2="130" y2="-20" stroke="#fff5ee" stroke-width="7" stroke-linecap="round"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff5ee" stroke="#1c1113" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 3: Lantern Stage · Kitsune Originals (CC</text><text x="46" y="96" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1c1113" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Ember Fiddle Hall · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

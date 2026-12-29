@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Lilac Laundromat · 02 / Missing Button · Page 5</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#4a3c69"/>
+    <circle cx="157" cy="335" r="1.4" fill="#e3c2ff" opacity="0.28"/><circle cx="236" cy="388" r="2.4" fill="#e3c2ff" opacity="0.44"/><circle cx="315" cy="441" r="3.4" fill="#e3c2ff" opacity="0.60"/><circle cx="394" cy="494" r="1.4" fill="#e3c2ff" opacity="0.76"/><circle cx="473" cy="547" r="2.4" fill="#e3c2ff" opacity="0.28"/><circle cx="552" cy="60" r="3.4" fill="#e3c2ff" opacity="0.44"/><circle cx="631" cy="113" r="1.4" fill="#e3c2ff" opacity="0.60"/><circle cx="710" cy="166" r="2.4" fill="#e3c2ff" opacity="0.76"/><circle cx="789" cy="219" r="3.4" fill="#e3c2ff" opacity="0.28"/><circle cx="868" cy="272" r="1.4" fill="#e3c2ff" opacity="0.44"/><circle cx="87" cy="325" r="2.4" fill="#e3c2ff" opacity="0.60"/><circle cx="166" cy="378" r="3.4" fill="#e3c2ff" opacity="0.76"/><circle cx="245" cy="431" r="1.4" fill="#e3c2ff" opacity="0.28"/><circle cx="324" cy="484" r="2.4" fill="#e3c2ff" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <rect x="388.32" y="303.2" width="176" height="128" rx="10" fill="#e3c2ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M476.32 303.2V431.2M410.32 335.2h46M410.32 367.2h46M496.32 335.2h46M496.32 367.2h46" stroke="#191a28" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The air smelled of cedar, rain, and warm paper,</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">promising a story worth staying up for.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#261f36"/>
+    <circle cx="200" cy="444" r="1.4" fill="#e3c2ff" opacity="0.28"/><circle cx="279" cy="29" r="2.4" fill="#e3c2ff" opacity="0.44"/><circle cx="358" cy="82" r="3.4" fill="#e3c2ff" opacity="0.60"/><circle cx="437" cy="135" r="1.4" fill="#e3c2ff" opacity="0.76"/><circle cx="516" cy="188" r="2.4" fill="#e3c2ff" opacity="0.28"/><circle cx="595" cy="241" r="3.4" fill="#e3c2ff" opacity="0.44"/><circle cx="674" cy="294" r="1.4" fill="#e3c2ff" opacity="0.60"/><circle cx="753" cy="347" r="2.4" fill="#e3c2ff" opacity="0.76"/><circle cx="832" cy="400" r="3.4" fill="#e3c2ff" opacity="0.28"/><circle cx="51" cy="453" r="1.4" fill="#e3c2ff" opacity="0.44"/><circle cx="130" cy="38" r="2.4" fill="#e3c2ff" opacity="0.60"/><circle cx="209" cy="91" r="3.4" fill="#e3c2ff" opacity="0.76"/><circle cx="288" cy="144" r="1.4" fill="#e3c2ff" opacity="0.28"/><circle cx="367" cy="197" r="2.4" fill="#e3c2ff" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="300.48" r="88" fill="#e3c2ff" opacity="0.18"/>
+        <rect x="438.32" y="254.48000000000002" width="76" height="98" rx="22" fill="#e3c2ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 254.48000000000002v-20h48v20M476.32 352.48v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">A gentle hum drifted down from the loft—</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">steady, familiar, and impossible to ignore.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">5</text>
+      </svg>

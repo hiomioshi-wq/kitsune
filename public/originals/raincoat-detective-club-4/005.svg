@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Raincoat Detective Club · Ch. 4: Case Closed · Page 5</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="640" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#20283d"/>
+    <g stroke="#fff4da" stroke-width="2" opacity=".18">
+      <line x1="120" y1="0" x2="60" y2="600"/><line x1="290" y1="0" x2="230" y2="600"/><line x1="480" y1="0" x2="420" y2="600"/><line x1="680" y1="0" x2="620" y2="600"/>
+    </g>
+    <rect x="640" y="130" width="16" height="420" fill="#1b1c2c"/>
+    <ellipse cx="648" cy="135" rx="48" ry="18" fill="#ffe89c"/>
+    <polygon points="600,135 696,135 780,550 510,550" fill="#ffe89c" opacity=".14"/>
+    <g transform="translate(360 320)" stroke="#20213a" stroke-width="6">
+      <circle cx="0" cy="0" r="78" fill="#8cc4d8" opacity=".35"/>
+      <line x1="56" y1="56" x2="140" y2="140" stroke="#f0c869" stroke-width="18" stroke-linecap="round"/>
+    </g>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Closing note.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Raincoat Detective Club · Ch. 4: Case Closed</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="698" width="916" height="728" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#20283d"/>
+    <g stroke="#fff4da" stroke-width="2" opacity=".18">
+      <line x1="120" y1="0" x2="60" y2="600"/><line x1="290" y1="0" x2="230" y2="600"/><line x1="480" y1="0" x2="420" y2="600"/><line x1="680" y1="0" x2="620" y2="600"/>
+    </g>
+    <rect x="640" y="130" width="16" height="420" fill="#1b1c2c"/>
+    <ellipse cx="648" cy="135" rx="48" ry="18" fill="#ffe89c"/>
+    <polygon points="600,135 696,135 780,550 510,550" fill="#ffe89c" opacity=".14"/>
+    <g transform="translate(360 320)" stroke="#20213a" stroke-width="6">
+      <circle cx="0" cy="0" r="78" fill="#f0c869" opacity=".35"/>
+      <line x1="56" y1="56" x2="140" y2="140" stroke="#8cc4d8" stroke-width="18" stroke-linecap="round"/>
+    </g>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">A calm frame before the next chapter unfolds.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">End of chapter · Kitsune Originals (CC BY 4.0)</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">5</text>
+</svg>

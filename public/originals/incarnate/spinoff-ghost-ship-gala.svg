@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050b16"/>
+      <stop offset="52%" stop-color="#0f223d"/>
+      <stop offset="100%" stop-color="#04070d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.56" r="0.46">
+      <stop offset="0%" stop-color="#5ad8ff" stop-opacity="0.42"/>
+      <stop offset="62%" stop-color="#5ad8ff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#5ad8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3d58e"/>
+      <stop offset="100%" stop-color="#5ad8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="url(#trim)" stroke-width="1.2" opacity="0.48"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#5ad8ff" stroke-width="0.6" opacity="0.24"/>
+  <circle cx="180" cy="300" r="148" fill="url(#glow)"/>
+  <path d="M72 344 L288 344 L264 388 L96 388 Z" fill="#0b182c" stroke="#f3d58e" stroke-width="2"/>
+    <rect x="118" y="314" width="124" height="30" fill="#0f223d" stroke="#5ad8ff" stroke-width="1.5"/>
+    <rect x="134" y="268" width="18" height="46" fill="#f3d58e" opacity="0.85"/>
+    <rect x="171" y="256" width="18" height="58" fill="#f3d58e" opacity="0.85"/>
+    <rect x="208" y="268" width="18" height="46" fill="#f3d58e" opacity="0.85"/>
+    <path d="M64 404 Q122 394 180 404 T296 404" fill="none" stroke="#5ad8ff" stroke-width="1.6" opacity="0.7"/>
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="5.5" fill="#5ad8ff">CALYPSO · ENCORE 11</text>
+  <line x1="112" y1="66" x2="248" y2="66" stroke="url(#trim)" stroke-width="0.9" opacity="0.6"/>
+  <text x="180" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f7efe3"><tspan x="180" dy="0">Ghost Ship</tspan><tspan x="180" dy="40">Gala</tspan></text>
+  <line x1="90" y1="450" x2="270" y2="450" stroke="url(#trim)" stroke-width="0.8" opacity="0.5"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5" fill="#f3d58e">1912 · MIDNIGHT WALTZ</text>
+</svg>

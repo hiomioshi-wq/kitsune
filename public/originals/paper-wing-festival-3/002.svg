@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Paper Wing Festival · Ch. 3 · Page 2</title>
+    <rect width="1000" height="1500" fill="#fff6fa"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2613549"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2613549-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2613549)">
+        <rect width="912" height="620" fill="url(#cp4-2613549-g)"/>
+        <ellipse cx="112.5" cy="8.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.74" transform="rotate(158 112.5 8.2)"/><ellipse cx="552.3" cy="378.7" rx="9" ry="4.5" fill="#ffd480" opacity="0.53" transform="rotate(269 552.3 378.7)"/><ellipse cx="397.6" cy="21.5" rx="9" ry="4.5" fill="#ffd480" opacity="0.80" transform="rotate(4 397.6 21.5)"/><ellipse cx="296.4" cy="546.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.50" transform="rotate(350 296.4 546.2)"/><ellipse cx="680.4" cy="43.9" rx="9" ry="4.5" fill="#ffd480" opacity="0.64" transform="rotate(308 680.4 43.9)"/><ellipse cx="202.5" cy="177.5" rx="9" ry="4.5" fill="#ffd480" opacity="0.55" transform="rotate(138 202.5 177.5)"/><ellipse cx="646.7" cy="117.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.48" transform="rotate(163 646.7 117.6)"/><ellipse cx="30.8" cy="504.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.75" transform="rotate(206 30.8 504.2)"/><ellipse cx="532.2" cy="474.5" rx="9" ry="4.5" fill="#ffd480" opacity="0.61" transform="rotate(129 532.2 474.5)"/><ellipse cx="644.4" cy="85.4" rx="9" ry="4.5" fill="#ffd480" opacity="0.74" transform="rotate(249 644.4 85.4)"/><ellipse cx="475.8" cy="161.5" rx="9" ry="4.5" fill="#ffd480" opacity="0.64" transform="rotate(132 475.8 161.5)"/><ellipse cx="85.0" cy="427.5" rx="9" ry="4.5" fill="#ffd480" opacity="0.50" transform="rotate(102 85.0 427.5)"/><ellipse cx="157.8" cy="45.0" rx="9" ry="4.5" fill="#ffd480" opacity="0.77" transform="rotate(190 157.8 45.0)"/><ellipse cx="878.1" cy="483.3" rx="9" ry="4.5" fill="#ffd480" opacity="0.64" transform="rotate(338 878.1 483.3)"/><ellipse cx="547.8" cy="274.0" rx="9" ry="4.5" fill="#ffd480" opacity="0.73" transform="rotate(337 547.8 274.0)"/><ellipse cx="294.9" cy="489.1" rx="9" ry="4.5" fill="#ffd480" opacity="0.54" transform="rotate(272 294.9 489.1)"/>
+        <path d="M 236 527 Q 336 384.4 456 297.59999999999997" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 272.8) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Miyu glanced up as the horizon shifted color.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1c1629" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2613550"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2613550-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2613550)">
+        <rect width="912" height="736" fill="url(#cp4-2613550-g)"/>
+        <ellipse cx="112.8" cy="76.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.76" transform="rotate(45 112.8 76.6)"/><ellipse cx="248.1" cy="263.8" rx="9" ry="4.5" fill="#ffd480" opacity="0.50" transform="rotate(65 248.1 263.8)"/><ellipse cx="861.6" cy="67.8" rx="9" ry="4.5" fill="#ffd480" opacity="0.66" transform="rotate(167 861.6 67.8)"/><ellipse cx="275.3" cy="612.9" rx="9" ry="4.5" fill="#ffd480" opacity="0.71" transform="rotate(72 275.3 612.9)"/><ellipse cx="820.1" cy="63.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.59" transform="rotate(55 820.1 63.2)"/><ellipse cx="832.8" cy="625.0" rx="9" ry="4.5" fill="#ffd480" opacity="0.58" transform="rotate(19 832.8 625.0)"/><ellipse cx="753.8" cy="464.7" rx="9" ry="4.5" fill="#ffd480" opacity="0.82" transform="rotate(19 753.8 464.7)"/><ellipse cx="769.4" cy="316.9" rx="9" ry="4.5" fill="#ffd480" opacity="0.82" transform="rotate(58 769.4 316.9)"/><ellipse cx="498.8" cy="273.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.58" transform="rotate(272 498.8 273.6)"/><ellipse cx="513.6" cy="706.4" rx="9" ry="4.5" fill="#ffd480" opacity="0.80" transform="rotate(212 513.6 706.4)"/><ellipse cx="231.8" cy="110.5" rx="9" ry="4.5" fill="#ffd480" opacity="0.44" transform="rotate(334 231.8 110.5)"/><ellipse cx="635.8" cy="506.9" rx="9" ry="4.5" fill="#ffd480" opacity="0.83" transform="rotate(245 635.8 506.9)"/><ellipse cx="429.4" cy="314.0" rx="9" ry="4.5" fill="#ffd480" opacity="0.71" transform="rotate(260 429.4 314.0)"/><ellipse cx="12.1" cy="413.0" rx="9" ry="4.5" fill="#ffd480" opacity="0.82" transform="rotate(263 12.1 413.0)"/><ellipse cx="516.0" cy="4.7" rx="9" ry="4.5" fill="#ffd480" opacity="0.57" transform="rotate(87 516.0 4.7)"/><ellipse cx="884.9" cy="255.8" rx="9" ry="4.5" fill="#ffd480" opacity="0.61" transform="rotate(271 884.9 255.8)"/>
+        <path d="M 236 625.6 Q 336 456.32 456 353.28" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 323.84) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    <text x="46" y="52" fill="#e87898" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">MIYU</text>
+    <text x="46" y="86" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">We found it right when we needed to.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1c1629" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Paper Wing Festival · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

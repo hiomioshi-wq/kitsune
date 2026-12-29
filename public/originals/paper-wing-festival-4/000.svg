@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Paper Wing Festival · Ch. 4: Evening Lift (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="940.8" cy="881.9" rx="9" ry="4.5" fill="#fff6fa" opacity="0.58" transform="rotate(353 940.8 881.9)"/><ellipse cx="138.6" cy="669.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.83" transform="rotate(251 138.6 669.7)"/><ellipse cx="960.5" cy="817.9" rx="9" ry="4.5" fill="#fff6fa" opacity="0.70" transform="rotate(287 960.5 817.9)"/><ellipse cx="980.0" cy="1306.0" rx="9" ry="4.5" fill="#fff6fa" opacity="0.56" transform="rotate(14 980.0 1306.0)"/><ellipse cx="85.4" cy="53.3" rx="9" ry="4.5" fill="#fff6fa" opacity="0.53" transform="rotate(111 85.4 53.3)"/><ellipse cx="973.3" cy="812.4" rx="9" ry="4.5" fill="#fff6fa" opacity="0.70" transform="rotate(359 973.3 812.4)"/><ellipse cx="971.3" cy="1229.1" rx="9" ry="4.5" fill="#fff6fa" opacity="0.65" transform="rotate(356 971.3 1229.1)"/><ellipse cx="330.7" cy="1313.1" rx="9" ry="4.5" fill="#fff6fa" opacity="0.62" transform="rotate(18 330.7 1313.1)"/><ellipse cx="379.4" cy="934.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.66" transform="rotate(211 379.4 934.7)"/><ellipse cx="175.5" cy="341.1" rx="9" ry="4.5" fill="#fff6fa" opacity="0.79" transform="rotate(38 175.5 341.1)"/><ellipse cx="553.2" cy="58.5" rx="9" ry="4.5" fill="#fff6fa" opacity="0.64" transform="rotate(295 553.2 58.5)"/><ellipse cx="700.2" cy="1423.2" rx="9" ry="4.5" fill="#fff6fa" opacity="0.78" transform="rotate(84 700.2 1423.2)"/><ellipse cx="658.4" cy="357.5" rx="9" ry="4.5" fill="#fff6fa" opacity="0.47" transform="rotate(237 658.4 357.5)"/><ellipse cx="387.8" cy="383.9" rx="9" ry="4.5" fill="#fff6fa" opacity="0.56" transform="rotate(352 387.8 383.9)"/><ellipse cx="284.5" cy="744.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.61" transform="rotate(52 284.5 744.8)"/><ellipse cx="294.1" cy="1367.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.58" transform="rotate(71 294.1 1367.7)"/>
+    <path d="M 280 1275 Q 380 930 500 720" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(500 660) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fff6fa" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="318" rx="16" fill="#1c1629" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Paper Wing</text><text x="500" y="294" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Festival</text>
+    <text x="500" y="374" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 4: Evening Lift</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 4 · CC BY 4.0</text>
+  </svg>

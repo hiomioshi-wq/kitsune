@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Iron Wind Pass · Ch. 5: Clear Sky · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)"><rect width="916" height="600" fill="#1b2433"/><path d="M0 190 Q240 120 480 210 T916 170" fill="none" stroke="#ff6b6b" stroke-width="10" opacity=".7"/><path d="M0 280 Q280 210 560 295 T916 250" fill="none" stroke="#74b9ff" stroke-width="8" opacity=".6"/><path d="M0 440 Q260 390 540 445 T916 420 V600 H0Z" fill="#20303b"/></g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#ff6b6b" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · ACTION</text>
+  <text x="92" y="224" fill="#fff4da" font-size="58" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Iron Wind Pass</text>
+  <text x="92" y="294" fill="#74b9ff" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 5: Clear Sky</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">By morning the pieces settle right where they belong.</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Another journey waits just past the bridge.</text>
+</svg>

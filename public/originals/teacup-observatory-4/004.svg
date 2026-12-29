@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Teacup Observatory · Ch. 4 · Page 4</title>
+    <rect width="1000" height="1500" fill="#fdf7f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1346610"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1346610-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24213b"/><stop offset="1" stop-color="#544875"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1346610)">
+        <rect width="912" height="620" fill="url(#cp3-1346610-g)"/>
+        <circle cx="107.7" cy="352.9" r="2.4" fill="#f7d486" opacity="0.40"/><circle cx="466.4" cy="222.7" r="0.9" fill="#f7d486" opacity="0.46"/><circle cx="359.0" cy="120.0" r="1.2" fill="#f7d486" opacity="0.61"/><circle cx="661.4" cy="5.6" r="2.8" fill="#f7d486" opacity="0.25"/><circle cx="639.8" cy="81.9" r="2.5" fill="#f7d486" opacity="0.49"/><circle cx="154.1" cy="194.3" r="1.6" fill="#f7d486" opacity="0.73"/><circle cx="873.4" cy="198.7" r="2.2" fill="#f7d486" opacity="0.64"/><circle cx="587.2" cy="368.2" r="1.6" fill="#f7d486" opacity="0.40"/><circle cx="464.3" cy="208.6" r="2.3" fill="#f7d486" opacity="0.65"/><circle cx="648.7" cy="198.4" r="1.5" fill="#f7d486" opacity="0.38"/><circle cx="850.8" cy="185.9" r="2.4" fill="#f7d486" opacity="0.73"/><circle cx="21.0" cy="371.3" r="2.7" fill="#f7d486" opacity="0.61"/><circle cx="362.4" cy="16.3" r="1.7" fill="#f7d486" opacity="0.58"/><circle cx="195.0" cy="10.6" r="2.3" fill="#f7d486" opacity="0.39"/><circle cx="534.8" cy="206.5" r="1.7" fill="#f7d486" opacity="0.26"/><circle cx="325.2" cy="270.3" r="1.7" fill="#f7d486" opacity="0.51"/><circle cx="168.6" cy="402.3" r="2.0" fill="#f7d486" opacity="0.45"/><circle cx="893.5" cy="397.2" r="2.2" fill="#f7d486" opacity="0.27"/><circle cx="846.8" cy="47.3" r="1.2" fill="#f7d486" opacity="0.42"/><circle cx="590.5" cy="366.5" r="0.7" fill="#f7d486" opacity="0.47"/><circle cx="195.6" cy="376.7" r="1.5" fill="#f7d486" opacity="0.80"/><circle cx="93.2" cy="17.0" r="0.7" fill="#f7d486" opacity="0.78"/><circle cx="251.2" cy="88.9" r="1.2" fill="#f7d486" opacity="0.78"/><circle cx="884.4" cy="327.0" r="1.9" fill="#f7d486" opacity="0.35"/><circle cx="835.3" cy="9.4" r="1.9" fill="#f7d486" opacity="0.73"/><circle cx="24.5" cy="383.2" r="0.6" fill="#f7d486" opacity="0.46"/><circle cx="739.9" cy="222.9" r="1.3" fill="#f7d486" opacity="0.25"/><circle cx="28.6" cy="117.3" r="1.2" fill="#f7d486" opacity="0.54"/><circle cx="336.1" cy="153.3" r="2.6" fill="#f7d486" opacity="0.60"/><circle cx="104.4" cy="347.6" r="1.8" fill="#f7d486" opacity="0.56"/><circle cx="137.6" cy="380.6" r="0.9" fill="#f7d486" opacity="0.34"/><circle cx="671.6" cy="126.2" r="1.5" fill="#f7d486" opacity="0.73"/><circle cx="787.5" cy="151.8" r="2.2" fill="#f7d486" opacity="0.28"/><circle cx="185.5" cy="256.0" r="1.4" fill="#f7d486" opacity="0.44"/><circle cx="823.1" cy="255.9" r="1.0" fill="#f7d486" opacity="0.60"/><circle cx="682.2" cy="83.7" r="1.6" fill="#f7d486" opacity="0.40"/><circle cx="425.3" cy="383.1" r="1.6" fill="#f7d486" opacity="0.65"/><circle cx="156.7" cy="59.7" r="2.4" fill="#f7d486" opacity="0.31"/>
+        <ellipse cx="456" cy="421.6" rx="150" ry="26" fill="#fdf7f0" stroke="#161326" stroke-width="5"/>
+        <path d="M 361 310 Q 361 421.6 456 421.6 Q 551 421.6 551 310 Z" fill="#f7d486" stroke="#161326" stroke-width="5"/>
+        <path d="M 548 328.6 a 26 26 0 1 1 0 42" fill="none" stroke="#f7d486" stroke-width="12"/>
+        <path d="M 424 272.8 Q 406 217 432 173.60000000000002" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <path d="M 472 272.8 Q 492 210.8 466 161.20000000000002" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#fdf7f0" stroke="#161326" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A warm glow spread across the sky as they shared a</text><text x="46" y="529" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">laugh.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#161326" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1346611"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1346611-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24213b"/><stop offset="1" stop-color="#544875"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1346611)">
+        <rect width="912" height="736" fill="url(#cp3-1346611-g)"/>
+        <ellipse cx="108.0" cy="711.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.54" transform="rotate(184 108.0 711.3)"/><ellipse cx="162.3" cy="221.0" rx="9" ry="4.5" fill="#f7d486" opacity="0.53" transform="rotate(199 162.3 221.0)"/><ellipse cx="822.9" cy="261.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.55" transform="rotate(268 822.9 261.4)"/><ellipse cx="640.3" cy="710.8" rx="9" ry="4.5" fill="#f7d486" opacity="0.61" transform="rotate(81 640.3 710.8)"/><ellipse cx="779.5" cy="160.8" rx="9" ry="4.5" fill="#f7d486" opacity="0.55" transform="rotate(61 779.5 160.8)"/><ellipse cx="784.4" cy="33.1" rx="9" ry="4.5" fill="#f7d486" opacity="0.82" transform="rotate(42 784.4 33.1)"/><ellipse cx="68.5" cy="688.1" rx="9" ry="4.5" fill="#f7d486" opacity="0.62" transform="rotate(111 68.5 688.1)"/><ellipse cx="413.8" cy="390.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.59" transform="rotate(13 413.8 390.7)"/><ellipse cx="430.9" cy="91.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.69" transform="rotate(59 430.9 91.3)"/><ellipse cx="517.9" cy="231.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.58" transform="rotate(111 517.9 231.3)"/><ellipse cx="606.8" cy="258.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.59" transform="rotate(134 606.8 258.3)"/><ellipse cx="571.7" cy="677.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.58" transform="rotate(128 571.7 677.4)"/><ellipse cx="634.1" cy="290.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.60" transform="rotate(252 634.1 290.4)"/><ellipse cx="241.0" cy="594.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.70" transform="rotate(204 241.0 594.6)"/><ellipse cx="503.0" cy="56.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.70" transform="rotate(291 503.0 56.6)"/><ellipse cx="3.2" cy="168.8" rx="9" ry="4.5" fill="#f7d486" opacity="0.69" transform="rotate(183 3.2 168.8)"/>
+        <ellipse cx="456" cy="500.48" rx="150" ry="26" fill="#fdf7f0" stroke="#161326" stroke-width="5"/>
+        <path d="M 361 368 Q 361 500.48 456 500.48 Q 551 500.48 551 368 Z" fill="#f7d486" stroke="#161326" stroke-width="5"/>
+        <path d="M 548 390.08000000000004 a 26 26 0 1 1 0 42" fill="none" stroke="#f7d486" stroke-width="12"/>
+        <path d="M 424 323.84 Q 406 257.59999999999997 432 206.08" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <path d="M 472 323.84 Q 492 250.24 466 191.36" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fdf7f0" stroke="#161326" stroke-width="4"/>
+    <text x="46" y="52" fill="#c96f6f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">HARU</text>
+    <text x="46" y="86" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Hold on—I want to remember this exact minute.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#161326" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Teacup Observatory · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

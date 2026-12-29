@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Open Folio Guild · Ch. 3 · Page 6</title>
+    <rect width="1000" height="1500" fill="#faf6f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3545657"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3545657-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3545657)">
+        <rect width="912" height="620" fill="url(#cp5-3545657-g)"/>
+        <ellipse cx="332.0" cy="445.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.40" transform="rotate(179 332.0 445.4)"/><ellipse cx="124.2" cy="552.8" rx="9" ry="4.5" fill="#ffd98a" opacity="0.76" transform="rotate(293 124.2 552.8)"/><ellipse cx="804.0" cy="145.8" rx="9" ry="4.5" fill="#ffd98a" opacity="0.76" transform="rotate(114 804.0 145.8)"/><ellipse cx="455.6" cy="435.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.54" transform="rotate(35 455.6 435.0)"/><ellipse cx="11.5" cy="249.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.82" transform="rotate(212 11.5 249.7)"/><ellipse cx="847.2" cy="339.8" rx="9" ry="4.5" fill="#ffd98a" opacity="0.51" transform="rotate(229 847.2 339.8)"/><ellipse cx="58.6" cy="519.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.44" transform="rotate(338 58.6 519.7)"/><ellipse cx="477.3" cy="280.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.64" transform="rotate(267 477.3 280.4)"/><ellipse cx="726.9" cy="13.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.51" transform="rotate(296 726.9 13.4)"/><ellipse cx="160.5" cy="141.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.72" transform="rotate(48 160.5 141.9)"/><ellipse cx="852.6" cy="572.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.72" transform="rotate(234 852.6 572.6)"/><ellipse cx="903.3" cy="554.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.82" transform="rotate(93 903.3 554.9)"/><ellipse cx="899.9" cy="430.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.68" transform="rotate(277 899.9 430.3)"/><ellipse cx="8.3" cy="87.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.64" transform="rotate(143 8.3 87.4)"/><ellipse cx="348.7" cy="257.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.83" transform="rotate(84 348.7 257.3)"/><ellipse cx="231.8" cy="534.8" rx="9" ry="4.5" fill="#ffd98a" opacity="0.44" transform="rotate(221 231.8 534.8)"/>
+        <g transform="translate(456 347.20000000000005)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0f1726" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Sunlight warmed the rooftops below as the chapter</text><text x="46" y="529" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">closed.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3545658"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3545658-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3545658)">
+        <rect width="912" height="736" fill="url(#cp5-3545658-g)"/>
+        <circle cx="332.4" cy="387.1" r="1.0" fill="#ffd98a" opacity="0.27"/><circle cx="732.0" cy="305.9" r="1.1" fill="#ffd98a" opacity="0.65"/><circle cx="355.9" cy="140.0" r="2.3" fill="#ffd98a" opacity="0.52"/><circle cx="434.5" cy="312.6" r="1.3" fill="#ffd98a" opacity="0.68"/><circle cx="151.2" cy="199.9" r="2.6" fill="#ffd98a" opacity="0.70"/><circle cx="565.5" cy="53.1" r="1.3" fill="#ffd98a" opacity="0.42"/><circle cx="165.6" cy="133.9" r="1.8" fill="#ffd98a" opacity="0.72"/><circle cx="303.9" cy="33.3" r="1.3" fill="#ffd98a" opacity="0.63"/><circle cx="693.4" cy="300.4" r="1.1" fill="#ffd98a" opacity="0.34"/><circle cx="29.7" cy="24.3" r="0.7" fill="#ffd98a" opacity="0.72"/><circle cx="608.6" cy="389.0" r="1.1" fill="#ffd98a" opacity="0.40"/><circle cx="542.1" cy="427.8" r="2.0" fill="#ffd98a" opacity="0.62"/><circle cx="259.6" cy="23.0" r="2.7" fill="#ffd98a" opacity="0.51"/><circle cx="54.3" cy="441.3" r="1.0" fill="#ffd98a" opacity="0.77"/><circle cx="316.9" cy="468.6" r="1.8" fill="#ffd98a" opacity="0.58"/><circle cx="821.8" cy="201.5" r="1.9" fill="#ffd98a" opacity="0.39"/><circle cx="221.7" cy="274.1" r="0.9" fill="#ffd98a" opacity="0.54"/><circle cx="779.2" cy="205.1" r="0.9" fill="#ffd98a" opacity="0.61"/><circle cx="795.1" cy="148.1" r="1.8" fill="#ffd98a" opacity="0.53"/><circle cx="282.2" cy="402.0" r="2.1" fill="#ffd98a" opacity="0.38"/><circle cx="64.7" cy="333.1" r="2.7" fill="#ffd98a" opacity="0.41"/><circle cx="243.0" cy="394.2" r="2.8" fill="#ffd98a" opacity="0.41"/><circle cx="548.6" cy="42.1" r="1.8" fill="#ffd98a" opacity="0.34"/><circle cx="777.9" cy="262.6" r="1.6" fill="#ffd98a" opacity="0.58"/><circle cx="635.3" cy="393.5" r="0.9" fill="#ffd98a" opacity="0.61"/><circle cx="368.5" cy="108.5" r="1.6" fill="#ffd98a" opacity="0.36"/><circle cx="157.5" cy="319.3" r="1.0" fill="#ffd98a" opacity="0.35"/><circle cx="95.9" cy="222.5" r="2.7" fill="#ffd98a" opacity="0.41"/><circle cx="94.8" cy="277.5" r="2.0" fill="#ffd98a" opacity="0.46"/><circle cx="179.5" cy="446.3" r="0.9" fill="#ffd98a" opacity="0.60"/><circle cx="53.0" cy="373.1" r="2.1" fill="#ffd98a" opacity="0.46"/><circle cx="677.0" cy="162.6" r="1.4" fill="#ffd98a" opacity="0.27"/><circle cx="816.5" cy="63.6" r="0.6" fill="#ffd98a" opacity="0.68"/><circle cx="873.7" cy="347.8" r="1.8" fill="#ffd98a" opacity="0.52"/><circle cx="118.4" cy="406.6" r="2.1" fill="#ffd98a" opacity="0.54"/><circle cx="96.3" cy="33.5" r="1.3" fill="#ffd98a" opacity="0.34"/><circle cx="778.4" cy="236.7" r="1.2" fill="#ffd98a" opacity="0.57"/><circle cx="864.1" cy="93.5" r="2.7" fill="#ffd98a" opacity="0.36"/>
+        <g transform="translate(456 412.16)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0f1726" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 3: Across the Ridge · Kitsune Originals</text><text x="46" y="96" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">(CC BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Open Folio Guild · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Fox Shrine Chronicles · Ch. 4: Homeward Ember · Page 2</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#2d2444"/>
+    <circle cx="458" cy="210" r="115" fill="#ffd591" opacity=".9"/>
+    <path d="M0 440 Q240 360 458 415 T916 390 V600 H0Z" fill="#271f33"/>
+    <g stroke="#201826" stroke-width="5" fill="#e85d4a">
+      <rect x="295" y="245" width="34" height="235"/><rect x="587" y="245" width="34" height="235"/>
+      <path d="M210 215 Q458 175 706 215 L694 248 Q458 214 222 248Z"/>
+      <rect x="255" y="278" width="406" height="26" rx="4"/>
+    </g>
+    <circle cx="458" cy="260" r="16" fill="#fff4da"/>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">A single warm pebble rests in Aoi's pocket.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Fox Shrine Chronicles · Ch. 4: Homeward Ember</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#2d2444"/>
+    <circle cx="458" cy="210" r="115" fill="#e85d4a" opacity=".9"/>
+    <path d="M0 440 Q240 360 458 415 T916 390 V600 H0Z" fill="#271f33"/>
+    <g stroke="#201826" stroke-width="5" fill="#ffd591">
+      <rect x="295" y="245" width="34" height="235"/><rect x="587" y="245" width="34" height="235"/>
+      <path d="M210 215 Q458 175 706 215 L694 248 Q458 214 222 248Z"/>
+      <rect x="255" y="278" width="406" height="26" rx="4"/>
+    </g>
+    <circle cx="458" cy="260" r="16" fill="#fff4da"/>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Every small detail carries a hint of what comes next.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Continued on page 3 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">2</text>
+</svg>

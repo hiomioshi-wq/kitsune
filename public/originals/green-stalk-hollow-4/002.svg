@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Green Stalk Hollow · Ch. 4 · Page 2</title>
+    <rect width="1000" height="1500" fill="#f4f8f0"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-849556"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp2-849556-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172d23"/><stop offset="1" stop-color="#2f5744"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-849556)">
+      <rect width="912" height="620" fill="url(#cp2-849556-g)"/>
+      <ellipse cx="441.0" cy="128.0" rx="9" ry="4.5" fill="#9be090" opacity="0.46" transform="rotate(303 441.0 128.0)"/><ellipse cx="722.5" cy="542.6" rx="9" ry="4.5" fill="#9be090" opacity="0.80" transform="rotate(159 722.5 542.6)"/><ellipse cx="457.5" cy="182.4" rx="9" ry="4.5" fill="#9be090" opacity="0.41" transform="rotate(52 457.5 182.4)"/><ellipse cx="856.9" cy="159.5" rx="9" ry="4.5" fill="#9be090" opacity="0.63" transform="rotate(111 856.9 159.5)"/><ellipse cx="718.4" cy="513.1" rx="9" ry="4.5" fill="#9be090" opacity="0.64" transform="rotate(142 718.4 513.1)"/><ellipse cx="564.6" cy="97.5" rx="9" ry="4.5" fill="#9be090" opacity="0.59" transform="rotate(218 564.6 97.5)"/><ellipse cx="867.1" cy="325.6" rx="9" ry="4.5" fill="#9be090" opacity="0.82" transform="rotate(298 867.1 325.6)"/><ellipse cx="871.1" cy="257.9" rx="9" ry="4.5" fill="#9be090" opacity="0.45" transform="rotate(233 871.1 257.9)"/><ellipse cx="198.2" cy="448.5" rx="9" ry="4.5" fill="#9be090" opacity="0.68" transform="rotate(158 198.2 448.5)"/><ellipse cx="166.8" cy="249.8" rx="9" ry="4.5" fill="#9be090" opacity="0.50" transform="rotate(302 166.8 249.8)"/><ellipse cx="166.9" cy="94.4" rx="9" ry="4.5" fill="#9be090" opacity="0.46" transform="rotate(18 166.9 94.4)"/><ellipse cx="164.8" cy="588.4" rx="9" ry="4.5" fill="#9be090" opacity="0.82" transform="rotate(289 164.8 588.4)"/><ellipse cx="571.7" cy="324.2" rx="9" ry="4.5" fill="#9be090" opacity="0.66" transform="rotate(345 571.7 324.2)"/><ellipse cx="60.8" cy="55.7" rx="9" ry="4.5" fill="#9be090" opacity="0.73" transform="rotate(12 60.8 55.7)"/><ellipse cx="354.6" cy="575.4" rx="9" ry="4.5" fill="#9be090" opacity="0.50" transform="rotate(52 354.6 575.4)"/><ellipse cx="780.7" cy="385.8" rx="9" ry="4.5" fill="#9be090" opacity="0.63" transform="rotate(55 780.7 385.8)"/>
+      
+        <rect x="117.68" y="0" width="18" height="620" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="115.68" y1="124" x2="143.68" y2="124" stroke="#101f18" stroke-width="4"/>
+            <line x1="115.68" y1="341" x2="143.68" y2="341" stroke="#101f18" stroke-width="4"/><rect x="245.36" y="0" width="24" height="620" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="243.36" y1="210.8" x2="271.36" y2="210.8" stroke="#101f18" stroke-width="4"/>
+            <line x1="243.36" y1="434.00000000000006" x2="271.36" y2="434.00000000000006" stroke="#101f18" stroke-width="4"/><rect x="373.03999999999996" y="0" width="18" height="620" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="371.03999999999996" y1="297.6" x2="399.03999999999996" y2="297.6" stroke="#101f18" stroke-width="4"/>
+            <line x1="371.03999999999996" y1="341" x2="399.03999999999996" y2="341" stroke="#101f18" stroke-width="4"/><rect x="537.1999999999999" y="0" width="24" height="620" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="535.1999999999999" y1="124" x2="563.1999999999999" y2="124" stroke="#101f18" stroke-width="4"/>
+            <line x1="535.1999999999999" y1="434.00000000000006" x2="563.1999999999999" y2="434.00000000000006" stroke="#101f18" stroke-width="4"/><rect x="664.88" y="0" width="18" height="620" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="662.88" y1="210.8" x2="690.88" y2="210.8" stroke="#101f18" stroke-width="4"/>
+            <line x1="662.88" y1="341" x2="690.88" y2="341" stroke="#101f18" stroke-width="4"/><rect x="792.5600000000001" y="0" width="24" height="620" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="790.5600000000001" y1="297.6" x2="818.5600000000001" y2="297.6" stroke="#101f18" stroke-width="4"/>
+            <line x1="790.5600000000001" y1="434.00000000000006" x2="818.5600000000001" y2="434.00000000000006" stroke="#101f18" stroke-width="4"/>
+        <circle cx="456" cy="217" r="82" fill="#f4f8f0" opacity=".3"/>
+      <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#f4f8f0" stroke="#101f18" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A soft light flickered just past the bend as Kiro</text><text x="46" y="529" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">stepped forward.</text>
+  </g>
+    </g>
+    <rect width="912" height="620" rx="6" fill="none" stroke="#101f18" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 688)">
+    <defs>
+      <clipPath id="cp2-849557"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp2-849557-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172d23"/><stop offset="1" stop-color="#2f5744"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-849557)">
+      <rect width="912" height="736" fill="url(#cp2-849557-g)"/>
+      <ellipse cx="441.4" cy="218.7" rx="9" ry="4.5" fill="#9be090" opacity="0.48" transform="rotate(189 441.4 218.7)"/><ellipse cx="418.3" cy="458.5" rx="9" ry="4.5" fill="#9be090" opacity="0.76" transform="rotate(314 418.3 458.5)"/><ellipse cx="9.5" cy="258.8" rx="9" ry="4.5" fill="#9be090" opacity="0.72" transform="rotate(215 9.5 258.8)"/><ellipse cx="835.8" cy="153.9" rx="9" ry="4.5" fill="#9be090" opacity="0.84" transform="rotate(193 835.8 153.9)"/><ellipse cx="858.1" cy="620.3" rx="9" ry="4.5" fill="#9be090" opacity="0.59" transform="rotate(249 858.1 620.3)"/><ellipse cx="282.8" cy="530.0" rx="9" ry="4.5" fill="#9be090" opacity="0.62" transform="rotate(99 282.8 530.0)"/><ellipse cx="62.2" cy="711.7" rx="9" ry="4.5" fill="#9be090" opacity="0.71" transform="rotate(154 62.2 711.7)"/><ellipse cx="697.7" cy="24.4" rx="9" ry="4.5" fill="#9be090" opacity="0.52" transform="rotate(84 697.7 24.4)"/><ellipse cx="164.8" cy="242.7" rx="9" ry="4.5" fill="#9be090" opacity="0.64" transform="rotate(301 164.8 242.7)"/><ellipse cx="36.0" cy="165.6" rx="9" ry="4.5" fill="#9be090" opacity="0.57" transform="rotate(266 36.0 165.6)"/><ellipse cx="834.9" cy="30.9" rx="9" ry="4.5" fill="#9be090" opacity="0.71" transform="rotate(219 834.9 30.9)"/><ellipse cx="715.6" cy="697.9" rx="9" ry="4.5" fill="#9be090" opacity="0.71" transform="rotate(72 715.6 697.9)"/><ellipse cx="843.3" cy="645.5" rx="9" ry="4.5" fill="#9be090" opacity="0.60" transform="rotate(54 843.3 645.5)"/><ellipse cx="106.8" cy="641.4" rx="9" ry="4.5" fill="#9be090" opacity="0.47" transform="rotate(298 106.8 641.4)"/><ellipse cx="322.8" cy="362.6" rx="9" ry="4.5" fill="#9be090" opacity="0.79" transform="rotate(162 322.8 362.6)"/><ellipse cx="458.8" cy="133.2" rx="9" ry="4.5" fill="#9be090" opacity="0.70" transform="rotate(55 458.8 133.2)"/>
+      
+        <rect x="117.68" y="0" width="18" height="736" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="115.68" y1="147.20000000000002" x2="143.68" y2="147.20000000000002" stroke="#101f18" stroke-width="4"/>
+            <line x1="115.68" y1="404.8" x2="143.68" y2="404.8" stroke="#101f18" stroke-width="4"/><rect x="245.36" y="0" width="24" height="736" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="243.36" y1="250.24" x2="271.36" y2="250.24" stroke="#101f18" stroke-width="4"/>
+            <line x1="243.36" y1="515.2" x2="271.36" y2="515.2" stroke="#101f18" stroke-width="4"/><rect x="373.03999999999996" y="0" width="18" height="736" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="371.03999999999996" y1="353.28000000000003" x2="399.03999999999996" y2="353.28000000000003" stroke="#101f18" stroke-width="4"/>
+            <line x1="371.03999999999996" y1="404.8" x2="399.03999999999996" y2="404.8" stroke="#101f18" stroke-width="4"/><rect x="537.1999999999999" y="0" width="24" height="736" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="535.1999999999999" y1="147.20000000000002" x2="563.1999999999999" y2="147.20000000000002" stroke="#101f18" stroke-width="4"/>
+            <line x1="535.1999999999999" y1="515.2" x2="563.1999999999999" y2="515.2" stroke="#101f18" stroke-width="4"/><rect x="664.88" y="0" width="18" height="736" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="662.88" y1="250.24" x2="690.88" y2="250.24" stroke="#101f18" stroke-width="4"/>
+            <line x1="662.88" y1="404.8" x2="690.88" y2="404.8" stroke="#101f18" stroke-width="4"/><rect x="792.5600000000001" y="0" width="24" height="736" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="790.5600000000001" y1="353.28000000000003" x2="818.5600000000001" y2="353.28000000000003" stroke="#101f18" stroke-width="4"/>
+            <line x1="790.5600000000001" y1="515.2" x2="818.5600000000001" y2="515.2" stroke="#101f18" stroke-width="4"/>
+        <circle cx="456" cy="257.59999999999997" r="82" fill="#f4f8f0" opacity=".3"/>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f4f8f0" stroke="#101f18" stroke-width="4"/>
+    <text x="46" y="52" fill="#5d9e70" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KIRO</text>
+    <text x="46" y="86" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Someone left this behind on purpose. I'm sure of it.</text>
+  </g>
+    </g>
+    <rect width="912" height="736" rx="6" fill="none" stroke="#101f18" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Green Stalk Hollow · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

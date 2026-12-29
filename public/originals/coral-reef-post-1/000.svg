@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Coral Reef Post · Ch. 1: First Light · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)"><rect width="916" height="600" fill="#16354a"/><circle cx="240" cy="150" r="78" fill="#ff6e40"/><path d="M0 360 Q140 280 280 360 T560 360 T840 360 T916 350 V600 H0Z" fill="#4ecdc4"/><path d="M0 430 Q180 360 360 430 T720 430 T916 420 V600 H0Z" fill="#19344d"/></g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#ff6e40" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · ADVENTURE</text>
+  <text x="92" y="224" fill="#fff4da" font-size="58" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Coral Reef Post</text>
+  <text x="92" y="294" fill="#4ecdc4" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 1: First Light</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">A small sign changes the course of an ordinary morning.</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Everyone realizes the story has already begun.</text>
+</svg>

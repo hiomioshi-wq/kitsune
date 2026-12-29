@@ -1,0 +1,5 @@
+Contact: mailto:denjiharumI@gmail.com
+Policy: /dmca.html
+Terms: /terms.html
+Blocklist: /removed-stations.json
+Takedown-SLA: immediate upon valid owner or rights-holder email

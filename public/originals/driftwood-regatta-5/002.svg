@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Driftwood Regatta · Ch. 5 · Page 2</title>
+    <rect width="1000" height="1500" fill="#faf6f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3673563"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3673563-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3673563)">
+        <rect width="912" height="620" fill="url(#cp5-3673563-g)"/>
+        <ellipse cx="852.1" cy="170.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.68" transform="rotate(286 852.1 170.0)"/><ellipse cx="154.5" cy="370.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.52" transform="rotate(13 154.5 370.7)"/><ellipse cx="546.7" cy="150.1" rx="9" ry="4.5" fill="#ffd98a" opacity="0.57" transform="rotate(198 546.7 150.1)"/><ellipse cx="832.7" cy="549.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.71" transform="rotate(161 832.7 549.6)"/><ellipse cx="324.0" cy="380.5" rx="9" ry="4.5" fill="#ffd98a" opacity="0.63" transform="rotate(108 324.0 380.5)"/><ellipse cx="91.9" cy="454.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.54" transform="rotate(151 91.9 454.7)"/><ellipse cx="854.7" cy="78.8" rx="9" ry="4.5" fill="#ffd98a" opacity="0.67" transform="rotate(165 854.7 78.8)"/><ellipse cx="533.7" cy="239.5" rx="9" ry="4.5" fill="#ffd98a" opacity="0.67" transform="rotate(284 533.7 239.5)"/><ellipse cx="214.8" cy="157.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.57" transform="rotate(122 214.8 157.9)"/><ellipse cx="117.5" cy="87.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.47" transform="rotate(313 117.5 87.6)"/><ellipse cx="235.9" cy="447.5" rx="9" ry="4.5" fill="#ffd98a" opacity="0.49" transform="rotate(316 235.9 447.5)"/><ellipse cx="477.5" cy="552.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.58" transform="rotate(209 477.5 552.7)"/><ellipse cx="828.5" cy="363.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.64" transform="rotate(246 828.5 363.6)"/><ellipse cx="475.8" cy="148.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.63" transform="rotate(323 475.8 148.0)"/><ellipse cx="517.8" cy="546.5" rx="9" ry="4.5" fill="#ffd98a" opacity="0.68" transform="rotate(137 517.8 546.5)"/><ellipse cx="529.8" cy="103.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.48" transform="rotate(218 529.8 103.7)"/>
+        <rect x="0" y="396.8" width="912" height="223.2" fill="#39567d" opacity=".85"/>
+        <g transform="translate(456 396.8)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0f1726"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#faf6f0" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#ffd98a" stroke="#0f1726" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Haru traced the quiet trail past the old milepost.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3673564"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3673564-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3673564)">
+        <rect width="912" height="736" fill="url(#cp5-3673564-g)"/>
+        <ellipse cx="852.5" cy="268.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.70" transform="rotate(173 852.5 268.6)"/><ellipse cx="762.3" cy="254.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.48" transform="rotate(169 762.3 254.3)"/><ellipse cx="98.6" cy="220.5" rx="9" ry="4.5" fill="#ffd98a" opacity="0.43" transform="rotate(2 98.6 220.5)"/><ellipse cx="811.6" cy="616.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.47" transform="rotate(244 811.6 616.9)"/><ellipse cx="463.7" cy="462.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.58" transform="rotate(216 463.7 462.9)"/><ellipse cx="722.2" cy="218.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.57" transform="rotate(32 722.2 218.0)"/><ellipse cx="49.7" cy="418.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.57" transform="rotate(21 49.7 418.7)"/><ellipse cx="360.3" cy="2.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.74" transform="rotate(136 360.3 2.7)"/><ellipse cx="181.3" cy="633.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.54" transform="rotate(265 181.3 633.7)"/><ellipse cx="898.7" cy="709.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.53" transform="rotate(276 898.7 709.0)"/><ellipse cx="903.9" cy="450.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.74" transform="rotate(157 903.9 450.0)"/><ellipse cx="116.2" cy="655.5" rx="9" ry="4.5" fill="#ffd98a" opacity="0.47" transform="rotate(352 116.2 655.5)"/><ellipse cx="188.1" cy="692.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.58" transform="rotate(315 188.1 692.2)"/><ellipse cx="521.8" cy="15.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.82" transform="rotate(248 521.8 15.0)"/><ellipse cx="486.0" cy="328.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.52" transform="rotate(247 486.0 328.2)"/><ellipse cx="207.8" cy="534.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.55" transform="rotate(218 207.8 534.3)"/>
+        <rect x="0" y="471.04" width="912" height="264.96" fill="#39567d" opacity=".85"/>
+        <g transform="translate(456 471.04)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0f1726"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#faf6f0" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#ffd98a" stroke="#0f1726" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="124" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    <text x="46" y="52" fill="#d95b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">HARU</text>
+    <text x="46" y="86" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Look—someone left a lantern right where we needed</text><text x="46" y="118" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">it.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Driftwood Regatta · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

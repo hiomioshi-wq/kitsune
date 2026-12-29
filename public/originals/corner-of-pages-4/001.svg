@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Corner of Pages · Ch. 4 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fbf5ec"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-756029"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp2-756029-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262335"/><stop offset="1" stop-color="#4f4668"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-756029)">
+      <rect width="912" height="730" fill="url(#cp2-756029-g)"/>
+      <circle cx="216.1" cy="453.4" r="0.9" fill="#fbf5ec" opacity="0.31"/><circle cx="184.7" cy="342.1" r="2.4" fill="#fbf5ec" opacity="0.72"/><circle cx="822.1" cy="146.6" r="1.8" fill="#fbf5ec" opacity="0.58"/><circle cx="35.2" cy="289.7" r="1.9" fill="#fbf5ec" opacity="0.26"/><circle cx="669.1" cy="89.2" r="2.2" fill="#fbf5ec" opacity="0.58"/><circle cx="297.9" cy="220.5" r="2.3" fill="#fbf5ec" opacity="0.61"/><circle cx="85.9" cy="123.2" r="1.9" fill="#fbf5ec" opacity="0.63"/><circle cx="757.6" cy="27.5" r="2.4" fill="#fbf5ec" opacity="0.79"/><circle cx="452.9" cy="311.5" r="1.1" fill="#fbf5ec" opacity="0.62"/><circle cx="353.1" cy="36.5" r="2.4" fill="#fbf5ec" opacity="0.75"/><circle cx="478.5" cy="420.2" r="2.3" fill="#fbf5ec" opacity="0.76"/><circle cx="207.7" cy="147.3" r="1.9" fill="#fbf5ec" opacity="0.73"/><circle cx="54.8" cy="378.8" r="2.4" fill="#fbf5ec" opacity="0.60"/><circle cx="559.1" cy="427.1" r="1.1" fill="#fbf5ec" opacity="0.55"/><circle cx="751.1" cy="296.4" r="0.6" fill="#fbf5ec" opacity="0.36"/><circle cx="712.5" cy="311.2" r="0.8" fill="#fbf5ec" opacity="0.75"/><circle cx="208.6" cy="32.2" r="1.1" fill="#fbf5ec" opacity="0.58"/><circle cx="188.4" cy="205.5" r="2.3" fill="#fbf5ec" opacity="0.27"/><circle cx="499.6" cy="219.7" r="2.2" fill="#fbf5ec" opacity="0.79"/><circle cx="157.5" cy="270.8" r="2.0" fill="#fbf5ec" opacity="0.38"/><circle cx="356.0" cy="473.5" r="2.5" fill="#fbf5ec" opacity="0.27"/><circle cx="598.7" cy="187.4" r="1.8" fill="#fbf5ec" opacity="0.26"/><circle cx="450.5" cy="472.8" r="2.4" fill="#fbf5ec" opacity="0.72"/><circle cx="479.7" cy="371.2" r="0.9" fill="#fbf5ec" opacity="0.46"/><circle cx="755.3" cy="125.1" r="1.3" fill="#fbf5ec" opacity="0.44"/><circle cx="45.6" cy="373.5" r="2.5" fill="#fbf5ec" opacity="0.69"/><circle cx="9.4" cy="234.6" r="1.7" fill="#fbf5ec" opacity="0.36"/><circle cx="656.6" cy="157.2" r="1.0" fill="#fbf5ec" opacity="0.70"/><circle cx="30.7" cy="353.0" r="1.5" fill="#fbf5ec" opacity="0.49"/><circle cx="351.4" cy="453.4" r="0.6" fill="#fbf5ec" opacity="0.79"/><circle cx="282.0" cy="456.0" r="2.5" fill="#fbf5ec" opacity="0.57"/><circle cx="638.9" cy="301.0" r="2.1" fill="#fbf5ec" opacity="0.58"/><circle cx="16.9" cy="277.2" r="2.8" fill="#fbf5ec" opacity="0.39"/><circle cx="806.8" cy="309.9" r="0.6" fill="#fbf5ec" opacity="0.76"/>
+      
+        <g transform="translate(456 496.40000000000003)">
+          <rect x="-210" y="-190" width="420" height="205" fill="#fbf5ec" stroke="#181524" stroke-width="5"/>
+          <path d="M -230 -190 L 0 -255 L 230 -190 Z" fill="#c76868" stroke="#181524" stroke-width="5"/>
+          <rect x="-175" y="-130" width="190" height="105" rx="6" fill="#f5c978" opacity=".65" stroke="#181524" stroke-width="4"/>
+          <rect x="65" y="-130" width="110" height="145" rx="6" fill="#4f4668" stroke="#181524" stroke-width="4"/>
+          <circle cx="-110" cy="-76" r="24" fill="#fbf5ec" stroke="#181524" stroke-width="3"/>
+          <rect x="-28" y="-212" width="56" height="24" rx="4" fill="#181524"/>
+        </g>
+      <g>
+    <rect x="24" y="565" width="864" height="100" rx="12" fill="#fbf5ec" stroke="#181524" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#181524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Corner of Pages — Shelf 14B. One narrow shelf only</text><text x="46" y="639" fill="#181524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">carries books you were just thinking about.</text>
+  </g>
+    </g>
+    <rect width="912" height="730" rx="6" fill="none" stroke="#181524" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 798)">
+    <defs>
+      <clipPath id="cp2-756030"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp2-756030-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262335"/><stop offset="1" stop-color="#4f4668"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-756030)">
+      <rect width="912" height="626" fill="url(#cp2-756030-g)"/>
+      <circle cx="216.4" cy="18.8" r="2.4" fill="#fbf5ec" opacity="0.33"/><circle cx="792.5" cy="190.7" r="1.2" fill="#fbf5ec" opacity="0.67"/><circle cx="374.0" cy="149.1" r="2.8" fill="#fbf5ec" opacity="0.41"/><circle cx="14.1" cy="228.8" r="2.4" fill="#fbf5ec" opacity="0.52"/><circle cx="808.8" cy="82.7" r="0.6" fill="#fbf5ec" opacity="0.51"/><circle cx="16.2" cy="11.2" r="1.5" fill="#fbf5ec" opacity="0.64"/><circle cx="192.9" cy="285.4" r="1.0" fill="#fbf5ec" opacity="0.50"/><circle cx="584.2" cy="274.7" r="1.5" fill="#fbf5ec" opacity="0.33"/><circle cx="419.5" cy="107.0" r="2.0" fill="#fbf5ec" opacity="0.57"/><circle cx="222.3" cy="365.8" r="2.2" fill="#fbf5ec" opacity="0.28"/><circle cx="234.6" cy="315.4" r="1.3" fill="#fbf5ec" opacity="0.52"/><circle cx="758.4" cy="125.9" r="2.7" fill="#fbf5ec" opacity="0.58"/><circle cx="326.4" cy="62.0" r="0.6" fill="#fbf5ec" opacity="0.52"/><circle cx="605.1" cy="277.4" r="0.6" fill="#fbf5ec" opacity="0.77"/><circle cx="719.3" cy="77.0" r="1.3" fill="#fbf5ec" opacity="0.72"/><circle cx="390.5" cy="87.3" r="0.8" fill="#fbf5ec" opacity="0.29"/><circle cx="504.6" cy="295.4" r="2.7" fill="#fbf5ec" opacity="0.70"/><circle cx="893.9" cy="42.2" r="1.6" fill="#fbf5ec" opacity="0.55"/><circle cx="820.9" cy="52.2" r="2.8" fill="#fbf5ec" opacity="0.55"/><circle cx="581.8" cy="173.3" r="2.0" fill="#fbf5ec" opacity="0.29"/><circle cx="139.0" cy="31.3" r="2.7" fill="#fbf5ec" opacity="0.62"/><circle cx="42.2" cy="136.8" r="1.3" fill="#fbf5ec" opacity="0.66"/><circle cx="91.8" cy="273.6" r="1.5" fill="#fbf5ec" opacity="0.75"/><circle cx="546.4" cy="235.1" r="2.1" fill="#fbf5ec" opacity="0.43"/><circle cx="873.6" cy="346.0" r="0.9" fill="#fbf5ec" opacity="0.43"/><circle cx="389.1" cy="123.9" r="1.2" fill="#fbf5ec" opacity="0.27"/><circle cx="799.8" cy="44.7" r="2.4" fill="#fbf5ec" opacity="0.49"/><circle cx="860.3" cy="87.5" r="2.2" fill="#fbf5ec" opacity="0.53"/><circle cx="28.4" cy="226.0" r="1.4" fill="#fbf5ec" opacity="0.35"/><circle cx="875.6" cy="0.6" r="1.5" fill="#fbf5ec" opacity="0.40"/><circle cx="233.4" cy="101.5" r="2.1" fill="#fbf5ec" opacity="0.59"/><circle cx="326.1" cy="43.5" r="1.8" fill="#fbf5ec" opacity="0.32"/><circle cx="232.5" cy="357.4" r="1.1" fill="#fbf5ec" opacity="0.52"/><circle cx="294.3" cy="325.6" r="0.8" fill="#fbf5ec" opacity="0.52"/>
+      
+        <g transform="translate(456 425.68)">
+          <rect x="-210" y="-190" width="420" height="205" fill="#fbf5ec" stroke="#181524" stroke-width="5"/>
+          <path d="M -230 -190 L 0 -255 L 230 -190 Z" fill="#c76868" stroke="#181524" stroke-width="5"/>
+          <rect x="-175" y="-130" width="190" height="105" rx="6" fill="#f5c978" opacity=".65" stroke="#181524" stroke-width="4"/>
+          <rect x="65" y="-130" width="110" height="145" rx="6" fill="#4f4668" stroke="#181524" stroke-width="4"/>
+          <circle cx="-110" cy="-76" r="24" fill="#fbf5ec" stroke="#181524" stroke-width="3"/>
+          <rect x="-28" y="-212" width="56" height="24" rx="4" fill="#181524"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf5ec" stroke="#181524" stroke-width="4"/>
+    <text x="46" y="52" fill="#c76868" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">THEO</text>
+    <text x="46" y="86" fill="#181524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">It's quiet out here… the best time to look closer.</text>
+  </g>
+    </g>
+    <rect width="912" height="626" rx="6" fill="none" stroke="#181524" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#181524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Corner of Pages · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#181524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

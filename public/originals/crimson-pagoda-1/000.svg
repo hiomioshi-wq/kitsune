@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Crimson Pagoda · Ch. 1: Opening Scene · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)"><rect width="916" height="600" fill="#261824"/><circle cx="458" cy="210" r="120" fill="#ff6b6b" opacity=".85"/><rect x="378" y="340" width="160" height="260" fill="#4f2536"/><polygon points="320,340 458,280 596,340" fill="#1f1e33"/><polygon points="348,275 458,220 568,275" fill="#1f1e33"/><polygon points="376,215 458,160 540,215" fill="#1f1e33"/></g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#ff6b6b" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · ACTION</text>
+  <text x="92" y="224" fill="#fff4da" font-size="58" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Crimson Pagoda</text>
+  <text x="92" y="294" fill="#4f2536" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 1: Opening Scene</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">A faint lantern glows beyond the corner of the frame.</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">The first step turns a routine day into a story.</text>
+</svg>

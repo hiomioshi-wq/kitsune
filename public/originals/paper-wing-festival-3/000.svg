@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Paper Wing Festival · Ch. 3: Ribbon Stream (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="903.2" cy="1184.5" rx="9" ry="4.5" fill="#fff6fa" opacity="0.77" transform="rotate(203 903.2 1184.5)"/><ellipse cx="491.4" cy="1377.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.44" transform="rotate(319 491.4 1377.8)"/><ellipse cx="615.1" cy="1459.2" rx="9" ry="4.5" fill="#fff6fa" opacity="0.51" transform="rotate(283 615.1 1459.2)"/><ellipse cx="224.4" cy="816.5" rx="9" ry="4.5" fill="#fff6fa" opacity="0.47" transform="rotate(321 224.4 816.5)"/><ellipse cx="229.4" cy="841.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.53" transform="rotate(125 229.4 841.7)"/><ellipse cx="937.9" cy="1420.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.72" transform="rotate(354 937.9 1420.8)"/><ellipse cx="583.7" cy="1445.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.47" transform="rotate(308 583.7 1445.6)"/><ellipse cx="775.0" cy="1494.2" rx="9" ry="4.5" fill="#fff6fa" opacity="0.60" transform="rotate(19 775.0 1494.2)"/><ellipse cx="938.1" cy="1204.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.43" transform="rotate(15 938.1 1204.6)"/><ellipse cx="87.8" cy="739.9" rx="9" ry="4.5" fill="#fff6fa" opacity="0.70" transform="rotate(344 87.8 739.9)"/><ellipse cx="500.6" cy="1117.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.65" transform="rotate(195 500.6 1117.6)"/><ellipse cx="118.8" cy="52.9" rx="9" ry="4.5" fill="#fff6fa" opacity="0.80" transform="rotate(262 118.8 52.9)"/><ellipse cx="765.4" cy="1337.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.74" transform="rotate(2 765.4 1337.7)"/><ellipse cx="495.1" cy="655.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.62" transform="rotate(29 495.1 655.7)"/><ellipse cx="662.9" cy="1104.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.80" transform="rotate(184 662.9 1104.8)"/><ellipse cx="535.0" cy="1077.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.54" transform="rotate(86 535.0 1077.8)"/>
+    <path d="M 280 1275 Q 380 930 500 720" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(500 660) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fff6fa" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="318" rx="16" fill="#1c1629" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Paper Wing</text><text x="500" y="294" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Festival</text>
+    <text x="500" y="374" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 3: Ribbon Stream</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 3 · CC BY 4.0</text>
+  </svg>

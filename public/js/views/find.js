@@ -195,11 +195,14 @@ export async function render(view, _name, params) {
   for (const s of mine) add("subs", row({ cover: null, title: `Search ${s.name}`, sub: `for “${q}”`, source: ACCESS_LABEL[s.access], actions: out(serviceLink(s, q, subs), "Search") }));
   done.add("subs"); paint("subs");
   if (!mine.length) { $("#fs-subs .find-body", view).innerHTML = `<p class="hint" style="margin:0">Tell Kitsune which services you use in <a class="link-btn" href="#accounts">Accounts &amp; keys</a> and they'll show up here.</p>`; $("#fs-subs .find-state", view).textContent = ""; }
-  // Stores (your stores first)
-  const stores = SERVICES.filter((s) => s.access === "store").sort((a, b) => subs.services.includes(b.id) - subs.services.includes(a.id));
+  // Stores (your stores first, deduplicated by name)
+  const seenStore = new Set();
+  const stores = SERVICES.filter((s) => s.access === "store" && !seenStore.has(s.name) && seenStore.add(s.name)).sort((a, b) => subs.services.includes(b.id) - subs.services.includes(a.id));
   add("buy", `<div class="linkgrid" style="padding:8px 0">${stores.map((s) => out(serviceLink(s, q, subs), `${s.name}${subs.services.includes(s.id) ? " ★" : ""}`)).join("")}</div>`);
 
   await Promise.allSettled(tasks);
   // Mark the empty sections
   SECTIONS.forEach(([id]) => { done.add(id); paint(id); });
+  const buyState = $("#fs-buy .find-state", view);
+  if (buyState) buyState.textContent = `${stores.length} stores`;
 }

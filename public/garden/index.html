@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-mood="dusk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Garden — Karesansui Sand &amp; Shrine Sandbox</title>
+  <meta name="description" content="A standalone interactive Japanese rock garden spinoff of Kitsune. Rake realistic sand ridges, place mossy shrine stones and glowing lanterns, shift seasons, and listen to gentle wind chimes.">
+  <meta name="theme-color" content="#100f14">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Garden — Karesansui Sand &amp; Shrine Sandbox">
+  <meta property="og:description" content="A standalone interactive Japanese rock garden spinoff of Kitsune. Rake realistic sand ridges, place mossy shrine stones and glowing lanterns, shift seasons, and listen to gentle wind chimes.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Garden — Karesansui Sand &amp; Shrine Sandbox — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Garden — Karesansui Sand &amp; Shrine Sandbox">
+  <meta name="twitter:description" content="A standalone interactive Japanese rock garden spinoff of Kitsune. Rake realistic sand ridges, place mossy shrine stones and glowing lanterns, shift seasons, and listen to gentle wind chimes.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Garden — Karesansui Sand &amp; Shrine Sandbox — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/garden/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <a class="skip-link" href="#garden-stage">Skip to garden</a>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="kg-header">
+    <div class="kg-brand">
+      <div class="brand-mark" aria-hidden="true">庭</div>
+      <div class="brand-text">
+        <span class="brand-name">Kitsune Garden</span>
+        <span class="brand-sub">Karesansui Sand Sandbox</span>
+      </div>
+    </div>
+
+    <div class="mood-bar" role="group" aria-label="Time and season">
+      <button class="mood-btn" data-mood="morning" type="button">Morning</button>
+      <button class="mood-btn active" data-mood="dusk" type="button">Dusk</button>
+      <button class="mood-btn" data-mood="night" type="button">Night</button>
+      <button class="mood-btn" data-mood="sakura" type="button">Sakura</button>
+      <button class="mood-btn" data-mood="newyear" type="button" title="New Year's 2027 Midnight Gold">✨ 2027</button>
+    </div>
+
+    <div class="kg-actions">
+      <button id="save-btn" class="chip-btn" type="button" title="Save garden to browser">Save</button>
+      <button id="export-btn" class="chip-btn" type="button" title="Export PNG snapshot">PNG</button>
+      <button id="sound-btn" class="icon-btn" type="button" title="Toggle sand & chime audio" aria-label="Toggle sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <nav class="kg-nav" aria-label="Kitsune suite">
+        <a href="/hub/">Hub</a>
+        <a href="/">Kitsune</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== WORKSPACE ==================== -->
+  <main id="garden-stage" class="kg-stage">
+    <!-- Cedar Frame Garden Canvas -->
+    <div class="garden-frame">
+      <div class="canvas-wrap">
+        <canvas id="sand-canvas" aria-label="Interactive sand garden. Drag to rake grooves, or select a stone or prop from the tray to place it."></canvas>
+        <canvas id="fx-canvas" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <!-- Floating Bottom Tool Dock -->
+    <section class="tool-dock" aria-label="Garden tools">
+      <div class="dock-group" role="group" aria-label="Rake tools">
+        <span class="dock-label">Rake</span>
+        <button class="tool-btn active" data-tool="rake-fine" type="button" title="Fine bamboo rake">Fine</button>
+        <button class="tool-btn" data-tool="rake-wide" type="button" title="Wide wooden rake">Wide</button>
+        <button class="tool-btn" data-tool="smooth" type="button" title="Smooth sand flat">Smooth</button>
+        <button class="tool-btn" data-tool="move" type="button" title="Drag placed stones & props">Move</button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-group" role="group" aria-label="Add shrine objects">
+        <span class="dock-label">Place</span>
+        <button class="prop-btn" data-prop="rock" type="button" title="Mossy boulder">Boulder</button>
+        <button class="prop-btn" data-prop="flat" type="button" title="Stepping stone">Step</button>
+        <button class="prop-btn" data-prop="lantern" type="button" title="Stone tōrō lantern">Lantern</button>
+        <button class="prop-btn" data-prop="torii" type="button" title="Miniature torii gate">Torii</button>
+        <button class="prop-btn" data-prop="bamboo" type="button" title="Bamboo tuft">Bamboo</button>
+        <button class="prop-btn" data-prop="basin" type="button" title="Stone water basin">Basin</button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-group" role="group" aria-label="Patterns and actions">
+        <span class="dock-label">Pattern</span>
+        <button class="act-btn" id="pat-parallel" type="button">Lines</button>
+        <button class="act-btn" id="pat-wave" type="button">Waves</button>
+        <button class="act-btn" id="pat-halo" type="button" title="Draw concentric ripples around every placed object">Halo Stones</button>
+        <button class="act-btn danger" id="clear-props" type="button" title="Remove placed objects">Clear Props</button>
+      </div>
+    </section>
+
+    <p class="dock-hint" id="dock-hint">Drag across the sand to rake. Right-click (or Shift-click) any stone to remove it.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/garden/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="garden" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

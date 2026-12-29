@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Urania Star Dome · 03 / North Arc · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#2a3066"/>
+    <circle cx="157" cy="297" r="1.4" fill="#c7e0ff" opacity="0.28"/><circle cx="224" cy="350" r="2.4" fill="#c7e0ff" opacity="0.44"/><circle cx="291" cy="403" r="3.4" fill="#c7e0ff" opacity="0.60"/><circle cx="358" cy="456" r="1.4" fill="#c7e0ff" opacity="0.76"/><circle cx="425" cy="69" r="2.4" fill="#c7e0ff" opacity="0.28"/><circle cx="492" cy="122" r="3.4" fill="#c7e0ff" opacity="0.44"/><circle cx="559" cy="175" r="1.4" fill="#c7e0ff" opacity="0.60"/><circle cx="626" cy="228" r="2.4" fill="#c7e0ff" opacity="0.76"/><circle cx="693" cy="281" r="3.4" fill="#c7e0ff" opacity="0.28"/><circle cx="760" cy="334" r="1.4" fill="#c7e0ff" opacity="0.44"/><circle cx="827" cy="387" r="2.4" fill="#c7e0ff" opacity="0.60"/><circle cx="34" cy="440" r="3.4" fill="#c7e0ff" opacity="0.76"/><circle cx="101" cy="53" r="1.4" fill="#c7e0ff" opacity="0.28"/><circle cx="168" cy="106" r="2.4" fill="#c7e0ff" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <rect x="388.32" y="252.2" width="176" height="128" rx="10" fill="#c7e0ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M476.32 252.2V380.2M410.32 284.2h46M410.32 316.2h46M496.32 284.2h46M496.32 316.2h46" stroke="#191a28" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Far across the rooftops, bells rang softly</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">counting down the peaceful evening hour.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#161936"/>
+    <circle cx="200" cy="200" r="1.4" fill="#c7e0ff" opacity="0.28"/><circle cx="267" cy="253" r="2.4" fill="#c7e0ff" opacity="0.44"/><circle cx="334" cy="306" r="3.4" fill="#c7e0ff" opacity="0.60"/><circle cx="401" cy="359" r="1.4" fill="#c7e0ff" opacity="0.76"/><circle cx="468" cy="412" r="2.4" fill="#c7e0ff" opacity="0.28"/><circle cx="535" cy="465" r="3.4" fill="#c7e0ff" opacity="0.44"/><circle cx="602" cy="518" r="1.4" fill="#c7e0ff" opacity="0.60"/><circle cx="669" cy="571" r="2.4" fill="#c7e0ff" opacity="0.76"/><circle cx="736" cy="56" r="3.4" fill="#c7e0ff" opacity="0.28"/><circle cx="803" cy="109" r="1.4" fill="#c7e0ff" opacity="0.44"/><circle cx="870" cy="162" r="2.4" fill="#c7e0ff" opacity="0.60"/><circle cx="77" cy="215" r="3.4" fill="#c7e0ff" opacity="0.76"/><circle cx="144" cy="268" r="1.4" fill="#c7e0ff" opacity="0.28"/><circle cx="211" cy="321" r="2.4" fill="#c7e0ff" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="351.48" r="88" fill="#c7e0ff" opacity="0.18"/>
+        <rect x="438.32" y="305.48" width="76" height="98" rx="22" fill="#c7e0ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 305.48v-20h48v20M476.32 403.48v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Every lantern glowed like a tiny moon</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">guiding footsteps past the garden gate.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

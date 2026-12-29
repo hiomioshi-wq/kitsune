@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cedar Shrine Path · Ch. 3: Across the Ridge (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="367.2" cy="1186.9" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.52" transform="rotate(248 367.2 1186.9)"/><ellipse cx="80.4" cy="167.9" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.50" transform="rotate(319 80.4 167.9)"/><ellipse cx="923.7" cy="123.1" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.48" transform="rotate(136 923.7 123.1)"/><ellipse cx="477.8" cy="930.2" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.72" transform="rotate(256 477.8 930.2)"/><ellipse cx="393.2" cy="1454.3" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.56" transform="rotate(43 393.2 1454.3)"/><ellipse cx="286.4" cy="488.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.79" transform="rotate(96 286.4 488.7)"/><ellipse cx="322.2" cy="1294.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.48" transform="rotate(246 322.2 1294.7)"/><ellipse cx="806.8" cy="638.3" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.73" transform="rotate(127 806.8 638.3)"/><ellipse cx="373.4" cy="599.0" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.53" transform="rotate(50 373.4 599.0)"/><ellipse cx="585.6" cy="797.0" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.68" transform="rotate(7 585.6 797.0)"/><ellipse cx="38.3" cy="1064.1" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.81" transform="rotate(117 38.3 1064.1)"/><ellipse cx="284.2" cy="1455.0" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.60" transform="rotate(158 284.2 1455.0)"/><ellipse cx="162.8" cy="374.1" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.43" transform="rotate(234 162.8 374.1)"/><ellipse cx="361.2" cy="965.5" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.58" transform="rotate(45 361.2 965.5)"/><ellipse cx="284.9" cy="289.0" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.83" transform="rotate(70 284.9 289.0)"/><ellipse cx="565.6" cy="681.6" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.64" transform="rotate(150 565.6 681.6)"/>
+    <g transform="translate(500 1080)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fbf5f2" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#171121" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fbf5f2" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Cedar Shrine Path</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 3: Across the Ridge</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 3 · CC BY 4.0</text>
+  </svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Quiet Shrine Rain · Ch. 1 · Page 5</title>
+    <rect width="1000" height="1500" fill="#fff6ec"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-4004116"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-4004116-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-4004116)">
+        <rect width="912" height="730" fill="url(#cp5-4004116-g)"/>
+        <circle cx="37.3" cy="320.7" r="1.0" fill="#ffd178" opacity="0.52"/><circle cx="538.3" cy="317.0" r="2.0" fill="#ffd178" opacity="0.46"/><circle cx="832.6" cy="6.6" r="2.6" fill="#ffd178" opacity="0.31"/><circle cx="297.1" cy="27.1" r="1.7" fill="#ffd178" opacity="0.72"/><circle cx="856.9" cy="58.1" r="1.1" fill="#ffd178" opacity="0.55"/><circle cx="890.8" cy="234.4" r="2.5" fill="#ffd178" opacity="0.29"/><circle cx="96.7" cy="50.9" r="2.3" fill="#ffd178" opacity="0.58"/><circle cx="852.1" cy="372.7" r="2.7" fill="#ffd178" opacity="0.66"/><circle cx="41.9" cy="47.0" r="1.7" fill="#ffd178" opacity="0.72"/><circle cx="210.9" cy="82.4" r="0.9" fill="#ffd178" opacity="0.74"/><circle cx="723.5" cy="13.3" r="1.1" fill="#ffd178" opacity="0.62"/><circle cx="68.6" cy="126.8" r="1.9" fill="#ffd178" opacity="0.36"/><circle cx="544.5" cy="100.4" r="2.2" fill="#ffd178" opacity="0.60"/><circle cx="405.3" cy="373.2" r="1.1" fill="#ffd178" opacity="0.74"/><circle cx="727.8" cy="358.3" r="1.8" fill="#ffd178" opacity="0.34"/><circle cx="680.3" cy="56.5" r="2.5" fill="#ffd178" opacity="0.62"/><circle cx="700.8" cy="363.1" r="0.9" fill="#ffd178" opacity="0.51"/><circle cx="489.1" cy="327.4" r="2.7" fill="#ffd178" opacity="0.36"/><circle cx="833.2" cy="177.6" r="2.6" fill="#ffd178" opacity="0.76"/><circle cx="277.8" cy="67.6" r="0.8" fill="#ffd178" opacity="0.67"/><circle cx="671.9" cy="274.6" r="1.1" fill="#ffd178" opacity="0.57"/><circle cx="290.5" cy="157.8" r="2.4" fill="#ffd178" opacity="0.40"/><circle cx="880.5" cy="422.1" r="2.5" fill="#ffd178" opacity="0.33"/><circle cx="485.2" cy="64.5" r="0.9" fill="#ffd178" opacity="0.58"/><circle cx="676.5" cy="377.3" r="0.8" fill="#ffd178" opacity="0.33"/><circle cx="507.5" cy="31.4" r="1.8" fill="#ffd178" opacity="0.37"/><circle cx="796.8" cy="17.5" r="0.8" fill="#ffd178" opacity="0.56"/><circle cx="633.0" cy="335.7" r="2.2" fill="#ffd178" opacity="0.32"/><circle cx="136.5" cy="330.3" r="1.2" fill="#ffd178" opacity="0.58"/><circle cx="29.8" cy="454.6" r="2.2" fill="#ffd178" opacity="0.32"/><circle cx="652.8" cy="45.5" r="2.4" fill="#ffd178" opacity="0.74"/><circle cx="551.7" cy="41.5" r="1.5" fill="#ffd178" opacity="0.47"/><circle cx="469.6" cy="243.3" r="0.7" fill="#ffd178" opacity="0.78"/><circle cx="554.8" cy="286.9" r="1.1" fill="#ffd178" opacity="0.47"/><circle cx="719.4" cy="333.5" r="1.2" fill="#ffd178" opacity="0.28"/><circle cx="628.2" cy="446.3" r="2.2" fill="#ffd178" opacity="0.79"/><circle cx="586.2" cy="113.5" r="0.8" fill="#ffd178" opacity="0.35"/><circle cx="261.2" cy="447.0" r="2.8" fill="#ffd178" opacity="0.79"/>
+        <g transform="translate(456 525.6)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#1a1310"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    <text x="46" y="595" fill="#cc5d4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TRAVELER</text>
+    <text x="46" y="629" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Save a bookmark here. Tomorrow brings the next</text><text x="46" y="661" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-4004117"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-4004117-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-4004117)">
+        <rect width="912" height="626" fill="url(#cp5-4004117-g)"/>
+        <circle cx="37.7" cy="311.9" r="2.5" fill="#ffd178" opacity="0.54"/><circle cx="234.1" cy="169.2" r="0.7" fill="#ffd178" opacity="0.41"/><circle cx="384.5" cy="29.1" r="1.4" fill="#ffd178" opacity="0.68"/><circle cx="276.0" cy="3.6" r="2.2" fill="#ffd178" opacity="0.43"/><circle cx="84.6" cy="56.0" r="1.7" fill="#ffd178" opacity="0.49"/><circle cx="609.1" cy="23.1" r="1.7" fill="#ffd178" opacity="0.33"/><circle cx="203.8" cy="223.4" r="1.5" fill="#ffd178" opacity="0.45"/><circle cx="678.7" cy="163.9" r="1.8" fill="#ffd178" opacity="0.75"/><circle cx="8.4" cy="287.1" r="2.6" fill="#ffd178" opacity="0.67"/><circle cx="80.1" cy="405.1" r="0.7" fill="#ffd178" opacity="0.27"/><circle cx="479.5" cy="373.4" r="2.4" fill="#ffd178" opacity="0.37"/><circle cx="619.3" cy="108.4" r="0.6" fill="#ffd178" opacity="0.77"/><circle cx="816.2" cy="230.1" r="2.6" fill="#ffd178" opacity="0.52"/><circle cx="451.3" cy="231.2" r="0.7" fill="#ffd178" opacity="0.42"/><circle cx="696.1" cy="130.1" r="2.5" fill="#ffd178" opacity="0.69"/><circle cx="358.4" cy="275.8" r="2.5" fill="#ffd178" opacity="0.71"/><circle cx="84.9" cy="172.3" r="2.5" fill="#ffd178" opacity="0.64"/><circle cx="282.5" cy="146.8" r="2.0" fill="#ffd178" opacity="0.64"/><circle cx="242.5" cy="16.1" r="1.0" fill="#ffd178" opacity="0.52"/><circle cx="702.1" cy="405.9" r="0.8" fill="#ffd178" opacity="0.57"/><circle cx="454.9" cy="267.6" r="1.3" fill="#ffd178" opacity="0.37"/><circle cx="645.9" cy="111.4" r="1.9" fill="#ffd178" opacity="0.25"/><circle cx="521.8" cy="230.1" r="1.6" fill="#ffd178" opacity="0.35"/><circle cx="551.8" cy="378.9" r="2.1" fill="#ffd178" opacity="0.55"/><circle cx="794.7" cy="155.4" r="2.7" fill="#ffd178" opacity="0.31"/><circle cx="851.0" cy="237.4" r="2.7" fill="#ffd178" opacity="0.50"/><circle cx="675.3" cy="265.4" r="1.6" fill="#ffd178" opacity="0.69"/><circle cx="836.7" cy="240.6" r="1.2" fill="#ffd178" opacity="0.70"/><circle cx="134.2" cy="206.6" r="1.0" fill="#ffd178" opacity="0.44"/><circle cx="554.0" cy="1.7" r="0.8" fill="#ffd178" opacity="0.48"/><circle cx="604.2" cy="156.3" r="1.9" fill="#ffd178" opacity="0.75"/><circle cx="238.9" cy="227.9" r="1.3" fill="#ffd178" opacity="0.77"/><circle cx="685.2" cy="328.4" r="1.2" fill="#ffd178" opacity="0.36"/><circle cx="42.3" cy="305.8" r="1.3" fill="#ffd178" opacity="0.78"/><circle cx="342.5" cy="96.2" r="0.7" fill="#ffd178" opacity="0.39"/><circle cx="38.6" cy="387.4" r="1.7" fill="#ffd178" opacity="0.46"/><circle cx="830.8" cy="396.7" r="2.5" fill="#ffd178" opacity="0.80"/><circle cx="519.9" cy="246.1" r="2.3" fill="#ffd178" opacity="0.45"/>
+        <g transform="translate(456 450.71999999999997)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#1a1310"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    <text x="46" y="52" fill="#cc5d4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">HANA</text>
+    <text x="46" y="86" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Always.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Quiet Shrine Rain · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

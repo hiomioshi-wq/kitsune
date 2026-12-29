@@ -9,7 +9,8 @@ import {
   PRESET_WIKIS, WIKI_GROUPS, WIKI_PACKS, WEBSIM_WIKI,
 } from "../mediawiki.js";
 import { isKids } from "../profiles.js";
-import { ORIGINALS, SERIES, addOriginal, addSeriesItem, getCreatorOriginals } from "../originals.js";
+let _origMod;
+const loadOriginals = () => (_origMod ||= import("../originals.js"));
 
 const WIKIPEDIA = {
   id: "en-wikipedia-org", name: "Wikipedia", api: "https://en.wikipedia.org/w/api.php",
@@ -182,7 +183,8 @@ export async function render(view, _name, params) {
 // The local story index is generated from the same library that powers the reader.
 // That keeps new Originals, imported chapters, books, and future series visible here
 // without maintaining a second catalog by hand.
-function storyEntries(creatorWorks = []) {
+function storyEntries(origMod, creatorWorks = []) {
+  const { ORIGINALS, SERIES } = origMod;
   // Build the index from the complete Originals catalogue, then overlay saved
   // library records. Previously only items a reader had already opened were
   // indexed, so most Originals looked missing until added one at a time.
@@ -213,7 +215,9 @@ function storyEntries(creatorWorks = []) {
 async function openStoryEntry(id, creatorWorks = []) {
   let item = getItem(id);
   if (item) { openItem(item); return; }
-  const entry = storyEntries(creatorWorks).find((candidate) => candidate.id === id);
+  const origMod = await loadOriginals();
+  const { SERIES, addOriginal, addSeriesItem } = origMod;
+  const entry = storyEntries(origMod, creatorWorks).find((candidate) => candidate.id === id);
   if (entry?.seriesId) {
     const series = SERIES.find((candidate) => candidate.id === entry.seriesId);
     const source = series?.items.find((candidate) => candidate.id === entry.id);
@@ -223,9 +227,9 @@ async function openStoryEntry(id, creatorWorks = []) {
   openItem(item);
 }
 
-function storyGroups(creatorWorks = []) {
+function storyGroups(origMod, creatorWorks = []) {
   const map = new Map();
-  for (const item of storyEntries(creatorWorks)) {
+  for (const item of storyEntries(origMod, creatorWorks)) {
     if (!map.has(item.storyKey)) map.set(item.storyKey, { key: item.storyKey, title: item.storyTitle, items: [] });
     map.get(item.storyKey).items.push(item);
   }
@@ -243,8 +247,9 @@ function storyProgress(item, progress) {
 
 async function localWiki(view) {
   setCrumbs([["Wikis", "wiki"], ["Kitsune Story Wiki", ""]]);
-  const [creatorWorks, progress] = await Promise.all([getCreatorOriginals(), allProgress()]);
-  const groups = storyGroups(creatorWorks);
+  const origMod = await loadOriginals();
+  const [creatorWorks, progress] = await Promise.all([origMod.getCreatorOriginals(), allProgress()]);
+  const groups = storyGroups(origMod, creatorWorks);
   const chapters = groups.reduce((n, g) => n + g.items.length, 0);
   const complete = groups.reduce((n, g) => n + g.items.filter((i) => storyProgress(i, progress) >= 100).length, 0);
   // Cache searchable text once. Rebuilding it for every input event made the
@@ -317,8 +322,9 @@ function normalizeStorySearch(value) {
 }
 
 async function localSeriesPage(view, key) {
-  const creatorWorks = await getCreatorOriginals();
-  const group = storyGroups(creatorWorks).find((g) => g.key === key);
+  const origMod = await loadOriginals();
+  const creatorWorks = await origMod.getCreatorOriginals();
+  const group = storyGroups(origMod, creatorWorks).find((g) => g.key === key);
   if (!group) { view.innerHTML = emptyState("Story series not found.", "The library entry may have been removed.", `<a class="btn" href="#wiki/kitsune-world">Back to Story Wiki</a>`); return; }
   const progress = await allProgress();
   const first = group.items[0];
@@ -374,7 +380,8 @@ async function hub(view, wikis) {
   const notes = Object.values(notesMap || {}).filter((n) => n?.text?.trim()).sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 8);
   const recent = history.filter((x) => wikis.some((w) => w.id === x.wid)).slice(0, 10);
   const offline = lib.items.filter((i) => i.source?.kind === "wiki").slice(0, 12);
-  const localGroups = storyGroups(await getCreatorOriginals());
+  const origMod = await loadOriginals();
+  const localGroups = storyGroups(origMod, await origMod.getCreatorOriginals());
   const localChapters = localGroups.reduce((n, g) => n + g.items.length, 0);
   const groups = Object.values(WIKI_GROUPS);
   view.innerHTML = `
@@ -431,7 +438,7 @@ async function hub(view, wikis) {
       </div></div>
       <div class="sources">${wikis.map((w, idx) => `<div class="source" style="cursor:default">
         <span class="ico">${w.logo ? `<img src="${esc(w.logo)}" alt="" style="width:26px;height:26px;object-fit:contain" onerror="this.replaceWith(document.createTextNode('W'))">` : icon("globe")}</span>
-        <strong>${esc(w.name)}</strong><p>${esc(new URL(w.base).hostname)} · ${kindOf(w)}</p>
+        <strong>${esc(w.name)}</strong><p>${esc((() => { try { return new URL(w.base).hostname; } catch { return w.base || ""; } })())} · ${kindOf(w)}</p>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
           <a class="btn btn-sm btn-accent" href="#wiki/${esc(w.id)}">Open</a>
           <button class="btn btn-sm" type="button" data-wrand="${esc(w.id)}" title="Random article">${icon("star")}Random</button>
@@ -454,7 +461,7 @@ async function hub(view, wikis) {
   const dir = { g: "", q: "" };
   const drawDir = () => {
     const el = $("#wk-dir", view); if (!el) return;
-    const have = new Set(wikis.map((w) => new URL(w.api).hostname));
+    const have = new Set(wikis.map((w) => { try { return new URL(w.api).hostname; } catch { return ""; } }).filter(Boolean));
     const q = dir.q.toLowerCase();
     const list = PRESET_WIKIS.filter((p) => (!dir.g || p.group === dir.g) && (!q || (p.input + " " + p.note + " " + p.group + " " + (p.series || []).join(" ")).toLowerCase().includes(q)));
     const cnt = $("#wk-dir-count", view);
@@ -735,7 +742,7 @@ async function wikiHome(view, w) {
   const st = { q: "", offset: 0, tab: "explore", azPrefix: "", azNext: null };
   const recentHere = (await kvGet("wikiHistory", [])).filter((x) => x.wid === w.id).slice(0, 12);
   view.innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">${kindOf(w)} · ${esc(new URL(w.base).hostname)}</p>
+    <div class="page-head"><div><p class="eyebrow">${kindOf(w)} · ${esc((() => { try { return new URL(w.base).hostname; } catch { return w.base || ""; } })())}</p>
       <div style="display:flex;align-items:center;gap:12px">
         ${w.logo ? `<img src="${esc(w.logo)}" alt="" style="width:36px;height:36px;object-fit:contain;border-radius:6px" onerror="this.remove()">` : ""}
         <h1 class="h1" style="margin:0">${esc(w.name)}</h1></div>
@@ -1004,6 +1011,7 @@ async function article(view, w, title) {
           ${a.langs.length ? `<button class="btn btn-sm" type="button" id="wa-lang">${icon("globe")}${plural(a.langs.length, "language")}</button>` : ""}
           <button class="btn btn-sm" type="button" id="wa-find-btn">${icon("search")}Find</button>
           <button class="btn btn-sm" type="button" id="wa-rand">${icon("spark")}Random</button>
+          <button class="btn btn-sm" type="button" id="wa-quiz">${icon("star")}Quiz me</button>
           <button class="btn btn-sm" type="button" id="wa-card">${icon("share")}Share Card</button>
           <button class="btn btn-sm btn-ghost" type="button" id="wa-share">${icon("link")}Copy link</button>
           <a class="btn btn-sm btn-ghost" href="${esc(a.url)}" target="_blank" rel="noopener">Original ↗</a>
@@ -1103,7 +1111,7 @@ async function article(view, w, title) {
   progBar.className = "wk-progress";
   document.body.append(progBar);
   const scrollKey = `kitsune.wk.scroll.${w.id}::${a.resolved}`;
-  const savedY = Number(sessionStorage.getItem(scrollKey) || 0);
+  let savedY = 0; try { savedY = Number(sessionStorage.getItem(scrollKey) || 0); } catch {}
   if (savedY > 120) requestAnimationFrame(() => window.scrollTo(0, savedY));
   const onProg = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -1226,6 +1234,82 @@ async function article(view, w, title) {
     toast("Wiki Knowledge Card saved as PNG!");
   });
 
+  // Interactive 3-question article quiz generated from the live page's sections, links & categories.
+  $("#wa-quiz", view)?.addEventListener("click", async () => {
+    const pickOther = (real, pool) => {
+      const decoys = pool.filter((x) => x && x !== real);
+      const out = [real];
+      while (out.length < 3 && decoys.length) {
+        const idx = Math.floor(Math.random() * decoys.length);
+        out.push(decoys.splice(idx, 1)[0]);
+      }
+      while (out.length < 3) out.push(["Overview", "External Links", "Unlisted Lore"][out.length % 3]);
+      return out.sort(() => Math.random() - 0.5);
+    };
+    const qs = [];
+    if (a.sections.length) {
+      const sec = a.sections[Math.floor(Math.random() * a.sections.length)].title;
+      qs.push({
+        q: `Which of these is a real section in “${a.title}”?`,
+        ans: sec,
+        opts: pickOther(sec, ["Early History & Origins", "Reception & Legacy", "Production Notes", "Gallery & Trivia", "Technical Specs"]),
+      });
+    }
+    if (a.categories.length) {
+      const cat = a.categories[0];
+      qs.push({
+        q: `Which category does ${w.name} file “${a.title}” under?`,
+        ans: cat,
+        opts: pickOther(cat, ["Stub Articles", "Disambiguation Pages", "Archived Drafts", "Featured Lists"]),
+      });
+    }
+    const readMin = Math.max(1, Math.round(words / 230));
+    const bucket = readMin <= 2 ? "1–2 min quick read" : readMin <= 6 ? "3–6 min medium read" : "7+ min deep dive";
+    qs.push({
+      q: `Roughly how long is “${a.title}” (${words.toLocaleString()} words)?`,
+      ans: bucket,
+      opts: ["1–2 min quick read", "3–6 min medium read", "7+ min deep dive"],
+    });
+
+    const qm = modal({
+      title: `Wiki Quiz · ${a.title}`,
+      wide: true,
+      body: `<div class="wk-quiz-list">${qs.map((item, qi) => `<div class="wk-quiz-q" data-qi="${qi}">
+        <strong>${qi + 1}. ${esc(item.q)}</strong>
+        <div class="wk-quiz-opts">${item.opts.map((opt) => `<button type="button" class="btn btn-sm" data-qopt="${esc(opt)}">${esc(opt)}</button>`).join("")}</div>
+      </div>`).join("")}</div><p class="status" id="wk-quiz-st" style="margin-top:12px">Answer all ${qs.length} questions to earn +25 Koban!</p>`,
+    });
+    let solved = 0, correct = 0;
+    const answered = new Set();
+    qm.root.addEventListener("click", async (ev) => {
+      const btn = ev.target.closest("[data-qopt]");
+      if (!btn) return;
+      const box = btn.closest("[data-qi]");
+      const qi = Number(box.dataset.qi);
+      if (answered.has(qi)) return;
+      answered.add(qi);
+      solved++;
+      const ok = btn.dataset.qopt === qs[qi].ans;
+      if (ok) { correct++; btn.classList.add("btn-accent"); }
+      else {
+        btn.style.borderColor = "var(--bad)";
+        box.querySelectorAll("[data-qopt]").forEach((b) => { if (b.dataset.qopt === qs[qi].ans) b.classList.add("btn-accent"); });
+      }
+      box.querySelectorAll("[data-qopt]").forEach((b) => { b.disabled = true; });
+      if (solved === qs.length) {
+        const stEl = $("#wk-quiz-st", qm.root);
+        if (correct >= 2) {
+          const { earnCurrency } = await import("../currency.js");
+          await earnCurrency(25, `Wiki Quiz: ${a.title}`, { silent: true }).catch(() => {});
+          stEl.className = "status ok";
+          stEl.textContent = `Nice! ${correct}/${qs.length} correct · +25 🪙 Koban earned!`;
+        } else {
+          stEl.textContent = `Scored ${correct}/${qs.length}. Read a bit more and try another article!`;
+        }
+      }
+    });
+  });
+
   // Image lightbox for article images not wrapped in a wiki link.
   view.addEventListener("click", (e) => {
     const l = e.target.closest("[data-wiki]"); if (l) { e.preventDefault(); location.hash = `wiki/${w.id}/${enc(l.dataset.wiki)}`; return; }
@@ -1244,7 +1328,7 @@ async function article(view, w, title) {
     const t = e.target.closest("[data-anchor]");
     if (t) { e.preventDefault(); document.getElementById(t.dataset.anchor)?.scrollIntoView({ block: "start", behavior: "smooth" }); }
     const h = e.target.closest("#wa-body a[href^='#']:not([data-wiki])");
-    if (h) { e.preventDefault(); document.getElementById(decodeURIComponent(h.getAttribute("href").slice(1)))?.scrollIntoView({ block: "start" }); }
+    if (h) { e.preventDefault(); const rawId = h.getAttribute("href").slice(1); let id = rawId; try { id = decodeURIComponent(rawId); } catch {} document.getElementById(id)?.scrollIntoView({ block: "start" }); }
   });
 
   // Hover link previews for internal [data-wiki] links.
@@ -1279,7 +1363,8 @@ async function article(view, w, title) {
 
   // Keyboard shortcuts on article view: / = find, r = random, b = bookmark.
   const onKey = (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
+    if (!view.isConnected) { document.removeEventListener("keydown", onKey); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector(".modal") || (document.getElementById("reader") && !document.getElementById("reader").hidden) || (document.getElementById("book") && !document.getElementById("book").hidden) || e.target?.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.key === "/") { e.preventDefault(); $("#wa-find-btn", view)?.click(); }
     else if (e.key === "r") { $("#wa-rand", view)?.click(); }
     else if (e.key === "b") { $("#wa-star", view)?.click(); }
@@ -1418,17 +1503,4 @@ async function article(view, w, title) {
   };
 }
 
-function htmlToMarkdown(root, title, url) {
-  const out = [`# ${title}`, "", `> Source: ${url}`, ""];
-  for (const el of root.children) {
-    const tag = el.tagName;
-    if (/^H[2-4]$/.test(tag)) out.push(`${"#".repeat(Number(tag[1]))} ${el.textContent.trim()}`, "");
-    else if (tag === "P") { const t = el.textContent.trim(); if (t) out.push(t, ""); }
-    else if (tag === "BLOCKQUOTE") out.push(`> ${el.textContent.trim().replace(/\n+/g, "\n> ")}`, "");
-    else if (tag === "UL" || tag === "OL") {
-      [...el.children].forEach((li, i) => out.push(`${tag === "OL" ? `${i + 1}.` : "-"} ${li.textContent.trim()}`));
-      out.push("");
-    }
-  }
-  return out.join("\n");
-}
+import { htmlToMarkdown } from "../feedlib.js";

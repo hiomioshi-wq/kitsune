@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Aurora Station · 02 / Frost on the Dial · Page 4</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#1f425c"/>
+    <circle cx="329" cy="283" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="408" cy="336" r="2.4" fill="#88ffd4" opacity="0.44"/><circle cx="487" cy="389" r="3.4" fill="#88ffd4" opacity="0.60"/><circle cx="566" cy="442" r="1.4" fill="#88ffd4" opacity="0.76"/><circle cx="645" cy="55" r="2.4" fill="#88ffd4" opacity="0.28"/><circle cx="724" cy="108" r="3.4" fill="#88ffd4" opacity="0.44"/><circle cx="803" cy="161" r="1.4" fill="#88ffd4" opacity="0.60"/><circle cx="882" cy="214" r="2.4" fill="#88ffd4" opacity="0.76"/><circle cx="101" cy="267" r="3.4" fill="#88ffd4" opacity="0.28"/><circle cx="180" cy="320" r="1.4" fill="#88ffd4" opacity="0.44"/><circle cx="259" cy="373" r="2.4" fill="#88ffd4" opacity="0.60"/><circle cx="338" cy="426" r="3.4" fill="#88ffd4" opacity="0.76"/><circle cx="417" cy="39" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="496" cy="92" r="2.4" fill="#88ffd4" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 372.2Q476.32 211.2 611.3199999999999 372.2" stroke="#88ffd4" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 374.2H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="302.2" r="15" fill="#d99266" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="302.2" r="15" fill="#88ffd4" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Every shelf held a small forgotten kindness</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">waiting patiently to be borrowed again.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#112233"/>
+    <circle cx="372" cy="320" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="451" cy="373" r="2.4" fill="#88ffd4" opacity="0.44"/><circle cx="530" cy="426" r="3.4" fill="#88ffd4" opacity="0.60"/><circle cx="609" cy="479" r="1.4" fill="#88ffd4" opacity="0.76"/><circle cx="688" cy="532" r="2.4" fill="#88ffd4" opacity="0.28"/><circle cx="767" cy="585" r="3.4" fill="#88ffd4" opacity="0.44"/><circle cx="846" cy="70" r="1.4" fill="#88ffd4" opacity="0.60"/><circle cx="65" cy="123" r="2.4" fill="#88ffd4" opacity="0.76"/><circle cx="144" cy="176" r="3.4" fill="#88ffd4" opacity="0.28"/><circle cx="223" cy="229" r="1.4" fill="#88ffd4" opacity="0.44"/><circle cx="302" cy="282" r="2.4" fill="#88ffd4" opacity="0.60"/><circle cx="381" cy="335" r="3.4" fill="#88ffd4" opacity="0.76"/><circle cx="460" cy="388" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="539" cy="441" r="2.4" fill="#88ffd4" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 433.48V337.48L476.32 265.48L571.3199999999999 337.48V433.48Z" fill="#d99266" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="353.48" width="68" height="46" rx="6" fill="#88ffd4" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 433.48V399.48h40v34" fill="#191a28"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Outside, clouds parted over the ridge line</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">revealing a crescent moon drawn in silver.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">4</text>
+      </svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="g-salt-and-bone-cartel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#041117"/>
+      <stop offset="0.55" stop-color="#0c2d38"/>
+      <stop offset="1" stop-color="#02080b"/>
+    </linearGradient>
+    <radialGradient id="r-salt-and-bone-cartel" cx="0.5" cy="0.6" r="0.46">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g-salt-and-bone-cartel)"/>
+  <circle cx="300" cy="548" r="240" fill="url(#r-salt-and-bone-cartel)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#2dd4bf" stroke-width="2" opacity="0.42"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0.35"/>
+
+  <rect x="190" y="76" width="220" height="32" rx="16" fill="#2dd4bf" fill-opacity="0.2" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#fbbf24" letter-spacing="3.5">RATED R · HEIST</text>
+
+  <text x="300" y="248" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#f0fdfa" letter-spacing="2"><tspan x="300" dy="0">SALT & BONE</tspan><tspan x="300" dy="54">CARTEL</tspan></text>
+  <line x1="150" y1="382" x2="450" y2="382" stroke="#fbbf24" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="410" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#2dd4bf" letter-spacing="3.2">SUNKEN CATHEDRAL · NO LIES</text>
+
+  <circle cx="300" cy="548" r="130" fill="none" stroke="#2dd4bf" stroke-width="3" opacity="0.7"/>
+      <polygon points="300,428 380,548 300,668 220,548" fill="#2dd4bf" fill-opacity="0.14" stroke="#fbbf24" stroke-width="3.5"/>
+      <circle cx="300" cy="548" r="38" fill="none" stroke="#fbbf24" stroke-width="3"/>
+      <line x1="300" y1="455" x2="300" y2="640" stroke="#2dd4bf" stroke-width="2" opacity="0.65"/>
+
+  <text x="300" y="786" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#fbbf24" letter-spacing="4">KITSUNE ORIGINALS</text>
+  <text x="300" y="818" text-anchor="middle" font-size="12" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="600" fill="#f0fdfa" letter-spacing="3" opacity="0.65">CC BY 4.0 · STANDALONE EDITION</text>
+</svg>

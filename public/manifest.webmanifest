@@ -1,20 +1,53 @@
 {
   "name": "Kitsune",
   "short_name": "Kitsune",
-  "description": "Read the manga you own, track your series, and read or listen to public-domain books.",
+  "description": "Read the manga you own, track your series, and read or listen to thousands of public-domain books.",
   "id": "/",
   "start_url": "/#home",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "categories": ["books", "entertainment", "lifestyle", "productivity"],
+  "prefer_related_applications": false,
   "background_color": "#11132a",
   "theme_color": "#11132a",
+  "edge_side_panel": {
+    "preferred_width": 420
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "handle_links": "preferred",
+  "note_taking": {
+    "new_note_url": "/#notebook"
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+kitsune",
+      "url": "/#%s"
+    }
+  ],
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-48.png", "sizes": "48x48", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-monochrome.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "monochrome" }
   ],
   "file_handlers": [
     {
       "action": "/#home",
       "accept": {
         "application/vnd.comicbook+zip": [".cbz"],
+        "application/vnd.comicbook-rar": [".cbr"],
         "application/zip": [".zip"],
         "application/epub+zip": [".epub"],
         "application/pdf": [".pdf"],
@@ -34,8 +67,11 @@
     }
   },
   "shortcuts": [
-    { "name": "Continue reading", "url": "/#home" },
-    { "name": "Library", "url": "/#library" },
-    { "name": "Add manga", "url": "/#link" }
+    { "name": "Continue reading", "short_name": "Home", "url": "/#home", "icons": [{ "src": "/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Library", "short_name": "Library", "url": "/#library", "icons": [{ "src": "/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Free Books", "short_name": "Books", "url": "/#books", "icons": [{ "src": "/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Add manga or books", "short_name": "Import", "url": "/#link", "icons": [{ "src": "/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Lite Mode", "short_name": "Lite", "url": "/?lite=1#home", "icons": [{ "src": "/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Kitsune OS Hub", "short_name": "OS Hub", "url": "/hub/", "icons": [{ "src": "/icon-96.png", "sizes": "96x96", "type": "image/png" }] }
   ]
 }

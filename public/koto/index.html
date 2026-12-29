@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="washi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kitsune Koto — 13-String Music Sanctuary &amp; Lo-Fi Beat Desk</title>
+  <meta name="description" content="Play a 13-string Japanese koto with 5 authentic tuning scales, harmonic pluck synthesis, 6 traditional-inspired melodies, live recording, and a Zen percussion loop.">
+  <meta name="theme-color" content="#16110d">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/koto/styles.css">
+</head>
+<body>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="kt-header">
+    <div class="kt-brand">
+      <div class="kt-mark" aria-hidden="true">琴</div>
+      <div>
+        <span class="kt-brand-name">Kitsune Koto</span>
+        <span class="kt-brand-sub">13-String Sanctuary &amp; Beat Desk</span>
+      </div>
+    </div>
+
+    <div class="scale-bar" role="group" aria-label="Tuning scale">
+      <button class="scale-btn active" data-scale="hirajoshi" type="button">Hirajōshi</button>
+      <button class="scale-btn" data-scale="insen" type="button">In-Sen</button>
+      <button class="scale-btn" data-scale="yo" type="button">Yo</button>
+      <button class="scale-btn" data-scale="iwato" type="button">Iwato</button>
+      <button class="scale-btn" data-scale="kumoi" type="button">Kumoi</button>
+    </div>
+
+    <div class="kt-top-right">
+      <div class="hud-pill" aria-live="polite">
+        <span id="hud-notes">♪ <b>0</b></span>
+        <span id="hud-rec" class="rec-dot">REC</span>
+      </div>
+      <nav class="kt-nav" aria-label="Kitsune suite">
+        <a href="/hanabi/">Hanabi</a>
+        <a href="/hub/">Hub</a>
+        <a href="/">Kitsune</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kt-main">
+    <section class="koto-stage" aria-label="Playable 13-string koto">
+      <div class="stage-top">
+        <div>
+          <h1 id="scale-title">Hirajōshi Tuning</h1>
+          <p id="scale-desc">Classic evening mode — serene, crystalline, and contemplative.</p>
+        </div>
+        <div class="stage-actions">
+          <button id="btn-strum" class="chip-btn" type="button">≋ Glissando</button>
+          <button id="btn-bend" class="chip-btn" type="button" title="Toggle gentle pitch-bend oshide">∿ Oshide</button>
+          <button id="btn-record" class="chip-btn" type="button">● Record</button>
+          <button id="btn-play-rec" class="chip-btn" type="button" disabled>▶ Play Rec</button>
+        </div>
+      </div>
+
+      <div id="koto-board" class="koto-board" role="application" aria-label="13 koto strings"></div>
+
+      <div class="kbd-hint">Click or swipe across strings · Keys <kbd>A</kbd>–<kbd>'</kbd> pluck · <kbd>1–5</kbd> change scale · <kbd>Space</kbd> play/stop beat</div>
+    </section>
+
+    <section class="kt-lower">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Zen Beat Companion</h2>
+          <div class="beat-ctrl">
+            <label class="bpm-label">BPM <input id="bpm-input" type="range" min="56" max="136" value="78"> <span id="bpm-val">78</span></label>
+            <button id="btn-beat" class="chip-btn primary" type="button">▶ Play Beat</button>
+          </div>
+        </div>
+        <div id="beat-grid" class="beat-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Built-In Melodies</h2>
+          <button id="btn-stop-melody" class="chip-btn" type="button">■ Stop</button>
+        </div>
+        <div id="melody-list" class="melody-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/koto/app.js"></script>
+</body>
+</html>

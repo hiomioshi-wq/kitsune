@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Snowbell Ferry · Ch. 3 · Page 1</title>
+    <rect width="1000" height="1500" fill="#f6f7f9"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1404022"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1404022-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182838"/><stop offset="1" stop-color="#355570"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1404022)">
+        <rect width="912" height="730" fill="url(#cp3-1404022-g)"/>
+        <line x1="335.8" y1="263.0" x2="325.8" y2="297.2" stroke="#cde4f7" stroke-width="2" opacity="0.36"/><line x1="613.1" y1="94.1" x2="603.1" y2="145.9" stroke="#cde4f7" stroke-width="2" opacity="0.39"/><line x1="681.1" y1="387.3" x2="671.1" y2="431.4" stroke="#cde4f7" stroke-width="2" opacity="0.23"/><line x1="257.8" y1="560.1" x2="247.8" y2="607.5" stroke="#cde4f7" stroke-width="2" opacity="0.36"/><line x1="539.1" y1="645.0" x2="529.1" y2="675.3" stroke="#cde4f7" stroke-width="2" opacity="0.30"/><line x1="779.7" y1="446.3" x2="769.7" y2="499.0" stroke="#cde4f7" stroke-width="2" opacity="0.50"/><line x1="908.1" y1="548.4" x2="898.1" y2="581.6" stroke="#cde4f7" stroke-width="2" opacity="0.21"/><line x1="844.6" y1="30.3" x2="834.6" y2="86.8" stroke="#cde4f7" stroke-width="2" opacity="0.26"/><line x1="184.0" y1="526.4" x2="174.0" y2="577.6" stroke="#cde4f7" stroke-width="2" opacity="0.41"/><line x1="307.6" y1="173.2" x2="297.6" y2="198.5" stroke="#cde4f7" stroke-width="2" opacity="0.23"/><line x1="276.5" y1="585.3" x2="266.5" y2="632.6" stroke="#cde4f7" stroke-width="2" opacity="0.41"/><line x1="884.6" y1="547.2" x2="874.6" y2="602.3" stroke="#cde4f7" stroke-width="2" opacity="0.31"/><line x1="467.8" y1="658.1" x2="457.8" y2="716.0" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="41.4" y1="281.6" x2="31.4" y2="329.3" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="906.9" y1="452.2" x2="896.9" y2="484.9" stroke="#cde4f7" stroke-width="2" opacity="0.34"/><line x1="898.8" y1="296.5" x2="888.8" y2="333.0" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="230.4" y1="254.6" x2="220.4" y2="305.1" stroke="#cde4f7" stroke-width="2" opacity="0.29"/><line x1="763.0" y1="25.3" x2="753.0" y2="62.9" stroke="#cde4f7" stroke-width="2" opacity="0.27"/><line x1="82.7" y1="505.9" x2="72.7" y2="532.8" stroke="#cde4f7" stroke-width="2" opacity="0.35"/><line x1="233.6" y1="204.7" x2="223.6" y2="243.7" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="115.1" y1="142.1" x2="105.1" y2="178.2" stroke="#cde4f7" stroke-width="2" opacity="0.43"/><line x1="55.7" y1="53.3" x2="45.7" y2="79.7" stroke="#cde4f7" stroke-width="2" opacity="0.42"/><line x1="795.5" y1="274.3" x2="785.5" y2="332.2" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="309.8" y1="517.7" x2="299.8" y2="562.9" stroke="#cde4f7" stroke-width="2" opacity="0.27"/><line x1="345.9" y1="66.9" x2="335.9" y2="97.7" stroke="#cde4f7" stroke-width="2" opacity="0.27"/><line x1="113.8" y1="447.8" x2="103.8" y2="473.3" stroke="#cde4f7" stroke-width="2" opacity="0.49"/><line x1="401.8" y1="144.0" x2="391.8" y2="189.3" stroke="#cde4f7" stroke-width="2" opacity="0.46"/><line x1="575.1" y1="298.7" x2="565.1" y2="351.6" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="328.1" y1="383.3" x2="318.1" y2="411.3" stroke="#cde4f7" stroke-width="2" opacity="0.45"/><line x1="47.0" y1="222.4" x2="37.0" y2="250.4" stroke="#cde4f7" stroke-width="2" opacity="0.54"/><line x1="256.1" y1="129.0" x2="246.1" y2="168.9" stroke="#cde4f7" stroke-width="2" opacity="0.34"/><line x1="842.0" y1="576.2" x2="832.0" y2="619.1" stroke="#cde4f7" stroke-width="2" opacity="0.21"/><line x1="73.6" y1="92.0" x2="63.6" y2="126.0" stroke="#cde4f7" stroke-width="2" opacity="0.42"/><line x1="42.3" y1="470.2" x2="32.3" y2="515.5" stroke="#cde4f7" stroke-width="2" opacity="0.44"/>
+        <rect x="0" y="467.2" width="912" height="262.8" fill="#355570" opacity=".85"/>
+        <g transform="translate(456 452.6)">
+          <path d="M -180 0 L 180 0 L 140 50 L -140 50 Z" fill="#f6f7f9" stroke="#101a24" stroke-width="5"/>
+          <rect x="-110" y="-76" width="220" height="76" rx="8" fill="#ffe08c" stroke="#101a24" stroke-width="5"/>
+          <rect x="-80" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-10" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="60" y="-56" width="36" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-24" y="-116" width="44" height="40" fill="#c85a53" stroke="#101a24" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#f6f7f9" stroke="#101a24" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Snowbell Ferry — Ch. 3: Deckchair Stories.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#101a24" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1404023"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1404023-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182838"/><stop offset="1" stop-color="#355570"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1404023)">
+        <rect width="912" height="626" fill="url(#cp3-1404023-g)"/>
+        <circle cx="336.2" cy="183.5" r="2.8" fill="#ffe08c" opacity="0.52"/><circle cx="308.9" cy="356.7" r="1.2" fill="#ffe08c" opacity="0.51"/><circle cx="233.1" cy="239.3" r="0.7" fill="#ffe08c" opacity="0.68"/><circle cx="236.6" cy="292.6" r="2.6" fill="#ffe08c" opacity="0.76"/><circle cx="678.8" cy="365.7" r="1.7" fill="#ffe08c" opacity="0.35"/><circle cx="498.0" cy="70.9" r="1.7" fill="#ffe08c" opacity="0.75"/><circle cx="103.1" cy="78.5" r="2.5" fill="#ffe08c" opacity="0.69"/><circle cx="671.2" cy="268.1" r="1.8" fill="#ffe08c" opacity="0.42"/><circle cx="150.6" cy="133.3" r="1.0" fill="#ffe08c" opacity="0.53"/><circle cx="176.7" cy="24.1" r="2.7" fill="#ffe08c" opacity="0.38"/><circle cx="32.5" cy="281.3" r="1.1" fill="#ffe08c" opacity="0.33"/><circle cx="523.4" cy="304.7" r="1.3" fill="#ffe08c" opacity="0.28"/><circle cx="739.5" cy="104.0" r="1.0" fill="#ffe08c" opacity="0.68"/><circle cx="87.4" cy="68.1" r="1.7" fill="#ffe08c" opacity="0.45"/><circle cx="875.1" cy="74.9" r="1.8" fill="#ffe08c" opacity="0.28"/><circle cx="576.9" cy="392.6" r="1.4" fill="#ffe08c" opacity="0.30"/><circle cx="526.4" cy="2.9" r="1.7" fill="#ffe08c" opacity="0.52"/><circle cx="556.4" cy="287.0" r="0.8" fill="#ffe08c" opacity="0.64"/><circle cx="404.0" cy="145.8" r="1.4" fill="#ffe08c" opacity="0.79"/><circle cx="657.9" cy="55.2" r="1.6" fill="#ffe08c" opacity="0.47"/><circle cx="810.1" cy="111.3" r="1.7" fill="#ffe08c" opacity="0.41"/><circle cx="411.2" cy="5.8" r="2.4" fill="#ffe08c" opacity="0.45"/><circle cx="436.8" cy="21.0" r="1.9" fill="#ffe08c" opacity="0.59"/><circle cx="376.4" cy="205.4" r="1.0" fill="#ffe08c" opacity="0.33"/><circle cx="464.1" cy="276.0" r="0.7" fill="#ffe08c" opacity="0.35"/><circle cx="457.3" cy="53.2" r="1.6" fill="#ffe08c" opacity="0.28"/><circle cx="280.2" cy="330.7" r="2.7" fill="#ffe08c" opacity="0.79"/><circle cx="778.9" cy="119.2" r="1.5" fill="#ffe08c" opacity="0.61"/><circle cx="325.8" cy="137.0" r="0.7" fill="#ffe08c" opacity="0.50"/><circle cx="571.2" cy="142.6" r="1.7" fill="#ffe08c" opacity="0.40"/><circle cx="207.5" cy="189.2" r="1.2" fill="#ffe08c" opacity="0.49"/><circle cx="529.2" cy="106.6" r="1.6" fill="#ffe08c" opacity="0.56"/><circle cx="289.2" cy="171.0" r="1.8" fill="#ffe08c" opacity="0.72"/><circle cx="441.8" cy="321.9" r="2.1" fill="#ffe08c" opacity="0.39"/><circle cx="375.1" cy="272.1" r="2.2" fill="#ffe08c" opacity="0.70"/><circle cx="298.1" cy="111.8" r="1.8" fill="#ffe08c" opacity="0.69"/><circle cx="46.6" cy="292.6" r="0.9" fill="#ffe08c" opacity="0.56"/><circle cx="310.7" cy="387.8" r="1.2" fill="#ffe08c" opacity="0.35"/>
+        <rect x="0" y="400.64" width="912" height="225.35999999999999" fill="#355570" opacity=".85"/>
+        <g transform="translate(456 388.12)">
+          <path d="M -180 0 L 180 0 L 140 50 L -140 50 Z" fill="#f6f7f9" stroke="#101a24" stroke-width="5"/>
+          <rect x="-110" y="-76" width="220" height="76" rx="8" fill="#ffe08c" stroke="#101a24" stroke-width="5"/>
+          <rect x="-80" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-10" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="60" y="-56" width="36" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-24" y="-116" width="44" height="40" fill="#c85a53" stroke="#101a24" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f6f7f9" stroke="#101a24" stroke-width="4"/>
+    <text x="46" y="52" fill="#c85a53" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">RIKU</text>
+    <text x="46" y="86" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Today feels like the start of a story worth keeping.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#101a24" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Snowbell Ferry · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

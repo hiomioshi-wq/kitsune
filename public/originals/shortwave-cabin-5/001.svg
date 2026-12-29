@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Shortwave Cabin · Ch. 5 · Page 1</title>
+    <rect width="1000" height="1500" fill="#f5f7fa"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2526036"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp4-2526036-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2738"/><stop offset="1" stop-color="#3e5270"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2526036)">
+        <rect width="912" height="730" fill="url(#cp4-2526036-g)"/>
+        <line x1="189.2" y1="185.9" x2="179.2" y2="229.1" stroke="#cde4f7" stroke-width="2" opacity="0.32"/><line x1="131.3" y1="138.5" x2="121.3" y2="176.2" stroke="#cde4f7" stroke-width="2" opacity="0.20"/><line x1="226.7" y1="397.6" x2="216.7" y2="425.6" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="243.9" y1="339.7" x2="233.9" y2="377.9" stroke="#cde4f7" stroke-width="2" opacity="0.49"/><line x1="694.5" y1="617.5" x2="684.5" y2="670.5" stroke="#cde4f7" stroke-width="2" opacity="0.44"/><line x1="115.6" y1="325.8" x2="105.6" y2="360.3" stroke="#cde4f7" stroke-width="2" opacity="0.49"/><line x1="804.7" y1="712.5" x2="794.7" y2="755.2" stroke="#cde4f7" stroke-width="2" opacity="0.24"/><line x1="333.3" y1="708.7" x2="323.3" y2="753.3" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="204.1" y1="396.1" x2="194.1" y2="453.0" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="316.4" y1="239.6" x2="306.4" y2="294.8" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="115.7" y1="159.4" x2="105.7" y2="198.3" stroke="#cde4f7" stroke-width="2" opacity="0.38"/><line x1="171.0" y1="504.1" x2="161.0" y2="546.8" stroke="#cde4f7" stroke-width="2" opacity="0.28"/><line x1="889.9" y1="605.3" x2="879.9" y2="629.5" stroke="#cde4f7" stroke-width="2" opacity="0.50"/><line x1="777.3" y1="260.1" x2="767.3" y2="307.2" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="524.3" y1="185.7" x2="514.3" y2="213.9" stroke="#cde4f7" stroke-width="2" opacity="0.43"/><line x1="285.7" y1="589.6" x2="275.7" y2="616.1" stroke="#cde4f7" stroke-width="2" opacity="0.53"/><line x1="536.0" y1="102.3" x2="526.0" y2="157.7" stroke="#cde4f7" stroke-width="2" opacity="0.48"/><line x1="702.2" y1="422.9" x2="692.2" y2="460.9" stroke="#cde4f7" stroke-width="2" opacity="0.52"/><line x1="35.8" y1="309.3" x2="25.8" y2="335.4" stroke="#cde4f7" stroke-width="2" opacity="0.30"/><line x1="850.6" y1="686.4" x2="840.6" y2="714.8" stroke="#cde4f7" stroke-width="2" opacity="0.32"/><line x1="803.0" y1="491.1" x2="793.0" y2="518.1" stroke="#cde4f7" stroke-width="2" opacity="0.22"/><line x1="335.9" y1="282.8" x2="325.9" y2="336.1" stroke="#cde4f7" stroke-width="2" opacity="0.54"/><line x1="560.9" y1="171.1" x2="550.9" y2="209.4" stroke="#cde4f7" stroke-width="2" opacity="0.45"/><line x1="828.6" y1="695.7" x2="818.6" y2="733.3" stroke="#cde4f7" stroke-width="2" opacity="0.46"/><line x1="901.8" y1="145.5" x2="891.8" y2="198.2" stroke="#cde4f7" stroke-width="2" opacity="0.21"/><line x1="109.6" y1="236.1" x2="99.6" y2="269.3" stroke="#cde4f7" stroke-width="2" opacity="0.43"/><line x1="676.6" y1="128.6" x2="666.6" y2="173.6" stroke="#cde4f7" stroke-width="2" opacity="0.25"/><line x1="765.1" y1="562.6" x2="755.1" y2="614.7" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="385.9" y1="642.4" x2="375.9" y2="669.2" stroke="#cde4f7" stroke-width="2" opacity="0.46"/><line x1="697.5" y1="654.5" x2="687.5" y2="710.3" stroke="#cde4f7" stroke-width="2" opacity="0.42"/><line x1="243.3" y1="388.8" x2="233.3" y2="443.3" stroke="#cde4f7" stroke-width="2" opacity="0.52"/><line x1="109.5" y1="138.5" x2="99.5" y2="169.3" stroke="#cde4f7" stroke-width="2" opacity="0.41"/><line x1="120.7" y1="54.9" x2="110.7" y2="105.7" stroke="#cde4f7" stroke-width="2" opacity="0.54"/><line x1="337.8" y1="287.7" x2="327.8" y2="337.9" stroke="#cde4f7" stroke-width="2" opacity="0.24"/>
+        <g transform="translate(456 423.4)">
+        <line x1="70" y1="-80" x2="150" y2="-200" stroke="#f5f7fa" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="-200" r="10" fill="#9ce5ff"/>
+        <rect x="-140" y="-80" width="280" height="165" rx="22" fill="#f5f7fa" stroke="#121824" stroke-width="6"/>
+        <circle cx="-60" cy="4" r="46" fill="#3e5270" stroke="#121824" stroke-width="4"/>
+        <rect x="14" y="-42" width="102" height="36" rx="8" fill="#9ce5ff" stroke="#121824" stroke-width="4"/>
+        <circle cx="40" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+        <circle cx="94" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#f5f7fa" stroke="#121824" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Shortwave Cabin — Ch. 5: Morning Broadcast.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#121824" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp4-2526037"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp4-2526037-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2738"/><stop offset="1" stop-color="#3e5270"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2526037)">
+        <rect width="912" height="626" fill="url(#cp4-2526037-g)"/>
+        <circle cx="189.5" cy="140.5" r="1.1" fill="#9ce5ff" opacity="0.46"/><circle cx="739.1" cy="381.4" r="2.4" fill="#9ce5ff" opacity="0.76"/><circle cx="690.6" cy="245.0" r="1.9" fill="#9ce5ff" opacity="0.59"/><circle cx="222.8" cy="169.7" r="2.0" fill="#9ce5ff" opacity="0.41"/><circle cx="834.2" cy="350.4" r="0.9" fill="#9ce5ff" opacity="0.57"/><circle cx="745.9" cy="3.7" r="2.8" fill="#9ce5ff" opacity="0.74"/><circle cx="911.8" cy="170.0" r="0.9" fill="#9ce5ff" opacity="0.74"/><circle cx="159.9" cy="239.3" r="1.0" fill="#9ce5ff" opacity="0.64"/><circle cx="170.6" cy="60.6" r="1.4" fill="#9ce5ff" opacity="0.72"/><circle cx="185.6" cy="61.1" r="2.4" fill="#9ce5ff" opacity="0.65"/><circle cx="783.7" cy="43.9" r="2.8" fill="#9ce5ff" opacity="0.29"/><circle cx="721.8" cy="280.6" r="2.7" fill="#9ce5ff" opacity="0.78"/><circle cx="249.6" cy="74.6" r="1.0" fill="#9ce5ff" opacity="0.65"/><circle cx="823.3" cy="56.1" r="1.6" fill="#9ce5ff" opacity="0.45"/><circle cx="492.5" cy="333.2" r="1.5" fill="#9ce5ff" opacity="0.41"/><circle cx="875.8" cy="149.1" r="0.8" fill="#9ce5ff" opacity="0.30"/><circle cx="832.0" cy="324.8" r="2.0" fill="#9ce5ff" opacity="0.27"/><circle cx="495.6" cy="101.8" r="0.8" fill="#9ce5ff" opacity="0.48"/><circle cx="357.1" cy="36.2" r="1.3" fill="#9ce5ff" opacity="0.71"/><circle cx="362.9" cy="323.7" r="0.9" fill="#9ce5ff" opacity="0.34"/><circle cx="586.0" cy="305.9" r="1.1" fill="#9ce5ff" opacity="0.62"/><circle cx="691.4" cy="133.7" r="2.0" fill="#9ce5ff" opacity="0.65"/><circle cx="202.2" cy="370.4" r="2.8" fill="#9ce5ff" opacity="0.66"/><circle cx="895.3" cy="304.6" r="2.7" fill="#9ce5ff" opacity="0.62"/><circle cx="108.1" cy="319.8" r="2.1" fill="#9ce5ff" opacity="0.25"/><circle cx="453.1" cy="342.1" r="2.1" fill="#9ce5ff" opacity="0.74"/><circle cx="555.1" cy="322.1" r="2.7" fill="#9ce5ff" opacity="0.46"/><circle cx="56.9" cy="266.3" r="1.4" fill="#9ce5ff" opacity="0.39"/><circle cx="383.6" cy="281.4" r="0.6" fill="#9ce5ff" opacity="0.52"/><circle cx="309.7" cy="383.5" r="1.3" fill="#9ce5ff" opacity="0.76"/><circle cx="194.7" cy="334.0" r="2.2" fill="#9ce5ff" opacity="0.77"/><circle cx="708.7" cy="269.5" r="0.8" fill="#9ce5ff" opacity="0.33"/><circle cx="336.3" cy="150.4" r="0.7" fill="#9ce5ff" opacity="0.37"/><circle cx="737.4" cy="220.2" r="2.4" fill="#9ce5ff" opacity="0.63"/><circle cx="84.9" cy="296.0" r="2.1" fill="#9ce5ff" opacity="0.29"/><circle cx="329.8" cy="285.9" r="1.7" fill="#9ce5ff" opacity="0.67"/><circle cx="761.3" cy="363.6" r="1.4" fill="#9ce5ff" opacity="0.54"/><circle cx="621.0" cy="145.2" r="2.0" fill="#9ce5ff" opacity="0.56"/>
+        <g transform="translate(456 363.08)">
+        <line x1="70" y1="-80" x2="150" y2="-200" stroke="#f5f7fa" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="-200" r="10" fill="#9ce5ff"/>
+        <rect x="-140" y="-80" width="280" height="165" rx="22" fill="#f5f7fa" stroke="#121824" stroke-width="6"/>
+        <circle cx="-60" cy="4" r="46" fill="#3e5270" stroke="#121824" stroke-width="4"/>
+        <rect x="14" y="-42" width="102" height="36" rx="8" fill="#9ce5ff" stroke="#121824" stroke-width="4"/>
+        <circle cx="40" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+        <circle cx="94" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="124" rx="12" fill="#f5f7fa" stroke="#121824" stroke-width="4"/>
+    <text x="46" y="52" fill="#e0845c" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">DAN</text>
+    <text x="46" y="86" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every page opens a door to somewhere quiet and</text><text x="46" y="118" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">bright.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#121824" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Shortwave Cabin · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

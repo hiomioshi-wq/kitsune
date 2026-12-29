@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Ember Fiddle Hall · Ch. 5 · Page 5</title>
+    <rect width="1000" height="1500" fill="#fff5ee"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2652144"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp4-2652144-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1c1f"/><stop offset="1" stop-color="#63383f"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2652144)">
+        <rect width="912" height="730" fill="url(#cp4-2652144-g)"/>
+        <circle cx="73.8" cy="344.1" r="2.3" fill="#ffcf78" opacity="0.47"/><circle cx="794.2" cy="242.8" r="2.0" fill="#ffcf78" opacity="0.37"/><circle cx="270.5" cy="123.0" r="1.8" fill="#ffcf78" opacity="0.37"/><circle cx="259.4" cy="133.9" r="1.1" fill="#ffcf78" opacity="0.34"/><circle cx="668.4" cy="344.8" r="2.2" fill="#ffcf78" opacity="0.71"/><circle cx="660.5" cy="315.7" r="0.6" fill="#ffcf78" opacity="0.77"/><circle cx="614.9" cy="421.6" r="1.7" fill="#ffcf78" opacity="0.49"/><circle cx="284.1" cy="463.9" r="0.9" fill="#ffcf78" opacity="0.65"/><circle cx="571.3" cy="228.7" r="0.6" fill="#ffcf78" opacity="0.78"/><circle cx="163.9" cy="133.9" r="1.1" fill="#ffcf78" opacity="0.57"/><circle cx="376.8" cy="220.6" r="1.8" fill="#ffcf78" opacity="0.41"/><circle cx="775.9" cy="137.4" r="0.8" fill="#ffcf78" opacity="0.62"/><circle cx="304.0" cy="34.4" r="0.9" fill="#ffcf78" opacity="0.70"/><circle cx="615.4" cy="33.4" r="2.4" fill="#ffcf78" opacity="0.63"/><circle cx="348.8" cy="325.6" r="2.7" fill="#ffcf78" opacity="0.43"/><circle cx="302.8" cy="275.6" r="2.5" fill="#ffcf78" opacity="0.64"/><circle cx="488.5" cy="244.3" r="1.1" fill="#ffcf78" opacity="0.40"/><circle cx="362.4" cy="0.2" r="1.0" fill="#ffcf78" opacity="0.38"/><circle cx="84.9" cy="42.8" r="1.6" fill="#ffcf78" opacity="0.35"/><circle cx="882.3" cy="418.9" r="1.5" fill="#ffcf78" opacity="0.60"/><circle cx="80.7" cy="271.5" r="2.0" fill="#ffcf78" opacity="0.55"/><circle cx="318.7" cy="56.1" r="1.1" fill="#ffcf78" opacity="0.74"/><circle cx="692.9" cy="412.2" r="2.1" fill="#ffcf78" opacity="0.75"/><circle cx="742.3" cy="336.4" r="1.6" fill="#ffcf78" opacity="0.57"/><circle cx="74.9" cy="269.2" r="1.7" fill="#ffcf78" opacity="0.45"/><circle cx="372.7" cy="169.5" r="2.5" fill="#ffcf78" opacity="0.44"/><circle cx="331.9" cy="322.3" r="2.4" fill="#ffcf78" opacity="0.41"/><circle cx="762.2" cy="411.0" r="0.8" fill="#ffcf78" opacity="0.46"/><circle cx="825.1" cy="92.9" r="1.3" fill="#ffcf78" opacity="0.46"/><circle cx="356.7" cy="166.8" r="2.1" fill="#ffcf78" opacity="0.59"/><circle cx="653.1" cy="217.1" r="1.3" fill="#ffcf78" opacity="0.32"/><circle cx="881.5" cy="127.2" r="1.0" fill="#ffcf78" opacity="0.71"/><circle cx="278.1" cy="159.7" r="1.4" fill="#ffcf78" opacity="0.48"/><circle cx="104.0" cy="117.2" r="1.3" fill="#ffcf78" opacity="0.46"/><circle cx="473.0" cy="109.2" r="0.8" fill="#ffcf78" opacity="0.58"/><circle cx="157.4" cy="354.4" r="1.0" fill="#ffcf78" opacity="0.28"/><circle cx="414.1" cy="411.3" r="1.8" fill="#ffcf78" opacity="0.69"/><circle cx="417.7" cy="244.8" r="1.3" fill="#ffcf78" opacity="0.41"/>
+        <g transform="translate(456 394.20000000000005) rotate(-12)">
+        <rect x="-12" y="-210" width="24" height="190" rx="6" fill="#1c1113"/>
+        <ellipse cx="0" cy="-20" rx="68" ry="62" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <ellipse cx="0" cy="68" rx="88" ry="74" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <rect x="-10" y="-120" width="20" height="210" fill="#ffcf78" opacity=".6"/>
+        <line x1="-130" y1="60" x2="130" y2="-20" stroke="#fff5ee" stroke-width="7" stroke-linecap="round"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="92" rx="12" fill="#fff5ee" stroke="#1c1113" stroke-width="4"/>
+    <text x="46" y="595" fill="#c95149" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">COMPANION</text>
+    <text x="46" y="629" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Meet me here again for the next chapter.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#1c1113" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp4-2652145"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp4-2652145-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1c1f"/><stop offset="1" stop-color="#63383f"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2652145)">
+        <rect width="912" height="626" fill="url(#cp4-2652145-g)"/>
+        <circle cx="74.1" cy="332.0" r="1.6" fill="#ffcf78" opacity="0.49"/><circle cx="490.0" cy="105.5" r="0.7" fill="#ffcf78" opacity="0.33"/><circle cx="734.4" cy="128.9" r="0.6" fill="#ffcf78" opacity="0.75"/><circle cx="238.3" cy="95.2" r="1.6" fill="#ffcf78" opacity="0.60"/><circle cx="808.1" cy="301.9" r="0.6" fill="#ffcf78" opacity="0.65"/><circle cx="378.7" cy="92.8" r="2.1" fill="#ffcf78" opacity="0.26"/><circle cx="721.9" cy="134.4" r="0.8" fill="#ffcf78" opacity="0.36"/><circle cx="110.7" cy="242.1" r="2.2" fill="#ffcf78" opacity="0.73"/><circle cx="537.9" cy="36.0" r="1.5" fill="#ffcf78" opacity="0.74"/><circle cx="33.1" cy="42.4" r="0.9" fill="#ffcf78" opacity="0.65"/><circle cx="132.8" cy="144.3" r="0.8" fill="#ffcf78" opacity="0.72"/><circle cx="414.7" cy="117.5" r="1.7" fill="#ffcf78" opacity="0.47"/><circle cx="575.6" cy="173.6" r="1.3" fill="#ffcf78" opacity="0.62"/><circle cx="661.4" cy="346.7" r="2.0" fill="#ffcf78" opacity="0.30"/><circle cx="317.1" cy="102.0" r="1.2" fill="#ffcf78" opacity="0.79"/><circle cx="892.8" cy="56.7" r="2.5" fill="#ffcf78" opacity="0.73"/><circle cx="784.6" cy="70.4" r="2.7" fill="#ffcf78" opacity="0.53"/><circle cx="155.8" cy="273.1" r="2.5" fill="#ffcf78" opacity="0.66"/><circle cx="406.2" cy="307.4" r="2.2" fill="#ffcf78" opacity="0.66"/><circle cx="394.6" cy="300.3" r="1.5" fill="#ffcf78" opacity="0.51"/><circle cx="775.7" cy="264.9" r="2.3" fill="#ffcf78" opacity="0.34"/><circle cx="674.2" cy="24.2" r="2.7" fill="#ffcf78" opacity="0.59"/><circle cx="334.2" cy="221.6" r="1.1" fill="#ffcf78" opacity="0.77"/><circle cx="809.0" cy="205.2" r="0.7" fill="#ffcf78" opacity="0.54"/><circle cx="193.1" cy="62.7" r="1.4" fill="#ffcf78" opacity="0.44"/><circle cx="716.2" cy="355.9" r="1.2" fill="#ffcf78" opacity="0.57"/><circle cx="210.3" cy="119.9" r="1.0" fill="#ffcf78" opacity="0.54"/><circle cx="53.9" cy="305.2" r="2.0" fill="#ffcf78" opacity="0.30"/><circle cx="822.8" cy="2.9" r="1.1" fill="#ffcf78" opacity="0.32"/><circle cx="880.9" cy="161.7" r="0.7" fill="#ffcf78" opacity="0.75"/><circle cx="604.6" cy="303.5" r="0.8" fill="#ffcf78" opacity="0.34"/><circle cx="568.8" cy="301.4" r="0.8" fill="#ffcf78" opacity="0.46"/><circle cx="493.7" cy="256.7" r="2.0" fill="#ffcf78" opacity="0.61"/><circle cx="503.5" cy="160.3" r="1.5" fill="#ffcf78" opacity="0.78"/><circle cx="96.2" cy="310.7" r="2.5" fill="#ffcf78" opacity="0.68"/><circle cx="479.8" cy="308.6" r="2.7" fill="#ffcf78" opacity="0.50"/><circle cx="658.7" cy="245.2" r="1.2" fill="#ffcf78" opacity="0.58"/><circle cx="676.5" cy="72.7" r="0.8" fill="#ffcf78" opacity="0.61"/>
+        <g transform="translate(456 338.04) rotate(-12)">
+        <rect x="-12" y="-210" width="24" height="190" rx="6" fill="#1c1113"/>
+        <ellipse cx="0" cy="-20" rx="68" ry="62" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <ellipse cx="0" cy="68" rx="88" ry="74" fill="#c95149" stroke="#1c1113" stroke-width="5"/>
+        <rect x="-10" y="-120" width="20" height="210" fill="#ffcf78" opacity=".6"/>
+        <line x1="-130" y1="60" x2="130" y2="-20" stroke="#fff5ee" stroke-width="7" stroke-linecap="round"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff5ee" stroke="#1c1113" stroke-width="4"/>
+    <text x="46" y="52" fill="#c95149" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KOA</text>
+    <text x="46" y="86" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">I'll bring the tea.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#1c1113" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Ember Fiddle Hall · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1c1113" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Acorn Station · 01 / Timber Sign · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#21261b"/>
+    <circle cx="110" cy="82" r="1.4" fill="#ffe394" opacity="0.28"/><circle cx="181" cy="141" r="2.4" fill="#ffe394" opacity="0.44"/><circle cx="252" cy="200" r="3.4" fill="#ffe394" opacity="0.60"/><circle cx="323" cy="259" r="1.4" fill="#ffe394" opacity="0.76"/><circle cx="394" cy="318" r="2.4" fill="#ffe394" opacity="0.28"/><circle cx="465" cy="377" r="3.4" fill="#ffe394" opacity="0.44"/><circle cx="536" cy="436" r="1.4" fill="#ffe394" opacity="0.60"/><circle cx="607" cy="55" r="2.4" fill="#ffe394" opacity="0.76"/><circle cx="678" cy="114" r="3.4" fill="#ffe394" opacity="0.28"/><circle cx="749" cy="173" r="1.4" fill="#ffe394" opacity="0.44"/><circle cx="820" cy="232" r="2.4" fill="#ffe394" opacity="0.60"/><circle cx="31" cy="291" r="3.4" fill="#ffe394" opacity="0.76"/><circle cx="102" cy="350" r="1.4" fill="#ffe394" opacity="0.28"/><circle cx="173" cy="409" r="2.4" fill="#ffe394" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 368.2V272.2L476.32 200.2L571.3199999999999 272.2V368.2Z" fill="#d97a54" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="288.2" width="68" height="46" rx="6" fill="#ffe394" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 368.2V334.2h40v34" fill="#191a28"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Between the pages waited a crisp postcard</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">drawn in faded indigo and pale gold.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#404a34"/>
+    <circle cx="151" cy="111" r="1.4" fill="#ffe394" opacity="0.28"/><circle cx="222" cy="170" r="2.4" fill="#ffe394" opacity="0.44"/><circle cx="293" cy="229" r="3.4" fill="#ffe394" opacity="0.60"/><circle cx="364" cy="288" r="1.4" fill="#ffe394" opacity="0.76"/><circle cx="435" cy="347" r="2.4" fill="#ffe394" opacity="0.28"/><circle cx="506" cy="406" r="3.4" fill="#ffe394" opacity="0.44"/><circle cx="577" cy="465" r="1.4" fill="#ffe394" opacity="0.60"/><circle cx="648" cy="524" r="2.4" fill="#ffe394" opacity="0.76"/><circle cx="719" cy="583" r="3.4" fill="#ffe394" opacity="0.28"/><circle cx="790" cy="74" r="1.4" fill="#ffe394" opacity="0.44"/><circle cx="861" cy="133" r="2.4" fill="#ffe394" opacity="0.60"/><circle cx="72" cy="192" r="3.4" fill="#ffe394" opacity="0.76"/><circle cx="143" cy="251" r="1.4" fill="#ffe394" opacity="0.28"/><circle cx="214" cy="310" r="2.4" fill="#ffe394" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="365.48" r="60" fill="#d97a54" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 331.48L448.32 277.48L472.32 313.48M522.3199999999999 331.48L504.32 277.48L480.32 313.48" fill="#d97a54" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="357.48" r="6" fill="#191a28"/><circle cx="494.32" cy="357.48" r="6" fill="#191a28"/>
+        <path d="M464.32 381.48Q476.32 393.48 488.32 381.48" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Footsteps faded down the cobbled walkway</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">as evening lamps flickered into view.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

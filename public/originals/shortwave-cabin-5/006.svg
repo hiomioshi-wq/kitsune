@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Shortwave Cabin · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f5f7fa"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2528671"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2528671-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2738"/><stop offset="1" stop-color="#3e5270"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2528671)">
+        <rect width="912" height="620" fill="url(#cp4-2528671-g)"/>
+        <ellipse cx="208.5" cy="160.7" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.80" transform="rotate(278 208.5 160.7)"/><ellipse cx="257.7" cy="252.8" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.43" transform="rotate(67 257.7 252.8)"/><ellipse cx="650.2" cy="571.3" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.59" transform="rotate(247 650.2 571.3)"/><ellipse cx="270.7" cy="313.0" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.85" transform="rotate(21 270.7 313.0)"/><ellipse cx="294.4" cy="557.2" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.56" transform="rotate(225 294.4 557.2)"/><ellipse cx="128.6" cy="310.2" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.75" transform="rotate(134 128.6 310.2)"/><ellipse cx="205.5" cy="91.9" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.57" transform="rotate(280 205.5 91.9)"/><ellipse cx="299.3" cy="364.9" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.54" transform="rotate(339 299.3 364.9)"/><ellipse cx="503.4" cy="239.7" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.57" transform="rotate(17 503.4 239.7)"/><ellipse cx="382.5" cy="187.2" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.69" transform="rotate(117 382.5 187.2)"/><ellipse cx="244.4" cy="241.1" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.44" transform="rotate(340 244.4 241.1)"/><ellipse cx="500.2" cy="212.0" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.51" transform="rotate(223 500.2 212.0)"/><ellipse cx="779.0" cy="526.5" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.63" transform="rotate(277 779.0 526.5)"/><ellipse cx="693.4" cy="601.7" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.54" transform="rotate(200 693.4 601.7)"/><ellipse cx="730.4" cy="499.3" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.68" transform="rotate(48 730.4 499.3)"/><ellipse cx="147.1" cy="599.0" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.52" transform="rotate(331 147.1 599.0)"/>
+        <g transform="translate(456 359.59999999999997)">
+        <line x1="70" y1="-80" x2="150" y2="-200" stroke="#f5f7fa" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="-200" r="10" fill="#9ce5ff"/>
+        <rect x="-140" y="-80" width="280" height="165" rx="22" fill="#f5f7fa" stroke="#121824" stroke-width="6"/>
+        <circle cx="-60" cy="4" r="46" fill="#3e5270" stroke="#121824" stroke-width="4"/>
+        <rect x="14" y="-42" width="102" height="36" rx="8" fill="#9ce5ff" stroke="#121824" stroke-width="4"/>
+        <circle cx="40" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+        <circle cx="94" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f5f7fa" stroke="#121824" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Golden morning spilled across the rooftops.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#121824" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2528672"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2528672-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2738"/><stop offset="1" stop-color="#3e5270"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2528672)">
+        <rect width="912" height="736" fill="url(#cp4-2528672-g)"/>
+        <circle cx="208.9" cy="167.4" r="1.6" fill="#9ce5ff" opacity="0.75"/><circle cx="865.5" cy="74.4" r="2.0" fill="#9ce5ff" opacity="0.79"/><circle cx="202.1" cy="468.3" r="0.9" fill="#9ce5ff" opacity="0.30"/><circle cx="249.6" cy="218.4" r="1.2" fill="#9ce5ff" opacity="0.50"/><circle cx="434.1" cy="437.2" r="2.6" fill="#9ce5ff" opacity="0.38"/><circle cx="758.8" cy="30.2" r="0.7" fill="#9ce5ff" opacity="0.71"/><circle cx="312.6" cy="282.3" r="1.4" fill="#9ce5ff" opacity="0.32"/><circle cx="125.9" cy="98.5" r="1.8" fill="#9ce5ff" opacity="0.51"/><circle cx="469.9" cy="475.1" r="1.6" fill="#9ce5ff" opacity="0.42"/><circle cx="251.7" cy="59.3" r="1.1" fill="#9ce5ff" opacity="0.69"/><circle cx="0.5" cy="133.2" r="1.7" fill="#9ce5ff" opacity="0.60"/><circle cx="139.0" cy="163.2" r="0.6" fill="#9ce5ff" opacity="0.79"/><circle cx="138.7" cy="97.3" r="2.7" fill="#9ce5ff" opacity="0.45"/><circle cx="739.5" cy="359.8" r="1.4" fill="#9ce5ff" opacity="0.65"/><circle cx="698.7" cy="176.9" r="1.6" fill="#9ce5ff" opacity="0.40"/><circle cx="737.1" cy="251.1" r="2.6" fill="#9ce5ff" opacity="0.48"/><circle cx="218.3" cy="135.2" r="1.7" fill="#9ce5ff" opacity="0.42"/><circle cx="597.4" cy="388.4" r="2.7" fill="#9ce5ff" opacity="0.59"/><circle cx="720.5" cy="104.1" r="2.7" fill="#9ce5ff" opacity="0.51"/><circle cx="288.9" cy="132.2" r="0.7" fill="#9ce5ff" opacity="0.74"/><circle cx="675.4" cy="432.2" r="2.2" fill="#9ce5ff" opacity="0.79"/><circle cx="709.9" cy="205.7" r="1.7" fill="#9ce5ff" opacity="0.71"/><circle cx="788.1" cy="7.8" r="1.2" fill="#9ce5ff" opacity="0.69"/><circle cx="612.3" cy="374.7" r="1.4" fill="#9ce5ff" opacity="0.58"/><circle cx="722.3" cy="232.3" r="1.7" fill="#9ce5ff" opacity="0.51"/><circle cx="878.7" cy="386.8" r="2.6" fill="#9ce5ff" opacity="0.51"/><circle cx="442.1" cy="293.7" r="1.8" fill="#9ce5ff" opacity="0.37"/><circle cx="647.8" cy="342.1" r="2.1" fill="#9ce5ff" opacity="0.29"/><circle cx="697.9" cy="3.9" r="1.8" fill="#9ce5ff" opacity="0.49"/><circle cx="793.1" cy="17.9" r="1.0" fill="#9ce5ff" opacity="0.58"/><circle cx="833.9" cy="155.0" r="1.9" fill="#9ce5ff" opacity="0.47"/><circle cx="163.0" cy="16.8" r="0.7" fill="#9ce5ff" opacity="0.55"/><circle cx="300.6" cy="393.4" r="2.4" fill="#9ce5ff" opacity="0.47"/><circle cx="85.7" cy="433.7" r="2.5" fill="#9ce5ff" opacity="0.61"/><circle cx="223.4" cy="353.4" r="1.2" fill="#9ce5ff" opacity="0.29"/><circle cx="722.3" cy="389.1" r="1.5" fill="#9ce5ff" opacity="0.37"/><circle cx="469.7" cy="222.1" r="1.1" fill="#9ce5ff" opacity="0.31"/><circle cx="214.3" cy="343.8" r="2.1" fill="#9ce5ff" opacity="0.64"/>
+        <g transform="translate(456 426.88)">
+        <line x1="70" y1="-80" x2="150" y2="-200" stroke="#f5f7fa" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="-200" r="10" fill="#9ce5ff"/>
+        <rect x="-140" y="-80" width="280" height="165" rx="22" fill="#f5f7fa" stroke="#121824" stroke-width="6"/>
+        <circle cx="-60" cy="4" r="46" fill="#3e5270" stroke="#121824" stroke-width="4"/>
+        <rect x="14" y="-42" width="102" height="36" rx="8" fill="#9ce5ff" stroke="#121824" stroke-width="4"/>
+        <circle cx="40" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+        <circle cx="94" cy="36" r="18" fill="#e0845c" stroke="#121824" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#f5f7fa" stroke="#121824" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 5: Morning Broadcast · Kitsune Originals</text><text x="46" y="96" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">(CC BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#121824" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Shortwave Cabin · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#121824" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2a44"/>
+      <stop offset="55%" stop-color="#354b75"/>
+      <stop offset="100%" stop-color="#111728"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  
+      <circle cx="300" cy="330" r="175" fill="#354b75" stroke="#f2d179" stroke-width="12"/>
+      <circle cx="300" cy="330" r="150" fill="#fff6e6" stroke="#1b1d33" stroke-width="5"/>
+      <circle cx="300" cy="330" r="128" fill="none" stroke="#f2859a" stroke-width="2" stroke-dasharray="4 14"/>
+      <line x1="300" y1="330" x2="300" y2="215" stroke="#1b1d33" stroke-width="10" stroke-linecap="round"/>
+      <line x1="300" y1="330" x2="300" y2="415" stroke="#f2859a" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="300" cy="330" r="14" fill="#f2d179" stroke="#1b1d33" stroke-width="4"/>
+      <rect x="276" y="122" width="48" height="32" rx="8" fill="#f2d179" stroke="#1b1d33" stroke-width="4"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#f2d179" stroke-width="2" opacity="0.45"/>
+  <rect x="30" y="640" width="540" height="206" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="52" y="718" font-size="46" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33"><tspan x="52" dy="0">The Watchmaker's</tspan><tspan x="52" dy="50">Tea</tspan></text>
+  <text x="52" y="822" font-size="19" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#b42a3a" font-weight="700" letter-spacing="1.2">A KITSUNE ORIGINAL · WONDERLAND SEQUEL</text>
+</svg>

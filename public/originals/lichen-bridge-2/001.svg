@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Lichen Bridge · 02 / Creek Song · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#1d2621"/>
+    <circle cx="544" cy="396" r="1.4" fill="#d9f5a8" opacity="0.28"/><circle cx="611" cy="449" r="2.4" fill="#d9f5a8" opacity="0.44"/><circle cx="678" cy="502" r="3.4" fill="#d9f5a8" opacity="0.60"/><circle cx="745" cy="555" r="1.4" fill="#d9f5a8" opacity="0.76"/><circle cx="812" cy="68" r="2.4" fill="#d9f5a8" opacity="0.28"/><circle cx="879" cy="121" r="3.4" fill="#d9f5a8" opacity="0.44"/><circle cx="86" cy="174" r="1.4" fill="#d9f5a8" opacity="0.60"/><circle cx="153" cy="227" r="2.4" fill="#d9f5a8" opacity="0.76"/><circle cx="220" cy="280" r="3.4" fill="#d9f5a8" opacity="0.28"/><circle cx="287" cy="333" r="1.4" fill="#d9f5a8" opacity="0.44"/><circle cx="354" cy="386" r="2.4" fill="#d9f5a8" opacity="0.60"/><circle cx="421" cy="439" r="3.4" fill="#d9f5a8" opacity="0.76"/><circle cx="488" cy="492" r="1.4" fill="#d9f5a8" opacity="0.28"/><circle cx="555" cy="545" r="2.4" fill="#d9f5a8" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="337.2" r="88" fill="#d9f5a8" opacity="0.18"/>
+        <rect x="438.32" y="291.2" width="76" height="98" rx="22" fill="#d9f5a8" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 291.2v-20h48v20M476.32 389.2v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">They paused to watch the lantern glow</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">reflected softly in the calm harbor water.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#384a40"/>
+    <circle cx="587" cy="427" r="1.4" fill="#d9f5a8" opacity="0.28"/><circle cx="654" cy="480" r="2.4" fill="#d9f5a8" opacity="0.44"/><circle cx="721" cy="65" r="3.4" fill="#d9f5a8" opacity="0.60"/><circle cx="788" cy="118" r="1.4" fill="#d9f5a8" opacity="0.76"/><circle cx="855" cy="171" r="2.4" fill="#d9f5a8" opacity="0.28"/><circle cx="62" cy="224" r="3.4" fill="#d9f5a8" opacity="0.44"/><circle cx="129" cy="277" r="1.4" fill="#d9f5a8" opacity="0.60"/><circle cx="196" cy="330" r="2.4" fill="#d9f5a8" opacity="0.76"/><circle cx="263" cy="383" r="3.4" fill="#d9f5a8" opacity="0.28"/><circle cx="330" cy="436" r="1.4" fill="#d9f5a8" opacity="0.44"/><circle cx="397" cy="489" r="2.4" fill="#d9f5a8" opacity="0.60"/><circle cx="464" cy="74" r="3.4" fill="#d9f5a8" opacity="0.76"/><circle cx="531" cy="127" r="1.4" fill="#d9f5a8" opacity="0.28"/><circle cx="598" cy="180" r="2.4" fill="#d9f5a8" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 386.48Q476.32 225.48000000000002 611.3199999999999 386.48" stroke="#d9f5a8" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 388.48H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="316.48" r="15" fill="#c98266" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="316.48" r="15" fill="#d9f5a8" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Warm steam curled gently above two teacups</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">while quiet laughter drifted from the hall.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

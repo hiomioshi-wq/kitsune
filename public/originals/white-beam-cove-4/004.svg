@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>White Beam Cove · Ch. 4 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f6f5f0"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-788610"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp2-788610-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152538"/><stop offset="1" stop-color="#2d4c6b"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-788610)">
+      <rect width="912" height="620" fill="url(#cp2-788610-g)"/>
+      <circle cx="787.8" cy="70.4" r="1.9" fill="#f6f5f0" opacity="0.33"/><circle cx="309.7" cy="358.1" r="1.6" fill="#f6f5f0" opacity="0.26"/><circle cx="318.4" cy="15.4" r="1.4" fill="#f6f5f0" opacity="0.50"/><circle cx="141.0" cy="314.5" r="2.2" fill="#f6f5f0" opacity="0.73"/><circle cx="593.8" cy="173.0" r="2.5" fill="#f6f5f0" opacity="0.69"/><circle cx="576.1" cy="399.4" r="1.9" fill="#f6f5f0" opacity="0.26"/><circle cx="26.7" cy="365.4" r="1.1" fill="#f6f5f0" opacity="0.67"/><circle cx="594.9" cy="284.8" r="1.8" fill="#f6f5f0" opacity="0.26"/><circle cx="162.9" cy="213.2" r="0.8" fill="#f6f5f0" opacity="0.66"/><circle cx="387.1" cy="284.1" r="0.8" fill="#f6f5f0" opacity="0.57"/><circle cx="139.3" cy="348.8" r="1.9" fill="#f6f5f0" opacity="0.53"/><circle cx="855.3" cy="109.1" r="2.6" fill="#f6f5f0" opacity="0.38"/><circle cx="775.9" cy="127.9" r="2.4" fill="#f6f5f0" opacity="0.59"/><circle cx="895.5" cy="171.0" r="1.8" fill="#f6f5f0" opacity="0.29"/><circle cx="60.1" cy="303.4" r="2.2" fill="#f6f5f0" opacity="0.73"/><circle cx="661.3" cy="186.4" r="2.4" fill="#f6f5f0" opacity="0.30"/><circle cx="88.0" cy="183.4" r="2.3" fill="#f6f5f0" opacity="0.34"/><circle cx="782.6" cy="327.6" r="1.9" fill="#f6f5f0" opacity="0.52"/><circle cx="839.6" cy="153.5" r="0.7" fill="#f6f5f0" opacity="0.58"/><circle cx="272.6" cy="80.1" r="0.7" fill="#f6f5f0" opacity="0.67"/><circle cx="849.5" cy="295.6" r="2.4" fill="#f6f5f0" opacity="0.29"/><circle cx="419.4" cy="47.6" r="2.7" fill="#f6f5f0" opacity="0.49"/><circle cx="216.2" cy="341.5" r="0.9" fill="#f6f5f0" opacity="0.71"/><circle cx="71.4" cy="256.0" r="2.4" fill="#f6f5f0" opacity="0.75"/><circle cx="475.1" cy="155.4" r="1.0" fill="#f6f5f0" opacity="0.70"/><circle cx="555.2" cy="194.5" r="1.5" fill="#f6f5f0" opacity="0.69"/><circle cx="425.2" cy="342.2" r="0.7" fill="#f6f5f0" opacity="0.70"/><circle cx="162.6" cy="193.2" r="0.7" fill="#f6f5f0" opacity="0.47"/><circle cx="676.6" cy="161.0" r="1.2" fill="#f6f5f0" opacity="0.49"/><circle cx="94.8" cy="103.6" r="0.8" fill="#f6f5f0" opacity="0.60"/><circle cx="503.3" cy="400.4" r="2.6" fill="#f6f5f0" opacity="0.70"/><circle cx="887.2" cy="122.1" r="1.6" fill="#f6f5f0" opacity="0.34"/><circle cx="680.3" cy="334.7" r="2.7" fill="#f6f5f0" opacity="0.44"/><circle cx="259.7" cy="126.0" r="1.2" fill="#f6f5f0" opacity="0.79"/>
+      
+        <circle cx="456" cy="223.2" r="76" fill="#ffe184" opacity=".35"/>
+        <rect x="0" y="396.8" width="912" height="223.2" fill="#2d4c6b" opacity=".8"/>
+        <g transform="translate(456 396.8)">
+          <path d="M -42 0 L -26 -240 L 26 -240 L 42 0 Z" fill="#f6f5f0" stroke="#0f1a26" stroke-width="5"/>
+          <rect x="-34" y="-85" width="68" height="36" fill="#d4554a"/>
+          <rect x="-28" y="-175" width="56" height="34" fill="#d4554a"/>
+          <rect x="-26" y="-276" width="52" height="38" fill="#ffe184" stroke="#0f1a26" stroke-width="4"/>
+          <path d="M 26 -258 L 360 -330 L 360 -190 Z" fill="#ffe184" opacity=".22"/>
+          <path d="M -26 -258 L -360 -330 L -360 -190 Z" fill="#ffe184" opacity=".15"/>
+        </g>
+      <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#f6f5f0" stroke="#0f1a26" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0f1a26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Neither of them hurried. The view was worth keeping</text><text x="46" y="529" fill="#0f1a26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">for a minute longer.</text>
+  </g>
+    </g>
+    <rect width="912" height="620" rx="6" fill="none" stroke="#0f1a26" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 688)">
+    <defs>
+      <clipPath id="cp2-788611"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp2-788611-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152538"/><stop offset="1" stop-color="#2d4c6b"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-788611)">
+      <rect width="912" height="736" fill="url(#cp2-788611-g)"/>
+      <ellipse cx="788.1" cy="195.4" rx="9" ry="4.5" fill="#ffe184" opacity="0.48" transform="rotate(106 788.1 195.4)"/><ellipse cx="5.5" cy="468.4" rx="9" ry="4.5" fill="#ffe184" opacity="0.82" transform="rotate(320 5.5 468.4)"/><ellipse cx="782.4" cy="70.5" rx="9" ry="4.5" fill="#ffe184" opacity="0.47" transform="rotate(300 782.4 70.5)"/><ellipse cx="119.9" cy="539.0" rx="9" ry="4.5" fill="#ffe184" opacity="0.55" transform="rotate(338 119.9 539.0)"/><ellipse cx="733.5" cy="327.2" rx="9" ry="4.5" fill="#ffe184" opacity="0.71" transform="rotate(64 733.5 327.2)"/><ellipse cx="294.4" cy="407.6" rx="9" ry="4.5" fill="#ffe184" opacity="0.44" transform="rotate(99 294.4 407.6)"/><ellipse cx="133.8" cy="256.5" rx="9" ry="4.5" fill="#ffe184" opacity="0.64" transform="rotate(304 133.8 256.5)"/><ellipse cx="421.5" cy="238.4" rx="9" ry="4.5" fill="#ffe184" opacity="0.48" transform="rotate(49 421.5 238.4)"/><ellipse cx="129.4" cy="99.6" rx="9" ry="4.5" fill="#ffe184" opacity="0.70" transform="rotate(174 129.4 99.6)"/><ellipse cx="256.3" cy="387.9" rx="9" ry="4.5" fill="#ffe184" opacity="0.73" transform="rotate(360 256.3 387.9)"/><ellipse cx="807.4" cy="555.7" rx="9" ry="4.5" fill="#ffe184" opacity="0.43" transform="rotate(60 807.4 555.7)"/><ellipse cx="494.1" cy="198.6" rx="9" ry="4.5" fill="#ffe184" opacity="0.84" transform="rotate(102 494.1 198.6)"/><ellipse cx="135.6" cy="494.1" rx="9" ry="4.5" fill="#ffe184" opacity="0.62" transform="rotate(0 135.6 494.1)"/><ellipse cx="29.5" cy="151.5" rx="9" ry="4.5" fill="#ffe184" opacity="0.62" transform="rotate(127 29.5 151.5)"/><ellipse cx="28.3" cy="233.6" rx="9" ry="4.5" fill="#ffe184" opacity="0.63" transform="rotate(12 28.3 233.6)"/><ellipse cx="339.3" cy="15.6" rx="9" ry="4.5" fill="#ffe184" opacity="0.51" transform="rotate(302 339.3 15.6)"/>
+      
+        <circle cx="456" cy="264.96" r="76" fill="#ffe184" opacity=".35"/>
+        <rect x="0" y="471.04" width="912" height="264.96" fill="#2d4c6b" opacity=".8"/>
+        <g transform="translate(456 471.04)">
+          <path d="M -42 0 L -26 -240 L 26 -240 L 42 0 Z" fill="#f6f5f0" stroke="#0f1a26" stroke-width="5"/>
+          <rect x="-34" y="-85" width="68" height="36" fill="#d4554a"/>
+          <rect x="-28" y="-175" width="56" height="34" fill="#d4554a"/>
+          <rect x="-26" y="-276" width="52" height="38" fill="#ffe184" stroke="#0f1a26" stroke-width="4"/>
+          <path d="M 26 -258 L 360 -330 L 360 -190 Z" fill="#ffe184" opacity=".22"/>
+          <path d="M -26 -258 L -360 -330 L -360 -190 Z" fill="#ffe184" opacity=".15"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="124" rx="12" fill="#f6f5f0" stroke="#0f1a26" stroke-width="4"/>
+    <text x="46" y="52" fill="#d4554a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">SENA</text>
+    <text x="46" y="86" fill="#0f1a26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Wait—listen. Everything sounds different from up</text><text x="46" y="118" fill="#0f1a26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">here.</text>
+  </g>
+    </g>
+    <rect width="912" height="736" rx="6" fill="none" stroke="#0f1a26" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#0f1a26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">White Beam Cove · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0f1a26" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

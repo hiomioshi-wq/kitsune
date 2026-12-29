@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cedar Shrine Path · Ch. 5: Dawn Home (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="442.4" cy="581.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.60" transform="rotate(188 442.4 581.7)"/><ellipse cx="374.8" cy="251.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.83" transform="rotate(183 374.8 251.7)"/><ellipse cx="614.4" cy="340.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.41" transform="rotate(144 614.4 340.7)"/><ellipse cx="988.9" cy="409.2" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.46" transform="rotate(2 988.9 409.2)"/><ellipse cx="105.1" cy="1377.6" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.58" transform="rotate(16 105.1 1377.6)"/><ellipse cx="357.3" cy="771.9" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.75" transform="rotate(105 357.3 771.9)"/><ellipse cx="97.4" cy="861.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.84" transform="rotate(343 97.4 861.7)"/><ellipse cx="918.3" cy="276.1" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.77" transform="rotate(126 918.3 276.1)"/><ellipse cx="256.0" cy="59.2" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.54" transform="rotate(83 256.0 59.2)"/><ellipse cx="760.9" cy="1499.4" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.42" transform="rotate(114 760.9 1499.4)"/><ellipse cx="143.6" cy="445.9" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.80" transform="rotate(318 143.6 445.9)"/><ellipse cx="447.1" cy="1195.6" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.58" transform="rotate(164 447.1 1195.6)"/><ellipse cx="948.9" cy="1413.5" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.79" transform="rotate(346 948.9 1413.5)"/><ellipse cx="146.5" cy="422.0" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.48" transform="rotate(330 146.5 422.0)"/><ellipse cx="528.1" cy="1068.8" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.46" transform="rotate(166 528.1 1068.8)"/><ellipse cx="83.8" cy="1261.5" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.70" transform="rotate(119 83.8 1261.5)"/>
+    <g transform="translate(500 1080)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fbf5f2" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#171121" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fbf5f2" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Cedar Shrine Path</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 5: Dawn Home</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 5 · CC BY 4.0</text>
+  </svg>

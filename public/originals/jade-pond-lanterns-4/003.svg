@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Jade Pond Lanterns · Ch. 4 · Page 3</title>
+    <rect width="1000" height="1500" fill="#f5faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1563083"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1563083-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142e28"/><stop offset="1" stop-color="#2d5e52"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1563083)">
+        <rect width="912" height="730" fill="url(#cp3-1563083-g)"/>
+        <circle cx="11.6" cy="375.8" r="2.1" fill="#ffe396" opacity="0.43"/><circle cx="421.0" cy="364.0" r="0.6" fill="#ffe396" opacity="0.67"/><circle cx="442.0" cy="163.9" r="2.0" fill="#ffe396" opacity="0.80"/><circle cx="736.9" cy="393.9" r="1.8" fill="#ffe396" opacity="0.27"/><circle cx="413.4" cy="313.3" r="1.2" fill="#ffe396" opacity="0.54"/><circle cx="767.7" cy="345.9" r="2.2" fill="#ffe396" opacity="0.26"/><circle cx="359.9" cy="315.3" r="2.4" fill="#ffe396" opacity="0.68"/><circle cx="874.8" cy="160.0" r="2.4" fill="#ffe396" opacity="0.29"/><circle cx="582.5" cy="52.7" r="1.7" fill="#ffe396" opacity="0.79"/><circle cx="777.7" cy="286.4" r="2.5" fill="#ffe396" opacity="0.41"/><circle cx="645.7" cy="460.3" r="2.3" fill="#ffe396" opacity="0.78"/><circle cx="5.6" cy="463.8" r="1.6" fill="#ffe396" opacity="0.33"/><circle cx="426.5" cy="182.4" r="2.0" fill="#ffe396" opacity="0.65"/><circle cx="0.1" cy="186.5" r="0.8" fill="#ffe396" opacity="0.34"/><circle cx="80.3" cy="88.5" r="1.6" fill="#ffe396" opacity="0.66"/><circle cx="576.9" cy="389.1" r="2.2" fill="#ffe396" opacity="0.61"/><circle cx="748.3" cy="464.7" r="2.6" fill="#ffe396" opacity="0.58"/><circle cx="774.4" cy="177.3" r="0.6" fill="#ffe396" opacity="0.58"/><circle cx="533.8" cy="369.1" r="1.5" fill="#ffe396" opacity="0.55"/><circle cx="445.1" cy="469.5" r="0.8" fill="#ffe396" opacity="0.47"/><circle cx="338.9" cy="102.4" r="2.1" fill="#ffe396" opacity="0.35"/><circle cx="763.1" cy="312.7" r="2.2" fill="#ffe396" opacity="0.79"/><circle cx="411.0" cy="147.7" r="2.6" fill="#ffe396" opacity="0.32"/><circle cx="0.6" cy="108.5" r="1.8" fill="#ffe396" opacity="0.62"/><circle cx="366.2" cy="378.7" r="2.5" fill="#ffe396" opacity="0.75"/><circle cx="77.5" cy="361.5" r="2.7" fill="#ffe396" opacity="0.39"/><circle cx="864.6" cy="8.6" r="1.7" fill="#ffe396" opacity="0.63"/><circle cx="172.4" cy="218.8" r="2.7" fill="#ffe396" opacity="0.38"/><circle cx="556.3" cy="178.6" r="0.6" fill="#ffe396" opacity="0.37"/><circle cx="193.9" cy="74.4" r="1.7" fill="#ffe396" opacity="0.72"/><circle cx="151.3" cy="169.9" r="0.7" fill="#ffe396" opacity="0.70"/><circle cx="433.4" cy="167.8" r="1.2" fill="#ffe396" opacity="0.53"/><circle cx="846.5" cy="52.0" r="0.6" fill="#ffe396" opacity="0.49"/><circle cx="135.0" cy="400.1" r="1.5" fill="#ffe396" opacity="0.74"/><circle cx="757.9" cy="275.4" r="1.2" fill="#ffe396" opacity="0.61"/><circle cx="453.5" cy="416.7" r="2.8" fill="#ffe396" opacity="0.54"/><circle cx="301.9" cy="108.3" r="0.6" fill="#ffe396" opacity="0.79"/><circle cx="858.8" cy="430.5" r="1.5" fill="#ffe396" opacity="0.32"/>
+        <rect x="0" y="452.6" width="912" height="277.4" fill="#2d5e52" opacity=".75"/>
+        <ellipse cx="456" cy="474.5" rx="170" ry="34" fill="#7ec49c" stroke="#0c1c18" stroke-width="4"/>
+        <g transform="translate(456 452.6)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+    <text x="46" y="595" fill="#7ec49c" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">FRIEND</text>
+    <text x="46" y="629" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every road in &quot;Bridge of Lilies&quot; loops back to</text><text x="46" y="661" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">kindness.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#0c1c18" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1563084"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1563084-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142e28"/><stop offset="1" stop-color="#2d5e52"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1563084)">
+        <rect width="912" height="626" fill="url(#cp3-1563084-g)"/>
+        <circle cx="11.9" cy="359.1" r="1.4" fill="#ffe396" opacity="0.45"/><circle cx="116.9" cy="209.5" r="1.6" fill="#ffe396" opacity="0.62"/><circle cx="906.0" cy="163.9" r="0.8" fill="#ffe396" opacity="0.63"/><circle cx="715.8" cy="318.2" r="2.3" fill="#ffe396" opacity="0.53"/><circle cx="553.1" cy="274.8" r="1.9" fill="#ffe396" opacity="0.48"/><circle cx="486.0" cy="118.8" r="1.5" fill="#ffe396" opacity="0.30"/><circle cx="466.9" cy="43.3" r="1.5" fill="#ffe396" opacity="0.55"/><circle cx="701.4" cy="388.4" r="1.4" fill="#ffe396" opacity="0.37"/><circle cx="549.0" cy="291.9" r="2.6" fill="#ffe396" opacity="0.74"/><circle cx="646.9" cy="173.2" r="2.3" fill="#ffe396" opacity="0.49"/><circle cx="401.8" cy="349.8" r="1.3" fill="#ffe396" opacity="0.54"/><circle cx="556.4" cy="397.3" r="2.4" fill="#ffe396" opacity="0.74"/><circle cx="698.1" cy="300.5" r="2.4" fill="#ffe396" opacity="0.57"/><circle cx="46.1" cy="71.1" r="2.5" fill="#ffe396" opacity="0.56"/><circle cx="48.5" cy="305.6" r="2.3" fill="#ffe396" opacity="0.46"/><circle cx="254.9" cy="154.1" r="2.2" fill="#ffe396" opacity="0.70"/><circle cx="132.3" cy="259.4" r="2.0" fill="#ffe396" opacity="0.70"/><circle cx="567.8" cy="18.1" r="2.1" fill="#ffe396" opacity="0.31"/><circle cx="855.1" cy="180.4" r="2.1" fill="#ffe396" opacity="0.31"/><circle cx="869.4" cy="343.7" r="0.8" fill="#ffe396" opacity="0.38"/><circle cx="121.9" cy="120.0" r="2.4" fill="#ffe396" opacity="0.69"/><circle cx="206.6" cy="244.2" r="1.6" fill="#ffe396" opacity="0.65"/><circle cx="52.4" cy="401.7" r="1.7" fill="#ffe396" opacity="0.35"/><circle cx="67.3" cy="9.8" r="0.8" fill="#ffe396" opacity="0.59"/><circle cx="484.4" cy="156.5" r="2.1" fill="#ffe396" opacity="0.74"/><circle cx="421.0" cy="113.5" r="1.4" fill="#ffe396" opacity="0.52"/><circle cx="743.0" cy="257.8" r="2.4" fill="#ffe396" opacity="0.76"/><circle cx="376.1" cy="140.4" r="1.7" fill="#ffe396" opacity="0.76"/><circle cx="554.0" cy="76.4" r="2.7" fill="#ffe396" opacity="0.78"/><circle cx="718.1" cy="82.5" r="2.5" fill="#ffe396" opacity="0.33"/><circle cx="102.8" cy="263.0" r="2.4" fill="#ffe396" opacity="0.72"/><circle cx="120.7" cy="336.2" r="0.9" fill="#ffe396" opacity="0.27"/><circle cx="150.1" cy="164.3" r="1.2" fill="#ffe396" opacity="0.61"/><circle cx="534.5" cy="402.9" r="1.7" fill="#ffe396" opacity="0.51"/><circle cx="381.0" cy="46.4" r="0.7" fill="#ffe396" opacity="0.72"/><circle cx="775.9" cy="362.0" r="2.3" fill="#ffe396" opacity="0.76"/><circle cx="546.5" cy="392.3" r="2.3" fill="#ffe396" opacity="0.68"/><circle cx="205.6" cy="231.9" r="1.0" fill="#ffe396" opacity="0.53"/>
+        <rect x="0" y="388.12" width="912" height="237.88" fill="#2d5e52" opacity=".75"/>
+        <ellipse cx="456" cy="406.90000000000003" rx="170" ry="34" fill="#7ec49c" stroke="#0c1c18" stroke-width="4"/>
+        <g transform="translate(456 388.12)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+    <text x="46" y="52" fill="#7ec49c" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">NANA</text>
+    <text x="46" y="86" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then let's walk it all the way to the end.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#0c1c18" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Jade Pond Lanterns · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

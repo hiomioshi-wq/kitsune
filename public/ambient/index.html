@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Soundscape — Ambient Audio &amp; Focus Sanctuary</title>
+  <meta name="description" content="A live reactive ambient audio mixer, Pomodoro focus timer, and breathing sanctuary spun off from Kitsune.">
+  <meta name="theme-color" content="#080a12">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Soundscape — Ambient Audio &amp; Focus Sanctuary">
+  <meta property="og:description" content="A live reactive ambient audio mixer, Pomodoro focus timer, and breathing sanctuary spun off from Kitsune.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Soundscape — Ambient Audio &amp; Focus Sanctuary — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Soundscape — Ambient Audio &amp; Focus Sanctuary">
+  <meta name="twitter:description" content="A live reactive ambient audio mixer, Pomodoro focus timer, and breathing sanctuary spun off from Kitsune.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Soundscape — Ambient Audio &amp; Focus Sanctuary — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/ambient/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <header class="am-header">
+    <div class="am-brand">
+      <div class="brand-orb" aria-hidden="true"></div>
+      <div>
+        <span class="brand-name">Kitsune Soundscape</span>
+        <span class="brand-sub">Ambient &amp; Focus Sanctuary</span>
+      </div>
+    </div>
+
+    <nav class="am-nav" aria-label="Kitsune suite">
+      <a href="/reader/">Folio</a>
+      <a href="/studio/">Studio</a>
+      <a href="/arcade/">Arcade</a>
+      <a href="/economy/">Economy</a>
+      <a href="/browser/">Browser</a>
+      <a href="/canvas/">Canvas</a>
+      <a href="/">Kitsune</a>
+    </nav>
+  </header>
+
+  <main class="am-main">
+    <!-- Center Orb: Focus Timer + Breathing Pacer -->
+    <section class="orb-stage">
+      <div class="orb-wrap">
+        <svg class="ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="ring-track" cx="130" cy="130" r="116" />
+          <circle class="ring-fill" id="ring-fill" cx="130" cy="130" r="116" />
+        </svg>
+        <div class="orb-core" id="orb-core">
+          <span class="orb-mode" id="orb-mode">Deep Focus</span>
+          <strong class="orb-time" id="orb-time">25:00</strong>
+          <span class="orb-breath" id="orb-breath">Press play to begin</span>
+        </div>
+      </div>
+
+      <div class="orb-controls">
+        <button id="timer-toggle" class="pill-btn primary" type="button">Start Focus</button>
+        <button id="timer-reset" class="pill-btn" type="button">Reset</button>
+        <button id="breath-toggle" class="pill-btn" type="button">Breathing Guide</button>
+      </div>
+
+      <div class="mode-pills" role="group" aria-label="Timer duration">
+        <button class="mode-pill active" data-min="25" type="button">25m Focus</button>
+        <button class="mode-pill" data-min="50" type="button">50m Deep</button>
+        <button class="mode-pill" data-min="5" type="button">5m Break</button>
+        <button class="mode-pill" data-min="15" type="button">15m Rest</button>
+      </div>
+
+      <div class="session-stat" id="session-stat">0 focus sessions completed today</div>
+    </section>
+
+    <!-- Glassmorphic Soundscape Mixer -->
+    <aside class="mixer-panel">
+      <div class="mixer-head">
+        <div>
+          <h2>Soundscape Mixer</h2>
+          <p>Procedural Web Audio layers — zero downloads</p>
+        </div>
+        <button id="master-mute" class="mute-btn" type="button">Audio Off</button>
+      </div>
+
+      <div class="preset-row" id="preset-row">
+        <button class="preset-chip" data-preset="library" type="button">Midnight Library</button>
+        <button class="preset-chip" data-preset="shrine" type="button">Rainy Shrine</button>
+        <button class="preset-chip" data-preset="tea" type="button">Dawn Tea Room</button>
+        <button class="preset-chip" data-preset="focus" type="button">Alpha Focus</button>
+        <button class="preset-chip" data-preset="hearth" type="button">Fireplace</button>
+        <button class="preset-chip" data-preset="newyear" type="button">🎆 New Year Eve</button>
+        <button class="preset-chip" data-preset="off" type="button">Silence</button>
+      </div>
+
+      <div class="fader-list" id="fader-list"></div>
+
+      <div class="master-row">
+        <span>Master Volume</span>
+        <input id="master-vol" type="range" min="0" max="100" value="65" aria-label="Master volume">
+        <strong id="master-vol-v">65%</strong>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/ambient/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="ambient" data-ny-pos="bl"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

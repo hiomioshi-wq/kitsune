@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Quest — Spirit-Realm RPG</title>
+  <meta name="description" content="A standalone action-JRPG spinoff of Kitsune. Explore five spirit realms, master elemental skills, forge gear, and battle the Eclipse Sovereign.">
+  <meta name="theme-color" content="#09080f">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Quest — Spirit-Realm RPG">
+  <meta property="og:description" content="A standalone action-JRPG spinoff of Kitsune. Explore five spirit realms, master elemental skills, forge gear, and battle the Eclipse Sovereign.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Quest — Spirit-Realm RPG — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Quest — Spirit-Realm RPG">
+  <meta name="twitter:description" content="A standalone action-JRPG spinoff of Kitsune. Explore five spirit realms, master elemental skills, forge gear, and battle the Eclipse Sovereign.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Quest — Spirit-Realm RPG — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/rpg/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <div class="realm-aurora" id="realm-aurora" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="rpg-header">
+    <div class="rpg-brand">
+      <div class="brand-seal" aria-hidden="true">剣</div>
+      <div>
+        <span class="brand-name">Kitsune Quest</span>
+        <span class="brand-sub">Spirit-Realm RPG</span>
+      </div>
+    </div>
+
+    <div class="header-hud" id="header-hud" hidden>
+      <div class="hud-chip" title="Player Level &amp; XP">
+        <span class="hud-label">LV</span>
+        <strong id="hud-level">1</strong>
+      </div>
+      <div class="hud-bar-wrap" title="Health Points">
+        <span class="hud-bar-label">HP <b id="hud-hp-text">0/0</b></span>
+        <div class="hud-bar"><div class="hud-bar-fill hp" id="hud-hp-bar"></div></div>
+      </div>
+      <div class="hud-bar-wrap" title="Spirit Points">
+        <span class="hud-bar-label">SP <b id="hud-sp-text">0/0</b></span>
+        <div class="hud-bar"><div class="hud-bar-fill sp" id="hud-sp-bar"></div></div>
+      </div>
+      <div class="hud-chip gold" title="Koban Currency">
+        <span class="hud-label">KBN</span>
+        <strong id="hud-gold">0</strong>
+      </div>
+    </div>
+
+    <nav class="rpg-nav" aria-label="Kitsune suite">
+      <button id="audio-toggle" class="icon-btn" type="button" title="Toggle Web Audio SFX" aria-pressed="true">♪</button>
+      <a href="/hub/">Hub</a>
+      <a href="/arcade/">Arcade</a>
+      <a href="/economy/">Economy</a>
+      <a href="/reader/">Folio</a>
+      <a href="/">Kitsune</a>
+    </nav>
+  </header>
+
+  <!-- Title / Class Selection Screen -->
+  <section id="title-screen" class="title-screen">
+    <div class="title-hero">
+      <div class="title-crest" aria-hidden="true">
+        <img src="/icons/torii.svg" alt="" width="44" height="44">
+      </div>
+      <span class="eyebrow">A Kitsune OS Spinoff</span>
+      <h1>Kitsune Quest</h1>
+      <p class="title-lead">
+        The Nine-Tailed Eclipse has fractured the lanterns across five spirit realms.
+        Choose your path, delve into living maps, master elemental combat, and restore the Foxfire Shrine.
+      </p>
+      <div id="continue-wrap" class="continue-wrap" hidden>
+        <button id="btn-continue" class="btn-primary lg" type="button">Continue Journey</button>
+        <span id="continue-meta" class="continue-meta"></span>
+      </div>
+    </div>
+
+    <div class="class-section">
+      <h2 class="section-label">Begin a New Chronicle</h2>
+      <div class="name-row">
+        <label for="hero-name">Traveler Name</label>
+        <input id="hero-name" type="text" maxlength="18" value="Ren" placeholder="Enter name…">
+      </div>
+      <div class="class-grid" id="class-grid"></div>
+    </div>
+  </section>
+
+  <!-- Main Game Shell -->
+  <main id="game-shell" class="game-shell" hidden>
+    <!-- Navigation Tabs -->
+    <nav class="game-tabs" aria-label="RPG views">
+      <button class="tab-btn active" data-tab="explore" type="button">
+        <span class="tab-ico">◈</span><span>Explore</span>
+      </button>
+      <button class="tab-btn" data-tab="hero" type="button">
+        <span class="tab-ico">剣</span><span>Hero</span>
+        <span class="tab-badge" id="badge-points" hidden>0</span>
+      </button>
+      <button class="tab-btn" data-tab="bag" type="button">
+        <span class="tab-ico">袋</span><span>Gear &amp; Bag</span>
+      </button>
+      <button class="tab-btn" data-tab="quests" type="button">
+        <span class="tab-ico">巻</span><span>Quests</span>
+        <span class="tab-badge" id="badge-quests" hidden>0</span>
+      </button>
+      <button class="tab-btn" data-tab="shop" type="button">
+        <span class="tab-ico">市</span><span>Shrine Market</span>
+      </button>
+      <button class="tab-btn" data-tab="bestiary" type="button">
+        <span class="tab-ico">妖</span><span>Bestiary</span>
+      </button>
+      <button class="tab-btn" data-tab="trials" type="button">
+        <span class="tab-ico">塔</span><span>Pagoda</span>
+      </button>
+    </nav>
+
+    <!-- Primary Content Area -->
+    <div class="game-layout">
+      <section class="main-pane">
+        <!-- EXPLORE VIEW -->
+        <div id="view-explore" class="view active">
+          <div class="realm-bar">
+            <div class="realm-meta">
+              <span class="eyebrow" id="realm-tier">SAFE SANCTUARY</span>
+              <h2 id="realm-name">Foxfire Shrine</h2>
+              <p id="realm-desc"></p>
+            </div>
+            <div class="realm-controls">
+              <select id="realm-select" aria-label="Fast travel to unlocked realm"></select>
+              <button id="btn-camp" class="btn-ghost" type="button" title="Rest to restore HP/SP">Rest</button>
+            </div>
+          </div>
+
+          <div class="realm-atlas" id="realm-atlas" aria-label="Realm progress atlas"></div>
+
+          <div class="map-stage">
+            <div class="map-grid" id="map-grid" role="application" aria-label="Interactive realm map. Use arrow keys, WASD, or click adjacent tiles to move."></div>
+
+            <div class="map-side">
+              <div class="legend-card">
+                <h3>Map Controls</h3>
+                <div class="dpad" aria-label="Directional movement">
+                  <span></span>
+                  <button type="button" data-move="0,-1" aria-label="Move North">▲</button>
+                  <span></span>
+                  <button type="button" data-move="-1,0" aria-label="Move West">◀</button>
+                  <button type="button" id="btn-wait" title="Search current tile">●</button>
+                  <button type="button" data-move="1,0" aria-label="Move East">▶</button>
+                  <span></span>
+                  <button type="button" data-move="0,1" aria-label="Move South">▼</button>
+                  <span></span>
+                </div>
+                <p class="hint">Arrow keys / WASD or click tiles.</p>
+                <div class="legend-list">
+                  <span><i class="dot player"></i> You</span>
+                  <span><i class="dot shrine"></i> Shrine Altar</span>
+                  <span><i class="dot chest"></i> Treasure</span>
+                  <span><i class="dot foe"></i> Encounter</span>
+                  <span><i class="dot boss"></i> Realm Boss</span>
+                  <span><i class="dot gate"></i> Torii Gate</span>
+                  <span><i class="dot npc"></i> Spirit NPC</span>
+                </div>
+              </div>
+
+              <div class="companion-card" id="companion-card"></div>
+
+              <div class="quick-actions">
+                <button id="btn-hunt" class="btn-primary" type="button">Seek Battle</button>
+                <button id="btn-tile-act" class="btn-ghost" type="button" hidden>Interact</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMBAT OVERLAY (inside main pane for focused flow) -->
+        <div id="view-combat" class="view">
+          <div class="combat-arena" id="combat-arena">
+            <div class="combat-top">
+              <span class="eyebrow" id="combat-realm-label">BATTLE</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button id="btn-elem-guide" class="turn-pill auto-pill" type="button" title="Elemental Reactions Guide">? Combos</button>
+                <button id="btn-auto-battle" class="turn-pill auto-pill" type="button" aria-pressed="false">Auto: Off</button>
+                <span class="turn-pill" id="combat-turn">TURN 1</span>
+              </div>
+            </div>
+
+            <div class="enemy-stage">
+              <div class="enemy-sprite-wrap" id="enemy-sprite-wrap">
+                <div class="enemy-sigil" id="enemy-sigil"></div>
+                <div class="enemy-intent" id="enemy-intent"></div>
+              </div>
+              <div class="enemy-info">
+                <div class="enemy-name-row">
+                  <h2 id="enemy-name">Enemy</h2>
+                  <span class="elem-pill" id="enemy-weak">WEAK: FIRE</span>
+                </div>
+                <div class="enemy-bar-wrap">
+                  <div class="bar-track lg"><div class="bar-fill enemy-hp" id="enemy-hp-bar"></div></div>
+                  <span class="mono" id="enemy-hp-text">0 / 0</span>
+                </div>
+                <div class="status-row" id="enemy-statuses"></div>
+              </div>
+            </div>
+
+            <div class="player-combat-bar">
+              <div>
+                <strong id="combat-hero-name">Ren</strong>
+                <span class="muted" id="combat-hero-class">Shrine Blade</span>
+              </div>
+              <div class="status-row" id="hero-statuses"></div>
+              <div class="combat-bars">
+                <div class="mini-stat"><span>HP</span><div class="bar-track"><div class="bar-fill hp" id="c-hp-bar"></div></div><b id="c-hp-text">0/0</b></div>
+                <div class="mini-stat"><span>SP</span><div class="bar-track"><div class="bar-fill sp" id="c-sp-bar"></div></div><b id="c-sp-text">0/0</b></div>
+                <div class="mini-stat"><span>BR</span><div class="bar-track"><div class="bar-fill burst" id="c-burst-bar"></div></div><b id="c-burst-text">0%</b></div>
+              </div>
+            </div>
+
+            <div class="combat-actions" id="combat-actions">
+              <button class="act-btn attack" data-act="attack" type="button">
+                <strong>Attack <span class="hotkey-hint">1</span></strong><span>Basic strike (+8 SP)</span>
+              </button>
+              <button class="act-btn skill" data-act="skills" type="button">
+                <strong>Skills <span class="hotkey-hint">2</span></strong><span>Elemental &amp; class arts</span>
+              </button>
+              <button class="act-btn item" data-act="items" type="button">
+                <strong>Items <span class="hotkey-hint">3</span></strong><span>Potions &amp; talismans</span>
+              </button>
+              <button class="act-btn guard" data-act="guard" type="button">
+                <strong>Guard <span class="hotkey-hint">4</span></strong><span>-50% dmg &amp; +20 SP</span>
+              </button>
+              <button class="act-btn burst" data-act="burst" type="button" id="btn-burst" disabled>
+                <strong>Burst <span class="hotkey-hint">5</span></strong><span>Unleash class ultimate</span>
+              </button>
+              <button class="act-btn flee" data-act="flee" type="button">
+                <strong>Flee <span class="hotkey-hint">6</span></strong><span>Escape encounter</span>
+              </button>
+            </div>
+
+            <div class="sub-drawer" id="combat-sub" hidden></div>
+            <div id="combat-outcome" class="combat-outcome" hidden></div>
+          </div>
+        </div>
+
+        <!-- HERO VIEW -->
+        <div id="view-hero" class="view"></div>
+
+        <!-- BAG & GEAR VIEW -->
+        <div id="view-bag" class="view"></div>
+
+        <!-- QUESTS VIEW -->
+        <div id="view-quests" class="view"></div>
+
+        <!-- SHOP VIEW -->
+        <div id="view-shop" class="view"></div>
+
+        <!-- BESTIARY VIEW -->
+        <div id="view-bestiary" class="view"></div>
+
+        <!-- ECLIPSE PAGODA TRIALS VIEW -->
+        <div id="view-trials" class="view"></div>
+      </section>
+
+      <!-- Live Chronicle Log Sidebar -->
+      <aside class="log-pane">
+        <div class="log-head">
+          <h3>Chronicle Log</h3>
+          <button id="btn-save-menu" class="text-btn" type="button">Save / Data</button>
+        </div>
+        <div class="log-body" id="log-body" role="log" aria-live="polite"></div>
+        <div class="mini-party">
+          <div class="xp-row">
+            <span class="mono">XP</span>
+            <div class="bar-track"><div class="bar-fill xp" id="side-xp-bar"></div></div>
+            <span class="mono" id="side-xp-text">0/0</span>
+          </div>
+          <div class="stat-strip" id="side-stats"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Modal (Save/Export/NPC/Chest) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Dialog</h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/rpg/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="rpg" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

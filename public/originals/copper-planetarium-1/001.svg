@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Copper Planetarium · 01 / Southern Cross · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#38325c"/>
+    <circle cx="397" cy="303" r="1.4" fill="#f5c77e" opacity="0.28"/><circle cx="480" cy="362" r="2.4" fill="#f5c77e" opacity="0.44"/><circle cx="563" cy="421" r="3.4" fill="#f5c77e" opacity="0.60"/><circle cx="646" cy="480" r="1.4" fill="#f5c77e" opacity="0.76"/><circle cx="729" cy="539" r="2.4" fill="#f5c77e" opacity="0.28"/><circle cx="812" cy="58" r="3.4" fill="#f5c77e" opacity="0.44"/><circle cx="35" cy="117" r="1.4" fill="#f5c77e" opacity="0.60"/><circle cx="118" cy="176" r="2.4" fill="#f5c77e" opacity="0.76"/><circle cx="201" cy="235" r="3.4" fill="#f5c77e" opacity="0.28"/><circle cx="284" cy="294" r="1.4" fill="#f5c77e" opacity="0.44"/><circle cx="367" cy="353" r="2.4" fill="#f5c77e" opacity="0.60"/><circle cx="450" cy="412" r="3.4" fill="#f5c77e" opacity="0.76"/><circle cx="533" cy="471" r="1.4" fill="#f5c77e" opacity="0.28"/><circle cx="616" cy="530" r="2.4" fill="#f5c77e" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <polygon points="476.32,271.2 502.32,339.2 574.3199999999999,343.2 518.3199999999999,387.2 536.3199999999999,457.2 476.32,417.2 416.32,457.2 434.32,387.2 378.32,343.2 450.32,339.2" fill="#f5c77e" stroke="#191a28" stroke-width="5"/>
+        <circle cx="476.32" cy="369.2" r="20" fill="#b87058" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">By dawn, the path looked brand new—</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">and another journey was already calling.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#1d1a30"/>
+    <circle cx="438" cy="334" r="1.4" fill="#f5c77e" opacity="0.28"/><circle cx="521" cy="393" r="2.4" fill="#f5c77e" opacity="0.44"/><circle cx="604" cy="452" r="3.4" fill="#f5c77e" opacity="0.60"/><circle cx="687" cy="43" r="1.4" fill="#f5c77e" opacity="0.76"/><circle cx="770" cy="102" r="2.4" fill="#f5c77e" opacity="0.28"/><circle cx="853" cy="161" r="3.4" fill="#f5c77e" opacity="0.44"/><circle cx="76" cy="220" r="1.4" fill="#f5c77e" opacity="0.60"/><circle cx="159" cy="279" r="2.4" fill="#f5c77e" opacity="0.76"/><circle cx="242" cy="338" r="3.4" fill="#f5c77e" opacity="0.28"/><circle cx="325" cy="397" r="1.4" fill="#f5c77e" opacity="0.44"/><circle cx="408" cy="456" r="2.4" fill="#f5c77e" opacity="0.60"/><circle cx="491" cy="47" r="3.4" fill="#f5c77e" opacity="0.76"/><circle cx="574" cy="106" r="1.4" fill="#f5c77e" opacity="0.28"/><circle cx="657" cy="165" r="2.4" fill="#f5c77e" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="300.48" r="88" fill="#f5c77e" opacity="0.18"/>
+        <rect x="438.32" y="254.48000000000002" width="76" height="98" rx="22" fill="#f5c77e" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 254.48000000000002v-20h48v20M476.32 352.48v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The first lantern flickered at dusk,</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">casting long shadows over the stone path.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

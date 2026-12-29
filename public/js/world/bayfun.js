@@ -2,9 +2,9 @@
 import { BW, BH, TILE, FRUIT, SPECIES, specie, RARITY, activePet, addPet, stageOf } from "./baycore.js";
 import { WEAR, EGGS, ensureCare } from "./baycare.js";
 import { BUGS, PLUSH } from "./baywild.js";
-import { FISHDEX } from "./bayfish.js";
-import { currentTide } from "./baycoast.js";
-const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }, rngFor = (k) => { let h = hash(k); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
+import { FISHDEX } from "./bay-activities.js";
+import { currentTide } from "./bay-activities.js";
+import { hashStr as hash, rngFor } from "../util.js";
 const SHELL_NAMES = ["Sand Dollar", "Periwinkle", "Cockle", "Limpet", "Mussel", "Whelk", "Scallop", "Clam", "Auger", "Moon Snail", "Turban", "Cowrie", "Conch", "Abalone", "Nautilus", "Coral Fan", "Sea Glass", "Starfish", "Urchin", "Pearl Oyster", "Sunset Shell", "Ghost Shell", "Tide Crown", "Moonwake Pearl"];
 export const SHELLS = SHELL_NAMES.map((name, i) => ({ id: i, name, r: i < 10 ? 0 : i < 17 ? 1 : i < 21 ? 2 : i < 23 ? 3 : 4, c: ["#f3dfc0", "#f0b7a4", "#9fd8e8", "#c9a6ff", "#fff0a8"][i < 10 ? 0 : i < 17 ? 1 : i < 21 ? 2 : i < 23 ? 3 : 4] }));
 export function ensureFun(b) {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#f7f3ea"/>
+  <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#221a16"/><circle cx="458" cy="170" r="85" fill="#f2cc8f" opacity=".8"/><polygon points="140,600 220,250 300,600" fill="#e07a5f"/><polygon points="290,600 390,210 490,600" fill="#192836"/><polygon points="480,600 570,240 660,600" fill="#e07a5f"/><polygon points="650,600 740,260 830,600" fill="#1a2434"/>
+    <rect x="24" y="24" width="868" height="92" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="66" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Something small gleams near the threshold.</text>
+    <text x="48" y="100" fill="#4d4d68" font-size="22" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Cedar Smoke Diner · Ch. 1</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#221a16"/><circle cx="458" cy="170" r="85" fill="#e07a5f" opacity=".8"/><polygon points="140,600 220,250 300,600" fill="#f2cc8f"/><polygon points="290,600 390,210 490,600" fill="#192836"/><polygon points="480,600 570,240 660,600" fill="#f2cc8f"/><polygon points="650,600 740,260 830,600" fill="#1a2434"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">The wind carries the scent of cedar and ink.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 3 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">2</text>
+</svg>

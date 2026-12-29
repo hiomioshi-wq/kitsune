@@ -90,7 +90,7 @@ function spark(e, total, pos, safe) {
 
 /** Draw the X-Ray panel into the reader's side panel. */
 export function drawXray(side, ctx) {
-  const { ents, texts, pos, total, goTo, lookUp, recap } = ctx;
+  const { ents, texts, pos, total, goTo, lookUp, recap, openGraph } = ctx;
   const st = (drawXray.st ||= { tab: "all", safe: true, q: "", open: "" });
   const draw = () => {
     const vis = ents.map((e) => ({ e, k: st.safe ? upTo(e.hits, pos) : e.hits.length })).filter((x) => x.k > 0)
@@ -99,7 +99,10 @@ export function drawXray(side, ctx) {
     const hidden = st.safe ? ents.filter((e) => upTo(e.hits, pos) === 0).length : 0;
     side.innerHTML = `<h4>X-Ray</h4>
       <p class="xr-sub">The people and places this book keeps mentioning, found in its text.</p>
-      <button class="btn btn-sm" type="button" id="xr-recap" style="justify-self:start">Recap: where was I?</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-sm" type="button" id="xr-recap">Recap: where was I?</button>
+        ${openGraph ? `<button class="btn btn-sm btn-accent" type="button" id="xr-graph" title="Shift+X">Story Graph</button>` : ""}
+      </div>
       <div class="seg" id="xr-tab">${[["all", "All"], ["person", "People"], ["place", "Places"]].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${st.tab === k}">${l}</button>`).join("")}</div>
       <input class="field" id="xr-q" type="search" placeholder="Filter names" value="${esc(st.q)}" aria-label="Filter names">
       <label class="check" style="font-size:13px"><input type="checkbox" id="xr-safe" ${st.safe ? "checked" : ""}> No spoilers: only count what I've read</label>
@@ -125,6 +128,7 @@ export function drawXray(side, ctx) {
     const p = e.target.closest("[data-p]"); if (p) return goTo(Number(p.dataset.p), $(".xr-ent.open strong", side)?.textContent || "");
     const lk = e.target.closest("[data-look]"); if (lk) return lookUp(lk.dataset.look);
     if (e.target.closest("#xr-recap")) recap();
+    if (e.target.closest("#xr-graph")) openGraph?.();
   };
   side.onchange = (e) => { if (e.target.id === "xr-safe") { st.safe = e.target.checked; draw(); } };
   side.oninput = (e) => { if (e.target.id === "xr-q") { st.q = e.target.value.trim().toLowerCase(); const at = e.target.selectionStart; draw(); const q = $("#xr-q", side); q.focus(); q.setSelectionRange(at, at); } };

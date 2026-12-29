@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Origami Weather · Ch. 2: Paper Cranes at Noon (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#58809e"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="588.5" cy="649.9" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.64" transform="rotate(144 588.5 649.9)"/><ellipse cx="261.4" cy="801.2" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.76" transform="rotate(187 261.4 801.2)"/><ellipse cx="234.1" cy="845.3" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.72" transform="rotate(107 234.1 845.3)"/><ellipse cx="296.9" cy="1316.8" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.82" transform="rotate(8 296.9 1316.8)"/><ellipse cx="896.6" cy="1010.4" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.61" transform="rotate(305 896.6 1010.4)"/><ellipse cx="249.1" cy="812.5" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.83" transform="rotate(71 249.1 812.5)"/><ellipse cx="491.9" cy="63.7" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.66" transform="rotate(355 491.9 63.7)"/><ellipse cx="391.9" cy="6.8" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.51" transform="rotate(251 391.9 6.8)"/><ellipse cx="375.1" cy="750.0" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.44" transform="rotate(284 375.1 750.0)"/><ellipse cx="892.5" cy="1049.8" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.72" transform="rotate(15 892.5 1049.8)"/><ellipse cx="389.2" cy="93.3" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.70" transform="rotate(255 389.2 93.3)"/><ellipse cx="391.2" cy="834.9" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.46" transform="rotate(239 391.2 834.9)"/><ellipse cx="476.3" cy="1317.0" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.70" transform="rotate(324 476.3 1317.0)"/><ellipse cx="144.2" cy="1278.9" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.62" transform="rotate(3 144.2 1278.9)"/><ellipse cx="851.6" cy="734.0" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.84" transform="rotate(213 851.6 734.0)"/><ellipse cx="728.4" cy="570.8" rx="9" ry="4.5" fill="#fbf6ef" opacity="0.82" transform="rotate(242 728.4 570.8)"/>
+    <g transform="translate(500 780)">
+        <polygon points="-180,40 0,-110 180,20 0,80" fill="#fbf6ef" stroke="#152230" stroke-width="5"/>
+        <polygon points="0,-110 180,20 20,-10" fill="#ffe399" stroke="#152230" stroke-width="4"/>
+        <polygon points="-180,40 0,80 20,-10" fill="#d97868" stroke="#152230" stroke-width="4"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fbf6ef" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#152230" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffe399" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fbf6ef" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Origami Weather</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffe399" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 2: Paper Cranes at Noon</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fbf6ef" stroke="#152230" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 2 · CC BY 4.0</text>
+  </svg>

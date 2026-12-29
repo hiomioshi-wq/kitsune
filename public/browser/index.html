@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Browser — Tabbed Web &amp; Suite Workspace</title>
+  <meta name="description" content="An Arc-inspired tabbed web browser with Spaces, Split View, Smart Bangs, Reader Mode, JSON Inspector, Notes Drawer, and 320+ Open APIs.">
+  <meta name="theme-color" content="#0f111a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Browser — Tabbed Web &amp; Suite Workspace">
+  <meta property="og:description" content="An Arc-inspired tabbed web browser with Spaces, Split View, Smart Bangs, Reader Mode, JSON Inspector, Notes Drawer, and 320+ Open APIs.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Browser — Tabbed Web &amp; Suite Workspace — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Browser — Tabbed Web &amp; Suite Workspace">
+  <meta name="twitter:description" content="An Arc-inspired tabbed web browser with Spaces, Split View, Smart Bangs, Reader Mode, JSON Inspector, Notes Drawer, and 320+ Open APIs.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Browser — Tabbed Web &amp; Suite Workspace — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/browser/styles.css">
+  <script>
+    try {
+      const p = JSON.parse(localStorage.getItem("kitsuneBrowser.prefs") || "{}");
+      if (p.theme) document.documentElement.dataset.theme = p.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <div class="br-shell" id="br-shell">
+    <!-- Vertical Arc-style Sidebar -->
+    <aside class="br-sidebar" id="br-sidebar" aria-label="Browser tabs, spaces, and bookmarks">
+      <div class="sb-top">
+        <div class="sb-brand">
+          <div class="brand-dot" aria-hidden="true"></div>
+          <span>Kitsune Browser</span>
+        </div>
+        <div class="sb-top-actions">
+          <button id="zen-btn" class="icon-btn sm" type="button" title="Focus / Zen Mode (Alt+Z)" aria-label="Focus mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <button id="theme-btn" class="icon-btn sm" type="button" title="Cycle theme" aria-label="Cycle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pinned Suite Launcher -->
+      <div class="pinned-grid" id="pinned-grid" aria-label="Pinned Kitsune apps">
+        <button class="pin-tile" data-nav="/reader/" title="Folio Deep Reader">📖<span>Folio</span></button>
+        <button class="pin-tile" data-nav="/arcade/" title="Kitsune Arcade">🎮<span>Arcade</span></button>
+        <button class="pin-tile" data-nav="/studio/" title="Kitsune Studio">✍️<span>Studio</span></button>
+        <button class="pin-tile" data-nav="/ambient/" title="Kitsune Soundscape">🌧️<span>Sound</span></button>
+        <button class="pin-tile" data-nav="kitsune://feeds" title="RSS &amp; Atom Feed Reader">📡<span>Feeds</span></button>
+        <button class="pin-tile" data-nav="kitsune://tools" title="Offline Dev &amp; Quick Tools">🛠<span>Tools</span></button>
+        <button class="pin-tile" data-nav="kitsune://apis" title="320+ APIs &amp; Knowledge Hub">⚡<span>APIs</span></button>
+        <button class="pin-tile" data-nav="kitsune://bookmarks" title="Bookmarks, Reading List &amp; Collections">★<span>Saved</span></button>
+        <button class="pin-tile" data-nav="/" title="Main Kitsune App">🦊<span>Kitsune</span></button>
+      </div>
+
+      <!-- Compact Sidebar Omnibox -->
+      <form id="sb-omni-form" class="sb-omni">
+        <input id="omni-input" type="text" placeholder="Search, URL, or !bang…" autocomplete="off" spellcheck="false" aria-label="Sidebar address bar">
+      </form>
+
+      <!-- Arc-Style Workspaces / Spaces Bar -->
+      <div class="sb-section-head">
+        <span>Spaces</span>
+        <button id="add-space-btn" class="mini-plus" type="button" title="New Space" aria-label="New Space">+</button>
+      </div>
+      <div class="spaces-bar" id="spaces-bar" role="tablist" aria-label="Tab spaces"></div>
+
+      <!-- Tabs List (Pinned + Regular) -->
+      <div class="sb-section-head" style="margin-top:4px">
+        <span id="tab-count-label">Tabs</span>
+        <div class="sb-head-actions">
+          <button id="tab-filter-btn" class="mini-plus" type="button" title="Filter tabs" aria-label="Filter tabs">⌕</button>
+          <button id="reopen-tab-btn" class="mini-plus" type="button" title="Reopen closed tab (Ctrl+Shift+T)" aria-label="Reopen closed tab">↺</button>
+          <button id="new-tab-btn" class="mini-plus" type="button" title="New Tab (Ctrl+T)" aria-label="New tab">+</button>
+        </div>
+      </div>
+      <input id="tab-filter-input" class="tab-filter" type="search" placeholder="Filter tabs…" hidden autocomplete="off">
+      <div class="pinned-tabs-list" id="pinned-tabs-list"></div>
+      <div class="tab-list" id="tab-list" role="tablist"></div>
+
+      <!-- Bookmarks -->
+      <div class="sb-section-head" style="margin-top:8px">
+        <span class="sb-link-head" data-nav="kitsune://bookmarks" role="button" tabindex="0" title="Open Bookmarks Manager">Bookmarks</span>
+        <button id="bm-toggle-btn" class="mini-plus" type="button" title="Bookmark current tab (Ctrl+D)" aria-label="Bookmark current tab">☆</button>
+      </div>
+      <div class="bm-list" id="bm-list"></div>
+
+      <!-- Sidebar Footer -->
+      <div class="sb-footer">
+        <button class="sb-foot-btn" data-nav="kitsune://bookmarks" type="button" title="Bookmarks &amp; Reading List">
+          <span>📚</span> Reading <em id="rl-badge" class="badge-pill" hidden>0</em>
+        </button>
+        <button class="sb-foot-btn" data-nav="kitsune://settings" type="button" title="Browser Settings">
+          <span>⚙</span> Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <div class="br-main">
+      <!-- Slim Top Control Bar -->
+      <header class="br-topbar">
+        <div class="nav-btns">
+          <button id="sb-toggle-btn" class="icon-btn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+          </button>
+          <button id="nav-back" class="icon-btn" type="button" title="Back (Alt+Left)" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button id="nav-fwd" class="icon-btn" type="button" title="Forward (Alt+Right)" aria-label="Forward">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button id="nav-reload" class="icon-btn" type="button" title="Reload (Ctrl+R)" aria-label="Reload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="nav-home" class="icon-btn" type="button" title="New Tab Home" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          </button>
+        </div>
+
+        <div class="top-omni-wrap">
+          <form id="top-omni-form" class="top-url-bar">
+            <span class="url-proto" id="url-proto" aria-hidden="true">✦</span>
+            <input id="top-url-input" type="text" placeholder="Search, enter URL, or try !w kitsune · !gh · !arx · !api…" autocomplete="off" spellcheck="false" aria-label="URL bar">
+            <button id="copy-url-btn" class="url-inline-btn" type="button" title="Copy URL" aria-label="Copy URL" hidden>⧉</button>
+          </form>
+          <div id="top-suggest" class="omni-dropdown" hidden></div>
+        </div>
+
+        <div class="nav-btns" id="ext-tools" hidden>
+          <div class="mode-seg" role="group" aria-label="Page rendering mode">
+            <button id="mode-live-btn" class="seg-btn active" type="button" title="Load via Kitsune Live Proxy (/api/browse/live)">Proxy</button>
+            <button id="mode-reader-btn" class="seg-btn" type="button" title="Clean distraction-free Reader Mode (/api/browse)">Reader</button>
+            <button id="mode-direct-btn" class="seg-btn" type="button" title="Load directly in iframe">Direct</button>
+          </div>
+          <button id="read-later-btn" class="pill-btn" type="button" title="Save to Reading List">＋ Read</button>
+          <button id="wayback-btn" class="pill-btn" type="button" title="Open latest Wayback Machine snapshot">Wayback</button>
+          <button id="info-btn" class="pill-btn" type="button" title="Page info &amp; Open Graph preview">Info</button>
+          <button id="open-ext-btn" class="pill-btn" type="button" title="Open current URL in a real browser tab">↗</button>
+        </div>
+
+        <div class="nav-btns">
+          <button id="overview-btn" class="icon-btn" type="button" title="Tab Overview Grid (Alt+O)" aria-label="Tab Overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button id="split-btn" class="icon-btn" type="button" title="Toggle Split View (Alt+S)" aria-label="Toggle Split View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>
+          </button>
+          <button id="notes-btn" class="icon-btn" type="button" title="Toggle Notes &amp; Clipper Drawer (Alt+N)" aria-label="Toggle Notes Drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </button>
+          <button id="cmdk-btn" class="pill-btn" type="button" title="Command Palette (Ctrl/Cmd+K)">⌘K</button>
+        </div>
+      </header>
+
+      <!-- Subtle Loading Progress Bar -->
+      <div class="load-bar" id="load-bar" hidden><div class="load-bar-fill"></div></div>
+
+      <!-- Find-in-Page Floating Bar (Ctrl/Cmd+F) -->
+      <div class="find-bar" id="find-bar" hidden>
+        <input id="find-input" type="text" placeholder="Find in page…" autocomplete="off">
+        <span id="find-count" class="find-count">0/0</span>
+        <button id="find-prev" class="icon-btn sm" type="button" title="Previous match">↑</button>
+        <button id="find-next" class="icon-btn sm" type="button" title="Next match">↓</button>
+        <button id="find-close" class="icon-btn sm" type="button" title="Close (Esc)">×</button>
+      </div>
+
+      <!-- Workspace Body: Primary Pane + Optional Split Pane + Optional Notes Drawer -->
+      <div class="br-body" id="br-body">
+        <!-- Active Content Surface (Primary Pane) -->
+        <main class="br-viewport" id="br-viewport">
+          <!-- New Tab Start Page -->
+          <section class="newtab-view" id="newtab-view">
+            <div class="nt-hero">
+              <div class="nt-clock" id="nt-clock">20:14</div>
+              <div class="nt-date" id="nt-date"></div>
+              <h1 id="nt-greeting">Good evening.</h1>
+              <form id="nt-search-form" class="nt-search">
+                <input id="nt-search-input" type="text" placeholder="Search with Kitsune Search, enter URL, or use !bang…" autocomplete="off">
+                <button class="pill-btn primary" type="submit">Search</button>
+              </form>
+              <div id="nt-suggest" class="nt-suggest" hidden></div>
+              <div class="bang-chips" id="bang-chips" aria-label="Quick search bangs">
+                <button class="bang-chip" type="button" data-bang="!w "><strong>!w</strong> Wikipedia</button>
+                <button class="bang-chip" type="button" data-bang="!gh "><strong>!gh</strong> GitHub</button>
+                <button class="bang-chip" type="button" data-bang="!arx "><strong>!arx</strong> arXiv</button>
+                <button class="bang-chip" type="button" data-bang="!gut "><strong>!gut</strong> Gutenberg</button>
+                <button class="bang-chip" type="button" data-bang="!api "><strong>!api</strong> APIs Hub</button>
+                <button class="bang-chip" type="button" data-bang="!yt "><strong>!yt</strong> YouTube</button>
+              </div>
+            </div>
+
+            <!-- Live Workspace Overview Strip -->
+            <div class="nt-stats" id="nt-stats"></div>
+
+            <!-- Interactive New Tab Widgets: Focus Timer, Daily Knowledge & Tasks -->
+            <div class="nt-widgets" id="nt-widgets">
+              <div class="nt-widget">
+                <div class="ntw-head"><strong>Focus Timer</strong><span id="pomo-phase" class="api-badge">Focus</span></div>
+                <div class="pomo-display" id="pomo-display">25:00</div>
+                <div class="pomo-btns">
+                  <button class="pill-btn primary sm" id="pomo-toggle" type="button">Start</button>
+                  <button class="pill-btn sm" id="pomo-reset" type="button">Reset</button>
+                  <button class="ghost-btn" id="pomo-mode" type="button">Break</button>
+                </div>
+                <div class="ntw-sub" id="pomo-sessions">0 focus sessions completed</div>
+              </div>
+              <div class="nt-widget">
+                <div class="ntw-head"><strong>Quick Tasks</strong><span id="todo-count" class="ntw-sub">0/0</span></div>
+                <form id="todo-form" class="todo-form">
+                  <input id="todo-input" type="text" placeholder="Add a focus task…" autocomplete="off">
+                  <button class="pill-btn sm" type="submit">+</button>
+                </form>
+                <div id="todo-list" class="todo-list"></div>
+              </div>
+              <div class="nt-widget">
+                <div class="ntw-head"><strong>Daily Wikipedia</strong><button id="wiki-refresh-btn" class="ghost-btn" type="button">↻</button></div>
+                <div id="wiki-daily-body" class="wiki-daily-body">
+                  <p class="ntw-sub">Click ↻ to load a random Wikipedia discovery right on your start page.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="nt-section">
+              <div class="nt-sec-head">
+                <h2>Speed Dial</h2>
+                <button id="add-dial-btn" class="ghost-btn" type="button">+ Add Shortcut</button>
+              </div>
+              <div class="dial-grid" id="dial-grid"></div>
+            </div>
+
+            <div class="nt-section" id="nt-rl-section" hidden>
+              <div class="nt-sec-head">
+                <h2>Reading List</h2>
+                <button class="ghost-btn" data-nav="kitsune://bookmarks" type="button">View all ›</button>
+              </div>
+              <div class="history-list" id="nt-rl-list"></div>
+            </div>
+
+            <div class="nt-section" id="history-section" hidden>
+              <div class="nt-sec-head">
+                <h2>Recent History</h2>
+                <div style="display:flex;gap:6px">
+                  <button class="ghost-btn" data-nav="kitsune://history" type="button">Full History ›</button>
+                  <button id="clear-history-btn" class="ghost-btn" type="button">Clear</button>
+                </div>
+              </div>
+              <div class="history-list" id="history-list"></div>
+            </div>
+          </section>
+
+          <!-- Native Kitsune Search Results View -->
+          <section class="search-view" id="search-view" hidden>
+            <div class="sr-inner">
+              <div class="sr-head">
+                <form id="sr-form" class="nt-search sr-bar">
+                  <input id="sr-input" type="text" placeholder="Search with Kitsune Search…" autocomplete="off">
+                  <button class="pill-btn primary" type="submit">Search</button>
+                </form>
+                <div class="sr-tabs" id="sr-tabs" role="tablist">
+                  <button class="sr-tab active" data-sr-tab="web" type="button">Web</button>
+                  <button class="sr-tab" data-sr-tab="news" type="button">News</button>
+                  <button class="sr-tab" data-sr-tab="academic" type="button">Academic</button>
+                  <button class="sr-tab" data-sr-tab="code" type="button">Code</button>
+                  <button class="sr-tab" data-sr-tab="discuss" type="button">Discuss</button>
+                </div>
+                <div class="sr-meta" id="sr-meta"></div>
+              </div>
+              <div id="sr-body" class="sr-body"></div>
+            </div>
+          </section>
+
+          <!-- Native Reader Mode & Interactive JSON Inspector (/api/browse) -->
+          <section class="reader-mode-view" id="reader-mode-view" hidden>
+            <div class="rm-progress" id="rm-progress"><div id="rm-progress-fill"></div></div>
+            <div class="rm-toolbar" id="rm-toolbar">
+              <button class="rm-btn" id="rm-dec" type="button" title="Smaller text">A−</button>
+              <button class="rm-btn" id="rm-inc" type="button" title="Larger text">A+</button>
+              <button class="rm-btn" id="rm-font" type="button" title="Switch Serif / Sans">Serif</button>
+              <button class="rm-btn" id="rm-width" type="button" title="Cycle reading width">Width</button>
+              <span class="rm-sep"></span>
+              <button class="rm-btn" id="rm-outline-btn" type="button" title="Toggle article outline &amp; key terms">Outline</button>
+              <button class="rm-btn" id="rm-cite-btn" type="button" title="Generate APA/MLA/Chicago/BibTeX citation">Cite</button>
+              <button class="rm-btn" id="rm-tts" type="button" title="Read aloud (Web Speech)">Read Aloud</button>
+              <button class="rm-btn" id="rm-clip" type="button" title="Save snippet to Notes Drawer">Clip</button>
+              <button class="rm-btn" id="rm-copy" type="button" title="Copy clean content">Copy</button>
+              <button class="rm-btn" id="rm-export" type="button" title="Download as Markdown or JSON">Save</button>
+              <button class="rm-btn" id="rm-print" type="button" title="Print / Save PDF">Print</button>
+              <button class="rm-btn accent" id="rm-to-studio" type="button" title="Send article to Kitsune Studio">Studio</button>
+            </div>
+            <aside class="rm-outline" id="rm-outline" hidden></aside>
+            <article class="rm-article" id="rm-article"></article>
+          </section>
+
+          <!-- 320+ APIs & Knowledge Hub View -->
+          <section class="apis-view" id="apis-view" hidden>
+            <div class="apis-inner">
+              <div class="apis-head">
+                <div class="apis-head-row">
+                  <div>
+                    <span class="rm-meta">Kitsune Live Engine · Zero Keys Needed</span>
+                    <h1 id="apis-heading">320+ Open APIs &amp; Knowledge Hub</h1>
+                    <p>Query Wikipedia, mental-focus &amp; block-breaking APIs, books, anime/manga, NASA, museums, weather, finance, and dev endpoints directly through Kitsune's proxy.</p>
+                  </div>
+                  <div class="apis-head-btns">
+                    <button id="api-add-btn" class="pill-btn primary" type="button">+ Add API</button>
+                    <button id="api-ping-batch-btn" class="pill-btn" type="button">Ping Visible</button>
+                  </div>
+                </div>
+                <div class="apis-filter-row">
+                  <input id="api-search" class="api-search" type="search" placeholder="Search 320+ APIs (e.g. wikipedia, mental, nasa, manga, weather)…" autocomplete="off">
+                  <div class="mode-seg" role="group" aria-label="API kind filter">
+                    <button class="seg-btn active" data-akind="all" type="button">All</button>
+                    <button class="seg-btn" data-akind="api" type="button">JSON API</button>
+                    <button class="seg-btn" data-akind="web" type="button">Web</button>
+                  </div>
+                </div>
+              </div>
+              <div class="sr-tabs" id="api-cats"></div>
+              <div class="apis-count-row">
+                <div class="apis-count" id="api-count"></div>
+                <button id="api-show-all-btn" class="ghost-btn" type="button" hidden>Show all</button>
+              </div>
+              <div class="apis-grid" id="apis-grid"></div>
+            </div>
+          </section>
+
+          <!-- Bookmarks & Reading List Manager (kitsune://bookmarks) -->
+          <section class="page-view" id="bookmarks-view" hidden>
+            <div class="pv-inner">
+              <div class="pv-head">
+                <div>
+                  <span class="rm-meta">Saved Library</span>
+                  <h1>Bookmarks &amp; Reading List</h1>
+                </div>
+                <div class="pv-actions">
+                  <button id="bm-add-btn" class="pill-btn primary" type="button">+ Add Bookmark</button>
+                  <button id="bm-export-btn" class="pill-btn" type="button">Export JSON</button>
+                </div>
+              </div>
+              <div class="pv-toolbar">
+                <div class="sr-tabs" id="bm-view-tabs">
+                  <button class="sr-tab active" data-bmv="bookmarks" type="button">Bookmarks</button>
+                  <button class="sr-tab" data-bmv="reading" type="button">Reading List</button>
+                  <button class="sr-tab" data-bmv="collections" type="button">Collections</button>
+                </div>
+                <input id="bm-search-input" class="api-search" type="search" placeholder="Filter saved items…" autocomplete="off">
+              </div>
+              <div id="bm-folder-chips" class="sr-tabs" style="margin-bottom:14px"></div>
+              <div id="bm-page-list" class="pv-list"></div>
+            </div>
+          </section>
+
+          <!-- History Manager (kitsune://history) -->
+          <section class="page-view" id="history-view" hidden>
+            <div class="pv-inner">
+              <div class="pv-head">
+                <div>
+                  <span class="rm-meta">Browsing Activity</span>
+                  <h1>History</h1>
+                </div>
+                <div class="pv-actions">
+                  <button id="hist-clear-all-btn" class="pill-btn" type="button">Clear All History</button>
+                </div>
+              </div>
+              <input id="hist-search-input" class="api-search" type="search" placeholder="Search visited pages &amp; queries…" autocomplete="off" style="margin-bottom:18px">
+              <div id="hist-page-list" class="pv-list"></div>
+            </div>
+          </section>
+
+          <!-- RSS & Atom Feed Reader (kitsune://feeds) -->
+          <section class="page-view" id="feeds-view" hidden>
+            <div class="pv-inner">
+              <div class="pv-head">
+                <div>
+                  <span class="rm-meta">Live RSS &amp; Atom Reader</span>
+                  <h1>Feeds</h1>
+                </div>
+                <div class="pv-actions">
+                  <button id="feed-add-btn" class="pill-btn primary" type="button">+ Add Feed</button>
+                  <button id="feed-refresh-btn" class="pill-btn" type="button">↻ Refresh All</button>
+                </div>
+              </div>
+              <div id="feed-chips" class="sr-tabs" style="margin-bottom:14px"></div>
+              <div id="feed-status" class="apis-count" style="margin-bottom:10px"></div>
+              <div id="feed-list" class="pv-list"></div>
+            </div>
+          </section>
+
+          <!-- Offline Dev & Quick Tools Workbench (kitsune://tools) -->
+          <section class="page-view" id="tools-view" hidden></section>
+
+          <!-- Settings Page (kitsune://settings) -->
+          <section class="page-view" id="settings-view" hidden>
+            <div class="pv-inner">
+              <div class="pv-head">
+                <div>
+                  <span class="rm-meta">Browser Preferences</span>
+                  <h1>Settings</h1>
+                </div>
+              </div>
+              <div id="settings-body" class="settings-grid"></div>
+            </div>
+          </section>
+
+          <!-- Embedded Frame Viewport -->
+          <div class="frame-wrap" id="frame-wrap" hidden>
+            <div class="frame-note" id="frame-note" hidden>
+              <span>External site loaded directly — if blank due to site security headers, switch to <strong>Proxy</strong>, <strong>Reader</strong>, or click <strong>↗</strong>.</span>
+              <button id="frame-note-close" type="button" aria-label="Dismiss">×</button>
+            </div>
+            <iframe id="br-frame" class="br-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer-when-downgrade" title="Browser tab view"></iframe>
+          </div>
+        </main>
+
+        <!-- Resizable Split View Divider + Secondary Pane -->
+        <div class="split-resizer" id="split-resizer" hidden role="separator" aria-orientation="vertical" title="Drag to resize split panes"></div>
+        <aside class="split-pane" id="split-pane" hidden aria-label="Split view pane">
+          <div class="split-bar">
+            <form id="split-omni-form" class="split-omni">
+              <input id="split-url-input" type="text" placeholder="Second pane URL or path…" autocomplete="off" spellcheck="false">
+            </form>
+            <select id="split-mode-sel" class="split-sel" title="Split pane rendering mode">
+              <option value="live">Proxy</option>
+              <option value="direct">Direct</option>
+            </select>
+            <button id="split-swap-btn" class="icon-btn sm" type="button" title="Swap left and right panes">⇄</button>
+            <button id="split-pop-btn" class="icon-btn sm" type="button" title="Open in full tab">↗</button>
+            <button id="split-close-btn" class="icon-btn sm" type="button" title="Close split view">×</button>
+          </div>
+          <iframe id="split-frame" class="br-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer-when-downgrade" title="Split view secondary pane"></iframe>
+        </aside>
+
+        <!-- Slide-Over Notes & Clipper Drawer -->
+        <aside class="notes-drawer" id="notes-drawer" hidden aria-label="Browser notes and clips">
+          <div class="nd-head">
+            <strong>Notes &amp; Clips</strong>
+            <div style="display:flex;gap:4px">
+              <button id="nd-clip-page" class="pill-btn sm" type="button" title="Clip active page link &amp; title">+ Clip Page</button>
+              <button id="nd-send-studio" class="pill-btn sm primary" type="button" title="Send notes to Kitsune Studio">Studio</button>
+              <button id="nd-close" class="icon-btn sm" type="button" aria-label="Close notes">×</button>
+            </div>
+          </div>
+          <div class="nd-tabs">
+            <button class="nd-tab active" data-ndt="scratch" type="button">Scratchpad</button>
+            <button class="nd-tab" data-ndt="clips" type="button">Clips (<span id="clips-count">0</span>)</button>
+          </div>
+          <div class="nd-body" id="nd-scratch-panel">
+            <textarea id="nd-textarea" class="nd-textarea" placeholder="Jot down quick notes, links, or research thoughts… Saved automatically in your browser."></textarea>
+            <div class="nd-foot">
+              <span id="nd-stats">0 chars</span>
+              <div style="display:flex;gap:6px">
+                <button id="nd-copy" class="ghost-btn" type="button">Copy</button>
+                <button id="nd-clear" class="ghost-btn" type="button">Clear</button>
+              </div>
+            </div>
+          </div>
+          <div class="nd-body" id="nd-clips-panel" hidden>
+            <div id="nd-clips-list" class="nd-clips-list"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Slim Bottom Status Bar -->
+      <footer class="br-statusbar" id="br-statusbar" aria-label="Browser status bar">
+        <div class="sb-status-left">
+          <span class="space-dot" id="st-space-dot"></span>
+          <span id="st-space-name">General</span>
+          <span class="st-sep">·</span>
+          <span id="st-url" class="st-url">kitsune://newtab</span>
+        </div>
+        <div class="sb-status-right">
+          <span id="st-rm-pct" hidden>0%</span>
+          <button class="st-btn" id="st-shield" type="button" title="Privacy Shield trackers stripped">🛡 0</button>
+          <button class="st-btn" data-nav="kitsune://feeds" type="button">Feeds</button>
+          <button class="st-btn" data-nav="kitsune://tools" type="button">Tools</button>
+          <button class="st-btn" id="st-zen" type="button">Zen</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Tab Context Menu -->
+  <div id="tab-ctx-menu" class="ctx-menu" hidden role="menu"></div>
+
+  <!-- Command Palette (Cmd/Ctrl+K) -->
+  <dialog id="cmdk-dialog" class="br-dialog">
+    <div class="cmdk-card">
+      <input id="cmdk-input" type="text" placeholder="Jump to tab, space, bookmark, API, or run command…" autocomplete="off">
+      <div id="cmdk-list" class="cmdk-list"></div>
+      <div class="cmdk-hint">↑↓ navigate · Enter open · Esc close</div>
+    </div>
+  </dialog>
+
+  <!-- Open Graph / Page Info Dialog -->
+  <dialog id="info-dialog" class="br-dialog">
+    <div class="info-card" id="info-body"></div>
+  </dialog>
+
+  <!-- API Live Preview Modal -->
+  <dialog id="api-preview-dialog" class="br-dialog wide">
+    <div class="info-card" id="api-preview-body"></div>
+  </dialog>
+
+  <!-- Visual Tab Overview Grid Modal (Alt+O) -->
+  <dialog id="overview-dialog" class="br-dialog wide">
+    <div class="info-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <h3 style="margin:0">Tab Overview</h3>
+        <div style="display:flex;gap:6px">
+          <button id="ov-save-col" class="pill-btn sm" type="button">Save Space as Collection</button>
+          <button id="ov-close" class="pill-btn sm" type="button">Close</button>
+        </div>
+      </div>
+      <div id="overview-grid" class="ov-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- Citation Generator Modal -->
+  <dialog id="cite-dialog" class="br-dialog wide">
+    <div class="info-card" id="cite-body"></div>
+  </dialog>
+
+  <!-- Generic Form Modal (Add Shortcut / Bookmark / Space / Custom API) -->
+  <dialog id="form-dialog" class="br-dialog">
+    <form id="form-dialog-el" class="info-card">
+      <h3 id="form-dialog-title">Add Item</h3>
+      <div id="form-dialog-fields" class="dlg-fields"></div>
+      <div class="dlg-actions">
+        <button id="form-dialog-cancel" class="pill-btn" type="button">Cancel</button>
+        <button class="pill-btn primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script type="module" src="/browser/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="browser"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

@@ -27,7 +27,7 @@ export const FURN = [["chair", "Wicker chair", "🪑", 30, 2], ["plant", "Potted
 export const comfort = (b) => Object.values(b.room || {}).reduce((a, id) => a + (FURN.find((f) => f[0] === id)?.[4] || 0), 0);
 export const FRUIT = { mango: ["Mango", "🥭", 14, 8], peach: ["Peach", "🍑", 11, 6], coconut: ["Coconut", "🥥", 18, 11] }, RIPEN = 8 * 60 * 1000;
 export const isRipe = (b, t, now = Date.now()) => now - (b.trees[t.i] || 0) >= RIPEN;
-const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }, rngFor = (k) => { let h = hash(k); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
+import { hashStr as hash, rngFor } from "../util.js";
 export function digSpots(day, map) { const r = rngFor("bay-dig" + day), sand = []; for (let i = 0; i < BW * BH; i++) if (map.g[i] === TILE.sand && !map.solid[i]) sand.push(i); return [0, 1, 2, 3, 4].map((n) => { const i = sand[Math.floor(r() * sand.length)]; return { n, x: i % BW, y: Math.floor(i / BW) }; }); }
 export function tradeOffers(day) { const r = rngFor("bay-swap" + day); return [0, 1, 2, 3].map((n) => { const want = Math.floor(r() * 4), up = r() < .28, l = SPECIES.filter((x) => x.r === Math.min(4, want + (up ? 1 : 0))); return { n, want, give: l[Math.floor(r() * l.length)].id, who: Math.floor(r() * 1000) }; }); }
 export function ensureBay(s) {

@@ -28,21 +28,25 @@ export function downloadDialog(item, after = () => {}) {
   });
 }
 
-export const STATUS = { unread: "Unread", plan: "Plan to read", reading: "Reading", completed: "Finished", dropped: "Dropped" };
+export const STATUS = { unread: "Unread", plan: "Plan to read", reading: "Reading", completed: "Finished", paused: "On hold", dropped: "DNF / Dropped" };
+export const DNF_REASONS = ["Slow pacing", "Not my vibe", "Too dense", "Translation issue", "Spoilers", "Taking a break", "Outgrew it", "Other"];
+export const PACE_OPTIONS = ["", "Slow-burn", "Medium-paced", "Fast-paced"];
+export const MOOD_OPTIONS = ["Atmospheric", "Cozy", "Dark", "Emotional", "Funny", "Hopeful", "Mind-bending", "Reflective", "Tense", "Whimsical"];
 export const TYPE_LABEL = { manga: "Manga", book: "Book", audio: "Audiobook" };
 
 export async function openItem(item, opts = {}) {
   if (!item) return toast("That isn't on your shelf any more.");
   const desc = String(item.description || item.blurb || "");
   const cw = desc.match(/Content warning[^.]*\./i)?.[0] || (/\bRated R\b|\bMature\b/i.test(desc) ? desc : "");
-  const gateOn = localStorage.getItem("kitsune.cwGate") !== "0";
-  if (cw && gateOn && !sessionStorage.getItem("kitsune.cw." + item.id)) {
+  let gateOn = true, cwSeen = false;
+  try { gateOn = localStorage.getItem("kitsune.cwGate") !== "0"; cwSeen = !!sessionStorage.getItem("kitsune.cw." + item.id); } catch {}
+  if (cw && gateOn && !cwSeen) {
     if (!confirm(`${item.title}\n\n${cw}\n\nContinue to this title?`)) return;
     try { sessionStorage.setItem("kitsune.cw." + item.id, "1"); } catch {}
   }
   if (item.source?.kind === "shelf") { location.hash = "item/" + encodeURIComponent(item.id); return; }
-  if (item.type === "audio") return (await import("../readers/audio.js")).playItem(item, opts);
-  if (item.type === "book") return (await import("../readers/book.js")).openBook(item, opts);
+  if (item.type === "audio" || item.source?.kind === "librivox") return (await import("../readers/audio.js")).playItem(item, opts);
+  if (item.type === "book" || item.source?.kind === "text" || item.source?.kind === "epub" || item.source?.kind === "gutenberg" || item.source?.kind === "wikisource") return (await import("../readers/book.js")).openBook(item, opts);
   if (opts.from == null) await import("../plus/tools.js").then((m) => m.recapGate(item)).catch(() => {});
   return (await import("../readers/manga.js")).openManga(item, opts);
 }
@@ -138,25 +142,73 @@ export function editItem(item, after = () => {}) {
         <div><label class="lbl" for="e-series">${item.type === "manga" ? "Series" : "Author"}</label><input class="field" id="e-series" value="${esc(item.type === "manga" ? item.series || "" : item.author || "")}"></div>
         <div><label class="lbl" for="e-status">Status</label><select class="field" id="e-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${item.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
       </div>
+      <div id="e-dnf-wrap" ${item.status === "dropped" ? "" : "hidden"}>
+        <label class="lbl" for="e-dnf">DNF reason (optional)</label>
+        <div class="row2">
+          <select class="field" id="e-dnf"><option value="">Pick a reason…</option>${DNF_REASONS.map((r) => `<option value="${esc(r)}" ${item.dnfReason === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
+          <input class="field" id="e-dnf-note" placeholder="Extra detail (e.g. stopped at ch. 12)" value="${esc(item.dnfNote || "")}">
+        </div>
+      </div>
       <div><label class="lbl" for="e-tags">Collections</label><input class="field" id="e-tags" value="${esc(tags)}" placeholder="favorites, to reread, box set"><p class="hint">Separate with commas. Collections show up as filters in your library.</p></div>
+      <div>
+        <span class="lbl">Mood &amp; pace</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <select class="field" id="e-pace" style="width:auto;min-width:150px" aria-label="Pacing">
+            ${PACE_OPTIONS.map((p) => `<option value="${esc(p)}" ${(item.pace || "") === p ? "selected" : ""}>${p || "Pace: unset"}</option>`).join("")}
+          </select>
+          <div class="chips" id="e-moods">${MOOD_OPTIONS.map((md) => `<button class="chip" type="button" data-mood="${esc(md)}" aria-pressed="${(item.moods || []).includes(md)}">${esc(md)}</button>`).join("")}</div>
+        </div>
+      </div>
       ${item.type === "manga" ? `<div><label class="lbl" for="e-dir">Reading direction for this volume</label>
         <select class="field" id="e-dir"><option value="">Use my default</option><option value="rtl" ${item.dir === "rtl" ? "selected" : ""}>Right to left (manga)</option><option value="ltr" ${item.dir === "ltr" ? "selected" : ""}>Left to right (comics, manhwa)</option><option value="scroll" ${item.dir === "scroll" ? "selected" : ""}>Long strip (webtoon)</option></select></div>` : ""}
-      <div><span class="lbl">Your rating</span><div class="stars" id="e-stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-r="${n}" class="${(item.rating || 0) >= n ? "on" : ""}" aria-label="${n} star${n > 1 ? "s" : ""}">${icon("star")}</button>`).join("")}</div></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="lbl" style="margin:0">Your rating</span>
+          <strong class="mono" id="e-r-val" style="font-size:13px">${item.rating ? `${Number(item.rating).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1")} / 5` : "Unrated"}</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px">
+          <div class="stars" id="e-stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-r="${n}" class="${(item.rating || 0) >= n ? "on" : ""}" aria-label="${n} star${n > 1 ? "s" : ""}">${icon("star")}</button>`).join("")}</div>
+          <input type="range" id="e-r-range" min="0" max="5" step="0.25" value="${item.rating || 0}" aria-label="Quarter-star rating" style="flex:1;min-width:120px">
+          <button type="button" class="btn btn-sm btn-ghost" id="e-r-clear">Clear</button>
+        </div>
+        <p class="hint">Drag the slider for 0.25★ precision (StoryGraph-style).</p>
+      </div>
       <div><label class="lbl" for="e-notes">Notes</label><textarea class="field" id="e-notes" rows="3" style="font-family:var(--f-body);font-size:14px">${esc(item.notes || "")}</textarea></div>
     </form>`,
     actions: `<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" type="submit" form="edit-form">Save</button>`,
   });
-  let rating = item.rating || 0;
+  let rating = Number(item.rating) || 0;
+  const moods = new Set(item.moods || []);
+  const syncRating = (val) => {
+    rating = Math.max(0, Math.min(5, Math.round(Number(val) * 4) / 4));
+    $("#e-r-range", m.root).value = String(rating);
+    $("#e-r-val", m.root).textContent = rating ? `${rating.toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1")} / 5` : "Unrated";
+    $$("#e-stars button", m.root).forEach((x) => x.classList.toggle("on", Number(x.dataset.r) <= Math.ceil(rating - 0.5)));
+  };
+  $("#e-status", m.root).addEventListener("change", (e) => {
+    $("#e-dnf-wrap", m.root).hidden = e.target.value !== "dropped";
+  });
+  $("#e-moods", m.root).addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mood]"); if (!b) return;
+    const md = b.dataset.mood;
+    if (moods.has(md)) moods.delete(md); else moods.add(md);
+    b.setAttribute("aria-pressed", String(moods.has(md)));
+  });
   $("#e-stars", m.root).addEventListener("click", (e) => {
     const b = e.target.closest("[data-r]"); if (!b) return;
-    rating = Number(b.dataset.r) === rating ? 0 : Number(b.dataset.r);
-    $$("#e-stars button", m.root).forEach((x) => x.classList.toggle("on", Number(x.dataset.r) <= rating));
+    syncRating(Number(b.dataset.r) === rating ? 0 : Number(b.dataset.r));
   });
+  $("#e-r-range", m.root).addEventListener("input", (e) => syncRating(e.target.value));
+  $("#e-r-clear", m.root).addEventListener("click", () => syncRating(0));
   $("#edit-form", m.root).addEventListener("submit", async (e) => {
     e.preventDefault();
     item.title = $("#e-title", m.root).value.trim() || item.title;
     if (item.type === "manga") item.series = $("#e-series", m.root).value.trim(); else item.author = $("#e-series", m.root).value.trim();
     item.status = $("#e-status", m.root).value;
+    item.dnfReason = item.status === "dropped" ? $("#e-dnf", m.root).value : "";
+    item.dnfNote = item.status === "dropped" ? $("#e-dnf-note", m.root).value.trim() : "";
+    item.pace = $("#e-pace", m.root).value;
+    item.moods = [...moods];
     item.tags = $("#e-tags", m.root).value.split(",").map((t) => t.trim()).filter(Boolean);
     if ($("#e-dir", m.root)) item.dir = $("#e-dir", m.root).value || null;
     item.rating = rating;

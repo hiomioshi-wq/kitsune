@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Letters to a Borrowed Lighthouse">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1829"/>
+      <stop offset="55%" stop-color="#173854"/>
+      <stop offset="100%" stop-color="#2a5772"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#fff4cc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <rect x="44" y="44" width="512" height="812" rx="18" fill="none" stroke="#9be2f5" stroke-width="2" opacity="0.35"/>
+  <!-- Stars -->
+  <g fill="#e6f7ff" opacity="0.75">
+    <circle cx="112" cy="340" r="2"/><circle cx="182" cy="312" r="1.5"/><circle cx="486" cy="336" r="2.2"/>
+    <circle cx="430" cy="382" r="1.6"/><circle cx="150" cy="432" r="1.8"/><circle cx="512" cy="444" r="1.5"/>
+  </g>
+  <!-- Lighthouse beam -->
+  <polygon points="300,455 560,360 560,520" fill="url(#beam)"/>
+  <polygon points="300,455 40,390 40,515" fill="url(#beam)" opacity="0.45"/>
+  <!-- Sea horizon -->
+  <path d="M44 650 Q170 634, 300 650 T556 650 V856 H44 Z" fill="#0d2538"/>
+  <path d="M44 680 Q180 666, 300 682 T556 680" fill="none" stroke="#7dd3ec" stroke-width="2" opacity="0.35"/>
+  <path d="M44 712 Q210 698, 340 714 T556 710" fill="none" stroke="#7dd3ec" stroke-width="1.5" opacity="0.25"/>
+  <!-- Rock & Lighthouse -->
+  <path d="M196 660 L248 616 L352 616 L404 660 Z" fill="#091926"/>
+  <polygon points="274,616 286,472 314,472 326,616" fill="#eef5f8"/>
+  <rect x="279" y="514" width="42" height="22" fill="#c94f3d"/>
+  <rect x="275" y="566" width="50" height="22" fill="#c94f3d"/>
+  <rect x="282" y="446" width="36" height="26" fill="#ffe79e"/>
+  <polygon points="274,446 300,420 326,446" fill="#0f2336"/>
+  <!-- Typography -->
+  <text x="300" y="114" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="5" fill="#9be2f5">MIDWINTER ANTHOLOGY · II</text>
+  <text x="300" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#f3f9fc">Letters to a</text>
+  <text x="300" y="242" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#f3f9fc">Borrowed</text>
+  <text x="300" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#f3f9fc">Lighthouse</text>
+  <text x="300" y="792" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="4" fill="#9be2f5">KITSUNE ORIGINALS</text>
+  <text x="300" y="818" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="2" fill="#89afc4">ONE-SHOT · CC BY 4.0</text>
+</svg>

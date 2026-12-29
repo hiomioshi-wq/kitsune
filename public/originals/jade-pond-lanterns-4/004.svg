@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Jade Pond Lanterns · Ch. 4 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f5faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1563610"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1563610-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142e28"/><stop offset="1" stop-color="#2d5e52"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1563610)">
+        <rect width="912" height="620" fill="url(#cp3-1563610-g)"/>
+        <circle cx="197.8" cy="238.9" r="1.7" fill="#ffe396" opacity="0.71"/><circle cx="628.7" cy="326.7" r="0.9" fill="#ffe396" opacity="0.56"/><circle cx="526.7" cy="250.2" r="2.3" fill="#ffe396" opacity="0.74"/><circle cx="559.8" cy="176.5" r="2.5" fill="#ffe396" opacity="0.62"/><circle cx="151.0" cy="270.3" r="2.0" fill="#ffe396" opacity="0.72"/><circle cx="40.7" cy="137.0" r="2.7" fill="#ffe396" opacity="0.69"/><circle cx="240.0" cy="201.1" r="2.1" fill="#ffe396" opacity="0.27"/><circle cx="685.6" cy="266.2" r="1.6" fill="#ffe396" opacity="0.70"/><circle cx="277.6" cy="274.0" r="2.6" fill="#ffe396" opacity="0.39"/><circle cx="243.8" cy="321.8" r="1.4" fill="#ffe396" opacity="0.53"/><circle cx="671.5" cy="324.1" r="2.1" fill="#ffe396" opacity="0.41"/><circle cx="253.8" cy="204.6" r="2.0" fill="#ffe396" opacity="0.33"/><circle cx="404.3" cy="398.3" r="0.6" fill="#ffe396" opacity="0.72"/><circle cx="530.6" cy="127.3" r="2.5" fill="#ffe396" opacity="0.71"/><circle cx="668.7" cy="280.8" r="1.6" fill="#ffe396" opacity="0.66"/><circle cx="549.1" cy="101.4" r="1.7" fill="#ffe396" opacity="0.54"/><circle cx="808.0" cy="353.1" r="2.6" fill="#ffe396" opacity="0.50"/><circle cx="429.9" cy="357.1" r="1.9" fill="#ffe396" opacity="0.27"/><circle cx="241.6" cy="162.7" r="0.9" fill="#ffe396" opacity="0.73"/><circle cx="612.7" cy="276.3" r="1.2" fill="#ffe396" opacity="0.67"/><circle cx="903.9" cy="341.0" r="0.6" fill="#ffe396" opacity="0.60"/><circle cx="219.6" cy="273.7" r="1.7" fill="#ffe396" opacity="0.37"/><circle cx="163.4" cy="214.6" r="1.0" fill="#ffe396" opacity="0.44"/><circle cx="491.2" cy="175.6" r="2.0" fill="#ffe396" opacity="0.50"/><circle cx="671.4" cy="378.0" r="1.1" fill="#ffe396" opacity="0.59"/><circle cx="527.4" cy="143.2" r="1.5" fill="#ffe396" opacity="0.35"/><circle cx="659.6" cy="154.2" r="1.9" fill="#ffe396" opacity="0.72"/><circle cx="837.8" cy="110.1" r="1.9" fill="#ffe396" opacity="0.69"/><circle cx="254.4" cy="16.0" r="2.6" fill="#ffe396" opacity="0.25"/><circle cx="108.1" cy="151.4" r="0.8" fill="#ffe396" opacity="0.36"/><circle cx="96.8" cy="104.2" r="0.6" fill="#ffe396" opacity="0.75"/><circle cx="689.1" cy="172.5" r="2.0" fill="#ffe396" opacity="0.46"/><circle cx="474.6" cy="80.7" r="1.0" fill="#ffe396" opacity="0.62"/><circle cx="4.6" cy="127.5" r="1.1" fill="#ffe396" opacity="0.74"/><circle cx="56.0" cy="315.4" r="1.9" fill="#ffe396" opacity="0.61"/><circle cx="714.4" cy="362.8" r="2.3" fill="#ffe396" opacity="0.26"/><circle cx="608.4" cy="379.8" r="1.9" fill="#ffe396" opacity="0.52"/><circle cx="412.7" cy="72.4" r="1.9" fill="#ffe396" opacity="0.78"/>
+        <rect x="0" y="384.4" width="912" height="235.6" fill="#2d5e52" opacity=".75"/>
+        <ellipse cx="456" cy="403" rx="170" ry="34" fill="#7ec49c" stroke="#0c1c18" stroke-width="4"/>
+        <g transform="translate(456 384.4)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A warm glow spread across the sky as they shared a</text><text x="46" y="529" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">laugh.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0c1c18" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1563611"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1563611-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142e28"/><stop offset="1" stop-color="#2d5e52"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1563611)">
+        <rect width="912" height="736" fill="url(#cp3-1563611-g)"/>
+        <ellipse cx="198.2" cy="503.1" rx="9" ry="4.5" fill="#ffe396" opacity="0.79" transform="rotate(74 198.2 503.1)"/><ellipse cx="324.5" cy="411.0" rx="9" ry="4.5" fill="#ffe396" opacity="0.62" transform="rotate(212 324.5 411.0)"/><ellipse cx="78.7" cy="499.2" rx="9" ry="4.5" fill="#ffe396" opacity="0.66" transform="rotate(76 78.7 499.2)"/><ellipse cx="538.7" cy="286.9" rx="9" ry="4.5" fill="#ffe396" opacity="0.46" transform="rotate(41 538.7 286.9)"/><ellipse cx="290.7" cy="504.9" rx="9" ry="4.5" fill="#ffe396" opacity="0.74" transform="rotate(340 290.7 504.9)"/><ellipse cx="671.0" cy="664.4" rx="9" ry="4.5" fill="#ffe396" opacity="0.80" transform="rotate(220 671.0 664.4)"/><ellipse cx="347.1" cy="692.4" rx="9" ry="4.5" fill="#ffe396" opacity="0.76" transform="rotate(96 347.1 692.4)"/><ellipse cx="512.2" cy="204.6" rx="9" ry="4.5" fill="#ffe396" opacity="0.84" transform="rotate(19 512.2 204.6)"/><ellipse cx="244.1" cy="210.7" rx="9" ry="4.5" fill="#ffe396" opacity="0.48" transform="rotate(114 244.1 210.7)"/><ellipse cx="112.9" cy="456.6" rx="9" ry="4.5" fill="#ffe396" opacity="0.69" transform="rotate(95 112.9 456.6)"/><ellipse cx="427.5" cy="510.7" rx="9" ry="4.5" fill="#ffe396" opacity="0.78" transform="rotate(83 427.5 510.7)"/><ellipse cx="804.6" cy="373.0" rx="9" ry="4.5" fill="#ffe396" opacity="0.80" transform="rotate(18 804.6 373.0)"/><ellipse cx="676.0" cy="252.1" rx="9" ry="4.5" fill="#ffe396" opacity="0.72" transform="rotate(69 676.0 252.1)"/><ellipse cx="576.6" cy="71.8" rx="9" ry="4.5" fill="#ffe396" opacity="0.51" transform="rotate(235 576.6 71.8)"/><ellipse cx="636.9" cy="192.3" rx="9" ry="4.5" fill="#ffe396" opacity="0.57" transform="rotate(279 636.9 192.3)"/><ellipse cx="227.2" cy="596.4" rx="9" ry="4.5" fill="#ffe396" opacity="0.70" transform="rotate(176 227.2 596.4)"/>
+        <rect x="0" y="456.32" width="912" height="279.68" fill="#2d5e52" opacity=".75"/>
+        <ellipse cx="456" cy="478.40000000000003" rx="170" ry="34" fill="#7ec49c" stroke="#0c1c18" stroke-width="4"/>
+        <g transform="translate(456 456.32)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffe396" stroke="#0c1c18" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f5faf6" stroke="#0c1c18" stroke-width="4"/>
+    <text x="46" y="52" fill="#7ec49c" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">NANA</text>
+    <text x="46" y="86" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Hold on—I want to remember this exact minute.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0c1c18" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Jade Pond Lanterns · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0c1c18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

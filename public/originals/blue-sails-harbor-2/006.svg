@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Blue Sails Harbor · Ch. 2 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3480650"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3480650-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3480650)">
+        <rect width="912" height="620" fill="url(#cp5-3480650-g)"/>
+        <ellipse cx="155.4" cy="210.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.71" transform="rotate(240 155.4 210.0)"/><ellipse cx="149.7" cy="279.8" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.60" transform="rotate(140 149.7 279.8)"/><ellipse cx="763.3" cy="422.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.50" transform="rotate(351 763.3 422.1)"/><ellipse cx="621.2" cy="553.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.79" transform="rotate(95 621.2 553.9)"/><ellipse cx="836.0" cy="171.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.84" transform="rotate(189 836.0 171.2)"/><ellipse cx="398.9" cy="455.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.68" transform="rotate(295 398.9 455.0)"/><ellipse cx="356.2" cy="15.4" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.77" transform="rotate(176 356.2 15.4)"/><ellipse cx="371.5" cy="519.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.62" transform="rotate(138 371.5 519.6)"/><ellipse cx="680.8" cy="165.8" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.44" transform="rotate(264 680.8 165.8)"/><ellipse cx="793.9" cy="237.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.42" transform="rotate(289 793.9 237.5)"/><ellipse cx="197.4" cy="530.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.78" transform="rotate(264 197.4 530.7)"/><ellipse cx="163.8" cy="518.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.49" transform="rotate(61 163.8 518.5)"/><ellipse cx="524.0" cy="334.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.80" transform="rotate(219 524.0 334.6)"/><ellipse cx="81.7" cy="152.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.49" transform="rotate(215 81.7 152.7)"/><ellipse cx="455.3" cy="410.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.69" transform="rotate(56 455.3 410.2)"/><ellipse cx="594.2" cy="525.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.77" transform="rotate(28 594.2 525.0)"/>
+        <rect x="0" y="396.8" width="912" height="223.2" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 396.8)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Sunlight warmed the rooftops below as the chapter</text><text x="46" y="529" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">closed.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3480651"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3480651-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3480651)">
+        <rect width="912" height="736" fill="url(#cp5-3480651-g)"/>
+        <circle cx="155.8" cy="205.5" r="1.4" fill="#b8f2b2" opacity="0.65"/><circle cx="757.5" cy="95.2" r="2.4" fill="#b8f2b2" opacity="0.45"/><circle cx="315.2" cy="353.2" r="1.5" fill="#b8f2b2" opacity="0.75"/><circle cx="600.1" cy="404.3" r="1.7" fill="#b8f2b2" opacity="0.43"/><circle cx="63.7" cy="139.3" r="2.4" fill="#b8f2b2" opacity="0.73"/><circle cx="117.1" cy="142.0" r="1.7" fill="#b8f2b2" opacity="0.64"/><circle cx="463.3" cy="223.3" r="0.8" fill="#b8f2b2" opacity="0.58"/><circle cx="198.0" cy="217.9" r="2.7" fill="#b8f2b2" opacity="0.61"/><circle cx="647.4" cy="418.0" r="0.9" fill="#b8f2b2" opacity="0.26"/><circle cx="663.1" cy="98.1" r="2.1" fill="#b8f2b2" opacity="0.36"/><circle cx="865.4" cy="356.7" r="1.2" fill="#b8f2b2" opacity="0.47"/><circle cx="714.5" cy="399.6" r="1.8" fill="#b8f2b2" opacity="0.76"/><circle cx="795.7" cy="427.6" r="2.4" fill="#b8f2b2" opacity="0.67"/><circle cx="127.7" cy="13.4" r="1.5" fill="#b8f2b2" opacity="0.59"/><circle cx="423.5" cy="108.2" r="1.6" fill="#b8f2b2" opacity="0.41"/><circle cx="272.3" cy="194.0" r="0.8" fill="#b8f2b2" opacity="0.79"/><circle cx="748.6" cy="395.5" r="2.2" fill="#b8f2b2" opacity="0.76"/><circle cx="401.5" cy="307.7" r="0.7" fill="#b8f2b2" opacity="0.56"/><circle cx="672.9" cy="286.5" r="0.7" fill="#b8f2b2" opacity="0.79"/><circle cx="154.9" cy="67.9" r="0.7" fill="#b8f2b2" opacity="0.54"/><circle cx="102.1" cy="224.5" r="1.7" fill="#b8f2b2" opacity="0.63"/><circle cx="66.2" cy="127.2" r="0.8" fill="#b8f2b2" opacity="0.60"/><circle cx="139.6" cy="75.1" r="2.3" fill="#b8f2b2" opacity="0.27"/><circle cx="75.8" cy="66.7" r="2.8" fill="#b8f2b2" opacity="0.38"/><circle cx="373.5" cy="240.3" r="1.9" fill="#b8f2b2" opacity="0.53"/><circle cx="608.2" cy="4.9" r="0.7" fill="#b8f2b2" opacity="0.45"/><circle cx="553.1" cy="171.9" r="0.9" fill="#b8f2b2" opacity="0.76"/><circle cx="743.1" cy="82.5" r="2.5" fill="#b8f2b2" opacity="0.70"/><circle cx="269.9" cy="25.0" r="2.8" fill="#b8f2b2" opacity="0.44"/><circle cx="774.8" cy="216.7" r="2.8" fill="#b8f2b2" opacity="0.47"/><circle cx="291.6" cy="187.3" r="1.6" fill="#b8f2b2" opacity="0.27"/><circle cx="40.9" cy="124.3" r="1.1" fill="#b8f2b2" opacity="0.31"/><circle cx="77.6" cy="122.0" r="0.8" fill="#b8f2b2" opacity="0.56"/><circle cx="52.0" cy="93.0" r="2.5" fill="#b8f2b2" opacity="0.53"/><circle cx="594.8" cy="349.0" r="1.5" fill="#b8f2b2" opacity="0.69"/><circle cx="154.2" cy="107.6" r="2.0" fill="#b8f2b2" opacity="0.28"/><circle cx="579.0" cy="391.0" r="1.3" fill="#b8f2b2" opacity="0.33"/><circle cx="316.9" cy="202.1" r="2.0" fill="#b8f2b2" opacity="0.59"/>
+        <rect x="0" y="471.04" width="912" height="264.96" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 471.04)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 2: The Quiet Clue · Kitsune Originals (CC</text><text x="46" y="96" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Blue Sails Harbor · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

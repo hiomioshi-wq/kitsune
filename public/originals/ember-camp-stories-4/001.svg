@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Ember Camp Stories · Ch. 4 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fff6ec"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3515029"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3515029-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3515029)">
+        <rect width="912" height="730" fill="url(#cp5-3515029-g)"/>
+        <circle cx="450.6" cy="305.4" r="1.2" fill="#ffd178" opacity="0.40"/><circle cx="554.2" cy="1.5" r="0.6" fill="#ffd178" opacity="0.73"/><circle cx="870.5" cy="333.4" r="1.9" fill="#ffd178" opacity="0.46"/><circle cx="176.6" cy="204.7" r="2.6" fill="#ffd178" opacity="0.66"/><circle cx="187.3" cy="402.2" r="1.8" fill="#ffd178" opacity="0.59"/><circle cx="288.9" cy="107.5" r="2.2" fill="#ffd178" opacity="0.76"/><circle cx="371.0" cy="22.9" r="2.3" fill="#ffd178" opacity="0.31"/><circle cx="314.3" cy="196.5" r="2.0" fill="#ffd178" opacity="0.49"/><circle cx="423.4" cy="205.7" r="0.7" fill="#ffd178" opacity="0.41"/><circle cx="25.3" cy="460.1" r="1.7" fill="#ffd178" opacity="0.35"/><circle cx="804.4" cy="183.9" r="2.1" fill="#ffd178" opacity="0.32"/><circle cx="692.7" cy="92.1" r="1.2" fill="#ffd178" opacity="0.57"/><circle cx="847.6" cy="335.8" r="1.4" fill="#ffd178" opacity="0.72"/><circle cx="135.6" cy="73.2" r="1.2" fill="#ffd178" opacity="0.79"/><circle cx="108.8" cy="391.2" r="1.0" fill="#ffd178" opacity="0.41"/><circle cx="824.0" cy="87.8" r="0.7" fill="#ffd178" opacity="0.42"/><circle cx="911.1" cy="40.9" r="0.9" fill="#ffd178" opacity="0.58"/><circle cx="27.2" cy="215.0" r="1.4" fill="#ffd178" opacity="0.59"/><circle cx="231.3" cy="49.3" r="2.3" fill="#ffd178" opacity="0.73"/><circle cx="310.3" cy="277.2" r="2.2" fill="#ffd178" opacity="0.76"/><circle cx="111.9" cy="75.4" r="1.8" fill="#ffd178" opacity="0.78"/><circle cx="252.2" cy="167.1" r="0.7" fill="#ffd178" opacity="0.72"/><circle cx="116.6" cy="320.3" r="2.2" fill="#ffd178" opacity="0.34"/><circle cx="40.7" cy="205.1" r="2.0" fill="#ffd178" opacity="0.55"/><circle cx="104.5" cy="356.0" r="1.8" fill="#ffd178" opacity="0.36"/><circle cx="56.2" cy="101.4" r="2.0" fill="#ffd178" opacity="0.52"/><circle cx="552.0" cy="357.6" r="2.3" fill="#ffd178" opacity="0.80"/><circle cx="652.4" cy="321.7" r="1.5" fill="#ffd178" opacity="0.56"/><circle cx="424.5" cy="466.4" r="1.4" fill="#ffd178" opacity="0.73"/><circle cx="398.9" cy="160.4" r="2.8" fill="#ffd178" opacity="0.75"/><circle cx="804.6" cy="182.6" r="2.5" fill="#ffd178" opacity="0.43"/><circle cx="79.5" cy="113.7" r="2.3" fill="#ffd178" opacity="0.39"/><circle cx="597.7" cy="161.2" r="1.6" fill="#ffd178" opacity="0.50"/><circle cx="592.0" cy="12.7" r="1.9" fill="#ffd178" opacity="0.65"/><circle cx="730.2" cy="239.7" r="0.8" fill="#ffd178" opacity="0.69"/><circle cx="221.8" cy="32.1" r="1.3" fill="#ffd178" opacity="0.45"/><circle cx="425.1" cy="344.7" r="1.0" fill="#ffd178" opacity="0.74"/><circle cx="407.1" cy="306.0" r="1.0" fill="#ffd178" opacity="0.35"/>
+        <path d="M 0 730 L 0 554.8 Q 456 481.8 912 554.8 L 912 730 Z" fill="#1a1310" opacity=".55"/>
+        <circle cx="456" cy="474.5" r="140" fill="#ffd178" opacity=".22"/>
+        <path d="M 456 328.5 Q 532 423.4 498 510.99999999999994 Q 456 540.2 414 510.99999999999994 Q 380 423.4 456 328.5 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M 456 386.90000000000003 Q 494 452.6 456 510.99999999999994 Q 418 452.6 456 386.90000000000003 Z" fill="#ffd178"/>
+        <rect x="382" y="503.7" width="148" height="22" rx="8" fill="#5e3e29" stroke="#1a1310" stroke-width="4"/>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Ember Camp Stories — Ch. 4: Lantern Promise.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3515030"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3515030-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3515030)">
+        <rect width="912" height="626" fill="url(#cp5-3515030-g)"/>
+        <circle cx="451.0" cy="298.8" r="2.7" fill="#ffd178" opacity="0.42"/><circle cx="250.0" cy="305.6" r="1.6" fill="#ffd178" opacity="0.68"/><circle cx="422.4" cy="309.3" r="0.7" fill="#ffd178" opacity="0.28"/><circle cx="155.5" cy="155.9" r="0.9" fill="#ffd178" opacity="0.37"/><circle cx="327.0" cy="351.1" r="2.5" fill="#ffd178" opacity="0.53"/><circle cx="7.2" cy="321.2" r="1.5" fill="#ffd178" opacity="0.80"/><circle cx="478.1" cy="199.4" r="1.4" fill="#ffd178" opacity="0.73"/><circle cx="140.9" cy="12.8" r="1.0" fill="#ffd178" opacity="0.58"/><circle cx="389.9" cy="16.3" r="1.6" fill="#ffd178" opacity="0.36"/><circle cx="806.5" cy="322.1" r="1.5" fill="#ffd178" opacity="0.43"/><circle cx="560.4" cy="112.8" r="1.2" fill="#ffd178" opacity="0.62"/><circle cx="331.5" cy="78.6" r="2.1" fill="#ffd178" opacity="0.43"/><circle cx="207.3" cy="25.1" r="1.9" fill="#ffd178" opacity="0.65"/><circle cx="181.6" cy="380.8" r="0.8" fill="#ffd178" opacity="0.46"/><circle cx="77.1" cy="158.3" r="1.7" fill="#ffd178" opacity="0.76"/><circle cx="502.0" cy="302.7" r="0.7" fill="#ffd178" opacity="0.50"/><circle cx="295.1" cy="303.0" r="2.4" fill="#ffd178" opacity="0.71"/><circle cx="732.6" cy="50.4" r="0.7" fill="#ffd178" opacity="0.32"/><circle cx="552.7" cy="313.0" r="0.7" fill="#ffd178" opacity="0.49"/><circle cx="734.6" cy="178.8" r="2.2" fill="#ffd178" opacity="0.67"/><circle cx="806.9" cy="96.8" r="2.1" fill="#ffd178" opacity="0.58"/><circle cx="607.7" cy="119.4" r="2.4" fill="#ffd178" opacity="0.57"/><circle cx="669.9" cy="142.8" r="1.3" fill="#ffd178" opacity="0.36"/><circle cx="107.4" cy="92.6" r="1.0" fill="#ffd178" opacity="0.52"/><circle cx="222.7" cy="137.1" r="1.5" fill="#ffd178" opacity="0.34"/><circle cx="399.7" cy="297.4" r="0.7" fill="#ffd178" opacity="0.64"/><circle cx="430.5" cy="150.2" r="0.8" fill="#ffd178" opacity="0.38"/><circle cx="856.2" cy="228.6" r="2.7" fill="#ffd178" opacity="0.39"/><circle cx="422.2" cy="323.2" r="1.3" fill="#ffd178" opacity="0.59"/><circle cx="11.1" cy="156.2" r="1.4" fill="#ffd178" opacity="0.36"/><circle cx="756.0" cy="273.9" r="2.1" fill="#ffd178" opacity="0.45"/><circle cx="678.7" cy="289.8" r="2.0" fill="#ffd178" opacity="0.68"/><circle cx="813.3" cy="258.0" r="2.1" fill="#ffd178" opacity="0.63"/><circle cx="79.5" cy="70.7" r="2.1" fill="#ffd178" opacity="0.41"/><circle cx="353.3" cy="15.8" r="2.5" fill="#ffd178" opacity="0.79"/><circle cx="544.1" cy="32.2" r="0.8" fill="#ffd178" opacity="0.67"/><circle cx="669.7" cy="188.0" r="2.7" fill="#ffd178" opacity="0.63"/><circle cx="665.8" cy="125.2" r="2.7" fill="#ffd178" opacity="0.56"/>
+        <path d="M 0 626 L 0 475.76 Q 456 413.16 912 475.76 L 912 626 Z" fill="#1a1310" opacity=".55"/>
+        <circle cx="456" cy="406.90000000000003" r="140" fill="#ffd178" opacity=".22"/>
+        <path d="M 456 281.7 Q 532 363.08 498 438.2 Q 456 463.24 414 438.2 Q 380 363.08 456 281.7 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M 456 331.78000000000003 Q 494 388.12 456 438.2 Q 418 388.12 456 331.78000000000003 Z" fill="#ffd178"/>
+        <rect x="382" y="431.93999999999994" width="148" height="22" rx="8" fill="#5e3e29" stroke="#1a1310" stroke-width="4"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    <text x="46" y="52" fill="#cc5d4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TOMI</text>
+    <text x="46" y="86" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">One small step and the whole map opens up.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Ember Camp Stories · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

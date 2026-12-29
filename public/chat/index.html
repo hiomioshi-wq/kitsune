@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Chat — Deep Local Omni AI Workbench</title>
+  <meta name="description" content="A deep, local-first multi-modal AI chat workbench powered by Kitsune's 113+ browser-native neural models: LLMs (10K–100M), KOM2 Omni Router, Best-of-N reranking, image/audio/music generation, semantic memory, and live inspector.">
+  <meta name="theme-color" content="#080a12">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Chat — Deep Local Omni AI Workbench">
+  <meta property="og:description" content="A deep, local-first multi-modal AI chat workbench powered by Kitsune&#x27;s 113+ browser-native neural models: LLMs (10K–100M), KOM2 Omni Router, Best-of-N reranking, image/audio/music generation, semantic memory, and live inspector.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Chat — Deep Local Omni AI Workbench — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Chat — Deep Local Omni AI Workbench">
+  <meta name="twitter:description" content="A deep, local-first multi-modal AI chat workbench powered by Kitsune&#x27;s 113+ browser-native neural models: LLMs (10K–100M), KOM2 Omni Router, Best-of-N reranking, image/audio/music generation, semantic memory, and live inspector.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Chat — Deep Local Omni AI Workbench — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/chat/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Left Sidebar: Threads & Workspace -->
+    <aside class="sidebar" id="sidebar" aria-label="Conversations">
+      <div class="sb-header">
+        <a class="brand" href="/chat/">
+          <div class="fox-badge" aria-hidden="true">狐</div>
+          <div>
+            <span class="brand-name">Kitsune Chat</span>
+            <span class="brand-sub">Local Omni Workbench</span>
+          </div>
+        </a>
+        <button class="icon-btn mobile-only" id="btn-close-sidebar" title="Close sidebar" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <div class="sb-actions">
+        <button class="btn-primary full" id="btn-new-chat">
+          <span>＋</span> New conversation
+        </button>
+        <div class="sb-search-wrap">
+          <input id="thread-search" type="search" placeholder="Filter threads…" autocomplete="off" aria-label="Filter threads">
+        </div>
+      </div>
+
+      <div class="sb-section-label">
+        <span>Conversations</span>
+        <span id="thread-count" class="mono-dim">0</span>
+      </div>
+      <div class="thread-list" id="thread-list" role="list"></div>
+
+      <div class="sb-footer">
+        <div class="status-pill" id="engine-status" title="Local neural engine status">
+          <span class="dot" id="engine-dot"></span>
+          <span id="engine-label">Idle · Ready</span>
+        </div>
+        <div class="sb-links">
+          <button class="ghost-btn sm" id="btn-export-md" title="Export thread as Markdown">↓ MD</button>
+          <button class="ghost-btn sm" id="btn-export-json" title="Export thread as JSON">↓ JSON</button>
+          <a class="ghost-btn sm" href="/hub/" title="Kitsune OS Hub">Hub</a>
+          <a class="ghost-btn sm" href="/" title="Main Kitsune">Main</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Stage -->
+    <main class="main-stage">
+      <header class="topbar">
+        <div class="tb-left">
+          <button class="icon-btn" id="btn-toggle-sidebar" title="Toggle conversations" aria-label="Toggle conversations">☰</button>
+          <div class="thread-title-wrap">
+            <h1 id="active-thread-title" contenteditable="true" spellcheck="false" title="Click to rename conversation">New conversation</h1>
+            <div class="tb-badges">
+              <span class="chip accent" id="badge-model">Auto LLM</span>
+              <span class="chip" id="badge-mode">Auto (Omni)</span>
+              <span class="chip subtle" id="badge-branch" hidden>Branch</span>
+            </div>
+          </div>
+        </div>
+        <div class="tb-right">
+          <button class="ghost-btn" id="btn-templates" title="Prompt Templates Library">
+            <span class="btn-ico">⊞</span> <span class="hide-sm">Templates</span>
+          </button>
+          <button class="ghost-btn" id="btn-cmdk" title="Command Palette (Cmd/Ctrl+K)">
+            <span class="btn-ico">⌘K</span>
+          </button>
+          <button class="ghost-btn" id="btn-arena-toggle" title="Toggle side-by-side model comparison arena">
+            <span class="btn-ico">⇄</span> <span class="hide-sm">Arena</span>
+          </button>
+          <button class="ghost-btn" id="btn-warmup" title="Preload KOM2 router & core analyzers">
+            <span class="btn-ico">⚡</span> <span class="hide-sm">Warmup</span>
+          </button>
+          <button class="icon-btn active" id="btn-toggle-inspector" title="Toggle AI Inspector" aria-label="Toggle AI Inspector">▤</button>
+        </div>
+      </header>
+
+      <!-- Single Chat View -->
+      <section class="chat-viewport" id="chat-viewport">
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      </section>
+
+      <!-- Side-by-Side Arena View -->
+      <section class="arena-viewport" id="arena-viewport" hidden>
+        <div class="arena-bar">
+          <div class="arena-picker">
+            <span class="arena-tag a">Model A</span>
+            <select id="arena-model-a" aria-label="Arena Model A"></select>
+          </div>
+          <span class="arena-vs">VS</span>
+          <div class="arena-picker">
+            <span class="arena-tag b">Model B</span>
+            <select id="arena-model-b" aria-label="Arena Model B"></select>
+          </div>
+          <button type="button" class="ghost-btn xs" id="btn-arena-stats" title="View Arena win-rate leaderboard">Leaderboard</button>
+        </div>
+        <div class="arena-leaderboard" id="arena-leaderboard" hidden></div>
+        <div class="arena-grid" id="arena-grid">
+          <div class="arena-empty">
+            Send a prompt below to race two local Kitsune LLMs side by side with live token streaming, tok/s telemetry, and semantic reranker scoring.
+          </div>
+        </div>
+      </section>
+
+      <!-- Composer -->
+      <footer class="composer-wrap">
+        <div class="mode-pills" id="mode-pills" role="tablist" aria-label="Inference mode">
+          <button class="pill active" data-mode="auto">Auto (Omni)</button>
+          <button class="pill" data-mode="chat">Chat</button>
+          <button class="pill" data-mode="rerank">Best-of-N</button>
+          <button class="pill" data-mode="analyze">Deep Analyze</button>
+          <button class="pill" data-mode="plan">Plan</button>
+          <button class="pill" data-mode="image">Image</button>
+          <button class="pill" data-mode="audio">Audio</button>
+          <button class="pill" data-mode="music">Music</button>
+          <button class="pill" data-mode="palette">Palette</button>
+          <button class="pill" data-mode="scene">Full Scene</button>
+          <button class="pill" data-mode="search">Web Search</button>
+        </div>
+
+        <div class="slash-menu" id="slash-menu" hidden role="listbox" aria-label="Slash commands"></div>
+
+        <div class="attach-bar" id="attach-bar" hidden>
+          <canvas id="attach-preview" width="32" height="32"></canvas>
+          <span id="attach-label" class="mono-dim">Image attached (32×32 for Vision)</span>
+          <button type="button" class="ghost-btn xs danger" id="btn-attach-clear">Remove</button>
+        </div>
+
+        <form class="composer" id="composer-form">
+          <input type="file" id="attach-input" accept="image/*,audio/*" hidden>
+          <button type="button" class="attach-btn" id="btn-attach" title="Attach image (Vision) or audio (Timbre/BPM)" aria-label="Attach image or audio">＋</button>
+          <textarea id="prompt-input" rows="1" placeholder="Ask anything, type / for commands, attach an image, or try a compound prompt…" aria-label="Message prompt"></textarea>
+          <div class="composer-right">
+            <span class="preflight-chip" id="preflight-chip" title="Live KOM2 router prediction">…</span>
+            <button type="button" class="btn-stop" id="btn-stop" hidden title="Stop generation">■ Stop</button>
+            <button type="submit" class="btn-send" id="btn-send" title="Send message (Enter)">↑</button>
+          </div>
+        </form>
+        <div class="composer-hint">
+          <span><kbd>Enter</kbd> send · <kbd>Shift+Enter</kbd> newline · <kbd>/</kbd> commands · <kbd>⌘K</kbd> palette · 100% local</span>
+          <span class="row-gap">
+            <span id="composer-counts" class="mono-dim"></span>
+            <span id="stream-stats" class="mono-dim"></span>
+          </span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Right Inspector Drawer -->
+    <aside class="inspector" id="inspector" aria-label="AI Inspector">
+      <div class="insp-header">
+        <div class="insp-tabs" role="tablist">
+          <button class="insp-tab active" data-tab="params">Params</button>
+          <button class="insp-tab" data-tab="signals">Signals</button>
+          <button class="insp-tab" data-tab="memory">Memory</button>
+          <button class="insp-tab" data-tab="models">Models</button>
+        </div>
+        <button class="icon-btn mobile-only" id="btn-close-inspector" title="Close inspector" aria-label="Close inspector">✕</button>
+      </div>
+
+      <div class="insp-body">
+        <!-- TAB: PARAMS -->
+        <div class="insp-pane active" id="pane-params">
+          <div class="ctrl-group">
+            <label for="param-persona">Persona / Voice Preset</label>
+            <select id="param-persona"></select>
+            <textarea id="param-system" class="mini-ta" rows="2" placeholder="Optional custom system note injected with context…"></textarea>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="param-model">Model (All Local Models)</label>
+            <input id="param-model-filter" type="search" placeholder="Filter 112 models (e.g. 10m, image, mood)…" autocomplete="off" style="height:30px;padding:0 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:12px;outline:none;">
+            <select id="param-model"></select>
+            <p class="ctrl-help" id="model-info-text">Adaptive routing chooses 100K / 1M / 5M via difficulty estimation.</p>
+            <button type="button" class="ghost-btn xs full" id="btn-run-model-sample" title="Send a tailored sample prompt using this model">Run sample with selected model</button>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="param-temp">Temperature</label>
+              <span class="mono-val" id="val-temp">0.70</span>
+            </div>
+            <input type="range" id="param-temp" min="0" max="1.5" step="0.05" value="0.70">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="param-topk">Top-K</label>
+              <span class="mono-val" id="val-topk">32</span>
+            </div>
+            <input type="range" id="param-topk" min="1" max="128" step="1" value="32">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="param-topp">Top-P (Nucleus)</label>
+              <span class="mono-val" id="val-topp">0.90</span>
+            </div>
+            <input type="range" id="param-topp" min="0.1" max="1" step="0.05" value="0.90">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="param-rep">Repetition Penalty</label>
+              <span class="mono-val" id="val-rep">1.15</span>
+            </div>
+            <input type="range" id="param-rep" min="1.0" max="1.6" step="0.02" value="1.15">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="param-maxtok">Max New Tokens</label>
+              <span class="mono-val" id="val-maxtok">88</span>
+            </div>
+            <input type="range" id="param-maxtok" min="16" max="128" step="4" value="88">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="param-candidates">Best-of-N Candidates</label>
+              <span class="mono-val" id="val-candidates">3</span>
+            </div>
+            <input type="range" id="param-candidates" min="1" max="4" step="1" value="3">
+          </div>
+
+          <div class="ctrl-divider"></div>
+
+          <label class="toggle-row">
+            <span>Pro Tier (64px Img / 16kHz Audio)</span>
+            <input type="checkbox" id="param-pro">
+          </label>
+          <label class="toggle-row">
+            <span>Cross-Modal Self-Verify</span>
+            <input type="checkbox" id="param-verify" checked>
+          </label>
+          <label class="toggle-row">
+            <span>Live Pre-flight Routing</span>
+            <input type="checkbox" id="param-preflight" checked>
+          </label>
+          <label class="toggle-row">
+            <span>Include Recent Turn Context</span>
+            <input type="checkbox" id="param-context" checked>
+          </label>
+          <label class="toggle-row">
+            <span>Semantic Memory Recall (RAG)</span>
+            <input type="checkbox" id="param-rag" checked>
+          </label>
+
+          <button class="ghost-btn full" id="btn-reset-params">Reset to defaults</button>
+          <div class="ctrl-divider"></div>
+          <div class="row-gap">
+            <button class="ghost-btn full sm" id="btn-backup-export" title="Export all threads, memory & settings">Backup JSON</button>
+            <button class="ghost-btn full sm" id="btn-backup-import" title="Import a Kitsune Chat backup JSON">Restore</button>
+            <input type="file" id="backup-input" accept="application/json" hidden>
+          </div>
+        </div>
+
+        <!-- TAB: SIGNALS -->
+        <div class="insp-pane" id="pane-signals">
+          <div class="sig-card">
+            <div class="sig-head">
+              <h3>KOM2 Omni Router</h3>
+              <button class="ghost-btn xs" id="btn-analyze-now">Analyze last</button>
+            </div>
+            <div id="sig-routes" class="bar-list">
+              <div class="empty-note">Type a prompt or send a message to inspect live neural routing probabilities.</div>
+            </div>
+          </div>
+
+          <div class="sig-card">
+            <h3>Core NLP &amp; Safety</h3>
+            <div id="sig-core" class="chip-grid">
+              <span class="empty-note">Waiting for analysis…</span>
+            </div>
+          </div>
+
+          <div class="sig-card">
+            <h3>Intelligence &amp; Narrative</h3>
+            <div id="sig-intel" class="kv-list">
+              <span class="empty-note">Run Deep Analyze or click "Analyze last".</span>
+            </div>
+          </div>
+
+          <div class="sig-card">
+            <h3>Agent Budget &amp; Weights</h3>
+            <div id="sig-budget" class="bar-list">
+              <span class="empty-note">No planner weights yet.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: MEMORY -->
+        <div class="insp-pane" id="pane-memory">
+          <div class="ctrl-group">
+            <label for="memory-query">Semantic Memory Search</label>
+            <div class="row-gap">
+              <input id="memory-query" type="search" placeholder="Search by meaning (kitsune-embed)…" autocomplete="off">
+              <button class="ghost-btn sm" id="btn-memory-search">Go</button>
+            </div>
+          </div>
+          <div class="sig-card">
+            <div class="sig-head">
+              <h3>Entries <span id="memory-count" class="mono-dim">(0)</span></h3>
+              <button class="ghost-btn xs danger" id="btn-clear-memory">Clear</button>
+            </div>
+            <div id="memory-list" class="memory-list">
+              <div class="empty-note">Conversations are embedded locally with kitsune-embed (64-dim cosine similarity).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: MODELS -->
+        <div class="insp-pane" id="pane-models">
+          <div class="sig-card">
+            <div class="sig-head">
+              <h3>Omni Registry</h3>
+              <span id="omni-version" class="mono-dim">kitsune-omni</span>
+            </div>
+            <div class="stat-row">
+              <div><strong id="stat-total-models">0</strong><span>Registered</span></div>
+              <div><strong id="stat-router-state">—</strong><span>Router</span></div>
+              <div><strong id="stat-mem-entries">0</strong><span>Memories</span></div>
+            </div>
+          </div>
+
+          <div class="row-gap">
+            <button class="btn-primary full sm" id="btn-models-warmup">Warmup Core</button>
+            <button class="ghost-btn full sm" id="btn-run-selftest">Run Self-Test</button>
+          </div>
+
+          <div class="sig-card" id="selftest-card" hidden>
+            <div class="sig-head">
+              <h3>Self-Test Results</h3>
+              <span id="selftest-summary" class="mono-dim"></span>
+            </div>
+            <div id="selftest-list" class="kv-list"></div>
+          </div>
+
+          <div class="sig-card">
+            <h3>Model Families</h3>
+            <div id="model-families" class="family-list"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Prompt Templates Modal -->
+  <div class="cmdk-backdrop" id="tpl-backdrop" hidden>
+    <div class="cmdk-modal tpl-modal" role="dialog" aria-modal="true" aria-label="Prompt templates">
+      <div class="tpl-head">
+        <strong>Prompt Library</strong>
+        <button type="button" class="ghost-btn xs" id="btn-tpl-close">Close</button>
+      </div>
+      <div class="tpl-grid" id="tpl-grid"></div>
+      <form class="tpl-add" id="tpl-add-form">
+        <input id="tpl-new-title" type="text" placeholder="Custom template title…" required>
+        <input id="tpl-new-mode" type="text" placeholder="mode (e.g. chat, plan, image)" value="auto">
+        <textarea id="tpl-new-body" rows="2" placeholder="Template prompt text…" required></textarea>
+        <button type="submit" class="btn-primary sm">Save Template</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drop Overlay -->
+  <div class="drop-overlay" id="drop-overlay" hidden>
+    <div class="drop-card">Drop an image (Vision) or audio file (Timbre &amp; BPM)</div>
+  </div>
+
+  <!-- Command Palette (Cmd/Ctrl+K) -->
+  <div class="cmdk-backdrop" id="cmdk-backdrop" hidden>
+    <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input id="cmdk-input" type="search" placeholder="Jump to thread, switch model, change mode, run action…" autocomplete="off">
+      <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/chat/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="chat" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

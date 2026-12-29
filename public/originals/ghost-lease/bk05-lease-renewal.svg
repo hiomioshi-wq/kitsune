@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg-bk05-lease-renewal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081414"/>
+      <stop offset="0.55" stop-color="#133636"/>
+      <stop offset="1" stop-color="#050c0c"/>
+    </linearGradient>
+    <radialGradient id="gl-bk05-lease-renewal" cx="0.5" cy="0.6" r="0.45">
+      <stop offset="0" stop-color="#48cae4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#48cae4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg-bk05-lease-renewal)"/>
+  <circle cx="300" cy="550" r="240" fill="url(#gl-bk05-lease-renewal)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#48cae4" stroke-width="2" opacity="0.4"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#ffe599" stroke-width="1" opacity="0.34"/>
+  <rect x="180" y="76" width="240" height="32" rx="16" fill="#48cae4" fill-opacity="0.2" stroke="#48cae4" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffe599" letter-spacing="3">COZY · SUPERNATURAL</text>
+  <text x="300" y="152" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffe599" letter-spacing="5">BOOK 5</text>
+  <text x="300" y="242" text-anchor="middle" font-size="52" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#f1fbfa" letter-spacing="2"><tspan x="300" dy="0">LEASE</tspan><tspan x="300" dy="58">RENEWAL</tspan></text>
+  <line x1="150" y1="362" x2="450" y2="362" stroke="#ffe599" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="392" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#48cae4" letter-spacing="3">SIGN ON THE COLD LINE</text>
+  <rect x="215" y="455" width="170" height="205" rx="85" fill="#48cae4" fill-opacity="0.16" stroke="#48cae4" stroke-width="3.5"/>
+      <circle cx="268" cy="532" r="14" fill="#ffe599"/>
+      <circle cx="332" cy="532" r="14" fill="#ffe599"/>
+      <path d="M215 628 Q242 668 270 628 T328 628 T385 628" fill="none" stroke="#ffe599" stroke-width="3"/>
+  <text x="300" y="768" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#f1fbfa" letter-spacing="3">GHOST LEASE</text>
+  <text x="300" y="810" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ffe599" letter-spacing="4">KITSUNE ORIGINALS</text>
+</svg>

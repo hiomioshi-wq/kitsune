@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Whisker &amp; Matcha · Ch. 4 · Page 3</title>
+    <rect width="1000" height="1500" fill="#fdf7ef"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-726083"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp2-726083-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3d35"/><stop offset="1" stop-color="#587867"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-726083)">
+      <rect width="912" height="730" fill="url(#cp2-726083-g)"/>
+      <ellipse cx="575.7" cy="540.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.68" transform="rotate(308 575.7 540.6)"/><ellipse cx="186.0" cy="563.1" rx="9" ry="4.5" fill="#f7d486" opacity="0.73" transform="rotate(2 186.0 563.1)"/><ellipse cx="837.2" cy="698.1" rx="9" ry="4.5" fill="#f7d486" opacity="0.50" transform="rotate(100 837.2 698.1)"/><ellipse cx="868.2" cy="350.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.55" transform="rotate(46 868.2 350.4)"/><ellipse cx="344.4" cy="729.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.43" transform="rotate(110 344.4 729.6)"/><ellipse cx="32.7" cy="724.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.51" transform="rotate(347 32.7 724.4)"/><ellipse cx="457.8" cy="572.9" rx="9" ry="4.5" fill="#f7d486" opacity="0.79" transform="rotate(45 457.8 572.9)"/><ellipse cx="886.3" cy="19.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.71" transform="rotate(161 886.3 19.6)"/><ellipse cx="130.3" cy="458.5" rx="9" ry="4.5" fill="#f7d486" opacity="0.41" transform="rotate(174 130.3 458.5)"/><ellipse cx="385.3" cy="308.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.53" transform="rotate(331 385.3 308.6)"/><ellipse cx="34.5" cy="55.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.82" transform="rotate(166 34.5 55.6)"/><ellipse cx="801.2" cy="1.1" rx="9" ry="4.5" fill="#f7d486" opacity="0.63" transform="rotate(120 801.2 1.1)"/><ellipse cx="134.7" cy="218.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.53" transform="rotate(216 134.7 218.7)"/><ellipse cx="138.9" cy="722.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.57" transform="rotate(274 138.9 722.7)"/><ellipse cx="736.2" cy="34.5" rx="9" ry="4.5" fill="#f7d486" opacity="0.63" transform="rotate(111 736.2 34.5)"/><ellipse cx="625.0" cy="5.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.43" transform="rotate(79 625.0 5.6)"/>
+      
+        <g transform="translate(456 467.2)">
+          <ellipse cx="0" cy="40" rx="180" ry="30" fill="#1b2620" opacity=".25"/>
+          <rect x="-78" y="-36" width="110" height="80" rx="14" fill="#fdf7ef" stroke="#1b2620" stroke-width="5"/>
+          <path d="M 32 -16 a 22 22 0 1 1 0 40" fill="none" stroke="#fdf7ef" stroke-width="10"/>
+          <path d="M 32 -16 a 22 22 0 1 1 0 40" fill="none" stroke="#1b2620" stroke-width="3"/>
+          <path d="M -42 -58 Q -58 -86 -36 -110" fill="none" stroke="#fdf7ef" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+          <path d="M -10 -58 Q 6 -86 -12 -114" fill="none" stroke="#fdf7ef" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+          <g transform="translate(105 -20)">
+            <ellipse cx="0" cy="18" rx="46" ry="52" fill="#d97a66" stroke="#1b2620" stroke-width="4"/>
+            <circle cx="0" cy="-42" r="34" fill="#d97a66" stroke="#1b2620" stroke-width="4"/>
+            <path d="M -26 -62 L -36 -94 L -6 -72 Z M 26 -62 L 36 -94 L 6 -72 Z" fill="#d97a66" stroke="#1b2620" stroke-width="4"/>
+            <circle cx="-12" cy="-44" r="4" fill="#1b2620"/><circle cx="12" cy="-44" r="4" fill="#1b2620"/>
+          </g>
+        </g>
+      <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fdf7ef" stroke="#1b2620" stroke-width="4"/>
+    <text x="46" y="595" fill="#d97a66" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KEEPER</text>
+    <text x="46" y="629" fill="#1b2620" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every chapter of &quot;Matcha &amp; Midnight&quot; finds the right</text><text x="46" y="661" fill="#1b2620" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">reader sooner or later.</text>
+  </g>
+    </g>
+    <rect width="912" height="730" rx="6" fill="none" stroke="#1b2620" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 798)">
+    <defs>
+      <clipPath id="cp2-726084"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp2-726084-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3d35"/><stop offset="1" stop-color="#587867"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-726084)">
+      <rect width="912" height="626" fill="url(#cp2-726084-g)"/>
+      <circle cx="576.1" cy="338.2" r="1.8" fill="#fdf7ef" opacity="0.61"/><circle cx="793.8" cy="211.2" r="1.6" fill="#fdf7ef" opacity="0.61"/><circle cx="389.2" cy="5.6" r="2.2" fill="#fdf7ef" opacity="0.74"/><circle cx="847.1" cy="175.7" r="1.4" fill="#fdf7ef" opacity="0.69"/><circle cx="484.1" cy="6.0" r="1.9" fill="#fdf7ef" opacity="0.77"/><circle cx="662.9" cy="225.9" r="2.0" fill="#fdf7ef" opacity="0.42"/><circle cx="564.9" cy="92.2" r="2.2" fill="#fdf7ef" opacity="0.59"/><circle cx="712.9" cy="262.1" r="0.7" fill="#fdf7ef" opacity="0.72"/><circle cx="96.9" cy="95.4" r="2.5" fill="#fdf7ef" opacity="0.77"/><circle cx="254.5" cy="99.6" r="2.4" fill="#fdf7ef" opacity="0.49"/><circle cx="702.6" cy="393.0" r="0.6" fill="#fdf7ef" opacity="0.52"/><circle cx="439.9" cy="0.2" r="2.2" fill="#fdf7ef" opacity="0.39"/><circle cx="406.4" cy="266.0" r="2.3" fill="#fdf7ef" opacity="0.33"/><circle cx="184.9" cy="314.0" r="1.8" fill="#fdf7ef" opacity="0.68"/><circle cx="704.5" cy="248.9" r="1.9" fill="#fdf7ef" opacity="0.34"/><circle cx="303.1" cy="230.5" r="1.1" fill="#fdf7ef" opacity="0.37"/><circle cx="11.4" cy="334.8" r="1.3" fill="#fdf7ef" opacity="0.54"/><circle cx="401.5" cy="116.2" r="1.6" fill="#fdf7ef" opacity="0.41"/><circle cx="844.2" cy="137.8" r="1.3" fill="#fdf7ef" opacity="0.55"/><circle cx="392.7" cy="113.5" r="0.8" fill="#fdf7ef" opacity="0.41"/><circle cx="646.8" cy="200.7" r="1.7" fill="#fdf7ef" opacity="0.76"/><circle cx="240.0" cy="290.6" r="2.4" fill="#fdf7ef" opacity="0.50"/><circle cx="911.9" cy="377.4" r="1.4" fill="#fdf7ef" opacity="0.79"/><circle cx="671.8" cy="309.1" r="1.5" fill="#fdf7ef" opacity="0.64"/><circle cx="856.1" cy="174.2" r="0.8" fill="#fdf7ef" opacity="0.43"/><circle cx="305.1" cy="234.6" r="2.8" fill="#fdf7ef" opacity="0.59"/><circle cx="271.0" cy="235.0" r="2.5" fill="#fdf7ef" opacity="0.61"/><circle cx="121.2" cy="51.9" r="0.9" fill="#fdf7ef" opacity="0.66"/><circle cx="608.8" cy="88.1" r="0.6" fill="#fdf7ef" opacity="0.33"/><circle cx="703.6" cy="323.3" r="1.0" fill="#fdf7ef" opacity="0.40"/><circle cx="651.3" cy="293.0" r="1.7" fill="#fdf7ef" opacity="0.71"/><circle cx="444.1" cy="330.0" r="2.2" fill="#fdf7ef" opacity="0.78"/><circle cx="445.3" cy="34.5" r="0.8" fill="#fdf7ef" opacity="0.57"/><circle cx="189.7" cy="206.0" r="2.5" fill="#fdf7ef" opacity="0.47"/>
+      
+        <g transform="translate(456 400.64)">
+          <ellipse cx="0" cy="40" rx="180" ry="30" fill="#1b2620" opacity=".25"/>
+          <rect x="-78" y="-36" width="110" height="80" rx="14" fill="#fdf7ef" stroke="#1b2620" stroke-width="5"/>
+          <path d="M 32 -16 a 22 22 0 1 1 0 40" fill="none" stroke="#fdf7ef" stroke-width="10"/>
+          <path d="M 32 -16 a 22 22 0 1 1 0 40" fill="none" stroke="#1b2620" stroke-width="3"/>
+          <path d="M -42 -58 Q -58 -86 -36 -110" fill="none" stroke="#fdf7ef" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+          <path d="M -10 -58 Q 6 -86 -12 -114" fill="none" stroke="#fdf7ef" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+          <g transform="translate(105 -20)">
+            <ellipse cx="0" cy="18" rx="46" ry="52" fill="#d97a66" stroke="#1b2620" stroke-width="4"/>
+            <circle cx="0" cy="-42" r="34" fill="#d97a66" stroke="#1b2620" stroke-width="4"/>
+            <path d="M -26 -62 L -36 -94 L -6 -72 Z M 26 -62 L 36 -94 L 6 -72 Z" fill="#d97a66" stroke="#1b2620" stroke-width="4"/>
+            <circle cx="-12" cy="-44" r="4" fill="#1b2620"/><circle cx="12" cy="-44" r="4" fill="#1b2620"/>
+          </g>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fdf7ef" stroke="#1b2620" stroke-width="4"/>
+    <text x="46" y="52" fill="#d97a66" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">MOMO</text>
+    <text x="46" y="86" fill="#1b2620" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then let's see where the path leads tonight.</text>
+  </g>
+    </g>
+    <rect width="912" height="626" rx="6" fill="none" stroke="#1b2620" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#1b2620" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Whisker &amp; Matcha · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1b2620" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

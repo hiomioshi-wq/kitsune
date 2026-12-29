@@ -167,7 +167,7 @@ export function celebrate(s) {
       <h2 id="den-lu-h">${s.level === 9 ? "Nine tails. You're a legend." : `Your fox grew a ${["", "", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"][s.level]} tail`}</h2>
       <p class="den-lu-rank">${esc(s.rank[0])} · ${esc(s.rank[1])}</p>
       ${fur ? `<p class="den-lu-unlock"><span class="den-swatch" style="background:${fur[2].startsWith("url") ? "linear-gradient(135deg,#7b5cff,#2ec4b6,#f06fb0)" : fur[2]}"></span> New coat unlocked: <strong>${esc(fur[1])}</strong></p>` : ""}
-      <div class="den-lu-actions"><a class="btn btn-accent" href="#den" data-lu-close>${icon("star")} Visit your den</a><button class="btn" type="button" data-lu-close>Keep reading</button></div>
+      <div class="den-lu-actions"><a class="btn btn-accent" href="#world" data-lu-close>${icon("star")} Visit Kitsune World</a><button class="btn" type="button" data-lu-close>Keep reading</button></div>
     </div>`;
   document.body.appendChild(el);
   const close = () => { el.classList.add("closing"); setTimeout(() => el.remove(), 260); removeEventListener("keydown", onKey, true); };

@@ -1,4 +1,4 @@
-// Instant Theme & Appearance Switcher: base mode, accent colors, 35+ curated presets, and custom themes.
+// Instant Theme & Appearance Switcher: base mode, accent colors, 100+ curated presets, and custom themes.
 import { $, $$, esc, icon, modal, ls } from "./util.js";
 import { settings, saveSettings, ACCENTS } from "./store.js";
 import { PRESETS, getCustomThemes } from "./themes.js";
@@ -17,11 +17,12 @@ function swatchBtn(choice, t, active) {
 
 export function openThemePicker(onSync) {
   let modeFilter = "all";
+  let query = "";
   const m = modal({
     title: "Theme & appearance",
     wide: true,
     body: `<div class="tp-wrap" id="tp-wrap"></div>`,
-    actions: `<a class="btn" href="#studio" data-tp-studio>${icon("sliders")}Open Theme Studio</a><button class="btn btn-accent" type="button" data-close>Done</button>`,
+    actions: `<a class="btn" href="#settings/look" data-tp-studio>${icon("sliders")}Open Theme Studio</a><button class="btn btn-accent" type="button" data-close>Done</button>`,
   });
   const wrap = $("#tp-wrap", m.root);
   const custom = getCustomThemes();
@@ -37,14 +38,30 @@ export function openThemePicker(onSync) {
     draw();
   };
 
-  const draw = () => {
+  const draw = (keepFocus) => {
     const cur = settings.theme || "system";
     const curAcc = settings.accent || "amber";
     const isDarkNow = document.documentElement.dataset.theme === "dark" ||
       (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
 
-    const presetEntries = Object.entries(PRESETS).filter(([, t]) => modeFilter === "all" || t.mode === modeFilter);
-    const customEntries = Object.entries(custom).filter(([, t]) => modeFilter === "all" || t.mode === modeFilter);
+    const q = query.trim().toLowerCase();
+    const match = ([id, t]) => (modeFilter === "all" || t.mode === modeFilter) &&
+      (!q || t.name.toLowerCase().includes(q) || id.toLowerCase().includes(q) || t.mode.includes(q));
+    const presetEntries = Object.entries(PRESETS).filter(match);
+    const customEntries = Object.entries(custom).filter(match);
+
+    if (keepFocus) {
+      const countEl = wrap.querySelector("[data-tp-count]");
+      const gridEl = wrap.querySelector("[data-tp-grid]");
+      if (countEl) countEl.textContent = `Curated themes (${presetEntries.length + customEntries.length})`;
+      if (gridEl) {
+        gridEl.innerHTML =
+          customEntries.map(([id, t]) => swatchBtn(`custom:${id}`, t, cur === `custom:${id}`)).join("") +
+          presetEntries.map(([id, t]) => swatchBtn(`preset:${id}`, t, cur === `preset:${id}`)).join("") ||
+          `<p class="tp-empty">No themes match "${esc(query.trim())}".</p>`;
+      }
+      return;
+    }
 
     wrap.innerHTML = `
       <div class="tp-top">
@@ -68,22 +85,30 @@ export function openThemePicker(onSync) {
       </div>
 
       <div class="tp-head">
-        <span class="eyebrow">Curated themes (${presetEntries.length + customEntries.length})</span>
-        <div class="seg" role="group" aria-label="Filter themes by mode">
-          <button type="button" data-tp-filter="all" aria-pressed="${modeFilter === "all"}">All</button>
-          <button type="button" data-tp-filter="light" aria-pressed="${modeFilter === "light"}">Light</button>
-          <button type="button" data-tp-filter="dark" aria-pressed="${modeFilter === "dark"}">Dark</button>
+        <span class="eyebrow" data-tp-count>Curated themes (${presetEntries.length + customEntries.length})</span>
+        <div class="tp-tools">
+          <input class="field tp-search" type="search" data-tp-search value="${esc(query)}" placeholder="Search themes…" aria-label="Search themes">
+          <div class="seg" role="group" aria-label="Filter themes by mode">
+            <button type="button" data-tp-filter="all" aria-pressed="${modeFilter === "all"}">All</button>
+            <button type="button" data-tp-filter="light" aria-pressed="${modeFilter === "light"}">Light</button>
+            <button type="button" data-tp-filter="dark" aria-pressed="${modeFilter === "dark"}">Dark</button>
+          </div>
         </div>
       </div>
 
-      <div class="tp-grid">
+      <div class="tp-grid" data-tp-grid>
         ${customEntries.map(([id, t]) => swatchBtn(`custom:${id}`, t, cur === `custom:${id}`)).join("")}
         ${presetEntries.map(([id, t]) => swatchBtn(`preset:${id}`, t, cur === `preset:${id}`)).join("")}
+        ${!(customEntries.length + presetEntries.length) ? `<p class="tp-empty">No themes match "${esc(query.trim())}".</p>` : ""}
       </div>
     `;
   };
 
   draw();
+  wrap.addEventListener("input", (e) => {
+    const s = e.target.closest("[data-tp-search]");
+    if (s) { query = s.value; draw(true); }
+  });
   wrap.addEventListener("click", (e) => {
     const fBtn = e.target.closest("[data-tp-filter]");
     if (fBtn) { modeFilter = fBtn.dataset.tpFilter; return draw(); }

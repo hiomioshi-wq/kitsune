@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Paper Wing Festival · Ch. 2: Launch Hill (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="865.7" cy="1487.1" rx="9" ry="4.5" fill="#fff6fa" opacity="0.50" transform="rotate(53 865.7 1487.1)"/><ellipse cx="844.2" cy="585.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.50" transform="rotate(27 844.2 585.8)"/><ellipse cx="269.7" cy="600.4" rx="9" ry="4.5" fill="#fff6fa" opacity="0.77" transform="rotate(279 269.7 600.4)"/><ellipse cx="468.9" cy="327.1" rx="9" ry="4.5" fill="#fff6fa" opacity="0.82" transform="rotate(268 468.9 327.1)"/><ellipse cx="373.5" cy="130.1" rx="9" ry="4.5" fill="#fff6fa" opacity="0.52" transform="rotate(138 373.5 130.1)"/><ellipse cx="902.4" cy="529.2" rx="9" ry="4.5" fill="#fff6fa" opacity="0.74" transform="rotate(350 902.4 529.2)"/><ellipse cx="196.2" cy="162.1" rx="9" ry="4.5" fill="#fff6fa" opacity="0.73" transform="rotate(259 196.2 162.1)"/><ellipse cx="219.2" cy="175.3" rx="9" ry="4.5" fill="#fff6fa" opacity="0.58" transform="rotate(20 219.2 175.3)"/><ellipse cx="496.8" cy="1474.5" rx="9" ry="4.5" fill="#fff6fa" opacity="0.65" transform="rotate(179 496.8 1474.5)"/><ellipse cx="0.1" cy="1138.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.60" transform="rotate(290 0.1 1138.7)"/><ellipse cx="447.9" cy="676.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.65" transform="rotate(94 447.9 676.7)"/><ellipse cx="537.4" cy="182.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.81" transform="rotate(79 537.4 182.6)"/><ellipse cx="872.3" cy="818.0" rx="9" ry="4.5" fill="#fff6fa" opacity="0.56" transform="rotate(126 872.3 818.0)"/><ellipse cx="602.5" cy="927.5" rx="9" ry="4.5" fill="#fff6fa" opacity="0.67" transform="rotate(67 602.5 927.5)"/><ellipse cx="41.3" cy="1464.9" rx="9" ry="4.5" fill="#fff6fa" opacity="0.54" transform="rotate(316 41.3 1464.9)"/><ellipse cx="775.9" cy="787.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.51" transform="rotate(101 775.9 787.8)"/>
+    <path d="M 280 1275 Q 380 930 500 720" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(500 660) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fff6fa" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="318" rx="16" fill="#1c1629" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Paper Wing</text><text x="500" y="294" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Festival</text>
+    <text x="500" y="374" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 2: Launch Hill</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 2 · CC BY 4.0</text>
+  </svg>

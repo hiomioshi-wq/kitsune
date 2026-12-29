@@ -12,7 +12,7 @@ import {
   detectStaleFeeds,
   planAgentGoal,
   diffSnippet,
-} from "../public/js/alerts-core.js";
+} from "../public/js/alerts.js";
 
 // 1. matchToken: keywords & /regex/
 assert.equal(matchToken("New Chapter 120 released!", ["release", "chapter"]), "release");

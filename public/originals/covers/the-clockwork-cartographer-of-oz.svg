@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="ozbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06231a"/>
+      <stop offset="0.52" stop-color="#0e4a36"/>
+      <stop offset="1" stop-color="#041510"/>
+    </linearGradient>
+    <radialGradient id="ozglow" cx="0.5" cy="0.58" r="0.46">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#ozbg)"/>
+  <circle cx="300" cy="535" r="245" fill="url(#ozglow)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#e9c46a" stroke-width="2" opacity="0.55"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#52b788" stroke-width="1.2" opacity="0.45"/>
+
+  <text x="300" y="102" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#e9c46a" letter-spacing="7">A KITSUNE ORIGINAL</text>
+  <text x="300" y="170" text-anchor="middle" font-size="38" font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="#fefae0" letter-spacing="2">THE CLOCKWORK</text>
+  <text x="300" y="220" text-anchor="middle" font-size="40" font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="#ffd166" letter-spacing="2">CARTOGRAPHER</text>
+  <text x="300" y="274" text-anchor="middle" font-size="34" font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="#fefae0" letter-spacing="8">OF OZ</text>
+  <line x1="165" y1="304" x2="435" y2="304" stroke="#e9c46a" stroke-width="1.5" opacity="0.6"/>
+  <text x="300" y="336" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#95d5b2" letter-spacing="4">A FULL-LENGTH NOVEL</text>
+
+  <!-- Gilded Compass Rose & Folding Map Gear Motif -->
+  <circle cx="300" cy="540" r="152" fill="none" stroke="#e9c46a" stroke-width="2" opacity="0.5"/>
+  <circle cx="300" cy="540" r="126" fill="none" stroke="#52b788" stroke-width="2" stroke-dasharray="10 8" opacity="0.7"/>
+  <circle cx="300" cy="540" r="96" fill="none" stroke="#ffd166" stroke-width="3" opacity="0.88"/>
+  <path d="M180 515 Q245 480 300 520 T420 500" fill="none" stroke="#95d5b2" stroke-width="1.8" opacity="0.55"/>
+  <path d="M185 570 Q255 605 315 565 T420 585" fill="none" stroke="#95d5b2" stroke-width="1.8" opacity="0.55"/>
+  <!-- Cardinal Compass Star -->
+  <polygon points="300,378 318,522 300,540 282,522" fill="#ffd166"/>
+  <polygon points="300,702 318,558 300,540 282,558" fill="#e9c46a" opacity="0.82"/>
+  <polygon points="462,540 318,522 300,540 318,558" fill="#e9c46a" opacity="0.88"/>
+  <polygon points="138,540 282,522 300,540 282,558" fill="#95d5b2" opacity="0.85"/>
+  <!-- Diagonal Points -->
+  <polygon points="392,448 314,526 300,540 322,540" fill="#52b788" opacity="0.85"/>
+  <polygon points="208,448 286,526 300,540 278,540" fill="#ffd166" opacity="0.75"/>
+  <polygon points="392,632 314,554 300,540 322,540" fill="#ffd166" opacity="0.75"/>
+  <polygon points="208,632 286,554 300,540 278,540" fill="#52b788" opacity="0.85"/>
+  <circle cx="300" cy="540" r="24" fill="#06231a" stroke="#ffd166" stroke-width="3.5"/>
+  <circle cx="300" cy="540" r="9" fill="#52b788"/>
+
+  <!-- Cardinal Letters -->
+  <text x="300" y="366" text-anchor="middle" font-size="16" font-family="Georgia,serif" font-weight="700" fill="#ffd166">N</text>
+  <text x="300" y="728" text-anchor="middle" font-size="16" font-family="Georgia,serif" font-weight="700" fill="#e9c46a">S</text>
+  <text x="480" y="546" text-anchor="middle" font-size="16" font-family="Georgia,serif" font-weight="700" fill="#e9c46a">E</text>
+  <text x="120" y="546" text-anchor="middle" font-size="16" font-family="Georgia,serif" font-weight="700" fill="#95d5b2">W</text>
+
+  <text x="300" y="782" text-anchor="middle" font-size="16" font-family="Georgia,serif" font-style="italic" fill="#d8f3dc">When the roads refuse to stay flat,</text>
+  <text x="300" y="806" text-anchor="middle" font-size="16" font-family="Georgia,serif" font-style="italic" fill="#d8f3dc">even the Emerald City must find its way home.</text>
+  <text x="300" y="838" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#e9c46a" letter-spacing="4">KITSUNE ORIGINALS</text>
+</svg>

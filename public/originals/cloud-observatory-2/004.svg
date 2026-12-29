@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cloud Observatory · Ch. 2 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f4f7fb"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-131596"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-131596-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#102136"/>
+          <stop offset="1" stop-color="#24476e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-131596)">
+        <rect width="912" height="620" fill="url(#cp-131596-g)"/>
+        <circle cx="215.6" cy="214.1" r="2.1" fill="#f4f7fb" opacity="0.73"/><circle cx="618.1" cy="153.6" r="0.8" fill="#f4f7fb" opacity="0.64"/><circle cx="350.6" cy="231.2" r="1.2" fill="#f4f7fb" opacity="0.40"/><circle cx="588.5" cy="111.6" r="2.5" fill="#f4f7fb" opacity="0.68"/><circle cx="172.8" cy="246.6" r="2.5" fill="#f4f7fb" opacity="0.49"/><circle cx="736.6" cy="227.8" r="1.4" fill="#f4f7fb" opacity="0.76"/><circle cx="75.6" cy="337.4" r="0.6" fill="#f4f7fb" opacity="0.60"/><circle cx="795.8" cy="382.7" r="2.0" fill="#f4f7fb" opacity="0.52"/><circle cx="394.1" cy="79.8" r="2.4" fill="#f4f7fb" opacity="0.64"/><circle cx="292.2" cy="108.8" r="2.8" fill="#f4f7fb" opacity="0.61"/><circle cx="437.0" cy="246.7" r="2.1" fill="#f4f7fb" opacity="0.27"/><circle cx="113.6" cy="351.4" r="1.3" fill="#f4f7fb" opacity="0.63"/><circle cx="313.3" cy="399.9" r="2.2" fill="#f4f7fb" opacity="0.71"/><circle cx="487.9" cy="317.8" r="2.3" fill="#f4f7fb" opacity="0.64"/><circle cx="78.2" cy="33.9" r="1.7" fill="#f4f7fb" opacity="0.66"/><circle cx="842.3" cy="296.0" r="1.8" fill="#f4f7fb" opacity="0.66"/><circle cx="761.6" cy="46.9" r="2.1" fill="#f4f7fb" opacity="0.68"/><circle cx="631.9" cy="367.5" r="1.4" fill="#f4f7fb" opacity="0.75"/><circle cx="892.5" cy="106.4" r="2.6" fill="#f4f7fb" opacity="0.53"/><circle cx="224.5" cy="254.3" r="2.1" fill="#f4f7fb" opacity="0.36"/><circle cx="376.7" cy="372.0" r="1.5" fill="#f4f7fb" opacity="0.60"/><circle cx="19.4" cy="298.4" r="0.8" fill="#f4f7fb" opacity="0.44"/><circle cx="783.9" cy="322.3" r="0.9" fill="#f4f7fb" opacity="0.70"/><circle cx="534.1" cy="351.3" r="1.8" fill="#f4f7fb" opacity="0.30"/><circle cx="219.4" cy="326.2" r="1.8" fill="#f4f7fb" opacity="0.73"/><circle cx="725.1" cy="200.0" r="1.0" fill="#f4f7fb" opacity="0.68"/><circle cx="108.6" cy="318.5" r="2.3" fill="#f4f7fb" opacity="0.38"/><circle cx="12.9" cy="320.1" r="1.9" fill="#f4f7fb" opacity="0.38"/><circle cx="183.1" cy="11.5" r="1.7" fill="#f4f7fb" opacity="0.67"/><circle cx="364.4" cy="135.5" r="2.1" fill="#f4f7fb" opacity="0.75"/><circle cx="819.4" cy="240.5" r="1.3" fill="#f4f7fb" opacity="0.68"/><circle cx="224.0" cy="232.8" r="2.6" fill="#f4f7fb" opacity="0.53"/><circle cx="874.6" cy="202.8" r="2.3" fill="#f4f7fb" opacity="0.57"/><circle cx="358.2" cy="66.4" r="2.1" fill="#f4f7fb" opacity="0.63"/><circle cx="139.2" cy="264.2" r="2.3" fill="#f4f7fb" opacity="0.31"/><circle cx="636.7" cy="21.9" r="1.7" fill="#f4f7fb" opacity="0.40"/>
+        
+        <circle cx="693.12" cy="136.4" r="54" fill="#f4f7fb" opacity=".9"/>
+        <circle cx="665.76" cy="117.8" r="12" fill="#24476e" opacity=".25"/>
+        <g transform="translate(456 446.4)">
+          <path d="M -130 0 L -110 -140 A 110 110 0 0 1 110 -140 L 130 0 Z" fill="#f4f7fb" stroke="#0e1928" stroke-width="5"/>
+          <path d="M -28 -248 L 36 -236 L 68 -134 L -12 -140 Z" fill="#0e1928"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#0e1928" stroke-width="22" stroke-linecap="round"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#9ce5ff" stroke-width="6" stroke-linecap="round"/>
+          <rect x="-32" y="-82" width="64" height="82" rx="32" fill="#9ce5ff" opacity=".85" stroke="#0e1928" stroke-width="4"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#f4f7fb" stroke="#0e1928" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">For a long moment, the whole room held its breath</text><text x="46" y="529" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">around them.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e1928" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-131597"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-131597-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#102136"/>
+          <stop offset="1" stop-color="#24476e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-131597)">
+        <rect width="912" height="736" fill="url(#cp-131597-g)"/>
+        <ellipse cx="216.0" cy="457.8" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.81" transform="rotate(135 216.0 457.8)"/><ellipse cx="313.9" cy="94.8" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.68" transform="rotate(189 313.9 94.8)"/><ellipse cx="814.6" cy="464.6" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.83" transform="rotate(263 814.6 464.6)"/><ellipse cx="567.4" cy="168.4" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.51" transform="rotate(41 567.4 168.4)"/><ellipse cx="312.5" cy="461.5" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.55" transform="rotate(61 312.5 461.5)"/><ellipse cx="454.9" cy="94.4" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.85" transform="rotate(4 454.9 94.4)"/><ellipse cx="182.7" cy="205.4" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.58" transform="rotate(223 182.7 205.4)"/><ellipse cx="622.4" cy="417.3" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.69" transform="rotate(85 622.4 417.3)"/><ellipse cx="360.6" cy="592.1" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.68" transform="rotate(77 360.6 592.1)"/><ellipse cx="161.4" cy="67.7" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.76" transform="rotate(316 161.4 67.7)"/><ellipse cx="193.1" cy="369.3" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.67" transform="rotate(90 193.1 369.3)"/><ellipse cx="664.4" cy="641.1" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.59" transform="rotate(254 664.4 641.1)"/><ellipse cx="584.9" cy="255.0" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.71" transform="rotate(326 584.9 255.0)"/><ellipse cx="533.9" cy="419.7" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.46" transform="rotate(198 533.9 419.7)"/><ellipse cx="46.5" cy="477.5" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.58" transform="rotate(293 46.5 477.5)"/><ellipse cx="520.3" cy="215.8" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.80" transform="rotate(189 520.3 215.8)"/><ellipse cx="145.7" cy="570.1" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.41" transform="rotate(152 145.7 570.1)"/><ellipse cx="425.3" cy="429.0" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.59" transform="rotate(20 425.3 429.0)"/>
+        
+        <circle cx="693.12" cy="161.92" r="54" fill="#f4f7fb" opacity=".9"/>
+        <circle cx="665.76" cy="139.84" r="12" fill="#24476e" opacity=".25"/>
+        <g transform="translate(456 529.92)">
+          <path d="M -130 0 L -110 -140 A 110 110 0 0 1 110 -140 L 130 0 Z" fill="#f4f7fb" stroke="#0e1928" stroke-width="5"/>
+          <path d="M -28 -248 L 36 -236 L 68 -134 L -12 -140 Z" fill="#0e1928"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#0e1928" stroke-width="22" stroke-linecap="round"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#9ce5ff" stroke-width="6" stroke-linecap="round"/>
+          <rect x="-32" y="-82" width="64" height="82" rx="32" fill="#9ce5ff" opacity=".85" stroke="#0e1928" stroke-width="4"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="124" rx="12" fill="#f4f7fb" stroke="#0e1928" stroke-width="4"/>
+      <text x="46" y="52" fill="#f5c16c" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">SORA</text>
+      <text x="46" y="86" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">It wasn't lost at all. It was just waiting for the</text><text x="46" y="118" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">right moment.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e1928" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Cloud Observatory · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

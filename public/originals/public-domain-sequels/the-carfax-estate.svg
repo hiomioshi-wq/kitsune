@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#160d18"/>
+      <stop offset="55%" stop-color="#331a2b"/>
+      <stop offset="100%" stop-color="#09050b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  
+      <circle cx="300" cy="185" r="118" fill="#e85d75" opacity="0.16"/>
+      <circle cx="300" cy="185" r="72" fill="#fff6e6" opacity="0.92"/>
+      <path d="M110 640 L110 340 L150 285 L190 340 L190 390 L260 390 L260 290 L300 220 L340 290 L340 390 L410 390 L410 325 L455 275 L500 325 L500 640 Z" fill="#1b1d33"/>
+      <rect x="284" y="340" width="32" height="58" rx="16" fill="#e85d75" opacity="0.9"/>
+      <rect x="138" y="378" width="22" height="44" rx="11" fill="#e6c37a" opacity="0.55"/>
+      <rect x="444" y="368" width="22" height="44" rx="11" fill="#e6c37a" opacity="0.55"/>
+      <path d="M0 540 Q180 510 360 545 T600 520 L600 660 L0 660 Z" fill="#09050b" opacity="0.85"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#e6c37a" stroke-width="2" opacity="0.45"/>
+  <rect x="30" y="640" width="540" height="206" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="52" y="745" font-size="46" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33"><tspan x="52" dy="0">The Carfax Estate</tspan></text>
+  <text x="52" y="822" font-size="19" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#b42a3a" font-weight="700" letter-spacing="1.2">A KITSUNE ORIGINAL · DRACULA SEQUEL</text>
+</svg>

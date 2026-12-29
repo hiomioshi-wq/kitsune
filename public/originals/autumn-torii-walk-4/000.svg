@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Autumn Torii Walk · Ch. 4: Lantern Promise (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="55.4" cy="52.1" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.42" transform="rotate(217 55.4 52.1)"/><ellipse cx="322.7" cy="255.4" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.81" transform="rotate(51 322.7 255.4)"/><ellipse cx="850.7" cy="54.8" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.55" transform="rotate(35 850.7 54.8)"/><ellipse cx="568.2" cy="1136.9" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.43" transform="rotate(280 568.2 1136.9)"/><ellipse cx="99.7" cy="1271.6" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.74" transform="rotate(33 99.7 1271.6)"/><ellipse cx="365.7" cy="1299.4" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.55" transform="rotate(26 365.7 1299.4)"/><ellipse cx="482.4" cy="677.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.62" transform="rotate(267 482.4 677.7)"/><ellipse cx="598.9" cy="76.8" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.51" transform="rotate(215 598.9 76.8)"/><ellipse cx="563.8" cy="1393.2" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.75" transform="rotate(62 563.8 1393.2)"/><ellipse cx="561.1" cy="423.6" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.42" transform="rotate(191 561.1 423.6)"/><ellipse cx="107.7" cy="814.6" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.72" transform="rotate(223 107.7 814.6)"/><ellipse cx="50.3" cy="281.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.75" transform="rotate(295 50.3 281.7)"/><ellipse cx="454.7" cy="965.5" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.57" transform="rotate(54 454.7 965.5)"/><ellipse cx="527.6" cy="164.8" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.42" transform="rotate(334 527.6 164.8)"/><ellipse cx="960.7" cy="566.3" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.56" transform="rotate(327 960.7 566.3)"/><ellipse cx="338.3" cy="1462.1" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.71" transform="rotate(43 338.3 1462.1)"/>
+    <g transform="translate(500 1080)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fbf5f2" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#171121" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fbf5f2" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Autumn Torii Walk</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 4: Lantern Promise</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 4 · CC BY 4.0</text>
+  </svg>

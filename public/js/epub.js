@@ -19,7 +19,9 @@ export async function openEpub(blob) {
   const container = await zip.file("META-INF/container.xml")?.async("string");
   if (!container) throw new Error("This EPUB is missing its table of contents file.");
   const opfPath = parseXml(container).querySelector("rootfile")?.getAttribute("full-path");
-  const opf = parseXml(await zip.file(opfPath).async("string"));
+  const opfFile = opfPath && zip.file(opfPath);
+  if (!opfFile) throw new Error("This EPUB is missing its package manifest.");
+  const opf = parseXml(await opfFile.async("string"));
   const meta = (n) => opf.getElementsByTagNameNS("*", n)[0]?.textContent?.trim() || "";
   const manifest = new Map();
   for (const it of opf.querySelectorAll("manifest > item")) manifest.set(it.getAttribute("id"), { href: resolve(opfPath, it.getAttribute("href")), type: it.getAttribute("media-type"), props: it.getAttribute("properties") || "" });

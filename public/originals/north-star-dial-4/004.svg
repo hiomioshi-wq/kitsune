@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>North Star Dial · Ch. 4 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f7f5f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2214610"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2214610-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102033"/><stop offset="1" stop-color="#284c70"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2214610)">
+        <rect width="912" height="620" fill="url(#cp4-2214610-g)"/>
+        <circle cx="468.4" cy="299.8" r="1.9" fill="#ffe08c" opacity="0.52"/><circle cx="203.6" cy="235.8" r="1.2" fill="#ffe08c" opacity="0.33"/><circle cx="118.0" cy="237.8" r="0.9" fill="#ffe08c" opacity="0.59"/><circle cx="255.0" cy="286.3" r="1.8" fill="#ffe08c" opacity="0.61"/><circle cx="508.7" cy="29.7" r="2.7" fill="#ffe08c" opacity="0.31"/><circle cx="612.4" cy="367.9" r="1.5" fill="#ffe08c" opacity="0.60"/><circle cx="163.9" cy="208.1" r="1.8" fill="#ffe08c" opacity="0.78"/><circle cx="68.6" cy="363.5" r="1.7" fill="#ffe08c" opacity="0.49"/><circle cx="629.2" cy="67.1" r="1.4" fill="#ffe08c" opacity="0.74"/><circle cx="853.0" cy="288.9" r="1.1" fill="#ffe08c" opacity="0.40"/><circle cx="133.5" cy="335.6" r="1.1" fill="#ffe08c" opacity="0.55"/><circle cx="40.4" cy="107.5" r="2.2" fill="#ffe08c" opacity="0.60"/><circle cx="529.9" cy="335.4" r="1.7" fill="#ffe08c" opacity="0.61"/><circle cx="625.3" cy="74.5" r="0.8" fill="#ffe08c" opacity="0.55"/><circle cx="158.5" cy="100.5" r="1.4" fill="#ffe08c" opacity="0.75"/><circle cx="309.0" cy="400.8" r="1.6" fill="#ffe08c" opacity="0.61"/><circle cx="902.0" cy="205.4" r="1.9" fill="#ffe08c" opacity="0.63"/><circle cx="863.3" cy="236.7" r="0.8" fill="#ffe08c" opacity="0.25"/><circle cx="250.1" cy="105.9" r="2.2" fill="#ffe08c" opacity="0.54"/><circle cx="679.5" cy="5.9" r="2.7" fill="#ffe08c" opacity="0.71"/><circle cx="293.0" cy="234.1" r="2.4" fill="#ffe08c" opacity="0.55"/><circle cx="599.0" cy="238.0" r="2.3" fill="#ffe08c" opacity="0.79"/><circle cx="812.2" cy="188.5" r="2.7" fill="#ffe08c" opacity="0.52"/><circle cx="223.6" cy="124.2" r="2.2" fill="#ffe08c" opacity="0.40"/><circle cx="179.7" cy="274.9" r="0.7" fill="#ffe08c" opacity="0.71"/><circle cx="212.3" cy="229.0" r="1.9" fill="#ffe08c" opacity="0.54"/><circle cx="418.7" cy="350.9" r="1.6" fill="#ffe08c" opacity="0.47"/><circle cx="529.4" cy="88.8" r="1.8" fill="#ffe08c" opacity="0.58"/><circle cx="9.1" cy="7.0" r="2.8" fill="#ffe08c" opacity="0.30"/><circle cx="119.4" cy="368.9" r="2.0" fill="#ffe08c" opacity="0.31"/><circle cx="886.1" cy="81.2" r="1.9" fill="#ffe08c" opacity="0.33"/><circle cx="741.5" cy="311.6" r="1.5" fill="#ffe08c" opacity="0.74"/><circle cx="447.6" cy="270.2" r="1.5" fill="#ffe08c" opacity="0.52"/><circle cx="374.1" cy="144.9" r="2.4" fill="#ffe08c" opacity="0.52"/><circle cx="490.8" cy="91.0" r="2.2" fill="#ffe08c" opacity="0.64"/><circle cx="811.1" cy="394.2" r="2.2" fill="#ffe08c" opacity="0.41"/><circle cx="245.8" cy="369.9" r="0.6" fill="#ffe08c" opacity="0.69"/><circle cx="268.7" cy="110.3" r="0.6" fill="#ffe08c" opacity="0.54"/>
+        <circle cx="456" cy="322.40000000000003" r="145" fill="#f7f5f0" stroke="#0c1624" stroke-width="6"/>
+        <circle cx="456" cy="322.40000000000003" r="120" fill="none" stroke="#d95b5b" stroke-width="3" stroke-dasharray="10 8"/>
+        <polygon points="456,212.40000000000003 484,322.40000000000003 456,432.40000000000003 428,322.40000000000003" fill="#ffe08c" stroke="#0c1624" stroke-width="4"/>
+        <polygon points="456,212.40000000000003 484,322.40000000000003 428,322.40000000000003" fill="#d95b5b" stroke="#0c1624" stroke-width="4"/>
+        <circle cx="456" cy="322.40000000000003" r="14" fill="#0c1624"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f7f5f0" stroke="#0c1624" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Silence fell gently across the valley around them.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0c1624" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2214611"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2214611-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102033"/><stop offset="1" stop-color="#284c70"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2214611)">
+        <rect width="912" height="736" fill="url(#cp4-2214611-g)"/>
+        <ellipse cx="468.7" cy="614.3" rx="9" ry="4.5" fill="#ffe08c" opacity="0.63" transform="rotate(105 468.7 614.3)"/><ellipse cx="811.4" cy="245.0" rx="9" ry="4.5" fill="#ffe08c" opacity="0.43" transform="rotate(251 811.4 245.0)"/><ellipse cx="582.0" cy="476.6" rx="9" ry="4.5" fill="#ffe08c" opacity="0.54" transform="rotate(219 582.0 476.6)"/><ellipse cx="233.9" cy="487.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.46" transform="rotate(282 233.9 487.4)"/><ellipse cx="648.4" cy="65.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.85" transform="rotate(96 648.4 65.4)"/><ellipse cx="330.7" cy="350.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.72" transform="rotate(33 330.7 350.1)"/><ellipse cx="270.9" cy="705.3" rx="9" ry="4.5" fill="#ffe08c" opacity="0.73" transform="rotate(50 270.9 705.3)"/><ellipse cx="807.2" cy="382.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.67" transform="rotate(37 807.2 382.2)"/><ellipse cx="595.8" cy="568.9" rx="9" ry="4.5" fill="#ffe08c" opacity="0.77" transform="rotate(280 595.8 568.9)"/><ellipse cx="722.2" cy="396.6" rx="9" ry="4.5" fill="#ffe08c" opacity="0.59" transform="rotate(45 722.2 396.6)"/><ellipse cx="801.6" cy="531.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.44" transform="rotate(290 801.6 531.7)"/><ellipse cx="591.1" cy="195.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.57" transform="rotate(49 591.1 195.7)"/><ellipse cx="801.6" cy="137.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.63" transform="rotate(243 801.6 137.1)"/><ellipse cx="671.3" cy="711.3" rx="9" ry="4.5" fill="#ffe08c" opacity="0.83" transform="rotate(325 671.3 711.3)"/><ellipse cx="126.7" cy="599.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.65" transform="rotate(244 126.7 599.1)"/><ellipse cx="899.1" cy="407.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.76" transform="rotate(157 899.1 407.2)"/>
+        <circle cx="456" cy="382.72" r="145" fill="#f7f5f0" stroke="#0c1624" stroke-width="6"/>
+        <circle cx="456" cy="382.72" r="120" fill="none" stroke="#d95b5b" stroke-width="3" stroke-dasharray="10 8"/>
+        <polygon points="456,272.72 484,382.72 456,492.72 428,382.72" fill="#ffe08c" stroke="#0c1624" stroke-width="4"/>
+        <polygon points="456,272.72 484,382.72 428,382.72" fill="#d95b5b" stroke="#0c1624" stroke-width="4"/>
+        <circle cx="456" cy="382.72" r="14" fill="#0c1624"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7f5f0" stroke="#0c1624" stroke-width="4"/>
+    <text x="46" y="52" fill="#d95b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">LEO</text>
+    <text x="46" y="86" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Listen—the town is waking up.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0c1624" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">North Star Dial · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

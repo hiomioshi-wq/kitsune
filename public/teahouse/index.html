@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kitsune Tea House — Matcha &amp; Shrine Café</title>
+  <meta name="description" content="Brew ceremonial matcha, hōjicha, yuzu sencha, and sakura oolong for Foxhold regulars. Earn Koban tips and decorate your cozy shrine tea house.">
+  <meta name="theme-color" content="#141914">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/teahouse/styles.css">
+</head>
+<body>
+  <header class="th-header">
+    <div class="th-brand">
+      <div class="th-mark" aria-hidden="true">茶</div>
+      <div>
+        <span class="th-brand-name">Kitsune Tea House</span>
+        <span class="th-brand-sub">Ceremonial Matcha &amp; Shrine Café</span>
+      </div>
+    </div>
+
+    <div class="th-hud">
+      <span id="hud-koban">🪙 <b>0</b> Koban</span>
+      <span id="hud-served">🍵 <b>0</b> served</span>
+      <span id="hud-streak">🔥 <b>0</b> streak</span>
+    </div>
+
+    <nav class="th-nav">
+      <a href="/origami/">Origami</a>
+      <a href="/koto/">Koto</a>
+      <a href="/hub/">Hub</a>
+      <a href="/">Kitsune</a>
+    </nav>
+  </header>
+
+  <main class="th-main">
+    <section class="panel scene-panel">
+      <div class="decor-bar" id="decor-bar" aria-label="Tea house décor"></div>
+      <div class="order-card" id="order-card"></div>
+
+      <div class="cup-stage">
+        <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div id="cup" class="cup">
+          <div id="cup-liquid" class="cup-liquid"></div>
+          <div id="cup-foam" class="cup-foam" hidden></div>
+          <div id="cup-toppings" class="cup-toppings"></div>
+        </div>
+        <div id="cup-summary" class="cup-summary">Choose a tea base to begin brewing.</div>
+      </div>
+
+      <div class="serve-row">
+        <button id="btn-trash" class="btn" type="button">Clear Cup</button>
+        <button id="btn-serve" class="btn primary" type="button">Serve Tea →</button>
+      </div>
+    </section>
+
+    <section class="panel brew-panel">
+      <div class="brew-section">
+        <div class="section-label">1. Tea Base</div>
+        <div id="base-grid" class="chip-grid"></div>
+      </div>
+
+      <div class="brew-section">
+        <div class="section-label">2. Preparation</div>
+        <div id="prep-grid" class="chip-grid"></div>
+      </div>
+
+      <div class="brew-section">
+        <div class="section-label">3. Toppings (up to 2)</div>
+        <div id="top-grid" class="chip-grid"></div>
+      </div>
+
+      <div class="brew-section">
+        <div class="section-label">Shrine Décor Shop</div>
+        <div id="shop-grid" class="shop-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/teahouse/app.js"></script>
+</body>
+</html>

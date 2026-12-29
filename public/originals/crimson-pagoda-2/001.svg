@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Crimson Pagoda · Ch. 2: Unexpected Guest · Page 1</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="640" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#261824"/><circle cx="458" cy="210" r="120" fill="#ff6b6b" opacity=".85"/><rect x="378" y="340" width="160" height="260" fill="#4f2536"/><polygon points="320,340 458,280 596,340" fill="#1f1e33"/><polygon points="348,275 458,220 568,275" fill="#1f1e33"/><polygon points="376,215 458,160 540,215" fill="#1f1e33"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Someone arrives carrying a folded note and a grin.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Crimson Pagoda · Ch. 2: Unexpected Guest</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="698" width="916" height="728" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#261824"/><circle cx="458" cy="210" r="120" fill="#4f2536" opacity=".85"/><rect x="378" y="340" width="160" height="260" fill="#ff6b6b"/><polygon points="320,340 458,280 596,340" fill="#1f1e33"/><polygon points="348,275 458,220 568,275" fill="#1f1e33"/><polygon points="376,215 458,160 540,215" fill="#1f1e33"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Part 2 of Crimson Pagoda.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 2 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">1</text>
+</svg>

@@ -130,17 +130,60 @@ export function kvFlush() {
     writeKv(k);
   }
 }
-addEventListener("pagehide", kvFlush);
+if (typeof addEventListener === "function") addEventListener("pagehide", kvFlush);
 
 // ---------- settings ----------
 export const DEFAULT_SETTINGS = {
   theme: "system", accent: "amber",
-  manga: { mode: "single", dir: "rtl", fit: "height", offset: false, gap: false, brightness: 100, warmth: 0, autoNext: true, hq: true },
-  book: { theme: "paper", font: "literata", size: 19, lineHeight: 1.7, width: 36, align: "left", layout: "scroll", rate: 1 },
-  audio: { rate: 1 },
-  a11y: { motion: "system", font: "default", scale: "100", underline: false, focus: false, contrast: false, targets: false, shortcuts: true, worldAnnouncements: false, worldStepControls: false, untimedFishing: false, instantDialogue: false, explicitDialogueControls: false },
+  manga: { mode: "single", dir: "rtl", fit: "height", offset: false, gap: false, gapSize: 16, oled: false, contrast: 100, saturate: 100, cropPct: 0, haptics: true, preload: 4, brightness: 100, warmth: 0, autoNext: true, hq: true },
+  book: { theme: "paper", font: "literata", size: 19, lineHeight: 1.7, paraGap: 0.9, letterSpacing: 0, width: 36, align: "left", layout: "scroll", rate: 1, rsvpWpm: 350 },
+  audio: { rate: 1, smartRewind: true, boost: 1, normalize: false, skipSilence: false, sleepFade: true, rates: {} },
+  a11y: {
+    motion: "system", font: "default", scale: "100",
+    underline: false, focus: false, contrast: false, targets: false, shortcuts: true,
+    worldAnnouncements: false, worldStepControls: false, untimedFishing: false,
+    instantDialogue: false, explicitDialogueControls: false,
+    colorFilter: "none", screenTint: "none", dimmer: "0",
+    lineHeight: "default", letterSpacing: "default", wordSpacing: "default", paraSpacing: "default",
+    toastDuration: "normal",
+    readingRuler: false, readingRulerSubtle: false, bionicReading: false,
+    noItalics: false, bigCursor: false, noTransparency: false,
+    alwaysScrollbars: false, borderControls: false, simpleUi: false,
+    pauseMedia: false, soundCaptions: false, ttsHelper: false,
+    focusMode: false, readingBar: false, focusTrail: false,
+    dwellClick: false, dwellMs: "1200", showLabels: false,
+    loupe: false, visualFlash: false,
+    contrastTheme: "none", measure: "default",
+    highlightLinks: false, highlightHeadings: false,
+    paraHighlight: false, highlightInputs: false,
+    noSmoothScroll: false, crosshair: false,
+    boldText: false, hideImages: false, oneHanded: "none",
+    pageButtons: false, announceRoutes: false, muteAudio: false,
+    quickBar: false, rulerColor: "accent", rulerHeight: "normal",
+    showLandmarks: false, focusNumbers: false,
+    readingMask: false, clickRipple: false, bigKbd: false,
+  },
   world: { aiDialogue: true, aiCommands: true, aiProvider: "auto", mindControl: true, blackwoodPowers: true, walkSpeed: 1, overworldSpeed: 1, houndAggro: 1, weatherEffects: true, worldWeather: true, showMinimap: true, nightDarkness: "auto", lanternRadius: 1, worldZoom: 1, showPet: true, realmRewards: 1, realmRespawn: true, realmDamageNumbers: true, realmStaminaRegen: 1, autoHeal: false, worldEffects: "full", showRealmPet: true, realmDamageTaken: 1 },
   limits: { aiPerMin: 20, aiCooldown: 2, quarryPerDay: 4, arcadeCap: 250 },
+  privacy: {
+    blurOnHide: false,
+    blurIdle: 0,
+    discreetTitle: false,
+    discreetTitleText: "Kitsune",
+    discreetFavicon: false,
+    idleLock: 0,
+    clearOnLock: false,
+    startIncognito: false,
+    strictReferrer: false,
+    stripCopyLinks: false,
+    autoHttps: false,
+    blockPrint: false,
+    blurCovers: false,
+    hideStats: false,
+    warnExternal: false,
+    privacyCurtain: false,
+    historyRetention: 0,
+  },
   goal: 20,
   yearGoal: 12,
 };
@@ -167,6 +210,7 @@ export async function loadSettings() {
     a11y: { ...DEFAULT_SETTINGS.a11y, ...settingsGroup("a11y") },
     world: { ...DEFAULT_SETTINGS.world, ...settingsGroup("world") },
     limits: { ...DEFAULT_SETTINGS.limits, ...settingsGroup("limits") },
+    privacy: { ...DEFAULT_SETTINGS.privacy, ...settingsGroup("privacy") },
   };
   applyTheme();
   return settings;
@@ -181,6 +225,16 @@ export const ACCENTS = {
   fuji: ["#7a4cc2", "#bb9bff", "Wisteria"],
   teal: ["#0f7d6e", "#3ecfb5", "Deep teal"],
   persimmon: ["#d1552c", "#ff8a50", "Persimmon"],
+  koban: ["#9e7400", "#f4c44e", "Koban gold"],
+  jade: ["#147a5e", "#4fe0b5", "Jade"],
+  sky: ["#1a6ba3", "#6cb4ee", "Sky blue"],
+  cyan: ["#0a7ea4", "#4fd8e8", "Ramune cyan"],
+  plum: ["#87326e", "#e685c8", "Plum"],
+  rose: ["#b82d4a", "#ff7a98", "Camellia rose"],
+  coral: ["#c24938", "#ff8f7a", "Coral"],
+  forest: ["#2f6e3a", "#78cc86", "Cedar green"],
+  moss: ["#566b1e", "#b5d664", "Temple moss"],
+  slate: ["#455a75", "#9db4d4", "Wet slate"],
 };
 // Accessibility: motion, a readable interface font, text size, link underlines and strong focus rings.
 export function applyA11y() {
@@ -193,6 +247,7 @@ export function applyA11y() {
   root.classList.toggle("a11y-focus", !!a.focus);
   root.classList.toggle("a11y-contrast", !!a.contrast);
   root.classList.toggle("a11y-targets", !!a.targets);
+  import("./a11y.js").then((m) => m.applyA11yExtras(a)).catch(() => {});
 }
 let dysLoaded = false;
 export function loadDyslexicFont() {
@@ -204,10 +259,18 @@ export function loadDyslexicFont() {
 export function applyTheme() {
   const root = document.documentElement;
   applyA11y();
+  if (root.dataset.lite === "1") {
+    const lt = root.dataset.liteTheme;
+    if (lt === "paper") root.setAttribute("data-theme", "light");
+    else if (lt === "dark" || lt === "oled") root.setAttribute("data-theme", "dark");
+    else if (settings.theme === "system") root.removeAttribute("data-theme");
+    else if (settings.theme === "light" || settings.theme === "dark") root.setAttribute("data-theme", settings.theme);
+    return;
+  }
   if (settings.wallpaper || settings.wallpaperRotation || document.documentElement.style.getPropertyValue("--user-wallpaper")) {
     import("./wallpapers.js").then((W) => { W.applyWallpaper(settings); W.configureWallpaperRotation(settings, (next) => { saveSettings(); W.applyWallpaper(next); }); }).catch(() => {});
   }
-  if (settings.wallpaper || (settings.uiSound && settings.uiSound !== "off") || settings.sfxOn || document.getElementById("kt-decor")) import("./decor.js").then((D) => { D.applyDecor(settings); D.applySounds(settings); }).catch(() => {});
+  if (settings.wallpaper || (settings.uiSound && settings.uiSound !== "off") || settings.sfxOn || document.getElementById("kt-decor")) import("./cursors.js").then((D) => { D.applyDecor(settings); D.applySounds(settings); }).catch(() => {});
   const needCursor = (settings.cursor && settings.cursor !== "default") || (settings.cursorAuto && settings.cursorAuto !== "off") || document.getElementById("kt-cursor");
   // Custom and preset themes from the Theme studio ("preset:washi", "custom:<id>")
   if (/^(preset|custom):/.test(settings.theme)) {
@@ -254,12 +317,28 @@ export async function loadLibrary() {
     ls.set("seeded", true);
   }
   // Every library starts with the first Kitsune Original manga chapter (once).
+  // Inlined to avoid downloading & parsing the 2.8 MB originals catalog during boot.
   if (!ls.get("seededOriginals", false)) {
     if (!items.some((i) => i.id === "orig-kitsu-1")) {
-      const { ORIGINALS } = await import("./originals.js");
-      const o = ORIGINALS[0];
-      const it = { id: o.id, type: "manga", title: o.title, series: o.series, volume: o.volume, author: "Kitsune Originals", cover: o.cover, description: o.blurb, pages: o.pages, dir: "ltr",
-        source: { kind: "urls", urls: o.urls }, origin: "Kitsune Original", credit: { creator: "Kitsune Originals", license: "Creative Commons Attribution 4.0 (CC BY 4.0)" }, tags: ["kitsune originals"], status: "unread", rating: 0, added: 2 };
+      const it = {
+        id: "orig-kitsu-1",
+        type: "manga",
+        title: "Kitsu Delivers · Ch. 1: The Letter With No Name",
+        series: "Kitsu Delivers",
+        volume: 1,
+        author: "Kitsune Originals",
+        cover: "/originals/kitsu-delivers-1/000.svg",
+        description: "A young fox courier finds a letter with no name and follows its glow all the way to the sea. A short illustrated manga.",
+        pages: 9,
+        dir: "ltr",
+        source: { kind: "urls", urls: Array.from({ length: 9 }, (_, i) => `/originals/kitsu-delivers-1/${String(i).padStart(3, "0")}.svg`) },
+        origin: "Kitsune Original",
+        credit: { creator: "Kitsune Originals", license: "Creative Commons Attribution 4.0 (CC BY 4.0)" },
+        tags: ["kitsune originals"],
+        status: "unread",
+        rating: 0,
+        added: 2,
+      };
       await idb.put("items", it); items.push(it);
     }
     ls.set("seededOriginals", true);
@@ -592,24 +671,40 @@ export async function makeCoverBlob(src) {
 }
 
 // ---------- progress, bookmarks, highlights ----------
-function cleanProgressMap(raw) {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+function cleanProgressMapWithFlag(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { clean: {}, changed: raw !== undefined && raw !== null };
   const clean = {};
+  let changed = false;
   for (const [id, value] of Object.entries(raw)) {
-    if (!id || !value || typeof value !== "object" || Array.isArray(value)) continue;
+    if (!id || !value || typeof value !== "object" || Array.isArray(value)) { changed = true; continue; }
     const { total, pos } = value;
-    if (!Number.isSafeInteger(total) || total < 1 || total > 10_000_000 || !Number.isSafeInteger(pos)) continue;
-    clean[id] = { ...value, pos: Math.max(0, Math.min(total - 1, pos)) };
-    if (!Number.isFinite(clean[id].updated) || clean[id].updated < 0) delete clean[id].updated;
-    if (Array.isArray(value.done)) clean[id].done = [...new Set(value.done.filter((n) => Number.isSafeInteger(n) && n >= 0 && n < total))];
-    else if (value.done !== undefined) delete clean[id].done;
+    if (!Number.isSafeInteger(total) || total < 1 || total > 10_000_000 || !Number.isSafeInteger(pos)) { changed = true; continue; }
+    const clampedPos = Math.max(0, Math.min(total - 1, pos));
+    if (clampedPos !== pos) changed = true;
+    const entry = { ...value, pos: clampedPos };
+    if (!Number.isFinite(entry.updated) || entry.updated < 0) {
+      if ("updated" in entry) { delete entry.updated; changed = true; }
+    }
+    if (Array.isArray(value.done)) {
+      const deduped = [...new Set(value.done.filter((n) => Number.isSafeInteger(n) && n >= 0 && n < total))];
+      if (deduped.length !== value.done.length) changed = true;
+      entry.done = deduped;
+    } else if (value.done !== undefined) {
+      delete entry.done;
+      changed = true;
+    }
+    clean[id] = entry;
   }
-  return clean;
+  return { clean, changed };
+}
+function cleanProgressMap(raw) {
+  return cleanProgressMapWithFlag(raw).clean;
 }
 export async function getProgress(id) { return (await allProgress())[id] || null; }
 export async function allProgress() {
-  const raw = await kvGet("progress", {}), clean = cleanProgressMap(raw);
-  if (JSON.stringify(raw) !== JSON.stringify(clean)) kvSet("progress", clean);
+  const raw = await kvGet("progress", {});
+  const { clean, changed } = cleanProgressMapWithFlag(raw);
+  if (changed) kvSet("progress", clean);
   return clean;
 }
 function readProgressMap(progress) {
@@ -669,8 +764,9 @@ export async function streak() {
   const st = await kvGet("stats", { days: {} });
   const fz = { have: 0, used: [], start: "", weeks: 0, ...(st.freeze || {}) };
   const before = JSON.stringify(fz);
+  const usedSet = new Set(fz.used);
   const read = (k) => { const x = st.days?.[k]; return !!x && !!(x.pages || x.secs > 60 || x.listen > 60); };
-  const active = (k) => read(k) || fz.used.includes(k);
+  const active = (k) => read(k) || usedSet.has(k);
   const d = new Date();
   if (!active(today(d))) d.setDate(d.getDate() - 1);
   let n = 0, first = true;
@@ -759,4 +855,4 @@ export function nightNow(d = new Date()) {
   const now = d.getHours() * 60 + d.getMinutes(), from = mins(s.from || "20:00"), to = mins(s.to || "07:00");
   return from <= to ? now >= from && now < to : now >= from || now < to;
 }
-{ let lastNight = null; setInterval(() => { const n = nightNow(); if (n !== lastNight) { lastNight = n; if (n != null && !/^(preset|custom):/.test(settings.theme || "")) applyTheme(); } }, 60_000); }
+if (typeof document !== "undefined") { let lastNight = null; setInterval(() => { const n = nightNow(); if (n !== lastNight) { lastNight = n; if (n != null && !/^(preset|custom):/.test(settings.theme || "")) applyTheme(); } }, 60_000); }

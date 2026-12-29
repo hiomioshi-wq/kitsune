@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Arcade — Standalone Game Sanctuary</title>
+  <meta name="description" content="A focused, retro-modern arcade spinoff of Kitsune featuring 8 playable canvas and literary word games.">
+  <meta name="theme-color" content="#0d0f1a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Arcade — Standalone Game Sanctuary">
+  <meta property="og:description" content="A focused, retro-modern arcade spinoff of Kitsune featuring 8 playable canvas and literary word games.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Arcade — Standalone Game Sanctuary — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Arcade — Standalone Game Sanctuary">
+  <meta name="twitter:description" content="A focused, retro-modern arcade spinoff of Kitsune featuring 8 playable canvas and literary word games.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Arcade — Standalone Game Sanctuary — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/arcade/styles.css">
+  <script>
+    try {
+      const prefs = JSON.parse(localStorage.getItem("kitsuneArcade.prefs") || "{}");
+      if (prefs.theme) document.documentElement.dataset.theme = prefs.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <a class="skip-link" href="#main-content">Skip to arcade</a>
+
+  <!-- SVG Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="arc-header">
+    <div class="arc-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg><use href="#i-gamepad"/></svg>
+      </div>
+      <div>
+        <span class="brand-name">Kitsune Arcade</span>
+        <span class="brand-sub">Lantern Game Sanctuary</span>
+      </div>
+    </div>
+
+    <div class="arc-hud">
+      <div class="koban-pill" title="Koban tokens earned by playing">
+        <span class="coin-dot" aria-hidden="true">🪙</span>
+        <strong id="hud-koban">0</strong>
+        <span>Koban</span>
+      </div>
+      <div class="koban-pill subtle" title="Unlocked arcade trophies">
+        <svg><use href="#i-trophy"/></svg>
+        <strong id="hud-trophies">0/8</strong>
+      </div>
+    </div>
+
+    <div class="arc-actions">
+      <button id="sound-btn" class="icon-btn" type="button" title="Toggle synth sound effects" aria-label="Toggle sound">
+        <svg><use href="#i-sound"/></svg>
+      </button>
+      <button id="theme-btn" class="icon-btn" type="button" title="Toggle dark / washi light mode" aria-label="Toggle theme">
+        <svg><use href="#i-sun"/></svg>
+      </button>
+      <a href="/snake3d/" class="ghost-link" title="Launch Kitsune Serpent 3D spinoff">
+        <span>Serpent 3D</span>
+      </a>
+      <a href="/reader/" class="ghost-link" title="Switch to Folio deep reader">
+        <svg><use href="#i-book"/></svg>
+        <span>Folio</span>
+      </a>
+      <a href="/studio/" class="ghost-link" title="Switch to Kitsune Studio writing desk">
+        <span>Studio</span>
+      </a>
+      <a href="/ambient/" class="ghost-link" title="Switch to Kitsune Soundscape">
+        <span>Sound</span>
+      </a>
+      <a href="/economy/" class="ghost-link" title="Switch to Kitsune Economy">
+        <span>Economy</span>
+      </a>
+      <a href="/browser/" class="ghost-link" title="Switch to Kitsune Browser">
+        <span>Browser</span>
+      </a>
+      <a href="/canvas/" class="ghost-link" title="Switch to Kitsune Canvas">
+        <span>Canvas</span>
+      </a>
+      <a href="/" class="ghost-link" title="Return to main Kitsune app">
+        <span>Kitsune</span>
+        <svg><use href="#i-external"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== LOBBY VIEW ==================== -->
+  <main id="main-content" class="arc-main">
+    <section id="lobby-view" class="lobby-view">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-kicker">8 Standalone Cabinets · Local High Scores</span>
+          <h1>Play under the lantern glow.</h1>
+          <p>Zero clutter, instant load, crisp Web Audio sound effects, and local Koban rewards. All progress is saved right on your device.</p>
+        </div>
+        <div class="hero-quick">
+          <button id="play-random-btn" class="pill-btn primary" type="button">
+            <svg><use href="#i-play"/></svg>
+            <span>Quick Play</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cabinet-grid" id="cabinet-grid"></div>
+
+      <section class="trophies-section">
+        <h2 class="section-title">Arcade Trophies</h2>
+        <div id="trophy-grid" class="trophy-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== ACTIVE GAME STAGE ==================== -->
+    <section id="stage-view" class="stage-view" hidden>
+      <div class="stage-bar">
+        <button id="stage-back-btn" class="pill-btn ghost" type="button">
+          <svg><use href="#i-back"/></svg>
+          <span>All Cabinets</span>
+        </button>
+        <div class="stage-title-wrap">
+          <strong id="stage-title"></strong>
+          <span id="stage-hint"></span>
+        </div>
+        <div class="stage-score-hud">
+          <span class="hud-chip">Score <strong id="stage-score">0</strong></span>
+          <span class="hud-chip best">Best <strong id="stage-best">0</strong></span>
+          <button id="stage-restart-btn" class="icon-btn" type="button" title="Restart game" aria-label="Restart">
+            <svg><use href="#i-reset"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="game-mount" class="game-mount"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/arcade/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="arcade"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

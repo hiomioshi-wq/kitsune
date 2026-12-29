@@ -50,6 +50,77 @@ export const PRESETS = {
   shrinelacquer: {"name":"Shrine Lacquer","mode":"light","bg":"#fdf4ec","surface":"#fffaf5","ink":"#2e1512","muted":"#7a4b43","line":"#efd3c8","accent":"#c93424","font":"body","display":"mincho"},
   moonlitjade: {"name":"Moonlit Jade","mode":"dark","bg":"#0b1917","surface":"#132825","ink":"#e2f5f0","muted":"#89b5aa","line":"#22443e","accent":"#4fe0b5","font":"body","display":"display"},
   imperialgold: {"name":"Imperial Gold","mode":"dark","bg":"#1a0d10","surface":"#29151a","ink":"#fff4dc","muted":"#d4b483","line":"#4d2930","accent":"#ffd15c","font":"body","display":"mincho"},
+  // Japanese craft, print & folklore
+  ukiyo: {"name":"Ukiyo-e","mode":"light","bg":"#f2eadc","surface":"#faf5ea","ink":"#1f2b38","muted":"#5d656d","line":"#d8ceba","accent":"#254e7a","font":"serif","display":"mincho"},
+  hokusai: {"name":"Great Wave","mode":"dark","bg":"#0c1a2e","surface":"#142844","ink":"#edf4fa","muted":"#93aec8","line":"#244266","accent":"#74c0fc","font":"body","display":"mincho"},
+  hinoki: {"name":"Hinoki Cypress","mode":"light","bg":"#f5eee2","surface":"#fcf8f1","ink":"#362b21","muted":"#756352","line":"#e0d4c2","accent":"#9c6438","font":"body","display":"mincho"},
+  torii: {"name":"Torii Vermilion","mode":"light","bg":"#fdf3ee","surface":"#fffaf7","ink":"#301712","muted":"#7a5047","line":"#edd0c5","accent":"#d13820","font":"body","display":"display"},
+  kinpaku: {"name":"Gold Leaf","mode":"dark","bg":"#17140d","surface":"#241f15","ink":"#f7f0dc","muted":"#bcae8c","line":"#3d3523","accent":"#f0be4a","font":"serif","display":"mincho"},
+  bento: {"name":"Lacquered Bento","mode":"dark","bg":"#181214","surface":"#251c1f","ink":"#f7ebe8","muted":"#b89d98","line":"#423035","accent":"#e85a4f","font":"body","display":"mincho"},
+  urushi: {"name":"Urushi Black","mode":"dark","bg":"#0f0d0e","surface":"#1a1618","ink":"#f2ece9","muted":"#a39792","line":"#332b2d","accent":"#d44638","font":"body","display":"mincho"},
+  shoji: {"name":"Shoji Morning","mode":"light","bg":"#f6f4ee","surface":"#ffffff","ink":"#262624","muted":"#65645e","line":"#dddad0","accent":"#8a6d43","font":"body","display":"mincho"},
+  porcelain: {"name":"Arita Porcelain","mode":"light","bg":"#f2f5f9","surface":"#ffffff","ink":"#192434","muted":"#56677f","line":"#d3dce8","accent":"#26549c","font":"serif","display":"mincho"},
+  noren: {"name":"Noren Indigo","mode":"dark","bg":"#11192b","surface":"#1a253d","ink":"#e7eefb","muted":"#95a5c4","line":"#2c3d61","accent":"#68b5ff","font":"body","display":"mincho"},
+  kokedama: {"name":"Kokedama","mode":"light","bg":"#edf2e9","surface":"#f7faf4","ink":"#232e1e","muted":"#596952","line":"#cfdac7","accent":"#467032","font":"body","display":"mincho"},
+  bonsai: {"name":"Bonsai Bark","mode":"dark","bg":"#171412","surface":"#231f1b","ink":"#ede7e0","muted":"#a89c91","line":"#3c352f","accent":"#88b86b","font":"body","display":"mincho"},
+  origami: {"name":"Origami Mint","mode":"light","bg":"#e9f6f2","surface":"#f6fcfa","ink":"#18302a","muted":"#4e6e66","line":"#c4e0d8","accent":"#148066","font":"body","display":"display"},
+  tanabata: {"name":"Tanabata Star","mode":"dark","bg":"#111026","surface":"#1c1a3c","ink":"#f0eeff","muted":"#a5a0d1","line":"#322f5e","accent":"#ffd166","font":"body","display":"display"},
+  kitsune: {"name":"Kitsune Fire","mode":"dark","bg":"#181018","surface":"#261926","ink":"#f7eef5","muted":"#ba9fb8","line":"#422c42","accent":"#6ce5ff","font":"body","display":"display"},
+  inari: {"name":"Inari Shrine","mode":"light","bg":"#faf2e8","surface":"#fffaf4","ink":"#2d1c15","muted":"#78584a","line":"#e6d3c1","accent":"#c8471f","font":"body","display":"mincho"},
+  // Teahouse, café & food
+  houjicha: {"name":"Houjicha Roast","mode":"dark","bg":"#1c1510","surface":"#291f17","ink":"#f4e9dd","muted":"#b8a08a","line":"#453528","accent":"#d99b5e","font":"body","display":"mincho"},
+  hojicha_lt: {"name":"Roasted Tea","mode":"light","bg":"#f4ebe0","surface":"#fcf7f0","ink":"#35261a","muted":"#745c48","line":"#dfd0be","accent":"#8f5425","font":"body","display":"mincho"},
+  sencha: {"name":"Sencha Leaf","mode":"light","bg":"#eef4e3","surface":"#f8fbf2","ink":"#243018","muted":"#5d6c4b","line":"#d4e0bf","accent":"#4b7c22","font":"body","display":"mincho"},
+  taro: {"name":"Taro Milk Tea","mode":"light","bg":"#f3eef7","surface":"#fbf8fd","ink":"#2e2238","muted":"#6c5b7a","line":"#ded3e8","accent":"#7c52a3","font":"body","display":"display"},
+  udon: {"name":"Cream Udon","mode":"light","bg":"#f9f4ea","surface":"#fffdf7","ink":"#2f2a22","muted":"#6e6456","line":"#e6dccb","accent":"#a36c28","font":"body","display":"body"},
+  espresso: {"name":"Espresso Bar","mode":"dark","bg":"#14100e","surface":"#201916","ink":"#f2eae4","muted":"#ad9d93","line":"#382c26","accent":"#d49a6a","font":"body","display":"serif"},
+  latte: {"name":"Oat Latte","mode":"light","bg":"#f2ece4","surface":"#fbf8f3","ink":"#2e261f","muted":"#6e6054","line":"#ded3c5","accent":"#875832","font":"body","display":"serif"},
+  mocha: {"name":"Dark Mocha","mode":"dark","bg":"#19110f","surface":"#261a17","ink":"#f5e9e4","muted":"#b89f96","line":"#422e29","accent":"#e08e6d","font":"body","display":"display"},
+  pistachio: {"name":"Pistachio","mode":"light","bg":"#edf3e6","surface":"#f7faf3","ink":"#26301d","muted":"#5d6b4f","line":"#d2dec4","accent":"#5a7d32","font":"body","display":"display"},
+  blueberry: {"name":"Blueberry Jam","mode":"dark","bg":"#131426","surface":"#1d1f3a","ink":"#eceefe","muted":"#9da3cf","line":"#31355c","accent":"#8da2ff","font":"body","display":"display"},
+  strawberry: {"name":"Strawberry Milk","mode":"light","bg":"#fdf0f2","surface":"#fff8f9","ink":"#3a1f25","muted":"#825962","line":"#f0d1d7","accent":"#c43e5d","font":"body","display":"display"},
+  cinnamon: {"name":"Cinnamon Bun","mode":"light","bg":"#f7ece3","surface":"#fff7f0","ink":"#382317","muted":"#7a5946","line":"#e5d1c0","accent":"#a64b1f","font":"body","display":"serif"},
+  // Celestial, weather & nature
+  aurora: {"name":"Aurora Borealis","mode":"dark","bg":"#0b161b","surface":"#12232b","ink":"#e4f7f2","muted":"#8ab3aa","line":"#203c47","accent":"#4ef2c4","font":"body","display":"display"},
+  nebula: {"name":"Velvet Nebula","mode":"dark","bg":"#140e24","surface":"#201638","ink":"#f4edff","muted":"#b39fd6","line":"#38285c","accent":"#e67eff","font":"body","display":"display"},
+  moonrise: {"name":"Moonrise","mode":"dark","bg":"#0f1420","surface":"#182032","ink":"#e6ecf7","muted":"#96a3bd","line":"#2b3650","accent":"#e6d39c","font":"body","display":"mincho"},
+  eclipse: {"name":"Solar Eclipse","mode":"dark","bg":"#0b0b0f","surface":"#15151d","ink":"#f2f0eb","muted":"#a09d96","line":"#2a2a38","accent":"#ff8f3a","font":"body","display":"display"},
+  starlight: {"name":"Starlight","mode":"dark","bg":"#0d101f","surface":"#161b33","ink":"#eceffd","muted":"#98a0c4","line":"#283054","accent":"#ffd978","font":"body","display":"mincho"},
+  cloudburst: {"name":"Cloudburst","mode":"dark","bg":"#141a21","surface":"#1e2730","ink":"#e4ebf2","muted":"#94a3b2","line":"#303e4d","accent":"#6cb4ee","font":"body","display":"body"},
+  overcast: {"name":"Overcast","mode":"light","bg":"#eceff2","surface":"#f7f9fb","ink":"#20262e","muted":"#5a6573","line":"#d0d6de","accent":"#3b5f8a","font":"body","display":"body"},
+  fog: {"name":"Morning Fog","mode":"light","bg":"#eef0ef","surface":"#f8f9f8","ink":"#242927","muted":"#5f6965","line":"#d2d8d5","accent":"#436e66","font":"body","display":"mincho"},
+  sunset: {"name":"Pacific Sunset","mode":"dark","bg":"#1d1221","surface":"#2c1b30","ink":"#fbeee9","muted":"#c4a0a8","line":"#4a2e4c","accent":"#ff8a65","font":"body","display":"display"},
+  goldenhour: {"name":"Golden Hour","mode":"light","bg":"#fbf0df","surface":"#fff9ee","ink":"#352414","muted":"#765b41","line":"#e8d4b5","accent":"#b86114","font":"body","display":"serif"},
+  dusk: {"name":"Harbor Dusk","mode":"dark","bg":"#181c2b","surface":"#23283d","ink":"#eceff7","muted":"#9ca4bf","line":"#363e5c","accent":"#f2a57c","font":"body","display":"mincho"},
+  alpine: {"name":"Alpine Lake","mode":"light","bg":"#e9f2f4","surface":"#f5fbfc","ink":"#1a2c32","muted":"#4e6b73","line":"#c6dce2","accent":"#1a758c","font":"body","display":"display"},
+  fjord: {"name":"Nordic Fjord","mode":"dark","bg":"#0d1a21","surface":"#152731","ink":"#e4f0f5","muted":"#8faab8","line":"#264150","accent":"#5bc0be","font":"body","display":"body"},
+  bamboo: {"name":"Bamboo Grove","mode":"light","bg":"#ecf3e8","surface":"#f6fbf3","ink":"#1f2e1b","muted":"#546b4c","line":"#cadac2","accent":"#2f7a3e","font":"body","display":"mincho"},
+  // Botanical, coastal & mineral
+  terracotta: {"name":"Terracotta","mode":"light","bg":"#f6eae4","surface":"#fdf5f1","ink":"#362019","muted":"#7a564a","line":"#e4cdc3","accent":"#b84d2c","font":"body","display":"serif"},
+  sandstone: {"name":"Desert Sandstone","mode":"light","bg":"#f2e7d7","surface":"#faf3e8","ink":"#33261a","muted":"#705b46","line":"#decdb4","accent":"#9e5a24","font":"body","display":"serif"},
+  sage: {"name":"Sage Garden","mode":"light","bg":"#ebf0ea","surface":"#f6f9f5","ink":"#242e23","muted":"#596957","line":"#cdd8cb","accent":"#4b7349","font":"body","display":"mincho"},
+  eucalyptus: {"name":"Eucalyptus","mode":"light","bg":"#e7f1ee","surface":"#f3f9f7","ink":"#1c2e2a","muted":"#4e6b65","line":"#c5dcd6","accent":"#247364","font":"body","display":"body"},
+  obsidian: {"name":"Obsidian","mode":"dark","bg":"#0d0d10","surface":"#17171c","ink":"#ececf0","muted":"#9898a6","line":"#2c2c36","accent":"#a78bfa","font":"body","display":"body"},
+  slate: {"name":"Wet Slate","mode":"dark","bg":"#14181f","surface":"#1e242e","ink":"#e7ecf2","muted":"#96a1b0","line":"#303947","accent":"#7aa2f7","font":"body","display":"body"},
+  amethyst: {"name":"Amethyst","mode":"dark","bg":"#181124","surface":"#241936","ink":"#f2ebfc","muted":"#b29fd1","line":"#3c2b59","accent":"#c084fc","font":"body","display":"display"},
+  sapphire: {"name":"Sapphire","mode":"dark","bg":"#0b1429","surface":"#122040","ink":"#e6eefa","muted":"#93a8cf","line":"#223a6e","accent":"#5c9dff","font":"body","display":"display"},
+  emerald: {"name":"Emerald","mode":"dark","bg":"#0b1c15","surface":"#132b21","ink":"#e3f7ee","muted":"#8db5a3","line":"#224a39","accent":"#34d399","font":"body","display":"display"},
+  rosewood: {"name":"Rosewood","mode":"dark","bg":"#1f1116","surface":"#2e1920","ink":"#f8eaee","muted":"#c29ca8","line":"#4c2b36","accent":"#f47292","font":"body","display":"mincho"},
+  // Retro tech, synth & classic palettes
+  nord: {"name":"Arctic Dusk","mode":"dark","bg":"#242933","surface":"#2e3440","ink":"#eceff4","muted":"#a6b0c3","line":"#434c5e","accent":"#88c0d0","font":"body","display":"body"},
+  dracula: {"name":"Midnight Plum","mode":"dark","bg":"#1e1f29","surface":"#282a36","ink":"#f8f8f2","muted":"#a9b0d1","line":"#44475a","accent":"#ff79c6","font":"body","display":"display"},
+  tokyo: {"name":"Tokyo Midnight","mode":"dark","bg":"#16161e","surface":"#1f2335","ink":"#dce3f5","muted":"#919dc4","line":"#323854","accent":"#7aa2f7","font":"mono","display":"display"},
+  gruvbox: {"name":"Warm Retro","mode":"dark","bg":"#1d2021","surface":"#282828","ink":"#ebdbb2","muted":"#bdae93","line":"#504945","accent":"#fe8019","font":"mono","display":"serif"},
+  solar_lt: {"name":"Solar Cream","mode":"light","bg":"#fdf6e3","surface":"#f7eed5","ink":"#36474d","muted":"#586e75","line":"#e0d6b8","accent":"#268bd2","font":"body","display":"body"},
+  solar_dk: {"name":"Solar Night","mode":"dark","bg":"#002b36","surface":"#073642","ink":"#e6eceb","muted":"#93a1a1","line":"#1d4b57","accent":"#2aa198","font":"body","display":"body"},
+  catppuccin: {"name":"Pastel Night","mode":"dark","bg":"#181825","surface":"#1e1e2e","ink":"#cdd6f4","muted":"#9ca4c4","line":"#363850","accent":"#cba6f7","font":"body","display":"body"},
+  rosepine: {"name":"Rose Pine","mode":"dark","bg":"#191724","surface":"#1f1d2e","ink":"#e0def4","muted":"#a29eb8","line":"#393552","accent":"#ebbcba","font":"serif","display":"mincho"},
+  cyberpunk: {"name":"Neo Shinjuku","mode":"dark","bg":"#0e0b1a","surface":"#18122b","ink":"#f4f2ff","muted":"#a79ec9","line":"#352759","accent":"#ffed4a","font":"mono","display":"display"},
+  ambercrt: {"name":"Amber CRT","mode":"dark","bg":"#120c05","surface":"#1c1308","ink":"#ffd085","muted":"#c4934b","line":"#3d2b12","accent":"#ffa826","font":"mono","display":"body"},
+  gameboy: {"name":"Pocket Green","mode":"light","bg":"#dce6c3","surface":"#e9f0d6","ink":"#1f3318","muted":"#4a633b","line":"#b8c996","accent":"#2e5420","font":"mono","display":"display"},
+  blueprint: {"name":"Blueprint","mode":"dark","bg":"#0f294a","surface":"#153661","ink":"#f0f7ff","muted":"#a2c1e6","line":"#2b538a","accent":"#7ce0ff","font":"mono","display":"body"},
+  sepia_soft: {"name":"Soft Sepia","mode":"light","bg":"#f4ecd8","surface":"#fbf5e6","ink":"#382c1e","muted":"#6e5b44","line":"#dfd2b5","accent":"#8f4f1c","font":"serif","display":"serif"},
+  paperback: {"name":"Vintage Paperback","mode":"light","bg":"#efe7d6","surface":"#f7f1e4","ink":"#2b251d","muted":"#675c4c","line":"#d8ceb8","accent":"#9c3424","font":"serif","display":"serif"},
 };
 const FONT_BODY = { body: '"Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif', atkinson: '"Atkinson Hyperlegible", system-ui, sans-serif', serif: '"Literata", Georgia, serif', lexend: '"Lexend", system-ui, sans-serif', mono: '"IBM Plex Mono", ui-monospace, monospace' };
 const FONT_DISPLAY = { display: '"Dela Gothic One", "Arial Black", Impact, sans-serif', mincho: '"Shippori Mincho", "Hiragino Mincho ProN", serif', serif: '"Literata", Georgia, serif', body: FONT_BODY.body };
@@ -92,7 +163,10 @@ export const encodeTheme = (t) => "KITSUNE-THEME:" + btoa(unescape(encodeURIComp
 export function decodeTheme(code) {
   const m = String(code).trim().match(/^KITSUNE-THEME:([A-Za-z0-9+/=]+)$/);
   if (!m) throw new Error("That isn't a Kitsune theme code. It starts with KITSUNE-THEME:");
-  const t = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+  let t;
+  try { t = JSON.parse(decodeURIComponent(escape(atob(m[1])))); }
+  catch { throw new Error("That theme code is corrupted or incomplete."); }
+  if (!t || typeof t !== "object") throw new Error("That theme code is invalid.");
   const ok = (c) => /^#[0-9a-f]{6}$/i.test(c || "");
   if (!["bg", "surface", "ink", "muted", "line", "accent"].every((k) => ok(t[k]))) throw new Error("That theme code is missing colours.");
   return { name: String(t.name || "Shared theme").slice(0, 40), mode: t.mode === "light" ? "light" : "dark", bg: t.bg, surface: t.surface, ink: t.ink, muted: t.muted, line: t.line, accent: t.accent, font: FONT_BODY[t.font] ? t.font : "body", display: FONT_DISPLAY[t.display] ? t.display : "display" };
@@ -131,7 +205,7 @@ let autoTimer = 0;
 export function applyCursorFrom(s, customDataUrl) {
   applyCursor(effectiveCursor(s), customDataUrl, s.cursorSize || 32, s.cursorLink || "");
   clearInterval(autoTimer); if (s.cursorAuto && s.cursorAuto !== "off") { let last = effectiveCursor(s); autoTimer = setInterval(() => { const now = effectiveCursor(s); if (now !== last) { last = now; applyCursor(now, customDataUrl, s.cursorSize || 32, s.cursorLink || ""); } }, 10 * 60_000); }
-  if (s.trail || s.cursorFx || document.getElementById("kt-cursorfx")) import("./cursorfx.js").then((F) => F.applyFx(s)).catch(() => {});
+  if (s.trail || s.cursorFx || document.getElementById("kt-cursorfx")) import("./cursors.js").then((F) => F.applyFx(s)).catch(() => {});
 }
 export function applyCursor(choice, customDataUrl, userSize = 32, linkChoice = "") {
   document.getElementById("kt-cursor")?.remove();

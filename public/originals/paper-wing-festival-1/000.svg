@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Paper Wing Festival · Ch. 1: Bamboo Ribs (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="828.1" cy="289.7" rx="9" ry="4.5" fill="#fff6fa" opacity="0.68" transform="rotate(263 828.1 289.7)"/><ellipse cx="197.0" cy="1293.9" rx="9" ry="4.5" fill="#fff6fa" opacity="0.56" transform="rotate(95 197.0 1293.9)"/><ellipse cx="924.4" cy="1241.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.57" transform="rotate(275 924.4 1241.6)"/><ellipse cx="713.3" cy="1337.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.73" transform="rotate(214 713.3 1337.6)"/><ellipse cx="517.5" cy="918.4" rx="9" ry="4.5" fill="#fff6fa" opacity="0.51" transform="rotate(151 517.5 918.4)"/><ellipse cx="867.0" cy="1137.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.76" transform="rotate(345 867.0 1137.6)"/><ellipse cx="808.6" cy="378.6" rx="9" ry="4.5" fill="#fff6fa" opacity="0.55" transform="rotate(211 808.6 378.6)"/><ellipse cx="663.5" cy="356.4" rx="9" ry="4.5" fill="#fff6fa" opacity="0.55" transform="rotate(20 663.5 356.4)"/><ellipse cx="55.4" cy="244.4" rx="9" ry="4.5" fill="#fff6fa" opacity="0.42" transform="rotate(342 55.4 244.4)"/><ellipse cx="912.5" cy="37.5" rx="9" ry="4.5" fill="#fff6fa" opacity="0.50" transform="rotate(236 912.5 37.5)"/><ellipse cx="395.3" cy="235.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.66" transform="rotate(353 395.3 235.8)"/><ellipse cx="956.0" cy="312.3" rx="9" ry="4.5" fill="#fff6fa" opacity="0.83" transform="rotate(256 956.0 312.3)"/><ellipse cx="979.3" cy="298.3" rx="9" ry="4.5" fill="#fff6fa" opacity="0.83" transform="rotate(250 979.3 298.3)"/><ellipse cx="709.9" cy="1199.3" rx="9" ry="4.5" fill="#fff6fa" opacity="0.72" transform="rotate(104 709.9 1199.3)"/><ellipse cx="419.7" cy="325.0" rx="9" ry="4.5" fill="#fff6fa" opacity="0.73" transform="rotate(87 419.7 325.0)"/><ellipse cx="16.8" cy="497.8" rx="9" ry="4.5" fill="#fff6fa" opacity="0.48" transform="rotate(117 16.8 497.8)"/>
+    <path d="M 280 1275 Q 380 930 500 720" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(500 660) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fff6fa" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="318" rx="16" fill="#1c1629" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Paper Wing</text><text x="500" y="294" text-anchor="middle" fill="#fff6fa" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Festival</text>
+    <text x="500" y="374" text-anchor="middle" fill="#ffd480" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 1: Bamboo Ribs</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 1 · CC BY 4.0</text>
+  </svg>

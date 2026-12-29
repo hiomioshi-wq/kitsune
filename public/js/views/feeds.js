@@ -130,8 +130,8 @@ export async function render(view, _n, params = []) {
     Alerts.getSpaces(), Alerts.getAlerts(), Alerts.getInbox(), Alerts.getMissions(), Alerts.getAlertsPrivacy(),
   ]);
   if (params[0] === "alerts") S.view = "alerts";
-  else if (params[0] === "sp" && params[1]) S.view = "sp:" + decodeURIComponent(params[1]);
-  else if (params[0] === "add" && params[1]) S.pendingAdd = decodeURIComponent(params[1]);
+  else if (params[0] === "sp" && params[1]) S.view = "sp:" + params[1];
+  else if (params[0] === "add" && params[1]) S.pendingAdd = params[1];
   draw();
   if (S.pendingAdd) { const u = S.pendingAdd; S.pendingAdd = null; addFeed(u); }
   const stale = S.subs.filter((s) => !s.paused && (!s.checked || Date.now() - s.checked > 15 * 60_000));
@@ -1024,7 +1024,7 @@ function itemMenu(anchor, id) {
 function subMenu(anchor, id) {
   const s = subOf(id); if (!s) return;
   menu(anchor, [
-    { label: "Open the site", icon: "globe", run: () => (location.hash = "web/" + encodeURIComponent(s.site || new URL(s.url).origin)) },
+    { label: "Open the site", icon: "globe", run: () => { let target = s.site || s.url; if (!s.site) { try { target = new URL(s.url).origin; } catch {} } location.hash = "web/" + encodeURIComponent(target); } },
     { label: "Copy feed URL", icon: "link", run: async () => { try { await navigator.clipboard.writeText(s.url); toast("Feed URL copied."); } catch { toast(s.url); } } },
     { label: "Refresh feed", icon: "refresh", run: () => refresh([s], true) },
     { label: "Mark all read", icon: "check", run: () => markReadWithUndo(S.items[id] || [], `Marked ${s.title} as read.`) },

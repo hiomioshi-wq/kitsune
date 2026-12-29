@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg-bk05-final-fitting" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14060a"/>
+      <stop offset="0.55" stop-color="#3d0d1a"/>
+      <stop offset="1" stop-color="#080204"/>
+    </linearGradient>
+    <radialGradient id="gl-bk05-final-fitting" cx="0.5" cy="0.6" r="0.45">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg-bk05-final-fitting)"/>
+  <circle cx="300" cy="550" r="240" fill="url(#gl-bk05-final-fitting)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#f43f5e" stroke-width="2" opacity="0.4"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#facc15" stroke-width="1" opacity="0.34"/>
+  <rect x="180" y="76" width="240" height="32" rx="16" fill="#f43f5e" fill-opacity="0.2" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#facc15" letter-spacing="3">RATED R · THRILLER</text>
+  <text x="300" y="152" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#facc15" letter-spacing="5">BOOK 5</text>
+  <text x="300" y="242" text-anchor="middle" font-size="52" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#fff5f7" letter-spacing="2"><tspan x="300" dy="0">FINAL</tspan><tspan x="300" dy="58">FITTING</tspan></text>
+  <line x1="150" y1="362" x2="450" y2="362" stroke="#facc15" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="392" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#f43f5e" letter-spacing="3">NO ALTERATIONS</text>
+  <line x1="210" y1="440" x2="390" y2="660" stroke="#facc15" stroke-width="5"/>
+      <line x1="390" y1="440" x2="210" y2="660" stroke="#f43f5e" stroke-width="5"/>
+      <circle cx="205" cy="435" r="24" fill="none" stroke="#facc15" stroke-width="4"/>
+      <circle cx="395" cy="435" r="24" fill="none" stroke="#f43f5e" stroke-width="4"/>
+      <circle cx="300" cy="550" r="14" fill="#fff5f7"/>
+  <text x="300" y="768" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#fff5f7" letter-spacing="3">VELVET GUILLOTINE</text>
+  <text x="300" y="810" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#facc15" letter-spacing="4">KITSUNE ORIGINALS</text>
+</svg>

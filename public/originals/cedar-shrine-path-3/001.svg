@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cedar Shrine Path · Ch. 3 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fbf5f2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3450022"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3450022-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3450022)">
+        <rect width="912" height="730" fill="url(#cp5-3450022-g)"/>
+        <ellipse cx="274.0" cy="192.6" rx="9" ry="4.5" fill="#ffe099" opacity="0.83" transform="rotate(152 274.0 192.6)"/><ellipse cx="579.7" cy="410.9" rx="9" ry="4.5" fill="#ffe099" opacity="0.63" transform="rotate(212 579.7 410.9)"/><ellipse cx="829.7" cy="108.3" rx="9" ry="4.5" fill="#ffe099" opacity="0.76" transform="rotate(96 829.7 108.3)"/><ellipse cx="342.1" cy="454.9" rx="9" ry="4.5" fill="#ffe099" opacity="0.53" transform="rotate(27 342.1 454.9)"/><ellipse cx="99.9" cy="526.3" rx="9" ry="4.5" fill="#ffe099" opacity="0.70" transform="rotate(175 99.9 526.3)"/><ellipse cx="752.6" cy="301.0" rx="9" ry="4.5" fill="#ffe099" opacity="0.54" transform="rotate(336 752.6 301.0)"/><ellipse cx="668.6" cy="171.5" rx="9" ry="4.5" fill="#ffe099" opacity="0.78" transform="rotate(109 668.6 171.5)"/><ellipse cx="208.5" cy="584.1" rx="9" ry="4.5" fill="#ffe099" opacity="0.58" transform="rotate(92 208.5 584.1)"/><ellipse cx="377.3" cy="496.0" rx="9" ry="4.5" fill="#ffe099" opacity="0.46" transform="rotate(346 377.3 496.0)"/><ellipse cx="658.8" cy="90.5" rx="9" ry="4.5" fill="#ffe099" opacity="0.64" transform="rotate(63 658.8 90.5)"/><ellipse cx="149.2" cy="233.8" rx="9" ry="4.5" fill="#ffe099" opacity="0.52" transform="rotate(280 149.2 233.8)"/><ellipse cx="865.2" cy="98.7" rx="9" ry="4.5" fill="#ffe099" opacity="0.78" transform="rotate(64 865.2 98.7)"/><ellipse cx="471.7" cy="404.0" rx="9" ry="4.5" fill="#ffe099" opacity="0.46" transform="rotate(80 471.7 404.0)"/><ellipse cx="209.0" cy="189.6" rx="9" ry="4.5" fill="#ffe099" opacity="0.69" transform="rotate(175 209.0 189.6)"/><ellipse cx="215.4" cy="51.8" rx="9" ry="4.5" fill="#ffe099" opacity="0.83" transform="rotate(34 215.4 51.8)"/><ellipse cx="274.4" cy="123.6" rx="9" ry="4.5" fill="#ffe099" opacity="0.42" transform="rotate(176 274.4 123.6)"/>
+        <g transform="translate(456 525.6)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Cedar Shrine Path — Ch. 3: Across the Ridge.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3450023"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3450023-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3450023)">
+        <rect width="912" height="626" fill="url(#cp5-3450023-g)"/>
+        <circle cx="274.4" cy="144.3" r="0.8" fill="#ffe099" opacity="0.79"/><circle cx="275.5" cy="126.4" r="0.6" fill="#ffe099" opacity="0.49"/><circle cx="381.7" cy="83.8" r="2.2" fill="#ffe099" opacity="0.51"/><circle cx="321.0" cy="234.0" r="1.3" fill="#ffe099" opacity="0.67"/><circle cx="239.5" cy="299.5" r="2.3" fill="#ffe099" opacity="0.55"/><circle cx="470.9" cy="396.8" r="1.9" fill="#ffe099" opacity="0.46"/><circle cx="775.7" cy="275.3" r="2.6" fill="#ffe099" opacity="0.59"/><circle cx="35.1" cy="169.8" r="2.5" fill="#ffe099" opacity="0.56"/><circle cx="343.9" cy="116.3" r="1.4" fill="#ffe099" opacity="0.28"/><circle cx="528.0" cy="384.9" r="0.8" fill="#ffe099" opacity="0.62"/><circle cx="817.3" cy="85.4" r="1.3" fill="#ffe099" opacity="0.70"/><circle cx="504.0" cy="54.7" r="1.9" fill="#ffe099" opacity="0.57"/><circle cx="743.4" cy="369.2" r="1.5" fill="#ffe099" opacity="0.25"/><circle cx="255.0" cy="16.8" r="1.2" fill="#ffe099" opacity="0.28"/><circle cx="183.6" cy="258.6" r="1.5" fill="#ffe099" opacity="0.58"/><circle cx="864.5" cy="296.2" r="1.7" fill="#ffe099" opacity="0.36"/><circle cx="822.0" cy="406.2" r="1.6" fill="#ffe099" opacity="0.38"/><circle cx="354.9" cy="137.7" r="2.6" fill="#ffe099" opacity="0.27"/><circle cx="430.5" cy="23.8" r="1.8" fill="#ffe099" opacity="0.75"/><circle cx="607.3" cy="301.5" r="0.8" fill="#ffe099" opacity="0.28"/><circle cx="844.3" cy="4.5" r="1.0" fill="#ffe099" opacity="0.80"/><circle cx="430.9" cy="299.2" r="2.6" fill="#ffe099" opacity="0.76"/><circle cx="260.9" cy="170.9" r="1.9" fill="#ffe099" opacity="0.30"/><circle cx="317.3" cy="332.9" r="2.2" fill="#ffe099" opacity="0.32"/><circle cx="873.0" cy="6.7" r="2.6" fill="#ffe099" opacity="0.26"/><circle cx="639.3" cy="209.3" r="2.0" fill="#ffe099" opacity="0.73"/><circle cx="826.1" cy="24.9" r="0.7" fill="#ffe099" opacity="0.79"/><circle cx="591.3" cy="109.6" r="2.6" fill="#ffe099" opacity="0.69"/><circle cx="597.3" cy="108.5" r="2.1" fill="#ffe099" opacity="0.56"/><circle cx="606.5" cy="367.8" r="1.1" fill="#ffe099" opacity="0.79"/><circle cx="82.7" cy="115.9" r="1.6" fill="#ffe099" opacity="0.26"/><circle cx="42.6" cy="257.2" r="1.8" fill="#ffe099" opacity="0.72"/><circle cx="74.4" cy="307.5" r="2.3" fill="#ffe099" opacity="0.51"/><circle cx="169.8" cy="260.9" r="2.8" fill="#ffe099" opacity="0.42"/><circle cx="829.7" cy="373.7" r="2.0" fill="#ffe099" opacity="0.39"/><circle cx="602.0" cy="95.2" r="1.5" fill="#ffe099" opacity="0.62"/><circle cx="470.3" cy="319.3" r="2.7" fill="#ffe099" opacity="0.39"/><circle cx="118.7" cy="217.5" r="2.1" fill="#ffe099" opacity="0.78"/>
+        <g transform="translate(456 450.71999999999997)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="46" y="52" fill="#d46a82" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">RYO</text>
+    <text x="46" y="86" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">One small step and the whole map opens up.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Cedar Shrine Path · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

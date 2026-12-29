@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#091412"/><stop offset="55%" stop-color="#122b26"/><stop offset="100%" stop-color="#050a09"/></linearGradient>
+    <radialGradient id="gl" cx="0.5" cy="0.58" r="0.46"><stop offset="0%" stop-color="#5ff0a8" stop-opacity="0.34"/><stop offset="65%" stop-color="#5ff0a8" stop-opacity="0.06"/><stop offset="100%" stop-color="#5ff0a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#e8f0ec" stroke-width="1.1" opacity="0.45"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#5ff0a8" stroke-width="0.6" opacity="0.22"/>
+  <circle cx="180" cy="306" r="140" fill="url(#gl)"/>
+  <rect x="116" y="256" width="128" height="128" rx="12" fill="#0d1e1b" stroke="#5ff0a8" stroke-width="2"/><path d="M128 320 L158 320 L170 286 L186 350 L200 320 L232 320" fill="none" stroke="#5ff0a8" stroke-width="2.6"/>
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="4.8" fill="#5ff0a8">GREENLINE · EP 3</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#e8f0ec" stroke-width="0.8" opacity="0.55"/>
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f3efe8"><tspan x="180" dy="0">Shift Change</tspan></text>
+  <line x1="88" y1="450" x2="272" y2="450" stroke="#e8f0ec" stroke-width="0.8" opacity="0.48"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.5" fill="#e8f0ec">PARAMEDIC DRAMA</text>
+</svg>

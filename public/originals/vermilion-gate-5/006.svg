@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Vermilion Gate · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff5ed"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-296671"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-296671-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-296671)">
+        <rect width="912" height="620" fill="url(#cp-296671-g)"/>
+        <ellipse cx="193.0" cy="282.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.56" transform="rotate(327 193.0 282.3)"/><ellipse cx="542.9" cy="466.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.69" transform="rotate(191 542.9 466.5)"/><ellipse cx="488.0" cy="548.0" rx="9" ry="4.5" fill="#ffd68a" opacity="0.69" transform="rotate(14 488.0 548.0)"/><ellipse cx="12.9" cy="354.0" rx="9" ry="4.5" fill="#ffd68a" opacity="0.60" transform="rotate(328 12.9 354.0)"/><ellipse cx="110.4" cy="498.0" rx="9" ry="4.5" fill="#ffd68a" opacity="0.75" transform="rotate(238 110.4 498.0)"/><ellipse cx="904.4" cy="332.1" rx="9" ry="4.5" fill="#ffd68a" opacity="0.56" transform="rotate(1 904.4 332.1)"/><ellipse cx="466.7" cy="497.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.66" transform="rotate(332 466.7 497.5)"/><ellipse cx="330.0" cy="471.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.54" transform="rotate(122 330.0 471.8)"/><ellipse cx="209.7" cy="268.0" rx="9" ry="4.5" fill="#ffd68a" opacity="0.63" transform="rotate(118 209.7 268.0)"/><ellipse cx="248.0" cy="94.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.40" transform="rotate(31 248.0 94.8)"/><ellipse cx="134.5" cy="3.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.68" transform="rotate(43 134.5 3.2)"/><ellipse cx="189.8" cy="458.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.66" transform="rotate(119 189.8 458.5)"/><ellipse cx="609.0" cy="592.9" rx="9" ry="4.5" fill="#ffd68a" opacity="0.68" transform="rotate(352 609.0 592.9)"/><ellipse cx="759.4" cy="348.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.65" transform="rotate(250 759.4 348.8)"/><ellipse cx="655.7" cy="475.7" rx="9" ry="4.5" fill="#ffd68a" opacity="0.41" transform="rotate(13 655.7 475.7)"/><ellipse cx="579.5" cy="82.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.71" transform="rotate(88 579.5 82.8)"/><ellipse cx="511.9" cy="280.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.52" transform="rotate(70 511.9 280.3)"/><ellipse cx="360.7" cy="279.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.82" transform="rotate(257 360.7 279.4)"/>
+        
+        <g transform="translate(456 446.4)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-296672"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-296672-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-296672)">
+        <rect width="912" height="736" fill="url(#cp-296672-g)"/>
+        <circle cx="193.4" cy="261.2" r="1.9" fill="#fff5ed" opacity="0.46"/><circle cx="238.7" cy="239.3" r="2.7" fill="#fff5ed" opacity="0.56"/><circle cx="40.0" cy="450.3" r="1.7" fill="#fff5ed" opacity="0.43"/><circle cx="903.8" cy="250.1" r="0.9" fill="#fff5ed" opacity="0.75"/><circle cx="250.1" cy="391.6" r="2.7" fill="#fff5ed" opacity="0.61"/><circle cx="622.6" cy="47.1" r="2.1" fill="#fff5ed" opacity="0.48"/><circle cx="573.8" cy="116.8" r="1.7" fill="#fff5ed" opacity="0.44"/><circle cx="156.6" cy="180.9" r="2.6" fill="#fff5ed" opacity="0.51"/><circle cx="176.2" cy="18.5" r="2.2" fill="#fff5ed" opacity="0.49"/><circle cx="117.2" cy="466.4" r="2.8" fill="#fff5ed" opacity="0.33"/><circle cx="802.6" cy="428.1" r="2.1" fill="#fff5ed" opacity="0.35"/><circle cx="740.6" cy="353.3" r="2.2" fill="#fff5ed" opacity="0.43"/><circle cx="880.6" cy="148.5" r="1.0" fill="#fff5ed" opacity="0.52"/><circle cx="805.4" cy="164.7" r="1.7" fill="#fff5ed" opacity="0.79"/><circle cx="623.9" cy="158.7" r="1.4" fill="#fff5ed" opacity="0.62"/><circle cx="257.5" cy="331.2" r="1.1" fill="#fff5ed" opacity="0.71"/><circle cx="807.9" cy="52.8" r="2.6" fill="#fff5ed" opacity="0.52"/><circle cx="154.1" cy="58.1" r="1.5" fill="#fff5ed" opacity="0.50"/><circle cx="691.5" cy="130.2" r="0.6" fill="#fff5ed" opacity="0.60"/><circle cx="841.6" cy="207.6" r="0.7" fill="#fff5ed" opacity="0.45"/><circle cx="555.2" cy="47.4" r="1.7" fill="#fff5ed" opacity="0.42"/><circle cx="190.9" cy="351.2" r="0.7" fill="#fff5ed" opacity="0.68"/><circle cx="648.3" cy="250.5" r="2.5" fill="#fff5ed" opacity="0.41"/><circle cx="96.5" cy="37.1" r="1.1" fill="#fff5ed" opacity="0.53"/><circle cx="193.4" cy="447.1" r="2.5" fill="#fff5ed" opacity="0.40"/><circle cx="265.6" cy="447.5" r="1.8" fill="#fff5ed" opacity="0.32"/><circle cx="95.3" cy="381.5" r="1.4" fill="#fff5ed" opacity="0.51"/><circle cx="272.0" cy="224.0" r="2.3" fill="#fff5ed" opacity="0.55"/><circle cx="235.8" cy="40.4" r="0.7" fill="#fff5ed" opacity="0.57"/><circle cx="754.6" cy="294.5" r="1.3" fill="#fff5ed" opacity="0.75"/><circle cx="472.6" cy="249.0" r="2.1" fill="#fff5ed" opacity="0.27"/><circle cx="113.5" cy="476.0" r="1.2" fill="#fff5ed" opacity="0.62"/><circle cx="783.7" cy="305.3" r="2.1" fill="#fff5ed" opacity="0.55"/><circle cx="382.4" cy="294.5" r="1.7" fill="#fff5ed" opacity="0.33"/><circle cx="556.6" cy="310.0" r="1.6" fill="#fff5ed" opacity="0.28"/><circle cx="390.8" cy="193.0" r="1.8" fill="#fff5ed" opacity="0.41"/>
+        
+        <g transform="translate(456 529.92)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 5: Red String at Sunrise. Next</text><text x="46" y="96" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter ready in Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Vermilion Gate · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

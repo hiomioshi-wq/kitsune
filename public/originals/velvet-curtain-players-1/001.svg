@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Velvet Curtain Players · Ch. 1 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fff6ec"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-375008"><rect width="912" height="730" rx="6"/></clipPath>
+        <linearGradient id="cp-375008-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#241624"/>
+          <stop offset="1" stop-color="#4d2b44"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-375008)">
+        <rect width="912" height="730" fill="url(#cp-375008-g)"/>
+        <circle cx="521.1" cy="434.7" r="2.6" fill="#fff6ec" opacity="0.31"/><circle cx="513.0" cy="84.8" r="2.1" fill="#fff6ec" opacity="0.43"/><circle cx="686.3" cy="107.5" r="1.8" fill="#fff6ec" opacity="0.68"/><circle cx="358.3" cy="51.3" r="1.3" fill="#fff6ec" opacity="0.77"/><circle cx="695.5" cy="261.0" r="2.5" fill="#fff6ec" opacity="0.53"/><circle cx="613.5" cy="407.3" r="0.6" fill="#fff6ec" opacity="0.72"/><circle cx="88.5" cy="454.3" r="1.5" fill="#fff6ec" opacity="0.77"/><circle cx="746.7" cy="69.6" r="1.6" fill="#fff6ec" opacity="0.32"/><circle cx="214.3" cy="188.7" r="1.5" fill="#fff6ec" opacity="0.74"/><circle cx="646.3" cy="131.6" r="2.2" fill="#fff6ec" opacity="0.65"/><circle cx="99.9" cy="388.1" r="1.3" fill="#fff6ec" opacity="0.55"/><circle cx="395.1" cy="435.2" r="1.2" fill="#fff6ec" opacity="0.52"/><circle cx="584.9" cy="44.9" r="2.3" fill="#fff6ec" opacity="0.71"/><circle cx="100.8" cy="323.7" r="2.3" fill="#fff6ec" opacity="0.51"/><circle cx="304.6" cy="369.0" r="1.7" fill="#fff6ec" opacity="0.36"/><circle cx="695.9" cy="255.9" r="2.7" fill="#fff6ec" opacity="0.61"/><circle cx="850.3" cy="307.5" r="1.6" fill="#fff6ec" opacity="0.66"/><circle cx="234.4" cy="8.8" r="2.2" fill="#fff6ec" opacity="0.75"/><circle cx="130.8" cy="40.4" r="1.7" fill="#fff6ec" opacity="0.53"/><circle cx="277.6" cy="113.4" r="1.5" fill="#fff6ec" opacity="0.39"/><circle cx="382.2" cy="118.7" r="2.5" fill="#fff6ec" opacity="0.40"/><circle cx="481.2" cy="353.9" r="1.6" fill="#fff6ec" opacity="0.53"/><circle cx="731.8" cy="37.6" r="1.2" fill="#fff6ec" opacity="0.51"/><circle cx="534.4" cy="76.6" r="0.9" fill="#fff6ec" opacity="0.36"/><circle cx="762.0" cy="42.8" r="2.7" fill="#fff6ec" opacity="0.56"/><circle cx="333.5" cy="307.5" r="1.5" fill="#fff6ec" opacity="0.66"/><circle cx="483.4" cy="1.1" r="1.0" fill="#fff6ec" opacity="0.63"/><circle cx="210.8" cy="86.8" r="1.9" fill="#fff6ec" opacity="0.27"/><circle cx="365.5" cy="79.2" r="1.9" fill="#fff6ec" opacity="0.56"/><circle cx="310.2" cy="306.9" r="1.4" fill="#fff6ec" opacity="0.42"/><circle cx="511.9" cy="385.6" r="1.5" fill="#fff6ec" opacity="0.69"/><circle cx="18.5" cy="343.5" r="2.2" fill="#fff6ec" opacity="0.38"/><circle cx="804.4" cy="48.0" r="1.2" fill="#fff6ec" opacity="0.46"/><circle cx="190.3" cy="291.5" r="2.8" fill="#fff6ec" opacity="0.52"/><circle cx="192.4" cy="473.0" r="1.5" fill="#fff6ec" opacity="0.62"/><circle cx="869.8" cy="266.2" r="2.3" fill="#fff6ec" opacity="0.52"/>
+        
+        <path d="M 0 0 Q 164.16 328.5 0 730 L 0 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 912 0 Q 747.8399999999999 328.5 912 730 L 912 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 456 0 L 216 730 L 696 730 Z" fill="#ffd479" opacity=".2"/>
+        <ellipse cx="456" cy="569.4" rx="230" ry="38" fill="#fff6ec" opacity=".35"/>
+        <g transform="translate(456 547.5)">
+          <ellipse cx="0" cy="-64" rx="34" ry="56" fill="#170d17"/>
+          <circle cx="0" cy="-140" r="24" fill="#170d17"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="565" width="864" height="132" rx="12" fill="#fff6ec" stroke="#170d17" stroke-width="4"/>
+      
+      <text x="46" y="607" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Velvet Curtain Players — Rehearsal for Nobody. The</text><text x="46" y="639" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">stage lights come on by themselves every Tuesday at</text><text x="46" y="671" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">midnight.</text>
+    </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#170d17" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 798)">
+      <defs>
+        <clipPath id="cp-375009"><rect width="912" height="626" rx="6"/></clipPath>
+        <linearGradient id="cp-375009-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#241624"/>
+          <stop offset="1" stop-color="#4d2b44"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-375009)">
+        <rect width="912" height="626" fill="url(#cp-375009-g)"/>
+        <circle cx="521.4" cy="2.8" r="1.9" fill="#fff6ec" opacity="0.33"/><circle cx="208.8" cy="376.9" r="0.8" fill="#fff6ec" opacity="0.39"/><circle cx="238.3" cy="115.5" r="2.8" fill="#fff6ec" opacity="0.51"/><circle cx="337.2" cy="24.4" r="1.8" fill="#fff6ec" opacity="0.48"/><circle cx="835.1" cy="230.0" r="0.9" fill="#fff6ec" opacity="0.47"/><circle cx="331.8" cy="171.4" r="2.1" fill="#fff6ec" opacity="0.76"/><circle cx="195.6" cy="162.5" r="0.6" fill="#fff6ec" opacity="0.64"/><circle cx="573.3" cy="310.8" r="0.7" fill="#fff6ec" opacity="0.41"/><circle cx="180.8" cy="1.7" r="2.4" fill="#fff6ec" opacity="0.70"/><circle cx="515.5" cy="40.5" r="1.9" fill="#fff6ec" opacity="0.73"/><circle cx="767.9" cy="287.9" r="2.5" fill="#fff6ec" opacity="0.31"/><circle cx="33.9" cy="372.8" r="2.1" fill="#fff6ec" opacity="0.37"/><circle cx="856.5" cy="182.5" r="2.7" fill="#fff6ec" opacity="0.63"/><circle cx="146.8" cy="188.7" r="1.8" fill="#fff6ec" opacity="0.73"/><circle cx="272.8" cy="139.3" r="2.4" fill="#fff6ec" opacity="0.71"/><circle cx="373.9" cy="39.9" r="2.7" fill="#fff6ec" opacity="0.69"/><circle cx="234.3" cy="124.6" r="1.0" fill="#fff6ec" opacity="0.78"/><circle cx="27.8" cy="280.5" r="1.5" fill="#fff6ec" opacity="0.48"/><circle cx="452.1" cy="305.4" r="2.2" fill="#fff6ec" opacity="0.29"/><circle cx="701.9" cy="38.4" r="1.5" fill="#fff6ec" opacity="0.29"/><circle cx="165.2" cy="133.9" r="0.6" fill="#fff6ec" opacity="0.75"/><circle cx="836.7" cy="279.6" r="1.1" fill="#fff6ec" opacity="0.39"/><circle cx="373.2" cy="307.3" r="2.4" fill="#fff6ec" opacity="0.53"/><circle cx="601.1" cy="389.4" r="2.1" fill="#fff6ec" opacity="0.33"/><circle cx="880.2" cy="275.4" r="2.4" fill="#fff6ec" opacity="0.54"/><circle cx="677.0" cy="67.3" r="2.4" fill="#fff6ec" opacity="0.79"/><circle cx="361.8" cy="251.4" r="1.7" fill="#fff6ec" opacity="0.76"/><circle cx="414.5" cy="27.2" r="0.9" fill="#fff6ec" opacity="0.66"/><circle cx="363.2" cy="398.1" r="1.7" fill="#fff6ec" opacity="0.42"/><circle cx="834.4" cy="281.9" r="2.3" fill="#fff6ec" opacity="0.58"/><circle cx="463.4" cy="41.0" r="1.1" fill="#fff6ec" opacity="0.70"/><circle cx="617.8" cy="79.9" r="2.0" fill="#fff6ec" opacity="0.67"/><circle cx="108.0" cy="160.9" r="1.7" fill="#fff6ec" opacity="0.59"/><circle cx="589.8" cy="309.8" r="0.7" fill="#fff6ec" opacity="0.29"/><circle cx="727.5" cy="215.8" r="1.1" fill="#fff6ec" opacity="0.73"/><circle cx="280.2" cy="232.9" r="1.8" fill="#fff6ec" opacity="0.74"/>
+        
+        <path d="M 0 0 Q 164.16 281.7 0 626 L 0 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 912 0 Q 747.8399999999999 281.7 912 626 L 912 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 456 0 L 216 626 L 696 626 Z" fill="#ffd479" opacity=".2"/>
+        <ellipse cx="456" cy="488.28000000000003" rx="230" ry="38" fill="#fff6ec" opacity=".35"/>
+        <g transform="translate(456 469.5)">
+          <ellipse cx="0" cy="-64" rx="34" ry="56" fill="#170d17"/>
+          <circle cx="0" cy="-140" r="24" fill="#170d17"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="124" rx="12" fill="#fff6ec" stroke="#170d17" stroke-width="4"/>
+      <text x="46" y="52" fill="#b83b5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">JUN</text>
+      <text x="46" y="86" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every quiet hour leaves a clue if you know where to</text><text x="46" y="118" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">listen.</text>
+    </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#170d17" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Velvet Curtain Players · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

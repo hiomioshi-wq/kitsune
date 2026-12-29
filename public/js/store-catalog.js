@@ -145,7 +145,8 @@ export const STORE_CATALOG = [
     ["ドキドキ","dokidoki","Heartbeat / excitement"],["シーン","shiin","Dead silence (SFX)"],
     ["物語","ものがたり","Story / tale"],["図書館","としょかん","Library"],["表紙","ひょうし","Book cover"]
   ];
-  let deck = JSON.parse(localStorage.getItem("kt_kanji_deck") || "null") || SEED.map(([w,r,m])=>({w,r,m}));
+  let deck = SEED.map(([w,r,m])=>({w,r,m}));
+  try { deck = JSON.parse(localStorage.getItem("kt_kanji_deck") || "null") || deck; } catch {}
   let idx = 0, flipped = false;
   const $ = (s) => document.querySelector(s);
   function show() {
@@ -400,7 +401,8 @@ export const STORE_CATALOG = [
   <div class="grid" id="g"></div>
 <script>
   const PROMPTS = ["Classic Pre-1920","Translated Manga","Under 150 Pages","Sci-Fi Novella","Folklore / Myth","Award Winner","Cozy Mystery","Non-Fiction","Short Stories","Debut Author","Set in Winter","One-Shot Manga","Free Space ★","Poetry Book","Historical","Found Family","Library Pick","Recommended","Audiobook","Re-read Favorite","Series Finale","Artbook / Zine","Epistolary","Botanical Cover","500+ Pages"];
-  let on = new Set(JSON.parse(localStorage.getItem("kt_bingo_26") || "[12]"));
+  let on = new Set([12]);
+  try { on = new Set(JSON.parse(localStorage.getItem("kt_bingo_26") || "[12]")); } catch {}
   function draw() {
     g.innerHTML = PROMPTS.map((p, i) => '<button type="button" class="cell' + (on.has(i) ? ' on' : '') + '" data-i="' + i + '">' + p + '</button>').join("");
     cnt.textContent = on.size + " / 25";

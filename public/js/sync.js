@@ -1,4 +1,4 @@
-import { mergeChoiceJournals } from "./vnbranch.js";
+import { mergeChoiceJournals } from "./vn-engine.js";
 // Sync between devices without an account: a sync file in a folder your cloud drive already syncs
 // (iCloud Drive, Dropbox, OneDrive, Google Drive), or a sync code you paste on the other device.
 // Both carry the same snapshot and merge it, so nothing is overwritten: the newest position wins,

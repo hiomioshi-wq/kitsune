@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102133"/>
+      <stop offset="55%" stop-color="#244766"/>
+      <stop offset="100%" stop-color="#09131d"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  
+      <circle cx="445" cy="145" r="56" fill="#8fd8ff" opacity="0.28"/>
+      <circle cx="445" cy="145" r="34" fill="#fff6e6" opacity="0.9"/>
+      <path d="M0 430 L110 270 L215 360 L330 220 L455 370 L600 290 L600 660 L0 660 Z" fill="#244766" opacity="0.88"/>
+      <path d="M110 270 L165 360 L90 430 Z M330 220 L390 340 L295 390 Z" fill="#fff6e6" opacity="0.24"/>
+      <path d="M0 495 Q150 470 300 500 T600 485 L600 660 L0 660 Z" fill="#09131d" opacity="0.82"/>
+      <path d="M180 460 L235 455 L245 430 L265 455 L320 460 L295 492 L205 492 Z" fill="#1b1d33" stroke="#d7e8f5" stroke-width="2.5"/>
+      <line x1="255" y1="455" x2="255" y2="385" stroke="#d7e8f5" stroke-width="3"/>
+      <path d="M255 392 L288 418 L255 430 Z" fill="#fff6e6" opacity="0.85"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#d7e8f5" stroke-width="2" opacity="0.45"/>
+  <rect x="30" y="640" width="540" height="206" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="52" y="718" font-size="46" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33"><tspan x="52" dy="0">The Icebound</tspan><tspan x="52" dy="50">Ledger</tspan></text>
+  <text x="52" y="822" font-size="19" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#b42a3a" font-weight="700" letter-spacing="1.2">A KITSUNE ORIGINAL · FRANKENSTEIN SEQUEL</text>
+</svg>

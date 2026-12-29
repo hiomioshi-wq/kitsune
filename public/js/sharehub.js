@@ -1,22 +1,11 @@
 // Share Hub: way better sharing for manga, comics, and writing.
 // Supports: Interactive Single-File HTML5 Reader, Social Promo Card PNG (copy/download),
 // Vertical Webtoon Strip PNG, High-Res PNG ZIP, CBZ/EPUB + Native Share Sheet, Print/PDF, and Shareable Credit/JSON.
-import { $, esc, toast, modal, getJSZip, plural } from "./util.js";
+import { $, esc, toast, modal, getJSZip, plural, downloadBlob } from "./util.js";
 import { coverSrc, pageSrc } from "./store.js";
 import { licenseLine, packComic, packText } from "./views/create.js";
 
 const safeName = (s) => String(s || "work").replace(/[^\w\s.-]/g, "").trim().slice(0, 60) || "work";
-
-function downloadBlob(blob, filename) {
-  const a = document.createElement("a");
-  const url = URL.createObjectURL(blob);
-  a.href = url;
-  a.download = filename;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
-}
 
 function blobToDataUrl(blob) {
   return new Promise((resolve, reject) => {
@@ -172,11 +161,18 @@ render();
 </body>
 </html>`;
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-  if (openTab) {
+  if (openTab === true || openTab === "tab") {
     const url = URL.createObjectURL(blob);
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
     return;
+  }
+  if (openTab === "share") {
+    const file = new File([blob], `${safeName(title)}-reader.html`, { type: "text/html" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], title, text: `${title} — by ${creator}` }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
   }
   downloadBlob(blob, `${safeName(title)}-reader.html`);
 }
@@ -189,7 +185,7 @@ const CARD_THEMES = {
 };
 
 // 2. Social Promo Card Generator (1200x630 PNG)
-export async function renderSocialCard(item, themeKey = "editorial") {
+export async function renderSocialCard(item, themeKey = "editorial", badgeText = "NEW RELEASE") {
   const th = CARD_THEMES[themeKey] || CARD_THEMES.editorial;
   const c = document.createElement("canvas");
   c.width = 1200;
@@ -290,9 +286,21 @@ export async function renderSocialCard(item, themeKey = "editorial") {
     g.strokeStyle = "rgba(255,255,255,0.2)";
     g.lineWidth = 1.5;
     g.strokeRect(px, 505, pw, 38);
-    g.fillStyle = "#f2f4fa";
+    g.fillStyle = th.text;
     g.fillText(p, px + 14, 530);
     px += pw + 12;
+  }
+
+  if (badgeText) {
+    g.save();
+    g.font = "800 15px system-ui, sans-serif";
+    const bw = g.measureText(badgeText).width + 32;
+    g.fillStyle = th.accent;
+    g.fillRect(1140 - bw, 46, bw, 34);
+    g.fillStyle = "#111116";
+    g.textAlign = "center";
+    g.fillText(badgeText, 1140 - bw / 2, 68);
+    g.restore();
   }
 
   return await new Promise((res) => c.toBlob(res, "image/png"));
@@ -408,63 +416,82 @@ export async function openShareHub(item) {
   const isManga = item.type === "manga";
   const creditText = `“${item.title}” by ${w.creator} (${licenseLine(w)}) — created with Kitsune Studio`;
 
+  let curTheme = "editorial", curBadge = "NEW RELEASE";
   const m = modal({
     title: `Share “${item.title}”`,
     body: `
       <div class="sh-wrap">
         <div class="sh-preview">
+          <div class="sh-theme-bar">
+            <span class="sh-lbl">Card Theme</span>
+            <div class="sh-swatches">
+              <button type="button" class="sh-sw on" data-shtheme="editorial"><i style="background:linear-gradient(135deg,#12131d,#ff7854)"></i>Editorial</button>
+              <button type="button" class="sh-sw" data-shtheme="ink"><i style="background:linear-gradient(135deg,#f5f3ee,#c83828)"></i>Manga Ink</button>
+              <button type="button" class="sh-sw" data-shtheme="sunset"><i style="background:linear-gradient(135deg,#522146,#ffd166)"></i>Sunset</button>
+              <button type="button" class="sh-sw" data-shtheme="cyber"><i style="background:linear-gradient(135deg,#080d1a,#38bdf8)"></i>Cyber</button>
+              <select class="field" id="sh-badge-sel" style="width:auto;padding:3px 8px;font-size:11px" aria-label="Promo card badge">
+                <option value="NEW RELEASE">Badge: NEW RELEASE</option>
+                <option value="ONE-SHOT">Badge: ONE-SHOT</option>
+                <option value="ISSUE #1">Badge: ISSUE #1</option>
+                <option value="COMPLETE">Badge: COMPLETE</option>
+                <option value="">No Badge</option>
+              </select>
+            </div>
+          </div>
           <div id="sh-card-box" class="sh-card-box"><span class="muted">Generating promo card…</span></div>
           <div class="sh-card-acts">
-            <select class="field" id="sh-card-theme" style="width:auto;padding:4px 8px;font-size:12px" aria-label="Promo card theme">
-              <option value="editorial">Theme: Dark Editorial</option>
-              <option value="ink">Theme: Manga Ink</option>
-              <option value="sunset">Theme: Sunset Gold</option>
-              <option value="cyber">Theme: Neon Cyber</option>
-            </select>
-            <button class="btn btn-sm btn-accent" type="button" id="sh-copy-card">Copy Promo Card</button>
+            <button class="btn btn-sm btn-accent" type="button" id="sh-copy-card">📋 Copy Card</button>
             <button class="btn btn-sm" type="button" id="sh-share-card">📤 Share Card</button>
-            <button class="btn btn-sm" type="button" id="sh-dl-card">Download Promo PNG</button>
-            ${isManga ? `<button class="btn btn-sm" type="button" id="sh-copy-p1">Copy Page 1</button>` : ""}
-            <button class="btn btn-sm" type="button" id="sh-copy-post">Copy Social Post</button>
-            <button class="btn btn-sm" type="button" id="sh-copy-embed">Copy Markdown Embed</button>
-            <button class="btn btn-sm" type="button" id="sh-copy-credit">Copy Credit</button>
-            <button class="btn btn-sm" type="button" id="sh-tab-html">🌐 Preview Web Reader</button>
+            <button class="btn btn-sm" type="button" id="sh-dl-card">⬇ Card PNG</button>
+            ${isManga ? `<button class="btn btn-sm" type="button" id="sh-copy-p1">📄 Copy P1</button>` : ""}
+            <button class="btn btn-sm" type="button" id="sh-copy-post">✍️ Copy Post</button>
+            <button class="btn btn-sm" type="button" id="sh-copy-embed">🔗 Markdown</button>
+            <button class="btn btn-sm" type="button" id="sh-copy-credit">©️ Credit</button>
+            <button class="btn btn-sm" type="button" id="sh-tab-html">🌐 Preview Reader</button>
+            <button class="btn btn-sm" type="button" id="sh-share-html">📤 Share HTML</button>
             <button class="btn btn-sm" type="button" id="sh-read-now">📖 Read Now</button>
           </div>
         </div>
         <div class="sh-grid">
-          <button class="sh-opt" type="button" id="sh-html">
-            <strong>🌐 Interactive Web Reader (.html)</strong>
-            <span>Single self-contained file anyone can open in any browser — no app needed!</span>
+          <button class="sh-opt sh-opt-hero" type="button" id="sh-html">
+            <div class="sh-opt-top"><span class="sh-ic">🌐</span><span class="sh-fmt">.HTML</span></div>
+            <strong>Interactive Web Reader</strong>
+            <span>Self-contained reader with Single, 2-Page Spread, Webtoon Strip & swipe controls.</span>
           </button>
           <button class="sh-opt" type="button" id="sh-pkg">
-            <strong>📦 ${isManga ? "CBZ Comic Archive" : "EPUB Book"} & Native Share</strong>
-            <span>Standard ${isManga ? ".cbz" : ".epub"} with ComicInfo/license metadata. Uses OS share sheet on mobile.</span>
+            <div class="sh-opt-top"><span class="sh-ic">📦</span><span class="sh-fmt">${isManga ? ".CBZ" : ".EPUB"}</span></div>
+            <strong>${isManga ? "Comic Archive" : "EPUB Book"} & Share</strong>
+            <span>Standard ${isManga ? ".cbz" : ".epub"} with license metadata & OS share sheet.</span>
           </button>
           ${isManga ? `
           <button class="sh-opt" type="button" id="sh-strip">
-            <strong>📜 Vertical Webtoon Strip (.png)</strong>
-            <span>Stitches all ${plural(item.pages || 0, "page")} into one long social-ready PNG strip.</span>
-          </button>
-          <button class="sh-opt" type="button" id="sh-zip">
-            <strong>🖼️ High-Res PNG Pages (.zip)</strong>
-            <span>Download every page as an individual crisp image inside a ZIP.</span>
+            <div class="sh-opt-top"><span class="sh-ic">📜</span><span class="sh-fmt">.PNG</span></div>
+            <strong>Vertical Webtoon Strip</strong>
+            <span>Stitches all ${plural(item.pages || 0, "page")} into one long social-ready strip.</span>
           </button>
           <button class="sh-opt" type="button" id="sh-carousel">
-            <strong>📱 Social Carousel 4:5 (.zip)</strong>
-            <span>1080×1350 framed slides ready for Instagram, Threads & Bluesky carousels.</span>
+            <div class="sh-opt-top"><span class="sh-ic">📱</span><span class="sh-fmt">4:5 .ZIP</span></div>
+            <strong>Social Carousel Slides</strong>
+            <span>1080×1350 framed slides for Instagram, Threads & Bluesky.</span>
+          </button>
+          <button class="sh-opt" type="button" id="sh-zip">
+            <div class="sh-opt-top"><span class="sh-ic">🖼️</span><span class="sh-fmt">PNG .ZIP</span></div>
+            <strong>High-Res Page Bundle</strong>
+            <span>Every page exported as an individual crisp PNG in a ZIP.</span>
           </button>
           <button class="sh-opt" type="button" id="sh-print">
-            <strong>🖨️ Print / Save as PDF</strong>
-            <span>Opens a clean print-ready booklet layout for PDF export or physical zines.</span>
+            <div class="sh-opt-top"><span class="sh-ic">🖨️</span><span class="sh-fmt">PDF / PRINT</span></div>
+            <strong>Print-Ready Booklet</strong>
+            <span>Clean print layout for PDF export or physical zines.</span>
           </button>
           ` : ""}
-          <button class="sh-opt" type="button" id="sh-kit">
-            <strong>🎁 Creator Press Kit (.zip)</strong>
-            <span>Bundles your ${isManga ? "CBZ" : "EPUB"}, Social Promo Card PNG, and Credit/License file in one ZIP.</span>
+          <button class="sh-opt sh-opt-kit" type="button" id="sh-kit">
+            <div class="sh-opt-top"><span class="sh-ic">🎁</span><span class="sh-fmt">ALL-IN-ONE</span></div>
+            <strong>Creator Press Kit (.zip)</strong>
+            <span>Bundles your ${isManga ? "CBZ" : "EPUB"}, Promo Card PNG, and Credit/License file.</span>
           </button>
         </div>
-        <p class="status" id="sh-st" style="margin:8px 0 0"></p>
+        <p class="status" id="sh-st" style="margin:6px 0 0"></p>
       </div>
     `,
     actions: `<button class="btn" type="button" data-close>Done</button>`,
@@ -474,17 +501,28 @@ export async function openShareHub(item) {
   const setStatus = (msg, err = false) => { st.className = "status" + (err ? " err" : ""); st.textContent = msg; };
 
   let cardBlob = null;
-  const buildCard = (themeKey) => {
-    renderSocialCard(item, themeKey).then((blob) => {
+  const buildCard = (themeKey, badge = curBadge) => {
+    curTheme = themeKey;
+    curBadge = badge;
+    renderSocialCard(item, themeKey, badge).then((blob) => {
       cardBlob = blob;
       const box = $("#sh-card-box", m.root);
       if (!box) return;
+      if (box.dataset.blobUrl) URL.revokeObjectURL(box.dataset.blobUrl);
       const url = URL.createObjectURL(blob);
+      box.dataset.blobUrl = url;
       box.innerHTML = `<img src="${url}" alt="Social promo card" style="width:100%;border-radius:10px;display:block">`;
     }).catch(() => {});
   };
-  buildCard("editorial");
-  $("#sh-card-theme", m.root).onchange = (e) => buildCard(e.target.value);
+  buildCard("editorial", "NEW RELEASE");
+  $("#sh-badge-sel", m.root).onchange = (e) => buildCard(curTheme, e.target.value);
+  m.root.querySelectorAll("[data-shtheme]").forEach((btn) => {
+    btn.onclick = () => {
+      m.root.querySelectorAll("[data-shtheme]").forEach((b) => b.classList.remove("on"));
+      btn.classList.add("on");
+      buildCard(btn.dataset.shtheme, curBadge);
+    };
+  });
 
   $("#sh-copy-card", m.root).onclick = async () => {
     if (!cardBlob) return toast("Card is still rendering…");
@@ -557,6 +595,14 @@ export async function openShareHub(item) {
     } catch (e) { setStatus(e.message || "Preview failed.", true); }
   };
 
+  $("#sh-share-html", m.root).onclick = async () => {
+    try {
+      setStatus("Preparing HTML5 reader to share…");
+      await exportInteractiveHtml(item, (i, n) => setStatus(`Embedding page ${i}/${n}…`), "share");
+      setStatus("Ready to share!");
+    } catch (e) { setStatus(e.message || "Share failed.", true); }
+  };
+
   $("#sh-html", m.root).onclick = async () => {
     try {
       setStatus("Building interactive HTML5 reader…");
@@ -623,8 +669,7 @@ export async function openShareHub(item) {
       const s = item.source || {};
       const pkg = isManga ? await packComic(item) : s.kind === "text" ? await packText(item) : s.blob ? new File([s.blob], `${safeName(item.title)}.${s.kind === "epub" ? "epub" : "pdf"}`) : null;
       if (pkg) zip.file(pkg.name, pkg);
-      const themeKey = $("#sh-card-theme", m.root)?.value || "editorial";
-      const card = cardBlob || await renderSocialCard(item, themeKey);
+      const card = cardBlob || await renderSocialCard(item, curTheme);
       if (card) zip.file(`${safeName(item.title)}-promo-card.png`, card);
       zip.file("CREDIT-AND-LICENSE.txt", `${item.title}\nby ${w.creator}\n\n${item.description || ""}\n\nLicense: ${licenseLine(w)}\nCreated with Kitsune Studio`);
       const out = await zip.generateAsync({ type: "blob" });

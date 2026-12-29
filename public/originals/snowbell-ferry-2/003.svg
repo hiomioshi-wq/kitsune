@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Snowbell Ferry · Ch. 2 · Page 3</title>
+    <rect width="1000" height="1500" fill="#f6f7f9"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1402069"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1402069-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182838"/><stop offset="1" stop-color="#355570"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1402069)">
+        <rect width="912" height="730" fill="url(#cp3-1402069-g)"/>
+        <circle cx="557.5" cy="102.4" r="0.7" fill="#ffe08c" opacity="0.34"/><circle cx="58.0" cy="403.1" r="0.6" fill="#ffe08c" opacity="0.42"/><circle cx="206.3" cy="158.3" r="1.6" fill="#ffe08c" opacity="0.61"/><circle cx="431.0" cy="411.6" r="2.3" fill="#ffe08c" opacity="0.35"/><circle cx="438.7" cy="93.6" r="0.7" fill="#ffe08c" opacity="0.48"/><circle cx="147.8" cy="193.0" r="2.5" fill="#ffe08c" opacity="0.69"/><circle cx="654.7" cy="424.3" r="2.3" fill="#ffe08c" opacity="0.77"/><circle cx="258.2" cy="204.4" r="1.4" fill="#ffe08c" opacity="0.36"/><circle cx="777.6" cy="207.2" r="2.2" fill="#ffe08c" opacity="0.50"/><circle cx="408.8" cy="412.1" r="1.4" fill="#ffe08c" opacity="0.77"/><circle cx="663.9" cy="169.7" r="2.4" fill="#ffe08c" opacity="0.59"/><circle cx="447.5" cy="232.7" r="1.9" fill="#ffe08c" opacity="0.41"/><circle cx="711.0" cy="175.1" r="1.5" fill="#ffe08c" opacity="0.63"/><circle cx="489.9" cy="402.4" r="1.6" fill="#ffe08c" opacity="0.79"/><circle cx="13.7" cy="38.8" r="1.9" fill="#ffe08c" opacity="0.49"/><circle cx="357.8" cy="131.4" r="1.1" fill="#ffe08c" opacity="0.55"/><circle cx="277.6" cy="374.8" r="1.8" fill="#ffe08c" opacity="0.47"/><circle cx="215.4" cy="455.3" r="2.1" fill="#ffe08c" opacity="0.39"/><circle cx="897.1" cy="149.7" r="1.2" fill="#ffe08c" opacity="0.72"/><circle cx="578.2" cy="25.4" r="2.7" fill="#ffe08c" opacity="0.54"/><circle cx="703.4" cy="435.3" r="2.0" fill="#ffe08c" opacity="0.42"/><circle cx="782.4" cy="417.7" r="2.5" fill="#ffe08c" opacity="0.75"/><circle cx="908.4" cy="124.3" r="2.5" fill="#ffe08c" opacity="0.56"/><circle cx="476.5" cy="84.3" r="1.0" fill="#ffe08c" opacity="0.67"/><circle cx="126.6" cy="216.1" r="0.7" fill="#ffe08c" opacity="0.38"/><circle cx="485.0" cy="196.3" r="2.6" fill="#ffe08c" opacity="0.42"/><circle cx="625.0" cy="66.8" r="1.0" fill="#ffe08c" opacity="0.28"/><circle cx="308.8" cy="78.0" r="2.6" fill="#ffe08c" opacity="0.47"/><circle cx="266.8" cy="310.9" r="1.9" fill="#ffe08c" opacity="0.53"/><circle cx="472.0" cy="261.9" r="2.4" fill="#ffe08c" opacity="0.65"/><circle cx="243.7" cy="119.1" r="1.6" fill="#ffe08c" opacity="0.35"/><circle cx="591.9" cy="355.0" r="1.6" fill="#ffe08c" opacity="0.64"/><circle cx="325.4" cy="179.6" r="2.0" fill="#ffe08c" opacity="0.60"/><circle cx="471.6" cy="255.2" r="1.1" fill="#ffe08c" opacity="0.71"/><circle cx="778.0" cy="15.6" r="1.2" fill="#ffe08c" opacity="0.67"/><circle cx="564.5" cy="449.0" r="1.3" fill="#ffe08c" opacity="0.60"/><circle cx="7.4" cy="76.1" r="2.5" fill="#ffe08c" opacity="0.71"/><circle cx="900.5" cy="440.3" r="1.6" fill="#ffe08c" opacity="0.39"/>
+        <rect x="0" y="467.2" width="912" height="262.8" fill="#355570" opacity=".85"/>
+        <g transform="translate(456 452.6)">
+          <path d="M -180 0 L 180 0 L 140 50 L -140 50 Z" fill="#f6f7f9" stroke="#101a24" stroke-width="5"/>
+          <rect x="-110" y="-76" width="220" height="76" rx="8" fill="#ffe08c" stroke="#101a24" stroke-width="5"/>
+          <rect x="-80" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-10" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="60" y="-56" width="36" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-24" y="-116" width="44" height="40" fill="#c85a53" stroke="#101a24" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#f6f7f9" stroke="#101a24" stroke-width="4"/>
+    <text x="46" y="595" fill="#c85a53" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">FRIEND</text>
+    <text x="46" y="629" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every road in &quot;Bell in the Mist&quot; loops back to</text><text x="46" y="661" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">kindness.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#101a24" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1402070"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1402070-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182838"/><stop offset="1" stop-color="#355570"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1402070)">
+        <rect width="912" height="626" fill="url(#cp3-1402070-g)"/>
+        <circle cx="557.9" cy="124.8" r="2.2" fill="#ffe08c" opacity="0.36"/><circle cx="665.9" cy="243.0" r="1.6" fill="#ffe08c" opacity="0.37"/><circle cx="670.2" cy="159.2" r="2.6" fill="#ffe08c" opacity="0.44"/><circle cx="409.9" cy="333.4" r="2.8" fill="#ffe08c" opacity="0.61"/><circle cx="578.3" cy="86.5" r="1.4" fill="#ffe08c" opacity="0.41"/><circle cx="778.1" cy="394.5" r="1.8" fill="#ffe08c" opacity="0.73"/><circle cx="761.8" cy="136.7" r="1.4" fill="#ffe08c" opacity="0.64"/><circle cx="84.8" cy="19.6" r="2.7" fill="#ffe08c" opacity="0.45"/><circle cx="744.2" cy="17.5" r="0.9" fill="#ffe08c" opacity="0.46"/><circle cx="278.0" cy="281.0" r="1.2" fill="#ffe08c" opacity="0.30"/><circle cx="419.9" cy="100.6" r="1.4" fill="#ffe08c" opacity="0.34"/><circle cx="86.3" cy="199.2" r="2.8" fill="#ffe08c" opacity="0.27"/><circle cx="70.6" cy="294.2" r="1.9" fill="#ffe08c" opacity="0.55"/><circle cx="535.9" cy="256.2" r="1.2" fill="#ffe08c" opacity="0.46"/><circle cx="893.9" cy="263.0" r="2.6" fill="#ffe08c" opacity="0.29"/><circle cx="35.9" cy="340.0" r="1.1" fill="#ffe08c" opacity="0.64"/><circle cx="573.6" cy="182.3" r="1.2" fill="#ffe08c" opacity="0.59"/><circle cx="8.9" cy="256.5" r="1.4" fill="#ffe08c" opacity="0.68"/><circle cx="306.4" cy="399.1" r="1.8" fill="#ffe08c" opacity="0.48"/><circle cx="90.5" cy="369.7" r="2.7" fill="#ffe08c" opacity="0.44"/><circle cx="486.4" cy="405.5" r="2.3" fill="#ffe08c" opacity="0.77"/><circle cx="225.8" cy="334.2" r="1.9" fill="#ffe08c" opacity="0.60"/><circle cx="549.7" cy="381.6" r="1.6" fill="#ffe08c" opacity="0.58"/><circle cx="543.2" cy="395.9" r="2.2" fill="#ffe08c" opacity="0.64"/><circle cx="244.9" cy="17.1" r="2.5" fill="#ffe08c" opacity="0.36"/><circle cx="828.5" cy="378.8" r="1.3" fill="#ffe08c" opacity="0.55"/><circle cx="503.5" cy="307.7" r="1.7" fill="#ffe08c" opacity="0.41"/><circle cx="512.6" cy="19.6" r="1.6" fill="#ffe08c" opacity="0.31"/><circle cx="264.5" cy="189.9" r="1.7" fill="#ffe08c" opacity="0.38"/><circle cx="84.2" cy="243.3" r="1.0" fill="#ffe08c" opacity="0.26"/><circle cx="195.1" cy="219.4" r="1.1" fill="#ffe08c" opacity="0.37"/><circle cx="279.2" cy="89.9" r="1.4" fill="#ffe08c" opacity="0.39"/><circle cx="541.0" cy="273.8" r="2.6" fill="#ffe08c" opacity="0.72"/><circle cx="871.1" cy="278.7" r="1.3" fill="#ffe08c" opacity="0.48"/><circle cx="401.2" cy="230.5" r="0.8" fill="#ffe08c" opacity="0.77"/><circle cx="886.9" cy="389.7" r="0.8" fill="#ffe08c" opacity="0.28"/><circle cx="252.0" cy="364.6" r="1.9" fill="#ffe08c" opacity="0.61"/><circle cx="247.2" cy="240.4" r="1.1" fill="#ffe08c" opacity="0.60"/>
+        <rect x="0" y="400.64" width="912" height="225.35999999999999" fill="#355570" opacity=".85"/>
+        <g transform="translate(456 388.12)">
+          <path d="M -180 0 L 180 0 L 140 50 L -140 50 Z" fill="#f6f7f9" stroke="#101a24" stroke-width="5"/>
+          <rect x="-110" y="-76" width="220" height="76" rx="8" fill="#ffe08c" stroke="#101a24" stroke-width="5"/>
+          <rect x="-80" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-10" y="-56" width="52" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="60" y="-56" width="36" height="34" rx="5" fill="#355570" stroke="#101a24" stroke-width="3"/>
+          <rect x="-24" y="-116" width="44" height="40" fill="#c85a53" stroke="#101a24" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f6f7f9" stroke="#101a24" stroke-width="4"/>
+    <text x="46" y="52" fill="#c85a53" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">RIKU</text>
+    <text x="46" y="86" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then let's walk it all the way to the end.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#101a24" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Snowbell Ferry · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#101a24" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

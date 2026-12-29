@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Sundown Caravan · Ch. 2 · Page 5</title>
+    <rect width="1000" height="1500" fill="#fff6ea"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-690123"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp2-690123-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f2b"/><stop offset="1" stop-color="#8f4f3f"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-690123)">
+      <rect width="912" height="730" fill="url(#cp2-690123-g)"/>
+      <circle cx="633.8" cy="15.7" r="2.2" fill="#fff6ea" opacity="0.53"/><circle cx="70.5" cy="42.0" r="2.6" fill="#fff6ea" opacity="0.73"/><circle cx="475.9" cy="51.5" r="1.3" fill="#fff6ea" opacity="0.45"/><circle cx="19.9" cy="56.1" r="1.7" fill="#fff6ea" opacity="0.55"/><circle cx="868.4" cy="188.0" r="1.1" fill="#fff6ea" opacity="0.48"/><circle cx="499.6" cy="316.6" r="1.5" fill="#fff6ea" opacity="0.56"/><circle cx="802.5" cy="122.5" r="1.3" fill="#fff6ea" opacity="0.71"/><circle cx="599.0" cy="227.8" r="1.1" fill="#fff6ea" opacity="0.52"/><circle cx="390.6" cy="358.5" r="2.6" fill="#fff6ea" opacity="0.78"/><circle cx="19.9" cy="119.6" r="2.3" fill="#fff6ea" opacity="0.54"/><circle cx="262.3" cy="20.0" r="2.4" fill="#fff6ea" opacity="0.64"/><circle cx="439.5" cy="25.1" r="1.9" fill="#fff6ea" opacity="0.31"/><circle cx="789.6" cy="151.7" r="2.3" fill="#fff6ea" opacity="0.76"/><circle cx="317.8" cy="148.7" r="2.2" fill="#fff6ea" opacity="0.57"/><circle cx="229.4" cy="167.9" r="1.2" fill="#fff6ea" opacity="0.74"/><circle cx="478.5" cy="177.6" r="2.7" fill="#fff6ea" opacity="0.80"/><circle cx="901.9" cy="264.0" r="1.8" fill="#fff6ea" opacity="0.71"/><circle cx="398.3" cy="283.3" r="0.8" fill="#fff6ea" opacity="0.74"/><circle cx="607.6" cy="297.0" r="2.5" fill="#fff6ea" opacity="0.55"/><circle cx="709.9" cy="18.0" r="2.5" fill="#fff6ea" opacity="0.35"/><circle cx="287.8" cy="358.0" r="1.2" fill="#fff6ea" opacity="0.25"/><circle cx="61.6" cy="324.8" r="2.7" fill="#fff6ea" opacity="0.30"/><circle cx="571.2" cy="187.0" r="1.7" fill="#fff6ea" opacity="0.33"/><circle cx="13.7" cy="121.0" r="1.5" fill="#fff6ea" opacity="0.33"/><circle cx="884.8" cy="278.5" r="1.3" fill="#fff6ea" opacity="0.59"/><circle cx="644.3" cy="264.8" r="1.1" fill="#fff6ea" opacity="0.41"/><circle cx="218.2" cy="407.5" r="1.1" fill="#fff6ea" opacity="0.58"/><circle cx="544.2" cy="198.3" r="1.7" fill="#fff6ea" opacity="0.76"/><circle cx="452.6" cy="319.3" r="0.7" fill="#fff6ea" opacity="0.67"/><circle cx="288.3" cy="76.3" r="2.1" fill="#fff6ea" opacity="0.34"/><circle cx="399.1" cy="212.7" r="1.8" fill="#fff6ea" opacity="0.36"/><circle cx="264.1" cy="314.3" r="1.2" fill="#fff6ea" opacity="0.31"/><circle cx="609.9" cy="66.3" r="2.2" fill="#fff6ea" opacity="0.54"/><circle cx="153.7" cy="455.8" r="1.9" fill="#fff6ea" opacity="0.28"/>
+      
+        <circle cx="656.64" cy="204.4" r="78" fill="#ffd27a" opacity=".9"/>
+        <path d="M 0 730 L 0 452.6 Q 273.59999999999997 350.4 528.9599999999999 467.2 T 912 408.8 L 912 730 Z" fill="#d67a4b" opacity=".75"/>
+        <path d="M 0 730 L 0 540.2 Q 383.03999999999996 467.2 711.36 569.4 L 912 525.6 L 912 730 Z" fill="#241219" opacity=".32"/>
+        <g transform="translate(310.08000000000004 438)">
+          <path d="M -10 0 L -10 -70 L 10 -70 L 10 0 Z" fill="#241219" opacity=".85"/>
+          <path d="M -38 -36 L -10 -36 L -10 -50 L -28 -50 L -28 -68 L -38 -68 Z" fill="#241219" opacity=".85"/>
+          <path d="M 10 -46 L 34 -46 L 34 -74 L 24 -74 L 24 -56 L 10 -56 Z" fill="#241219" opacity=".85"/>
+        </g>
+      <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fff6ea" stroke="#241219" stroke-width="4"/>
+    <text x="46" y="595" fill="#d67a4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KEEPER</text>
+    <text x="46" y="629" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Take this lantern for the road back. The next</text><text x="46" y="661" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter starts at sunrise.</text>
+  </g>
+    </g>
+    <rect width="912" height="730" rx="6" fill="none" stroke="#241219" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 798)">
+    <defs>
+      <clipPath id="cp2-690124"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp2-690124-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f2b"/><stop offset="1" stop-color="#8f4f3f"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-690124)">
+      <rect width="912" height="626" fill="url(#cp2-690124-g)"/>
+      <circle cx="634.1" cy="50.4" r="1.5" fill="#fff6ea" opacity="0.55"/><circle cx="678.3" cy="340.3" r="1.4" fill="#fff6ea" opacity="0.68"/><circle cx="27.8" cy="67.5" r="2.3" fill="#fff6ea" opacity="0.28"/><circle cx="910.8" cy="28.5" r="2.2" fill="#fff6ea" opacity="0.26"/><circle cx="96.1" cy="167.4" r="1.7" fill="#fff6ea" opacity="0.42"/><circle cx="217.9" cy="93.6" r="0.7" fill="#fff6ea" opacity="0.60"/><circle cx="909.6" cy="284.8" r="2.6" fill="#fff6ea" opacity="0.58"/><circle cx="425.6" cy="39.6" r="2.4" fill="#fff6ea" opacity="0.61"/><circle cx="357.1" cy="147.3" r="1.3" fill="#fff6ea" opacity="0.74"/><circle cx="801.1" cy="30.1" r="2.1" fill="#fff6ea" opacity="0.62"/><circle cx="18.3" cy="379.2" r="1.4" fill="#fff6ea" opacity="0.40"/><circle cx="78.2" cy="21.2" r="2.8" fill="#fff6ea" opacity="0.72"/><circle cx="149.3" cy="274.1" r="2.7" fill="#fff6ea" opacity="0.69"/><circle cx="363.8" cy="38.7" r="1.8" fill="#fff6ea" opacity="0.80"/><circle cx="197.6" cy="373.7" r="1.9" fill="#fff6ea" opacity="0.55"/><circle cx="156.5" cy="379.6" r="2.7" fill="#fff6ea" opacity="0.33"/><circle cx="285.9" cy="87.3" r="1.2" fill="#fff6ea" opacity="0.29"/><circle cx="191.7" cy="109.0" r="2.3" fill="#fff6ea" opacity="0.47"/><circle cx="16.9" cy="118.5" r="0.9" fill="#fff6ea" opacity="0.31"/><circle cx="222.2" cy="363.4" r="2.5" fill="#fff6ea" opacity="0.25"/><circle cx="70.8" cy="339.2" r="1.5" fill="#fff6ea" opacity="0.60"/><circle cx="417.1" cy="254.6" r="2.2" fill="#fff6ea" opacity="0.70"/><circle cx="212.5" cy="28.5" r="0.7" fill="#fff6ea" opacity="0.36"/><circle cx="80.3" cy="20.5" r="2.7" fill="#fff6ea" opacity="0.30"/><circle cx="91.1" cy="70.7" r="1.0" fill="#fff6ea" opacity="0.57"/><circle cx="75.8" cy="30.6" r="2.0" fill="#fff6ea" opacity="0.53"/><circle cx="96.7" cy="193.0" r="1.8" fill="#fff6ea" opacity="0.71"/><circle cx="748.0" cy="122.8" r="0.7" fill="#fff6ea" opacity="0.59"/><circle cx="450.3" cy="197.1" r="2.7" fill="#fff6ea" opacity="0.52"/><circle cx="812.5" cy="84.1" r="0.8" fill="#fff6ea" opacity="0.50"/><circle cx="350.6" cy="299.7" r="1.4" fill="#fff6ea" opacity="0.38"/><circle cx="863.3" cy="54.9" r="0.9" fill="#fff6ea" opacity="0.61"/><circle cx="825.5" cy="176.6" r="2.8" fill="#fff6ea" opacity="0.67"/><circle cx="553.2" cy="43.8" r="2.0" fill="#fff6ea" opacity="0.60"/>
+      
+        <circle cx="656.64" cy="175.28000000000003" r="78" fill="#ffd27a" opacity=".9"/>
+        <path d="M 0 626 L 0 388.12 Q 273.59999999999997 300.47999999999996 528.9599999999999 400.64 T 912 350.56000000000006 L 912 626 Z" fill="#d67a4b" opacity=".75"/>
+        <path d="M 0 626 L 0 463.24 Q 383.03999999999996 400.64 711.36 488.28000000000003 L 912 450.71999999999997 L 912 626 Z" fill="#241219" opacity=".32"/>
+        <g transform="translate(310.08000000000004 375.59999999999997)">
+          <path d="M -10 0 L -10 -70 L 10 -70 L 10 0 Z" fill="#241219" opacity=".85"/>
+          <path d="M -38 -36 L -10 -36 L -10 -50 L -28 -50 L -28 -68 L -38 -68 Z" fill="#241219" opacity=".85"/>
+          <path d="M 10 -46 L 34 -46 L 34 -74 L 24 -74 L 24 -56 L 10 -56 Z" fill="#241219" opacity=".85"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff6ea" stroke="#241219" stroke-width="4"/>
+    <text x="46" y="52" fill="#d67a4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">ZARA</text>
+    <text x="46" y="86" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Thank you. I'll bring it back safe.</text>
+  </g>
+    </g>
+    <rect width="912" height="626" rx="6" fill="none" stroke="#241219" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Sundown Caravan · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

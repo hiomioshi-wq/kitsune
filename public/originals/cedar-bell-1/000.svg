@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2433"/><stop offset="1" stop-color="#354461"/></linearGradient></defs>
+      <rect width="1000" height="1500" fill="url(#g)"/>
+      <circle cx="500" cy="860" r="300" fill="#ffd488" opacity="0.16"/>
+      <path d="M425 817V721L520 649L615 721V817Z" fill="#85b8d9" stroke="#191a28" stroke-width="5"/>
+        <rect x="486" y="737" width="68" height="46" rx="6" fill="#ffd488" stroke="#191a28" stroke-width="4"/>
+        <path d="M500 817V783h40v34" fill="#191a28"/>
+      <rect x="52" y="56" width="896" height="284" rx="16" fill="#161726" stroke="#ffd488" stroke-width="4"/>
+      <text x="96" y="128" fill="#ffd488" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold" letter-spacing="5">KITSUNE ORIGINALS</text>
+      <text x="96" y="222" fill="#fff7ea" font-size="64" font-family="Trebuchet MS, sans-serif" font-weight="bold">Cedar Belltower</text>
+      <text x="96" y="290" fill="#ffd488" font-size="34" font-family="Trebuchet MS, sans-serif" font-weight="bold">01 / Rope Pull</text>
+      <text x="500" y="1430" text-anchor="middle" fill="#fff7ea" font-size="26" font-family="Trebuchet MS, sans-serif" opacity="0.8">CC BY 4.0 · Kitsune Originals</text>
+    </svg>

@@ -19,10 +19,31 @@ const SOURCES = [
   ["backup", "download", "Backup & restore", "Move your library, progress, highlights and notes to another browser.", "Kitsune backup (.zip)"],
 ];
 
-export async function render(view) {
-  setCrumbs([["Link & import", "link"]]);
+const LINK_TABS = [
+  ["link", "Import & servers"],
+  ["sources", "Custom sources"],
+  ["accounts", "Accounts & keys"],
+  ["own", "Shelf / Kindle / Libby"],
+];
+const linkTabsHtml = (cur) => `<div class="tabs" role="tablist" style="margin-bottom:18px">${LINK_TABS.map(([k, l]) => `<button role="tab" type="button" data-ltab="${k}" aria-selected="${cur === k}">${l}</button>`).join("")}</div>`;
+const wireLinkTabs = (view) => $$("[data-ltab]", view).forEach((b) => { b.onclick = () => { location.hash = b.dataset.ltab; }; });
+
+export async function render(view, name = "link", params = []) {
+  if (name === "sources" || name === "accounts" || name === "own") {
+    const modPath = name === "sources" ? "./sources.js" : "./social-suite.js";
+    view.innerHTML = `<div class="page">${linkTabsHtml(name)}<div data-ltab-body></div></div>`;
+    wireLinkTabs(view);
+    const body = $("[data-ltab-body]", view);
+    const mod = await import(modPath);
+    const dispose = await mod.render(body, name, params);
+    const label = LINK_TABS.find(([k]) => k === name)?.[1] || name;
+    setCrumbs([["Link & import", "link"], [label, name]], view);
+    return dispose || null;
+  }
+  setCrumbs([["Link & import", "link"]], view);
   const servers = await kvGet("sources", []);
   view.innerHTML = `
+    ${linkTabsHtml("link")}
     <div class="page-head"><div><p class="eyebrow">Bring your own</p><h1 class="h1">Link &amp; import</h1>
       <p class="lede">Read the manga and books you own, wherever they live. Files you add stay in this browser. Kitsune never uploads them.</p></div></div>
     <div class="sources">${SOURCES.map(([k, ic, t, d, f]) => `<button class="source" type="button" data-src="${k}"><span class="ico">${icon(ic)}</span><strong>${t}</strong><p>${d}</p><span class="fmts">${f}</span></button>`).join("")}
@@ -34,6 +55,7 @@ export async function render(view) {
         <div class="row-side"><button class="btn btn-sm btn-accent" type="button" data-browse="${esc(s.id)}">Browse</button><button class="icon-btn" type="button" data-rm="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">${icon("trash")}</button></div></div>`).join("")}</div></section>` : ""}
     <section class="section"><div class="panel"><h3 class="h3">What counts as yours</h3>
       <p class="muted" style="margin:0">Scans you made of books you bought, DRM-free purchases (many publishers and Humble Bundle sell CBZ and EPUB), files from your own server, and public-domain works. Kitsune doesn't search or download manga from scanlation or piracy sites.</p></div></section>`;
+  wireLinkTabs(view);
   view.addEventListener("click", async (e) => {
     const s = e.target.closest("[data-src]");
     if (s) {
@@ -151,7 +173,9 @@ function addServer(after) {
   $("#sv-form", m.root).onsubmit = async (e) => {
     e.preventDefault();
     const url = $("#sv-url", m.root).value.trim(), user = $("#sv-user", m.root).value, pass = $("#sv-pass", m.root).value;
-    const s = { id: uid("s-"), name: $("#sv-name", m.root).value.trim() || new URL(url).hostname, url, auth: user ? "Basic " + btoa(unescape(encodeURIComponent(user + ":" + pass))) : "" };
+    let hostName;
+    try { hostName = new URL(url).hostname; } catch { toast("Enter a valid server URL."); return; }
+    const s = { id: uid("s-"), name: $("#sv-name", m.root).value.trim() || hostName, url, auth: user ? "Basic " + btoa(unescape(encodeURIComponent(user + ":" + pass))) : "" };
     try { await opdsFetch(s, url); }
     catch (err) { toast(err.message, { ms: 7000 }); return; }
     kvSet("sources", [...(await kvGet("sources", [])), s]);
@@ -210,7 +234,7 @@ async function browseServer(server, startUrl) {
   let current = null, feed = null;
   const thumbFor = async (img, url) => {
     if (!url) return;
-    try { const b = await opdsFetch(server, url, "blob"); img.src = URL.createObjectURL(b); } catch {}
+    try { const b = await opdsFetch(server, url, "blob"); const u = URL.createObjectURL(b); img.onload = img.onerror = () => URL.revokeObjectURL(u); img.src = u; } catch {}
   };
   const draw = (append = false) => {
     $("#op-title", root).textContent = feed.title;

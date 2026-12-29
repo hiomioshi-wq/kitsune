@@ -7,6 +7,22 @@ export const TRACKERS = {
   mal: { name: "MyAnimeList", short: "MAL", color: "#2e51a2" },
   kitsu: { name: "Kitsu", short: "Kitsu", color: "#f75239" },
   mu: { name: "MangaUpdates", short: "MU", color: "#e98a2e" },
+  anilist: { name: "AniList", short: "AL", color: "#02a9ff" },
+  shikimori: { name: "Shikimori", short: "SHK", color: "#343434" },
+  bangumi: { name: "Bangumi", short: "BGM", color: "#f09199" },
+  mangadex: { name: "MangaDex", short: "MD", color: "#ff6740" },
+  animeplanet: { name: "Anime-Planet", short: "AP", color: "#4e9a06" },
+};
+
+const SEARCH_URLS = {
+  mal: "https://myanimelist.net/manga.php?q=",
+  kitsu: "https://kitsu.app/manga?text=",
+  mu: "https://www.mangaupdates.com/search.html?search=",
+  anilist: "https://anilist.co/search/manga?search=",
+  shikimori: "https://shikimori.one/mangas?search=",
+  bangumi: "https://bgm.tv/subject_search/",
+  mangadex: "https://mangadex.org/search?q=",
+  animeplanet: "https://www.anime-planet.com/manga/all?name=",
 };
 
 export async function getLinks(key) { return (await kvGet("seriesTrackers", {}))[key] || {}; }
@@ -41,6 +57,11 @@ export function parseLink(text) {
   if ((m = t.match(/myanimelist\.net\/manga\/(\d+)/))) return ["mal", { id: Number(m[1]), url: `https://myanimelist.net/manga/${m[1]}` }];
   if ((m = t.match(/kitsu\.(?:app|io)\/manga\/([\w-]+)/))) return ["kitsu", { id: m[1], url: `https://kitsu.app/manga/${m[1]}` }];
   if ((m = t.match(/mangaupdates\.com\/series\/([\w-]+)/))) return ["mu", { id: m[1], url: `https://www.mangaupdates.com/series/${m[1]}` }];
+  if ((m = t.match(/anilist\.co\/manga\/(\d+)/))) return ["anilist", { id: Number(m[1]), url: `https://anilist.co/manga/${m[1]}` }];
+  if ((m = t.match(/shikimori\.(?:one|me)\/mangas\/[a-z]?(\d+)/i))) return ["shikimori", { id: Number(m[1]), url: `https://shikimori.one/mangas/${m[1]}` }];
+  if ((m = t.match(/(?:bgm\.tv|bangumi\.tv)\/subject\/(\d+)/i))) return ["bangumi", { id: Number(m[1]), url: `https://bgm.tv/subject/${m[1]}` }];
+  if ((m = t.match(/mangadex\.org\/title\/([0-9a-f-]{36})/i))) return ["mangadex", { id: m[1], url: `https://mangadex.org/title/${m[1]}` }];
+  if ((m = t.match(/anime-planet\.com\/manga\/([\w-]+)/i))) return ["animeplanet", { id: m[1], url: `https://www.anime-planet.com/manga/${m[1]}` }];
   return null;
 }
 
@@ -79,7 +100,7 @@ export async function linkDialog(key, title, start = "mal", onDone = () => {}) {
       const list = await search(kind, q);
       res.innerHTML = list.length ? list.map((r, i) => `<button class="trk-hit" type="button" data-i="${i}">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy">` : `<span class="trk-noimg"></span>`}<span><strong>${esc(r.title)}</strong><small>${[r.year, r.vols ? r.vols + " volumes" : "", r.score].filter(Boolean).map(esc).join(" · ")}</small></span></button>`).join("") : `<p class="status">Nothing found. Try a shorter title, or paste a link.</p>`;
       $$(".trk-hit", res).forEach((b) => b.onclick = async () => { const r = list[Number(b.dataset.i)]; const rec = { id: r.id, url: r.url, title: r.title, score: r.score, vols: r.vols }; await setLink(key, kind, rec); links[kind] = rec; tabs(); cur(); onDone(); toast(`Linked to ${TRACKERS[kind].name}.`); });
-    } catch { res.innerHTML = `<p class="status err">${TRACKERS[kind].name} couldn't be searched from here right now. Open <a href="${kind === "mal" ? "https://myanimelist.net/manga.php?q=" : kind === "kitsu" ? "https://kitsu.app/manga?text=" : "https://www.mangaupdates.com/search.html?search="}${encodeURIComponent(q)}" target="_blank" rel="noopener">its search</a>, copy the series link and paste it above.</p>`; }
+    } catch { res.innerHTML = `<p class="status err">${TRACKERS[kind].name} couldn't be searched from here right now. Open <a href="${SEARCH_URLS[kind] || "https://myanimelist.net/manga.php?q="}${encodeURIComponent(q)}" target="_blank" rel="noopener">its search</a>, copy the series link and paste it above.</p>`; }
   };
   const tabs = () => $$("#trk-tabs button", root).forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.k === kind)); b.textContent = TRACKERS[b.dataset.k].name + (links[b.dataset.k] ? " ✓" : ""); });
   $("#trk-tabs", root).onclick = (e) => { const b = e.target.closest("[data-k]"); if (!b) return; kind = b.dataset.k; tabs(); cur(); run(); };

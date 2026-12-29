@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Lotus Pond Books · Ch. 4 · Page 3</title>
+    <rect width="1000" height="1500" fill="#f9fbf8"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1377083"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1377083-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3834"/><stop offset="1" stop-color="#3b6e65"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1377083)">
+        <rect width="912" height="730" fill="url(#cp3-1377083-g)"/>
+        <circle cx="846.3" cy="423.1" r="2.7" fill="#ffc4d4" opacity="0.40"/><circle cx="672.8" cy="259.0" r="0.8" fill="#ffc4d4" opacity="0.42"/><circle cx="428.5" cy="439.2" r="2.1" fill="#ffc4d4" opacity="0.76"/><circle cx="563.4" cy="357.0" r="2.3" fill="#ffc4d4" opacity="0.43"/><circle cx="702.1" cy="190.9" r="2.0" fill="#ffc4d4" opacity="0.42"/><circle cx="604.4" cy="268.2" r="1.6" fill="#ffc4d4" opacity="0.29"/><circle cx="381.6" cy="380.7" r="0.6" fill="#ffc4d4" opacity="0.69"/><circle cx="269.3" cy="127.2" r="1.7" fill="#ffc4d4" opacity="0.43"/><circle cx="482.0" cy="54.5" r="2.7" fill="#ffc4d4" opacity="0.61"/><circle cx="82.5" cy="161.9" r="2.3" fill="#ffc4d4" opacity="0.29"/><circle cx="408.6" cy="49.7" r="0.7" fill="#ffc4d4" opacity="0.35"/><circle cx="587.7" cy="360.9" r="1.5" fill="#ffc4d4" opacity="0.25"/><circle cx="260.3" cy="68.0" r="0.8" fill="#ffc4d4" opacity="0.29"/><circle cx="233.6" cy="407.6" r="0.6" fill="#ffc4d4" opacity="0.30"/><circle cx="226.0" cy="284.7" r="1.1" fill="#ffc4d4" opacity="0.63"/><circle cx="384.9" cy="356.2" r="1.0" fill="#ffc4d4" opacity="0.36"/><circle cx="721.4" cy="378.8" r="1.2" fill="#ffc4d4" opacity="0.54"/><circle cx="129.4" cy="150.0" r="1.2" fill="#ffc4d4" opacity="0.66"/><circle cx="531.3" cy="252.7" r="2.1" fill="#ffc4d4" opacity="0.60"/><circle cx="35.2" cy="357.1" r="2.3" fill="#ffc4d4" opacity="0.54"/><circle cx="252.8" cy="70.6" r="1.0" fill="#ffc4d4" opacity="0.36"/><circle cx="263.9" cy="324.7" r="1.4" fill="#ffc4d4" opacity="0.52"/><circle cx="95.4" cy="88.7" r="1.8" fill="#ffc4d4" opacity="0.30"/><circle cx="337.6" cy="397.0" r="2.7" fill="#ffc4d4" opacity="0.57"/><circle cx="246.1" cy="277.8" r="0.7" fill="#ffc4d4" opacity="0.56"/><circle cx="558.4" cy="129.2" r="2.3" fill="#ffc4d4" opacity="0.65"/><circle cx="151.7" cy="213.6" r="1.4" fill="#ffc4d4" opacity="0.78"/><circle cx="521.1" cy="90.5" r="1.8" fill="#ffc4d4" opacity="0.72"/><circle cx="365.8" cy="181.6" r="0.9" fill="#ffc4d4" opacity="0.51"/><circle cx="190.7" cy="136.8" r="1.4" fill="#ffc4d4" opacity="0.74"/><circle cx="577.2" cy="177.7" r="1.2" fill="#ffc4d4" opacity="0.27"/><circle cx="809.3" cy="324.4" r="1.9" fill="#ffc4d4" opacity="0.76"/><circle cx="202.8" cy="123.8" r="0.8" fill="#ffc4d4" opacity="0.35"/><circle cx="159.7" cy="190.9" r="1.4" fill="#ffc4d4" opacity="0.49"/><circle cx="633.7" cy="350.9" r="1.4" fill="#ffc4d4" opacity="0.29"/><circle cx="425.9" cy="202.7" r="2.8" fill="#ffc4d4" opacity="0.50"/><circle cx="14.7" cy="450.6" r="0.7" fill="#ffc4d4" opacity="0.50"/><circle cx="378.8" cy="146.6" r="2.8" fill="#ffc4d4" opacity="0.78"/>
+        <rect x="0" y="452.6" width="912" height="277.4" fill="#3b6e65" opacity=".75"/>
+        <ellipse cx="456" cy="474.5" rx="170" ry="34" fill="#7ec4a8" stroke="#122421" stroke-width="4"/>
+        <g transform="translate(456 452.6)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+    <text x="46" y="595" fill="#7ec4a8" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">FRIEND</text>
+    <text x="46" y="629" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every road in &quot;Monsoon Over the Pond&quot; loops back to</text><text x="46" y="661" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">kindness.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#122421" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1377084"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1377084-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3834"/><stop offset="1" stop-color="#3b6e65"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1377084)">
+        <rect width="912" height="626" fill="url(#cp3-1377084-g)"/>
+        <circle cx="846.6" cy="399.7" r="2.0" fill="#ffc4d4" opacity="0.42"/><circle cx="368.6" cy="119.4" r="1.8" fill="#ffc4d4" opacity="0.37"/><circle cx="892.4" cy="400.0" r="0.9" fill="#ffc4d4" opacity="0.59"/><circle cx="542.3" cy="286.5" r="0.7" fill="#ffc4d4" opacity="0.68"/><circle cx="841.8" cy="169.9" r="2.6" fill="#ffc4d4" opacity="0.36"/><circle cx="322.6" cy="52.1" r="0.9" fill="#ffc4d4" opacity="0.33"/><circle cx="488.7" cy="99.3" r="1.9" fill="#ffc4d4" opacity="0.56"/><circle cx="95.9" cy="360.3" r="0.8" fill="#ffc4d4" opacity="0.51"/><circle cx="448.5" cy="293.5" r="1.3" fill="#ffc4d4" opacity="0.57"/><circle cx="863.7" cy="66.4" r="2.1" fill="#ffc4d4" opacity="0.37"/><circle cx="164.6" cy="404.6" r="1.9" fill="#ffc4d4" opacity="0.66"/><circle cx="226.5" cy="309.1" r="2.4" fill="#ffc4d4" opacity="0.66"/><circle cx="532.0" cy="202.4" r="1.2" fill="#ffc4d4" opacity="0.76"/><circle cx="279.6" cy="260.7" r="2.4" fill="#ffc4d4" opacity="0.53"/><circle cx="194.3" cy="67.0" r="1.7" fill="#ffc4d4" opacity="0.44"/><circle cx="63.0" cy="125.8" r="1.0" fill="#ffc4d4" opacity="0.44"/><circle cx="105.5" cy="185.7" r="0.6" fill="#ffc4d4" opacity="0.67"/><circle cx="834.8" cy="401.6" r="2.7" fill="#ffc4d4" opacity="0.39"/><circle cx="852.7" cy="80.5" r="2.6" fill="#ffc4d4" opacity="0.36"/><circle cx="459.5" cy="247.3" r="2.3" fill="#ffc4d4" opacity="0.45"/><circle cx="35.9" cy="92.7" r="1.3" fill="#ffc4d4" opacity="0.71"/><circle cx="619.3" cy="254.5" r="0.8" fill="#ffc4d4" opacity="0.37"/><circle cx="648.7" cy="351.1" r="0.9" fill="#ffc4d4" opacity="0.33"/><circle cx="404.3" cy="257.2" r="1.7" fill="#ffc4d4" opacity="0.54"/><circle cx="364.3" cy="70.0" r="2.6" fill="#ffc4d4" opacity="0.55"/><circle cx="901.9" cy="321.3" r="1.0" fill="#ffc4d4" opacity="0.78"/><circle cx="30.1" cy="26.7" r="2.2" fill="#ffc4d4" opacity="0.36"/><circle cx="724.8" cy="30.3" r="0.8" fill="#ffc4d4" opacity="0.56"/><circle cx="363.5" cy="79.0" r="0.8" fill="#ffc4d4" opacity="0.37"/><circle cx="714.9" cy="136.0" r="2.2" fill="#ffc4d4" opacity="0.35"/><circle cx="528.7" cy="269.6" r="0.8" fill="#ffc4d4" opacity="0.29"/><circle cx="496.6" cy="63.6" r="1.7" fill="#ffc4d4" opacity="0.51"/><circle cx="418.4" cy="225.9" r="1.3" fill="#ffc4d4" opacity="0.48"/><circle cx="559.2" cy="223.5" r="1.6" fill="#ffc4d4" opacity="0.26"/><circle cx="256.8" cy="111.1" r="0.9" fill="#ffc4d4" opacity="0.39"/><circle cx="748.2" cy="178.5" r="2.3" fill="#ffc4d4" opacity="0.72"/><circle cx="259.3" cy="278.8" r="2.3" fill="#ffc4d4" opacity="0.40"/><circle cx="637.5" cy="395.4" r="2.3" fill="#ffc4d4" opacity="0.44"/>
+        <rect x="0" y="388.12" width="912" height="237.88" fill="#3b6e65" opacity=".75"/>
+        <ellipse cx="456" cy="406.90000000000003" rx="170" ry="34" fill="#7ec4a8" stroke="#122421" stroke-width="4"/>
+        <g transform="translate(456 388.12)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+    <text x="46" y="52" fill="#7ec4a8" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">YUME</text>
+    <text x="46" y="86" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then let's walk it all the way to the end.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#122421" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Lotus Pond Books · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

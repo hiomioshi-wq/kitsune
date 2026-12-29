@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Upland Mill · 04 / Quiet Pool · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#4a4236"/>
+    <circle cx="111" cy="151" r="1.4" fill="#ffe094" opacity="0.28"/><circle cx="182" cy="210" r="2.4" fill="#ffe094" opacity="0.44"/><circle cx="253" cy="269" r="3.4" fill="#ffe094" opacity="0.60"/><circle cx="324" cy="328" r="1.4" fill="#ffe094" opacity="0.76"/><circle cx="395" cy="387" r="2.4" fill="#ffe094" opacity="0.28"/><circle cx="466" cy="446" r="3.4" fill="#ffe094" opacity="0.44"/><circle cx="537" cy="505" r="1.4" fill="#ffe094" opacity="0.60"/><circle cx="608" cy="24" r="2.4" fill="#ffe094" opacity="0.76"/><circle cx="679" cy="83" r="3.4" fill="#ffe094" opacity="0.28"/><circle cx="750" cy="142" r="1.4" fill="#ffe094" opacity="0.44"/><circle cx="821" cy="201" r="2.4" fill="#ffe094" opacity="0.60"/><circle cx="32" cy="260" r="3.4" fill="#ffe094" opacity="0.76"/><circle cx="103" cy="319" r="1.4" fill="#ffe094" opacity="0.28"/><circle cx="174" cy="378" r="2.4" fill="#ffe094" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <rect x="388.32" y="303.2" width="176" height="128" rx="10" fill="#ffe094" stroke="#191a28" stroke-width="5"/>
+        <path d="M476.32 303.2V431.2M410.32 335.2h46M410.32 367.2h46M496.32 335.2h46M496.32 367.2h46" stroke="#191a28" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Footsteps faded down the cobbled walkway</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">as evening lamps flickered into view.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#26221c"/>
+    <circle cx="152" cy="252" r="1.4" fill="#ffe094" opacity="0.28"/><circle cx="223" cy="311" r="2.4" fill="#ffe094" opacity="0.44"/><circle cx="294" cy="370" r="3.4" fill="#ffe094" opacity="0.60"/><circle cx="365" cy="429" r="1.4" fill="#ffe094" opacity="0.76"/><circle cx="436" cy="488" r="2.4" fill="#ffe094" opacity="0.28"/><circle cx="507" cy="79" r="3.4" fill="#ffe094" opacity="0.44"/><circle cx="578" cy="138" r="1.4" fill="#ffe094" opacity="0.60"/><circle cx="649" cy="197" r="2.4" fill="#ffe094" opacity="0.76"/><circle cx="720" cy="256" r="3.4" fill="#ffe094" opacity="0.28"/><circle cx="791" cy="315" r="1.4" fill="#ffe094" opacity="0.44"/><circle cx="862" cy="374" r="2.4" fill="#ffe094" opacity="0.60"/><circle cx="73" cy="433" r="3.4" fill="#ffe094" opacity="0.76"/><circle cx="144" cy="24" r="1.4" fill="#ffe094" opacity="0.28"/><circle cx="215" cy="83" r="2.4" fill="#ffe094" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="300.48" r="88" fill="#ffe094" opacity="0.18"/>
+        <rect x="438.32" y="254.48000000000002" width="76" height="98" rx="22" fill="#ffe094" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 254.48000000000002v-20h48v20M476.32 352.48v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The wind shifted across the open harbor,</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">carrying faint chimes from the distant hill.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

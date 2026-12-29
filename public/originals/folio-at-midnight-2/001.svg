@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Folio at Midnight · Ch. 2 · Page 1</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3726015"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3726015-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3726015)">
+        <rect width="912" height="730" fill="url(#cp5-3726015-g)"/>
+        <circle cx="239.1" cy="411.9" r="0.8" fill="#b8f2b2" opacity="0.36"/><circle cx="599.7" cy="250.6" r="2.3" fill="#b8f2b2" opacity="0.42"/><circle cx="661.8" cy="251.7" r="1.4" fill="#b8f2b2" opacity="0.33"/><circle cx="217.7" cy="296.2" r="2.0" fill="#b8f2b2" opacity="0.42"/><circle cx="547.2" cy="427.3" r="2.0" fill="#b8f2b2" opacity="0.77"/><circle cx="907.7" cy="109.9" r="1.6" fill="#b8f2b2" opacity="0.59"/><circle cx="622.4" cy="1.0" r="1.4" fill="#b8f2b2" opacity="0.38"/><circle cx="908.7" cy="306.4" r="2.3" fill="#b8f2b2" opacity="0.29"/><circle cx="819.5" cy="356.6" r="1.5" fill="#b8f2b2" opacity="0.48"/><circle cx="134.8" cy="360.3" r="1.0" fill="#b8f2b2" opacity="0.40"/><circle cx="384.8" cy="240.0" r="1.1" fill="#b8f2b2" opacity="0.44"/><circle cx="882.4" cy="66.8" r="1.6" fill="#b8f2b2" opacity="0.26"/><circle cx="552.5" cy="82.8" r="1.2" fill="#b8f2b2" opacity="0.32"/><circle cx="158.3" cy="321.4" r="2.4" fill="#b8f2b2" opacity="0.76"/><circle cx="662.7" cy="423.6" r="2.4" fill="#b8f2b2" opacity="0.29"/><circle cx="76.8" cy="370.5" r="2.0" fill="#b8f2b2" opacity="0.32"/><circle cx="494.1" cy="122.9" r="2.8" fill="#b8f2b2" opacity="0.54"/><circle cx="758.2" cy="73.1" r="1.6" fill="#b8f2b2" opacity="0.79"/><circle cx="599.5" cy="62.8" r="0.9" fill="#b8f2b2" opacity="0.79"/><circle cx="351.2" cy="57.8" r="1.1" fill="#b8f2b2" opacity="0.69"/><circle cx="648.4" cy="472.0" r="1.8" fill="#b8f2b2" opacity="0.28"/><circle cx="358.0" cy="248.1" r="2.6" fill="#b8f2b2" opacity="0.68"/><circle cx="333.3" cy="414.9" r="1.6" fill="#b8f2b2" opacity="0.62"/><circle cx="754.7" cy="78.5" r="1.7" fill="#b8f2b2" opacity="0.70"/><circle cx="105.1" cy="395.1" r="1.4" fill="#b8f2b2" opacity="0.37"/><circle cx="413.8" cy="400.7" r="2.8" fill="#b8f2b2" opacity="0.58"/><circle cx="826.2" cy="5.9" r="2.1" fill="#b8f2b2" opacity="0.70"/><circle cx="91.5" cy="437.6" r="1.1" fill="#b8f2b2" opacity="0.52"/><circle cx="515.9" cy="118.1" r="2.1" fill="#b8f2b2" opacity="0.60"/><circle cx="683.5" cy="223.1" r="2.0" fill="#b8f2b2" opacity="0.66"/><circle cx="45.1" cy="116.3" r="2.3" fill="#b8f2b2" opacity="0.39"/><circle cx="398.2" cy="462.3" r="1.2" fill="#b8f2b2" opacity="0.58"/><circle cx="452.0" cy="145.2" r="2.7" fill="#b8f2b2" opacity="0.32"/><circle cx="879.2" cy="286.2" r="1.7" fill="#b8f2b2" opacity="0.57"/><circle cx="86.8" cy="303.4" r="2.6" fill="#b8f2b2" opacity="0.29"/><circle cx="388.1" cy="17.7" r="1.9" fill="#b8f2b2" opacity="0.60"/><circle cx="705.0" cy="102.4" r="0.6" fill="#b8f2b2" opacity="0.68"/><circle cx="496.8" cy="409.1" r="0.7" fill="#b8f2b2" opacity="0.60"/>
+        <g transform="translate(456 408.8)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0e211e" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Folio at Midnight — Ch. 2: The Quiet Clue.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3726016"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3726016-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3726016)">
+        <rect width="912" height="626" fill="url(#cp5-3726016-g)"/>
+        <circle cx="239.5" cy="390.1" r="2.4" fill="#b8f2b2" opacity="0.38"/><circle cx="295.5" cy="112.3" r="1.1" fill="#b8f2b2" opacity="0.38"/><circle cx="213.7" cy="239.2" r="2.4" fill="#b8f2b2" opacity="0.71"/><circle cx="196.6" cy="234.4" r="2.5" fill="#b8f2b2" opacity="0.68"/><circle cx="686.9" cy="372.6" r="2.7" fill="#b8f2b2" opacity="0.70"/><circle cx="626.0" cy="323.2" r="0.9" fill="#b8f2b2" opacity="0.63"/><circle cx="729.4" cy="180.7" r="2.7" fill="#b8f2b2" opacity="0.80"/><circle cx="735.3" cy="107.0" r="1.4" fill="#b8f2b2" opacity="0.38"/><circle cx="786.0" cy="145.7" r="2.4" fill="#b8f2b2" opacity="0.44"/><circle cx="4.0" cy="236.5" r="0.8" fill="#b8f2b2" opacity="0.48"/><circle cx="140.9" cy="160.9" r="2.3" fill="#b8f2b2" opacity="0.74"/><circle cx="521.2" cy="56.9" r="2.5" fill="#b8f2b2" opacity="0.66"/><circle cx="824.1" cy="215.0" r="1.6" fill="#b8f2b2" opacity="0.79"/><circle cx="204.3" cy="186.8" r="1.9" fill="#b8f2b2" opacity="0.43"/><circle cx="631.0" cy="186.1" r="0.9" fill="#b8f2b2" opacity="0.64"/><circle cx="666.9" cy="138.2" r="2.0" fill="#b8f2b2" opacity="0.41"/><circle cx="790.1" cy="373.2" r="2.2" fill="#b8f2b2" opacity="0.67"/><circle cx="551.6" cy="335.6" r="0.9" fill="#b8f2b2" opacity="0.52"/><circle cx="8.8" cy="324.5" r="1.5" fill="#b8f2b2" opacity="0.55"/><circle cx="775.5" cy="397.5" r="1.1" fill="#b8f2b2" opacity="0.60"/><circle cx="431.5" cy="30.0" r="2.1" fill="#b8f2b2" opacity="0.63"/><circle cx="713.4" cy="188.8" r="2.1" fill="#b8f2b2" opacity="0.53"/><circle cx="886.6" cy="223.9" r="0.6" fill="#b8f2b2" opacity="0.64"/><circle cx="821.3" cy="391.0" r="0.7" fill="#b8f2b2" opacity="0.67"/><circle cx="223.4" cy="170.6" r="1.0" fill="#b8f2b2" opacity="0.35"/><circle cx="757.3" cy="147.2" r="1.5" fill="#b8f2b2" opacity="0.71"/><circle cx="704.7" cy="255.5" r="2.8" fill="#b8f2b2" opacity="0.28"/><circle cx="295.3" cy="328.0" r="2.3" fill="#b8f2b2" opacity="0.35"/><circle cx="513.6" cy="24.6" r="2.0" fill="#b8f2b2" opacity="0.45"/><circle cx="295.7" cy="210.0" r="0.6" fill="#b8f2b2" opacity="0.27"/><circle cx="908.6" cy="217.0" r="1.9" fill="#b8f2b2" opacity="0.41"/><circle cx="85.4" cy="181.9" r="0.9" fill="#b8f2b2" opacity="0.33"/><circle cx="667.7" cy="244.3" r="1.1" fill="#b8f2b2" opacity="0.45"/><circle cx="366.7" cy="305.3" r="1.8" fill="#b8f2b2" opacity="0.33"/><circle cx="621.9" cy="70.4" r="2.2" fill="#b8f2b2" opacity="0.39"/><circle cx="710.5" cy="19.8" r="1.4" fill="#b8f2b2" opacity="0.27"/><circle cx="37.6" cy="387.2" r="2.3" fill="#b8f2b2" opacity="0.58"/><circle cx="755.5" cy="213.6" r="2.4" fill="#b8f2b2" opacity="0.26"/>
+        <g transform="translate(456 350.56000000000006)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0e211e" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="52" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">YUU</text>
+    <text x="46" y="86" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">One small step and the whole map opens up.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Folio at Midnight · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

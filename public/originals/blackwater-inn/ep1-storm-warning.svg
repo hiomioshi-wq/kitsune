@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1014"/><stop offset="55%" stop-color="#162129"/><stop offset="100%" stop-color="#06080a"/></linearGradient>
+    <radialGradient id="gl" cx="0.5" cy="0.58" r="0.46"><stop offset="0%" stop-color="#e3a959" stop-opacity="0.34"/><stop offset="65%" stop-color="#e3a959" stop-opacity="0.06"/><stop offset="100%" stop-color="#e3a959" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#c7cfd6" stroke-width="1.1" opacity="0.45"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#e3a959" stroke-width="0.6" opacity="0.22"/>
+  <circle cx="180" cy="306" r="140" fill="url(#gl)"/>
+  <rect x="116" y="246" width="128" height="128" fill="#0d1318" stroke="#c7cfd6" stroke-width="2"/><circle cx="180" cy="310" r="24" fill="none" stroke="#e3a959" stroke-width="2"/><line x1="180" y1="286" x2="180" y2="310" stroke="#e3a959" stroke-width="2"/>
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="4.8" fill="#e3a959">BLACKWATER INN · EP 1</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#c7cfd6" stroke-width="0.8" opacity="0.55"/>
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f3efe8"><tspan x="180" dy="0">Storm</tspan><tspan x="180" dy="40">Warning</tspan></text>
+  <line x1="88" y1="450" x2="272" y2="450" stroke="#c7cfd6" stroke-width="0.8" opacity="0.48"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.5" fill="#c7cfd6">MURDER MYSTERY</text>
+</svg>

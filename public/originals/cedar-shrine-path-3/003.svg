@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cedar Shrine Path · Ch. 3 · Page 3</title>
+    <rect width="1000" height="1500" fill="#fbf5f2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3451076"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3451076-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3451076)">
+        <rect width="912" height="730" fill="url(#cp5-3451076-g)"/>
+        <circle cx="646.6" cy="410.7" r="0.8" fill="#ffe099" opacity="0.78"/><circle cx="83.1" cy="308.5" r="2.6" fill="#ffe099" opacity="0.33"/><circle cx="87.1" cy="331.7" r="1.7" fill="#ffe099" opacity="0.57"/><circle cx="900.0" cy="398.1" r="2.2" fill="#ffe099" opacity="0.56"/><circle cx="487.0" cy="352.1" r="1.0" fill="#ffe099" opacity="0.43"/><circle cx="210.6" cy="300.8" r="1.4" fill="#ffe099" opacity="0.74"/><circle cx="429.0" cy="428.8" r="2.8" fill="#ffe099" opacity="0.44"/><circle cx="742.1" cy="212.2" r="1.9" fill="#ffe099" opacity="0.75"/><circle cx="679.5" cy="387.7" r="2.3" fill="#ffe099" opacity="0.64"/><circle cx="502.8" cy="243.6" r="0.9" fill="#ffe099" opacity="0.77"/><circle cx="200.7" cy="469.0" r="1.9" fill="#ffe099" opacity="0.74"/><circle cx="449.7" cy="92.9" r="1.9" fill="#ffe099" opacity="0.72"/><circle cx="427.4" cy="361.3" r="2.6" fill="#ffe099" opacity="0.47"/><circle cx="357.8" cy="50.0" r="0.7" fill="#ffe099" opacity="0.79"/><circle cx="480.3" cy="43.3" r="0.8" fill="#ffe099" opacity="0.77"/><circle cx="219.0" cy="15.5" r="0.7" fill="#ffe099" opacity="0.67"/><circle cx="645.3" cy="63.4" r="2.1" fill="#ffe099" opacity="0.64"/><circle cx="784.6" cy="328.4" r="1.5" fill="#ffe099" opacity="0.47"/><circle cx="436.9" cy="305.8" r="2.2" fill="#ffe099" opacity="0.25"/><circle cx="518.2" cy="132.0" r="1.6" fill="#ffe099" opacity="0.76"/><circle cx="367.5" cy="91.4" r="2.1" fill="#ffe099" opacity="0.41"/><circle cx="812.4" cy="396.0" r="2.2" fill="#ffe099" opacity="0.60"/><circle cx="124.3" cy="88.4" r="1.7" fill="#ffe099" opacity="0.51"/><circle cx="319.8" cy="207.2" r="1.4" fill="#ffe099" opacity="0.66"/><circle cx="453.2" cy="336.8" r="2.3" fill="#ffe099" opacity="0.49"/><circle cx="283.7" cy="87.4" r="0.8" fill="#ffe099" opacity="0.51"/><circle cx="537.6" cy="82.8" r="2.7" fill="#ffe099" opacity="0.29"/><circle cx="806.4" cy="4.6" r="2.1" fill="#ffe099" opacity="0.37"/><circle cx="907.7" cy="370.9" r="1.8" fill="#ffe099" opacity="0.47"/><circle cx="822.8" cy="140.4" r="2.7" fill="#ffe099" opacity="0.44"/><circle cx="22.1" cy="378.6" r="1.9" fill="#ffe099" opacity="0.35"/><circle cx="866.7" cy="146.4" r="1.6" fill="#ffe099" opacity="0.29"/><circle cx="26.9" cy="305.0" r="2.4" fill="#ffe099" opacity="0.64"/><circle cx="421.6" cy="208.9" r="1.8" fill="#ffe099" opacity="0.64"/><circle cx="714.8" cy="374.5" r="1.6" fill="#ffe099" opacity="0.28"/><circle cx="801.4" cy="126.6" r="1.0" fill="#ffe099" opacity="0.39"/><circle cx="838.7" cy="226.5" r="1.4" fill="#ffe099" opacity="0.51"/><circle cx="791.7" cy="197.6" r="1.3" fill="#ffe099" opacity="0.39"/>
+        <g transform="translate(456 525.6)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="46" y="595" fill="#d46a82" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TRAVELER</text>
+    <text x="46" y="629" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every journey in &quot;Across the Ridge&quot; begins with</text><text x="46" y="661" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">curiosity.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3451077"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3451077-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3451077)">
+        <rect width="912" height="626" fill="url(#cp5-3451077-g)"/>
+        <circle cx="646.9" cy="389.1" r="2.3" fill="#ffe099" opacity="0.80"/><circle cx="690.9" cy="161.9" r="1.3" fill="#ffe099" opacity="0.28"/><circle cx="551.1" cy="307.8" r="2.7" fill="#ffe099" opacity="0.40"/><circle cx="878.9" cy="321.8" r="2.7" fill="#ffe099" opacity="0.26"/><circle cx="626.7" cy="308.1" r="1.7" fill="#ffe099" opacity="0.37"/><circle cx="840.8" cy="80.0" r="0.7" fill="#ffe099" opacity="0.78"/><circle cx="536.0" cy="140.6" r="1.9" fill="#ffe099" opacity="0.31"/><circle cx="568.7" cy="26.2" r="1.0" fill="#ffe099" opacity="0.28"/><circle cx="646.0" cy="172.3" r="1.0" fill="#ffe099" opacity="0.60"/><circle cx="372.0" cy="136.5" r="0.7" fill="#ffe099" opacity="0.30"/><circle cx="868.8" cy="357.3" r="0.9" fill="#ffe099" opacity="0.49"/><circle cx="88.4" cy="79.3" r="0.6" fill="#ffe099" opacity="0.58"/><circle cx="699.0" cy="47.0" r="0.9" fill="#ffe099" opacity="0.39"/><circle cx="403.8" cy="360.9" r="2.4" fill="#ffe099" opacity="0.47"/><circle cx="448.5" cy="266.9" r="1.5" fill="#ffe099" opacity="0.58"/><circle cx="809.0" cy="240.7" r="0.7" fill="#ffe099" opacity="0.76"/><circle cx="29.3" cy="322.2" r="1.5" fill="#ffe099" opacity="0.77"/><circle cx="578.0" cy="147.7" r="0.8" fill="#ffe099" opacity="0.75"/><circle cx="758.3" cy="126.0" r="2.8" fill="#ffe099" opacity="0.56"/><circle cx="30.5" cy="54.3" r="1.6" fill="#ffe099" opacity="0.66"/><circle cx="150.5" cy="110.6" r="2.4" fill="#ffe099" opacity="0.76"/><circle cx="255.9" cy="315.7" r="1.6" fill="#ffe099" opacity="0.45"/><circle cx="677.7" cy="350.9" r="0.8" fill="#ffe099" opacity="0.53"/><circle cx="386.5" cy="94.4" r="2.6" fill="#ffe099" opacity="0.64"/><circle cx="571.5" cy="120.6" r="2.0" fill="#ffe099" opacity="0.48"/><circle cx="627.2" cy="285.4" r="1.7" fill="#ffe099" opacity="0.63"/><circle cx="416.1" cy="321.5" r="1.2" fill="#ffe099" opacity="0.43"/><circle cx="98.1" cy="363.6" r="1.1" fill="#ffe099" opacity="0.75"/><circle cx="905.4" cy="241.4" r="1.7" fill="#ffe099" opacity="0.33"/><circle cx="435.0" cy="139.1" r="1.4" fill="#ffe099" opacity="0.60"/><circle cx="885.6" cy="35.0" r="1.5" fill="#ffe099" opacity="0.36"/><circle cx="554.0" cy="317.9" r="1.4" fill="#ffe099" opacity="0.59"/><circle cx="242.5" cy="381.3" r="0.8" fill="#ffe099" opacity="0.77"/><circle cx="821.1" cy="239.0" r="1.9" fill="#ffe099" opacity="0.41"/><circle cx="337.9" cy="131.4" r="1.2" fill="#ffe099" opacity="0.39"/><circle cx="211.8" cy="113.2" r="2.8" fill="#ffe099" opacity="0.61"/><circle cx="171.3" cy="86.7" r="0.8" fill="#ffe099" opacity="0.40"/><circle cx="138.4" cy="32.2" r="0.8" fill="#ffe099" opacity="0.60"/>
+        <g transform="translate(456 450.71999999999997)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="46" y="52" fill="#d46a82" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">RYO</text>
+    <text x="46" y="86" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Let's keep going until we see the horizon.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Cedar Shrine Path · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

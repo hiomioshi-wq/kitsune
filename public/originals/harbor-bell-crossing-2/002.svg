@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Harbor Bell Crossing · Ch. 2 · Page 2</title>
+    <rect width="1000" height="1500" fill="#f7f6f2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1587542"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1587542-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152136"/><stop offset="1" stop-color="#2f4769"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1587542)">
+        <rect width="912" height="620" fill="url(#cp3-1587542-g)"/>
+        <circle cx="448.5" cy="127.1" r="2.7" fill="#ffd479" opacity="0.64"/><circle cx="510.6" cy="10.9" r="2.2" fill="#ffd479" opacity="0.77"/><circle cx="135.1" cy="192.7" r="1.3" fill="#ffd479" opacity="0.70"/><circle cx="781.6" cy="136.0" r="1.0" fill="#ffd479" opacity="0.39"/><circle cx="412.4" cy="179.2" r="1.4" fill="#ffd479" opacity="0.41"/><circle cx="126.2" cy="386.7" r="2.7" fill="#ffd479" opacity="0.78"/><circle cx="752.8" cy="371.5" r="2.3" fill="#ffd479" opacity="0.62"/><circle cx="140.9" cy="71.0" r="2.8" fill="#ffd479" opacity="0.36"/><circle cx="271.0" cy="348.2" r="2.5" fill="#ffd479" opacity="0.52"/><circle cx="726.0" cy="377.3" r="2.8" fill="#ffd479" opacity="0.78"/><circle cx="875.3" cy="156.7" r="2.0" fill="#ffd479" opacity="0.30"/><circle cx="529.1" cy="71.3" r="1.5" fill="#ffd479" opacity="0.48"/><circle cx="899.3" cy="2.5" r="1.9" fill="#ffd479" opacity="0.37"/><circle cx="637.9" cy="185.1" r="2.3" fill="#ffd479" opacity="0.45"/><circle cx="191.5" cy="63.7" r="2.5" fill="#ffd479" opacity="0.52"/><circle cx="577.5" cy="368.6" r="0.6" fill="#ffd479" opacity="0.33"/><circle cx="244.8" cy="29.8" r="1.0" fill="#ffd479" opacity="0.58"/><circle cx="292.8" cy="203.4" r="2.4" fill="#ffd479" opacity="0.62"/><circle cx="279.6" cy="376.9" r="1.3" fill="#ffd479" opacity="0.49"/><circle cx="820.5" cy="239.4" r="0.8" fill="#ffd479" opacity="0.28"/><circle cx="224.3" cy="142.7" r="2.5" fill="#ffd479" opacity="0.71"/><circle cx="1.1" cy="336.4" r="1.6" fill="#ffd479" opacity="0.35"/><circle cx="559.7" cy="66.5" r="2.8" fill="#ffd479" opacity="0.46"/><circle cx="560.9" cy="146.2" r="2.2" fill="#ffd479" opacity="0.29"/><circle cx="853.5" cy="212.8" r="1.6" fill="#ffd479" opacity="0.74"/><circle cx="466.2" cy="124.8" r="2.1" fill="#ffd479" opacity="0.76"/><circle cx="630.9" cy="138.8" r="0.9" fill="#ffd479" opacity="0.58"/><circle cx="206.8" cy="251.0" r="2.1" fill="#ffd479" opacity="0.37"/><circle cx="759.2" cy="397.1" r="1.8" fill="#ffd479" opacity="0.50"/><circle cx="560.9" cy="81.2" r="1.5" fill="#ffd479" opacity="0.46"/><circle cx="784.3" cy="134.6" r="1.0" fill="#ffd479" opacity="0.73"/><circle cx="872.4" cy="138.5" r="2.2" fill="#ffd479" opacity="0.47"/><circle cx="429.1" cy="55.1" r="1.5" fill="#ffd479" opacity="0.60"/><circle cx="577.2" cy="203.8" r="1.6" fill="#ffd479" opacity="0.42"/><circle cx="692.2" cy="270.6" r="2.5" fill="#ffd479" opacity="0.44"/><circle cx="331.3" cy="151.1" r="1.7" fill="#ffd479" opacity="0.38"/><circle cx="900.1" cy="292.2" r="1.2" fill="#ffd479" opacity="0.72"/><circle cx="2.6" cy="102.3" r="2.0" fill="#ffd479" opacity="0.57"/>
+        <rect x="0" y="396.8" width="912" height="223.2" fill="#2f4769" opacity=".85"/>
+        <g transform="translate(456 384.4)">
+          <path d="M -180 0 L 180 0 L 140 50 L -140 50 Z" fill="#f7f6f2" stroke="#0e1524" stroke-width="5"/>
+          <rect x="-110" y="-76" width="220" height="76" rx="8" fill="#ffd479" stroke="#0e1524" stroke-width="5"/>
+          <rect x="-80" y="-56" width="52" height="34" rx="5" fill="#2f4769" stroke="#0e1524" stroke-width="3"/>
+          <rect x="-10" y="-56" width="52" height="34" rx="5" fill="#2f4769" stroke="#0e1524" stroke-width="3"/>
+          <rect x="60" y="-56" width="36" height="34" rx="5" fill="#2f4769" stroke="#0e1524" stroke-width="3"/>
+          <rect x="-24" y="-116" width="44" height="40" fill="#d96459" stroke="#0e1524" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#f7f6f2" stroke="#0e1524" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0e1524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Jiro paused by the railing and listened to the wind</text><text x="46" y="529" fill="#0e1524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">change.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e1524" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1587543"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1587543-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152136"/><stop offset="1" stop-color="#2f4769"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1587543)">
+        <rect width="912" height="736" fill="url(#cp3-1587543-g)"/>
+        <ellipse cx="448.9" cy="298.8" rx="9" ry="4.5" fill="#ffd479" opacity="0.73" transform="rotate(232 448.9 298.8)"/><ellipse cx="206.4" cy="570.3" rx="9" ry="4.5" fill="#ffd479" opacity="0.79" transform="rotate(60 206.4 570.3)"/><ellipse cx="599.0" cy="394.2" rx="9" ry="4.5" fill="#ffd479" opacity="0.63" transform="rotate(279 599.0 394.2)"/><ellipse cx="760.5" cy="212.9" rx="9" ry="4.5" fill="#ffd479" opacity="0.73" transform="rotate(154 760.5 212.9)"/><ellipse cx="552.1" cy="338.5" rx="9" ry="4.5" fill="#ffd479" opacity="0.48" transform="rotate(238 552.1 338.5)"/><ellipse cx="756.5" cy="384.5" rx="9" ry="4.5" fill="#ffd479" opacity="0.41" transform="rotate(223 756.5 384.5)"/><ellipse cx="859.9" cy="267.7" rx="9" ry="4.5" fill="#ffd479" opacity="0.60" transform="rotate(130 859.9 267.7)"/><ellipse cx="879.5" cy="584.0" rx="9" ry="4.5" fill="#ffd479" opacity="0.56" transform="rotate(211 879.5 584.0)"/><ellipse cx="237.6" cy="346.2" rx="9" ry="4.5" fill="#ffd479" opacity="0.59" transform="rotate(97 237.6 346.2)"/><ellipse cx="595.2" cy="558.0" rx="9" ry="4.5" fill="#ffd479" opacity="0.45" transform="rotate(321 595.2 558.0)"/><ellipse cx="631.3" cy="205.0" rx="9" ry="4.5" fill="#ffd479" opacity="0.69" transform="rotate(76 631.3 205.0)"/><ellipse cx="167.9" cy="129.6" rx="9" ry="4.5" fill="#ffd479" opacity="0.48" transform="rotate(288 167.9 129.6)"/><ellipse cx="259.0" cy="265.1" rx="9" ry="4.5" fill="#ffd479" opacity="0.43" transform="rotate(288 259.0 265.1)"/><ellipse cx="683.9" cy="177.3" rx="9" ry="4.5" fill="#ffd479" opacity="0.75" transform="rotate(202 683.9 177.3)"/><ellipse cx="159.7" cy="531.9" rx="9" ry="4.5" fill="#ffd479" opacity="0.46" transform="rotate(59 159.7 531.9)"/><ellipse cx="255.6" cy="348.3" rx="9" ry="4.5" fill="#ffd479" opacity="0.54" transform="rotate(4 255.6 348.3)"/>
+        <rect x="0" y="471.04" width="912" height="264.96" fill="#2f4769" opacity=".85"/>
+        <g transform="translate(456 456.32)">
+          <path d="M -180 0 L 180 0 L 140 50 L -140 50 Z" fill="#f7f6f2" stroke="#0e1524" stroke-width="5"/>
+          <rect x="-110" y="-76" width="220" height="76" rx="8" fill="#ffd479" stroke="#0e1524" stroke-width="5"/>
+          <rect x="-80" y="-56" width="52" height="34" rx="5" fill="#2f4769" stroke="#0e1524" stroke-width="3"/>
+          <rect x="-10" y="-56" width="52" height="34" rx="5" fill="#2f4769" stroke="#0e1524" stroke-width="3"/>
+          <rect x="60" y="-56" width="36" height="34" rx="5" fill="#2f4769" stroke="#0e1524" stroke-width="3"/>
+          <rect x="-24" y="-116" width="44" height="40" fill="#d96459" stroke="#0e1524" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7f6f2" stroke="#0e1524" stroke-width="4"/>
+    <text x="46" y="52" fill="#d96459" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">JIRO</text>
+    <text x="46" y="86" fill="#0e1524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">There it is—the quiet clue we almost missed.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e1524" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e1524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Harbor Bell Crossing · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e1524" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

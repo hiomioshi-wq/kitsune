@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Amber Archway · Ch. 3: Midpoint Spark · Page 2</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#2b1f27"/><circle cx="458" cy="240" r="120" fill="#f3a683" opacity=".85"/><path d="M180 600 V240 Q458 40 736 240 V600 H636 V320 Q458 180 280 320 V600 Z" fill="#c44569"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Two clues fit together like halves of a seal.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Amber Archway · Ch. 3: Midpoint Spark</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#2b1f27"/><circle cx="458" cy="240" r="120" fill="#c44569" opacity=".85"/><path d="M180 600 V240 Q458 40 736 240 V600 H636 V320 Q458 180 280 320 V600 Z" fill="#f3a683"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Details in the quiet frame carry the next turn.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 3 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">2</text>
+</svg>

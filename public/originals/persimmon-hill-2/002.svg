@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Persimmon Hill · 02 / Sweet Slice · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#2e1c1a"/>
+    <circle cx="802" cy="142" r="1.4" fill="#ffaa66" opacity="0.28"/><circle cx="869" cy="195" r="2.4" fill="#ffaa66" opacity="0.44"/><circle cx="76" cy="248" r="3.4" fill="#ffaa66" opacity="0.60"/><circle cx="143" cy="301" r="1.4" fill="#ffaa66" opacity="0.76"/><circle cx="210" cy="354" r="2.4" fill="#ffaa66" opacity="0.28"/><circle cx="277" cy="407" r="3.4" fill="#ffaa66" opacity="0.44"/><circle cx="344" cy="460" r="1.4" fill="#ffaa66" opacity="0.60"/><circle cx="411" cy="73" r="2.4" fill="#ffaa66" opacity="0.76"/><circle cx="478" cy="126" r="3.4" fill="#ffaa66" opacity="0.28"/><circle cx="545" cy="179" r="1.4" fill="#ffaa66" opacity="0.44"/><circle cx="612" cy="232" r="2.4" fill="#ffaa66" opacity="0.60"/><circle cx="679" cy="285" r="3.4" fill="#ffaa66" opacity="0.76"/><circle cx="746" cy="338" r="1.4" fill="#ffaa66" opacity="0.28"/><circle cx="813" cy="391" r="2.4" fill="#ffaa66" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="286.2" r="88" fill="#ffaa66" opacity="0.18"/>
+        <rect x="438.32" y="240.2" width="76" height="98" rx="22" fill="#ffaa66" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 240.2v-20h48v20M476.32 338.2v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The harbor bell rang once across the mist,</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">steady and comforting against the night.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#593632"/>
+    <circle cx="845" cy="45" r="1.4" fill="#ffaa66" opacity="0.28"/><circle cx="52" cy="98" r="2.4" fill="#ffaa66" opacity="0.44"/><circle cx="119" cy="151" r="3.4" fill="#ffaa66" opacity="0.60"/><circle cx="186" cy="204" r="1.4" fill="#ffaa66" opacity="0.76"/><circle cx="253" cy="257" r="2.4" fill="#ffaa66" opacity="0.28"/><circle cx="320" cy="310" r="3.4" fill="#ffaa66" opacity="0.44"/><circle cx="387" cy="363" r="1.4" fill="#ffaa66" opacity="0.60"/><circle cx="454" cy="416" r="2.4" fill="#ffaa66" opacity="0.76"/><circle cx="521" cy="469" r="3.4" fill="#ffaa66" opacity="0.28"/><circle cx="588" cy="522" r="1.4" fill="#ffaa66" opacity="0.44"/><circle cx="655" cy="575" r="2.4" fill="#ffaa66" opacity="0.60"/><circle cx="722" cy="60" r="3.4" fill="#ffaa66" opacity="0.76"/><circle cx="789" cy="113" r="1.4" fill="#ffaa66" opacity="0.28"/><circle cx="856" cy="166" r="2.4" fill="#ffaa66" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 437.48Q476.32 276.48 611.3199999999999 437.48" stroke="#ffaa66" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 439.48H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="367.48" r="15" fill="#7ab8d4" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="367.48" r="15" fill="#ffaa66" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">By morning, a fresh breeze swept the street—</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">and another chapter was ready to begin.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

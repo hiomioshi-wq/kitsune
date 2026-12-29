@@ -211,9 +211,11 @@ export function stopSoundscape() {
 }
 
 // Start a soundscape by name ("" stops). Volume is 0–1.
+// Automatically mutes the 8-track Mood Mixer so two Web Audio engines never clash.
 export function playSoundscape(kind, volume = 0.4) {
   stopSoundscape();
   if (!kind || !BUILD[kind]) return false;
+  import("./ambient-mixer.js").then((m) => m.stopMoodMixer?.()).catch(() => {});
   if (!ensure()) return false;
   bus = ctx.createGain();
   bus.gain.value = 0;
@@ -223,4 +225,9 @@ export function playSoundscape(kind, volume = 0.4) {
   bus.gain.setTargetAtTime(1, ctx.currentTime, 0.6);
   current = kind;
   return true;
+}
+
+export async function openMoodMixer(force = true) {
+  const m = await import("./ambient-mixer.js");
+  return m.openMoodMixer(force);
 }

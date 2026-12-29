@@ -7,7 +7,7 @@
   const me = document.currentScript;
   let REAL = me?.dataset.real || location.href;
   const TRACKERS_REMOVED = Number(me?.dataset.blocked || 0);
-  const send = (m) => parent.postMessage(Object.assign({ __kb: 1 }, m), "*");
+  const send = (m, transfer) => parent.postMessage(Object.assign({ __kb: 1 }, m), "*", transfer || undefined);
   const ours = location.origin;
   // What the page thinks of as "its own server" is the real site.
   const resolve = (u) => {
@@ -39,21 +39,23 @@
   const persist = (m) => { clearTimeout(lsTimer); lsTimer = setTimeout(() => send({ type: "ls", data: Object.fromEntries(m) }), 400); };
   const mem = (keep) => { const m = new Map(keep ? Object.entries(keep) : []); const p = keep ? () => persist(m) : () => {}; return { getItem: (k) => (m.has(String(k)) ? m.get(String(k)) : null), setItem: (k, v) => { m.set(String(k), String(v)); p(); }, removeItem: (k) => { m.delete(String(k)); p(); }, clear: () => { m.clear(); p(); }, key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } }; };
   for (const k of ["localStorage", "sessionStorage"]) { let ok = true; try { window[k].length; } catch { ok = false; } if (!ok) try { Object.defineProperty(window, k, { value: mem(k === "localStorage" && saved ? saved : null), configurable: true }); } catch {} }
-  window.Notification = class { constructor(title, o = {}) { send({ type: "gm-notify", title: String(title || ""), text: String(o.body || "") }); } close() {} static get permission() { return "granted"; } static requestPermission(cb) { cb && cb("granted"); return Promise.resolve("granted"); } };
+  let _notifPerm = "default";
+  window.Notification = class { constructor(title, o = {}) { if (_notifPerm === "granted") send({ type: "gm-notify", title: String(title || ""), text: String(o.body || "") }); } close() {} static get permission() { return _notifPerm; } static requestPermission(cb) { _notifPerm = "granted"; cb && cb(_notifPerm); return Promise.resolve(_notifPerm); } };
   // Cookies: the ones you allowed for this site (if any), and any the page sets go back to Kitsune to keep.
   let jar = me?.dataset.cookie || "", cookieOk = true; try { void document.cookie; } catch { cookieOk = false; }
   if (!cookieOk) try { Object.defineProperty(document, "cookie", { configurable: true, get: () => jar, set: (v) => { const kv = String(v).split(";")[0].trim(), name = kv.split("=")[0]; jar = [...(jar ? jar.split("; ").filter((p) => p.split("=")[0] !== name) : []), kv].join("; "); send({ type: "setcookie", raw: String(v).slice(0, 4096), host: new URL(REAL).hostname }); } }); } catch {}
   if (me?.dataset.setcookies) try { send({ type: "cookies", list: JSON.parse(atob(me.dataset.setcookies)) }); } catch {}
   try { Object.defineProperty(navigator, "serviceWorker", { value: undefined, configurable: true }); } catch {}
 
-  // Data requests go out through Kitsune (GET, HEAD and small POSTs, never with cookies).
+  // Data requests go out through Kitsune (GET, HEAD and small POSTs, with site-scoped cookies when allowed).
   let seq = 0; const waits = new Map();
   addEventListener("message", (e) => { const d = e.data; if (!d || !d.__kbr || e.source !== parent) return; const w = waits.get(d.id); if (!w) return; waits.delete(d.id); d.error ? w.reject(new TypeError(d.error)) : w.resolve(d); });
   const bridge = (url, method, body, ctype, headers) => new Promise((ok, no) => { const id = ++seq; waits.set(id, { resolve: ok, reject: no }); send({ type: "fetch", id, url, method, body, ctype, headers: headers && Object.keys(headers).length ? headers : undefined }, body ? [body] : undefined); });
   const realFetch = window.fetch.bind(window);
   // Requests to other sites that allow it (CORS) go straight there: faster, and no size limit. The page's own site and trackers go through Kitsune.
   const DIRECT = new Map(), TRK = (() => { try { return new RegExp(me?.dataset.trk || "^$"); } catch { return /^$/; } })();
-  const siteOf = (h) => h.split(".").slice(-2).join(".");
+  const MULTI_PSL = /^(co|com|org|net|edu|gov|ac)\.[a-z]{2}$|^(github\.io|gitlab\.io|vercel\.app|netlify\.app|herokuapp\.com|appspot\.com|pages\.dev)$/i;
+  const siteOf = (h) => { const p = h.toLowerCase().split("."); return p.length >= 3 && MULTI_PSL.test(p.slice(-2).join(".")) ? p.slice(-3).join(".") : p.slice(-2).join("."); };
   const directOk = (u) => { try { const x = new URL(u); return x.protocol === "https:" && siteOf(x.hostname) !== siteOf(new URL(REAL).hostname) && !TRK.test(x.hostname) && DIRECT.get(x.host) !== false; } catch { return false; } };
   window.fetch = async (input, init = {}) => {
     const req = typeof Request !== "undefined" && input instanceof Request ? input : null;
@@ -118,7 +120,7 @@
     const a = e.composedPath().find((n) => n && n.tagName === "A" && n.hasAttribute("href")); if (!a) return;
     const h = a.getAttribute("href"); if (/^\s*javascript:/i.test(h)) return;
     e.preventDefault();
-    if (h.startsWith("#")) { const id = decodeURIComponent(h.slice(1)); (document.getElementById(id) || document.getElementsByName(id)[0])?.scrollIntoView(); return; }
+    if (h.startsWith("#")) { const rawId = h.slice(1); let id = rawId; try { id = decodeURIComponent(rawId); } catch {} (document.getElementById(id) || document.getElementsByName(id)[0])?.scrollIntoView(); return; }
     send({ type: "nav", url: resolve(a.href), newTab: e.metaKey || e.ctrlKey || e.button === 1 || a.target === "_blank" });
   });
   addEventListener("submit", (e) => {
@@ -127,13 +129,12 @@
     if ((f.getAttribute("method") || "get").toLowerCase() !== "get") {
       const fd = new FormData(f, e.submitter || undefined), multi = /multipart/i.test(f.enctype || "");
       const res = multi ? new Response(fd) : new Response(new URLSearchParams([...fd].filter(([, v]) => typeof v === "string")));
-      res.arrayBuffer().then((body) => send({ type: "postnav", url: resolve(f.getAttribute("action") || REAL), ctype: res.headers.get("content-type") || "application/x-www-form-urlencoded", body }));
+      res.arrayBuffer().then((body) => send({ type: "postnav", url: resolve(f.getAttribute("action") || REAL), ctype: res.headers.get("content-type") || "application/x-www-form-urlencoded", body }, [body]));
       return;
     }
     const u = new URL(resolve(f.getAttribute("action") || REAL)); u.search = new URLSearchParams([...new FormData(f, e.submitter || undefined)].filter(([, v]) => typeof v === "string")).toString();
     send({ type: "nav", url: u.href });
   });
-  window.open = (u) => { if (u) send({ type: "nav", url: resolve(u), newTab: true }); return null; };
 
   // ---------- compatibility ----------
   const RELAY = me?.dataset.relay || "";
@@ -153,7 +154,7 @@
   // Storage APIs a sealed page doesn't have: they fail politely (asynchronously), the way apps expect, instead of crashing.
   const failReq = () => { const req = { result: undefined, error: new DOMException("Storage is not available here", "SecurityError"), readyState: "done", onerror: null, onsuccess: null, onupgradeneeded: null, onblocked: null, addEventListener(t, f) { (this["_" + t] ||= []).push(f); }, removeEventListener() {} };
     setTimeout(() => { const ev = { type: "error", target: req, preventDefault() {}, stopPropagation() {} }; req.onerror && req.onerror(ev); (req._error || []).forEach((f) => f(ev)); }); return req; };
-  try { indexedDB.open("__kb_probe").onsuccess = (e) => { try { e.target.result.close(); indexedDB.deleteDatabase("__kb_probe"); } catch {} }; } catch { try { Object.defineProperty(window, "indexedDB", { value: { open: failReq, deleteDatabase: failReq, databases: async () => [], cmp: (a, b) => (a < b ? -1 : a > b ? 1 : 0) }, configurable: true }); } catch {} }
+  try { const _pr = indexedDB.open("__kb_probe"); _pr.onerror = () => {}; _pr.onsuccess = (e) => { try { e.target.result.close(); indexedDB.deleteDatabase("__kb_probe"); } catch {} }; } catch { try { Object.defineProperty(window, "indexedDB", { value: { open: failReq, deleteDatabase: failReq, databases: async () => [], cmp: (a, b) => (a < b ? -1 : a > b ? 1 : 0) }, configurable: true }); } catch {} }
   try { void window.caches.keys; } catch { try { const none = { match: async () => undefined, matchAll: async () => [], add: async () => {}, addAll: async () => {}, put: async () => {}, delete: async () => false, keys: async () => [] }; Object.defineProperty(window, "caches", { value: { open: async () => none, match: async () => undefined, has: async () => false, delete: async () => false, keys: async () => [] }, configurable: true }); } catch {} }
   try { navigator.storage && Object.assign(navigator.storage, { estimate: async () => ({ quota: 50e6, usage: 0 }), persist: async () => false, persisted: async () => false }); } catch {}
   document.hasStorageAccess = async () => true; document.requestStorageAccess = async () => {};
@@ -170,7 +171,10 @@
     const src = opts.type === "module"
       ? `import ${JSON.stringify(RELAY && abs.startsWith(new URL(REAL).origin) ? RELAY + abs.slice(new URL(REAL).origin.length) : abs)};`
       : `const __kbBase = ${JSON.stringify(abs)}; const __is = self.importScripts.bind(self); self.importScripts = (...u) => __is(...u.map((x) => new URL(x, __kbBase).href)); __is(__kbBase);`;
-    return new RealWorker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })), opts);
+    const wu = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+    const w = new RealWorker(wu, opts);
+    setTimeout(() => URL.revokeObjectURL(wu), 2000);
+    return w;
   };
   // Download links become files you can keep in Kitsune.
   addEventListener("click", (e) => { const a = e.composedPath().find((n) => n && n.tagName === "A" && n.hasAttribute("download")); if (a && /^https?:/.test(a.href)) { e.preventDefault(); e.stopImmediatePropagation(); send({ type: "nav", url: resolve(a.href), newTab: true }); } }, true);
@@ -181,8 +185,6 @@
   try { if (navigator.wakeLock) { const w = navigator.wakeLock.request.bind(navigator.wakeLock); navigator.wakeLock.request = (t) => w(t).catch(() => ({ released: false, type: "screen", release: async () => {}, addEventListener() {}, removeEventListener() {} })); } } catch {}
   try { if (screen.orientation?.lock) { const l = screen.orientation.lock.bind(screen.orientation); screen.orientation.lock = (o) => l(o).catch(() => {}); } } catch {}
   if (!window.requestIdleCallback) { window.requestIdleCallback = (f) => setTimeout(() => f({ didTimeout: false, timeRemaining: () => 8 }), 1); window.cancelIdleCallback = clearTimeout; }
-  // Analytics beacons go nowhere.
-  try { navigator.sendBeacon = () => true; } catch {}
   // Live connections (WebSocket, server-sent events) go to the real site, not Kitsune.
   const RealWS = window.WebSocket;
   if (RealWS) { const WS = function (url, protocols) { let u = String(url); try { const x = new URL(u, REAL.replace(/^http/, "ws")); if (x.host === location.host) { const r = new URL(REAL); x.host = r.host; x.protocol = r.protocol === "https:" ? "wss:" : "ws:"; } u = x.href; } catch {} return protocols === undefined ? new RealWS(u) : new RealWS(u, protocols); }; WS.prototype = RealWS.prototype; Object.assign(WS, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 }); window.WebSocket = WS; }
@@ -234,7 +236,7 @@
   window.__kbGM = (id, info, vals) => {
     vals = vals || {};
     const listeners = {};
-    const set = (k, v) => { const old = vals[k]; vals[k] = v; send({ type: "gm-set", id, key: String(k), value: v === undefined ? null : JSON.parse(JSON.stringify(v)), del: v === undefined }); (listeners[k] || []).forEach((f) => { try { f(k, old, v, false); } catch {} }); };
+    const set = (k, v) => { const old = vals[k]; vals[k] = v; let cleanVal = null; if (v !== undefined) { try { cleanVal = JSON.parse(JSON.stringify(v)); } catch { cleanVal = String(v); } } send({ type: "gm-set", id, key: String(k), value: cleanVal, del: v === undefined }); (listeners[k] || []).forEach((f) => { try { f(k, old, v, false); } catch {} }); };
     const xhr = (d) => {
       let aborted = false;
       const method = String(d.method || "GET").toUpperCase(), url = resolve(d.url);

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Moonlit Bell Cove · Ch. 5 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3984617"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3984617-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3984617)">
+        <rect width="912" height="620" fill="url(#cp5-3984617-g)"/>
+        <circle cx="441.5" cy="17.4" r="0.7" fill="#b8f2b2" opacity="0.64"/><circle cx="150.2" cy="21.7" r="2.4" fill="#b8f2b2" opacity="0.42"/><circle cx="434.6" cy="332.8" r="2.2" fill="#b8f2b2" opacity="0.77"/><circle cx="463.8" cy="227.8" r="1.4" fill="#b8f2b2" opacity="0.51"/><circle cx="534.1" cy="294.8" r="0.9" fill="#b8f2b2" opacity="0.36"/><circle cx="430.2" cy="360.5" r="2.8" fill="#b8f2b2" opacity="0.70"/><circle cx="882.7" cy="93.8" r="1.7" fill="#b8f2b2" opacity="0.47"/><circle cx="556.4" cy="328.4" r="1.2" fill="#b8f2b2" opacity="0.26"/><circle cx="380.4" cy="21.2" r="0.8" fill="#b8f2b2" opacity="0.34"/><circle cx="816.2" cy="390.2" r="1.3" fill="#b8f2b2" opacity="0.77"/><circle cx="682.6" cy="66.7" r="2.6" fill="#b8f2b2" opacity="0.32"/><circle cx="3.7" cy="260.7" r="2.2" fill="#b8f2b2" opacity="0.79"/><circle cx="453.1" cy="347.8" r="2.1" fill="#b8f2b2" opacity="0.73"/><circle cx="843.5" cy="258.4" r="1.8" fill="#b8f2b2" opacity="0.78"/><circle cx="843.7" cy="354.3" r="1.7" fill="#b8f2b2" opacity="0.45"/><circle cx="794.3" cy="59.0" r="1.5" fill="#b8f2b2" opacity="0.62"/><circle cx="317.4" cy="234.5" r="1.2" fill="#b8f2b2" opacity="0.75"/><circle cx="465.0" cy="295.7" r="2.2" fill="#b8f2b2" opacity="0.73"/><circle cx="698.3" cy="90.1" r="0.8" fill="#b8f2b2" opacity="0.70"/><circle cx="460.6" cy="154.8" r="1.6" fill="#b8f2b2" opacity="0.75"/><circle cx="740.1" cy="103.0" r="0.7" fill="#b8f2b2" opacity="0.55"/><circle cx="336.2" cy="234.9" r="0.8" fill="#b8f2b2" opacity="0.77"/><circle cx="10.6" cy="284.4" r="1.8" fill="#b8f2b2" opacity="0.44"/><circle cx="572.5" cy="193.0" r="2.8" fill="#b8f2b2" opacity="0.59"/><circle cx="326.2" cy="248.9" r="1.9" fill="#b8f2b2" opacity="0.53"/><circle cx="276.3" cy="42.2" r="2.8" fill="#b8f2b2" opacity="0.46"/><circle cx="173.9" cy="222.6" r="1.9" fill="#b8f2b2" opacity="0.44"/><circle cx="637.9" cy="265.9" r="1.1" fill="#b8f2b2" opacity="0.45"/><circle cx="364.3" cy="61.8" r="2.0" fill="#b8f2b2" opacity="0.46"/><circle cx="465.4" cy="345.2" r="1.8" fill="#b8f2b2" opacity="0.67"/><circle cx="847.4" cy="311.5" r="2.0" fill="#b8f2b2" opacity="0.51"/><circle cx="212.1" cy="132.4" r="2.7" fill="#b8f2b2" opacity="0.74"/><circle cx="551.5" cy="65.1" r="1.1" fill="#b8f2b2" opacity="0.37"/><circle cx="817.1" cy="40.5" r="1.8" fill="#b8f2b2" opacity="0.62"/><circle cx="241.3" cy="89.0" r="1.8" fill="#b8f2b2" opacity="0.32"/><circle cx="94.5" cy="49.4" r="2.0" fill="#b8f2b2" opacity="0.68"/><circle cx="190.2" cy="329.1" r="0.7" fill="#b8f2b2" opacity="0.34"/><circle cx="351.9" cy="348.5" r="1.3" fill="#b8f2b2" opacity="0.41"/>
+        <circle cx="456" cy="260.4" r="128" fill="#b8f2b2" opacity=".22"/>
+        <circle cx="456" cy="260.4" r="88" fill="#f7faf6" stroke="#0e211e" stroke-width="5"/>
+        <circle cx="430" cy="241.8" r="18" fill="#b8f2b2" opacity=".35"/>
+        <path d="M 0 620 L 0 446.4 Q 319.2 359.59999999999997 620.1600000000001 458.8 T 912 421.6 L 912 620 Z" fill="#346b5f" opacity=".85"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A gentle breeze swept across the quiet valley.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3984618"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3984618-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3984618)">
+        <rect width="912" height="736" fill="url(#cp5-3984618-g)"/>
+        <ellipse cx="441.8" cy="98.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.74" transform="rotate(261 441.8 98.6)"/><ellipse cx="758.0" cy="590.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.50" transform="rotate(94 758.0 590.0)"/><ellipse cx="898.6" cy="650.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.69" transform="rotate(66 898.6 650.1)"/><ellipse cx="442.7" cy="380.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.82" transform="rotate(217 442.7 380.5)"/><ellipse cx="673.8" cy="549.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.44" transform="rotate(149 673.8 549.6)"/><ellipse cx="148.4" cy="336.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.80" transform="rotate(234 148.4 336.6)"/><ellipse cx="77.8" cy="496.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.48" transform="rotate(42 77.8 496.6)"/><ellipse cx="382.9" cy="318.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.48" transform="rotate(316 382.9 318.2)"/><ellipse cx="346.9" cy="485.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.44" transform="rotate(181 346.9 485.1)"/><ellipse cx="685.4" cy="581.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.44" transform="rotate(85 685.4 581.6)"/><ellipse cx="438.7" cy="40.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.71" transform="rotate(168 438.7 40.7)"/><ellipse cx="554.5" cy="475.4" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.73" transform="rotate(40 554.5 475.4)"/><ellipse cx="724.7" cy="159.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.73" transform="rotate(309 724.7 159.7)"/><ellipse cx="889.5" cy="311.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.57" transform="rotate(129 889.5 311.2)"/><ellipse cx="812.0" cy="326.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.40" transform="rotate(284 812.0 326.6)"/><ellipse cx="472.3" cy="518.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.77" transform="rotate(146 472.3 518.9)"/>
+        <circle cx="456" cy="309.12" r="128" fill="#b8f2b2" opacity=".22"/>
+        <circle cx="456" cy="309.12" r="88" fill="#f7faf6" stroke="#0e211e" stroke-width="5"/>
+        <circle cx="430" cy="287.04" r="18" fill="#b8f2b2" opacity=".35"/>
+        <path d="M 0 736 L 0 529.92 Q 319.2 426.88 620.1600000000001 544.64 T 912 500.48 L 912 736 Z" fill="#346b5f" opacity=".85"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="52" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">LINA</text>
+    <text x="46" y="86" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">That view alone was worth the whole climb.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Moonlit Bell Cove · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

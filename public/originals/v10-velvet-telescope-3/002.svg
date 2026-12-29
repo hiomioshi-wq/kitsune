@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#f7f3ea"/>
+  <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#1b142d"/><path d="M0 300 Q220 120 460 260 T916 180 V380 Q680 280 460 360 T0 420Z" fill="#cdb4db" opacity=".45"/><path d="M0 380 Q260 210 500 330 T916 250 V600 H0Z" fill="#ff8fab" opacity=".75"/><circle cx="710" cy="120" r="46" fill="#fff4da" opacity=".9"/>
+    <rect x="24" y="24" width="868" height="92" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="66" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Every loose thread pulls into a single knot.</text>
+    <text x="48" y="100" fill="#4d4d68" font-size="22" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">The Velvet Telescope · Ch. 3</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#1b142d"/><path d="M0 300 Q220 120 460 260 T916 180 V380 Q680 280 460 360 T0 420Z" fill="#ff8fab" opacity=".45"/><path d="M0 380 Q260 210 500 330 T916 250 V600 H0Z" fill="#cdb4db" opacity=".75"/><circle cx="710" cy="120" r="46" fill="#fff4da" opacity=".9"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">The wind carries the scent of cedar and ink.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 3 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">2</text>
+</svg>

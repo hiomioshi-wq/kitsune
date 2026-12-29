@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>West Wind Courier · Ch. 2: Unmapped Turn · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)"><rect width="916" height="600" fill="#1b2e3d"/><path d="M0 190 Q240 120 480 210 T916 170" fill="none" stroke="#81ecec" stroke-width="10" opacity=".7"/><path d="M0 280 Q280 210 560 295 T916 250" fill="none" stroke="#55efc4" stroke-width="8" opacity=".6"/><path d="M0 440 Q260 390 540 445 T916 420 V600 H0Z" fill="#20303b"/></g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#81ecec" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · FANTASY</text>
+  <text x="92" y="224" fill="#fff4da" font-size="58" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">West Wind Courier</text>
+  <text x="92" y="294" fill="#55efc4" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 2: Unmapped Turn</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Following the detour leads somewhere worth remembering.</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">New footprints cross the path ahead.</text>
+</svg>

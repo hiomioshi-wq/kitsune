@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Clover Mill Road · Ch. 3 · Page 3</title>
+    <rect width="1000" height="1500" fill="#fffaf0"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-816076"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp2-816076-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a445e"/><stop offset="1" stop-color="#6b93ab"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-816076)">
+      <rect width="912" height="730" fill="url(#cp2-816076-g)"/>
+      <ellipse cx="463.6" cy="324.4" rx="9" ry="4.5" fill="#ffe08a" opacity="0.78" transform="rotate(291 463.6 324.4)"/><ellipse cx="457.7" cy="376.2" rx="9" ry="4.5" fill="#ffe08a" opacity="0.44" transform="rotate(116 457.7 376.2)"/><ellipse cx="655.7" cy="670.6" rx="9" ry="4.5" fill="#ffe08a" opacity="0.63" transform="rotate(147 655.7 670.6)"/><ellipse cx="570.3" cy="294.4" rx="9" ry="4.5" fill="#ffe08a" opacity="0.69" transform="rotate(335 570.3 294.4)"/><ellipse cx="168.4" cy="672.4" rx="9" ry="4.5" fill="#ffe08a" opacity="0.45" transform="rotate(286 168.4 672.4)"/><ellipse cx="24.4" cy="472.9" rx="9" ry="4.5" fill="#ffe08a" opacity="0.66" transform="rotate(77 24.4 472.9)"/><ellipse cx="433.3" cy="503.7" rx="9" ry="4.5" fill="#ffe08a" opacity="0.51" transform="rotate(130 433.3 503.7)"/><ellipse cx="69.0" cy="586.5" rx="9" ry="4.5" fill="#ffe08a" opacity="0.68" transform="rotate(242 69.0 586.5)"/><ellipse cx="472.0" cy="514.0" rx="9" ry="4.5" fill="#ffe08a" opacity="0.84" transform="rotate(129 472.0 514.0)"/><ellipse cx="78.1" cy="580.9" rx="9" ry="4.5" fill="#ffe08a" opacity="0.77" transform="rotate(303 78.1 580.9)"/><ellipse cx="33.0" cy="289.5" rx="9" ry="4.5" fill="#ffe08a" opacity="0.50" transform="rotate(57 33.0 289.5)"/><ellipse cx="488.5" cy="576.8" rx="9" ry="4.5" fill="#ffe08a" opacity="0.65" transform="rotate(215 488.5 576.8)"/><ellipse cx="49.3" cy="496.1" rx="9" ry="4.5" fill="#ffe08a" opacity="0.67" transform="rotate(28 49.3 496.1)"/><ellipse cx="321.7" cy="637.8" rx="9" ry="4.5" fill="#ffe08a" opacity="0.67" transform="rotate(7 321.7 637.8)"/><ellipse cx="417.3" cy="206.2" rx="9" ry="4.5" fill="#ffe08a" opacity="0.66" transform="rotate(280 417.3 206.2)"/><ellipse cx="235.4" cy="401.4" rx="9" ry="4.5" fill="#ffe08a" opacity="0.71" transform="rotate(293 235.4 401.4)"/>
+      
+        <path d="M 0 730 L 0 496.40000000000003 Q 456 394.20000000000005 912 496.40000000000003 L 912 730 Z" fill="#c98b5b" opacity=".6"/>
+        <g transform="translate(456 474.5)">
+          <path d="M -52 0 L -30 -180 L 30 -180 L 52 0 Z" fill="#fffaf0" stroke="#1b2b3a" stroke-width="5"/>
+          <g transform="translate(0 -150) rotate(25)">
+            <rect x="-10" y="-180" width="20" height="360" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+            <rect x="-180" y="-10" width="360" height="20" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+          </g>
+          <circle cx="0" cy="-150" r="16" fill="#1b2b3a"/>
+        </g>
+      <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fffaf0" stroke="#1b2b3a" stroke-width="4"/>
+    <text x="46" y="595" fill="#c98b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KEEPER</text>
+    <text x="46" y="629" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every chapter of &quot;Picnic at the Ridge&quot; finds the</text><text x="46" y="661" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">right reader sooner or later.</text>
+  </g>
+    </g>
+    <rect width="912" height="730" rx="6" fill="none" stroke="#1b2b3a" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 798)">
+    <defs>
+      <clipPath id="cp2-816077"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp2-816077-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a445e"/><stop offset="1" stop-color="#6b93ab"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-816077)">
+      <rect width="912" height="626" fill="url(#cp2-816077-g)"/>
+      <circle cx="463.9" cy="217.7" r="1.7" fill="#fffaf0" opacity="0.73"/><circle cx="153.5" cy="107.1" r="2.3" fill="#fffaf0" opacity="0.25"/><circle cx="207.7" cy="397.2" r="2.5" fill="#fffaf0" opacity="0.36"/><circle cx="549.2" cy="144.5" r="0.9" fill="#fffaf0" opacity="0.31"/><circle cx="308.1" cy="381.0" r="0.8" fill="#fffaf0" opacity="0.25"/><circle cx="654.7" cy="85.7" r="2.5" fill="#fffaf0" opacity="0.61"/><circle cx="540.4" cy="53.6" r="2.7" fill="#fffaf0" opacity="0.26"/><circle cx="807.6" cy="171.2" r="1.2" fill="#fffaf0" opacity="0.67"/><circle cx="438.5" cy="126.3" r="2.3" fill="#fffaf0" opacity="0.74"/><circle cx="859.3" cy="251.4" r="2.2" fill="#fffaf0" opacity="0.79"/><circle cx="701.0" cy="116.4" r="2.2" fill="#fffaf0" opacity="0.68"/><circle cx="127.3" cy="321.1" r="2.8" fill="#fffaf0" opacity="0.41"/><circle cx="320.9" cy="13.7" r="1.2" fill="#fffaf0" opacity="0.51"/><circle cx="367.7" cy="266.7" r="2.4" fill="#fffaf0" opacity="0.25"/><circle cx="385.6" cy="344.7" r="0.8" fill="#fffaf0" opacity="0.37"/><circle cx="825.5" cy="44.1" r="2.4" fill="#fffaf0" opacity="0.71"/><circle cx="864.7" cy="228.2" r="2.7" fill="#fffaf0" opacity="0.79"/><circle cx="865.2" cy="290.8" r="2.7" fill="#fffaf0" opacity="0.75"/><circle cx="420.1" cy="338.7" r="1.6" fill="#fffaf0" opacity="0.40"/><circle cx="151.0" cy="113.1" r="2.6" fill="#fffaf0" opacity="0.79"/><circle cx="147.9" cy="198.9" r="1.6" fill="#fffaf0" opacity="0.60"/><circle cx="23.3" cy="190.6" r="1.1" fill="#fffaf0" opacity="0.55"/><circle cx="310.0" cy="379.8" r="1.5" fill="#fffaf0" opacity="0.56"/><circle cx="600.9" cy="207.6" r="0.9" fill="#fffaf0" opacity="0.39"/><circle cx="86.4" cy="251.6" r="1.8" fill="#fffaf0" opacity="0.32"/><circle cx="904.0" cy="380.3" r="1.8" fill="#fffaf0" opacity="0.27"/><circle cx="348.7" cy="234.4" r="2.2" fill="#fffaf0" opacity="0.25"/><circle cx="173.8" cy="160.2" r="1.9" fill="#fffaf0" opacity="0.67"/><circle cx="334.6" cy="6.8" r="0.8" fill="#fffaf0" opacity="0.37"/><circle cx="389.6" cy="219.0" r="2.4" fill="#fffaf0" opacity="0.44"/><circle cx="79.1" cy="400.7" r="2.5" fill="#fffaf0" opacity="0.42"/><circle cx="862.8" cy="389.0" r="2.1" fill="#fffaf0" opacity="0.62"/><circle cx="394.8" cy="32.8" r="1.9" fill="#fffaf0" opacity="0.38"/><circle cx="411.4" cy="70.9" r="1.4" fill="#fffaf0" opacity="0.69"/>
+      
+        <path d="M 0 626 L 0 425.68 Q 456 338.04 912 425.68 L 912 626 Z" fill="#c98b5b" opacity=".6"/>
+        <g transform="translate(456 406.90000000000003)">
+          <path d="M -52 0 L -30 -180 L 30 -180 L 52 0 Z" fill="#fffaf0" stroke="#1b2b3a" stroke-width="5"/>
+          <g transform="translate(0 -150) rotate(25)">
+            <rect x="-10" y="-180" width="20" height="360" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+            <rect x="-180" y="-10" width="360" height="20" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+          </g>
+          <circle cx="0" cy="-150" r="16" fill="#1b2b3a"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fffaf0" stroke="#1b2b3a" stroke-width="4"/>
+    <text x="46" y="52" fill="#c98b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">LIN</text>
+    <text x="46" y="86" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then let's see where the path leads tonight.</text>
+  </g>
+    </g>
+    <rect width="912" height="626" rx="6" fill="none" stroke="#1b2b3a" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Clover Mill Road · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

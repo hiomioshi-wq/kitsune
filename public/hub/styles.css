@@ -1,0 +1,170 @@
+/* Kitsune OS Hub — Atmospheric Glassmorphic Command Dashboard */
+
+:root {
+  color-scheme: dark;
+  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --bg: #080a12;
+  --glass: rgba(18, 22, 36, 0.62);
+  --ink: #f2f1ed;
+  --ink-soft: rgba(235, 232, 225, 0.68);
+  --ink-faint: rgba(235, 232, 225, 0.44);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hi: rgba(255, 255, 255, 0.22);
+  --accent: #f2a65a;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.aurora {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(242, 166, 90, 0.18), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(118, 199, 192, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 95%, rgba(139, 92, 246, 0.12), transparent 65%);
+}
+
+.hub-main {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: clamp(20px, 4vw, 44px) clamp(18px, 4vw, 42px) 52px;
+  display: flex; flex-direction: column; gap: 32px;
+  min-height: 100vh;
+}
+
+.hub-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.hub-brand { display: flex; align-items: center; gap: 12px; }
+.fox-badge {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, #f6c06d, #d96b38);
+  color: #16100a; font-weight: 800; font-size: 19px;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 26px rgba(242, 166, 90, 0.35);
+}
+.brand-name { display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 500; line-height: 1.05; }
+.brand-sub { display: block; font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+.hub-clock-wrap { text-align: right; }
+.hub-clock-wrap strong { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 600; }
+.hub-clock-wrap span { display: block; font-size: 12px; color: var(--ink-soft); }
+
+.hub-hero { text-align: center; max-width: 680px; margin: 0 auto; width: 100%; }
+.hub-hero h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 5.5vw, 54px);
+  font-weight: 400; letter-spacing: -0.02em;
+}
+.hub-search {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 14px 6px 20px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--border-hi);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+.hub-search input {
+  flex: 1; height: 42px; border: 0; background: transparent;
+  color: var(--ink); font-size: 15px; outline: none;
+}
+.hub-search kbd {
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 4px 9px; border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08); color: var(--ink-soft);
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.app-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px; border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  text-decoration: none; color: inherit;
+  transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s var(--ease);
+}
+.app-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--c, var(--accent));
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+.app-card-top { display: flex; align-items: center; justify-content: space-between; }
+.app-ico {
+  width: 46px; height: 46px; border-radius: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  display: grid; place-items: center; font-size: 23px;
+}
+.app-path { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); }
+.app-card h2 { margin: 0; font-family: var(--font-serif); font-size: 21px; font-weight: 500; }
+.app-card p { margin: 3px 0 0; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+.app-metric {
+  margin-top: auto; padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--c, var(--accent));
+}
+
+.hub-foot {
+  margin-top: auto; padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--ink-faint);
+}
+.hub-foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.hub-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .hub-top { flex-direction: column; align-items: flex-start; }
+  .hub-clock-wrap { text-align: left; }
+}
+
+/* Keep bottom cards clear of floating OS dock / countdown pills */
+body,
+.hub-shell {
+  padding-bottom: max(84px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Performance containment, accessibility & visual polish */
+.app-card {
+  contain: layout style;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent, #f2a03f) 28%, transparent);
+  color: var(--ink, #f4f3fb);
+}
+:is(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent, #f2a03f);
+  outline-offset: 2px;
+}
+:is(h1, h2, h3) {
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .hub-foot, .hub-clock-wrap { display: none !important; }
+  .app-card { break-inside: avoid; border-color: #bbb !important; }
+}

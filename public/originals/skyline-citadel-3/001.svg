@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Skyline Citadel · Ch. 3 · Page 1</title>
+    <rect width="1000" height="1500" fill="#faf5ef"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-877022"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp2-877022-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2240"/><stop offset="1" stop-color="#464d78"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-877022)">
+      <rect width="912" height="730" fill="url(#cp2-877022-g)"/>
+      <circle cx="116.8" cy="225.9" r="0.7" fill="#faf5ef" opacity="0.71"/><circle cx="870.4" cy="238.1" r="1.3" fill="#faf5ef" opacity="0.77"/><circle cx="794.8" cy="82.8" r="1.0" fill="#faf5ef" opacity="0.29"/><circle cx="374.2" cy="417.6" r="1.8" fill="#faf5ef" opacity="0.40"/><circle cx="293.0" cy="151.5" r="1.3" fill="#faf5ef" opacity="0.72"/><circle cx="12.9" cy="386.3" r="1.1" fill="#faf5ef" opacity="0.79"/><circle cx="361.7" cy="146.4" r="2.7" fill="#faf5ef" opacity="0.48"/><circle cx="345.2" cy="243.3" r="2.3" fill="#faf5ef" opacity="0.64"/><circle cx="507.4" cy="426.3" r="2.2" fill="#faf5ef" opacity="0.71"/><circle cx="769.8" cy="234.3" r="1.9" fill="#faf5ef" opacity="0.51"/><circle cx="60.5" cy="324.3" r="1.9" fill="#faf5ef" opacity="0.72"/><circle cx="710.0" cy="222.3" r="1.7" fill="#faf5ef" opacity="0.39"/><circle cx="757.0" cy="420.0" r="1.1" fill="#faf5ef" opacity="0.56"/><circle cx="399.0" cy="255.9" r="1.7" fill="#faf5ef" opacity="0.40"/><circle cx="711.9" cy="217.2" r="1.0" fill="#faf5ef" opacity="0.77"/><circle cx="354.9" cy="336.7" r="0.9" fill="#faf5ef" opacity="0.31"/><circle cx="762.3" cy="238.5" r="1.7" fill="#faf5ef" opacity="0.29"/><circle cx="455.7" cy="334.5" r="1.4" fill="#faf5ef" opacity="0.68"/><circle cx="379.9" cy="473.4" r="2.7" fill="#faf5ef" opacity="0.45"/><circle cx="440.1" cy="51.9" r="1.3" fill="#faf5ef" opacity="0.48"/><circle cx="479.4" cy="397.7" r="2.6" fill="#faf5ef" opacity="0.48"/><circle cx="9.2" cy="385.0" r="0.6" fill="#faf5ef" opacity="0.72"/><circle cx="357.1" cy="90.1" r="1.6" fill="#faf5ef" opacity="0.68"/><circle cx="352.6" cy="362.9" r="1.2" fill="#faf5ef" opacity="0.31"/><circle cx="613.6" cy="74.0" r="1.9" fill="#faf5ef" opacity="0.56"/><circle cx="716.3" cy="28.5" r="2.0" fill="#faf5ef" opacity="0.52"/><circle cx="205.9" cy="358.0" r="1.7" fill="#faf5ef" opacity="0.62"/><circle cx="43.1" cy="146.7" r="1.7" fill="#faf5ef" opacity="0.65"/><circle cx="396.3" cy="99.5" r="2.0" fill="#faf5ef" opacity="0.32"/><circle cx="38.0" cy="163.2" r="0.6" fill="#faf5ef" opacity="0.64"/><circle cx="94.8" cy="264.0" r="1.4" fill="#faf5ef" opacity="0.27"/><circle cx="538.9" cy="106.4" r="1.1" fill="#faf5ef" opacity="0.38"/><circle cx="833.7" cy="263.2" r="2.8" fill="#faf5ef" opacity="0.41"/><circle cx="872.3" cy="266.4" r="1.4" fill="#faf5ef" opacity="0.46"/>
+      
+        <path d="M 0 730 L 0 510.99999999999994 Q 456 438 912 510.99999999999994 L 912 730 Z" fill="#464d78" opacity=".75"/>
+        <g transform="translate(456 496.40000000000003)">
+          <rect x="-160" y="-120" width="320" height="140" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <rect x="-185" y="-210" width="70" height="230" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <rect x="115" y="-210" width="70" height="230" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <rect x="-46" y="-270" width="92" height="290" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <path d="M -195 -210 L -150 -270 L -105 -210 Z" fill="#c95b6c" stroke="#13162b" stroke-width="4"/>
+          <path d="M 105 -210 L 150 -270 L 195 -210 Z" fill="#c95b6c" stroke="#13162b" stroke-width="4"/>
+          <path d="M -60 -270 L 0 -345 L 60 -270 Z" fill="#ffd479" stroke="#13162b" stroke-width="4"/>
+          <rect x="-32" y="-56" width="64" height="76" rx="32" fill="#13162b"/>
+        </g>
+      <g>
+    <rect x="24" y="565" width="864" height="132" rx="12" fill="#faf5ef" stroke="#13162b" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#13162b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Skyline Citadel — The Clock Tower Stair. Aria</text><text x="46" y="639" fill="#13162b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">discovers a balcony nobody has unlocked in forty</text><text x="46" y="671" fill="#13162b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">winters.</text>
+  </g>
+    </g>
+    <rect width="912" height="730" rx="6" fill="none" stroke="#13162b" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 798)">
+    <defs>
+      <clipPath id="cp2-877023"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp2-877023-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2240"/><stop offset="1" stop-color="#464d78"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-877023)">
+      <rect width="912" height="626" fill="url(#cp2-877023-g)"/>
+      <circle cx="117.2" cy="230.6" r="2.2" fill="#faf5ef" opacity="0.73"/><circle cx="566.2" cy="101.6" r="2.2" fill="#faf5ef" opacity="0.72"/><circle cx="346.8" cy="94.4" r="2.0" fill="#faf5ef" opacity="0.67"/><circle cx="353.1" cy="338.5" r="2.3" fill="#faf5ef" opacity="0.66"/><circle cx="432.7" cy="136.1" r="1.9" fill="#faf5ef" opacity="0.66"/><circle cx="643.2" cy="153.4" r="2.6" fill="#faf5ef" opacity="0.28"/><circle cx="468.8" cy="305.3" r="1.8" fill="#faf5ef" opacity="0.35"/><circle cx="171.8" cy="52.9" r="1.4" fill="#faf5ef" opacity="0.72"/><circle cx="473.9" cy="205.5" r="0.8" fill="#faf5ef" opacity="0.67"/><circle cx="639.0" cy="128.5" r="1.7" fill="#faf5ef" opacity="0.59"/><circle cx="728.6" cy="233.2" r="1.0" fill="#faf5ef" opacity="0.48"/><circle cx="348.8" cy="190.3" r="2.6" fill="#faf5ef" opacity="0.80"/><circle cx="116.7" cy="97.4" r="1.5" fill="#faf5ef" opacity="0.49"/><circle cx="445.0" cy="130.6" r="1.2" fill="#faf5ef" opacity="0.62"/><circle cx="680.1" cy="9.1" r="1.7" fill="#faf5ef" opacity="0.57"/><circle cx="33.0" cy="109.1" r="0.9" fill="#faf5ef" opacity="0.40"/><circle cx="146.3" cy="65.4" r="1.1" fill="#faf5ef" opacity="0.41"/><circle cx="249.1" cy="152.9" r="0.7" fill="#faf5ef" opacity="0.42"/><circle cx="701.2" cy="269.7" r="1.1" fill="#faf5ef" opacity="0.76"/><circle cx="864.4" cy="392.5" r="1.4" fill="#faf5ef" opacity="0.38"/><circle cx="262.4" cy="373.2" r="0.6" fill="#faf5ef" opacity="0.27"/><circle cx="364.7" cy="306.3" r="2.3" fill="#faf5ef" opacity="0.58"/><circle cx="910.4" cy="352.3" r="0.7" fill="#faf5ef" opacity="0.71"/><circle cx="419.3" cy="228.0" r="2.4" fill="#faf5ef" opacity="0.28"/><circle cx="731.9" cy="302.2" r="1.6" fill="#faf5ef" opacity="0.54"/><circle cx="147.8" cy="234.9" r="0.7" fill="#faf5ef" opacity="0.65"/><circle cx="84.4" cy="150.5" r="2.4" fill="#faf5ef" opacity="0.75"/><circle cx="246.8" cy="78.6" r="0.7" fill="#faf5ef" opacity="0.48"/><circle cx="394.0" cy="8.7" r="1.9" fill="#faf5ef" opacity="0.73"/><circle cx="562.1" cy="158.6" r="1.5" fill="#faf5ef" opacity="0.25"/><circle cx="46.2" cy="343.7" r="1.0" fill="#faf5ef" opacity="0.28"/><circle cx="226.2" cy="283.5" r="0.8" fill="#faf5ef" opacity="0.68"/><circle cx="137.3" cy="345.5" r="1.1" fill="#faf5ef" opacity="0.53"/><circle cx="359.8" cy="288.3" r="1.6" fill="#faf5ef" opacity="0.78"/>
+      
+        <path d="M 0 626 L 0 438.2 Q 456 375.59999999999997 912 438.2 L 912 626 Z" fill="#464d78" opacity=".75"/>
+        <g transform="translate(456 425.68)">
+          <rect x="-160" y="-120" width="320" height="140" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <rect x="-185" y="-210" width="70" height="230" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <rect x="115" y="-210" width="70" height="230" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <rect x="-46" y="-270" width="92" height="290" fill="#faf5ef" stroke="#13162b" stroke-width="5"/>
+          <path d="M -195 -210 L -150 -270 L -105 -210 Z" fill="#c95b6c" stroke="#13162b" stroke-width="4"/>
+          <path d="M 105 -210 L 150 -270 L 195 -210 Z" fill="#c95b6c" stroke="#13162b" stroke-width="4"/>
+          <path d="M -60 -270 L 0 -345 L 60 -270 Z" fill="#ffd479" stroke="#13162b" stroke-width="4"/>
+          <rect x="-32" y="-56" width="64" height="76" rx="32" fill="#13162b"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#faf5ef" stroke="#13162b" stroke-width="4"/>
+    <text x="46" y="52" fill="#c95b6c" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">ARIA</text>
+    <text x="46" y="86" fill="#13162b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">It's quiet out here… the best time to look closer.</text>
+  </g>
+    </g>
+    <rect width="912" height="626" rx="6" fill="none" stroke="#13162b" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#13162b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Skyline Citadel · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#13162b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Harbor Bakery · Ch. 5 · Page 3</title>
+    <rect width="1000" height="1500" fill="#fff8ee"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-171090"><rect width="912" height="730" rx="6"/></clipPath>
+        <linearGradient id="cp-171090-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2e4057"/>
+          <stop offset="1" stop-color="#6b879e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-171090)">
+        <rect width="912" height="730" fill="url(#cp-171090-g)"/>
+        <ellipse cx="494.7" cy="573.6" rx="9" ry="4.5" fill="#ffd28a" opacity="0.76" transform="rotate(201 494.7 573.6)"/><ellipse cx="87.7" cy="346.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.51" transform="rotate(169 87.7 346.1)"/><ellipse cx="528.9" cy="324.5" rx="9" ry="4.5" fill="#ffd28a" opacity="0.51" transform="rotate(258 528.9 324.5)"/><ellipse cx="732.3" cy="264.4" rx="9" ry="4.5" fill="#ffd28a" opacity="0.74" transform="rotate(151 732.3 264.4)"/><ellipse cx="786.1" cy="681.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.83" transform="rotate(57 786.1 681.1)"/><ellipse cx="544.5" cy="677.0" rx="9" ry="4.5" fill="#ffd28a" opacity="0.41" transform="rotate(184 544.5 677.0)"/><ellipse cx="536.7" cy="528.7" rx="9" ry="4.5" fill="#ffd28a" opacity="0.63" transform="rotate(302 536.7 528.7)"/><ellipse cx="189.9" cy="56.7" rx="9" ry="4.5" fill="#ffd28a" opacity="0.80" transform="rotate(170 189.9 56.7)"/><ellipse cx="449.5" cy="45.0" rx="9" ry="4.5" fill="#ffd28a" opacity="0.74" transform="rotate(254 449.5 45.0)"/><ellipse cx="778.5" cy="287.4" rx="9" ry="4.5" fill="#ffd28a" opacity="0.50" transform="rotate(86 778.5 287.4)"/><ellipse cx="811.2" cy="432.6" rx="9" ry="4.5" fill="#ffd28a" opacity="0.47" transform="rotate(333 811.2 432.6)"/><ellipse cx="745.1" cy="489.6" rx="9" ry="4.5" fill="#ffd28a" opacity="0.46" transform="rotate(3 745.1 489.6)"/><ellipse cx="260.7" cy="231.3" rx="9" ry="4.5" fill="#ffd28a" opacity="0.76" transform="rotate(75 260.7 231.3)"/><ellipse cx="539.8" cy="563.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.62" transform="rotate(116 539.8 563.1)"/><ellipse cx="507.5" cy="617.4" rx="9" ry="4.5" fill="#ffd28a" opacity="0.55" transform="rotate(69 507.5 617.4)"/><ellipse cx="534.7" cy="578.3" rx="9" ry="4.5" fill="#ffd28a" opacity="0.75" transform="rotate(84 534.7 578.3)"/><ellipse cx="619.0" cy="711.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.70" transform="rotate(311 619.0 711.1)"/><ellipse cx="356.0" cy="395.6" rx="9" ry="4.5" fill="#ffd28a" opacity="0.42" transform="rotate(186 356.0 395.6)"/>
+        
+        <g transform="translate(456 496.40000000000003)">
+          <rect x="-190" y="-170" width="380" height="190" rx="8" fill="#fff8ee" stroke="#212a36" stroke-width="5"/>
+          <path d="M -220 -170 L -180 -230 L 180 -230 L 220 -170 Z" fill="#d96b6b" stroke="#212a36" stroke-width="5"/>
+          <path d="M -180 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M -120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M -60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 0 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M 60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/>
+          <rect x="-150" y="-110" width="170" height="96" rx="8" fill="#ffd28a" opacity=".75" stroke="#212a36" stroke-width="4"/>
+          <ellipse cx="-100" cy="-48" rx="30" ry="18" fill="#c98542" stroke="#212a36" stroke-width="3"/>
+          <ellipse cx="-30" cy="-48" rx="28" ry="16" fill="#d99a56" stroke="#212a36" stroke-width="3"/>
+          <rect x="65" y="-110" width="90" height="130" rx="6" fill="#6b879e" stroke="#212a36" stroke-width="4"/>
+          <circle cx="136" cy="-40" r="6" fill="#ffd28a"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="565" width="864" height="124" rx="12" fill="#fff8ee" stroke="#212a36" stroke-width="4"/>
+      <text x="46" y="595" fill="#d96b6b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">STRANGER</text>
+      <text x="46" y="629" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Most people hurry right past &quot;Lantern Loaf.&quot; I'm</text><text x="46" y="661" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">glad you stopped.</text>
+    </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#212a36" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 798)">
+      <defs>
+        <clipPath id="cp-171091"><rect width="912" height="626" rx="6"/></clipPath>
+        <linearGradient id="cp-171091-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2e4057"/>
+          <stop offset="1" stop-color="#6b879e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-171091)">
+        <rect width="912" height="626" fill="url(#cp-171091-g)"/>
+        <circle cx="495.0" cy="356.6" r="1.1" fill="#fff8ee" opacity="0.71"/><circle cx="695.5" cy="90.2" r="2.6" fill="#fff8ee" opacity="0.34"/><circle cx="80.9" cy="204.3" r="1.0" fill="#fff8ee" opacity="0.77"/><circle cx="711.2" cy="127.8" r="2.0" fill="#fff8ee" opacity="0.37"/><circle cx="13.7" cy="385.8" r="1.6" fill="#fff8ee" opacity="0.72"/><circle cx="262.8" cy="199.5" r="1.0" fill="#fff8ee" opacity="0.30"/><circle cx="643.8" cy="67.6" r="1.6" fill="#fff8ee" opacity="0.40"/><circle cx="16.5" cy="282.8" r="0.7" fill="#fff8ee" opacity="0.28"/><circle cx="416.0" cy="271.8" r="0.8" fill="#fff8ee" opacity="0.63"/><circle cx="647.7" cy="87.8" r="0.9" fill="#fff8ee" opacity="0.45"/><circle cx="567.2" cy="196.2" r="1.7" fill="#fff8ee" opacity="0.65"/><circle cx="383.9" cy="272.5" r="1.5" fill="#fff8ee" opacity="0.74"/><circle cx="532.4" cy="273.0" r="1.5" fill="#fff8ee" opacity="0.62"/><circle cx="585.8" cy="225.0" r="0.9" fill="#fff8ee" opacity="0.75"/><circle cx="475.8" cy="166.9" r="1.7" fill="#fff8ee" opacity="0.79"/><circle cx="212.7" cy="142.8" r="1.1" fill="#fff8ee" opacity="0.77"/><circle cx="3.0" cy="257.3" r="1.9" fill="#fff8ee" opacity="0.74"/><circle cx="149.4" cy="86.5" r="1.0" fill="#fff8ee" opacity="0.56"/><circle cx="350.3" cy="94.1" r="1.4" fill="#fff8ee" opacity="0.28"/><circle cx="65.5" cy="76.3" r="2.7" fill="#fff8ee" opacity="0.47"/><circle cx="18.7" cy="337.7" r="1.1" fill="#fff8ee" opacity="0.40"/><circle cx="576.6" cy="9.6" r="1.6" fill="#fff8ee" opacity="0.31"/><circle cx="268.8" cy="44.9" r="2.5" fill="#fff8ee" opacity="0.41"/><circle cx="673.3" cy="215.1" r="1.1" fill="#fff8ee" opacity="0.49"/><circle cx="413.6" cy="287.5" r="1.9" fill="#fff8ee" opacity="0.60"/><circle cx="452.4" cy="201.4" r="1.5" fill="#fff8ee" opacity="0.45"/><circle cx="235.1" cy="268.0" r="1.2" fill="#fff8ee" opacity="0.52"/><circle cx="28.3" cy="75.2" r="0.9" fill="#fff8ee" opacity="0.41"/><circle cx="406.7" cy="175.8" r="2.3" fill="#fff8ee" opacity="0.65"/><circle cx="97.6" cy="154.5" r="0.9" fill="#fff8ee" opacity="0.39"/><circle cx="8.3" cy="201.9" r="1.2" fill="#fff8ee" opacity="0.75"/><circle cx="509.1" cy="403.3" r="2.1" fill="#fff8ee" opacity="0.43"/><circle cx="254.4" cy="190.1" r="1.1" fill="#fff8ee" opacity="0.44"/><circle cx="485.9" cy="95.9" r="2.3" fill="#fff8ee" opacity="0.73"/><circle cx="755.4" cy="331.3" r="1.9" fill="#fff8ee" opacity="0.44"/><circle cx="501.6" cy="150.5" r="2.5" fill="#fff8ee" opacity="0.30"/>
+        
+        <g transform="translate(456 425.68)">
+          <rect x="-190" y="-170" width="380" height="190" rx="8" fill="#fff8ee" stroke="#212a36" stroke-width="5"/>
+          <path d="M -220 -170 L -180 -230 L 180 -230 L 220 -170 Z" fill="#d96b6b" stroke="#212a36" stroke-width="5"/>
+          <path d="M -180 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M -120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M -60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 0 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M 60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/>
+          <rect x="-150" y="-110" width="170" height="96" rx="8" fill="#ffd28a" opacity=".75" stroke="#212a36" stroke-width="4"/>
+          <ellipse cx="-100" cy="-48" rx="30" ry="18" fill="#c98542" stroke="#212a36" stroke-width="3"/>
+          <ellipse cx="-30" cy="-48" rx="28" ry="16" fill="#d99a56" stroke="#212a36" stroke-width="3"/>
+          <rect x="65" y="-110" width="90" height="130" rx="6" fill="#6b879e" stroke="#212a36" stroke-width="4"/>
+          <circle cx="136" cy="-40" r="6" fill="#ffd28a"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff8ee" stroke="#212a36" stroke-width="4"/>
+      <text x="46" y="52" fill="#d96b6b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TOMA</text>
+      <text x="46" y="86" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then tell me what happens next.</text>
+    </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#212a36" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Harbor Bakery · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

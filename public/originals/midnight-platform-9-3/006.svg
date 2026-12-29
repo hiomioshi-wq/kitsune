@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Midnight Platform 9 · Ch. 3 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f8f3e9"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-73657"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-73657-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e2e47"/>
+          <stop offset="1" stop-color="#3e5878"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-73657)">
+        <rect width="912" height="620" fill="url(#cp-73657-g)"/>
+        <ellipse cx="713.2" cy="152.4" rx="9" ry="4.5" fill="#f4b95a" opacity="0.48" transform="rotate(136 713.2 152.4)"/><ellipse cx="263.8" cy="471.9" rx="9" ry="4.5" fill="#f4b95a" opacity="0.72" transform="rotate(86 263.8 471.9)"/><ellipse cx="855.8" cy="40.6" rx="9" ry="4.5" fill="#f4b95a" opacity="0.83" transform="rotate(312 855.8 40.6)"/><ellipse cx="257.2" cy="567.8" rx="9" ry="4.5" fill="#f4b95a" opacity="0.71" transform="rotate(311 257.2 567.8)"/><ellipse cx="535.8" cy="571.0" rx="9" ry="4.5" fill="#f4b95a" opacity="0.51" transform="rotate(72 535.8 571.0)"/><ellipse cx="838.0" cy="511.7" rx="9" ry="4.5" fill="#f4b95a" opacity="0.47" transform="rotate(263 838.0 511.7)"/><ellipse cx="160.8" cy="461.7" rx="9" ry="4.5" fill="#f4b95a" opacity="0.43" transform="rotate(220 160.8 461.7)"/><ellipse cx="727.6" cy="308.9" rx="9" ry="4.5" fill="#f4b95a" opacity="0.79" transform="rotate(170 727.6 308.9)"/><ellipse cx="67.3" cy="264.0" rx="9" ry="4.5" fill="#f4b95a" opacity="0.65" transform="rotate(132 67.3 264.0)"/><ellipse cx="255.3" cy="204.8" rx="9" ry="4.5" fill="#f4b95a" opacity="0.67" transform="rotate(314 255.3 204.8)"/><ellipse cx="73.6" cy="271.3" rx="9" ry="4.5" fill="#f4b95a" opacity="0.40" transform="rotate(331 73.6 271.3)"/><ellipse cx="825.7" cy="318.3" rx="9" ry="4.5" fill="#f4b95a" opacity="0.41" transform="rotate(51 825.7 318.3)"/><ellipse cx="230.1" cy="326.9" rx="9" ry="4.5" fill="#f4b95a" opacity="0.57" transform="rotate(313 230.1 326.9)"/><ellipse cx="111.0" cy="313.9" rx="9" ry="4.5" fill="#f4b95a" opacity="0.56" transform="rotate(22 111.0 313.9)"/><ellipse cx="29.7" cy="289.5" rx="9" ry="4.5" fill="#f4b95a" opacity="0.56" transform="rotate(271 29.7 289.5)"/><ellipse cx="296.4" cy="351.8" rx="9" ry="4.5" fill="#f4b95a" opacity="0.59" transform="rotate(322 296.4 351.8)"/><ellipse cx="640.2" cy="538.8" rx="9" ry="4.5" fill="#f4b95a" opacity="0.42" transform="rotate(216 640.2 538.8)"/><ellipse cx="194.8" cy="217.4" rx="9" ry="4.5" fill="#f4b95a" opacity="0.54" transform="rotate(55 194.8 217.4)"/>
+        
+        <line x1="0" y1="421.6" x2="912" y2="421.6" stroke="#162030" stroke-width="6"/>
+        <line x1="0" y1="430.9" x2="912" y2="430.9" stroke="#f4b95a" stroke-width="3" opacity=".5"/>
+        <g transform="translate(246 272.8)">
+          <rect x="0" y="0" width="420" height="118" rx="18" fill="#f8f3e9" stroke="#162030" stroke-width="5"/>
+          <rect x="0" y="76" width="420" height="22" fill="#f4b95a"/>
+          <rect x="28" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="34" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="108" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="114" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="188" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="194" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="268" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="274" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="348" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="354" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/>
+          <circle cx="64" cy="122" r="18" fill="#162030"/><circle cx="136" cy="122" r="18" fill="#162030"/>
+          <circle cx="284" cy="122" r="18" fill="#162030"/><circle cx="356" cy="122" r="18" fill="#162030"/>
+          <circle cx="422" cy="54" r="14" fill="#f4b95a" stroke="#162030" stroke-width="3"/>
+          <path d="M 432 54 L 620 20 L 620 88 Z" fill="#f4b95a" opacity=".2"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#f8f3e9" stroke="#162030" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#162030" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-73658"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-73658-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e2e47"/>
+          <stop offset="1" stop-color="#3e5878"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-73658)">
+        <rect width="912" height="736" fill="url(#cp-73658-g)"/>
+        <circle cx="713.6" cy="161.0" r="0.7" fill="#f8f3e9" opacity="0.37"/><circle cx="871.6" cy="243.4" r="2.1" fill="#f8f3e9" opacity="0.60"/><circle cx="407.7" cy="58.8" r="1.3" fill="#f8f3e9" opacity="0.60"/><circle cx="236.1" cy="415.0" r="0.8" fill="#f8f3e9" opacity="0.34"/><circle cx="675.5" cy="447.9" r="1.7" fill="#f8f3e9" opacity="0.33"/><circle cx="556.3" cy="185.7" r="1.5" fill="#f8f3e9" opacity="0.37"/><circle cx="267.9" cy="89.2" r="1.1" fill="#f8f3e9" opacity="0.71"/><circle cx="554.2" cy="55.3" r="0.7" fill="#f8f3e9" opacity="0.26"/><circle cx="33.8" cy="15.4" r="2.3" fill="#f8f3e9" opacity="0.51"/><circle cx="124.5" cy="72.8" r="2.3" fill="#f8f3e9" opacity="0.66"/><circle cx="741.6" cy="156.6" r="1.7" fill="#f8f3e9" opacity="0.56"/><circle cx="464.5" cy="245.2" r="1.8" fill="#f8f3e9" opacity="0.67"/><circle cx="501.7" cy="421.7" r="0.7" fill="#f8f3e9" opacity="0.38"/><circle cx="157.0" cy="137.8" r="2.5" fill="#f8f3e9" opacity="0.67"/><circle cx="909.9" cy="15.1" r="0.7" fill="#f8f3e9" opacity="0.25"/><circle cx="886.5" cy="60.3" r="2.6" fill="#f8f3e9" opacity="0.57"/><circle cx="24.2" cy="252.2" r="1.3" fill="#f8f3e9" opacity="0.40"/><circle cx="900.2" cy="10.2" r="2.4" fill="#f8f3e9" opacity="0.71"/><circle cx="446.0" cy="348.2" r="2.0" fill="#f8f3e9" opacity="0.61"/><circle cx="838.0" cy="200.5" r="0.9" fill="#f8f3e9" opacity="0.53"/><circle cx="587.1" cy="53.4" r="1.2" fill="#f8f3e9" opacity="0.32"/><circle cx="43.8" cy="301.6" r="0.7" fill="#f8f3e9" opacity="0.36"/><circle cx="128.5" cy="47.6" r="2.2" fill="#f8f3e9" opacity="0.27"/><circle cx="684.8" cy="269.1" r="2.8" fill="#f8f3e9" opacity="0.38"/><circle cx="521.8" cy="89.8" r="1.6" fill="#f8f3e9" opacity="0.70"/><circle cx="529.4" cy="362.4" r="0.9" fill="#f8f3e9" opacity="0.62"/><circle cx="530.1" cy="190.1" r="2.1" fill="#f8f3e9" opacity="0.58"/><circle cx="828.7" cy="357.8" r="2.6" fill="#f8f3e9" opacity="0.76"/><circle cx="490.8" cy="15.4" r="1.3" fill="#f8f3e9" opacity="0.60"/><circle cx="119.7" cy="345.0" r="2.6" fill="#f8f3e9" opacity="0.50"/><circle cx="707.0" cy="359.8" r="2.5" fill="#f8f3e9" opacity="0.51"/><circle cx="397.3" cy="239.0" r="1.2" fill="#f8f3e9" opacity="0.26"/><circle cx="352.0" cy="458.1" r="1.3" fill="#f8f3e9" opacity="0.25"/><circle cx="119.3" cy="397.0" r="2.1" fill="#f8f3e9" opacity="0.77"/><circle cx="535.3" cy="232.9" r="1.7" fill="#f8f3e9" opacity="0.41"/><circle cx="492.6" cy="472.6" r="1.0" fill="#f8f3e9" opacity="0.27"/>
+        
+        <line x1="0" y1="500.48" x2="912" y2="500.48" stroke="#162030" stroke-width="6"/>
+        <line x1="0" y1="511.52" x2="912" y2="511.52" stroke="#f4b95a" stroke-width="3" opacity=".5"/>
+        <g transform="translate(246 323.84)">
+          <rect x="0" y="0" width="420" height="118" rx="18" fill="#f8f3e9" stroke="#162030" stroke-width="5"/>
+          <rect x="0" y="76" width="420" height="22" fill="#f4b95a"/>
+          <rect x="28" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="34" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="108" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="114" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="188" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="194" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="268" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="274" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="348" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="354" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/>
+          <circle cx="64" cy="122" r="18" fill="#162030"/><circle cx="136" cy="122" r="18" fill="#162030"/>
+          <circle cx="284" cy="122" r="18" fill="#162030"/><circle cx="356" cy="122" r="18" fill="#162030"/>
+          <circle cx="422" cy="54" r="14" fill="#f4b95a" stroke="#162030" stroke-width="3"/>
+          <path d="M 432 54 L 620 20 L 620 88 Z" fill="#f4b95a" opacity=".2"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#f8f3e9" stroke="#162030" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 3: Window Seat for a Ghost. Next</text><text x="46" y="96" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter ready in Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#162030" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Midnight Platform 9 · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

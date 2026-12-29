@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>North Star Dial · Ch. 1 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f7f5f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2206643"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2206643-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102033"/><stop offset="1" stop-color="#284c70"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2206643)">
+        <rect width="912" height="620" fill="url(#cp4-2206643-g)"/>
+        <ellipse cx="388.4" cy="66.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.66" transform="rotate(193 388.4 66.4)"/><ellipse cx="443.7" cy="355.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.47" transform="rotate(70 443.7 355.1)"/><ellipse cx="178.7" cy="556.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.72" transform="rotate(116 178.7 556.7)"/><ellipse cx="571.0" cy="359.2" rx="9" ry="4.5" fill="#ffe08c" opacity="0.53" transform="rotate(171 571.0 359.2)"/><ellipse cx="344.9" cy="603.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.46" transform="rotate(53 344.9 603.1)"/><ellipse cx="712.8" cy="530.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.55" transform="rotate(244 712.8 530.4)"/><ellipse cx="795.3" cy="376.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.71" transform="rotate(253 795.3 376.7)"/><ellipse cx="890.3" cy="481.0" rx="9" ry="4.5" fill="#ffe08c" opacity="0.66" transform="rotate(27 890.3 481.0)"/><ellipse cx="893.7" cy="23.5" rx="9" ry="4.5" fill="#ffe08c" opacity="0.56" transform="rotate(180 893.7 23.5)"/><ellipse cx="556.6" cy="515.6" rx="9" ry="4.5" fill="#ffe08c" opacity="0.84" transform="rotate(108 556.6 515.6)"/><ellipse cx="280.7" cy="101.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.56" transform="rotate(13 280.7 101.7)"/><ellipse cx="472.0" cy="228.0" rx="9" ry="4.5" fill="#ffe08c" opacity="0.64" transform="rotate(333 472.0 228.0)"/><ellipse cx="436.0" cy="507.5" rx="9" ry="4.5" fill="#ffe08c" opacity="0.59" transform="rotate(96 436.0 507.5)"/><ellipse cx="760.9" cy="546.0" rx="9" ry="4.5" fill="#ffe08c" opacity="0.83" transform="rotate(119 760.9 546.0)"/><ellipse cx="597.3" cy="369.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.85" transform="rotate(144 597.3 369.4)"/><ellipse cx="620.9" cy="545.6" rx="9" ry="4.5" fill="#ffe08c" opacity="0.42" transform="rotate(333 620.9 545.6)"/>
+        <circle cx="456" cy="322.40000000000003" r="145" fill="#f7f5f0" stroke="#0c1624" stroke-width="6"/>
+        <circle cx="456" cy="322.40000000000003" r="120" fill="none" stroke="#d95b5b" stroke-width="3" stroke-dasharray="10 8"/>
+        <polygon points="456,212.40000000000003 484,322.40000000000003 456,432.40000000000003 428,322.40000000000003" fill="#ffe08c" stroke="#0c1624" stroke-width="4"/>
+        <polygon points="456,212.40000000000003 484,322.40000000000003 428,322.40000000000003" fill="#d95b5b" stroke="#0c1624" stroke-width="4"/>
+        <circle cx="456" cy="322.40000000000003" r="14" fill="#0c1624"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f7f5f0" stroke="#0c1624" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Golden morning spilled across the rooftops.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0c1624" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2206644"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2206644-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102033"/><stop offset="1" stop-color="#284c70"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2206644)">
+        <rect width="912" height="736" fill="url(#cp4-2206644-g)"/>
+        <circle cx="388.8" cy="94.6" r="1.1" fill="#ffe08c" opacity="0.59"/><circle cx="139.5" cy="153.3" r="2.0" fill="#ffe08c" opacity="0.29"/><circle cx="642.6" cy="457.1" r="2.3" fill="#ffe08c" opacity="0.47"/><circle cx="549.9" cy="254.1" r="2.1" fill="#ffe08c" opacity="0.66"/><circle cx="484.6" cy="472.6" r="1.6" fill="#ffe08c" opacity="0.26"/><circle cx="431.0" cy="200.1" r="1.4" fill="#ffe08c" opacity="0.47"/><circle cx="902.4" cy="23.6" r="1.3" fill="#ffe08c" opacity="0.50"/><circle cx="716.8" cy="188.0" r="2.1" fill="#ffe08c" opacity="0.66"/><circle cx="860.2" cy="308.2" r="2.6" fill="#ffe08c" opacity="0.40"/><circle cx="425.8" cy="312.7" r="1.0" fill="#ffe08c" opacity="0.31"/><circle cx="36.7" cy="25.7" r="1.9" fill="#ffe08c" opacity="0.75"/><circle cx="110.8" cy="175.5" r="1.3" fill="#ffe08c" opacity="0.41"/><circle cx="707.7" cy="82.6" r="1.6" fill="#ffe08c" opacity="0.40"/><circle cx="806.9" cy="316.8" r="0.9" fill="#ffe08c" opacity="0.45"/><circle cx="565.6" cy="76.7" r="2.2" fill="#ffe08c" opacity="0.60"/><circle cx="299.0" cy="209.9" r="2.6" fill="#ffe08c" opacity="0.36"/><circle cx="188.8" cy="432.4" r="2.2" fill="#ffe08c" opacity="0.74"/><circle cx="391.6" cy="470.5" r="1.3" fill="#ffe08c" opacity="0.78"/><circle cx="535.1" cy="140.0" r="2.1" fill="#ffe08c" opacity="0.30"/><circle cx="555.0" cy="193.4" r="2.3" fill="#ffe08c" opacity="0.31"/><circle cx="492.5" cy="146.7" r="2.0" fill="#ffe08c" opacity="0.40"/><circle cx="748.4" cy="417.4" r="2.3" fill="#ffe08c" opacity="0.62"/><circle cx="870.9" cy="439.0" r="1.0" fill="#ffe08c" opacity="0.61"/><circle cx="652.2" cy="325.8" r="2.0" fill="#ffe08c" opacity="0.68"/><circle cx="243.3" cy="382.8" r="2.5" fill="#ffe08c" opacity="0.30"/><circle cx="781.7" cy="53.8" r="2.4" fill="#ffe08c" opacity="0.57"/><circle cx="874.9" cy="411.0" r="2.6" fill="#ffe08c" opacity="0.76"/><circle cx="8.7" cy="58.0" r="2.0" fill="#ffe08c" opacity="0.48"/><circle cx="118.8" cy="270.7" r="2.0" fill="#ffe08c" opacity="0.25"/><circle cx="437.3" cy="396.0" r="2.4" fill="#ffe08c" opacity="0.44"/><circle cx="106.6" cy="52.5" r="1.5" fill="#ffe08c" opacity="0.32"/><circle cx="480.0" cy="394.4" r="1.6" fill="#ffe08c" opacity="0.78"/><circle cx="170.4" cy="172.4" r="0.8" fill="#ffe08c" opacity="0.69"/><circle cx="759.0" cy="141.5" r="1.7" fill="#ffe08c" opacity="0.54"/><circle cx="263.7" cy="307.8" r="1.3" fill="#ffe08c" opacity="0.40"/><circle cx="32.4" cy="454.2" r="0.7" fill="#ffe08c" opacity="0.50"/><circle cx="792.6" cy="157.1" r="2.6" fill="#ffe08c" opacity="0.71"/><circle cx="297.7" cy="363.7" r="2.3" fill="#ffe08c" opacity="0.78"/>
+        <circle cx="456" cy="382.72" r="145" fill="#f7f5f0" stroke="#0c1624" stroke-width="6"/>
+        <circle cx="456" cy="382.72" r="120" fill="none" stroke="#d95b5b" stroke-width="3" stroke-dasharray="10 8"/>
+        <polygon points="456,272.72 484,382.72 456,492.72 428,382.72" fill="#ffe08c" stroke="#0c1624" stroke-width="4"/>
+        <polygon points="456,272.72 484,382.72 428,382.72" fill="#d95b5b" stroke="#0c1624" stroke-width="4"/>
+        <circle cx="456" cy="382.72" r="14" fill="#0c1624"/>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#f7f5f0" stroke="#0c1624" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 1: Needle to Midnight · Kitsune Originals</text><text x="46" y="96" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">(CC BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0c1624" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">North Star Dial · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

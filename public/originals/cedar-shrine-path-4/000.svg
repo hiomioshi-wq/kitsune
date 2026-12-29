@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cedar Shrine Path · Ch. 4: Lantern Promise (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="404.8" cy="884.3" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.78" transform="rotate(38 404.8 884.3)"/><ellipse cx="727.6" cy="959.8" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.44" transform="rotate(251 727.6 959.8)"/><ellipse cx="269.1" cy="981.9" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.67" transform="rotate(140 269.1 981.9)"/><ellipse cx="233.4" cy="1419.7" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.82" transform="rotate(309 233.4 1419.7)"/><ellipse cx="249.1" cy="666.0" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.57" transform="rotate(30 249.1 666.0)"/><ellipse cx="321.9" cy="1380.3" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.77" transform="rotate(101 321.9 1380.3)"/><ellipse cx="709.8" cy="1078.2" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.66" transform="rotate(295 709.8 1078.2)"/><ellipse cx="362.6" cy="457.2" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.75" transform="rotate(126 362.6 457.2)"/><ellipse cx="814.7" cy="329.1" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.76" transform="rotate(246 814.7 329.1)"/><ellipse cx="673.2" cy="398.2" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.78" transform="rotate(60 673.2 398.2)"/><ellipse cx="91.0" cy="5.0" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.80" transform="rotate(218 91.0 5.0)"/><ellipse cx="865.7" cy="1325.3" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.59" transform="rotate(341 865.7 1325.3)"/><ellipse cx="55.9" cy="893.8" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.61" transform="rotate(110 55.9 893.8)"/><ellipse cx="253.8" cy="693.8" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.53" transform="rotate(7 253.8 693.8)"/><ellipse cx="906.5" cy="1428.9" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.64" transform="rotate(298 906.5 1428.9)"/><ellipse cx="324.7" cy="971.6" rx="9" ry="4.5" fill="#fbf5f2" opacity="0.67" transform="rotate(135 324.7 971.6)"/>
+    <g transform="translate(500 1080)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#171121"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fbf5f2" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#171121" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fbf5f2" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Cedar Shrine Path</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffe099" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 4: Lantern Promise</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 4 · CC BY 4.0</text>
+  </svg>

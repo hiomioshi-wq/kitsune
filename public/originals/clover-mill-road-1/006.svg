@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Clover Mill Road · Ch. 1 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fffaf0"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-811643"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp2-811643-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a445e"/><stop offset="1" stop-color="#6b93ab"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-811643)">
+      <rect width="912" height="620" fill="url(#cp2-811643-g)"/>
+      <ellipse cx="720.7" cy="219.9" rx="9" ry="4.5" fill="#ffe08a" opacity="0.73" transform="rotate(178 720.7 219.9)"/><ellipse cx="51.9" cy="566.1" rx="9" ry="4.5" fill="#ffe08a" opacity="0.75" transform="rotate(192 51.9 566.1)"/><ellipse cx="533.3" cy="154.7" rx="9" ry="4.5" fill="#ffe08a" opacity="0.73" transform="rotate(16 533.3 154.7)"/><ellipse cx="181.9" cy="617.4" rx="9" ry="4.5" fill="#ffe08a" opacity="0.60" transform="rotate(273 181.9 617.4)"/><ellipse cx="229.9" cy="333.6" rx="9" ry="4.5" fill="#ffe08a" opacity="0.41" transform="rotate(61 229.9 333.6)"/><ellipse cx="399.6" cy="389.1" rx="9" ry="4.5" fill="#ffe08a" opacity="0.71" transform="rotate(26 399.6 389.1)"/><ellipse cx="46.5" cy="87.7" rx="9" ry="4.5" fill="#ffe08a" opacity="0.76" transform="rotate(196 46.5 87.7)"/><ellipse cx="909.4" cy="160.3" rx="9" ry="4.5" fill="#ffe08a" opacity="0.83" transform="rotate(297 909.4 160.3)"/><ellipse cx="140.1" cy="351.1" rx="9" ry="4.5" fill="#ffe08a" opacity="0.59" transform="rotate(288 140.1 351.1)"/><ellipse cx="814.6" cy="535.4" rx="9" ry="4.5" fill="#ffe08a" opacity="0.54" transform="rotate(9 814.6 535.4)"/><ellipse cx="782.0" cy="418.0" rx="9" ry="4.5" fill="#ffe08a" opacity="0.83" transform="rotate(187 782.0 418.0)"/><ellipse cx="278.0" cy="459.6" rx="9" ry="4.5" fill="#ffe08a" opacity="0.63" transform="rotate(268 278.0 459.6)"/><ellipse cx="557.7" cy="6.5" rx="9" ry="4.5" fill="#ffe08a" opacity="0.40" transform="rotate(188 557.7 6.5)"/><ellipse cx="688.1" cy="542.9" rx="9" ry="4.5" fill="#ffe08a" opacity="0.84" transform="rotate(286 688.1 542.9)"/><ellipse cx="778.6" cy="432.2" rx="9" ry="4.5" fill="#ffe08a" opacity="0.68" transform="rotate(168 778.6 432.2)"/><ellipse cx="93.2" cy="533.0" rx="9" ry="4.5" fill="#ffe08a" opacity="0.43" transform="rotate(271 93.2 533.0)"/>
+      
+        <path d="M 0 620 L 0 421.6 Q 456 334.8 912 421.6 L 912 620 Z" fill="#c98b5b" opacity=".6"/>
+        <g transform="translate(456 403)">
+          <path d="M -52 0 L -30 -180 L 30 -180 L 52 0 Z" fill="#fffaf0" stroke="#1b2b3a" stroke-width="5"/>
+          <g transform="translate(0 -150) rotate(25)">
+            <rect x="-10" y="-180" width="20" height="360" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+            <rect x="-180" y="-10" width="360" height="20" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+          </g>
+          <circle cx="0" cy="-150" r="16" fill="#1b2b3a"/>
+        </g>
+      <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#fffaf0" stroke="#1b2b3a" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Morning touched the rooftops as Lin folded the map</text><text x="46" y="529" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">neatly away.</text>
+  </g>
+    </g>
+    <rect width="912" height="620" rx="6" fill="none" stroke="#1b2b3a" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 688)">
+    <defs>
+      <clipPath id="cp2-811644"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp2-811644-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a445e"/><stop offset="1" stop-color="#6b93ab"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-811644)">
+      <rect width="912" height="736" fill="url(#cp2-811644-g)"/>
+      <circle cx="721.1" cy="213.1" r="1.0" fill="#fffaf0" opacity="0.68"/><circle cx="659.7" cy="316.1" r="2.7" fill="#fffaf0" opacity="0.63"/><circle cx="85.3" cy="146.8" r="1.7" fill="#fffaf0" opacity="0.48"/><circle cx="160.8" cy="453.3" r="2.8" fill="#fffaf0" opacity="0.75"/><circle cx="369.5" cy="264.7" r="1.6" fill="#fffaf0" opacity="0.75"/><circle cx="117.9" cy="91.1" r="2.2" fill="#fffaf0" opacity="0.67"/><circle cx="153.6" cy="279.0" r="0.9" fill="#fffaf0" opacity="0.57"/><circle cx="736.0" cy="419.0" r="1.5" fill="#fffaf0" opacity="0.31"/><circle cx="106.6" cy="82.6" r="1.0" fill="#fffaf0" opacity="0.44"/><circle cx="683.7" cy="327.9" r="2.6" fill="#fffaf0" opacity="0.51"/><circle cx="538.0" cy="269.8" r="0.8" fill="#fffaf0" opacity="0.53"/><circle cx="828.8" cy="354.2" r="0.9" fill="#fffaf0" opacity="0.39"/><circle cx="829.4" cy="174.4" r="2.2" fill="#fffaf0" opacity="0.72"/><circle cx="734.1" cy="314.5" r="1.9" fill="#fffaf0" opacity="0.47"/><circle cx="746.8" cy="125.1" r="2.3" fill="#fffaf0" opacity="0.40"/><circle cx="683.2" cy="200.1" r="2.3" fill="#fffaf0" opacity="0.37"/><circle cx="899.3" cy="261.3" r="1.7" fill="#fffaf0" opacity="0.47"/><circle cx="114.5" cy="24.9" r="2.7" fill="#fffaf0" opacity="0.58"/><circle cx="517.0" cy="216.1" r="0.8" fill="#fffaf0" opacity="0.70"/><circle cx="672.5" cy="61.1" r="2.3" fill="#fffaf0" opacity="0.54"/><circle cx="759.3" cy="145.4" r="2.2" fill="#fffaf0" opacity="0.51"/><circle cx="196.0" cy="29.9" r="2.7" fill="#fffaf0" opacity="0.74"/><circle cx="783.5" cy="231.8" r="2.7" fill="#fffaf0" opacity="0.43"/><circle cx="443.8" cy="114.8" r="1.0" fill="#fffaf0" opacity="0.58"/><circle cx="254.7" cy="98.5" r="2.5" fill="#fffaf0" opacity="0.51"/><circle cx="284.5" cy="450.5" r="2.5" fill="#fffaf0" opacity="0.31"/><circle cx="88.2" cy="47.2" r="2.1" fill="#fffaf0" opacity="0.51"/><circle cx="799.8" cy="44.0" r="0.7" fill="#fffaf0" opacity="0.30"/><circle cx="514.0" cy="293.5" r="0.8" fill="#fffaf0" opacity="0.79"/><circle cx="413.3" cy="389.5" r="2.0" fill="#fffaf0" opacity="0.55"/><circle cx="108.8" cy="111.2" r="2.5" fill="#fffaf0" opacity="0.67"/><circle cx="107.0" cy="382.4" r="0.8" fill="#fffaf0" opacity="0.34"/><circle cx="358.4" cy="236.9" r="0.9" fill="#fffaf0" opacity="0.26"/><circle cx="488.4" cy="233.9" r="2.4" fill="#fffaf0" opacity="0.30"/>
+      
+        <path d="M 0 736 L 0 500.48 Q 456 397.44000000000005 912 500.48 L 912 736 Z" fill="#c98b5b" opacity=".6"/>
+        <g transform="translate(456 478.40000000000003)">
+          <path d="M -52 0 L -30 -180 L 30 -180 L 52 0 Z" fill="#fffaf0" stroke="#1b2b3a" stroke-width="5"/>
+          <g transform="translate(0 -150) rotate(25)">
+            <rect x="-10" y="-180" width="20" height="360" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+            <rect x="-180" y="-10" width="360" height="20" fill="#ffe08a" stroke="#1b2b3a" stroke-width="3"/>
+          </g>
+          <circle cx="0" cy="-150" r="16" fill="#1b2b3a"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fffaf0" stroke="#1b2b3a" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 1: Breeze Before Dawn · Read more in</text><text x="46" y="96" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Kitsune Originals.</text>
+  </g>
+    </g>
+    <rect width="912" height="736" rx="6" fill="none" stroke="#1b2b3a" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Clover Mill Road · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1b2b3a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

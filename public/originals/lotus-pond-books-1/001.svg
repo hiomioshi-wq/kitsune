@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Lotus Pond Books · Ch. 1 · Page 1</title>
+    <rect width="1000" height="1500" fill="#f9fbf8"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1367008"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1367008-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3834"/><stop offset="1" stop-color="#3b6e65"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1367008)">
+        <rect width="912" height="730" fill="url(#cp3-1367008-g)"/>
+        <ellipse cx="21.3" cy="37.4" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.55" transform="rotate(182 21.3 37.4)"/><ellipse cx="82.2" cy="261.9" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.43" transform="rotate(149 82.2 261.9)"/><ellipse cx="150.4" cy="96.4" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.60" transform="rotate(140 150.4 96.4)"/><ellipse cx="675.6" cy="138.6" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.59" transform="rotate(145 675.6 138.6)"/><ellipse cx="675.9" cy="189.2" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.85" transform="rotate(141 675.9 189.2)"/><ellipse cx="876.7" cy="47.3" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.67" transform="rotate(307 876.7 47.3)"/><ellipse cx="580.4" cy="405.6" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.63" transform="rotate(281 580.4 405.6)"/><ellipse cx="23.7" cy="618.9" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.61" transform="rotate(140 23.7 618.9)"/><ellipse cx="142.2" cy="518.9" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.83" transform="rotate(144 142.2 518.9)"/><ellipse cx="98.1" cy="494.2" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.81" transform="rotate(334 98.1 494.2)"/><ellipse cx="452.7" cy="72.7" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.74" transform="rotate(79 452.7 72.7)"/><ellipse cx="26.4" cy="540.5" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.80" transform="rotate(270 26.4 540.5)"/><ellipse cx="255.1" cy="520.9" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.55" transform="rotate(164 255.1 520.9)"/><ellipse cx="71.5" cy="630.3" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.76" transform="rotate(48 71.5 630.3)"/><ellipse cx="135.1" cy="661.2" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.76" transform="rotate(83 135.1 661.2)"/><ellipse cx="807.7" cy="663.8" rx="9" ry="4.5" fill="#ffc4d4" opacity="0.46" transform="rotate(208 807.7 663.8)"/>
+        <rect x="0" y="452.6" width="912" height="277.4" fill="#3b6e65" opacity=".75"/>
+        <ellipse cx="456" cy="474.5" rx="170" ry="34" fill="#7ec4a8" stroke="#122421" stroke-width="4"/>
+        <g transform="translate(456 452.6)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Lotus Pond Books — Ch. 1: Petals Between Pages.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#122421" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1367009"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1367009-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3834"/><stop offset="1" stop-color="#3b6e65"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1367009)">
+        <rect width="912" height="626" fill="url(#cp3-1367009-g)"/>
+        <circle cx="21.6" cy="57.7" r="1.0" fill="#ffc4d4" opacity="0.46"/><circle cx="690.1" cy="43.3" r="2.5" fill="#ffc4d4" opacity="0.79"/><circle cx="614.3" cy="77.1" r="2.5" fill="#ffc4d4" opacity="0.33"/><circle cx="654.5" cy="57.6" r="2.0" fill="#ffc4d4" opacity="0.73"/><circle cx="815.6" cy="111.6" r="2.1" fill="#ffc4d4" opacity="0.73"/><circle cx="595.0" cy="255.4" r="1.7" fill="#ffc4d4" opacity="0.62"/><circle cx="687.5" cy="405.9" r="1.4" fill="#ffc4d4" opacity="0.41"/><circle cx="762.3" cy="189.2" r="2.7" fill="#ffc4d4" opacity="0.59"/><circle cx="108.7" cy="129.1" r="2.4" fill="#ffc4d4" opacity="0.73"/><circle cx="879.3" cy="203.1" r="2.4" fill="#ffc4d4" opacity="0.28"/><circle cx="208.8" cy="402.5" r="2.3" fill="#ffc4d4" opacity="0.42"/><circle cx="577.2" cy="300.9" r="0.9" fill="#ffc4d4" opacity="0.60"/><circle cx="526.8" cy="27.5" r="2.0" fill="#ffc4d4" opacity="0.35"/><circle cx="117.5" cy="262.5" r="2.6" fill="#ffc4d4" opacity="0.37"/><circle cx="103.4" cy="191.4" r="1.8" fill="#ffc4d4" opacity="0.50"/><circle cx="485.8" cy="190.4" r="1.9" fill="#ffc4d4" opacity="0.41"/><circle cx="681.6" cy="246.2" r="1.8" fill="#ffc4d4" opacity="0.43"/><circle cx="123.5" cy="269.8" r="1.1" fill="#ffc4d4" opacity="0.77"/><circle cx="160.9" cy="24.2" r="2.2" fill="#ffc4d4" opacity="0.74"/><circle cx="152.3" cy="145.5" r="2.5" fill="#ffc4d4" opacity="0.48"/><circle cx="16.0" cy="143.8" r="2.3" fill="#ffc4d4" opacity="0.30"/><circle cx="763.3" cy="360.2" r="1.1" fill="#ffc4d4" opacity="0.40"/><circle cx="232.6" cy="305.9" r="2.3" fill="#ffc4d4" opacity="0.47"/><circle cx="627.7" cy="155.3" r="1.8" fill="#ffc4d4" opacity="0.78"/><circle cx="0.6" cy="58.6" r="1.5" fill="#ffc4d4" opacity="0.29"/><circle cx="240.1" cy="179.9" r="1.1" fill="#ffc4d4" opacity="0.32"/><circle cx="515.9" cy="399.0" r="1.4" fill="#ffc4d4" opacity="0.70"/><circle cx="74.9" cy="343.1" r="2.8" fill="#ffc4d4" opacity="0.48"/><circle cx="771.2" cy="113.1" r="1.0" fill="#ffc4d4" opacity="0.38"/><circle cx="851.5" cy="132.1" r="1.2" fill="#ffc4d4" opacity="0.68"/><circle cx="15.9" cy="276.8" r="1.0" fill="#ffc4d4" opacity="0.61"/><circle cx="437.1" cy="177.6" r="0.8" fill="#ffc4d4" opacity="0.52"/><circle cx="501.3" cy="239.4" r="0.9" fill="#ffc4d4" opacity="0.55"/><circle cx="153.9" cy="181.6" r="2.5" fill="#ffc4d4" opacity="0.53"/><circle cx="478.1" cy="141.8" r="2.1" fill="#ffc4d4" opacity="0.61"/><circle cx="427.5" cy="126.2" r="1.0" fill="#ffc4d4" opacity="0.60"/><circle cx="247.5" cy="204.9" r="2.0" fill="#ffc4d4" opacity="0.49"/><circle cx="368.3" cy="287.2" r="2.6" fill="#ffc4d4" opacity="0.29"/>
+        <rect x="0" y="388.12" width="912" height="237.88" fill="#3b6e65" opacity=".75"/>
+        <ellipse cx="456" cy="406.90000000000003" rx="170" ry="34" fill="#7ec4a8" stroke="#122421" stroke-width="4"/>
+        <g transform="translate(456 388.12)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+    <text x="46" y="52" fill="#7ec4a8" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">YUME</text>
+    <text x="46" y="86" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Today feels like the start of a story worth keeping.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#122421" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Lotus Pond Books · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

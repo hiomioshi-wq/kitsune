@@ -128,7 +128,7 @@ async function drawStudio(view) {
   view.innerHTML = `
     <div class="wr ${W.focus ? "wr-focus" : ""} ${W.side ? "" : "wr-noside"}" id="wr">
       <aside class="wr-nav" id="wr-nav"></aside>
-      <main class="wr-main" id="wr-main"></main>
+      <div class="wr-main" id="wr-main"></div>
       <aside class="wr-side" id="wr-side"></aside>
     </div>`;
   drawNav(view);
@@ -294,7 +294,7 @@ async function drawSide(view) {
   const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return { k: today(d), d }; });
   const max = Math.max(p.daily || 1, ...days.map((x) => log[x.k] || 0));
   side.innerHTML = `
-    <section class="wr-card"><h4>Today</h4><div class="wr-goal" id="wr-goal"></div></section>
+    <section class="wr-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h4 style="margin:0">Today</h4><button class="icon-btn" type="button" data-w="side" aria-label="Close goals and notes panel" title="Close panel" style="width:28px;height:28px">${icon("x")}</button></div><div class="wr-goal" id="wr-goal"></div></section>
     <section class="wr-card"><h4>Last two weeks</h4>
       <div class="wr-chart" role="img" aria-label="Words written each day for the last 14 days">${days.map((x) => `<span title="${x.d.toLocaleDateString(undefined, { month: "short", day: "numeric" })}: ${(log[x.k] || 0).toLocaleString()} words"><i style="height:${Math.round(((log[x.k] || 0) / max) * 100)}%" class="${(log[x.k] || 0) >= (p.daily || Infinity) ? "hit" : ""}"></i></span>`).join("")}</div>
       <p class="hint">${icon("fire")} ${plural(writingStreak(log), "day")} writing in a row</p></section>
@@ -381,6 +381,7 @@ async function onClick(e, view) {
     const ok = await confirmBox(`Delete “${W.ch.title}”?`, `Its ${plural(W.ch.words || 0, "word")} and snapshots are removed. This can't be undone.`, "Delete chapter");
     if (!ok) return;
     const i = p.chapters.findIndex((c) => c.id === W.ch.id);
+    if (i < 0) return;
     p.chapters.splice(i, 1); await kvSet("write:" + W.ch.id, null);
     W.ch = p.chapters[Math.max(0, i - 1)]; p.last = W.ch.id;
     await saveProject(p); drawNav(view); await drawMain(view); drawSide(view);
@@ -448,7 +449,7 @@ function findReplace(ed) {
     for (const c of await chapters()) {
       const d = await getText(c.id), k = (d.text.match(r) || []).length; if (!k) continue;
       d.snaps = [...(d.snaps || []), { t: Date.now(), text: d.text, words: countWords(d.text), label: "before replace" }].slice(-30);
-      d.text = d.text.replace(r, to); c.words = countWords(d.text); n += k;
+      d.text = d.text.replace(r, () => to); c.words = countWords(d.text); n += k;
       await putText(c.id, d);
     }
     await saveProject(W.proj);

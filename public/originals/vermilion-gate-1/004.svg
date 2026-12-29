@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Vermilion Gate · Ch. 1 · Page 4</title>
+    <rect width="1000" height="1500" fill="#fff5ed"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-283589"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-283589-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-283589)">
+        <rect width="912" height="620" fill="url(#cp-283589-g)"/>
+        <ellipse cx="129.2" cy="538.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.45" transform="rotate(199 129.2 538.5)"/><ellipse cx="805.9" cy="123.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.64" transform="rotate(254 805.9 123.3)"/><ellipse cx="477.7" cy="212.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.82" transform="rotate(144 477.7 212.4)"/><ellipse cx="652.4" cy="553.6" rx="9" ry="4.5" fill="#ffd68a" opacity="0.85" transform="rotate(339 652.4 553.6)"/><ellipse cx="508.6" cy="590.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.81" transform="rotate(210 508.6 590.8)"/><ellipse cx="174.8" cy="377.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.51" transform="rotate(7 174.8 377.5)"/><ellipse cx="651.9" cy="18.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.71" transform="rotate(190 651.9 18.4)"/><ellipse cx="788.4" cy="51.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.40" transform="rotate(110 788.4 51.3)"/><ellipse cx="161.2" cy="375.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.45" transform="rotate(317 161.2 375.8)"/><ellipse cx="520.8" cy="452.9" rx="9" ry="4.5" fill="#ffd68a" opacity="0.52" transform="rotate(217 520.8 452.9)"/><ellipse cx="514.6" cy="550.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.67" transform="rotate(228 514.6 550.3)"/><ellipse cx="518.9" cy="247.7" rx="9" ry="4.5" fill="#ffd68a" opacity="0.60" transform="rotate(330 518.9 247.7)"/><ellipse cx="891.3" cy="487.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.57" transform="rotate(16 891.3 487.4)"/><ellipse cx="896.8" cy="113.9" rx="9" ry="4.5" fill="#ffd68a" opacity="0.83" transform="rotate(15 896.8 113.9)"/><ellipse cx="318.7" cy="319.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.47" transform="rotate(143 318.7 319.3)"/><ellipse cx="516.7" cy="185.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.63" transform="rotate(350 516.7 185.8)"/><ellipse cx="103.8" cy="153.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.52" transform="rotate(196 103.8 153.8)"/><ellipse cx="702.6" cy="16.7" rx="9" ry="4.5" fill="#ffd68a" opacity="0.76" transform="rotate(40 702.6 16.7)"/>
+        
+        <g transform="translate(456 446.4)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">For a long moment, the whole room held its breath</text><text x="46" y="529" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">around them.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-283590"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-283590-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-283590)">
+        <rect width="912" height="736" fill="url(#cp-283590-g)"/>
+        <ellipse cx="129.6" cy="706.1" rx="9" ry="4.5" fill="#ffd68a" opacity="0.46" transform="rotate(86 129.6 706.1)"/><ellipse cx="501.7" cy="696.7" rx="9" ry="4.5" fill="#ffd68a" opacity="0.61" transform="rotate(49 501.7 696.7)"/><ellipse cx="29.6" cy="294.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.68" transform="rotate(307 29.6 294.5)"/><ellipse cx="631.3" cy="621.7" rx="9" ry="4.5" fill="#ffd68a" opacity="0.61" transform="rotate(61 631.3 621.7)"/><ellipse cx="648.2" cy="712.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.76" transform="rotate(317 648.2 712.5)"/><ellipse cx="805.1" cy="126.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.54" transform="rotate(248 805.1 126.3)"/><ellipse cx="758.9" cy="347.1" rx="9" ry="4.5" fill="#ffd68a" opacity="0.61" transform="rotate(45 758.9 347.1)"/><ellipse cx="615.0" cy="515.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.47" transform="rotate(322 615.0 515.2)"/><ellipse cx="127.8" cy="156.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.41" transform="rotate(100 127.8 156.4)"/><ellipse cx="390.0" cy="406.6" rx="9" ry="4.5" fill="#ffd68a" opacity="0.58" transform="rotate(181 390.0 406.6)"/><ellipse cx="270.6" cy="572.1" rx="9" ry="4.5" fill="#ffd68a" opacity="0.47" transform="rotate(69 270.6 572.1)"/><ellipse cx="157.7" cy="293.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.48" transform="rotate(112 157.7 293.4)"/><ellipse cx="250.9" cy="103.1" rx="9" ry="4.5" fill="#ffd68a" opacity="0.51" transform="rotate(85 250.9 103.1)"/><ellipse cx="30.8" cy="710.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.57" transform="rotate(300 30.8 710.5)"/><ellipse cx="287.0" cy="58.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.76" transform="rotate(253 287.0 58.5)"/><ellipse cx="194.8" cy="631.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.70" transform="rotate(350 194.8 631.8)"/><ellipse cx="399.9" cy="667.0" rx="9" ry="4.5" fill="#ffd68a" opacity="0.62" transform="rotate(97 399.9 667.0)"/><ellipse cx="496.0" cy="513.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.54" transform="rotate(283 496.0 513.5)"/>
+        
+        <g transform="translate(456 529.92)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="124" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      <text x="46" y="52" fill="#d94343" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">MEI</text>
+      <text x="46" y="86" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">It wasn't lost at all. It was just waiting for the</text><text x="46" y="118" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">right moment.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Vermilion Gate · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

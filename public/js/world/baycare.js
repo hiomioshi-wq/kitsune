@@ -1,8 +1,8 @@
 // Critter care for Moonwake Bay: needs, growth, eggs, tonics, outfits, trading, paychecks and daily gifts.
 import { SPECIES, specie, RARITY, RAR_C, rollCrate, addPet, activePet, pay, STAGES, STAGE_AT, stageOf } from "./baycore.js";
-import { wishHtml, bindWish, wishTick } from "./baywish.js";
-import { rafflePage } from "./bayraffle.js";
-import { currentTide } from "./baycoast.js";
+import { wishHtml, bindWish, wishTick } from "./bay-activities.js";
+import { rafflePage } from "./bay-activities.js";
+import { currentTide } from "./bay-activities.js";
 export const NEEDS = { hungry: ["Hungry", "cafe", "🍙", "Harbour Café"], thirsty: ["Thirsty", "juice", "🧃", "Juice Bar"], dirty: ["Muddy", "bath", "🫧", "Bubble Baths"], bored: ["Bored", "play", "🪁", "Tide Pool Playground"], sleepy: ["Sleepy", "camp", "⛺", "Dune Campsite or your home"], sick: ["Under the weather", "clinic", "🩹", "Critter Clinic"], school: ["Lesson time", "school", "📖", "Seashell School"] };
 export const EGGS = [["cove", "Cove Egg", 90, 4, [60, 30, 9, 1, 0], "#e8d9b0"], ["reef", "Reef Egg", 240, 6, [35, 38, 20, 6, 1], "#7fd6c8"], ["star", "Star Egg", 620, 8, [10, 32, 35, 18, 5], "#8f8cf0"], ["eclipse", "Eclipse Egg", 1500, 12, [0, 15, 40, 33, 12], "#3a2c68"]];
 export const TONICS = { ride: ["Ride Tonic", 300, "Your critter grows strong enough to ride"], glide: ["Glide Tonic", 650, "Your critter can glide over water and rooftops"] };
@@ -30,7 +30,7 @@ export function stepCare(b, dt, here, rnd = Math.random) { const c = ensureCare(
 export function hatch(b, id) { const e = b.eggs.find((x) => x.id === id), d = e && EGGS.find((x) => x[0] === e.t); if (!e || e.have < d[3]) return null; b.eggs = b.eggs.filter((x) => x !== e); if (b.egg === id) b.egg = b.eggs[0]?.id || null; b.t.hatched = (b.t.hatched || 0) + 1; return addPet(b, rollCrate(["egg", d[1], 0, d[4]])); }
 export function mergeEclipse(b, sp) { const l = b.pets.filter((p) => p.sp === sp && p.moon && !p.eclipse && stageOf(p) === 5); if (l.length < 3) return null; const keep = l[0], gone = l.slice(1, 3); keep.eclipse = true; b.pets = b.pets.filter((p) => !gone.includes(p)); if (gone.some((p) => p.id === b.active)) b.active = keep.id; return keep; }
 export const valueOf = (p) => { const d = specie(p.sp); return Math.round([10, 25, 70, 200, 600][d.r] * (p.eclipse ? 9 : p.moon ? 3 : 1) * (1 + stageOf(p) * .06) * (p.ride ? 1.25 : 1) * (p.glide ? 1.4 : 1)); };
-const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }, rngFor = (k) => { let h = hash(k); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
+import { hashStr as hash, rngFor } from "../util.js";
 export function traders(day) { const r = rngFor("plaza" + day); return [0, 1, 2, 3, 4, 5].map((n) => { const q = r(), rar = q < .35 ? 0 : q < .65 ? 1 : q < .85 ? 2 : q < .96 ? 3 : 4, l = SPECIES.filter((x) => x.r === rar), p = { sp: l[Math.floor(r() * l.length)].id, care: STAGE_AT[Math.floor(r() * 5)], moon: r() < .14, ride: r() < .22, glide: r() < .1 }; return { n, who: Math.floor(r() * 1000), p, picky: .96 + r() * .2 }; }); }
 export const STREAK = [60, 90, 130, 180, 240, 320, "egg"], PAY_EVERY = 10 * 60 * 1000;
 const dayNum = (d) => { const dt = new Date(d); return Math.round(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 864e5); };

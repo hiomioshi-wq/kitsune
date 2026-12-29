@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Midnight Ramen Express · Ch. 2: The Sleepless Baker · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)">
+    <rect x="0" y="0" width="916" height="600" fill="#33222b"/>
+    <rect x="0" y="410" width="916" height="190" fill="#46312d"/>
+    <g fill="#ff9f68" opacity=".75"><circle cx="170" cy="110" r="46"/><circle cx="746" cy="110" r="46"/></g>
+    <line x1="170" y1="0" x2="170" y2="64" stroke="#fff4da" stroke-width="4"/><line x1="746" y1="0" x2="746" y2="64" stroke="#fff4da" stroke-width="4"/>
+    <path d="M288 370 Q458 510 628 370 Z" fill="#d95b5b" stroke="#20213a" stroke-width="6"/>
+    <ellipse cx="458" cy="370" rx="170" ry="34" fill="#ffe2a8" stroke="#20213a" stroke-width="5"/>
+    <path d="M360 330 Q340 270 375 230 M458 320 Q435 250 475 205 M550 332 Q535 268 568 232" fill="none" stroke="#fff4da" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#ff9f68" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · SLICE OF LIFE</text>
+  <text x="92" y="224" fill="#fff4da" font-size="64" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Midnight Ramen Express</text>
+  <text x="92" y="294" fill="#d95b5b" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 2: The Sleepless Baker</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">A pastry chef with flour on her sleeves asks for soup that tas</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">tes like quiet mornings.</text>
+</svg>

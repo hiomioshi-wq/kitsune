@@ -1,0 +1,12 @@
+/* TEAM */
+Project: Kitsune
+Description: Local-first manga, book, and audiobook reader.
+
+/* THANKS */
+Public-domain books: Project Gutenberg & Internet Archive
+Audiobooks: LibriVox
+Standards: Progressive Web App, OpenSearch, Open Graph, Service Worker
+
+/* SITE */
+Standards: HTML5, CSS3, ES Modules
+Offline: Service Worker + IndexedDB

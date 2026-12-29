@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Economy — Koban Exchange &amp; Treasury</title>
+  <meta name="description" content="A FinTech-grade virtual economy, Koban market exchange, and shrine vault dashboard spun off from Kitsune.">
+  <meta name="theme-color" content="#0b0d13">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Economy — Koban Exchange &amp; Treasury">
+  <meta property="og:description" content="A FinTech-grade virtual economy, Koban market exchange, and shrine vault dashboard spun off from Kitsune.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Economy — Koban Exchange &amp; Treasury — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Economy — Koban Exchange &amp; Treasury">
+  <meta name="twitter:description" content="A FinTech-grade virtual economy, Koban market exchange, and shrine vault dashboard spun off from Kitsune.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Economy — Koban Exchange &amp; Treasury — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/economy/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <!-- Live Market Ticker -->
+  <div class="ticker-strip" aria-label="Live market ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="ec-header">
+    <div class="ec-brand">
+      <div class="brand-coin" aria-hidden="true">小判</div>
+      <div>
+        <span class="brand-name">Kitsune Economy</span>
+        <span class="brand-sub">Koban Exchange &amp; Treasury</span>
+      </div>
+    </div>
+
+    <nav class="ec-nav" aria-label="Kitsune suite">
+      <a href="/reader/">Folio</a>
+      <a href="/arcade/">Arcade</a>
+      <a href="/studio/">Studio</a>
+      <a href="/ambient/">Sound</a>
+      <a href="/browser/">Browser</a>
+      <a href="/canvas/">Canvas</a>
+      <a href="/">Kitsune</a>
+    </nav>
+  </header>
+
+  <main class="ec-main">
+    <!-- Hero Portfolio Summary -->
+    <section class="hero-grid">
+      <div class="networth-card">
+        <div class="nw-top">
+          <div>
+            <span class="eyebrow">Total Net Worth</span>
+            <div class="nw-value" id="nw-value">1,000.00 <span class="unit">KBN</span></div>
+            <div class="nw-delta" id="nw-delta">+0.00 (+0.00%)</div>
+          </div>
+          <div class="nw-actions">
+            <button id="stipend-btn" class="pill-btn gold" type="button">Claim +250 Daily</button>
+            <button id="sync-arcade-btn" class="pill-btn" type="button" title="Import Koban earned in Kitsune Arcade">Sync Arcade</button>
+          </div>
+        </div>
+        <div class="nw-chart-wrap" id="nw-chart-wrap"></div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-stack">
+        <div class="kpi-card">
+          <span>Liquid Cash</span>
+          <strong id="kpi-cash">1,000.00</strong>
+          <small>Available Koban</small>
+        </div>
+        <div class="kpi-card">
+          <span>Invested Assets</span>
+          <strong id="kpi-invested">0.00</strong>
+          <small>Market value</small>
+        </div>
+        <div class="kpi-card">
+          <span>Shrine Vault</span>
+          <strong id="kpi-vault">0.00</strong>
+          <small>+2.4% yield / tick cycle</small>
+        </div>
+        <div class="kpi-card">
+          <span>Allocation</span>
+          <div class="alloc-mini" id="alloc-donut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market + Trading Desk -->
+    <section class="desk-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Live Market Exchange</h2>
+            <p>Simulated Kitsune commodities updating every 2.5 seconds</p>
+          </div>
+          <span class="status-badge" id="market-sentiment">Balanced</span>
+        </div>
+        <div class="market-table-wrap">
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Price (KBN)</th>
+                <th>Trend</th>
+                <th>Change</th>
+                <th>Owned</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="market-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Column: Trade Ticket + Vault -->
+      <div class="side-col">
+        <div class="panel trade-panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="trade-asset-name">Select an Asset</h2>
+              <p id="trade-asset-meta">Live order execution</p>
+            </div>
+            <span class="mono-price" id="trade-asset-price">—</span>
+          </div>
+
+          <div class="trade-pos" id="trade-pos"></div>
+
+          <div class="trade-btns">
+            <button class="trade-btn buy" data-act="buy" data-qty="1" type="button">Buy 1</button>
+            <button class="trade-btn buy" data-act="buy" data-qty="5" type="button">Buy 5</button>
+            <button class="trade-btn buy" data-act="buy" data-qty="max" type="button">Buy Max</button>
+            <button class="trade-btn sell" data-act="sell" data-qty="1" type="button">Sell 1</button>
+            <button class="trade-btn sell" data-act="sell" data-qty="5" type="button">Sell 5</button>
+            <button class="trade-btn sell" data-act="sell" data-qty="all" type="button">Sell All</button>
+          </div>
+        </div>
+
+        <div class="panel vault-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Shrine Yield Vault</h2>
+              <p>Earn steady passive Koban interest</p>
+            </div>
+            <span class="status-badge gold" id="vault-apy">APY +12%</span>
+          </div>
+          <div class="vault-row">
+            <button class="pill-btn gold" id="vault-dep-100" type="button">Deposit 100</button>
+            <button class="pill-btn" id="vault-dep-all" type="button">Deposit All</button>
+            <button class="pill-btn" id="vault-with-all" type="button">Withdraw</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transaction Ledger -->
+    <section class="panel ledger-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Treasury Ledger</h2>
+          <p>Recent trades, stipends, and vault transfers</p>
+        </div>
+        <button id="reset-sim-btn" class="ghost-btn" type="button">Reset Account</button>
+      </div>
+      <div id="ledger-list" class="ledger-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/economy/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="economy"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

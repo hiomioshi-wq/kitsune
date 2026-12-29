@@ -122,16 +122,25 @@ export async function discover(input) {
 }
 
 export function htmlToMarkdown(html, title = "", url = "") {
-  const d = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html");
+  const root = (typeof Node !== "undefined" && html instanceof Node)
+    ? html
+    : new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html").body.firstElementChild;
+  if (!root) return "";
   const walk = (n) => {
     if (n.nodeType === 3) return n.textContent;
     if (n.nodeType !== 1) return "";
     const tag = n.tagName.toLowerCase(), inner = [...n.childNodes].map(walk).join("");
+    if (tag === "script" || tag === "style" || tag === "noscript" || tag === "svg") return "";
     if (tag === "h1") return `\n# ${inner.trim()}\n\n`;
     if (tag === "h2") return `\n## ${inner.trim()}\n\n`;
-    if (tag === "h3" || tag === "h4") return `\n### ${inner.trim()}\n\n`;
-    if (tag === "p" || tag === "div") return `${inner.trim()}\n\n`;
+    if (tag === "h3" || tag === "h4" || tag === "h5" || tag === "h6") return `\n${"#".repeat(+tag[1])} ${inner.trim()}\n\n`;
+    if (tag === "p" || tag === "div" || tag === "figcaption") return `${inner.trim()}\n\n`;
+    if (tag === "hr") return "\n---\n\n";
     if (tag === "br") return "\n";
+    if (tag === "table") {
+      const rows = [...n.rows].map((r) => [...r.cells].map((c) => c.textContent.replace(/\s+/g, " ").trim().replace(/\|/g, "\\|")));
+      return rows.length ? "\n" + [rows[0], rows[0].map(() => "---"), ...rows.slice(1)].map((r) => `| ${r.join(" | ")} |`).join("\n") + "\n\n" : "";
+    }
     if (tag === "strong" || tag === "b") return `**${inner}**`;
     if (tag === "em" || tag === "i") return `*${inner}*`;
     if (tag === "code" && n.parentElement?.tagName.toLowerCase() !== "pre") return `\`${inner}\``;
@@ -144,7 +153,7 @@ export function htmlToMarkdown(html, title = "", url = "") {
     return inner;
   };
   const head = (title ? `# ${title}\n\n` : "") + (url ? `Source: <${url}>\n\n` : "");
-  return (head + walk(d.body.firstElementChild)).replace(/\n{3,}/g, "\n\n").trim();
+  return (head + walk(root)).replace(/\n{3,}/g, "\n\n").trim();
 }
 
 // ---------- subscribing ----------

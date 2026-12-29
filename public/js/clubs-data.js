@@ -55,13 +55,50 @@ export const CLUB_RELICS = [
   { id: "rel_sextant", name: "Moonwake Sextant", icon: "🧭", cost: 140, desc: "+1 extra Reading Surge per day (4/day)." },
   { id: "rel_grimoire", name: "Blackwood Grimoire", icon: "📖", cost: 160, desc: "+15% Club Progress from every contribution." },
   { id: "rel_bell", name: "Sovereign Bell", icon: "🔔", cost: 220, desc: "+1 Starting War Energy & +10% War Koban rewards." },
+  { id: "rel_bookmark", name: "Amber Bookmark", icon: "🔖", cost: 130, desc: "+20% Club Expedition rewards across all realms." },
+  { id: "rel_inkstone", name: "Crimson Inkstone", icon: "🖌️", cost: 175, desc: "+15% War Combo multiplier bonus when alternating moves." },
+  { id: "rel_astrolabe", name: "Starlight Astrolabe", icon: "✨", cost: 200, desc: "+25% Season Pass XP from every club activity." },
+  { id: "rel_jade", name: "Jade Abacus", icon: "🧮", cost: 240, desc: "-15% Club Facility upgrade costs permanently." },
 ];
 
 export const CLUB_BOSSES = [
+  { id: "boss_moth", name: "The Lantern Moth", emblem: "🦋", maxHp: 320, koban: 65, gold: 0, xp: 100, treasury: 45, prog: 30, desc: "Shimmering night moth drawn to Foxhold's archive lamps." },
   { id: "boss_leviathan", name: "The Ink Leviathan", emblem: "🐙", maxHp: 450, koban: 90, gold: 0, xp: 140, treasury: 60, prog: 40, desc: "A colossal ink serpent coiled beneath Moonwake Harbor." },
   { id: "boss_automaton", name: "Archivist Automaton", emblem: "🤖", maxHp: 680, koban: 140, gold: 0, xp: 210, treasury: 90, prog: 55, desc: "Clockwork guardian of the forbidden stacks." },
   { id: "boss_ninetail", name: "Astral Nine-Tail", emblem: "🦊", maxHp: 950, koban: 220, gold: 1, xp: 320, treasury: 140, prog: 80, desc: "Apex star-fox spirit. Grants 1 Gold Koban on defeat!" },
+  { id: "boss_wyrm", name: "Crownless Book-Wyrm", emblem: "🐉", maxHp: 1250, koban: 320, gold: 2, xp: 450, treasury: 200, prog: 110, desc: "Mythic dragon of lost volumes. Grants 2 Gold Koban!" },
 ];
+
+export const WAR_MODIFIERS = [
+  { id: "mod_clear", name: "Clear Lantern Sky", icon: "🌤️", desc: "Balanced battlefield conditions." },
+  { id: "mod_bloodmoon", name: "Blood Moon", icon: "🌕", desc: "+25% All-Out Blitz points, +12% rival raid damage." },
+  { id: "mod_fog", name: "Midnight Fog", icon: "🌫️", desc: "+25% Ink Ambush points & siphon power." },
+  { id: "mod_rush", name: "Library Rush", icon: "📚", desc: "+30% Reading Surge points this war." },
+  { id: "mod_storm", name: "Harbor Gale", icon: "🌪️", desc: "+25% Lantern Shield strength." },
+];
+
+export const CLUB_PASS_TIERS = [
+  { tier: 1, xp: 50, koban: 25, treasury: 15, gold: 0, label: "Lantern Initiate" },
+  { tier: 2, xp: 120, koban: 35, treasury: 25, gold: 0, label: "Page Turner" },
+  { tier: 3, xp: 210, koban: 45, treasury: 30, gold: 0, label: "Ink Bearer" },
+  { tier: 4, xp: 320, koban: 60, treasury: 40, gold: 0, label: "Banner Guard" },
+  { tier: 5, xp: 450, koban: 80, treasury: 55, gold: 0, label: "Archive Tactician" },
+  { tier: 6, xp: 600, koban: 95, treasury: 65, gold: 0, label: "Harbor Captain" },
+  { tier: 7, xp: 780, koban: 120, treasury: 80, gold: 0, label: "Starfall Scholar" },
+  { tier: 8, xp: 980, koban: 150, treasury: 100, gold: 0, label: "Nine-Tail Warden" },
+  { tier: 9, xp: 1200, koban: 190, treasury: 130, gold: 0, label: "Grand Archivist" },
+  { tier: 10, xp: 1500, koban: 260, treasury: 180, gold: 2, label: "Club Sovereign" },
+];
+
+export const CLUB_EXPEDITIONS = [
+  { id: "exp_saltwick", name: "Saltwick Lantern Run", icon: "🏮", mins: 5, koban: 22, treasury: 20, prog: 18, passXp: 25, desc: "Deliver fresh lamp oil along the coastal road." },
+  { id: "exp_moonwake", name: "Moonwake Reef Survey", icon: "🐚", mins: 12, koban: 38, treasury: 32, prog: 28, passXp: 40, desc: "Chart sunken book chests around Moonwake Bay." },
+  { id: "exp_blackwood", name: "Blackwood East Stairwell", icon: "🦉", mins: 20, koban: 58, treasury: 48, prog: 42, passXp: 60, desc: "Retrieve redacted volumes after campus curfew." },
+  { id: "exp_starfall", name: "Starfall Archive Dive", icon: "🌠", mins: 30, koban: 85, treasury: 70, prog: 60, passXp: 90, desc: "Deep-floor vault run under the astral dome." },
+  { id: "exp_summit", name: "Nine-Tail Summit", icon: "🦊", mins: 45, koban: 125, treasury: 100, prog: 85, passXp: 130, desc: "Legendary pilgrimage to the oldest fox shrine." },
+];
+
+export const CLUB_ROLES = ["Captain", "Officer", "Vanguard", "Tactician", "Archivist", "Guardian"];
 
 export const STARTER_CLUBS = [
   {
@@ -174,6 +211,72 @@ export const STARTER_CLUBS = [
       { id: "m-lyra", name: "Lyra", role: "Vanguard", emblem: "🌠", power: 25, active: true },
     ],
   },
+  {
+    id: "club-saltwick",
+    name: "Saltwick Bellringers",
+    tag: "BELL",
+    emblem: "🔔",
+    color: "#5ce1e6",
+    motto: "Ring clear through the harbor mist.",
+    specialty: "defense",
+    specialtyLabel: "+20% Territory Shield & Defense",
+    level: 3,
+    xp: 60,
+    rating: 1105,
+    wins: 12,
+    losses: 6,
+    treasury: 165,
+    facilities: { hall: 1, banner: 1, bastion: 2, vault: 1 },
+    members: [
+      { id: "m-bram", name: "Keeper Bram", role: "Captain", emblem: "🔔", power: 25, active: true },
+      { id: "m-neris", name: "Neris", role: "Guardian", emblem: "🌊", power: 22, active: true },
+      { id: "m-cora", name: "Cora", role: "Archivist", emblem: "📜", power: 21, active: true },
+    ],
+  },
+  {
+    id: "club-inksyndicate",
+    name: "Kitsune Ink Syndicate",
+    tag: "INK",
+    emblem: "🖌️",
+    color: "#f26b8a",
+    motto: "Every chapter ends on our terms.",
+    specialty: "ambush",
+    specialtyLabel: "+20% Ink Ambush & Pierce",
+    level: 4,
+    xp: 110,
+    rating: 1185,
+    wins: 17,
+    losses: 7,
+    treasury: 225,
+    facilities: { hall: 2, banner: 2, bastion: 1, vault: 1 },
+    members: [
+      { id: "m-sora", name: "Sora", role: "Captain", emblem: "🖌️", power: 28, active: true },
+      { id: "m-ren", name: "Ren", role: "Tactician", emblem: "🎭", power: 25, active: true },
+      { id: "m-yuki", name: "Yuki", role: "Vanguard", emblem: "🗡️", power: 24, active: true },
+    ],
+  },
+  {
+    id: "club-mosskeepers",
+    name: "Verdant Moss Keepers",
+    tag: "MOSS",
+    emblem: "🌿",
+    color: "#7ad97e",
+    motto: "Slow pages grow the tallest pines.",
+    specialty: "surge",
+    specialtyLabel: "+20% Reading Surge Power",
+    level: 2,
+    xp: 90,
+    rating: 1035,
+    wins: 9,
+    losses: 5,
+    treasury: 130,
+    facilities: { hall: 2, banner: 1, bastion: 1, vault: 1 },
+    members: [
+      { id: "m-fern", name: "Elder Fern", role: "Captain", emblem: "🌿", power: 24, active: true },
+      { id: "m-moss", name: "Moss", role: "Archivist", emblem: "🍵", power: 21, active: true },
+      { id: "m-clove", name: "Clove", role: "Guardian", emblem: "🍃", power: 20, active: true },
+    ],
+  },
 ];
 
 const DEFAULT_STATE = () => ({
@@ -201,6 +304,10 @@ const DEFAULT_STATE = () => ({
   lastDividendWeek: "",
   achievementsClaimed: [],
   seasonCup: null,
+  seasonPass: { xp: 0, claimed: [] },
+  expeditions: { active: [], completedCount: 0 },
+  polls: [],
+  bookOfWeek: { title: "", current: 0, total: 10, finishedCount: 0 },
 });
 
 function goalTargetForMilestone(cleared = 0, level = 1) {
@@ -245,8 +352,18 @@ function normalizeState(raw) {
     feed: Array.isArray(raw.feed) ? raw.feed : base.feed,
     importedReceipts: Array.isArray(raw.importedReceipts) ? raw.importedReceipts : [],
     achievementsClaimed: Array.isArray(raw.achievementsClaimed) ? raw.achievementsClaimed : [],
+    seasonPass: { xp: Math.max(0, Number(raw.seasonPass?.xp) || 0), claimed: Array.isArray(raw.seasonPass?.claimed) ? raw.seasonPass.claimed : [] },
+    expeditions: { active: Array.isArray(raw.expeditions?.active) ? raw.expeditions.active : [], completedCount: Math.max(0, Number(raw.expeditions?.completedCount) || 0) },
+    polls: Array.isArray(raw.polls) ? raw.polls : [],
+    bookOfWeek: { title: "", current: 0, total: 10, finishedCount: 0, ...(raw.bookOfWeek || {}) },
     readingGoal: { ...base.readingGoal, ...(raw.readingGoal || {}) },
   };
+}
+
+function addPassXp(st, club, amount) {
+  if (!st.seasonPass) st.seasonPass = { xp: 0, claimed: [] };
+  const mult = (club?.relics || []).includes("rel_astrolabe") ? 1.25 : 1;
+  st.seasonPass.xp = (st.seasonPass.xp || 0) + Math.max(1, Math.round(amount * mult));
 }
 
 function trackMission(st, id, amount = 1) {
@@ -433,7 +550,8 @@ export async function upgradeFacility(facId) {
   if (!fac) return { ok: false, error: "Facility not found." };
   const cur = club.facilities?.[facId] || 1;
   if (cur >= fac.maxLevel) return { ok: false, error: `${fac.name} is already max level.` };
-  const cost = fac.baseCost * cur;
+  const jadeDisc = (club.relics || []).includes("rel_jade") ? 0.85 : 1;
+  const cost = Math.round(fac.baseCost * cur * jadeDisc);
   if ((club.treasury || 0) < cost) return { ok: false, error: `Club Treasury needs ${cost - (club.treasury || 0)} more Koban.` };
   club.treasury -= cost;
   club.facilities[facId] = cur + 1;
@@ -485,6 +603,7 @@ export async function claimDailyCheckin() {
   st.lastCheckinDay = d;
   const streak = bumpClubStreak(st);
   addClubXp(club, 35);
+  addPassXp(st, club, 20);
   club.treasury = (club.treasury || 0) + 15;
   await earnCurrency(20, "Club Daily Check-In");
   st.feed.unshift({ id: uid("cf_"), author: club.name, text: `Daily check-in complete! +20 Koban, +15 Club Treasury, +35 Club XP.`, at: Date.now() });
@@ -526,6 +645,7 @@ export async function startClubWar({ tierId = "ranked", rivalId }) {
   const hallLv = club.facilities?.hall || 1;
   const bellBonus = (club.relics || []).includes("rel_bell") ? 1 : 0;
   const maxEnergy = tier.energyMax + Math.max(0, hallLv - 1) + bellBonus;
+  const mod = WAR_MODIFIERS[Math.floor(Math.random() * WAR_MODIFIERS.length)];
 
   st.activeWar = {
     id: uid("war_"),
@@ -544,6 +664,9 @@ export async function startClubWar({ tierId = "ranked", rivalId }) {
     usedSmoke: false,
     usedFlare: false,
     mvpPts: {},
+    modifier: mod,
+    combo: 0,
+    lastMove: "",
     selectedTerritory: "bridge",
     finished: false,
     winner: null,
@@ -557,7 +680,7 @@ export async function startClubWar({ tierId = "ranked", rivalId }) {
       shield: 0,
     })),
     log: [
-      `⚔️ ${club.emblem} ${club.name} declared a ${tier.name} against ${rival.emblem} ${rival.name}!`,
+      `⚔️ ${club.emblem} ${club.name} declared a ${tier.name} against ${rival.emblem} ${rival.name}! (${mod.icon} ${mod.name}: ${mod.desc})`,
     ],
   };
 
@@ -575,7 +698,8 @@ function resolveRivalTurn(war, club, rival) {
   const bastionLv = club.facilities?.bastion || 1;
   const harbor = war.territories.find((t) => t.id === "harbor");
   const harborAura = harbor && harbor.myPts > harbor.rivalPts ? 0.85 : 1;
-  const defMult = Math.max(0.5, (1 - (bastionLv - 1) * 0.08 - (club.specialty === "defense" ? 0.12 : 0)) * harborAura);
+  const bloodMoonAtk = war.modifier?.id === "mod_bloodmoon" ? 1.12 : 1;
+  const defMult = Math.max(0.5, (1 - (bastionLv - 1) * 0.08 - (club.specialty === "defense" ? 0.12 : 0)) * harborAura * bloodMoonAtk);
   const rivalPow = getClubPower(rival);
   const target = war.territories[Math.floor(Math.random() * war.territories.length)];
   const rawHit = Math.round((16 + (rivalPow / 8) + Math.random() * 14) * defMult);
@@ -629,36 +753,46 @@ export async function executeWarAction(moveId, territoryId) {
   const bannerLv = club.facilities?.banner || 1;
   const bastionLv = club.facilities?.bastion || 1;
   const relicAtk = (club.relics || []).includes("rel_standard") ? 0.1 : 0;
-  const atkMult = 1 + (bannerLv - 1) * 0.1 + (club.specialty === "attack" ? 0.2 : 0) + (war.bannerBuff ? 0.25 : 0) + relicAtk;
+  const isCombo = war.lastMove && war.lastMove !== move.id;
+  war.combo = isCombo ? Math.min(4, (war.combo || 0) + 1) : 1;
+  war.lastMove = move.id;
+  const inkBonus = (club.relics || []).includes("rel_inkstone") ? 0.15 : 0;
+  const comboMult = 1 + Math.max(0, war.combo - 1) * 0.12 + (isCombo ? inkBonus : 0);
+  const modId = war.modifier?.id;
+  const atkMult = (1 + (bannerLv - 1) * 0.1 + (club.specialty === "attack" ? 0.2 : 0) + (war.bannerBuff ? 0.25 : 0) + relicAtk) * comboMult;
 
   const activeSquad = (club.members || []).filter((m) => m.active !== false);
   const striker = activeSquad.length ? activeSquad[Math.floor(Math.random() * activeSquad.length)] : null;
   const prevScore = war.myScore;
 
   war.energy -= move.cost;
+  const comboTag = war.combo > 1 ? ` · 🔥 Combo x${comboMult.toFixed(2)}` : "";
 
   if (move.id === "blitz") {
-    const pts = Math.round((20 + clubPow / 7 + Math.random() * 14) * atkMult);
+    const bmBonus = modId === "mod_bloodmoon" ? 1.25 : 1;
+    const pts = Math.round((20 + clubPow / 7 + Math.random() * 14) * atkMult * bmBonus);
     target.myPts += pts;
     war.myScore += pts;
-    war.log.unshift(`⚔️ All-Out Blitz on ${target.name}: +${pts} War Points!`);
+    war.log.unshift(`⚔️ All-Out Blitz on ${target.name}: +${pts} War Points!${comboTag}`);
   } else if (move.id === "fortify") {
-    const defBonus = 1 + (bastionLv - 1) * 0.12 + (club.specialty === "defense" ? 0.2 : 0);
+    const stormBonus = modId === "mod_storm" ? 1.25 : 1;
+    const defBonus = (1 + (bastionLv - 1) * 0.12 + (club.specialty === "defense" ? 0.2 : 0)) * stormBonus;
     const pts = Math.round((14 + clubPow / 10) * atkMult);
     const shield = Math.round(18 * defBonus);
     target.myPts += pts;
     target.shield = (target.shield || 0) + shield;
     war.myScore += pts;
-    war.log.unshift(`🛡️ Lantern Shield on ${target.name}: +${pts} pts & +${shield} Shield!`);
+    war.log.unshift(`🛡️ Lantern Shield on ${target.name}: +${pts} pts & +${shield} Shield!${comboTag}`);
   } else if (move.id === "ambush") {
-    const ambMult = atkMult * (club.specialty === "ambush" ? 1.2 : 1);
+    const fogBonus = modId === "mod_fog" ? 1.25 : 1;
+    const ambMult = atkMult * (club.specialty === "ambush" ? 1.2 : 1) * fogBonus;
     const pts = Math.round((26 + clubPow / 6 + Math.random() * 12) * ambMult);
-    const steal = Math.min(12, Math.max(0, target.rivalPts - 5));
+    const steal = Math.min(modId === "mod_fog" ? 16 : 12, Math.max(0, target.rivalPts - 5));
     target.myPts += pts + steal;
     target.rivalPts -= steal;
     war.myScore += pts + steal;
     war.rivalScore = Math.max(0, war.rivalScore - steal);
-    war.log.unshift(`🦊 Ink Ambush at ${target.name}: +${pts} pts & siphoned ${steal} rival pts!`);
+    war.log.unshift(`🦊 Ink Ambush at ${target.name}: +${pts} pts & siphoned ${steal} rival pts!${comboTag}`);
   } else if (move.id === "rally") {
     const totalPts = Math.round((18 + clubPow / 6) * atkMult);
     for (const t of war.territories) t.myPts += totalPts;
@@ -703,7 +837,8 @@ export async function triggerReadingSurge() {
   const target = war.territories.find((t) => t.id === war.selectedTerritory) || war.territories[0];
   const archive = war.territories.find((t) => t.id === "archive");
   const archiveAura = archive && archive.myPts > archive.rivalPts ? 1.25 : 1;
-  const bonus = Math.round((18 + Math.min(40, summary.readingScore / 4)) * mult * archiveAura * (target.id === "archive" ? 1.15 : 1));
+  const rushBonus = war.modifier?.id === "mod_rush" ? 1.3 : 1;
+  const bonus = Math.round((18 + Math.min(40, summary.readingScore / 4)) * mult * archiveAura * rushBonus * (target.id === "archive" ? 1.15 : 1));
 
   target.myPts += bonus;
   war.myScore += bonus;
@@ -775,6 +910,7 @@ export async function claimWarRewards() {
   }
 
   addClubXp(club, xp);
+  addPassXp(st, club, won ? 65 : 30);
   club.treasury = (club.treasury || 0) + Math.round(koban * 0.35);
   const warProgPts = won ? 35 : 15;
   await applyClubProgress(st, club, warProgPts, "Club War", "You (Reader)");
@@ -1035,6 +1171,7 @@ async function applyClubProgress(st, club, amount, sourceLabel, contributorName 
   }
 
   addClubXp(club, Math.max(5, Math.round(pts * 0.4)));
+  addPassXp(st, club, Math.max(6, Math.round(pts * 0.5)));
   trackMission(st, "m_progress", pts);
 
   if (clearedNow > 0) {
@@ -1324,6 +1461,7 @@ export async function claimBossReward() {
 
   club.treasury = (club.treasury || 0) + boss.treasury;
   addClubXp(club, boss.xp);
+  addPassXp(st, club, 80);
   await applyClubProgress(st, club, boss.prog, `Boss Raid: ${boss.name}`, "You (Reader)");
   await earnCurrency(boss.koban, `Club Boss Defeated (${boss.name})`);
   if (boss.gold > 0) await earnGoldKoban(boss.gold, `Club Boss Victory (${boss.name})`);
@@ -1447,6 +1585,10 @@ export const CLUB_ACHIEVEMENTS = [
   { id: "ach_gold", name: "Gold Kitsune League", icon: "🦊", koban: 75, check: (st, c) => (c?.rating || 0) >= 1150, desc: "Reach 1,150+ Club Rating." },
   { id: "ach_boss", name: "Leviathan Slayer", icon: "🐉", koban: 60, check: (st) => (st.bossesCleared || 0) >= 1, desc: "Defeat a Club Boss Raid." },
   { id: "ach_relic", name: "Relic Keeper", icon: "🏺", koban: 45, check: (st, c) => (c?.relics?.length || 0) >= 1, desc: "Unlock a Club Relic in the Armory." },
+  { id: "ach_pass5", name: "Seasoned Captain", icon: "🎖️", koban: 70, check: (st) => (st.seasonPass?.xp || 0) >= 450, desc: "Reach Club Season Pass Tier 5." },
+  { id: "ach_exp3", name: "Grand Expeditioner", icon: "🧭", koban: 65, check: (st) => (st.expeditions?.completedCount || 0) >= 3, desc: "Complete 3 Club Expeditions." },
+  { id: "ach_botw", name: "Bookworm Society", icon: "📖", koban: 55, check: (st) => (st.bookOfWeek?.finishedCount || 0) >= 1, desc: "Finish a Club Book of the Week." },
+  { id: "ach_astral", name: "Astral Sovereign", icon: "👑", koban: 120, check: (st, c) => (c?.rating || 0) >= 1250, desc: "Reach 1,250+ Club Rating." },
 ];
 
 function currentWeekKey() {
@@ -1532,4 +1674,218 @@ export async function acceptClubChallenge(challengerClub) {
     await saveClubsState(st);
   }
   return startClubWar({ tierId: "ranked", rivalId: rival.id });
+}
+
+// ---------- Clubs 2.0: Season Pass, Expeditions, Polls, Book of the Week, Roles & Backup ----------
+
+export function getPassProgress(st) {
+  const xp = st?.seasonPass?.xp || 0;
+  const claimed = new Set(st?.seasonPass?.claimed || []);
+  let currentTier = 0;
+  for (const t of CLUB_PASS_TIERS) {
+    if (xp >= t.xp) currentTier = t.tier;
+  }
+  const ready = CLUB_PASS_TIERS.filter((t) => xp >= t.xp && !claimed.has(t.tier));
+  return { xp, currentTier, claimed: [...claimed], ready };
+}
+
+export async function claimPassTier(tierNum) {
+  const st = await loadClubsState();
+  const club = getClub(st);
+  if (!club) return { ok: false, error: "Join a club first." };
+  const t = CLUB_PASS_TIERS.find((x) => x.tier === Number(tierNum));
+  if (!t) return { ok: false, error: "Pass tier not found." };
+  if ((st.seasonPass?.xp || 0) < t.xp) return { ok: false, error: `Need ${t.xp - (st.seasonPass?.xp || 0)} more Season XP.` };
+  if ((st.seasonPass?.claimed || []).includes(t.tier)) return { ok: false, error: `Tier ${t.tier} already claimed.` };
+
+  st.seasonPass.claimed = [...(st.seasonPass.claimed || []), t.tier];
+  club.treasury = (club.treasury || 0) + t.treasury;
+  await earnCurrency(t.koban, `Club Season Pass Tier ${t.tier}`);
+  if (t.gold > 0) await earnGoldKoban(t.gold, `Club Season Pass Tier ${t.tier}`);
+  st.feed.unshift({ id: uid("cf_"), author: club.name, text: `🎟️ Claimed Season Pass Tier ${t.tier} (${t.label}): +${t.koban} 🪙, +${t.treasury} Treasury${t.gold ? `, +${t.gold} Gold Koban ✨` : ""}!`, at: Date.now() });
+  st.feed = st.feed.slice(0, 30);
+  await saveClubsState(st);
+  return { ok: true, state: st, tier: t };
+}
+
+export async function claimAllPassTiers() {
+  const st = await loadClubsState();
+  const club = getClub(st);
+  if (!club) return { ok: false, error: "Join a club first." };
+  const { ready } = getPassProgress(st);
+  if (!ready.length) return { ok: false, error: "No Season Pass tiers ready to claim." };
+  let totalKoban = 0, totalTreas = 0, totalGold = 0;
+  for (const t of ready) {
+    st.seasonPass.claimed.push(t.tier);
+    totalKoban += t.koban;
+    totalTreas += t.treasury;
+    totalGold += t.gold;
+  }
+  club.treasury = (club.treasury || 0) + totalTreas;
+  await earnCurrency(totalKoban, `Club Season Pass (${ready.length} tiers)`);
+  if (totalGold > 0) await earnGoldKoban(totalGold, `Club Season Pass Gold Bonus`);
+  await saveClubsState(st);
+  return { ok: true, state: st, count: ready.length, totalKoban, totalGold };
+}
+
+export async function startClubExpedition(expId) {
+  const st = await loadClubsState();
+  const club = getClub(st);
+  if (!club) return { ok: false, error: "Join a club first." };
+  const exp = CLUB_EXPEDITIONS.find((e) => e.id === expId);
+  if (!exp) return { ok: false, error: "Expedition not found." };
+  if ((st.expeditions?.active || []).length >= 3) return { ok: false, error: "Max 3 expeditions active at once. Complete one first!" };
+  const endsAt = Date.now() + exp.mins * 60_000;
+  const entry = { id: uid("ex_"), expId: exp.id, name: exp.name, icon: exp.icon, startedAt: Date.now(), endsAt };
+  st.expeditions.active = [entry, ...(st.expeditions.active || [])];
+  st.feed.unshift({ id: uid("cf_"), author: club.name, text: `Dispatched squad on ${exp.icon} ${exp.name}!`, at: Date.now() });
+  st.feed = st.feed.slice(0, 30);
+  await saveClubsState(st);
+  toast(`Dispatched: ${exp.icon} ${exp.name}!`);
+  return { ok: true, state: st, expedition: entry };
+}
+
+export async function completeClubExpedition(activeId, instant = false) {
+  const st = await loadClubsState();
+  const club = getClub(st);
+  if (!club) return { ok: false, error: "Join a club first." };
+  const entry = (st.expeditions?.active || []).find((a) => a.id === activeId);
+  if (!entry) return { ok: false, error: "Active expedition not found." };
+  const exp = CLUB_EXPEDITIONS.find((e) => e.id === entry.expId) || CLUB_EXPEDITIONS[0];
+
+  if (!instant && Date.now() < entry.endsAt) {
+    return { ok: false, error: "Expedition still underway! Wait for return or use Quick Return (15 Koban)." };
+  }
+  if (instant && Date.now() < entry.endsAt) {
+    const paid = await spendCurrency(15, `Expedition Quick Return (${exp.name})`);
+    if (!paid.ok) return paid;
+  }
+
+  const mult = (club.relics || []).includes("rel_bookmark") ? 1.2 : 1;
+  const koban = Math.round(exp.koban * mult);
+  const treasury = Math.round(exp.treasury * mult);
+  const prog = Math.round(exp.prog * mult);
+
+  st.expeditions.active = st.expeditions.active.filter((a) => a.id !== activeId);
+  st.expeditions.completedCount = (st.expeditions.completedCount || 0) + 1;
+  club.treasury = (club.treasury || 0) + treasury;
+  addPassXp(st, club, exp.passXp);
+  await applyClubProgress(st, club, prog, `Expedition: ${exp.name}`, "You (Reader)");
+  await earnCurrency(koban, `Expedition Complete (${exp.name})`);
+  await saveClubsState(st);
+  return { ok: true, state: st, koban, treasury, prog };
+}
+
+export async function createClubPoll({ question, options }) {
+  const q = String(question || "").trim().slice(0, 100);
+  const opts = (Array.isArray(options) ? options : String(options || "").split(","))
+    .map((o) => String(o || "").trim().slice(0, 40))
+    .filter(Boolean)
+    .slice(0, 5);
+  if (q.length < 4) return { ok: false, error: "Poll question must be at least 4 characters." };
+  if (opts.length < 2) return { ok: false, error: "Provide at least 2 options (comma-separated)." };
+  const st = await loadClubsState();
+  const poll = {
+    id: uid("pl_"),
+    question: q,
+    options: opts.map((label) => ({ label, votes: 0 })),
+    votedIdx: null,
+    at: Date.now(),
+  };
+  st.polls = [poll, ...(st.polls || [])].slice(0, 8);
+  await saveClubsState(st);
+  toast("Club poll posted!");
+  return { ok: true, state: st, poll };
+}
+
+export async function voteClubPoll(pollId, optIdx) {
+  const st = await loadClubsState();
+  const poll = (st.polls || []).find((p) => p.id === pollId);
+  if (!poll) return { ok: false, error: "Poll not found." };
+  const idx = Number(optIdx);
+  if (!poll.options[idx]) return { ok: false, error: "Option not found." };
+  if (poll.votedIdx !== null && poll.votedIdx !== undefined) {
+    poll.options[poll.votedIdx].votes = Math.max(0, (poll.options[poll.votedIdx].votes || 0) - 1);
+  }
+  poll.options[idx].votes = (poll.options[idx].votes || 0) + 1;
+  poll.votedIdx = idx;
+  await saveClubsState(st);
+  toast("Vote recorded!");
+  return { ok: true, state: st };
+}
+
+export async function setClubBookOfWeek({ title, totalChapters = 10 }) {
+  const clean = String(title || "").trim().slice(0, 64);
+  if (!clean) return { ok: false, error: "Enter a book title first." };
+  const total = Math.max(1, Math.min(200, Math.round(Number(totalChapters) || 10)));
+  const st = await loadClubsState();
+  const club = getClub(st);
+  st.bookOfWeek = {
+    title: clean,
+    current: 0,
+    total,
+    finishedCount: st.bookOfWeek?.finishedCount || 0,
+  };
+  if (club) {
+    st.feed.unshift({ id: uid("cf_"), author: club.name, text: `📚 New Book of the Week: "${clean}" (${total} chapters)!`, at: Date.now() });
+    st.feed = st.feed.slice(0, 30);
+  }
+  await saveClubsState(st);
+  toast(`Book of the Week set: ${clean}`);
+  return { ok: true, state: st };
+}
+
+export async function advanceBookOfWeek(chapters = 1) {
+  const st = await loadClubsState();
+  const club = getClub(st);
+  if (!club) return { ok: false, error: "Join a club first." };
+  if (!st.bookOfWeek?.title) return { ok: false, error: "Set a Book of the Week first." };
+  const step = Math.max(1, Math.min(20, Math.round(Number(chapters) || 1)));
+  st.bookOfWeek.current = Math.min(st.bookOfWeek.total, (st.bookOfWeek.current || 0) + step);
+  addPassXp(st, club, step * 12);
+  let finished = false;
+  if (st.bookOfWeek.current >= st.bookOfWeek.total) {
+    finished = true;
+    st.bookOfWeek.finishedCount = (st.bookOfWeek.finishedCount || 0) + 1;
+    await applyClubProgress(st, club, 40, `Finished "${st.bookOfWeek.title}"`, "You (Reader)");
+    await earnCurrency(35, `Book of the Week Finished (${st.bookOfWeek.title})`);
+  } else {
+    await applyClubProgress(st, club, step * 8, `Read ${step}ch of "${st.bookOfWeek.title}"`, "You (Reader)");
+  }
+  await saveClubsState(st);
+  return { ok: true, state: st, finished };
+}
+
+export async function promoteClubMember(memberId, role) {
+  if (!CLUB_ROLES.includes(role)) return { ok: false, error: "Invalid role." };
+  const st = await loadClubsState();
+  const club = getClub(st);
+  if (!club) return { ok: false, error: "Join a club first." };
+  const mem = club.members.find((m) => m.id === memberId);
+  if (!mem) return { ok: false, error: "Member not found." };
+  mem.role = role;
+  await saveClubsState(st);
+  toast(`${mem.name} promoted to ${role}!`);
+  return { ok: true, state: st };
+}
+
+export async function exportClubBackup() {
+  const st = await loadClubsState();
+  return JSON.stringify({ v: 2, exportedAt: Date.now(), data: st });
+}
+
+export async function importClubBackup(rawJson) {
+  try {
+    const parsed = JSON.parse(String(rawJson || ""));
+    const payload = parsed?.data || parsed;
+    if (!payload || !Array.isArray(payload.clubs)) {
+      return { ok: false, error: "Invalid club backup file or JSON." };
+    }
+    const next = normalizeState(payload);
+    await saveClubsState(next);
+    toast("Club backup restored!");
+    return { ok: true, state: next };
+  } catch {
+    return { ok: false, error: "Could not parse club backup JSON." };
+  }
 }

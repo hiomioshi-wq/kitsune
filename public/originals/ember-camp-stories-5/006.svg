@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Ember Camp Stories · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff6ec"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3520671"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3520671-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3520671)">
+        <rect width="912" height="620" fill="url(#cp5-3520671-g)"/>
+        <ellipse cx="620.8" cy="244.4" rx="9" ry="4.5" fill="#ffd178" opacity="0.45" transform="rotate(136 620.8 244.4)"/><ellipse cx="739.0" cy="364.5" rx="9" ry="4.5" fill="#ffd178" opacity="0.76" transform="rotate(332 739.0 364.5)"/><ellipse cx="114.2" cy="512.8" rx="9" ry="4.5" fill="#ffd178" opacity="0.44" transform="rotate(190 114.2 512.8)"/><ellipse cx="588.0" cy="363.6" rx="9" ry="4.5" fill="#ffd178" opacity="0.60" transform="rotate(45 588.0 363.6)"/><ellipse cx="274.9" cy="376.8" rx="9" ry="4.5" fill="#ffd178" opacity="0.78" transform="rotate(59 274.9 376.8)"/><ellipse cx="391.8" cy="438.2" rx="9" ry="4.5" fill="#ffd178" opacity="0.63" transform="rotate(73 391.8 438.2)"/><ellipse cx="697.5" cy="462.7" rx="9" ry="4.5" fill="#ffd178" opacity="0.83" transform="rotate(56 697.5 462.7)"/><ellipse cx="488.4" cy="179.6" rx="9" ry="4.5" fill="#ffd178" opacity="0.69" transform="rotate(315 488.4 179.6)"/><ellipse cx="431.3" cy="433.9" rx="9" ry="4.5" fill="#ffd178" opacity="0.60" transform="rotate(13 431.3 433.9)"/><ellipse cx="746.2" cy="435.0" rx="9" ry="4.5" fill="#ffd178" opacity="0.77" transform="rotate(195 746.2 435.0)"/><ellipse cx="597.3" cy="415.8" rx="9" ry="4.5" fill="#ffd178" opacity="0.53" transform="rotate(313 597.3 415.8)"/><ellipse cx="131.5" cy="102.5" rx="9" ry="4.5" fill="#ffd178" opacity="0.69" transform="rotate(29 131.5 102.5)"/><ellipse cx="449.3" cy="290.3" rx="9" ry="4.5" fill="#ffd178" opacity="0.85" transform="rotate(164 449.3 290.3)"/><ellipse cx="664.1" cy="94.1" rx="9" ry="4.5" fill="#ffd178" opacity="0.70" transform="rotate(337 664.1 94.1)"/><ellipse cx="561.0" cy="578.6" rx="9" ry="4.5" fill="#ffd178" opacity="0.50" transform="rotate(303 561.0 578.6)"/><ellipse cx="258.9" cy="208.5" rx="9" ry="4.5" fill="#ffd178" opacity="0.73" transform="rotate(199 258.9 208.5)"/>
+        <path d="M 0 620 L 0 471.2 Q 456 409.20000000000005 912 471.2 L 912 620 Z" fill="#1a1310" opacity=".55"/>
+        <circle cx="456" cy="403" r="140" fill="#ffd178" opacity=".22"/>
+        <path d="M 456 279 Q 532 359.59999999999997 498 434 Q 456 458.8 414 434 Q 380 359.59999999999997 456 279 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M 456 328.6 Q 494 384.4 456 434 Q 418 384.4 456 328.6 Z" fill="#ffd178"/>
+        <rect x="382" y="427.79999999999995" width="148" height="22" rx="8" fill="#5e3e29" stroke="#1a1310" stroke-width="4"/>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Sunlight warmed the rooftops below as the chapter</text><text x="46" y="529" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">closed.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3520672"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3520672-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3520672)">
+        <rect width="912" height="736" fill="url(#cp5-3520672-g)"/>
+        <circle cx="621.1" cy="232.0" r="0.7" fill="#ffd178" opacity="0.33"/><circle cx="434.8" cy="160.6" r="1.4" fill="#ffd178" opacity="0.65"/><circle cx="578.2" cy="423.1" r="2.8" fill="#ffd178" opacity="0.67"/><circle cx="566.9" cy="257.5" r="1.4" fill="#ffd178" opacity="0.76"/><circle cx="414.6" cy="298.0" r="1.6" fill="#ffd178" opacity="0.65"/><circle cx="110.0" cy="129.0" r="2.5" fill="#ffd178" opacity="0.57"/><circle cx="804.5" cy="90.0" r="2.3" fill="#ffd178" opacity="0.64"/><circle cx="314.9" cy="433.9" r="1.6" fill="#ffd178" opacity="0.69"/><circle cx="397.8" cy="146.5" r="1.6" fill="#ffd178" opacity="0.45"/><circle cx="615.4" cy="250.5" r="1.6" fill="#ffd178" opacity="0.78"/><circle cx="353.3" cy="268.0" r="1.5" fill="#ffd178" opacity="0.71"/><circle cx="682.3" cy="78.6" r="1.7" fill="#ffd178" opacity="0.47"/><circle cx="720.9" cy="393.4" r="2.0" fill="#ffd178" opacity="0.72"/><circle cx="710.1" cy="446.6" r="2.2" fill="#ffd178" opacity="0.29"/><circle cx="529.3" cy="238.2" r="0.9" fill="#ffd178" opacity="0.73"/><circle cx="849.0" cy="428.1" r="1.8" fill="#ffd178" opacity="0.74"/><circle cx="665.6" cy="278.1" r="2.5" fill="#ffd178" opacity="0.62"/><circle cx="693.2" cy="375.7" r="2.3" fill="#ffd178" opacity="0.33"/><circle cx="429.3" cy="251.9" r="2.6" fill="#ffd178" opacity="0.41"/><circle cx="651.2" cy="258.1" r="1.6" fill="#ffd178" opacity="0.38"/><circle cx="526.2" cy="443.8" r="1.7" fill="#ffd178" opacity="0.34"/><circle cx="636.5" cy="300.4" r="1.7" fill="#ffd178" opacity="0.73"/><circle cx="647.6" cy="6.2" r="1.0" fill="#ffd178" opacity="0.63"/><circle cx="638.9" cy="99.5" r="1.1" fill="#ffd178" opacity="0.47"/><circle cx="754.7" cy="455.7" r="0.9" fill="#ffd178" opacity="0.80"/><circle cx="441.9" cy="40.9" r="1.3" fill="#ffd178" opacity="0.59"/><circle cx="596.2" cy="467.3" r="1.5" fill="#ffd178" opacity="0.31"/><circle cx="308.1" cy="235.1" r="1.8" fill="#ffd178" opacity="0.66"/><circle cx="193.9" cy="147.1" r="1.1" fill="#ffd178" opacity="0.45"/><circle cx="810.1" cy="320.2" r="2.1" fill="#ffd178" opacity="0.68"/><circle cx="386.5" cy="432.2" r="1.8" fill="#ffd178" opacity="0.38"/><circle cx="894.4" cy="131.7" r="1.7" fill="#ffd178" opacity="0.39"/><circle cx="693.9" cy="7.3" r="1.6" fill="#ffd178" opacity="0.43"/><circle cx="561.8" cy="282.9" r="2.1" fill="#ffd178" opacity="0.30"/><circle cx="886.0" cy="266.3" r="2.2" fill="#ffd178" opacity="0.72"/><circle cx="869.7" cy="263.6" r="0.7" fill="#ffd178" opacity="0.79"/><circle cx="785.7" cy="135.8" r="1.6" fill="#ffd178" opacity="0.36"/><circle cx="342.4" cy="275.8" r="1.7" fill="#ffd178" opacity="0.76"/>
+        <path d="M 0 736 L 0 559.36 Q 456 485.76000000000005 912 559.36 L 912 736 Z" fill="#1a1310" opacity=".55"/>
+        <circle cx="456" cy="478.40000000000003" r="140" fill="#ffd178" opacity=".22"/>
+        <path d="M 456 331.2 Q 532 426.88 498 515.1999999999999 Q 456 544.64 414 515.1999999999999 Q 380 426.88 456 331.2 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M 456 390.08000000000004 Q 494 456.32 456 515.1999999999999 Q 418 456.32 456 390.08000000000004 Z" fill="#ffd178"/>
+        <rect x="382" y="507.84" width="148" height="22" rx="8" fill="#5e3e29" stroke="#1a1310" stroke-width="4"/>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 5: Dawn Home · Kitsune Originals (CC BY</text><text x="46" y="96" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Ember Camp Stories · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

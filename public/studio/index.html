@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dusk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Studio — Writing &amp; Notebook Desk</title>
+  <meta name="description" content="A serene, distraction-free writing and notebook spinoff of Kitsune with live Markdown preview, ambience, and local drafts.">
+  <meta name="theme-color" content="#13151e">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Studio — Writing &amp; Notebook Desk">
+  <meta property="og:description" content="A serene, distraction-free writing and notebook spinoff of Kitsune with live Markdown preview, ambience, and local drafts.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Studio — Writing &amp; Notebook Desk — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Studio — Writing &amp; Notebook Desk">
+  <meta name="twitter:description" content="A serene, distraction-free writing and notebook spinoff of Kitsune with live Markdown preview, ambience, and local drafts.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Studio — Writing &amp; Notebook Desk — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/studio/styles.css">
+  <script>
+    try {
+      const p = JSON.parse(localStorage.getItem("kitsuneStudio.prefs") || "{}");
+      if (p.theme) document.documentElement.dataset.theme = p.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <header class="st-header">
+    <div class="st-brand">
+      <button id="sidebar-toggle" class="icon-btn" type="button" title="Toggle drafts sidebar" aria-label="Toggle drafts sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+      </button>
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </div>
+      <div>
+        <span class="brand-name">Kitsune Studio</span>
+        <span class="brand-sub">Writing Desk</span>
+      </div>
+    </div>
+
+    <div class="st-center-tools">
+      <button id="preview-toggle" class="chip-btn" type="button" title="Toggle live Markdown preview">Split Preview</button>
+      <button id="zen-toggle" class="chip-btn" type="button" title="Focus mode (hide chrome)">Focus</button>
+      <select id="ambience-select" class="chip-select" aria-label="Ambient soundscape">
+        <option value="off">Ambience: Off</option>
+        <option value="rain">Ambience: Soft Rain</option>
+        <option value="wind">Ambience: Night Wind</option>
+        <option value="drone">Ambience: Warm Tone</option>
+      </select>
+    </div>
+
+    <div class="st-actions">
+      <button id="export-btn" class="chip-btn" type="button" title="Export draft">Export</button>
+      <button id="theme-btn" class="icon-btn" type="button" title="Cycle theme" aria-label="Cycle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/reader/" class="ghost-link" title="Folio Deep Reader">Folio</a>
+      <a href="/arcade/" class="ghost-link" title="Kitsune Arcade">Arcade</a>
+      <a href="/ambient/" class="ghost-link" title="Kitsune Soundscape">Sound</a>
+      <a href="/economy/" class="ghost-link" title="Kitsune Economy">Economy</a>
+      <a href="/browser/" class="ghost-link" title="Kitsune Browser">Browser</a>
+      <a href="/canvas/" class="ghost-link" title="Kitsune Canvas">Canvas</a>
+      <a href="/" class="ghost-link" title="Main Kitsune app">Kitsune</a>
+    </div>
+  </header>
+
+  <div class="st-layout" id="st-layout">
+    <!-- Drafts Sidebar -->
+    <aside class="st-sidebar" id="st-sidebar">
+      <div class="side-top">
+        <button id="new-draft-btn" class="pill-btn primary" type="button" style="width:100%">+ New Draft</button>
+      </div>
+      <div class="draft-list" id="draft-list"></div>
+      <div class="goal-card">
+        <div class="goal-head">
+          <span>Daily Goal</span>
+          <strong id="goal-label">0 / 500 words</strong>
+        </div>
+        <div class="goal-bar"><i id="goal-fill"></i></div>
+      </div>
+    </aside>
+
+    <!-- Editor + Optional Preview -->
+    <main class="st-workspace" id="st-workspace">
+      <div class="editor-pane">
+        <input id="doc-title" class="doc-title" type="text" placeholder="Untitled draft…">
+        <textarea id="doc-body" class="doc-body" placeholder="Begin writing… Markdown (# headings, **bold**, *italic*, > quotes, - lists) renders live in Split Preview."></textarea>
+      </div>
+      <article class="preview-pane" id="preview-pane" hidden></article>
+    </main>
+  </div>
+
+  <footer class="st-footer">
+    <div class="foot-stats">
+      <span id="stat-words">0 words</span>
+      <span id="stat-chars">0 chars</span>
+      <span id="stat-eta">0 min read</span>
+      <span id="stat-saved" class="saved-badge">Saved</span>
+    </div>
+    <div class="foot-font">
+      <label>Font
+        <select id="font-select" class="mini-select">
+          <option value="literata">Literata</option>
+          <option value="newsreader">Newsreader</option>
+          <option value="sans">Plus Jakarta Sans</option>
+          <option value="mono">IBM Plex Mono</option>
+        </select>
+      </label>
+      <label>Size <input id="size-range" type="range" min="14" max="28" value="18"></label>
+    </div>
+  </footer>
+
+  <!-- Export dialog -->
+  <dialog id="export-dialog" class="st-dialog">
+    <div class="dialog-card">
+      <h3>Export Draft</h3>
+      <p>Download the active document directly from your browser.</p>
+      <div class="export-btns">
+        <button class="pill-btn primary" data-exp="md" type="button">Markdown (.md)</button>
+        <button class="pill-btn" data-exp="txt" type="button">Plain Text (.txt)</button>
+        <button class="pill-btn" data-exp="html" type="button">HTML Page (.html)</button>
+      </div>
+      <button id="exp-close" class="chip-btn" type="button" style="align-self:flex-end">Close</button>
+    </div>
+  </dialog>
+
+  <button id="zen-exit" class="zen-exit" type="button" hidden>Exit Focus (Esc)</button>
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script type="module" src="/studio/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="studio" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

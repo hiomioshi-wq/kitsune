@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Paper Wing Festival · Ch. 4 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fff6fa"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2616029"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp4-2616029-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2616029)">
+        <rect width="912" height="730" fill="url(#cp4-2616029-g)"/>
+        <ellipse cx="77.0" cy="699.8" rx="9" ry="4.5" fill="#ffd480" opacity="0.65" transform="rotate(186 77.0 699.8)"/><ellipse cx="403.0" cy="681.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.56" transform="rotate(259 403.0 681.6)"/><ellipse cx="45.2" cy="370.1" rx="9" ry="4.5" fill="#ffd480" opacity="0.50" transform="rotate(90 45.2 370.1)"/><ellipse cx="858.0" cy="283.7" rx="9" ry="4.5" fill="#ffd480" opacity="0.46" transform="rotate(80 858.0 283.7)"/><ellipse cx="518.5" cy="560.3" rx="9" ry="4.5" fill="#ffd480" opacity="0.74" transform="rotate(124 518.5 560.3)"/><ellipse cx="107.4" cy="74.3" rx="9" ry="4.5" fill="#ffd480" opacity="0.47" transform="rotate(201 107.4 74.3)"/><ellipse cx="780.2" cy="643.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.63" transform="rotate(282 780.2 643.2)"/><ellipse cx="428.0" cy="545.7" rx="9" ry="4.5" fill="#ffd480" opacity="0.62" transform="rotate(299 428.0 545.7)"/><ellipse cx="545.7" cy="451.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.80" transform="rotate(304 545.7 451.6)"/><ellipse cx="9.2" cy="511.9" rx="9" ry="4.5" fill="#ffd480" opacity="0.45" transform="rotate(302 9.2 511.9)"/><ellipse cx="114.1" cy="393.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.77" transform="rotate(49 114.1 393.2)"/><ellipse cx="770.4" cy="349.8" rx="9" ry="4.5" fill="#ffd480" opacity="0.51" transform="rotate(294 770.4 349.8)"/><ellipse cx="804.5" cy="152.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.49" transform="rotate(174 804.5 152.6)"/><ellipse cx="48.1" cy="175.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.48" transform="rotate(338 48.1 175.2)"/><ellipse cx="205.4" cy="357.5" rx="9" ry="4.5" fill="#ffd480" opacity="0.72" transform="rotate(213 205.4 357.5)"/><ellipse cx="808.1" cy="255.3" rx="9" ry="4.5" fill="#ffd480" opacity="0.65" transform="rotate(241 808.1 255.3)"/>
+        <path d="M 236 620.5 Q 336 452.6 456 350.4" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 321.2) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Paper Wing Festival — Ch. 4: Evening Lift.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#1c1629" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp4-2616030"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp4-2616030-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2616030)">
+        <rect width="912" height="626" fill="url(#cp4-2616030-g)"/>
+        <circle cx="77.4" cy="20.1" r="1.0" fill="#ffd480" opacity="0.58"/><circle cx="98.8" cy="277.3" r="0.9" fill="#ffd480" opacity="0.40"/><circle cx="509.1" cy="229.6" r="2.2" fill="#ffd480" opacity="0.75"/><circle cx="836.9" cy="138.5" r="1.6" fill="#ffd480" opacity="0.58"/><circle cx="658.2" cy="318.5" r="2.0" fill="#ffd480" opacity="0.60"/><circle cx="737.7" cy="270.5" r="1.1" fill="#ffd480" opacity="0.38"/><circle cx="887.3" cy="131.4" r="1.4" fill="#ffd480" opacity="0.41"/><circle cx="254.6" cy="148.5" r="1.5" fill="#ffd480" opacity="0.60"/><circle cx="512.3" cy="91.5" r="1.1" fill="#ffd480" opacity="0.70"/><circle cx="790.4" cy="212.9" r="2.2" fill="#ffd480" opacity="0.39"/><circle cx="782.2" cy="174.3" r="2.1" fill="#ffd480" opacity="0.45"/><circle cx="409.1" cy="194.6" r="1.1" fill="#ffd480" opacity="0.80"/><circle cx="164.1" cy="229.2" r="2.1" fill="#ffd480" opacity="0.28"/><circle cx="94.1" cy="8.8" r="2.2" fill="#ffd480" opacity="0.57"/><circle cx="173.6" cy="22.1" r="2.6" fill="#ffd480" opacity="0.44"/><circle cx="486.2" cy="369.6" r="2.1" fill="#ffd480" opacity="0.64"/><circle cx="773.3" cy="218.2" r="1.2" fill="#ffd480" opacity="0.53"/><circle cx="47.3" cy="276.4" r="1.9" fill="#ffd480" opacity="0.27"/><circle cx="845.0" cy="237.1" r="1.6" fill="#ffd480" opacity="0.56"/><circle cx="121.2" cy="323.3" r="2.7" fill="#ffd480" opacity="0.72"/><circle cx="87.2" cy="304.1" r="1.0" fill="#ffd480" opacity="0.47"/><circle cx="474.7" cy="33.6" r="0.7" fill="#ffd480" opacity="0.69"/><circle cx="512.3" cy="372.9" r="0.7" fill="#ffd480" opacity="0.43"/><circle cx="824.3" cy="203.1" r="2.0" fill="#ffd480" opacity="0.37"/><circle cx="250.4" cy="397.2" r="1.0" fill="#ffd480" opacity="0.70"/><circle cx="140.0" cy="80.8" r="1.2" fill="#ffd480" opacity="0.43"/><circle cx="632.8" cy="321.6" r="2.3" fill="#ffd480" opacity="0.65"/><circle cx="109.5" cy="374.7" r="2.4" fill="#ffd480" opacity="0.40"/><circle cx="109.4" cy="200.1" r="0.8" fill="#ffd480" opacity="0.55"/><circle cx="907.7" cy="279.2" r="2.7" fill="#ffd480" opacity="0.25"/><circle cx="534.5" cy="34.8" r="0.8" fill="#ffd480" opacity="0.48"/><circle cx="215.4" cy="328.4" r="0.7" fill="#ffd480" opacity="0.72"/><circle cx="285.9" cy="148.6" r="1.8" fill="#ffd480" opacity="0.73"/><circle cx="47.0" cy="85.2" r="1.4" fill="#ffd480" opacity="0.29"/><circle cx="664.8" cy="57.5" r="2.5" fill="#ffd480" opacity="0.52"/><circle cx="410.6" cy="27.1" r="1.6" fill="#ffd480" opacity="0.28"/><circle cx="41.3" cy="318.1" r="1.0" fill="#ffd480" opacity="0.45"/><circle cx="777.8" cy="304.8" r="1.4" fill="#ffd480" opacity="0.49"/>
+        <path d="M 236 532.1 Q 336 388.12 456 300.47999999999996" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 275.44) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="124" rx="12" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    <text x="46" y="52" fill="#e87898" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">MIYU</text>
+    <text x="46" y="86" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every page opens a door to somewhere quiet and</text><text x="46" y="118" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">bright.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#1c1629" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Paper Wing Festival · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

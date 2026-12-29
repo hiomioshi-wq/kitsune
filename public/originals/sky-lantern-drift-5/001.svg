@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Sky Lantern Drift · Ch. 5 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fff6f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1472036"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1472036-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#291c3d"/><stop offset="1" stop-color="#633e6e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1472036)">
+        <rect width="912" height="730" fill="url(#cp3-1472036-g)"/>
+        <ellipse cx="663.2" cy="354.9" rx="9" ry="4.5" fill="#ffd782" opacity="0.44" transform="rotate(17 663.2 354.9)"/><ellipse cx="646.0" cy="683.1" rx="9" ry="4.5" fill="#ffd782" opacity="0.75" transform="rotate(134 646.0 683.1)"/><ellipse cx="454.1" cy="607.7" rx="9" ry="4.5" fill="#ffd782" opacity="0.81" transform="rotate(103 454.1 607.7)"/><ellipse cx="476.8" cy="504.5" rx="9" ry="4.5" fill="#ffd782" opacity="0.61" transform="rotate(36 476.8 504.5)"/><ellipse cx="202.2" cy="523.8" rx="9" ry="4.5" fill="#ffd782" opacity="0.76" transform="rotate(34 202.2 523.8)"/><ellipse cx="406.0" cy="621.9" rx="9" ry="4.5" fill="#ffd782" opacity="0.44" transform="rotate(18 406.0 621.9)"/><ellipse cx="624.1" cy="66.0" rx="9" ry="4.5" fill="#ffd782" opacity="0.80" transform="rotate(323 624.1 66.0)"/><ellipse cx="246.4" cy="666.8" rx="9" ry="4.5" fill="#ffd782" opacity="0.69" transform="rotate(85 246.4 666.8)"/><ellipse cx="850.7" cy="655.1" rx="9" ry="4.5" fill="#ffd782" opacity="0.60" transform="rotate(286 850.7 655.1)"/><ellipse cx="328.9" cy="614.1" rx="9" ry="4.5" fill="#ffd782" opacity="0.55" transform="rotate(359 328.9 614.1)"/><ellipse cx="595.8" cy="716.5" rx="9" ry="4.5" fill="#ffd782" opacity="0.43" transform="rotate(98 595.8 716.5)"/><ellipse cx="733.8" cy="93.6" rx="9" ry="4.5" fill="#ffd782" opacity="0.44" transform="rotate(270 733.8 93.6)"/><ellipse cx="556.3" cy="581.4" rx="9" ry="4.5" fill="#ffd782" opacity="0.46" transform="rotate(168 556.3 581.4)"/><ellipse cx="580.5" cy="484.5" rx="9" ry="4.5" fill="#ffd782" opacity="0.67" transform="rotate(98 580.5 484.5)"/><ellipse cx="134.3" cy="679.6" rx="9" ry="4.5" fill="#ffd782" opacity="0.71" transform="rotate(358 134.3 679.6)"/><ellipse cx="109.9" cy="302.6" rx="9" ry="4.5" fill="#ffd782" opacity="0.54" transform="rotate(212 109.9 302.6)"/>
+        <circle cx="456" cy="277.4" r="126" fill="#ffd782" stroke="#181024" stroke-width="5"/>
+        <path d="M 336 277.4 Q 456 452.6 576 277.4" fill="none" stroke="#f07e7e" stroke-width="18"/>
+        <line x1="416" y1="365" x2="428" y2="438" stroke="#181024" stroke-width="4"/>
+        <line x1="496" y1="365" x2="484" y2="438" stroke="#181024" stroke-width="4"/>
+        <rect x="416" y="438" width="80" height="58" rx="8" fill="#fff6f0" stroke="#181024" stroke-width="5"/>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fff6f0" stroke="#181024" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#181024" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Sky Lantern Drift — Ch. 5: Morning Meadow.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#181024" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1472037"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1472037-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#291c3d"/><stop offset="1" stop-color="#633e6e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1472037)">
+        <rect width="912" height="626" fill="url(#cp3-1472037-g)"/>
+        <circle cx="663.6" cy="234.8" r="2.2" fill="#ffd782" opacity="0.32"/><circle cx="341.8" cy="278.1" r="2.4" fill="#ffd782" opacity="0.63"/><circle cx="6.0" cy="362.1" r="2.2" fill="#ffd782" opacity="0.57"/><circle cx="455.7" cy="261.6" r="1.3" fill="#ffd782" opacity="0.76"/><circle cx="341.9" cy="298.1" r="1.5" fill="#ffd782" opacity="0.63"/><circle cx="124.2" cy="168.8" r="2.2" fill="#ffd782" opacity="0.34"/><circle cx="731.1" cy="216.6" r="1.7" fill="#ffd782" opacity="0.61"/><circle cx="73.0" cy="215.9" r="2.4" fill="#ffd782" opacity="0.69"/><circle cx="817.2" cy="205.0" r="1.0" fill="#ffd782" opacity="0.45"/><circle cx="198.1" cy="269.9" r="2.6" fill="#ffd782" opacity="0.51"/><circle cx="351.8" cy="354.5" r="2.4" fill="#ffd782" opacity="0.59"/><circle cx="372.5" cy="51.8" r="0.9" fill="#ffd782" opacity="0.71"/><circle cx="827.9" cy="61.2" r="2.0" fill="#ffd782" opacity="0.25"/><circle cx="626.5" cy="181.2" r="0.7" fill="#ffd782" opacity="0.25"/><circle cx="102.5" cy="201.6" r="1.3" fill="#ffd782" opacity="0.44"/><circle cx="700.0" cy="396.0" r="1.9" fill="#ffd782" opacity="0.50"/><circle cx="71.8" cy="43.1" r="0.8" fill="#ffd782" opacity="0.61"/><circle cx="792.9" cy="240.4" r="0.7" fill="#ffd782" opacity="0.59"/><circle cx="39.5" cy="284.1" r="0.8" fill="#ffd782" opacity="0.65"/><circle cx="775.9" cy="184.4" r="2.6" fill="#ffd782" opacity="0.72"/><circle cx="402.6" cy="15.7" r="1.2" fill="#ffd782" opacity="0.34"/><circle cx="598.3" cy="327.8" r="1.7" fill="#ffd782" opacity="0.35"/><circle cx="237.6" cy="219.2" r="2.6" fill="#ffd782" opacity="0.35"/><circle cx="69.0" cy="349.8" r="1.1" fill="#ffd782" opacity="0.52"/><circle cx="643.6" cy="372.2" r="1.6" fill="#ffd782" opacity="0.63"/><circle cx="746.2" cy="298.6" r="2.6" fill="#ffd782" opacity="0.38"/><circle cx="163.3" cy="368.7" r="2.2" fill="#ffd782" opacity="0.39"/><circle cx="816.7" cy="185.0" r="2.2" fill="#ffd782" opacity="0.69"/><circle cx="520.1" cy="24.8" r="0.7" fill="#ffd782" opacity="0.42"/><circle cx="291.5" cy="8.6" r="0.8" fill="#ffd782" opacity="0.47"/><circle cx="784.1" cy="236.1" r="1.7" fill="#ffd782" opacity="0.35"/><circle cx="102.7" cy="216.6" r="1.5" fill="#ffd782" opacity="0.56"/><circle cx="32.5" cy="92.3" r="1.5" fill="#ffd782" opacity="0.54"/><circle cx="573.5" cy="153.0" r="1.4" fill="#ffd782" opacity="0.30"/><circle cx="292.9" cy="120.4" r="1.1" fill="#ffd782" opacity="0.49"/><circle cx="173.2" cy="195.9" r="1.1" fill="#ffd782" opacity="0.61"/><circle cx="653.5" cy="263.5" r="2.3" fill="#ffd782" opacity="0.76"/><circle cx="29.0" cy="257.6" r="0.7" fill="#ffd782" opacity="0.79"/>
+        <circle cx="456" cy="237.88" r="126" fill="#ffd782" stroke="#181024" stroke-width="5"/>
+        <path d="M 336 237.88 Q 456 388.12 576 237.88" fill="none" stroke="#f07e7e" stroke-width="18"/>
+        <line x1="416" y1="313" x2="428" y2="375.59999999999997" stroke="#181024" stroke-width="4"/>
+        <line x1="496" y1="313" x2="484" y2="375.59999999999997" stroke="#181024" stroke-width="4"/>
+        <rect x="416" y="375.59999999999997" width="80" height="58" rx="8" fill="#fff6f0" stroke="#181024" stroke-width="5"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff6f0" stroke="#181024" stroke-width="4"/>
+    <text x="46" y="52" fill="#f07e7e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TARO</text>
+    <text x="46" y="86" fill="#181024" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Today feels like the start of a story worth keeping.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#181024" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#181024" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Sky Lantern Drift · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#181024" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

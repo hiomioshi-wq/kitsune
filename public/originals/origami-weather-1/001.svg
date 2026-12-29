@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Origami Weather · Ch. 1 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fbf6ef"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1305008"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1305008-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#58809e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1305008)">
+        <rect width="912" height="730" fill="url(#cp3-1305008-g)"/>
+        <ellipse cx="907.5" cy="304.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.54" transform="rotate(213 907.5 304.9)"/><ellipse cx="166.2" cy="208.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.66" transform="rotate(43 166.2 208.1)"/><ellipse cx="753.9" cy="237.6" rx="9" ry="4.5" fill="#ffe399" opacity="0.44" transform="rotate(143 753.9 237.6)"/><ellipse cx="313.7" cy="363.0" rx="9" ry="4.5" fill="#ffe399" opacity="0.63" transform="rotate(54 313.7 363.0)"/><ellipse cx="164.2" cy="613.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.66" transform="rotate(61 164.2 613.1)"/><ellipse cx="518.3" cy="494.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.67" transform="rotate(153 518.3 494.1)"/><ellipse cx="891.7" cy="195.8" rx="9" ry="4.5" fill="#ffe399" opacity="0.78" transform="rotate(183 891.7 195.8)"/><ellipse cx="125.9" cy="358.8" rx="9" ry="4.5" fill="#ffe399" opacity="0.80" transform="rotate(344 125.9 358.8)"/><ellipse cx="716.7" cy="276.5" rx="9" ry="4.5" fill="#ffe399" opacity="0.63" transform="rotate(77 716.7 276.5)"/><ellipse cx="474.3" cy="430.4" rx="9" ry="4.5" fill="#ffe399" opacity="0.77" transform="rotate(82 474.3 430.4)"/><ellipse cx="373.7" cy="105.5" rx="9" ry="4.5" fill="#ffe399" opacity="0.62" transform="rotate(351 373.7 105.5)"/><ellipse cx="220.5" cy="1.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.48" transform="rotate(147 220.5 1.1)"/><ellipse cx="503.7" cy="218.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.45" transform="rotate(216 503.7 218.9)"/><ellipse cx="757.3" cy="257.0" rx="9" ry="4.5" fill="#ffe399" opacity="0.75" transform="rotate(39 757.3 257.0)"/><ellipse cx="487.7" cy="518.5" rx="9" ry="4.5" fill="#ffe399" opacity="0.60" transform="rotate(292 487.7 518.5)"/><ellipse cx="743.7" cy="646.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.84" transform="rotate(261 743.7 646.9)"/>
+        <g transform="translate(456 379.6)">
+        <polygon points="-180,40 0,-110 180,20 0,80" fill="#fbf6ef" stroke="#152230" stroke-width="5"/>
+        <polygon points="0,-110 180,20 20,-10" fill="#ffe399" stroke="#152230" stroke-width="4"/>
+        <polygon points="-180,40 0,80 20,-10" fill="#d97868" stroke="#152230" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fbf6ef" stroke="#152230" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Origami Weather — Ch. 1: The Folded Breeze.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#152230" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1305009"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1305009-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#58809e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1305009)">
+        <rect width="912" height="626" fill="url(#cp3-1305009-g)"/>
+        <circle cx="907.9" cy="206.9" r="1.2" fill="#ffe399" opacity="0.45"/><circle cx="774.0" cy="13.3" r="1.8" fill="#ffe399" opacity="0.53"/><circle cx="305.8" cy="155.8" r="2.5" fill="#ffe399" opacity="0.68"/><circle cx="292.6" cy="182.7" r="1.4" fill="#ffe399" opacity="0.79"/><circle cx="303.8" cy="347.9" r="1.6" fill="#ffe399" opacity="0.51"/><circle cx="236.5" cy="97.5" r="0.8" fill="#ffe399" opacity="0.62"/><circle cx="86.7" cy="288.9" r="0.8" fill="#ffe399" opacity="0.59"/><circle cx="864.5" cy="44.3" r="1.8" fill="#ffe399" opacity="0.27"/><circle cx="683.2" cy="400.9" r="1.9" fill="#ffe399" opacity="0.49"/><circle cx="343.5" cy="167.5" r="0.9" fill="#ffe399" opacity="0.79"/><circle cx="129.7" cy="13.9" r="1.8" fill="#ffe399" opacity="0.28"/><circle cx="771.3" cy="0.2" r="2.4" fill="#ffe399" opacity="0.76"/><circle cx="775.4" cy="266.1" r="2.3" fill="#ffe399" opacity="0.78"/><circle cx="803.3" cy="54.4" r="2.6" fill="#ffe399" opacity="0.36"/><circle cx="456.0" cy="111.8" r="0.9" fill="#ffe399" opacity="0.30"/><circle cx="421.8" cy="181.0" r="2.2" fill="#ffe399" opacity="0.32"/><circle cx="368.7" cy="86.0" r="1.3" fill="#ffe399" opacity="0.42"/><circle cx="516.5" cy="397.6" r="2.8" fill="#ffe399" opacity="0.61"/><circle cx="464.1" cy="397.8" r="1.6" fill="#ffe399" opacity="0.58"/><circle cx="15.6" cy="113.3" r="0.8" fill="#ffe399" opacity="0.51"/><circle cx="595.3" cy="270.3" r="1.9" fill="#ffe399" opacity="0.67"/><circle cx="596.9" cy="228.0" r="0.8" fill="#ffe399" opacity="0.68"/><circle cx="127.4" cy="153.4" r="2.0" fill="#ffe399" opacity="0.65"/><circle cx="740.1" cy="373.4" r="2.1" fill="#ffe399" opacity="0.58"/><circle cx="568.6" cy="301.0" r="2.4" fill="#ffe399" opacity="0.40"/><circle cx="96.5" cy="249.2" r="2.4" fill="#ffe399" opacity="0.59"/><circle cx="278.3" cy="186.3" r="0.6" fill="#ffe399" opacity="0.57"/><circle cx="495.1" cy="170.8" r="1.0" fill="#ffe399" opacity="0.59"/><circle cx="403.7" cy="385.2" r="2.6" fill="#ffe399" opacity="0.80"/><circle cx="850.4" cy="14.3" r="1.8" fill="#ffe399" opacity="0.51"/><circle cx="157.9" cy="7.7" r="2.7" fill="#ffe399" opacity="0.65"/><circle cx="562.4" cy="222.4" r="2.5" fill="#ffe399" opacity="0.60"/><circle cx="590.7" cy="259.9" r="1.0" fill="#ffe399" opacity="0.69"/><circle cx="466.2" cy="393.1" r="1.0" fill="#ffe399" opacity="0.45"/><circle cx="436.7" cy="299.0" r="2.2" fill="#ffe399" opacity="0.68"/><circle cx="418.3" cy="336.3" r="1.7" fill="#ffe399" opacity="0.40"/><circle cx="455.8" cy="31.5" r="1.3" fill="#ffe399" opacity="0.76"/><circle cx="816.3" cy="341.7" r="0.8" fill="#ffe399" opacity="0.63"/>
+        <g transform="translate(456 325.52000000000004)">
+        <polygon points="-180,40 0,-110 180,20 0,80" fill="#fbf6ef" stroke="#152230" stroke-width="5"/>
+        <polygon points="0,-110 180,20 20,-10" fill="#ffe399" stroke="#152230" stroke-width="4"/>
+        <polygon points="-180,40 0,80 20,-10" fill="#d97868" stroke="#152230" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf6ef" stroke="#152230" stroke-width="4"/>
+    <text x="46" y="52" fill="#d97868" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">SAKU</text>
+    <text x="46" y="86" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Today feels like the start of a story worth keeping.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#152230" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Origami Weather · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-mood="festival">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Hanabi — Fireworks Festival &amp; River Lantern Bay</title>
+  <meta name="description" content="Choreograph fireworks over the Foxhold bay. 14 shell shapes, 12 palettes, glowing yakatabune boat, sky &amp; river lanterns, live 2027 countdown, combo fever, and 16-beat show sequencer.">
+  <meta name="theme-color" content="#070a18">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/hanabi/styles.css">
+</head>
+<body>
+  <canvas id="sky-canvas" class="sky-canvas" aria-label="Interactive fireworks bay. Click or tap anywhere in the sky to launch a firework shell, or hold and drag to paint a barrage."></canvas>
+
+  <header class="hn-header">
+    <div class="hn-brand">
+      <div class="hn-mark" aria-hidden="true">花</div>
+      <div>
+        <span class="hn-brand-name">Kitsune Hanabi</span>
+        <span class="hn-brand-sub">Festival Edition &amp; Lantern Bay</span>
+      </div>
+    </div>
+
+    <div class="mood-bar" role="group" aria-label="Festival sky mood">
+      <button class="mood-btn active" data-mood="festival" type="button">Festival</button>
+      <button class="mood-btn" data-mood="newyear" type="button">✨ 2027</button>
+      <button class="mood-btn" data-mood="summer" type="button">Summer Bay</button>
+      <button class="mood-btn" data-mood="eclipse" type="button">Crimson</button>
+    </div>
+
+    <div class="hn-top-right">
+      <div class="hud-pill" aria-live="polite">
+        <span id="hud-shells">✦ <b>0</b></span>
+        <span id="hud-lanterns">🏮 <b>0</b></span>
+        <span id="hud-fever" class="fever-tag">×1</span>
+      </div>
+      <button id="drawer-toggle" class="icon-chip" type="button" aria-expanded="true" aria-controls="hn-drawer">Controls</button>
+      <nav class="hn-nav" aria-label="Kitsune suite">
+        <a href="/koto/">Koto</a>
+        <a href="/hub/">Hub</a>
+        <a href="/">Kitsune</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="ny-countdown" class="ny-countdown" aria-live="polite">
+    <span class="ny-label">Countdown to 2027</span>
+    <span id="ny-clock" class="ny-clock">--d --h --m --s</span>
+  </div>
+
+  <div id="fever-banner" class="fever-banner" aria-live="polite"></div>
+
+  <aside id="hn-drawer" class="hn-drawer" aria-label="Hanabi control deck">
+    <div class="drawer-tabs" role="tablist">
+      <button class="dtab active" data-tab="shells" type="button" role="tab">Shells</button>
+      <button class="dtab" data-tab="show" type="button" role="tab">Show</button>
+      <button class="dtab" data-tab="lanterns" type="button" role="tab">Lanterns</button>
+      <button class="dtab" data-tab="settings" type="button" role="tab">Bay</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="hn-hint" class="hn-hint">Click anywhere above the bay to launch. Drag for a barrage, <kbd>Space</kbd> salvo, <kbd>F</kbd> finale, <kbd>L</kbd> sky lantern, <kbd>1–8</kbd> shells.</div>
+
+  <nav class="hn-dock" aria-label="Quick actions">
+    <button id="btn-salvo" class="dock-btn" type="button">✦ Salvo</button>
+    <button id="btn-finale" class="dock-btn accent" type="button">🎆 Grand Finale</button>
+    <button id="btn-sky-lantern" class="dock-btn" type="button">🏮 Sky Lantern</button>
+    <button id="btn-auto" class="dock-btn" type="button">▶ Auto Show</button>
+    <button id="btn-sound" class="dock-btn active" type="button">🔊 Audio</button>
+    <button id="btn-snapshot" class="dock-btn" type="button">📷 Postcard</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/hanabi/app.js"></script>
+</body>
+</html>

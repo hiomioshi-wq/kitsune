@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0d18"/>
+      <stop offset="100%" stop-color="#3c192b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <rect x="200" y="240" width="200" height="110" rx="18" fill="none" stroke="#ffd27a" stroke-width="3"/>
+  <rect x="278" y="350" width="44" height="150" rx="10" fill="none" stroke="#ffd27a" stroke-width="3"/>
+  <line x1="170" y1="295" x2="430" y2="295" stroke="#e879f9" stroke-width="3"/>
+  <text x="300" y="715" text-anchor="middle" font-size="27" font-family="Georgia,serif" fill="#fff1d0">THE YOGURT</text>
+  <text x="300" y="752" text-anchor="middle" font-size="27" font-family="Georgia,serif" fill="#fff1d0">FILIBUSTER</text>
+  <text x="300" y="794" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#ffd27a" letter-spacing="4">BLACKWOOD SPECIAL EPISODE</text>
+</svg>

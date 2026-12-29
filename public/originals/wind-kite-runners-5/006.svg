@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Wind Kite Runners · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fffaf2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2249671"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2249671-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203854"/><stop offset="1" stop-color="#5080a6"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2249671)">
+        <rect width="912" height="620" fill="url(#cp4-2249671-g)"/>
+        <ellipse cx="92.6" cy="563.4" rx="9" ry="4.5" fill="#ffd478" opacity="0.54" transform="rotate(59 92.6 563.4)"/><ellipse cx="179.4" cy="47.0" rx="9" ry="4.5" fill="#ffd478" opacity="0.58" transform="rotate(308 179.4 47.0)"/><ellipse cx="173.9" cy="490.9" rx="9" ry="4.5" fill="#ffd478" opacity="0.77" transform="rotate(83 173.9 490.9)"/><ellipse cx="10.5" cy="240.6" rx="9" ry="4.5" fill="#ffd478" opacity="0.59" transform="rotate(330 10.5 240.6)"/><ellipse cx="271.4" cy="7.3" rx="9" ry="4.5" fill="#ffd478" opacity="0.64" transform="rotate(226 271.4 7.3)"/><ellipse cx="795.5" cy="157.9" rx="9" ry="4.5" fill="#ffd478" opacity="0.78" transform="rotate(162 795.5 157.9)"/><ellipse cx="238.2" cy="530.1" rx="9" ry="4.5" fill="#ffd478" opacity="0.58" transform="rotate(196 238.2 530.1)"/><ellipse cx="303.1" cy="300.7" rx="9" ry="4.5" fill="#ffd478" opacity="0.48" transform="rotate(176 303.1 300.7)"/><ellipse cx="352.7" cy="553.3" rx="9" ry="4.5" fill="#ffd478" opacity="0.58" transform="rotate(255 352.7 553.3)"/><ellipse cx="251.7" cy="563.2" rx="9" ry="4.5" fill="#ffd478" opacity="0.54" transform="rotate(241 251.7 563.2)"/><ellipse cx="344.7" cy="56.4" rx="9" ry="4.5" fill="#ffd478" opacity="0.58" transform="rotate(303 344.7 56.4)"/><ellipse cx="461.4" cy="10.3" rx="9" ry="4.5" fill="#ffd478" opacity="0.42" transform="rotate(210 461.4 10.3)"/><ellipse cx="73.8" cy="302.3" rx="9" ry="4.5" fill="#ffd478" opacity="0.41" transform="rotate(152 73.8 302.3)"/><ellipse cx="131.7" cy="105.1" rx="9" ry="4.5" fill="#ffd478" opacity="0.73" transform="rotate(161 131.7 105.1)"/><ellipse cx="37.1" cy="263.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.65" transform="rotate(268 37.1 263.8)"/><ellipse cx="771.1" cy="224.5" rx="9" ry="4.5" fill="#ffd478" opacity="0.43" transform="rotate(31 771.1 224.5)"/>
+        <path d="M 236 527 Q 336 384.4 456 297.59999999999997" fill="none" stroke="#fffaf2" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 272.8) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd478" stroke="#122236" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e06d6d"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#122236" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#122236" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fffaf2" stroke="#122236" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Golden morning spilled across the rooftops.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#122236" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2249672"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2249672-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203854"/><stop offset="1" stop-color="#5080a6"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2249672)">
+        <rect width="912" height="736" fill="url(#cp4-2249672-g)"/>
+        <circle cx="92.9" cy="478.1" r="2.5" fill="#ffd478" opacity="0.44"/><circle cx="787.2" cy="394.0" r="1.2" fill="#ffd478" opacity="0.42"/><circle cx="637.9" cy="406.2" r="2.1" fill="#ffd478" opacity="0.53"/><circle cx="901.4" cy="162.6" r="0.9" fill="#ffd478" opacity="0.74"/><circle cx="411.1" cy="12.9" r="2.6" fill="#ffd478" opacity="0.48"/><circle cx="513.8" cy="391.1" r="0.9" fill="#ffd478" opacity="0.75"/><circle cx="345.3" cy="142.0" r="0.9" fill="#ffd478" opacity="0.34"/><circle cx="129.7" cy="49.0" r="0.8" fill="#ffd478" opacity="0.44"/><circle cx="319.2" cy="238.6" r="0.8" fill="#ffd478" opacity="0.42"/><circle cx="120.9" cy="349.4" r="1.8" fill="#ffd478" opacity="0.51"/><circle cx="100.7" cy="469.1" r="1.5" fill="#ffd478" opacity="0.78"/><circle cx="100.2" cy="7.5" r="2.8" fill="#ffd478" opacity="0.68"/><circle cx="345.4" cy="402.7" r="2.0" fill="#ffd478" opacity="0.73"/><circle cx="177.7" cy="455.0" r="1.1" fill="#ffd478" opacity="0.33"/><circle cx="5.3" cy="473.6" r="0.7" fill="#ffd478" opacity="0.36"/><circle cx="449.2" cy="440.5" r="0.8" fill="#ffd478" opacity="0.37"/><circle cx="178.0" cy="5.3" r="0.7" fill="#ffd478" opacity="0.36"/><circle cx="542.0" cy="107.9" r="2.5" fill="#ffd478" opacity="0.44"/><circle cx="716.8" cy="406.3" r="2.4" fill="#ffd478" opacity="0.59"/><circle cx="130.0" cy="201.4" r="0.7" fill="#ffd478" opacity="0.57"/><circle cx="546.4" cy="144.9" r="2.7" fill="#ffd478" opacity="0.26"/><circle cx="417.0" cy="223.9" r="2.7" fill="#ffd478" opacity="0.30"/><circle cx="770.6" cy="157.7" r="1.1" fill="#ffd478" opacity="0.66"/><circle cx="205.8" cy="332.5" r="1.7" fill="#ffd478" opacity="0.78"/><circle cx="542.2" cy="79.7" r="1.3" fill="#ffd478" opacity="0.77"/><circle cx="232.1" cy="274.8" r="0.9" fill="#ffd478" opacity="0.35"/><circle cx="284.7" cy="125.2" r="2.6" fill="#ffd478" opacity="0.32"/><circle cx="258.8" cy="147.9" r="1.9" fill="#ffd478" opacity="0.25"/><circle cx="412.1" cy="8.4" r="1.1" fill="#ffd478" opacity="0.70"/><circle cx="788.3" cy="112.2" r="2.7" fill="#ffd478" opacity="0.60"/><circle cx="104.8" cy="166.7" r="1.7" fill="#ffd478" opacity="0.65"/><circle cx="270.8" cy="14.4" r="1.9" fill="#ffd478" opacity="0.35"/><circle cx="703.0" cy="23.6" r="1.5" fill="#ffd478" opacity="0.27"/><circle cx="578.8" cy="356.5" r="1.3" fill="#ffd478" opacity="0.78"/><circle cx="37.1" cy="467.5" r="2.6" fill="#ffd478" opacity="0.35"/><circle cx="680.9" cy="304.8" r="1.5" fill="#ffd478" opacity="0.31"/><circle cx="494.8" cy="22.1" r="2.2" fill="#ffd478" opacity="0.71"/><circle cx="406.3" cy="392.9" r="0.8" fill="#ffd478" opacity="0.51"/>
+        <path d="M 236 625.6 Q 336 456.32 456 353.28" fill="none" stroke="#fffaf2" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 323.84) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd478" stroke="#122236" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e06d6d"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#122236" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#122236" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fffaf2" stroke="#122236" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 5: Blue Sky Relay · Kitsune Originals (CC</text><text x="46" y="96" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#122236" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Wind Kite Runners · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

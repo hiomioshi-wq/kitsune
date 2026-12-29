@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Vermilion Gate · Ch. 2 · Page 3</title>
+    <rect width="1000" height="1500" fill="#fff5ed"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-286069"><rect width="912" height="730" rx="6"/></clipPath>
+        <linearGradient id="cp-286069-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-286069)">
+        <rect width="912" height="730" fill="url(#cp-286069-g)"/>
+        <ellipse cx="93.8" cy="594.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.81" transform="rotate(227 93.8 594.2)"/><ellipse cx="656.6" cy="380.9" rx="9" ry="4.5" fill="#ffd68a" opacity="0.67" transform="rotate(244 656.6 380.9)"/><ellipse cx="125.2" cy="594.9" rx="9" ry="4.5" fill="#ffd68a" opacity="0.52" transform="rotate(230 125.2 594.9)"/><ellipse cx="302.1" cy="292.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.81" transform="rotate(69 302.1 292.4)"/><ellipse cx="346.6" cy="474.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.45" transform="rotate(26 346.6 474.2)"/><ellipse cx="79.7" cy="309.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.44" transform="rotate(71 79.7 309.8)"/><ellipse cx="785.3" cy="526.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.42" transform="rotate(309 785.3 526.5)"/><ellipse cx="273.6" cy="12.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.72" transform="rotate(203 273.6 12.4)"/><ellipse cx="174.7" cy="335.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.64" transform="rotate(133 174.7 335.4)"/><ellipse cx="797.6" cy="214.6" rx="9" ry="4.5" fill="#ffd68a" opacity="0.68" transform="rotate(271 797.6 214.6)"/><ellipse cx="152.9" cy="121.1" rx="9" ry="4.5" fill="#ffd68a" opacity="0.80" transform="rotate(145 152.9 121.1)"/><ellipse cx="292.3" cy="138.0" rx="9" ry="4.5" fill="#ffd68a" opacity="0.61" transform="rotate(162 292.3 138.0)"/><ellipse cx="625.9" cy="673.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.74" transform="rotate(360 625.9 673.5)"/><ellipse cx="66.8" cy="470.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.67" transform="rotate(15 66.8 470.2)"/><ellipse cx="888.3" cy="410.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.46" transform="rotate(20 888.3 410.8)"/><ellipse cx="118.0" cy="628.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.74" transform="rotate(319 118.0 628.2)"/><ellipse cx="116.4" cy="513.7" rx="9" ry="4.5" fill="#ffd68a" opacity="0.84" transform="rotate(271 116.4 513.7)"/><ellipse cx="905.8" cy="448.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.48" transform="rotate(145 905.8 448.4)"/>
+        
+        <g transform="translate(456 525.6)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="565" width="864" height="124" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      <text x="46" y="595" fill="#d94343" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">STRANGER</text>
+      <text x="46" y="629" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Most people hurry right past &quot;Foxfire Tea Ceremony.&quot;</text><text x="46" y="661" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">I'm glad you stopped.</text>
+    </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 798)">
+      <defs>
+        <clipPath id="cp-286070"><rect width="912" height="626" rx="6"/></clipPath>
+        <linearGradient id="cp-286070-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-286070)">
+        <rect width="912" height="626" fill="url(#cp-286070-g)"/>
+        <circle cx="94.1" cy="368.1" r="1.3" fill="#fff5ed" opacity="0.77"/><circle cx="352.4" cy="109.7" r="0.8" fill="#fff5ed" opacity="0.53"/><circle cx="589.1" cy="355.0" r="0.8" fill="#fff5ed" opacity="0.78"/><circle cx="281.0" cy="143.4" r="1.5" fill="#fff5ed" opacity="0.46"/><circle cx="486.3" cy="270.5" r="1.4" fill="#fff5ed" opacity="0.25"/><circle cx="710.0" cy="401.7" r="2.5" fill="#fff5ed" opacity="0.34"/><circle cx="892.4" cy="66.3" r="1.6" fill="#fff5ed" opacity="0.69"/><circle cx="100.2" cy="258.1" r="0.9" fill="#fff5ed" opacity="0.72"/><circle cx="141.3" cy="26.8" r="2.3" fill="#fff5ed" opacity="0.49"/><circle cx="666.8" cy="47.2" r="2.0" fill="#fff5ed" opacity="0.68"/><circle cx="821.0" cy="22.6" r="2.7" fill="#fff5ed" opacity="0.49"/><circle cx="843.0" cy="76.6" r="2.5" fill="#fff5ed" opacity="0.36"/><circle cx="897.6" cy="112.6" r="1.0" fill="#fff5ed" opacity="0.59"/><circle cx="112.8" cy="173.2" r="2.4" fill="#fff5ed" opacity="0.25"/><circle cx="856.6" cy="51.8" r="1.4" fill="#fff5ed" opacity="0.68"/><circle cx="708.0" cy="170.6" r="2.6" fill="#fff5ed" opacity="0.75"/><circle cx="412.4" cy="147.3" r="1.7" fill="#fff5ed" opacity="0.37"/><circle cx="699.2" cy="116.0" r="0.8" fill="#fff5ed" opacity="0.63"/><circle cx="291.9" cy="206.7" r="0.8" fill="#fff5ed" opacity="0.25"/><circle cx="366.8" cy="198.4" r="2.7" fill="#fff5ed" opacity="0.29"/><circle cx="882.3" cy="241.8" r="2.1" fill="#fff5ed" opacity="0.31"/><circle cx="878.4" cy="396.1" r="1.4" fill="#fff5ed" opacity="0.59"/><circle cx="479.9" cy="77.9" r="1.2" fill="#fff5ed" opacity="0.44"/><circle cx="741.3" cy="252.4" r="1.0" fill="#fff5ed" opacity="0.34"/><circle cx="436.4" cy="311.9" r="0.7" fill="#fff5ed" opacity="0.31"/><circle cx="65.9" cy="404.6" r="0.9" fill="#fff5ed" opacity="0.46"/><circle cx="786.1" cy="141.6" r="2.6" fill="#fff5ed" opacity="0.76"/><circle cx="780.7" cy="172.9" r="2.8" fill="#fff5ed" opacity="0.72"/><circle cx="33.5" cy="205.4" r="1.2" fill="#fff5ed" opacity="0.70"/><circle cx="65.0" cy="157.5" r="1.2" fill="#fff5ed" opacity="0.35"/><circle cx="14.5" cy="259.3" r="2.3" fill="#fff5ed" opacity="0.54"/><circle cx="710.4" cy="81.7" r="1.6" fill="#fff5ed" opacity="0.70"/><circle cx="326.6" cy="236.3" r="1.3" fill="#fff5ed" opacity="0.49"/><circle cx="107.5" cy="16.0" r="0.9" fill="#fff5ed" opacity="0.61"/><circle cx="567.8" cy="212.0" r="2.1" fill="#fff5ed" opacity="0.49"/><circle cx="721.2" cy="102.8" r="0.9" fill="#fff5ed" opacity="0.57"/>
+        
+        <g transform="translate(456 450.71999999999997)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      <text x="46" y="52" fill="#d94343" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">MEI</text>
+      <text x="46" y="86" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then tell me what happens next.</text>
+    </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Vermilion Gate · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

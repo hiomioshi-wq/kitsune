@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Sparrow Rooftops · Ch. 5: Horizon Ahead · Page 2</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#242c3b"/><circle cx="710" cy="145" r="74" fill="#ffbe76"/><polygon points="0,420 260,260 520,420 780,290 916,380 916,600 0,600" fill="#3d485c"/><rect x="190" y="340" width="54" height="72" fill="#ffcf73"/><rect x="700" y="365" width="54" height="72" fill="#ffcf73"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ready for the next volume whenever you are.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Sparrow Rooftops · Ch. 5: Horizon Ahead</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#242c3b"/><circle cx="710" cy="145" r="74" fill="#3d485c"/><polygon points="0,420 260,260 520,420 780,290 916,380 916,600 0,600" fill="#ffbe76"/><rect x="190" y="340" width="54" height="72" fill="#ffcf73"/><rect x="700" y="365" width="54" height="72" fill="#ffcf73"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">The scene shifts quietly beneath the sky.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 3 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">2</text>
+</svg>

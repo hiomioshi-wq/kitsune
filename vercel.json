@@ -8,12 +8,192 @@
     {
       "source": "/api/((?!router).*)",
       "destination": "/api/router?p=$1"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "v1\\..*"
+        }
+      ],
+      "destination": "/v1/index.html"
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "v1\\..*"
+        }
+      ],
+      "destination": "/v1/index.html"
+    },
+    {
+      "source": "/v1",
+      "destination": "/v1/index.html"
+    },
+    {
+      "source": "/v1/",
+      "destination": "/v1/index.html"
+    },
+    {
+      "source": "/reader",
+      "destination": "/reader/index.html"
+    },
+    {
+      "source": "/reader/",
+      "destination": "/reader/index.html"
+    },
+    {
+      "source": "/arcade",
+      "destination": "/arcade/index.html"
+    },
+    {
+      "source": "/arcade/",
+      "destination": "/arcade/index.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio/index.html"
+    },
+    {
+      "source": "/studio/",
+      "destination": "/studio/index.html"
+    },
+    {
+      "source": "/ambient",
+      "destination": "/ambient/index.html"
+    },
+    {
+      "source": "/ambient/",
+      "destination": "/ambient/index.html"
+    },
+    {
+      "source": "/economy",
+      "destination": "/economy/index.html"
+    },
+    {
+      "source": "/economy/",
+      "destination": "/economy/index.html"
+    },
+    {
+      "source": "/browser",
+      "destination": "/browser/index.html"
+    },
+    {
+      "source": "/browser/",
+      "destination": "/browser/index.html"
+    },
+    {
+      "source": "/canvas",
+      "destination": "/canvas/index.html"
+    },
+    {
+      "source": "/canvas/",
+      "destination": "/canvas/index.html"
+    },
+    {
+      "source": "/planner",
+      "destination": "/planner/index.html"
+    },
+    {
+      "source": "/planner/",
+      "destination": "/planner/index.html"
+    },
+    {
+      "source": "/rpg",
+      "destination": "/rpg/index.html"
+    },
+    {
+      "source": "/rpg/",
+      "destination": "/rpg/index.html"
+    },
+    {
+      "source": "/chat",
+      "destination": "/chat/index.html"
+    },
+    {
+      "source": "/chat/",
+      "destination": "/chat/index.html"
+    },
+    {
+      "source": "/hub",
+      "destination": "/hub/index.html"
+    },
+    {
+      "source": "/hub/",
+      "destination": "/hub/index.html"
+    },
+    {
+      "source": "/radio",
+      "destination": "/radio/index.html"
+    },
+    {
+      "source": "/radio/",
+      "destination": "/radio/index.html"
+    },
+    {
+      "source": "/cinema",
+      "destination": "/cinema/index.html"
+    },
+    {
+      "source": "/cinema/",
+      "destination": "/cinema/index.html"
+    },
+    {
+      "source": "/snake3d",
+      "destination": "/snake3d/index.html"
+    },
+    {
+      "source": "/snake3d/",
+      "destination": "/snake3d/index.html"
+    },
+    {
+      "source": "/tarot",
+      "destination": "/tarot/index.html"
+    },
+    {
+      "source": "/tarot/",
+      "destination": "/tarot/index.html"
+    },
+    {
+      "source": "/garden",
+      "destination": "/garden/index.html"
+    },
+    {
+      "source": "/garden/",
+      "destination": "/garden/index.html"
+    },
+    {
+      "source": "/observatory",
+      "destination": "/observatory/index.html"
+    },
+    {
+      "source": "/observatory/",
+      "destination": "/observatory/index.html"
+    },
+    {
+      "source": "/madison-vn",
+      "destination": "/madison-vn/index.html"
+    },
+    {
+      "source": "/madison-vn/",
+      "destination": "/madison-vn/index.html"
+    },
+    {
+      "source": "/nojs",
+      "destination": "/nojs.html"
+    },
+    {
+      "source": "/nojs/",
+      "destination": "/nojs.html"
     }
   ],
   "functions": {
     "api/router.js": {
       "maxDuration": 60,
-      "includeFiles": "public/js/live-shim.js"
+      "includeFiles": "{public/js/live-shim.js,public/removed-stations.json}"
     }
   },
   "headers": [
@@ -29,6 +209,10 @@
           "value": "strict-origin-when-cross-origin"
         },
         {
+          "key": "Permissions-Policy",
+          "value": "interest-cohort=()"
+        },
+        {
           "key": "Content-Security-Policy",
           "value": "frame-ancestors *"
         },
@@ -39,6 +223,14 @@
         {
           "key": "Cross-Origin-Resource-Policy",
           "value": "cross-origin"
+        },
+        {
+          "key": "X-DMCA-Contact",
+          "value": "denjiharumI@gmail.com"
+        },
+        {
+          "key": "Link",
+          "value": "</dmca.html>; rel=\"copyright-policy\""
         }
       ]
     },
@@ -52,6 +244,102 @@
       ]
     },
     {
+      "source": "/models/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/opensearch.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/opensearchdescription+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon\\.ico|favicon-.*\\.png|apple-touch-icon.*\\.png|icon.*\\.png|icon.*\\.svg|mstile-.*\\.png|safari-pinned-tab\\.svg|og-image\\.png|og-image\\.svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(robots\\.txt|humans\\.txt|llms\\.txt|\\.well-known/security\\.txt|\\.well-known/copyright\\.txt)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/gpc.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(sitemap\\.xml|browserconfig\\.xml)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
       "source": "/kitsune-embed.js",
       "headers": [
         {
@@ -61,6 +349,14 @@
         {
           "key": "Cross-Origin-Resource-Policy",
           "value": "cross-origin"
+        },
+        {
+          "key": "X-DMCA-Contact",
+          "value": "denjiharumI@gmail.com"
+        },
+        {
+          "key": "Link",
+          "value": "</dmca.html>; rel=\"copyright-policy\""
         },
         {
           "key": "Cache-Control",

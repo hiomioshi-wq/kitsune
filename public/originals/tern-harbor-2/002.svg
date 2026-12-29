@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Tern Harbor · 02 / Net Mend · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#152636"/>
+    <circle cx="70" cy="222" r="1.4" fill="#a8f0ff" opacity="0.28"/><circle cx="141" cy="281" r="2.4" fill="#a8f0ff" opacity="0.44"/><circle cx="212" cy="340" r="3.4" fill="#a8f0ff" opacity="0.60"/><circle cx="283" cy="399" r="1.4" fill="#a8f0ff" opacity="0.76"/><circle cx="354" cy="458" r="2.4" fill="#a8f0ff" opacity="0.28"/><circle cx="425" cy="77" r="3.4" fill="#a8f0ff" opacity="0.44"/><circle cx="496" cy="136" r="1.4" fill="#a8f0ff" opacity="0.60"/><circle cx="567" cy="195" r="2.4" fill="#a8f0ff" opacity="0.76"/><circle cx="638" cy="254" r="3.4" fill="#a8f0ff" opacity="0.28"/><circle cx="709" cy="313" r="1.4" fill="#a8f0ff" opacity="0.44"/><circle cx="780" cy="372" r="2.4" fill="#a8f0ff" opacity="0.60"/><circle cx="851" cy="431" r="3.4" fill="#a8f0ff" opacity="0.76"/><circle cx="62" cy="50" r="1.4" fill="#a8f0ff" opacity="0.28"/><circle cx="133" cy="109" r="2.4" fill="#a8f0ff" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <polygon points="476.32,220.2 502.32,288.2 574.3199999999999,292.2 518.3199999999999,336.2 536.3199999999999,406.2 476.32,366.2 416.32,406.2 434.32,336.2 378.32,292.2 450.32,288.2" fill="#a8f0ff" stroke="#191a28" stroke-width="5"/>
+        <circle cx="476.32" cy="318.2" r="20" fill="#f09970" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Between the pages waited a crisp postcard</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">drawn in faded indigo and pale gold.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#284966"/>
+    <circle cx="111" cy="123" r="1.4" fill="#a8f0ff" opacity="0.28"/><circle cx="182" cy="182" r="2.4" fill="#a8f0ff" opacity="0.44"/><circle cx="253" cy="241" r="3.4" fill="#a8f0ff" opacity="0.60"/><circle cx="324" cy="300" r="1.4" fill="#a8f0ff" opacity="0.76"/><circle cx="395" cy="359" r="2.4" fill="#a8f0ff" opacity="0.28"/><circle cx="466" cy="418" r="3.4" fill="#a8f0ff" opacity="0.44"/><circle cx="537" cy="477" r="1.4" fill="#a8f0ff" opacity="0.60"/><circle cx="608" cy="536" r="2.4" fill="#a8f0ff" opacity="0.76"/><circle cx="679" cy="27" r="3.4" fill="#a8f0ff" opacity="0.28"/><circle cx="750" cy="86" r="1.4" fill="#a8f0ff" opacity="0.44"/><circle cx="821" cy="145" r="2.4" fill="#a8f0ff" opacity="0.60"/><circle cx="32" cy="204" r="3.4" fill="#a8f0ff" opacity="0.76"/><circle cx="103" cy="263" r="1.4" fill="#a8f0ff" opacity="0.28"/><circle cx="174" cy="322" r="2.4" fill="#a8f0ff" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <rect x="388.32" y="317.48" width="176" height="128" rx="10" fill="#a8f0ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M476.32 317.48V445.48M410.32 349.48h46M410.32 381.48h46M496.32 349.48h46M496.32 381.48h46" stroke="#191a28" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Footsteps faded down the cobbled walkway</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">as evening lamps flickered into view.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

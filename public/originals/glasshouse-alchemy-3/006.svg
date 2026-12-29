@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Glasshouse Alchemy · Ch. 3 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f7f9f2"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-228657"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-228657-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d382c"/>
+          <stop offset="1" stop-color="#3c6b54"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-228657)">
+        <rect width="912" height="620" fill="url(#cp-228657-g)"/>
+        <ellipse cx="777.6" cy="204.2" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.72" transform="rotate(57 777.6 204.2)"/><ellipse cx="510.0" cy="586.2" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.59" transform="rotate(352 510.0 586.2)"/><ellipse cx="715.0" cy="360.8" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.78" transform="rotate(123 715.0 360.8)"/><ellipse cx="705.8" cy="401.3" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.60" transform="rotate(180 705.8 401.3)"/><ellipse cx="447.3" cy="601.0" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.52" transform="rotate(272 447.3 601.0)"/><ellipse cx="366.1" cy="183.0" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.45" transform="rotate(287 366.1 183.0)"/><ellipse cx="750.7" cy="287.1" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.72" transform="rotate(107 750.7 287.1)"/><ellipse cx="16.2" cy="551.2" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.77" transform="rotate(20 16.2 551.2)"/><ellipse cx="455.0" cy="158.7" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.69" transform="rotate(120 455.0 158.7)"/><ellipse cx="226.7" cy="340.3" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.75" transform="rotate(45 226.7 340.3)"/><ellipse cx="727.2" cy="511.8" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.47" transform="rotate(191 727.2 511.8)"/><ellipse cx="340.6" cy="223.7" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.76" transform="rotate(178 340.6 223.7)"/><ellipse cx="520.5" cy="38.1" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.59" transform="rotate(183 520.5 38.1)"/><ellipse cx="220.4" cy="176.5" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.81" transform="rotate(43 220.4 176.5)"/><ellipse cx="516.2" cy="282.6" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.73" transform="rotate(108 516.2 282.6)"/><ellipse cx="456.4" cy="77.6" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.54" transform="rotate(9 456.4 77.6)"/><ellipse cx="54.6" cy="219.0" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.44" transform="rotate(226 54.6 219.0)"/><ellipse cx="124.2" cy="350.4" rx="9" ry="4.5" fill="#b8f2a6" opacity="0.41" transform="rotate(270 124.2 350.4)"/>
+        
+        <g transform="translate(456 458.8)">
+          <path d="M -200 0 L -200 -160 Q 0 -300 200 -160 L 200 0 Z" fill="#f7f9f2" opacity=".22" stroke="#14261e" stroke-width="5"/>
+          <line x1="0" y1="-230" x2="0" y2="0" stroke="#14261e" stroke-width="4"/>
+          <line x1="-100" y1="-204" x2="-100" y2="0" stroke="#14261e" stroke-width="3"/>
+          <line x1="100" y1="-204" x2="100" y2="0" stroke="#14261e" stroke-width="3"/>
+          <line x1="-200" y1="-100" x2="200" y2="-100" stroke="#14261e" stroke-width="3"/>
+          <path d="M -140 0 Q -120 -110 -70 -160 Q -40 -70 -50 0 Z" fill="#b8f2a6" opacity=".85" stroke="#14261e" stroke-width="3"/>
+          <path d="M 40 0 Q 20 -130 90 -180 Q 150 -100 130 0 Z" fill="#f5b873" opacity=".85" stroke="#14261e" stroke-width="3"/>
+          <circle cx="-10" cy="-120" r="24" fill="#f7f9f2" stroke="#14261e" stroke-width="3"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#f7f9f2" stroke="#14261e" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#14261e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#14261e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#14261e" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-228658"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-228658-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d382c"/>
+          <stop offset="1" stop-color="#3c6b54"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-228658)">
+        <rect width="912" height="736" fill="url(#cp-228658-g)"/>
+        <circle cx="778.0" cy="201.0" r="2.5" fill="#f7f9f2" opacity="0.67"/><circle cx="205.8" cy="331.7" r="1.5" fill="#f7f9f2" opacity="0.44"/><circle cx="267.0" cy="305.9" r="2.4" fill="#f7f9f2" opacity="0.54"/><circle cx="684.7" cy="286.6" r="2.2" fill="#f7f9f2" opacity="0.75"/><circle cx="587.0" cy="471.0" r="0.7" fill="#f7f9f2" opacity="0.33"/><circle cx="84.4" cy="410.4" r="1.6" fill="#f7f9f2" opacity="0.35"/><circle cx="857.8" cy="432.9" r="2.6" fill="#f7f9f2" opacity="0.52"/><circle cx="754.8" cy="242.2" r="2.0" fill="#f7f9f2" opacity="0.79"/><circle cx="421.6" cy="412.5" r="2.2" fill="#f7f9f2" opacity="0.57"/><circle cx="95.9" cy="177.5" r="0.7" fill="#f7f9f2" opacity="0.76"/><circle cx="483.3" cy="342.1" r="0.8" fill="#f7f9f2" opacity="0.64"/><circle cx="891.4" cy="172.2" r="2.6" fill="#f7f9f2" opacity="0.55"/><circle cx="792.2" cy="198.8" r="2.1" fill="#f7f9f2" opacity="0.40"/><circle cx="266.4" cy="31.7" r="2.6" fill="#f7f9f2" opacity="0.43"/><circle cx="484.5" cy="9.7" r="1.9" fill="#f7f9f2" opacity="0.46"/><circle cx="134.4" cy="327.2" r="0.7" fill="#f7f9f2" opacity="0.51"/><circle cx="350.6" cy="5.5" r="1.4" fill="#f7f9f2" opacity="0.43"/><circle cx="829.6" cy="112.9" r="1.5" fill="#f7f9f2" opacity="0.55"/><circle cx="144.1" cy="446.0" r="1.2" fill="#f7f9f2" opacity="0.75"/><circle cx="723.7" cy="55.7" r="1.9" fill="#f7f9f2" opacity="0.75"/><circle cx="50.7" cy="159.9" r="2.1" fill="#f7f9f2" opacity="0.49"/><circle cx="3.8" cy="451.0" r="1.4" fill="#f7f9f2" opacity="0.77"/><circle cx="847.6" cy="17.4" r="1.8" fill="#f7f9f2" opacity="0.65"/><circle cx="403.9" cy="345.7" r="0.9" fill="#f7f9f2" opacity="0.33"/><circle cx="13.9" cy="334.0" r="1.6" fill="#f7f9f2" opacity="0.67"/><circle cx="888.6" cy="158.8" r="0.9" fill="#f7f9f2" opacity="0.77"/><circle cx="212.2" cy="336.8" r="1.9" fill="#f7f9f2" opacity="0.36"/><circle cx="234.1" cy="146.7" r="1.6" fill="#f7f9f2" opacity="0.48"/><circle cx="41.5" cy="172.3" r="0.7" fill="#f7f9f2" opacity="0.66"/><circle cx="122.3" cy="452.1" r="2.2" fill="#f7f9f2" opacity="0.67"/><circle cx="808.0" cy="193.8" r="1.6" fill="#f7f9f2" opacity="0.41"/><circle cx="540.0" cy="346.7" r="1.3" fill="#f7f9f2" opacity="0.62"/><circle cx="128.5" cy="397.8" r="2.3" fill="#f7f9f2" opacity="0.73"/><circle cx="250.7" cy="14.7" r="2.5" fill="#f7f9f2" opacity="0.43"/><circle cx="638.9" cy="10.0" r="2.7" fill="#f7f9f2" opacity="0.50"/><circle cx="515.6" cy="94.2" r="2.5" fill="#f7f9f2" opacity="0.49"/>
+        
+        <g transform="translate(456 544.64)">
+          <path d="M -200 0 L -200 -160 Q 0 -300 200 -160 L 200 0 Z" fill="#f7f9f2" opacity=".22" stroke="#14261e" stroke-width="5"/>
+          <line x1="0" y1="-230" x2="0" y2="0" stroke="#14261e" stroke-width="4"/>
+          <line x1="-100" y1="-204" x2="-100" y2="0" stroke="#14261e" stroke-width="3"/>
+          <line x1="100" y1="-204" x2="100" y2="0" stroke="#14261e" stroke-width="3"/>
+          <line x1="-200" y1="-100" x2="200" y2="-100" stroke="#14261e" stroke-width="3"/>
+          <path d="M -140 0 Q -120 -110 -70 -160 Q -40 -70 -50 0 Z" fill="#b8f2a6" opacity=".85" stroke="#14261e" stroke-width="3"/>
+          <path d="M 40 0 Q 20 -130 90 -180 Q 150 -100 130 0 Z" fill="#f5b873" opacity=".85" stroke="#14261e" stroke-width="3"/>
+          <circle cx="-10" cy="-120" r="24" fill="#f7f9f2" stroke="#14261e" stroke-width="3"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#f7f9f2" stroke="#14261e" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#14261e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 3: Spore Mail. Next chapter ready in</text><text x="46" y="96" fill="#14261e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#14261e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#14261e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Glasshouse Alchemy · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#14261e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

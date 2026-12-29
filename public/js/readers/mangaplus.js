@@ -115,7 +115,7 @@ export async function notesList(ctx) {
   m.root.addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { m.close(); ctx.jump(+b.dataset.p); } });
   const txt = () => `${it.title}${it.series ? " (" + it.series + ")" : ""}\n\n` + Object.entries(notes).sort((a, b) => a[0] - b[0]).map(([p, n]) => `Page ${+p + 1}\n${n.text}`).join("\n\n") + "\n";
   $("#nl-copy", m.root)?.addEventListener("click", () => navigator.clipboard.writeText(txt()).then(() => toast("Notes copied."), () => toast("Couldn't copy.")));
-  $("#nl-save", m.root)?.addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt()], { type: "text/plain" })); a.download = `${(it.title || "notes").replace(/[^\w\s-]/g, "").trim().slice(0, 50)} notes.txt`; a.click(); toast("Notes saved."); });
+  $("#nl-save", m.root)?.addEventListener("click", () => { const url = URL.createObjectURL(new Blob([txt()], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = `${(it.title || "notes").replace(/[^\w\s-]/g, "").trim().slice(0, 50)} notes.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500); toast("Notes saved."); });
 }
 
 // ---------- reading pace ----------

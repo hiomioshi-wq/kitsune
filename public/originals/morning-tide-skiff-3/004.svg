@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Morning Tide Skiff · Ch. 3 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3854603"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3854603-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3854603)">
+        <rect width="912" height="620" fill="url(#cp5-3854603-g)"/>
+        <circle cx="88.3" cy="114.4" r="1.4" fill="#b8f2b2" opacity="0.28"/><circle cx="201.2" cy="69.8" r="2.8" fill="#b8f2b2" opacity="0.58"/><circle cx="353.1" cy="289.1" r="0.7" fill="#b8f2b2" opacity="0.68"/><circle cx="794.9" cy="382.4" r="2.2" fill="#b8f2b2" opacity="0.56"/><circle cx="359.2" cy="192.7" r="2.8" fill="#b8f2b2" opacity="0.41"/><circle cx="445.5" cy="107.2" r="1.4" fill="#b8f2b2" opacity="0.57"/><circle cx="566.0" cy="244.3" r="2.0" fill="#b8f2b2" opacity="0.74"/><circle cx="344.7" cy="236.5" r="1.9" fill="#b8f2b2" opacity="0.77"/><circle cx="288.2" cy="219.4" r="2.6" fill="#b8f2b2" opacity="0.73"/><circle cx="259.1" cy="111.5" r="2.1" fill="#b8f2b2" opacity="0.60"/><circle cx="284.3" cy="12.4" r="0.8" fill="#b8f2b2" opacity="0.47"/><circle cx="348.6" cy="213.3" r="1.8" fill="#b8f2b2" opacity="0.52"/><circle cx="613.2" cy="223.4" r="1.4" fill="#b8f2b2" opacity="0.50"/><circle cx="78.3" cy="343.3" r="2.7" fill="#b8f2b2" opacity="0.41"/><circle cx="144.9" cy="150.0" r="1.3" fill="#b8f2b2" opacity="0.65"/><circle cx="607.2" cy="46.3" r="1.3" fill="#b8f2b2" opacity="0.33"/><circle cx="459.1" cy="36.0" r="1.7" fill="#b8f2b2" opacity="0.64"/><circle cx="621.6" cy="65.5" r="1.8" fill="#b8f2b2" opacity="0.62"/><circle cx="454.0" cy="323.2" r="0.7" fill="#b8f2b2" opacity="0.68"/><circle cx="206.0" cy="398.0" r="1.0" fill="#b8f2b2" opacity="0.53"/><circle cx="814.9" cy="323.1" r="0.8" fill="#b8f2b2" opacity="0.45"/><circle cx="894.6" cy="188.0" r="1.2" fill="#b8f2b2" opacity="0.59"/><circle cx="104.6" cy="340.0" r="0.7" fill="#b8f2b2" opacity="0.31"/><circle cx="80.3" cy="265.9" r="0.7" fill="#b8f2b2" opacity="0.74"/><circle cx="714.6" cy="393.7" r="1.8" fill="#b8f2b2" opacity="0.37"/><circle cx="755.6" cy="270.6" r="0.9" fill="#b8f2b2" opacity="0.63"/><circle cx="53.2" cy="377.4" r="1.6" fill="#b8f2b2" opacity="0.70"/><circle cx="108.3" cy="30.1" r="0.8" fill="#b8f2b2" opacity="0.48"/><circle cx="714.5" cy="39.5" r="1.4" fill="#b8f2b2" opacity="0.41"/><circle cx="744.1" cy="361.3" r="1.1" fill="#b8f2b2" opacity="0.41"/><circle cx="412.8" cy="401.5" r="1.0" fill="#b8f2b2" opacity="0.69"/><circle cx="764.0" cy="67.8" r="2.3" fill="#b8f2b2" opacity="0.27"/><circle cx="897.7" cy="163.4" r="1.4" fill="#b8f2b2" opacity="0.69"/><circle cx="85.7" cy="14.2" r="1.1" fill="#b8f2b2" opacity="0.63"/><circle cx="282.1" cy="395.0" r="0.8" fill="#b8f2b2" opacity="0.61"/><circle cx="210.2" cy="174.2" r="1.2" fill="#b8f2b2" opacity="0.57"/><circle cx="703.5" cy="186.2" r="0.7" fill="#b8f2b2" opacity="0.40"/><circle cx="169.6" cy="128.4" r="2.2" fill="#b8f2b2" opacity="0.31"/>
+        <rect x="0" y="396.8" width="912" height="223.2" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 396.8)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A gentle breeze swept across the quiet valley.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3854604"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3854604-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3854604)">
+        <rect width="912" height="736" fill="url(#cp5-3854604-g)"/>
+        <ellipse cx="88.6" cy="275.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.44" transform="rotate(23 88.6 275.7)"/><ellipse cx="809.1" cy="677.8" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.63" transform="rotate(148 809.1 677.8)"/><ellipse cx="817.1" cy="570.3" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.61" transform="rotate(178 817.1 570.3)"/><ellipse cx="773.8" cy="662.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.41" transform="rotate(338 773.8 662.9)"/><ellipse cx="498.9" cy="363.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.48" transform="rotate(103 498.9 363.1)"/><ellipse cx="163.7" cy="610.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.69" transform="rotate(6 163.7 610.1)"/><ellipse cx="673.0" cy="35.3" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.70" transform="rotate(78 673.0 35.3)"/><ellipse cx="171.3" cy="150.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.44" transform="rotate(58 171.3 150.2)"/><ellipse cx="254.8" cy="110.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.76" transform="rotate(116 254.8 110.9)"/><ellipse cx="128.3" cy="72.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.76" transform="rotate(207 128.3 72.7)"/><ellipse cx="40.4" cy="677.4" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.83" transform="rotate(228 40.4 677.4)"/><ellipse cx="899.4" cy="388.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.50" transform="rotate(336 899.4 388.9)"/><ellipse cx="884.9" cy="668.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.54" transform="rotate(192 884.9 668.7)"/><ellipse cx="124.3" cy="466.3" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.72" transform="rotate(273 124.3 466.3)"/><ellipse cx="113.1" cy="689.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.57" transform="rotate(227 113.1 689.5)"/><ellipse cx="285.3" cy="495.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.53" transform="rotate(120 285.3 495.7)"/>
+        <rect x="0" y="471.04" width="912" height="264.96" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 471.04)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="52" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">AOI</text>
+    <text x="46" y="86" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">That view alone was worth the whole climb.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Morning Tide Skiff · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

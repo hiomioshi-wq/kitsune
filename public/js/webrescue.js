@@ -18,10 +18,10 @@ const norm = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^w
 // ---------- is this page worth rescuing? ----------
 export function needsRescue(r) {
   if (!r || r.adapted || r.file) return false;
-  if (r.status && [401, 403, 406, 429, 451, 503].includes(r.status)) return true;
+  if (r.status && [401, 403, 404, 406, 410, 429, 451, 500, 502, 503].includes(r.status)) return true;
   if (r.kind !== "html" || !r.html) return false;
   const html = r.html;
-  if (/cf-browser-verification|challenge-platform|captcha|access denied|are you a robot|enable javascript and cookies|request blocked/i.test(html.slice(0, 60000)) && textLen(html) < 3000) return true;
+  if (/cf-browser-verification|challenge-platform|__cf_chl|captcha|access denied|are you a robot|enable javascript and cookies|request blocked|attention required|just a moment\.\.\./i.test(html.slice(0, 60000)) && textLen(html) < 3500) return true;
   const scripts = (html.match(/<script\b/gi) || []).length;
   return scripts >= 3 && textLen(html) < 500;
 }
@@ -129,9 +129,208 @@ export async function medium(u) {
   return { html: page(it.title, `<h1>${esc(it.title)}</h1><div class="meta">${esc([it.author, feed.title, when(it.date)].filter(Boolean).join(" · "))}</div>${F.clean(it.html || "", u.href)}`, "Shown from Medium's official RSS feed, which carries the full story."), url: u.href };
 }
 
+// ---------- Reddit via public .json ----------
+async function viaReddit(u) {
+  const h = u.hostname.replace(/^(www|old|new|np|m)\./i, "");
+  if (h !== "reddit.com") return null;
+  const path = u.pathname.replace(/\/+$/, "");
+  if (!/\/comments\//.test(path)) return null;
+  const data = await json(`https://www.reddit.com${path}.json?raw_json=1&limit=40`);
+  const post = data?.[0]?.data?.children?.[0]?.data;
+  if (!post?.title) return null;
+  const comments = (data?.[1]?.data?.children || []).filter((c) => c.kind === "t1" && c.data?.body).slice(0, 30);
+  const renderComment = (c, depth = 0) => {
+    const d = c.data;
+    if (!d?.body) return "";
+    const kids = depth < 2 && d.replies?.data?.children ? d.replies.data.children.filter((x) => x.kind === "t1").slice(0, 4).map((x) => renderComment(x, depth + 1)).join("") : "";
+    return `<div style="margin-left:${depth * 16}px;border-left:2px solid #8884;padding-left:12px;margin-top:12px"><div class="meta"><b>${esc(d.author || "[deleted]")}</b> · ▲ ${d.score || 0}</div><p style="white-space:pre-wrap;margin:.3em 0">${esc(d.body)}</p>${kids}</div>`;
+  };
+  const bodyHtml = post.selftext ? `<p style="white-space:pre-wrap">${esc(post.selftext)}</p>` : "";
+  const imgHtml = /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(post.url || "") ? `<p><img src="${esc(post.url)}" alt="${esc(post.title)}"></p>` : (post.url && !post.is_self ? `<p><a href="${esc(post.url)}">${esc(post.url)}</a></p>` : "");
+  return page(post.title, `<h1>${esc(post.title)}</h1><div class="meta">r/${esc(post.subreddit)} · by ${esc(post.author)} · ▲ ${post.score || 0} · ${post.num_comments || 0} comments</div>${imgHtml}${bodyHtml}<hr>${comments.map((c) => renderComment(c, 0)).join("")}`, "Shown from Reddit's public JSON feed.");
+}
+
+// ---------- Hacker News via Algolia API ----------
+async function viaHackerNews(u) {
+  if (!/(^|\.)news\.ycombinator\.com$/i.test(u.hostname)) return null;
+  const id = u.searchParams.get("id");
+  if (!id || !/^\d+$/.test(id)) return null;
+  const d = await json(`https://hn.algolia.com/api/v1/items/${id}`);
+  if (!d?.title && !d?.text) return null;
+  const renderKids = (kids = [], depth = 0) => kids.slice(0, depth === 0 ? 25 : 5).map((k) => {
+    if (!k?.text) return "";
+    return `<div style="margin-left:${depth * 16}px;border-left:2px solid #8884;padding-left:12px;margin-top:12px"><div class="meta"><b>${esc(k.author || "anon")}</b></div><div>${k.text.replace(/<script[\s\S]*?<\/script>/gi, "")}</div>${depth < 2 ? renderKids(k.children, depth + 1) : ""}</div>`;
+  }).join("");
+  return page(d.title || `HN #${id}`, `<h1>${esc(d.title || `Item ${id}`)}</h1><div class="meta">by ${esc(d.author || "")} · ${d.points || 0} points</div>${d.url ? `<p><a href="${esc(d.url)}">${esc(d.url)}</a></p>` : ""}${d.text ? `<div>${d.text.replace(/<script[\s\S]*?<\/script>/gi, "")}</div>` : ""}<hr>${renderKids(d.children, 0)}`, "Shown from Hacker News Algolia API.");
+}
+
+// ---------- GitHub Repo + README / Issue / PR ----------
+async function viaGitHub(u, o) {
+  if (!/(^|\.)github\.com$/i.test(u.hostname)) return null;
+  const p = u.pathname.split("/").filter(Boolean);
+  if (p.length < 2) return null;
+  const [owner, repo, kind, num] = p;
+  if ((kind === "issues" || kind === "pull") && /^\d+$/.test(num || "")) {
+    const it = await json(`https://api.github.com/repos/${owner}/${repo}/issues/${num}`);
+    if (!it?.title) return null;
+    const comments = await json(`https://api.github.com/repos/${owner}/${repo}/issues/${num}/comments?per_page=20`).catch(() => []);
+    const body = o.markdown ? o.markdown(String(it.body || "").slice(0, 60000)) : `<pre>${esc(it.body || "")}</pre>`;
+    const cHtml = (Array.isArray(comments) ? comments : []).map((c) => `<div style="border-left:2px solid #8884;padding-left:12px;margin-top:14px"><div class="meta"><b>${esc(c.user?.login || "")}</b> · ${esc(when(c.created_at))}</div>${o.markdown ? o.markdown(String(c.body || "").slice(0, 20000)) : `<pre>${esc(c.body || "")}</pre>`}</div>`).join("");
+    return page(`${it.title} · ${owner}/${repo}`, `<h1>${esc(it.title)}</h1><div class="meta">${esc(owner)}/${esc(repo)} #${num} · ${esc(it.state)} · by ${esc(it.user?.login || "")}</div>${body}<hr>${cHtml}`, "Shown from GitHub's public REST API.");
+  }
+  if (p.length === 2) {
+    const r = await json(`https://api.github.com/repos/${owner}/${repo}`);
+    if (!r?.full_name) return null;
+    let rd = "";
+    try {
+      const rm = await json(`https://api.github.com/repos/${owner}/${repo}/readme`);
+      if (rm?.content) rd = atob(rm.content.replace(/\s+/g, ""));
+    } catch {}
+    return page(r.full_name, `<h1>${esc(r.full_name)}</h1><div class="meta">${esc(r.description || "")} · ★ ${(r.stargazers_count || 0).toLocaleString()} · ${esc(r.language || "")}</div><hr>${rd && o.markdown ? o.markdown(rd.slice(0, 120000)) : `<pre>${esc(rd.slice(0, 40000))}</pre>`}`, "Shown from GitHub's public REST API.", u.href + "/");
+  }
+  return null;
+}
+
+// ---------- Stack Overflow / Stack Exchange ----------
+async function viaStackExchange(u) {
+  const siteMap = { "stackoverflow.com": "stackoverflow", "superuser.com": "superuser", "serverfault.com": "serverfault", "askubuntu.com": "askubuntu" };
+  const h = u.hostname.replace(/^www\./i, "");
+  const site = siteMap[h];
+  if (!site) return null;
+  const qid = u.pathname.match(/^\/questions\/(\d+)/)?.[1];
+  if (!qid) return null;
+  const qd = await json(`https://api.stackexchange.com/2.3/questions/${qid}?site=${site}&filter=withbody`);
+  const q = qd?.items?.[0];
+  if (!q?.title) return null;
+  const ad = await json(`https://api.stackexchange.com/2.3/questions/${qid}/answers?order=desc&sort=votes&site=${site}&filter=withbody&pagesize=10`).catch(() => ({ items: [] }));
+  const ansHtml = (ad?.items || []).map((a) => `<div style="margin-top:18px;padding-top:14px;border-top:1px solid #8884"><div class="meta">${a.is_accepted ? "✓ Accepted · " : ""}Score ${a.score || 0} · by ${esc(a.owner?.display_name || "")}</div>${(a.body || "").replace(/<script[\s\S]*?<\/script>/gi, "")}</div>`).join("");
+  return page(q.title, `<h1>${q.title}</h1><div class="meta">Score ${q.score || 0} · Tags: ${(q.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>${(q.body || "").replace(/<script[\s\S]*?<\/script>/gi, "")}${ansHtml}`, `Shown from Stack Exchange API (${site}).`);
+}
+
+// ---------- arXiv paper rescue ----------
+async function viaArxiv(u) {
+  if (!/(^|\.)arxiv\.org$/i.test(u.hostname)) return null;
+  const id = u.pathname.match(/^\/(?:abs|pdf|html)\/([\w.\-\/]+?)(?:\.pdf)?$/i)?.[1];
+  if (!id) return null;
+  const r = await get(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(id)}`);
+  const xml = r?.text || r?.html || "";
+  const entry = xml.split("<entry>")[1];
+  if (!entry) return null;
+  const title = (entry.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || id).replace(/\s+/g, " ").trim();
+  const summary = (entry.match(/<summary>([\s\S]*?)<\/summary>/i)?.[1] || "").replace(/\s+/g, " ").trim();
+  const published = (entry.match(/<published>([\s\S]*?)<\/published>/i)?.[1] || "").slice(0, 10);
+  const authors = [...entry.matchAll(/<name>([\s\S]*?)<\/name>/gi)].map((m) => m[1].trim()).join(", ");
+  return page(title, `<h1>${esc(title)}</h1><div class="meta">${esc(authors)}${published ? ` · ${esc(published)}` : ""} · arXiv:${esc(id)}</div><p>${esc(summary)}</p><p><a href="https://arxiv.org/pdf/${esc(id)}.pdf"><b>Open PDF →</b></a> · <a href="https://arxiv.org/html/${esc(id)}">HTML version →</a></p>`, "Shown from the arXiv API.");
+}
+
+// ---------- Bluesky public ATProto post rescue ----------
+async function viaBluesky(u) {
+  if (!/(^|\.)bsky\.app$/i.test(u.hostname)) return null;
+  const m = u.pathname.match(/^\/profile\/([^/]+)\/post\/([^/?#]+)/);
+  if (!m) return null;
+  const [, handle, rkey] = m;
+  const res = await json(`https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=${encodeURIComponent(`at://${handle}/app.bsky.feed.post/${rkey}`)}&depth=6`);
+  const post = res?.thread?.post;
+  if (!post?.record?.text) return null;
+  const imgs = (post.embed?.images || []).map((im) => `<p><img src="${esc(im.fullsize || im.thumb)}" alt="${esc(im.alt || "")}"></p>`).join("");
+  const replies = (res.thread?.replies || []).slice(0, 20).map((rp) => rp?.post?.record?.text ? `<div style="border-left:2px solid #8884;padding-left:12px;margin-top:12px"><div class="meta"><b>@${esc(rp.post.author?.handle || "")}</b></div><p style="white-space:pre-wrap;margin:.3em 0">${esc(rp.post.record.text)}</p></div>` : "").join("");
+  return page(`@${post.author?.handle || handle} on Bluesky`, `<h1>${esc(post.author?.displayName || handle)}</h1><div class="meta">@${esc(post.author?.handle || handle)} · ${esc(when(post.record.createdAt))} · ${post.likeCount || 0} likes · ${post.repostCount || 0} reposts</div><p style="white-space:pre-wrap;font-size:1.15em">${esc(post.record.text)}</p>${imgs}<hr>${replies}`, "Shown from Bluesky's public ATProto API.");
+}
+
+// ---------- Wikipedia REST summary rescue ----------
+async function viaWikipediaRest(u) {
+  const m = u.hostname.match(/^([a-z-]{2,6})\.wikipedia\.org$/i);
+  if (!m) return null;
+  const title = u.pathname.match(/^\/wiki\/(.+)$/)?.[1];
+  if (!title) return null;
+  let decTitle = title; try { decTitle = decodeURIComponent(title); } catch {}
+  const sum = await json(`https://${m[1]}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(decTitle)}`);
+  if (!sum?.extract) return null;
+  return page(sum.title || title, `<h1>${esc(sum.title || title)}</h1>${sum.description ? `<div class="meta">${esc(sum.description)}</div>` : ""}${sum.thumbnail?.source ? `<p><img src="${esc(sum.thumbnail.source)}" alt="${esc(sum.title || "")}"></p>` : ""}<p>${esc(sum.extract)}</p>`, "Shown from Wikipedia's REST API.");
+}
+
+// ---------- npm package page rescue ----------
+async function viaNpm(u) {
+  if (!/(^|\.)npmjs\.com$/i.test(u.hostname)) return null;
+  const name = u.pathname.match(/^\/package\/((?:@[^/]+\/)?[^/?#]+)/i)?.[1];
+  if (!name) return null;
+  let decName = name; try { decName = decodeURIComponent(name); } catch {}
+  const d = await json(`https://registry.npmjs.org/${encodeURIComponent(decName).replace("%40", "@")}`);
+  if (!d?.name) return null;
+  const latest = d["dist-tags"]?.latest || "";
+  const v = d.versions?.[latest] || {};
+  const repo = typeof d.repository?.url === "string" ? d.repository.url.replace(/^git\+|\.git$/g, "") : "";
+  return page(d.name, `<h1>${esc(d.name)} <span class="tag">v${esc(latest)}</span></h1><div class="meta">${esc(d.license || "")}${d.homepage ? ` · <a href="${esc(d.homepage)}">Homepage</a>` : ""}${repo && /^https?:/i.test(repo) ? ` · <a href="${esc(repo)}">Repository</a>` : ""}</div><p>${esc(d.description || "")}</p><pre>npm install ${esc(d.name)}</pre>${v.dependencies ? `<h3>Dependencies (${Object.keys(v.dependencies).length})</h3><p>${Object.keys(v.dependencies).slice(0, 20).map((k) => `<span class="tag">${esc(k)}</span>`).join("")}</p>` : ""}`, "Shown from the npm registry API.");
+}
+
+// ---------- PyPI package page rescue ----------
+async function viaPyPI(u) {
+  if (!/(^|\.)pypi\.org$/i.test(u.hostname)) return null;
+  const name = u.pathname.match(/^\/project\/([^/?#]+)/i)?.[1];
+  if (!name) return null;
+  const d = await json(`https://pypi.org/pypi/${encodeURIComponent(name)}/json`);
+  const info = d?.info;
+  if (!info?.name) return null;
+  return page(info.name, `<h1>${esc(info.name)} <span class="tag">v${esc(info.version || "")}</span></h1><div class="meta">${esc(info.author || "")}${info.license ? ` · ${esc(info.license)}` : ""}${info.home_page ? ` · <a href="${esc(info.home_page)}">Homepage</a>` : ""}</div><p>${esc(info.summary || "")}</p><pre>pip install ${esc(info.name)}</pre>`, "Shown from the PyPI JSON API.");
+}
+
+// ---------- crates.io package page rescue ----------
+async function viaCrates(u) {
+  if (!/(^|\.)crates\.io$/i.test(u.hostname)) return null;
+  const name = u.pathname.match(/^\/crates\/([^/?#]+)/i)?.[1];
+  if (!name) return null;
+  const d = await json(`https://crates.io/api/v1/crates/${encodeURIComponent(name)}`);
+  const c = d?.crate;
+  if (!c?.name) return null;
+  return page(c.name, `<h1>${esc(c.name)} <span class="tag">v${esc(c.max_stable_version || c.max_version || "")}</span></h1><div class="meta">${(c.downloads || 0).toLocaleString()} downloads${c.homepage ? ` · <a href="${esc(c.homepage)}">Homepage</a>` : ""}${c.repository ? ` · <a href="${esc(c.repository)}">Repository</a>` : ""}</div><p>${esc(c.description || "")}</p><pre>cargo add ${esc(c.name)}</pre>`, "Shown from the crates.io API.");
+}
+
+// ---------- Mastodon public status rescue ----------
+async function viaMastodon(u) {
+  const m = u.pathname.match(/^\/@[^/]+\/(\d{6,25})\/?$/);
+  if (!m) return null;
+  const s = await json(`${u.origin}/api/v1/statuses/${m[1]}`);
+  if (!s?.content && !s?.media_attachments?.length) return null;
+  const body = String(s.content || "").replace(/<script[\s\S]*?<\/script>/gi, "");
+  const media = (s.media_attachments || []).filter((x) => x.type === "image" && x.url).map((x) => `<p><img src="${esc(x.preview_url || x.url)}" alt="${esc(x.description || "")}"></p>`).join("");
+  return page(`@${s.account?.acct || ""} on ${u.hostname}`, `<h1>${esc(s.account?.display_name || s.account?.username || "")}</h1><div class="meta">@${esc(s.account?.acct || "")} · ${esc(when(s.created_at))} · ${s.favourites_count || 0} favs · ${s.reblogs_count || 0} boosts</div><div>${body}</div>${media}`, `Shown from ${u.hostname}'s Mastodon API.`);
+}
+
+// ---------- Wayback Machine fallback ----------
+async function viaWayback(u) {
+  if (/web\.archive\.org/i.test(u.hostname)) return null;
+  const j = await json(`https://archive.org/wayback/available?url=${encodeURIComponent(u.href)}`);
+  const snap = j?.archived_snapshots?.closest;
+  if (!snap?.available || !snap.url) return null;
+  const snapUrl = snap.url.replace(/^http:/i, "https:");
+  const date = snap.timestamp ? `${snap.timestamp.slice(0, 4)}-${snap.timestamp.slice(4, 6)}-${snap.timestamp.slice(6, 8)}` : "";
+  return page(`Archived copy — ${u.hostname}`, `<h1>This page has an archived copy</h1><p>The live page couldn't be loaded, but the Internet Archive saved a snapshot${date ? ` on <b>${esc(date)}</b>` : ""}.</p><p><a href="${esc(snapUrl)}"><b>Open archived snapshot →</b></a></p><p class="meta">Original URL: ${esc(u.href)}</p>`, "Located via the Internet Archive Wayback Machine.");
+}
+
 export async function rescue(url, r, opts = {}) {
   let u; try { u = new URL(r?.url || url); } catch { return null; }
-  const tries = [() => viaOembed(u, r), () => viaMediaWiki(u), () => viaPeerTube(u), () => viaLemmy(u), () => viaShopify(u), () => viaForge(u, opts), () => viaWordPress(u), () => viaFeed(u, r)];
+  const tries = [
+    () => viaReddit(u),
+    () => viaHackerNews(u),
+    () => viaGitHub(u, opts),
+    () => viaStackExchange(u),
+    () => viaArxiv(u),
+    () => viaBluesky(u),
+    () => viaNpm(u),
+    () => viaPyPI(u),
+    () => viaCrates(u),
+    () => viaMastodon(u),
+    () => viaWikipediaRest(u),
+    () => viaOembed(u, r),
+    () => viaMediaWiki(u),
+    () => viaPeerTube(u),
+    () => viaLemmy(u),
+    () => viaShopify(u),
+    () => viaForge(u, opts),
+    () => viaWordPress(u),
+    () => viaFeed(u, r),
+    () => viaWayback(u),
+  ];
   for (const t of tries) { try { const html = await t(); if (html) return { html, url: u.href, status: 200, kind: "html", adapted: true, rescued: true }; } catch {} }
   return null;
 }

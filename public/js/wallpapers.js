@@ -500,6 +500,13 @@ export function applyWallpaper(settings) {
   if (choice.startsWith("custom:")) image = `url("${choice.slice(7)}")`;
   else if (choice.startsWith("saved:")) { const w = (settings.savedWallpapers || []).find((x) => x.id === choice.slice(6)); if (w) image = `url("${w.data}")`; }
   else if (choice) { const preset = WALLPAPER_PRESETS.find(([id]) => id === choice); if (preset) image = preset[2]; }
+  // Cache active preset CSS for instant flash-free startup without duplicating all presets in index.html.
+  try {
+    const p = JSON.parse(localStorage.getItem("kitsune.profile") || '"main"');
+    const k = (p === "main" ? "kitsune." : `kitsune.${p}.`) + "wallpaperCss";
+    if (choice && !choice.startsWith("custom:") && !choice.startsWith("saved:") && image) localStorage.setItem(k, image);
+    else localStorage.removeItem(k);
+  } catch {}
   const root = document.documentElement;
   const zoom = Math.min(180, Math.max(50, Number(settings.wallpaperZoom) || 100));
   root.style.setProperty("--user-wallpaper", image || "none");

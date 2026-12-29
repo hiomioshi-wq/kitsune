@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Quartz Cave · 01 / First Step · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#333d66"/>
+    <circle cx="71" cy="361" r="1.4" fill="#c7e6ff" opacity="0.28"/><circle cx="150" cy="414" r="2.4" fill="#c7e6ff" opacity="0.44"/><circle cx="229" cy="27" r="3.4" fill="#c7e6ff" opacity="0.60"/><circle cx="308" cy="80" r="1.4" fill="#c7e6ff" opacity="0.76"/><circle cx="387" cy="133" r="2.4" fill="#c7e6ff" opacity="0.28"/><circle cx="466" cy="186" r="3.4" fill="#c7e6ff" opacity="0.44"/><circle cx="545" cy="239" r="1.4" fill="#c7e6ff" opacity="0.60"/><circle cx="624" cy="292" r="2.4" fill="#c7e6ff" opacity="0.76"/><circle cx="703" cy="345" r="3.4" fill="#c7e6ff" opacity="0.28"/><circle cx="782" cy="398" r="1.4" fill="#c7e6ff" opacity="0.44"/><circle cx="861" cy="451" r="2.4" fill="#c7e6ff" opacity="0.60"/><circle cx="80" cy="64" r="3.4" fill="#c7e6ff" opacity="0.76"/><circle cx="159" cy="117" r="1.4" fill="#c7e6ff" opacity="0.28"/><circle cx="238" cy="170" r="2.4" fill="#c7e6ff" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="300.2" r="60" fill="#e694b8" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 266.2L448.32 212.2L472.32 248.2M522.3199999999999 266.2L504.32 212.2L480.32 248.2" fill="#e694b8" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="292.2" r="6" fill="#191a28"/><circle cx="494.32" cy="292.2" r="6" fill="#191a28"/>
+        <path d="M464.32 316.2Q476.32 328.2 488.32 316.2" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Someone had tucked a pressed leaf inside</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">marking the exact page where they paused.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#1b2036"/>
+    <circle cx="114" cy="270" r="1.4" fill="#c7e6ff" opacity="0.28"/><circle cx="193" cy="323" r="2.4" fill="#c7e6ff" opacity="0.44"/><circle cx="272" cy="376" r="3.4" fill="#c7e6ff" opacity="0.60"/><circle cx="351" cy="429" r="1.4" fill="#c7e6ff" opacity="0.76"/><circle cx="430" cy="482" r="2.4" fill="#c7e6ff" opacity="0.28"/><circle cx="509" cy="535" r="3.4" fill="#c7e6ff" opacity="0.44"/><circle cx="588" cy="588" r="1.4" fill="#c7e6ff" opacity="0.60"/><circle cx="667" cy="73" r="2.4" fill="#c7e6ff" opacity="0.76"/><circle cx="746" cy="126" r="3.4" fill="#c7e6ff" opacity="0.28"/><circle cx="825" cy="179" r="1.4" fill="#c7e6ff" opacity="0.44"/><circle cx="44" cy="232" r="2.4" fill="#c7e6ff" opacity="0.60"/><circle cx="123" cy="285" r="3.4" fill="#c7e6ff" opacity="0.76"/><circle cx="202" cy="338" r="1.4" fill="#c7e6ff" opacity="0.28"/><circle cx="281" cy="391" r="2.4" fill="#c7e6ff" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <polygon points="476.32,285.48 502.32,353.48 574.3199999999999,357.48 518.3199999999999,401.48 536.3199999999999,471.48 476.32,431.48 416.32,471.48 434.32,401.48 378.32,357.48 450.32,353.48" fill="#c7e6ff" stroke="#191a28" stroke-width="5"/>
+        <circle cx="476.32" cy="383.48" r="20" fill="#e694b8" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Beyond the archway, lanterns swayed slowly</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">counting the wind along the quiet street.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

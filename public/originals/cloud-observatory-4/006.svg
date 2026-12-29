@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cloud Observatory · Ch. 4 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f4f7fb"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-138664"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-138664-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#102136"/>
+          <stop offset="1" stop-color="#24476e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-138664)">
+        <rect width="912" height="620" fill="url(#cp-138664-g)"/>
+        <ellipse cx="889.8" cy="387.8" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.63" transform="rotate(75 889.8 387.8)"/><ellipse cx="238.3" cy="124.9" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.43" transform="rotate(239 238.3 124.9)"/><ellipse cx="896.5" cy="384.2" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.64" transform="rotate(76 896.5 384.2)"/><ellipse cx="91.7" cy="448.8" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.46" transform="rotate(251 91.7 448.8)"/><ellipse cx="623.3" cy="29.6" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.49" transform="rotate(96 623.3 29.6)"/><ellipse cx="374.3" cy="396.5" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.74" transform="rotate(197 374.3 396.5)"/><ellipse cx="775.2" cy="345.9" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.55" transform="rotate(22 775.2 345.9)"/><ellipse cx="833.4" cy="69.6" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.81" transform="rotate(299 833.4 69.6)"/><ellipse cx="113.3" cy="111.5" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.71" transform="rotate(164 113.3 111.5)"/><ellipse cx="533.9" cy="109.1" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.51" transform="rotate(73 533.9 109.1)"/><ellipse cx="728.8" cy="313.2" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.79" transform="rotate(300 728.8 313.2)"/><ellipse cx="653.3" cy="354.8" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.75" transform="rotate(83 653.3 354.8)"/><ellipse cx="606.0" cy="422.6" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.44" transform="rotate(12 606.0 422.6)"/><ellipse cx="37.6" cy="248.6" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.71" transform="rotate(310 37.6 248.6)"/><ellipse cx="835.1" cy="136.7" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.70" transform="rotate(299 835.1 136.7)"/><ellipse cx="845.9" cy="361.5" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.71" transform="rotate(155 845.9 361.5)"/><ellipse cx="113.3" cy="381.5" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.69" transform="rotate(356 113.3 381.5)"/><ellipse cx="572.5" cy="84.4" rx="9" ry="4.5" fill="#9ce5ff" opacity="0.59" transform="rotate(92 572.5 84.4)"/>
+        
+        <circle cx="693.12" cy="136.4" r="54" fill="#f4f7fb" opacity=".9"/>
+        <circle cx="665.76" cy="117.8" r="12" fill="#24476e" opacity=".25"/>
+        <g transform="translate(456 446.4)">
+          <path d="M -130 0 L -110 -140 A 110 110 0 0 1 110 -140 L 130 0 Z" fill="#f4f7fb" stroke="#0e1928" stroke-width="5"/>
+          <path d="M -28 -248 L 36 -236 L 68 -134 L -12 -140 Z" fill="#0e1928"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#0e1928" stroke-width="22" stroke-linecap="round"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#9ce5ff" stroke-width="6" stroke-linecap="round"/>
+          <rect x="-32" y="-82" width="64" height="82" rx="32" fill="#9ce5ff" opacity=".85" stroke="#0e1928" stroke-width="4"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#f4f7fb" stroke="#0e1928" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e1928" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-138665"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-138665-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#102136"/>
+          <stop offset="1" stop-color="#24476e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-138665)">
+        <rect width="912" height="736" fill="url(#cp-138665-g)"/>
+        <circle cx="890.1" cy="342.6" r="2.6" fill="#f4f7fb" opacity="0.55"/><circle cx="846.1" cy="454.1" r="0.8" fill="#f4f7fb" opacity="0.79"/><circle cx="448.5" cy="324.0" r="2.1" fill="#f4f7fb" opacity="0.37"/><circle cx="70.6" cy="323.3" r="2.6" fill="#f4f7fb" opacity="0.58"/><circle cx="763.0" cy="30.1" r="1.8" fill="#f4f7fb" opacity="0.30"/><circle cx="92.6" cy="96.8" r="1.1" fill="#f4f7fb" opacity="0.71"/><circle cx="882.3" cy="478.3" r="2.1" fill="#f4f7fb" opacity="0.30"/><circle cx="660.0" cy="349.1" r="1.5" fill="#f4f7fb" opacity="0.28"/><circle cx="79.9" cy="376.2" r="2.5" fill="#f4f7fb" opacity="0.59"/><circle cx="403.1" cy="477.4" r="0.8" fill="#f4f7fb" opacity="0.46"/><circle cx="484.8" cy="188.8" r="1.5" fill="#f4f7fb" opacity="0.48"/><circle cx="292.1" cy="273.3" r="2.0" fill="#f4f7fb" opacity="0.53"/><circle cx="877.6" cy="17.0" r="1.1" fill="#f4f7fb" opacity="0.77"/><circle cx="83.6" cy="87.3" r="2.0" fill="#f4f7fb" opacity="0.31"/><circle cx="803.4" cy="375.6" r="0.9" fill="#f4f7fb" opacity="0.43"/><circle cx="524.0" cy="67.8" r="1.5" fill="#f4f7fb" opacity="0.71"/><circle cx="409.3" cy="130.9" r="2.2" fill="#f4f7fb" opacity="0.73"/><circle cx="365.9" cy="386.1" r="2.6" fill="#f4f7fb" opacity="0.76"/><circle cx="568.2" cy="209.8" r="0.9" fill="#f4f7fb" opacity="0.34"/><circle cx="53.4" cy="56.1" r="2.3" fill="#f4f7fb" opacity="0.37"/><circle cx="549.6" cy="162.0" r="2.3" fill="#f4f7fb" opacity="0.65"/><circle cx="220.5" cy="90.3" r="2.7" fill="#f4f7fb" opacity="0.72"/><circle cx="537.5" cy="14.5" r="1.6" fill="#f4f7fb" opacity="0.33"/><circle cx="474.9" cy="465.0" r="1.6" fill="#f4f7fb" opacity="0.58"/><circle cx="783.6" cy="243.0" r="2.7" fill="#f4f7fb" opacity="0.78"/><circle cx="289.7" cy="466.0" r="1.8" fill="#f4f7fb" opacity="0.53"/><circle cx="134.5" cy="337.4" r="2.2" fill="#f4f7fb" opacity="0.72"/><circle cx="181.5" cy="19.3" r="2.8" fill="#f4f7fb" opacity="0.47"/><circle cx="315.7" cy="267.8" r="2.7" fill="#f4f7fb" opacity="0.62"/><circle cx="436.3" cy="96.3" r="0.8" fill="#f4f7fb" opacity="0.63"/><circle cx="468.3" cy="67.1" r="0.8" fill="#f4f7fb" opacity="0.69"/><circle cx="121.3" cy="277.4" r="1.4" fill="#f4f7fb" opacity="0.78"/><circle cx="178.9" cy="399.8" r="1.2" fill="#f4f7fb" opacity="0.37"/><circle cx="29.0" cy="173.4" r="1.4" fill="#f4f7fb" opacity="0.76"/><circle cx="58.9" cy="290.5" r="2.3" fill="#f4f7fb" opacity="0.27"/><circle cx="434.8" cy="398.4" r="2.5" fill="#f4f7fb" opacity="0.33"/>
+        
+        <circle cx="693.12" cy="161.92" r="54" fill="#f4f7fb" opacity=".9"/>
+        <circle cx="665.76" cy="139.84" r="12" fill="#24476e" opacity=".25"/>
+        <g transform="translate(456 529.92)">
+          <path d="M -130 0 L -110 -140 A 110 110 0 0 1 110 -140 L 130 0 Z" fill="#f4f7fb" stroke="#0e1928" stroke-width="5"/>
+          <path d="M -28 -248 L 36 -236 L 68 -134 L -12 -140 Z" fill="#0e1928"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#0e1928" stroke-width="22" stroke-linecap="round"/>
+          <line x1="20" y1="-210" x2="128" y2="-318" stroke="#9ce5ff" stroke-width="6" stroke-linecap="round"/>
+          <rect x="-32" y="-82" width="64" height="82" rx="32" fill="#9ce5ff" opacity=".85" stroke="#0e1928" stroke-width="4"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#f4f7fb" stroke="#0e1928" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 4: Static from Europa. Next chapter</text><text x="46" y="96" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">ready in Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e1928" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Cloud Observatory · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e1928" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

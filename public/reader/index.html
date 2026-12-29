@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" data-theme="dusk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Folio — Deep Reader</title>
+  <meta name="description" content="A focused, deeply engineered book and manga reader spun off from Kitsune.">
+  <meta name="theme-color" content="#14151c">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Folio — Deep Reader">
+  <meta property="og:description" content="A focused, deeply engineered book and manga reader spun off from Kitsune.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Folio — Deep Reader — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Folio — Deep Reader">
+  <meta name="twitter:description" content="A focused, deeply engineered book and manga reader spun off from Kitsune.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Folio — Deep Reader — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"></noscript>
+  <link rel="stylesheet" href="/reader/styles.css">
+  <script>
+    try {
+      const prefs = JSON.parse(localStorage.getItem("folio.prefs") || "{}");
+      if (prefs.theme) document.documentElement.dataset.theme = prefs.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Warmth & brightness atmospheric filter overlay -->
+  <div id="atmosphere-layer" aria-hidden="true"></div>
+
+  <!-- SVG Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-toc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h14"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L4 11l6.1 2.2L12 19l1.9-5.8L20 11l-6.1-2.2z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+      <symbol id="i-speak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h12"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+      <symbol id="i-zen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01"/></symbol>
+      <symbol id="i-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-lookup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a14 14 0 0 1 0 20M12 2a14 14 0 0 0 0 20"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== LIBRARY / SHELF VIEW ==================== -->
+  <div id="library-view" class="library-view">
+    <header class="lib-header">
+      <div class="lib-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg><use href="#i-book"/></svg>
+        </div>
+        <div>
+          <span class="brand-name">Folio</span>
+          <span class="brand-sub">Deep Reader</span>
+        </div>
+      </div>
+
+      <div class="lib-search-wrap">
+        <svg class="search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="lib-search" type="search" placeholder="Search shelf, authors, or Project Gutenberg classics…" autocomplete="off" aria-label="Search books and manga">
+        <kbd class="kbd-hint">/</kbd>
+      </div>
+
+      <div class="lib-actions">
+        <button id="open-local-btn" class="pill-btn" type="button" title="Open a local .txt, .md, .html, or folder of manga images">
+          <svg><use href="#i-upload"/></svg>
+          <span>Open file</span>
+        </button>
+        <input id="local-file-input" type="file" accept=".txt,.md,.markdown,.html,.htm,image/*" multiple hidden>
+        <button id="lib-theme-btn" class="icon-btn" type="button" title="Cycle reading theme" aria-label="Cycle reading theme">
+          <svg><use href="#i-sun"/></svg>
+        </button>
+        <button id="lib-help-btn" class="icon-btn" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+          <svg><use href="#i-help"/></svg>
+        </button>
+        <a href="/arcade/" class="ghost-link" title="Switch to Kitsune Arcade">
+          <span>Arcade</span>
+        </a>
+        <a href="/studio/" class="ghost-link" title="Switch to Kitsune Studio">
+          <span>Studio</span>
+        </a>
+        <a href="/ambient/" class="ghost-link" title="Switch to Kitsune Soundscape">
+          <span>Sound</span>
+        </a>
+        <a href="/economy/" class="ghost-link" title="Switch to Kitsune Economy">
+          <span>Economy</span>
+        </a>
+        <a href="/browser/" class="ghost-link" title="Switch to Kitsune Browser">
+          <span>Browser</span>
+        </a>
+        <a href="/canvas/" class="ghost-link" title="Switch to Kitsune Canvas">
+          <span>Canvas</span>
+        </a>
+        <a href="/" class="ghost-link" title="Back to main Kitsune app">
+          <span>Kitsune</span>
+          <svg><use href="#i-external"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content" class="lib-main">
+      <!-- Continue Reading Hero -->
+      <section id="continue-section" class="continue-section" hidden></section>
+
+      <!-- Filter Tabs & Quick Reading Stats -->
+      <div class="lib-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Library categories">
+          <button class="tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="book">Stories &amp; Novellas</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="manga">Manga</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="classics">Classics</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="local">Local Library</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="highlights">Highlights</button>
+        </div>
+        <div id="lib-stats-pill" class="stats-pill"></div>
+      </div>
+
+      <!-- Shelf Grid -->
+      <section id="shelf-container" class="shelf-container" aria-live="polite"></section>
+    </main>
+
+    <!-- Dropzone overlay -->
+    <div id="drop-overlay" class="drop-overlay" hidden>
+      <div class="drop-card">
+        <svg><use href="#i-upload"/></svg>
+        <h2>Drop to read instantly</h2>
+        <p>Open <code>.txt</code>, <code>.md</code>, <code>.html</code>, or a set of manga images right in your browser. Nothing is uploaded.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== READER VIEW ==================== -->
+  <div id="reader-view" class="reader-view" hidden>
+    <!-- Top Chrome -->
+    <header class="reader-top" id="reader-top" role="toolbar" aria-label="Reader controls">
+      <div class="rt-left">
+        <button id="r-back-btn" class="icon-btn" type="button" title="Back to shelf (Esc)" aria-label="Back to shelf">
+          <svg><use href="#i-back"/></svg>
+        </button>
+        <div class="rt-meta">
+          <strong id="r-title"></strong>
+          <span id="r-subtitle"></span>
+        </div>
+      </div>
+
+      <div class="rt-center" id="rt-center-badges">
+        <span id="r-progress-badge" class="mono-badge">0%</span>
+        <span id="r-eta-badge" class="subtle-badge"></span>
+      </div>
+
+      <div class="rt-right" id="rt-controls">
+        <!-- Populated dynamically for Book or Manga mode -->
+      </div>
+    </header>
+
+    <!-- Progress Hairline -->
+    <div class="reader-progress-track" aria-hidden="true">
+      <div id="reader-progress-fill" class="reader-progress-fill"></div>
+    </div>
+
+    <!-- Book Reading Stage -->
+    <div id="book-stage" class="book-stage" hidden>
+      <div id="book-scroll" class="book-scroll" tabindex="0">
+        <article id="book-article" class="book-article"></article>
+      </div>
+
+      <!-- Pagination arrows (visible in paginated mode) -->
+      <button id="book-prev-page" class="stage-nav stage-nav-left" type="button" aria-label="Previous page" hidden>
+        <svg><use href="#i-back"/></svg>
+      </button>
+      <button id="book-next-page" class="stage-nav stage-nav-right" type="button" aria-label="Next page" hidden>
+        <svg><use href="#i-next"/></svg>
+      </button>
+
+      <!-- Focus Reading Ruler -->
+      <div id="focus-ruler" class="focus-ruler" hidden aria-hidden="true">
+        <div class="ruler-shade ruler-top"></div>
+        <div class="ruler-band"></div>
+        <div class="ruler-shade ruler-bottom"></div>
+      </div>
+
+      <!-- Floating Selection Toolbar -->
+      <div id="selection-toolbar" class="selection-toolbar" hidden role="toolbar" aria-label="Highlight and annotate">
+        <button class="swatch-btn swatch-amber" data-hl="amber" title="Highlight Amber" aria-label="Highlight Amber"></button>
+        <button class="swatch-btn swatch-sage" data-hl="sage" title="Highlight Sage" aria-label="Highlight Sage"></button>
+        <button class="swatch-btn swatch-rose" data-hl="rose" title="Highlight Rose" aria-label="Highlight Rose"></button>
+        <button class="swatch-btn swatch-sky" data-hl="sky" title="Highlight Sky" aria-label="Highlight Sky"></button>
+        <span class="sel-sep"></span>
+        <button class="sel-action" data-sel="note" title="Add note"><svg><use href="#i-note"/></svg></button>
+        <button class="sel-action" data-sel="lookup" title="Define word"><svg><use href="#i-lookup"/></svg></button>
+        <button class="sel-action" data-sel="speak" title="Speak selection"><svg><use href="#i-speak"/></svg></button>
+        <button class="sel-action" data-sel="copy" title="Copy quote"><svg><use href="#i-copy"/></svg></button>
+      </div>
+
+      <!-- Active Speech / Auto-scroll mini dock -->
+      <div id="live-dock" class="live-dock" hidden></div>
+    </div>
+
+    <!-- Manga Reading Stage -->
+    <div id="manga-stage" class="manga-stage" hidden>
+      <div id="manga-canvas" class="manga-canvas" tabindex="0">
+        <div id="manga-pages" class="manga-pages"></div>
+        <div id="manga-loupe" class="manga-loupe" hidden aria-hidden="true"></div>
+      </div>
+      <button id="manga-zone-left" class="tap-zone tap-left" type="button" aria-label="Turn page left"></button>
+      <button id="manga-zone-right" class="tap-zone tap-right" type="button" aria-label="Turn page right"></button>
+
+      <!-- Thumbnail Filmstrip -->
+      <div id="manga-filmstrip" class="manga-filmstrip" hidden></div>
+    </div>
+
+    <!-- Bottom Scrubber Bar -->
+    <footer class="reader-bottom" id="reader-bottom">
+      <button id="r-prev-unit" class="foot-btn" type="button" title="Previous chapter / volume">
+        <svg><use href="#i-back"/></svg>
+        <span id="r-prev-label">Prev</span>
+      </button>
+      <div class="scrubber-wrap">
+        <span id="r-foot-left" class="foot-label"></span>
+        <input id="r-scrubber" type="range" min="0" max="100" value="0" aria-label="Reading position">
+        <span id="r-foot-right" class="foot-label mono"></span>
+      </div>
+      <button id="r-next-unit" class="foot-btn" type="button" title="Next chapter / volume">
+        <span id="r-next-label">Next</span>
+        <svg><use href="#i-next"/></svg>
+      </button>
+    </footer>
+
+    <!-- Unified Inspector Drawer (Contents / Notes / Search / Bookmarks / X-Ray / Stats / Settings) -->
+    <aside id="inspector-drawer" class="inspector-drawer" hidden aria-label="Reader inspector">
+      <div class="drawer-header">
+        <div id="drawer-tabs" class="drawer-tabs" role="tablist"></div>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="Close panel">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+
+    <!-- Zen mode wake hint -->
+    <button id="zen-exit-btn" class="zen-exit-btn" type="button" hidden>Exit Zen Mode (Z)</button>
+  </div>
+
+  <!-- Note Modal Dialog -->
+  <dialog id="note-dialog" class="folio-dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <h3 id="note-dialog-title">Marginalia Note</h3>
+        <button class="icon-btn" value="cancel" type="submit" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <blockquote id="note-dialog-quote" class="dialog-quote" hidden></blockquote>
+      <div class="color-row" id="note-color-row">
+        <button type="button" class="swatch-btn swatch-amber active" data-color="amber" aria-label="Amber"></button>
+        <button type="button" class="swatch-btn swatch-sage" data-color="sage" aria-label="Sage"></button>
+        <button type="button" class="swatch-btn swatch-rose" data-color="rose" aria-label="Rose"></button>
+        <button type="button" class="swatch-btn swatch-sky" data-color="sky" aria-label="Sky"></button>
+      </div>
+      <textarea id="note-dialog-text" rows="4" placeholder="Write a thought, observation, or question about this passage…"></textarea>
+      <div class="dialog-foot">
+        <button class="pill-btn ghost" value="cancel" type="submit">Cancel</button>
+        <button id="note-save-btn" class="pill-btn primary" value="save" type="submit">Save note</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Dialog -->
+  <dialog id="help-dialog" class="folio-dialog">
+    <div class="dialog-card help-card">
+      <div class="dialog-head">
+        <h3>Keyboard Shortcuts</h3>
+        <button id="help-close-btn" class="icon-btn" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="shortcuts-grid">
+        <div>
+          <h4>Navigation</h4>
+          <dl>
+            <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next page</dd>
+            <dt><kbd>Space</kbd></dt><dd>Scroll / next page</dd>
+            <dt><kbd>J</kbd> / <kbd>K</kbd></dt><dd>Step paragraph or page</dd>
+            <dt><kbd>Home</kbd> / <kbd>End</kbd></dt><dd>Start / end</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Close panel or return to shelf</dd>
+          </dl>
+        </div>
+        <div>
+          <h4>Studio &amp; Aids</h4>
+          <dl>
+            <dt><kbd>S</kbd></dt><dd>Typography / Image studio</dd>
+            <dt><kbd>T</kbd></dt><dd>Contents / Filmstrip</dd>
+            <dt><kbd>/</kbd></dt><dd>Search inside book or shelf</dd>
+            <dt><kbd>B</kbd></dt><dd>Bookmark current position</dd>
+            <dt><kbd>N</kbd></dt><dd>Highlights &amp; notes panel</dd>
+            <dt><kbd>X</kbd></dt><dd>X-Ray characters &amp; places</dd>
+          </dl>
+        </div>
+        <div>
+          <h4>Focus &amp; Audio</h4>
+          <dl>
+            <dt><kbd>Z</kbd></dt><dd>Zen mode (hide chrome)</dd>
+            <dt><kbd>D</kbd></dt><dd>Focus reading ruler</dd>
+            <dt><kbd>R</kbd></dt><dd>Read aloud (TTS)</dd>
+            <dt><kbd>A</kbd></dt><dd>Auto-scroll / auto-turn</dd>
+            <dt><kbd>M</kbd></dt><dd>Magnifier loupe (Manga)</dd>
+            <dt><kbd>F</kbd></dt><dd>Fullscreen</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/reader/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="reader" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

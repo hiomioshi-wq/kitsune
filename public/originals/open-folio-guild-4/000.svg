@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Open Folio Guild · Ch. 4: Lantern Promise (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="567.4" cy="1051.3" rx="9" ry="4.5" fill="#faf6f0" opacity="0.80" transform="rotate(83 567.4 1051.3)"/><ellipse cx="126.4" cy="1158.7" rx="9" ry="4.5" fill="#faf6f0" opacity="0.65" transform="rotate(291 126.4 1158.7)"/><ellipse cx="414.5" cy="0.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.41" transform="rotate(204 414.5 0.1)"/><ellipse cx="817.1" cy="599.0" rx="9" ry="4.5" fill="#faf6f0" opacity="0.50" transform="rotate(302 817.1 599.0)"/><ellipse cx="711.8" cy="67.4" rx="9" ry="4.5" fill="#faf6f0" opacity="0.72" transform="rotate(301 711.8 67.4)"/><ellipse cx="582.8" cy="610.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.82" transform="rotate(352 582.8 610.1)"/><ellipse cx="902.9" cy="228.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.76" transform="rotate(288 902.9 228.1)"/><ellipse cx="921.7" cy="362.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.47" transform="rotate(58 921.7 362.1)"/><ellipse cx="752.0" cy="595.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.42" transform="rotate(290 752.0 595.1)"/><ellipse cx="395.2" cy="404.6" rx="9" ry="4.5" fill="#faf6f0" opacity="0.57" transform="rotate(183 395.2 404.6)"/><ellipse cx="595.2" cy="1332.4" rx="9" ry="4.5" fill="#faf6f0" opacity="0.67" transform="rotate(129 595.2 1332.4)"/><ellipse cx="661.8" cy="314.4" rx="9" ry="4.5" fill="#faf6f0" opacity="0.52" transform="rotate(330 661.8 314.4)"/><ellipse cx="655.6" cy="1286.7" rx="9" ry="4.5" fill="#faf6f0" opacity="0.83" transform="rotate(96 655.6 1286.7)"/><ellipse cx="572.3" cy="561.5" rx="9" ry="4.5" fill="#faf6f0" opacity="0.73" transform="rotate(89 572.3 561.5)"/><ellipse cx="420.0" cy="838.3" rx="9" ry="4.5" fill="#faf6f0" opacity="0.85" transform="rotate(125 420.0 838.3)"/><ellipse cx="328.1" cy="1094.2" rx="9" ry="4.5" fill="#faf6f0" opacity="0.68" transform="rotate(22 328.1 1094.2)"/>
+    <g transform="translate(500 840.0000000000001)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0f1726" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#faf6f0" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#0f1726" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd98a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#faf6f0" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Open Folio Guild</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffd98a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 4: Lantern Promise</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 4 · CC BY 4.0</text>
+  </svg>

@@ -1,10 +1,11 @@
 // Kitsune offline support. The app shell is cached on install; pages and
 // API answers you've already opened keep working without a connection.
-const VERSION = "kitsune-v567";
+const VERSION = "kitsune-v734";
 const SHELL = [
-  "/", "/index.html", "/css/app.css", "/css/premium.css", "/css/interface.css", "/css/store.css", "/css/overhaul.css", "/css/overhaul-v2.css", "/css/overhaul-v3.css", "/icon.svg", "/manifest.webmanifest",
-  "/js/main.js", "/js/util.js", "/js/store.js", "/js/palette.js", "/js/nowpill.js", "/js/profiles.js", "/js/themes.js", "/js/privacy.js", "/js/readers/audio.js", "/js/plus/shell.js",
-  "/js/views/home.js", "/js/views/common.js", "/js/views/coverflow.js",
+  "/", "/index.html", "/offline.html", "/nojs.html", "/terms.html", "/dmca.html", "/removed-stations.json", "/css/nojs.css", "/css/lite.css", "/css/app.css", "/css/overhaul.css", "/css/suites.css", "/css/v2.css", "/css/a11y.css", "/css/ui-features.css", "/css/profiles.css", "/css/v2-master.css", "/icon.svg", "/icon-monochrome.svg", "/favicon.ico", "/favicon-16x16.png", "/favicon-32x32.png", "/apple-touch-icon.png", "/icon-96.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-192.png", "/icon-maskable-512.png", "/safari-pinned-tab.svg", "/browserconfig.xml", "/opensearch.xml", "/manifest.webmanifest",
+  "/js/lite.js", "/js/main.js", "/js/tos-gate.js", "/js/copyright-guard.js", "/js/v2-shell.js", "/js/ui-studio.js", "/js/ui-extras.js", "/js/util.js", "/js/store.js", "/js/palette.js", "/js/nowpill.js", "/js/profiles.js", "/js/profile-ui.js", "/js/membership.js",
+  "/js/themes.js", "/js/themepicker.js", "/js/a11y.js", "/js/privacy.js", "/js/plus/shell.js", "/js/recall.js",
+  "/js/readers/audio.js", "/js/views/home.js", "/js/views/common.js",
 ];
 const STATIC_CACHE = "kitsune-static";
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com)\//;
@@ -12,7 +13,7 @@ const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.co
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await Promise.allSettled(SHELL.map((url) => cache.add(new Request(new URL(url, location.origin), { cache: "reload" }))));
+    await Promise.allSettled(SHELL.map((url) => cache.add(new Request(new URL(url, location.origin)))));
     // Feature modules and artwork are cached by the fetch handler on first use.
     await self.skipWaiting();
   })());
@@ -21,7 +22,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((key) => key.startsWith("kitsune-") &&
-      key !== VERSION && key !== "kitsune-api" && key !== "kitsune-share").map((key) => caches.delete(key)));
+      key !== VERSION && key !== STATIC_CACHE && key !== "kitsune-api" && key !== "kitsune-share").map((key) => caches.delete(key)));
     if (keys.includes("kitsune-api")) {
       const api = await caches.open("kitsune-api");
       await Promise.all((await api.keys()).filter((req) => isBrowserRoute(new URL(req.url).pathname)).map((req) => api.delete(req)));
@@ -30,7 +31,7 @@ self.addEventListener("activate", (e) => {
   })());
 });
 
-const isBrowserRoute = (path) => /^\/api\/browse(?:\/|$)/.test(path);
+const isBrowserRoute = (path) => /^\/api\/(browse|search)(?:\/|$)/.test(path);
 
 function fetchAndCache(event, cache, revalidate) {
   const req = event.request;
@@ -67,6 +68,12 @@ function networkFirst(event, cacheName, timeout = 0, revalidate = false) {
       if (asset) return asset;
     }
     if (req.mode === "navigate") {
+      if (url.pathname === "/" || url.pathname === "/index.html") {
+        const shell = await c.match("/index.html");
+        if (shell) return shell;
+      }
+      const offline = await c.match("/offline.html");
+      if (offline) return offline;
       const shell = await c.match("/index.html");
       if (shell) return shell;
     }
@@ -143,7 +150,7 @@ self.addEventListener("fetch", (e) => {
     if (/^\/(originals|sample)\//.test(url.pathname)) { e.respondWith(networkFirst(e, STATIC_CACHE, 4000, true)); return; }
     if (/^\/(js|css)\//.test(url.pathname)) {
       if (/^\?v=\d+$/.test(url.search)) return;
-      e.respondWith(networkFirst(e, VERSION, 12000, false));
+      e.respondWith(staleWhileRevalidate(e));
       return;
     }
     e.respondWith(staleWhileRevalidate(e));

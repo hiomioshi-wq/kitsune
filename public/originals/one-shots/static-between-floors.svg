@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="g-static-between-floors" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="0.55" stop-color="#112233"/>
+      <stop offset="1" stop-color="#03050a"/>
+    </linearGradient>
+    <radialGradient id="r-static-between-floors" cx="0.5" cy="0.6" r="0.46">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g-static-between-floors)"/>
+  <circle cx="300" cy="548" r="240" fill="url(#r-static-between-floors)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.42"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#f472b6" stroke-width="1" opacity="0.35"/>
+
+  <rect x="190" y="76" width="220" height="32" rx="16" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#f472b6" letter-spacing="3.5">SCI-FI · THRILLER</text>
+
+  <text x="300" y="222" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#ecfeff" letter-spacing="2"><tspan x="300" dy="0">STATIC</tspan><tspan x="300" dy="54">BETWEEN</tspan><tspan x="300" dy="54">FLOORS</tspan></text>
+  <line x1="150" y1="382" x2="450" y2="382" stroke="#f472b6" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="410" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#38bdf8" letter-spacing="3.2">FLOOR ZERO · INTERCOM LOG</text>
+
+  <rect x="200" y="435" width="200" height="225" rx="12" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="300" y1="435" x2="300" y2="660" stroke="#38bdf8" stroke-width="2" opacity="0.6"/>
+      <path d="M215 548 L240 548 L252 505 L268 590 L286 525 L302 570 L320 512 L338 582 L352 548 L385 548" fill="none" stroke="#f472b6" stroke-width="3.5"/>
+      <circle cx="300" cy="410" r="10" fill="#f472b6"/>
+
+  <text x="300" y="786" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#f472b6" letter-spacing="4">KITSUNE ORIGINALS</text>
+  <text x="300" y="818" text-anchor="middle" font-size="12" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="600" fill="#ecfeff" letter-spacing="3" opacity="0.65">CC BY 4.0 · STANDALONE EDITION</text>
+</svg>

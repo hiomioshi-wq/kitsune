@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Court of Echoes · Ch. 2: The Transfer Guard · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)">
+    <rect x="0" y="0" width="916" height="600" fill="#1f2e42"/>
+    <rect x="80" y="340" width="756" height="220" fill="#3d6a99" opacity=".75" stroke="#fff4da" stroke-width="5"/>
+    <line x1="458" y1="340" x2="458" y2="560" stroke="#fff4da" stroke-width="5"/>
+    <circle cx="458" cy="450" r="65" fill="none" stroke="#fff4da" stroke-width="5"/>
+    <circle cx="458" cy="185" r="46" fill="#f28f4e" stroke="#20213a" stroke-width="5"/>
+    <path d="M412 185 Q458 150 504 185 M412 185 Q458 220 504 185" fill="none" stroke="#20213a" stroke-width="4"/>
+  </g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#f28f4e" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · SPORTS</text>
+  <text x="92" y="224" fill="#fff4da" font-size="64" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Court of Echoes</text>
+  <text x="92" y="294" fill="#3d6a99" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 2: The Transfer Guard</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">A new teammate arrives who never shouts—just passes half a sec</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">ond early.</text>
+</svg>

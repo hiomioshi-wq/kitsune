@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Blue Sails Harbor · Ch. 1 · Page 1</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3475008"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3475008-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3475008)">
+        <rect width="912" height="730" fill="url(#cp5-3475008-g)"/>
+        <circle cx="897.3" cy="279.1" r="1.8" fill="#b8f2b2" opacity="0.71"/><circle cx="876.9" cy="411.2" r="1.7" fill="#b8f2b2" opacity="0.53"/><circle cx="607.5" cy="264.0" r="0.7" fill="#b8f2b2" opacity="0.53"/><circle cx="209.8" cy="350.3" r="0.7" fill="#b8f2b2" opacity="0.33"/><circle cx="748.4" cy="244.8" r="2.6" fill="#b8f2b2" opacity="0.67"/><circle cx="296.0" cy="120.3" r="1.4" fill="#b8f2b2" opacity="0.27"/><circle cx="29.8" cy="155.0" r="0.8" fill="#b8f2b2" opacity="0.79"/><circle cx="197.4" cy="456.8" r="0.9" fill="#b8f2b2" opacity="0.41"/><circle cx="672.9" cy="0.6" r="2.2" fill="#b8f2b2" opacity="0.77"/><circle cx="73.0" cy="309.0" r="2.3" fill="#b8f2b2" opacity="0.47"/><circle cx="404.5" cy="272.0" r="1.8" fill="#b8f2b2" opacity="0.63"/><circle cx="725.0" cy="410.4" r="1.4" fill="#b8f2b2" opacity="0.32"/><circle cx="10.4" cy="369.7" r="1.8" fill="#b8f2b2" opacity="0.67"/><circle cx="465.2" cy="118.0" r="2.7" fill="#b8f2b2" opacity="0.54"/><circle cx="3.1" cy="262.3" r="1.7" fill="#b8f2b2" opacity="0.64"/><circle cx="247.3" cy="330.1" r="1.8" fill="#b8f2b2" opacity="0.47"/><circle cx="82.1" cy="157.4" r="2.7" fill="#b8f2b2" opacity="0.73"/><circle cx="647.5" cy="147.5" r="2.0" fill="#b8f2b2" opacity="0.27"/><circle cx="474.9" cy="83.5" r="2.6" fill="#b8f2b2" opacity="0.56"/><circle cx="725.9" cy="88.6" r="1.2" fill="#b8f2b2" opacity="0.37"/><circle cx="599.8" cy="332.5" r="1.8" fill="#b8f2b2" opacity="0.52"/><circle cx="593.9" cy="469.8" r="2.0" fill="#b8f2b2" opacity="0.58"/><circle cx="520.6" cy="388.6" r="1.3" fill="#b8f2b2" opacity="0.53"/><circle cx="389.6" cy="172.6" r="1.5" fill="#b8f2b2" opacity="0.46"/><circle cx="635.3" cy="142.3" r="0.7" fill="#b8f2b2" opacity="0.64"/><circle cx="222.4" cy="65.7" r="1.4" fill="#b8f2b2" opacity="0.37"/><circle cx="508.9" cy="64.7" r="1.7" fill="#b8f2b2" opacity="0.70"/><circle cx="175.4" cy="170.4" r="2.3" fill="#b8f2b2" opacity="0.60"/><circle cx="500.5" cy="345.2" r="0.9" fill="#b8f2b2" opacity="0.72"/><circle cx="363.6" cy="57.7" r="1.3" fill="#b8f2b2" opacity="0.54"/><circle cx="709.7" cy="414.3" r="2.3" fill="#b8f2b2" opacity="0.33"/><circle cx="138.0" cy="106.4" r="1.8" fill="#b8f2b2" opacity="0.31"/><circle cx="893.4" cy="274.8" r="0.8" fill="#b8f2b2" opacity="0.63"/><circle cx="82.2" cy="298.8" r="2.3" fill="#b8f2b2" opacity="0.32"/><circle cx="439.0" cy="321.8" r="2.3" fill="#b8f2b2" opacity="0.66"/><circle cx="418.3" cy="351.8" r="2.6" fill="#b8f2b2" opacity="0.50"/><circle cx="218.4" cy="123.3" r="0.7" fill="#b8f2b2" opacity="0.71"/><circle cx="381.7" cy="232.9" r="1.4" fill="#b8f2b2" opacity="0.73"/>
+        <rect x="0" y="467.2" width="912" height="262.8" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 467.2)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Blue Sails Harbor — Ch. 1: First Light.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3475009"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3475009-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3475009)">
+        <rect width="912" height="626" fill="url(#cp5-3475009-g)"/>
+        <circle cx="897.6" cy="276.2" r="1.1" fill="#b8f2b2" opacity="0.73"/><circle cx="572.8" cy="250.0" r="2.6" fill="#b8f2b2" opacity="0.49"/><circle cx="159.4" cy="249.8" r="1.7" fill="#b8f2b2" opacity="0.35"/><circle cx="188.7" cy="280.8" r="1.2" fill="#b8f2b2" opacity="0.59"/><circle cx="888.1" cy="216.1" r="1.1" fill="#b8f2b2" opacity="0.61"/><circle cx="14.3" cy="332.2" r="0.7" fill="#b8f2b2" opacity="0.31"/><circle cx="136.8" cy="312.7" r="2.1" fill="#b8f2b2" opacity="0.67"/><circle cx="24.0" cy="236.0" r="2.2" fill="#b8f2b2" opacity="0.50"/><circle cx="639.5" cy="247.2" r="0.9" fill="#b8f2b2" opacity="0.73"/><circle cx="854.2" cy="192.5" r="2.1" fill="#b8f2b2" opacity="0.55"/><circle cx="160.6" cy="188.3" r="0.9" fill="#b8f2b2" opacity="0.38"/><circle cx="363.8" cy="351.6" r="2.3" fill="#b8f2b2" opacity="0.73"/><circle cx="282.0" cy="54.2" r="2.2" fill="#b8f2b2" opacity="0.59"/><circle cx="511.2" cy="12.4" r="2.2" fill="#b8f2b2" opacity="0.76"/><circle cx="883.3" cy="47.7" r="2.3" fill="#b8f2b2" opacity="0.44"/><circle cx="837.4" cy="103.5" r="1.8" fill="#b8f2b2" opacity="0.55"/><circle cx="378.1" cy="402.8" r="2.1" fill="#b8f2b2" opacity="0.30"/><circle cx="440.9" cy="399.5" r="1.3" fill="#b8f2b2" opacity="0.55"/><circle cx="796.3" cy="342.3" r="0.9" fill="#b8f2b2" opacity="0.32"/><circle cx="238.2" cy="17.0" r="1.2" fill="#b8f2b2" opacity="0.27"/><circle cx="382.9" cy="317.2" r="2.1" fill="#b8f2b2" opacity="0.31"/><circle cx="37.4" cy="378.9" r="1.5" fill="#b8f2b2" opacity="0.44"/><circle cx="161.9" cy="201.4" r="2.6" fill="#b8f2b2" opacity="0.55"/><circle cx="456.3" cy="64.8" r="2.7" fill="#b8f2b2" opacity="0.43"/><circle cx="753.5" cy="360.7" r="2.5" fill="#b8f2b2" opacity="0.63"/><circle cx="565.9" cy="266.8" r="2.3" fill="#b8f2b2" opacity="0.50"/><circle cx="387.4" cy="305.9" r="2.4" fill="#b8f2b2" opacity="0.29"/><circle cx="379.1" cy="98.9" r="1.3" fill="#b8f2b2" opacity="0.44"/><circle cx="498.2" cy="219.3" r="0.8" fill="#b8f2b2" opacity="0.57"/><circle cx="887.8" cy="68.2" r="2.1" fill="#b8f2b2" opacity="0.70"/><circle cx="661.1" cy="65.7" r="1.9" fill="#b8f2b2" opacity="0.34"/><circle cx="737.2" cy="283.5" r="1.5" fill="#b8f2b2" opacity="0.60"/><circle cx="197.0" cy="355.4" r="1.4" fill="#b8f2b2" opacity="0.75"/><circle cx="481.7" cy="316.0" r="2.5" fill="#b8f2b2" opacity="0.64"/><circle cx="62.1" cy="86.2" r="1.9" fill="#b8f2b2" opacity="0.76"/><circle cx="740.7" cy="306.3" r="2.2" fill="#b8f2b2" opacity="0.72"/><circle cx="463.0" cy="405.1" r="2.3" fill="#b8f2b2" opacity="0.60"/><circle cx="640.4" cy="62.5" r="0.9" fill="#b8f2b2" opacity="0.39"/>
+        <rect x="0" y="400.64" width="912" height="225.35999999999999" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 400.64)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="52" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">SORA</text>
+    <text x="46" y="86" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">One small step and the whole map opens up.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Blue Sails Harbor · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

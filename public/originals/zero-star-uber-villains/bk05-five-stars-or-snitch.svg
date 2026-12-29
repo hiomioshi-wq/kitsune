@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg-bk05-five-stars-or-snitch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e0a12"/>
+      <stop offset="0.55" stop-color="#2b132b"/>
+      <stop offset="1" stop-color="#070509"/>
+    </linearGradient>
+    <radialGradient id="gl-bk05-five-stars-or-snitch" cx="0.5" cy="0.6" r="0.45">
+      <stop offset="0" stop-color="#ff4d6d" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff4d6d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg-bk05-five-stars-or-snitch)"/>
+  <circle cx="300" cy="550" r="240" fill="url(#gl-bk05-five-stars-or-snitch)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#ff4d6d" stroke-width="2" opacity="0.4"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#ffd166" stroke-width="1" opacity="0.34"/>
+  <rect x="180" y="76" width="240" height="32" rx="16" fill="#ff4d6d" fill-opacity="0.2" stroke="#ff4d6d" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffd166" letter-spacing="3">RATED R · DARK COMEDY</text>
+  <text x="300" y="152" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffd166" letter-spacing="5">BOOK 5</text>
+  <text x="300" y="242" text-anchor="middle" font-size="52" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#fff6ec" letter-spacing="2"><tspan x="300" dy="0">FIVE STARS</tspan><tspan x="300" dy="58">OR I SNITCH</tspan></text>
+  <line x1="150" y1="362" x2="450" y2="362" stroke="#ffd166" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="392" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ff4d6d" letter-spacing="3">DENTAL PLAN ON THE LINE</text>
+  <circle cx="300" cy="550" r="128" fill="none" stroke="#ff4d6d" stroke-width="3" opacity="0.65"/>
+      <polygon points="300,455 322,520 390,520 335,560 356,625 300,585 244,625 265,560 210,520 278,520" fill="#ffd166" fill-opacity="0.22" stroke="#ffd166" stroke-width="3.5"/>
+      <line x1="165" y1="670" x2="435" y2="670" stroke="#ff4d6d" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="300" y="768" text-anchor="middle" font-size="16" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#fff6ec" letter-spacing="3">ZERO-STAR UBER FOR VILLAINS</text>
+  <text x="300" y="810" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ffd166" letter-spacing="4">KITSUNE ORIGINALS</text>
+</svg>

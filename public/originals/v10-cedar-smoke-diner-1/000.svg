@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#221a16"/>
+  <svg x="42" y="190" width="916" height="600" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#221a16"/><circle cx="458" cy="170" r="85" fill="#f2cc8f" opacity=".8"/><polygon points="140,600 220,250 300,600" fill="#e07a5f"/><polygon points="290,600 390,210 490,600" fill="#192836"/><polygon points="480,600 570,240 660,600" fill="#e07a5f"/><polygon points="650,600 740,260 830,600" fill="#1a2434"/>
+    <rect x="4" y="4" width="908" height="592" fill="none" stroke="#fff4da" stroke-width="8"/>
+  </svg>
+  <text x="500" y="128" fill="#f2cc8f" font-size="30" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">KITSUNE ORIGINAL · COOKING</text>
+  <text x="500" y="915" fill="#fff4da" font-size="62" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">Cedar Smoke Diner</text>
+  <text x="500" y="985" fill="#e07a5f" font-size="36" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">Chapter 1: First Light</text>
+  <line x1="220" y1="1038" x2="780" y2="1038" stroke="#f2cc8f" stroke-width="4" opacity=".6"/>
+  <text x="500" y="1110" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">Travelers arriving at dusk trade one true story for a ca</text>
+  <text x="500" y="1152" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">st-iron skillet special.</text>
+  <text x="500" y="1418" fill="#9aa5c4" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">CC BY 4.0 · Kitsune Manga Pack 10</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Sundown Caravan · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff6ea"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-699671"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp2-699671-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f2b"/><stop offset="1" stop-color="#8f4f3f"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-699671)">
+      <rect width="912" height="620" fill="url(#cp2-699671-g)"/>
+      <ellipse cx="360.5" cy="45.0" rx="9" ry="4.5" fill="#ffd27a" opacity="0.83" transform="rotate(123 360.5 45.0)"/><ellipse cx="453.4" cy="143.8" rx="9" ry="4.5" fill="#ffd27a" opacity="0.53" transform="rotate(164 453.4 143.8)"/><ellipse cx="669.3" cy="388.6" rx="9" ry="4.5" fill="#ffd27a" opacity="0.83" transform="rotate(171 669.3 388.6)"/><ellipse cx="84.8" cy="45.2" rx="9" ry="4.5" fill="#ffd27a" opacity="0.77" transform="rotate(203 84.8 45.2)"/><ellipse cx="245.0" cy="327.9" rx="9" ry="4.5" fill="#ffd27a" opacity="0.58" transform="rotate(36 245.0 327.9)"/><ellipse cx="42.3" cy="345.4" rx="9" ry="4.5" fill="#ffd27a" opacity="0.51" transform="rotate(280 42.3 345.4)"/><ellipse cx="723.6" cy="415.6" rx="9" ry="4.5" fill="#ffd27a" opacity="0.79" transform="rotate(253 723.6 415.6)"/><ellipse cx="121.8" cy="357.7" rx="9" ry="4.5" fill="#ffd27a" opacity="0.67" transform="rotate(236 121.8 357.7)"/><ellipse cx="123.4" cy="366.2" rx="9" ry="4.5" fill="#ffd27a" opacity="0.57" transform="rotate(15 123.4 366.2)"/><ellipse cx="538.3" cy="447.3" rx="9" ry="4.5" fill="#ffd27a" opacity="0.62" transform="rotate(51 538.3 447.3)"/><ellipse cx="192.4" cy="132.3" rx="9" ry="4.5" fill="#ffd27a" opacity="0.77" transform="rotate(256 192.4 132.3)"/><ellipse cx="752.5" cy="336.5" rx="9" ry="4.5" fill="#ffd27a" opacity="0.50" transform="rotate(18 752.5 336.5)"/><ellipse cx="817.0" cy="90.1" rx="9" ry="4.5" fill="#ffd27a" opacity="0.65" transform="rotate(14 817.0 90.1)"/><ellipse cx="861.5" cy="239.5" rx="9" ry="4.5" fill="#ffd27a" opacity="0.49" transform="rotate(306 861.5 239.5)"/><ellipse cx="643.8" cy="333.5" rx="9" ry="4.5" fill="#ffd27a" opacity="0.76" transform="rotate(95 643.8 333.5)"/><ellipse cx="83.4" cy="486.0" rx="9" ry="4.5" fill="#ffd27a" opacity="0.49" transform="rotate(282 83.4 486.0)"/>
+      
+        <circle cx="656.64" cy="173.60000000000002" r="78" fill="#ffd27a" opacity=".9"/>
+        <path d="M 0 620 L 0 384.4 Q 273.59999999999997 297.59999999999997 528.9599999999999 396.8 T 912 347.20000000000005 L 912 620 Z" fill="#d67a4b" opacity=".75"/>
+        <path d="M 0 620 L 0 458.8 Q 383.03999999999996 396.8 711.36 483.6 L 912 446.4 L 912 620 Z" fill="#241219" opacity=".32"/>
+        <g transform="translate(310.08000000000004 372)">
+          <path d="M -10 0 L -10 -70 L 10 -70 L 10 0 Z" fill="#241219" opacity=".85"/>
+          <path d="M -38 -36 L -10 -36 L -10 -50 L -28 -50 L -28 -68 L -38 -68 Z" fill="#241219" opacity=".85"/>
+          <path d="M 10 -46 L 34 -46 L 34 -74 L 24 -74 L 24 -56 L 10 -56 Z" fill="#241219" opacity=".85"/>
+        </g>
+      <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#fff6ea" stroke="#241219" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Morning touched the rooftops as Zara folded the map</text><text x="46" y="529" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">neatly away.</text>
+  </g>
+    </g>
+    <rect width="912" height="620" rx="6" fill="none" stroke="#241219" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 688)">
+    <defs>
+      <clipPath id="cp2-699672"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp2-699672-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f2b"/><stop offset="1" stop-color="#8f4f3f"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-699672)">
+      <rect width="912" height="736" fill="url(#cp2-699672-g)"/>
+      <circle cx="360.8" cy="78.1" r="0.7" fill="#fff6ea" opacity="0.79"/><circle cx="149.2" cy="468.6" r="2.5" fill="#fff6ea" opacity="0.37"/><circle cx="221.3" cy="327.3" r="2.6" fill="#fff6ea" opacity="0.60"/><circle cx="63.6" cy="11.9" r="2.3" fill="#fff6ea" opacity="0.41"/><circle cx="384.6" cy="260.3" r="1.5" fill="#fff6ea" opacity="0.41"/><circle cx="672.6" cy="57.4" r="1.6" fill="#fff6ea" opacity="0.43"/><circle cx="830.6" cy="53.7" r="1.3" fill="#fff6ea" opacity="0.60"/><circle cx="860.4" cy="93.0" r="1.1" fill="#fff6ea" opacity="0.67"/><circle cx="89.9" cy="94.3" r="1.6" fill="#fff6ea" opacity="0.41"/><circle cx="407.5" cy="260.0" r="0.7" fill="#fff6ea" opacity="0.59"/><circle cx="860.4" cy="49.3" r="1.2" fill="#fff6ea" opacity="0.46"/><circle cx="391.3" cy="259.2" r="1.6" fill="#fff6ea" opacity="0.78"/><circle cx="176.7" cy="238.9" r="1.1" fill="#fff6ea" opacity="0.48"/><circle cx="907.5" cy="80.3" r="2.0" fill="#fff6ea" opacity="0.59"/><circle cx="612.1" cy="49.0" r="1.8" fill="#fff6ea" opacity="0.49"/><circle cx="673.4" cy="163.9" r="2.3" fill="#fff6ea" opacity="0.44"/><circle cx="562.1" cy="80.9" r="2.3" fill="#fff6ea" opacity="0.60"/><circle cx="335.5" cy="38.0" r="2.7" fill="#fff6ea" opacity="0.41"/><circle cx="88.8" cy="384.6" r="2.0" fill="#fff6ea" opacity="0.30"/><circle cx="361.8" cy="213.9" r="2.0" fill="#fff6ea" opacity="0.58"/><circle cx="437.6" cy="37.1" r="2.0" fill="#fff6ea" opacity="0.75"/><circle cx="816.6" cy="165.5" r="2.5" fill="#fff6ea" opacity="0.55"/><circle cx="876.2" cy="459.1" r="1.0" fill="#fff6ea" opacity="0.65"/><circle cx="278.3" cy="44.9" r="2.5" fill="#fff6ea" opacity="0.73"/><circle cx="149.5" cy="29.6" r="1.2" fill="#fff6ea" opacity="0.45"/><circle cx="287.6" cy="396.6" r="0.9" fill="#fff6ea" opacity="0.49"/><circle cx="727.9" cy="93.2" r="2.2" fill="#fff6ea" opacity="0.28"/><circle cx="732.5" cy="345.0" r="1.6" fill="#fff6ea" opacity="0.36"/><circle cx="344.6" cy="352.7" r="2.7" fill="#fff6ea" opacity="0.63"/><circle cx="761.6" cy="477.1" r="2.8" fill="#fff6ea" opacity="0.54"/><circle cx="5.9" cy="391.5" r="1.2" fill="#fff6ea" opacity="0.56"/><circle cx="667.1" cy="373.1" r="1.0" fill="#fff6ea" opacity="0.66"/><circle cx="202.5" cy="148.4" r="0.6" fill="#fff6ea" opacity="0.47"/><circle cx="176.8" cy="352.8" r="1.5" fill="#fff6ea" opacity="0.33"/>
+      
+        <circle cx="656.64" cy="206.08" r="78" fill="#ffd27a" opacity=".9"/>
+        <path d="M 0 736 L 0 456.32 Q 273.59999999999997 353.28 528.9599999999999 471.04 T 912 412.16 L 912 736 Z" fill="#d67a4b" opacity=".75"/>
+        <path d="M 0 736 L 0 544.64 Q 383.03999999999996 471.04 711.36 574.08 L 912 529.92 L 912 736 Z" fill="#241219" opacity=".32"/>
+        <g transform="translate(310.08000000000004 441.59999999999997)">
+          <path d="M -10 0 L -10 -70 L 10 -70 L 10 0 Z" fill="#241219" opacity=".85"/>
+          <path d="M -38 -36 L -10 -36 L -10 -50 L -28 -50 L -28 -68 L -38 -68 Z" fill="#241219" opacity=".85"/>
+          <path d="M 10 -46 L 34 -46 L 34 -74 L 24 -74 L 24 -56 L 10 -56 Z" fill="#241219" opacity=".85"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff6ea" stroke="#241219" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 5: First Rain on Sand · Read more in</text><text x="46" y="96" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Kitsune Originals.</text>
+  </g>
+    </g>
+    <rect width="912" height="736" rx="6" fill="none" stroke="#241219" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Sundown Caravan · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#241219" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

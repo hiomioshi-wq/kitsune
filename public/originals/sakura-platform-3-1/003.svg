@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Sakura Platform 3 · Ch. 1: First Light · Page 3</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="640" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#2b2038"/><line x1="0" y1="120" x2="916" y2="160" stroke="#fff4da" stroke-width="3" opacity=".4"/><g fill="#ffb8b8"><ellipse cx="180" cy="195" rx="34" ry="48"/><ellipse cx="458" cy="215" rx="40" ry="56"/><ellipse cx="736" cy="230" rx="34" ry="48"/></g><g fill="#cd84f1" opacity=".6"><circle cx="180" cy="195" r="68"/><circle cx="458" cy="215" r="82"/><circle cx="736" cy="230" r="68"/></g><rect x="0" y="450" width="916" height="150" fill="#1b1828"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Momentum builds.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Sakura Platform 3 · Ch. 1: First Light</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="698" width="916" height="728" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#2b2038"/><line x1="0" y1="120" x2="916" y2="160" stroke="#fff4da" stroke-width="3" opacity=".4"/><g fill="#cd84f1"><ellipse cx="180" cy="195" rx="34" ry="48"/><ellipse cx="458" cy="215" rx="40" ry="56"/><ellipse cx="736" cy="230" rx="34" ry="48"/></g><g fill="#ffb8b8" opacity=".6"><circle cx="180" cy="195" r="68"/><circle cx="458" cy="215" r="82"/><circle cx="736" cy="230" r="68"/></g><rect x="0" y="450" width="916" height="150" fill="#1b1828"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Every step reveals a new angle.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 4 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">3</text>
+</svg>

@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Kitsune Lite Mode — opt-in, zero-bloat, reading-first shell
+   Loaded only when html[data-lite="1"].
+   ========================================================================== */
+
+html[data-lite="1"] {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
+}
+
+/* Lite Mode typography choices (zero external font downloads) */
+html[data-lite="1"][data-lite-font="serif"],
+html[data-lite="1"][data-lite-font="serif"] body {
+  font-family: var(--font-serif) !important;
+}
+html[data-lite="1"][data-lite-font="mono"],
+html[data-lite="1"][data-lite-font="mono"] body {
+  font-family: var(--font-mono) !important;
+}
+
+/* Lite Mode built-in palettes (Paper / Dark / OLED) — explicit bg/color so theme overrides always win */
+html[data-lite="1"][data-lite-theme="paper"] {
+  color-scheme: light;
+  --bg: #f5f0e6;
+  --bg-2: #ede6d6;
+  --surface: #fbf8f1;
+  --surface-2: #ede6d6;
+  --ink: #26211a;
+  --ink-2: #4a4236;
+  --muted: #6e6456;
+  --line: rgba(38, 33, 26, 0.14);
+  --accent: #a64b12;
+  --accent-soft: rgba(166, 75, 18, 0.12);
+}
+html[data-lite="1"][data-lite-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --bg-2: #171a23;
+  --surface: #171a23;
+  --surface-2: #1f2430;
+  --ink: #eef0f5;
+  --ink-2: #cfd3de;
+  --muted: #939ab0;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #f2a03f;
+  --accent-soft: rgba(242, 160, 63, 0.14);
+}
+html[data-lite="1"][data-lite-theme="oled"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-2: #0a0a0c;
+  --surface: #0a0a0c;
+  --surface-2: #141418;
+  --ink: #f4f4f6;
+  --ink-2: #d0d0d6;
+  --muted: #8e8e98;
+  --line: rgba(255, 255, 255, 0.16);
+  --accent: #f5a642;
+  --accent-soft: rgba(245, 166, 66, 0.15);
+}
+html[data-lite="1"][data-lite-theme="paper"],
+html[data-lite="1"][data-lite-theme="paper"] body,
+html[data-lite="1"][data-lite-theme="dark"],
+html[data-lite="1"][data-lite-theme="dark"] body,
+html[data-lite="1"][data-lite-theme="oled"],
+html[data-lite="1"][data-lite-theme="oled"] body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+html[data-lite="1"][data-lite-theme="paper"] .side,
+html[data-lite="1"][data-lite-theme="paper"] .topbar,
+html[data-lite="1"][data-lite-theme="dark"] .side,
+html[data-lite="1"][data-lite-theme="dark"] .topbar,
+html[data-lite="1"][data-lite-theme="oled"] .side,
+html[data-lite="1"][data-lite-theme="oled"] .topbar {
+  background: var(--bg) !important;
+  border-color: var(--line) !important;
+}
+
+/* Keep skip-link hidden until keyboard focus (was exposed without overhaul.css) */
+html[data-lite="1"] .skip-link {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 8px !important;
+  z-index: 10000 !important;
+  padding: 8px 14px !important;
+  border-radius: 8px !important;
+  background: var(--accent, #f2a03f) !important;
+  color: #16100a !important;
+  font: 600 13px/1 var(--font-sans) !important;
+  border: 0 !important;
+}
+html[data-lite="1"] .skip-link:focus {
+  left: 12px !important;
+}
+
+/* Sidebar note wraps cleanly instead of clipping */
+html[data-lite="1"] #side-note,
+html[data-lite="1"] .side-note {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.35 !important;
+}
+
+/* Single crisp chevron on Lite sort select */
+html[data-lite="1"] #lite-sort {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  padding: 8px 30px 8px 12px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238f90a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 12px 12px !important;
+}
+
+/* Strip animations, transitions, blurs, wallpapers & decorative shadows */
+html[data-lite="1"],
+html[data-lite="1"] *,
+html[data-lite="1"] *::before,
+html[data-lite="1"] *::after {
+  animation: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-lite="1"] body {
+  background-image: none !important;
+  font-family: var(--font-sans);
+}
+html[data-lite="1"] body::before,
+html[data-lite="1"] body::after {
+  display: none !important;
+}
+
+/* Hide all non-essential shell chrome & bloat widgets */
+html[data-lite="1"] #v2-tabstrip,
+html[data-lite="1"] .v2-tabstrip,
+html[data-lite="1"] .v2-side-switch,
+html[data-lite="1"] .v2-v1-pill,
+html[data-lite="1"] .v2-badge,
+html[data-lite="1"] .v2-scroll-progress,
+html[data-lite="1"] #side-momentum,
+html[data-lite="1"] #ui-dock,
+html[data-lite="1"] #kitsune-os-dock-host,
+html[data-lite="1"] .ui-dock,
+html[data-lite="1"] #ui-ribbon,
+html[data-lite="1"] .ui-ribbon,
+html[data-lite="1"] #ui-studio,
+html[data-lite="1"] #ui-scratch,
+html[data-lite="1"] #ui-focus-card,
+html[data-lite="1"] #ui-nav-hist,
+html[data-lite="1"] #ui-warmth-overlay,
+html[data-lite="1"] .ui-progress-track,
+html[data-lite="1"] .ui-hud-pill,
+html[data-lite="1"] .px-buddy,
+html[data-lite="1"] .px-scene,
+html[data-lite="1"] .px-stk,
+html[data-lite="1"] .pm-chip-badge,
+html[data-lite="1"] .v2-totop,
+html[data-lite="1"] #a11y-btn,
+html[data-lite="1"] #ambience-btn,
+html[data-lite="1"] #focus-quick-btn,
+html[data-lite="1"] #theme-picker-btn,
+html[data-lite="1"] .ttp-item[href="#ai"],
+html[data-lite="1"] .ttp-item[href="#premium"],
+html[data-lite="1"] .ttp-item[href="#hub"],
+html[data-lite="1"] .ttp-item[href="/hub/"] {
+  display: none !important;
+}
+
+/* Lite indicator pill in topbar */
+.lite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(127, 127, 160, 0.35));
+  background: var(--surface, transparent);
+  color: var(--muted, inherit);
+  font: 600 12px/1 var(--font-sans, system-ui, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lite-pill:hover {
+  color: var(--ink, inherit);
+  border-color: var(--accent, currentColor);
+}
+.lite-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok, #22c55e);
+}
+
+/* Clean flat surfaces */
+html[data-lite="1"] .side,
+html[data-lite="1"] .topbar,
+html[data-lite="1"] .panel,
+html[data-lite="1"] .card,
+html[data-lite="1"] .hero,
+html[data-lite="1"] .stat {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+html[data-lite="1"] .hero-bg {
+  display: none !important;
+}
+html[data-lite="1"] .hero {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* ---------- Lite Home ---------- */
+.lite-home {
+  display: grid;
+  gap: 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.lite-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.lite-head h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.lite-goal {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.lite-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.lite-sec-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+.lite-sec-head a {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lite-empty {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.lite-empty p {
+  margin: 0 0 14px;
+}
+.lite-empty .lite-actions {
+  justify-content: center;
+}
+.lite-foot-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Lite stats strip, instant search, filter chips & appearance toggles */
+.lite-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.lite-stat {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.lite-stat b {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.lite-stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lite-goal-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2, rgba(127, 127, 160, 0.16));
+  overflow: hidden;
+  margin-top: 8px;
+}
+.lite-goal-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--accent, #f2a03f);
+  border-radius: inherit;
+}
+.lite-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.lite-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.lite-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lite-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 12.5px/1 var(--font-sans);
+  cursor: pointer;
+}
+.lite-chip:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.lite-chip.is-on {
+  background: var(--accent-soft, rgba(242, 160, 63, 0.16));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lite-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.lite-pref-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.lite-pref-group > span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.lite-pref-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 11.5px/1.1 var(--font-sans);
+  cursor: pointer;
+}
+.lite-pref-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft, rgba(242, 160, 63, 0.16));
+}
+
+/* ---------- Lite Mode Perf & Crisp Minimal Polish ---------- */
+html[data-lite="1"] ::selection {
+  background: color-mix(in srgb, var(--accent, #f2a03f) 28%, transparent);
+  color: var(--ink, inherit);
+}
+html[data-lite="1"] :is(a, button, input, select, textarea, summary, [tabindex]):not(#view):focus-visible {
+  outline: 2px solid var(--accent, #f2a03f) !important;
+  outline-offset: 2px !important;
+}
+html[data-lite="1"] #view:focus {
+  outline: none !important;
+}
+html[data-lite="1"] :is(h1, h2, .h2) {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+html[data-lite="1"] .lite-grid .card {
+  contain: layout style;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+html[data-lite="1"] .lite-grid .card:hover {
+  border-color: var(--accent, #f2a03f);
+}
+html[data-lite="1"] .lite-home > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+html[data-lite="1"] .btn {
+  border-radius: 8px;
+}
+html[data-lite="1"] .lite-goal {
+  font-variant-numeric: tabular-nums;
+}
+html[data-lite="1"] :is(.side, .nav, .modal-body, #book, #reader) {
+  overscroll-behavior: contain;
+}
+@media (prefers-contrast: more) {
+  html[data-lite="1"] :is(.card, .panel, .btn, .lite-pill) {
+    border-color: currentColor !important;
+  }
+}
+html[data-lite="1"] {
+  accent-color: var(--accent, #f2a03f);
+}
+html[data-lite="1"] .cover,
+html[data-lite="1"] .orig-tile-img {
+  background: var(--surface, rgba(127, 127, 160, 0.1));
+}
+html[data-lite="1"] hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+@media print {
+  html[data-lite="1"] :is(.side, .topbar, .tabbar, .player, .toast, .btn, .lite-pill, .lite-foot-note) {
+    display: none !important;
+  }
+  html[data-lite="1"],
+  html[data-lite="1"] body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

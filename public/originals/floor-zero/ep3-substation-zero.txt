@@ -1,0 +1,33 @@
+Floor Zero: System Log · Episode 3: Substation Zero
+A Kitsune Original. CC BY 4.0.
+
+On day three, the timer hit zero—and the grid beneath the highway snapped awake.
+
+Every dead lamppost along the freight corridor flared white at once. Out of the split concrete foundation of the old Commonwealth substation rolled a massive steel-plated sentinel dragging two torn power cables like whips.
+
+`[SECTOR BOSS SPAWNED: GRID WARDEN (LV. 8)]`
+`[RECOMMENDED PARTY: 12 COMBATANTS]`
+
+People ran. Even the Vanguard Knight from the supermarket retreated behind an overturned delivery truck clutching his cracked shield.
+
+Devon stayed on the loading ramp, adjusting his leather lineman gloves and checking the heavy copper coil slung across his shoulder.
+
+"You're insane," Ortiz gasped, watching the Warden rip a streetlight straight out of the curb.
+
+"No," Devon said evenly. "It runs on alternating current. I worked six winters in that building."
+
+He vaulted straight off the dock, sprinted low behind the wet concrete drainage wall while arcs of white lightning chewed up the asphalt overhead, and reached the substation's rusted master transformer box.
+
+The Warden spun heavily toward him, lowering both humming cables for the kill.
+
+Devon jammed the `[CAPACITOR WRENCH]` deep into the manual ground switch and kicked it flat with both steel-toed boots.
+
+The overload blew backward straight through the monster's own whip lines—shattering its armor plates in a deafening crack of white ozone and dropping eight tons of sparking iron motionless across the street.
+
+`[BOSS DEFEATED — SOLO CLEAR]`
+`[SECTOR 4 SAFE ZONE CLAIMED: CEDAR FREIGHT YARD]`
+`[CLASS EVOLVED: ARC ENGINEER (RARE)]`
+
+Devon stood breathing hard inside the quiet rain, wiping grease cleanly across his forehead as survivors slowly stepped out from behind the wrecked trucks.
+
+"Alright," he told Ortiz, pointing toward the open transformer yard. "Help me drag the copper inside before it rains harder."

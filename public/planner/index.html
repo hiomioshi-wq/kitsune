@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Planner — Daily Rituals, Kanban &amp; Habits</title>
+  <meta name="description" content="A Japanese-stationery-inspired daily planner, reading queue Kanban board, and habit heatmap spun off from Kitsune.">
+  <meta name="theme-color" content="#0f1118">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Planner — Daily Rituals, Kanban &amp; Habits">
+  <meta property="og:description" content="A Japanese-stationery-inspired daily planner, reading queue Kanban board, and habit heatmap spun off from Kitsune.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Planner — Daily Rituals, Kanban &amp; Habits — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Planner — Daily Rituals, Kanban &amp; Habits">
+  <meta name="twitter:description" content="A Japanese-stationery-inspired daily planner, reading queue Kanban board, and habit heatmap spun off from Kitsune.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Planner — Daily Rituals, Kanban &amp; Habits — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/planner/styles.css">
+  <script>
+    try {
+      const p = JSON.parse(localStorage.getItem("kitsunePlanner.prefs") || "{}");
+      if (p.theme) document.documentElement.dataset.theme = p.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <header class="pl-header">
+    <div class="pl-brand">
+      <div class="brand-mark" aria-hidden="true">暦</div>
+      <div>
+        <span class="brand-name">Kitsune Planner</span>
+        <span class="brand-sub">Rituals &amp; Kanban</span>
+      </div>
+    </div>
+
+    <div class="view-tabs" role="tablist">
+      <button class="vtab active" data-view="today" type="button">Today</button>
+      <button class="vtab" data-view="kanban" type="button">Kanban</button>
+      <button class="vtab" data-view="habits" type="button">Habits</button>
+    </div>
+
+    <div class="pl-actions">
+      <button id="theme-btn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      <a href="/reader/" class="ghost-link">Folio</a>
+      <a href="/studio/" class="ghost-link">Studio</a>
+      <a href="/canvas/" class="ghost-link">Canvas</a>
+      <a href="/arcade/" class="ghost-link">Arcade</a>
+      <a href="/ambient/" class="ghost-link">Sound</a>
+      <a href="/economy/" class="ghost-link">Economy</a>
+      <a href="/">Kitsune</a>
+    </div>
+  </header>
+
+  <main class="pl-main">
+    <!-- Hero Progress Summary -->
+    <section class="hero-card">
+      <div>
+        <span class="eyebrow" id="today-date"></span>
+        <h1>Stay intentional today.</h1>
+        <p id="today-summary">Track your reading queue, writing rituals, and daily wins.</p>
+      </div>
+      <div class="ring-box">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="r-track" cx="50" cy="50" r="42" />
+          <circle class="r-fill" id="r-fill" cx="50" cy="50" r="42" />
+        </svg>
+        <strong id="r-pct">0%</strong>
+      </div>
+    </section>
+
+    <!-- Quick Add Bar -->
+    <form id="add-form" class="add-bar">
+      <input id="add-input" type="text" placeholder="Add a ritual, chapter goal, or task…" autocomplete="off" required>
+      <select id="add-tag" aria-label="Category tag">
+        <option value="Read">Read</option>
+        <option value="Write">Write</option>
+        <option value="Create">Create</option>
+        <option value="Focus">Focus</option>
+        <option value="Life">Life</option>
+      </select>
+      <button class="pill-btn primary" type="submit">+ Add</button>
+    </form>
+
+    <!-- Today List -->
+    <section id="view-today" class="task-list"></section>
+
+    <!-- Kanban Board -->
+    <section id="view-kanban" class="kanban-grid" hidden></section>
+
+    <!-- 28-day Habit Heatmap -->
+    <section id="view-habits" class="habits-card" hidden>
+      <div class="hab-head">
+        <div>
+          <h2>28-Day Completion Heatmap</h2>
+          <p>Every task you check off illuminates today's lantern square.</p>
+        </div>
+        <strong class="streak-pill" id="streak-pill">0 total done</strong>
+      </div>
+      <div class="heatmap" id="heatmap"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script type="module" src="/planner/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="planner"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

@@ -202,7 +202,7 @@ export async function manager({ url = "", go = null } = {}) {
         <button class="btn btn-sm" type="button" data-new="counter">Example: visit counter</button>
         ${url ? `<button class="btn btn-sm" type="button" id="us-find">${icon("search")}Find scripts for ${esc(host.replace(/^www\./, ""))}</button>` : ""}
         <button class="btn btn-sm" type="button" id="us-paste">Install from a link</button>
-        <a class="btn btn-sm" href="#store/userscript" data-close>${icon("store")}Browse App Store</a>
+        <a class="btn btn-sm" href="#hub" data-close>${icon("grid")}All Tools</a>
       </div>
       ${url ? `<p class="hint" style="margin:0 0 10px">${here.length ? `${plural(here.length, "script")} ${here.length === 1 ? "matches" : "match"} this page.` : "Nothing you have runs on this page yet."} Scripts run in Live mode; styles run in every mode.</p>` : ""}
       <div id="us-found"></div>
@@ -219,7 +219,7 @@ export async function manager({ url = "", go = null } = {}) {
     if (b.dataset.new) return edit({ code: TEMPLATES[b.dataset.new](host), kind: b.dataset.new === "style" ? "style" : "script" }, draw);
     if (b.dataset.edit) return edit(list.find((s) => s.id === b.dataset.edit), draw);
     if (b.dataset.del) { const s = list.find((x) => x.id === b.dataset.del); if (!(await confirmBox(`Delete “${s.meta.name}”?`, "It and anything it saved are removed. This can't be undone.", "Delete"))) return; await saveAll(list.filter((x) => x.id !== s.id)); const v = { ...((await kvGet("usValues", {})) || {}) }; delete v[s.id]; await kvSet("usValues", v); return draw(); }
-    if (b.dataset.export) { const s = list.find((x) => x.id === b.dataset.export); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s.code], { type: "text/javascript" })); a.download = `${s.meta.name.replace(/[^\w\s-]/g, "").trim() || "userscript"}.user.${s.kind === "style" ? "css" : "js"}`; document.body.append(a); a.click(); a.remove(); return; }
+    if (b.dataset.export) { const s = list.find((x) => x.id === b.dataset.export); const a = document.createElement("a"); const u = URL.createObjectURL(new Blob([s.code], { type: "text/javascript" })); a.href = u; a.download = `${s.meta.name.replace(/[^\w\s-]/g, "").trim() || "userscript"}.user.${s.kind === "style" ? "css" : "js"}`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
     if (b.dataset.update) { const s = list.find((x) => x.id === b.dataset.update); try { const code = await fetchText(s.source); const nm = parseMeta(code); if (nm.version === s.meta.version) return toast(`“${s.meta.name}” is up to date (v${s.meta.version}).`); await installDialog(code, s.source); draw(); } catch (err) { toast(err.message); } return; }
     if (b.dataset.install) { await installFromUrl(b.dataset.install); return draw(); }
     if (b.id === "us-paste") { const u = prompt("Link to a .user.js (or .user.css) file:"); if (u && /^https?:\/\//.test(u.trim())) { await installFromUrl(u.trim()); draw(); } return; }

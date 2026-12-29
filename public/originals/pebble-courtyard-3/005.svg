@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Pebble Courtyard · 03 / Evening Tea · Page 5</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#3e4e54"/>
+    <circle cx="357" cy="383" r="1.4" fill="#ffd98c" opacity="0.28"/><circle cx="440" cy="442" r="2.4" fill="#ffd98c" opacity="0.44"/><circle cx="523" cy="501" r="3.4" fill="#ffd98c" opacity="0.60"/><circle cx="606" cy="560" r="1.4" fill="#ffd98c" opacity="0.76"/><circle cx="689" cy="79" r="2.4" fill="#ffd98c" opacity="0.28"/><circle cx="772" cy="138" r="3.4" fill="#ffd98c" opacity="0.44"/><circle cx="855" cy="197" r="1.4" fill="#ffd98c" opacity="0.60"/><circle cx="78" cy="256" r="2.4" fill="#ffd98c" opacity="0.76"/><circle cx="161" cy="315" r="3.4" fill="#ffd98c" opacity="0.28"/><circle cx="244" cy="374" r="1.4" fill="#ffd98c" opacity="0.44"/><circle cx="327" cy="433" r="2.4" fill="#ffd98c" opacity="0.60"/><circle cx="410" cy="492" r="3.4" fill="#ffd98c" opacity="0.76"/><circle cx="493" cy="551" r="1.4" fill="#ffd98c" opacity="0.28"/><circle cx="576" cy="70" r="2.4" fill="#ffd98c" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <polygon points="476.32,271.2 502.32,339.2 574.3199999999999,343.2 518.3199999999999,387.2 536.3199999999999,457.2 476.32,417.2 416.32,457.2 434.32,387.2 378.32,343.2 450.32,339.2" fill="#ffd98c" stroke="#191a28" stroke-width="5"/>
+        <circle cx="476.32" cy="369.2" r="20" fill="#82c2a3" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">By dawn, the path looked brand new—</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">and another journey was already calling.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#21292c"/>
+    <circle cx="398" cy="486" r="1.4" fill="#ffd98c" opacity="0.28"/><circle cx="481" cy="77" r="2.4" fill="#ffd98c" opacity="0.44"/><circle cx="564" cy="136" r="3.4" fill="#ffd98c" opacity="0.60"/><circle cx="647" cy="195" r="1.4" fill="#ffd98c" opacity="0.76"/><circle cx="730" cy="254" r="2.4" fill="#ffd98c" opacity="0.28"/><circle cx="813" cy="313" r="3.4" fill="#ffd98c" opacity="0.44"/><circle cx="36" cy="372" r="1.4" fill="#ffd98c" opacity="0.60"/><circle cx="119" cy="431" r="2.4" fill="#ffd98c" opacity="0.76"/><circle cx="202" cy="490" r="3.4" fill="#ffd98c" opacity="0.28"/><circle cx="285" cy="81" r="1.4" fill="#ffd98c" opacity="0.44"/><circle cx="368" cy="140" r="2.4" fill="#ffd98c" opacity="0.60"/><circle cx="451" cy="199" r="3.4" fill="#ffd98c" opacity="0.76"/><circle cx="534" cy="258" r="1.4" fill="#ffd98c" opacity="0.28"/><circle cx="617" cy="317" r="2.4" fill="#ffd98c" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="300.48" r="88" fill="#ffd98c" opacity="0.18"/>
+        <rect x="438.32" y="254.48000000000002" width="76" height="98" rx="22" fill="#ffd98c" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 254.48000000000002v-20h48v20M476.32 352.48v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The first lantern flickered at dusk,</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">casting long shadows over the stone path.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">5</text>
+      </svg>

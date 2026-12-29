@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Harbor Bakery · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff8ee"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-172671"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-172671-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2e4057"/>
+          <stop offset="1" stop-color="#6b879e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-172671)">
+        <rect width="912" height="620" fill="url(#cp-172671-g)"/>
+        <ellipse cx="141.5" cy="116.8" rx="9" ry="4.5" fill="#ffd28a" opacity="0.54" transform="rotate(29 141.5 116.8)"/><ellipse cx="710.7" cy="375.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.71" transform="rotate(338 710.7 375.1)"/><ellipse cx="783.0" cy="167.8" rx="9" ry="4.5" fill="#ffd28a" opacity="0.82" transform="rotate(21 783.0 167.8)"/><ellipse cx="201.2" cy="115.2" rx="9" ry="4.5" fill="#ffd28a" opacity="0.69" transform="rotate(145 201.2 115.2)"/><ellipse cx="910.8" cy="598.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.83" transform="rotate(79 910.8 598.1)"/><ellipse cx="187.5" cy="471.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.57" transform="rotate(54 187.5 471.1)"/><ellipse cx="177.2" cy="141.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.51" transform="rotate(135 177.2 141.1)"/><ellipse cx="534.3" cy="29.9" rx="9" ry="4.5" fill="#ffd28a" opacity="0.47" transform="rotate(170 534.3 29.9)"/><ellipse cx="446.7" cy="476.2" rx="9" ry="4.5" fill="#ffd28a" opacity="0.68" transform="rotate(343 446.7 476.2)"/><ellipse cx="88.6" cy="606.3" rx="9" ry="4.5" fill="#ffd28a" opacity="0.79" transform="rotate(246 88.6 606.3)"/><ellipse cx="888.4" cy="58.9" rx="9" ry="4.5" fill="#ffd28a" opacity="0.44" transform="rotate(226 888.4 58.9)"/><ellipse cx="577.9" cy="162.2" rx="9" ry="4.5" fill="#ffd28a" opacity="0.47" transform="rotate(233 577.9 162.2)"/><ellipse cx="194.2" cy="80.0" rx="9" ry="4.5" fill="#ffd28a" opacity="0.49" transform="rotate(96 194.2 80.0)"/><ellipse cx="307.1" cy="334.7" rx="9" ry="4.5" fill="#ffd28a" opacity="0.63" transform="rotate(233 307.1 334.7)"/><ellipse cx="448.8" cy="233.3" rx="9" ry="4.5" fill="#ffd28a" opacity="0.54" transform="rotate(71 448.8 233.3)"/><ellipse cx="451.5" cy="54.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.57" transform="rotate(195 451.5 54.1)"/><ellipse cx="798.0" cy="412.1" rx="9" ry="4.5" fill="#ffd28a" opacity="0.50" transform="rotate(278 798.0 412.1)"/><ellipse cx="234.7" cy="48.9" rx="9" ry="4.5" fill="#ffd28a" opacity="0.57" transform="rotate(86 234.7 48.9)"/>
+        
+        <g transform="translate(456 421.6)">
+          <rect x="-190" y="-170" width="380" height="190" rx="8" fill="#fff8ee" stroke="#212a36" stroke-width="5"/>
+          <path d="M -220 -170 L -180 -230 L 180 -230 L 220 -170 Z" fill="#d96b6b" stroke="#212a36" stroke-width="5"/>
+          <path d="M -180 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M -120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M -60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 0 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M 60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/>
+          <rect x="-150" y="-110" width="170" height="96" rx="8" fill="#ffd28a" opacity=".75" stroke="#212a36" stroke-width="4"/>
+          <ellipse cx="-100" cy="-48" rx="30" ry="18" fill="#c98542" stroke="#212a36" stroke-width="3"/>
+          <ellipse cx="-30" cy="-48" rx="28" ry="16" fill="#d99a56" stroke="#212a36" stroke-width="3"/>
+          <rect x="65" y="-110" width="90" height="130" rx="6" fill="#6b879e" stroke="#212a36" stroke-width="4"/>
+          <circle cx="136" cy="-40" r="6" fill="#ffd28a"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#fff8ee" stroke="#212a36" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#212a36" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-172672"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-172672-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2e4057"/>
+          <stop offset="1" stop-color="#6b879e"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-172672)">
+        <rect width="912" height="736" fill="url(#cp-172672-g)"/>
+        <circle cx="141.8" cy="133.5" r="2.3" fill="#fff8ee" opacity="0.45"/><circle cx="406.5" cy="168.7" r="1.4" fill="#fff8ee" opacity="0.58"/><circle cx="335.0" cy="157.0" r="1.7" fill="#fff8ee" opacity="0.59"/><circle cx="180.1" cy="65.9" r="2.0" fill="#fff8ee" opacity="0.31"/><circle cx="138.5" cy="468.8" r="1.7" fill="#fff8ee" opacity="0.72"/><circle cx="817.7" cy="154.4" r="2.4" fill="#fff8ee" opacity="0.50"/><circle cx="284.3" cy="320.3" r="2.7" fill="#fff8ee" opacity="0.26"/><circle cx="360.9" cy="318.4" r="0.7" fill="#fff8ee" opacity="0.42"/><circle cx="413.2" cy="179.1" r="1.4" fill="#fff8ee" opacity="0.55"/><circle cx="869.8" cy="382.7" r="1.9" fill="#fff8ee" opacity="0.25"/><circle cx="644.5" cy="471.0" r="1.0" fill="#fff8ee" opacity="0.61"/><circle cx="216.6" cy="124.7" r="0.7" fill="#fff8ee" opacity="0.75"/><circle cx="465.8" cy="231.1" r="1.6" fill="#fff8ee" opacity="0.28"/><circle cx="353.1" cy="153.8" r="1.6" fill="#fff8ee" opacity="0.76"/><circle cx="417.1" cy="450.1" r="1.7" fill="#fff8ee" opacity="0.78"/><circle cx="129.5" cy="309.0" r="1.8" fill="#fff8ee" opacity="0.54"/><circle cx="182.0" cy="154.5" r="1.7" fill="#fff8ee" opacity="0.50"/><circle cx="28.1" cy="358.7" r="2.6" fill="#fff8ee" opacity="0.74"/><circle cx="385.9" cy="51.9" r="1.7" fill="#fff8ee" opacity="0.27"/><circle cx="568.3" cy="132.1" r="1.7" fill="#fff8ee" opacity="0.49"/><circle cx="801.9" cy="345.0" r="0.9" fill="#fff8ee" opacity="0.61"/><circle cx="770.1" cy="40.4" r="2.4" fill="#fff8ee" opacity="0.68"/><circle cx="437.9" cy="370.3" r="2.0" fill="#fff8ee" opacity="0.76"/><circle cx="321.1" cy="71.5" r="1.7" fill="#fff8ee" opacity="0.68"/><circle cx="417.3" cy="60.4" r="2.1" fill="#fff8ee" opacity="0.64"/><circle cx="890.2" cy="131.9" r="2.3" fill="#fff8ee" opacity="0.31"/><circle cx="532.1" cy="359.8" r="2.0" fill="#fff8ee" opacity="0.80"/><circle cx="200.4" cy="297.2" r="0.9" fill="#fff8ee" opacity="0.78"/><circle cx="412.8" cy="201.9" r="1.7" fill="#fff8ee" opacity="0.30"/><circle cx="752.5" cy="17.5" r="2.5" fill="#fff8ee" opacity="0.39"/><circle cx="756.6" cy="94.7" r="1.0" fill="#fff8ee" opacity="0.35"/><circle cx="364.1" cy="102.8" r="2.5" fill="#fff8ee" opacity="0.78"/><circle cx="50.6" cy="353.5" r="2.2" fill="#fff8ee" opacity="0.28"/><circle cx="94.9" cy="313.3" r="1.0" fill="#fff8ee" opacity="0.72"/><circle cx="473.8" cy="201.3" r="1.7" fill="#fff8ee" opacity="0.43"/><circle cx="372.3" cy="208.6" r="1.1" fill="#fff8ee" opacity="0.56"/>
+        
+        <g transform="translate(456 500.48)">
+          <rect x="-190" y="-170" width="380" height="190" rx="8" fill="#fff8ee" stroke="#212a36" stroke-width="5"/>
+          <path d="M -220 -170 L -180 -230 L 180 -230 L 220 -170 Z" fill="#d96b6b" stroke="#212a36" stroke-width="5"/>
+          <path d="M -180 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M -120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M -60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 0 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/><path d="M 60 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#fff8ee" stroke="#212a36" stroke-width="3"/><path d="M 120 -170 v 34 a 30 22 0 0 0 60 0 v -34 Z" fill="#ffd28a" stroke="#212a36" stroke-width="3"/>
+          <rect x="-150" y="-110" width="170" height="96" rx="8" fill="#ffd28a" opacity=".75" stroke="#212a36" stroke-width="4"/>
+          <ellipse cx="-100" cy="-48" rx="30" ry="18" fill="#c98542" stroke="#212a36" stroke-width="3"/>
+          <ellipse cx="-30" cy="-48" rx="28" ry="16" fill="#d99a56" stroke="#212a36" stroke-width="3"/>
+          <rect x="65" y="-110" width="90" height="130" rx="6" fill="#6b879e" stroke="#212a36" stroke-width="4"/>
+          <circle cx="136" cy="-40" r="6" fill="#ffd28a"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff8ee" stroke="#212a36" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 5: Lantern Loaf. Next chapter ready</text><text x="46" y="96" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">in Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#212a36" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Harbor Bakery · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#212a36" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

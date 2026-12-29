@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Crimson Gate Foxes · Ch. 3 · Page 5</title>
+    <rect width="1000" height="1500" fill="#fff6ec"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3638130"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3638130-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3638130)">
+        <rect width="912" height="730" fill="url(#cp5-3638130-g)"/>
+        <circle cx="184.4" cy="174.5" r="1.8" fill="#ffd178" opacity="0.26"/><circle cx="246.7" cy="454.9" r="0.8" fill="#ffd178" opacity="0.37"/><circle cx="270.1" cy="317.7" r="2.1" fill="#ffd178" opacity="0.49"/><circle cx="719.4" cy="62.9" r="0.9" fill="#ffd178" opacity="0.54"/><circle cx="585.6" cy="10.0" r="1.8" fill="#ffd178" opacity="0.37"/><circle cx="743.9" cy="9.1" r="0.7" fill="#ffd178" opacity="0.49"/><circle cx="167.5" cy="206.3" r="1.7" fill="#ffd178" opacity="0.71"/><circle cx="57.2" cy="77.4" r="1.1" fill="#ffd178" opacity="0.33"/><circle cx="170.1" cy="451.2" r="1.0" fill="#ffd178" opacity="0.59"/><circle cx="130.1" cy="78.4" r="1.0" fill="#ffd178" opacity="0.58"/><circle cx="489.4" cy="247.7" r="0.9" fill="#ffd178" opacity="0.41"/><circle cx="364.0" cy="224.5" r="0.7" fill="#ffd178" opacity="0.25"/><circle cx="549.2" cy="99.9" r="1.0" fill="#ffd178" opacity="0.42"/><circle cx="273.2" cy="230.2" r="2.0" fill="#ffd178" opacity="0.47"/><circle cx="599.4" cy="331.3" r="1.4" fill="#ffd178" opacity="0.80"/><circle cx="355.5" cy="458.1" r="0.9" fill="#ffd178" opacity="0.78"/><circle cx="791.4" cy="51.4" r="1.1" fill="#ffd178" opacity="0.52"/><circle cx="740.7" cy="367.4" r="1.2" fill="#ffd178" opacity="0.32"/><circle cx="767.1" cy="67.0" r="2.6" fill="#ffd178" opacity="0.56"/><circle cx="351.3" cy="430.5" r="0.9" fill="#ffd178" opacity="0.52"/><circle cx="671.6" cy="247.0" r="2.3" fill="#ffd178" opacity="0.35"/><circle cx="224.7" cy="403.2" r="2.0" fill="#ffd178" opacity="0.57"/><circle cx="856.7" cy="357.4" r="1.4" fill="#ffd178" opacity="0.76"/><circle cx="52.1" cy="115.1" r="0.9" fill="#ffd178" opacity="0.48"/><circle cx="271.8" cy="96.0" r="1.3" fill="#ffd178" opacity="0.34"/><circle cx="702.6" cy="408.4" r="1.0" fill="#ffd178" opacity="0.70"/><circle cx="840.5" cy="223.7" r="1.3" fill="#ffd178" opacity="0.33"/><circle cx="876.4" cy="429.1" r="1.6" fill="#ffd178" opacity="0.64"/><circle cx="494.3" cy="48.4" r="1.1" fill="#ffd178" opacity="0.65"/><circle cx="654.6" cy="285.8" r="1.2" fill="#ffd178" opacity="0.80"/><circle cx="399.1" cy="276.5" r="1.2" fill="#ffd178" opacity="0.33"/><circle cx="90.2" cy="60.6" r="2.6" fill="#ffd178" opacity="0.48"/><circle cx="838.7" cy="319.1" r="0.8" fill="#ffd178" opacity="0.48"/><circle cx="136.2" cy="392.6" r="1.0" fill="#ffd178" opacity="0.34"/><circle cx="347.3" cy="16.4" r="0.6" fill="#ffd178" opacity="0.60"/><circle cx="438.9" cy="361.5" r="2.3" fill="#ffd178" opacity="0.42"/><circle cx="826.9" cy="87.4" r="1.6" fill="#ffd178" opacity="0.26"/><circle cx="379.5" cy="265.5" r="0.9" fill="#ffd178" opacity="0.29"/>
+        <g transform="translate(456 525.6)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#1a1310"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    <text x="46" y="595" fill="#cc5d4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TRAVELER</text>
+    <text x="46" y="629" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Save a bookmark here. Tomorrow brings the next</text><text x="46" y="661" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3638131"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3638131-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3638131)">
+        <rect width="912" height="626" fill="url(#cp5-3638131-g)"/>
+        <circle cx="184.7" cy="186.5" r="1.1" fill="#ffd178" opacity="0.28"/><circle cx="854.5" cy="287.4" r="1.8" fill="#ffd178" opacity="0.32"/><circle cx="734.0" cy="295.9" r="0.9" fill="#ffd178" opacity="0.32"/><circle cx="698.3" cy="34.3" r="1.4" fill="#ffd178" opacity="0.80"/><circle cx="725.2" cy="14.8" r="2.5" fill="#ffd178" opacity="0.31"/><circle cx="462.2" cy="236.8" r="2.2" fill="#ffd178" opacity="0.53"/><circle cx="274.6" cy="356.7" r="0.8" fill="#ffd178" opacity="0.58"/><circle cx="795.8" cy="317.6" r="2.4" fill="#ffd178" opacity="0.42"/><circle cx="136.6" cy="226.8" r="1.9" fill="#ffd178" opacity="0.55"/><circle cx="911.3" cy="401.7" r="0.8" fill="#ffd178" opacity="0.66"/><circle cx="245.4" cy="167.5" r="2.1" fill="#ffd178" opacity="0.72"/><circle cx="2.8" cy="192.2" r="1.6" fill="#ffd178" opacity="0.66"/><circle cx="820.8" cy="229.7" r="1.5" fill="#ffd178" opacity="0.35"/><circle cx="319.2" cy="108.5" r="1.6" fill="#ffd178" opacity="0.69"/><circle cx="567.6" cy="106.9" r="2.1" fill="#ffd178" opacity="0.60"/><circle cx="33.6" cy="213.3" r="0.9" fill="#ffd178" opacity="0.32"/><circle cx="175.5" cy="312.0" r="2.7" fill="#ffd178" opacity="0.64"/><circle cx="534.1" cy="181.1" r="2.7" fill="#ffd178" opacity="0.61"/><circle cx="176.4" cy="328.2" r="1.0" fill="#ffd178" opacity="0.32"/><circle cx="775.6" cy="310.3" r="0.9" fill="#ffd178" opacity="0.43"/><circle cx="454.6" cy="243.9" r="2.6" fill="#ffd178" opacity="0.70"/><circle cx="580.1" cy="321.9" r="1.5" fill="#ffd178" opacity="0.43"/><circle cx="498.1" cy="174.6" r="2.7" fill="#ffd178" opacity="0.78"/><circle cx="118.7" cy="15.5" r="2.1" fill="#ffd178" opacity="0.45"/><circle cx="390.1" cy="321.0" r="1.0" fill="#ffd178" opacity="0.33"/><circle cx="134.1" cy="153.8" r="1.9" fill="#ffd178" opacity="0.28"/><circle cx="719.0" cy="35.4" r="2.0" fill="#ffd178" opacity="0.46"/><circle cx="168.2" cy="320.8" r="2.7" fill="#ffd178" opacity="0.48"/><circle cx="492.0" cy="371.7" r="1.0" fill="#ffd178" opacity="0.50"/><circle cx="266.8" cy="263.8" r="2.0" fill="#ffd178" opacity="0.41"/><circle cx="350.6" cy="354.4" r="0.8" fill="#ffd178" opacity="0.34"/><circle cx="689.4" cy="244.3" r="2.3" fill="#ffd178" opacity="0.77"/><circle cx="142.3" cy="393.4" r="1.3" fill="#ffd178" opacity="0.61"/><circle cx="535.7" cy="396.5" r="1.1" fill="#ffd178" opacity="0.65"/><circle cx="882.4" cy="231.2" r="2.4" fill="#ffd178" opacity="0.70"/><circle cx="761.2" cy="314.6" r="1.8" fill="#ffd178" opacity="0.64"/><circle cx="159.5" cy="374.3" r="1.1" fill="#ffd178" opacity="0.70"/><circle cx="638.2" cy="90.4" r="2.6" fill="#ffd178" opacity="0.50"/>
+        <g transform="translate(456 450.71999999999997)">
+        <rect x="-130" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="104" y="-200" width="26" height="210" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M -185 -215 Q 0 -195 185 -215 L 172 -186 Q 0 -170 -172 -186 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-162" y="-145" width="324" height="20" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <rect x="-20" y="-186" width="40" height="58" rx="4" fill="#1a1310"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    <text x="46" y="52" fill="#cc5d4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KITSUNE</text>
+    <text x="46" y="86" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Always.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Crimson Gate Foxes · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

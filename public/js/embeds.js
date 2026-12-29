@@ -87,21 +87,22 @@ export function preview(url) {
   return previews.get(url);
 }
 async function fill(c) {
-  const info = JSON.parse(c.dataset.kbx);
-  if (info.generic && !info.page) return;
+  let info; try { info = JSON.parse(c.dataset.kbx || "null"); } catch { return; }
+  if (!info || (info.generic && !info.page)) return;
   const d = await preview(info.page || info.src); if (!d) return;
   if (d.embed && (!info.player || info.provider === "bluesky")) { info.player = d.embed; c.dataset.kbx = JSON.stringify(info); }
-  const t = $(".kbx-title", c); if (d.title && !t.textContent.trim().replace(/^Embedded from.*/, "")) t.textContent = d.title;
-  if (d.author) $(".kbx-author", c).textContent = d.author;
-  if (d.text && info.kind !== "video") { const p = $(".kbx-text", c); p.textContent = d.text; p.hidden = false; }
-  if (d.thumb && !$(".kbx-thumb", c)) { const im = c.ownerDocument.createElement("img"); im.className = "kbx-thumb"; im.src = d.thumb; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; $(".kbx-media", c).prepend(im); }
-  if (d.provider && info.generic) $(".kbx-badge", c).firstChild.textContent = d.provider;
+  const t = $(".kbx-title", c); if (t && d.title && !t.textContent.trim().replace(/^Embedded from.*/, "")) t.textContent = d.title;
+  const au = $(".kbx-author", c); if (au && d.author) au.textContent = d.author;
+  if (d.text && info.kind !== "video") { const p = $(".kbx-text", c); if (p) { p.textContent = d.text; p.hidden = false; } }
+  if (d.thumb && !$(".kbx-thumb", c)) { const media = $(".kbx-media", c); if (media) { const im = c.ownerDocument.createElement("img"); im.className = "kbx-thumb"; im.src = d.thumb; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; media.prepend(im); } }
+  const badge = $(".kbx-badge", c); if (badge?.firstChild && d.provider && info.generic) badge.firstChild.textContent = d.provider;
   if (info.kind === "post" && !d.thumb) c.classList.add("kbx-textonly");
 }
 
 /** Play a card where it is. */
 export function playInline(c) {
-  const info = JSON.parse(c.dataset.kbx);
+  let info; try { info = JSON.parse(c?.dataset?.kbx || "null"); } catch { return; }
+  if (!info) return;
   if (!info.player) { window.open(info.page, "_blank", "noopener"); return; }
   const media = $(".kbx-media", c);
   media.innerHTML = "";

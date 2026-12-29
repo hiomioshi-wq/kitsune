@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Open Folio Guild · Ch. 5 · Page 2</title>
+    <rect width="1000" height="1500" fill="#faf6f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3549563"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3549563-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3549563)">
+        <rect width="912" height="620" fill="url(#cp5-3549563-g)"/>
+        <ellipse cx="800.6" cy="4.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.67" transform="rotate(349 800.6 4.6)"/><ellipse cx="322.3" cy="279.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.53" transform="rotate(160 322.3 279.2)"/><ellipse cx="841.7" cy="389.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.70" transform="rotate(205 841.7 389.9)"/><ellipse cx="109.1" cy="310.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.79" transform="rotate(338 109.1 310.7)"/><ellipse cx="212.4" cy="480.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.72" transform="rotate(309 212.4 480.6)"/><ellipse cx="287.0" cy="593.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.55" transform="rotate(204 287.0 593.7)"/><ellipse cx="565.2" cy="342.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.53" transform="rotate(328 565.2 342.4)"/><ellipse cx="738.0" cy="417.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.60" transform="rotate(332 738.0 417.7)"/><ellipse cx="451.8" cy="366.1" rx="9" ry="4.5" fill="#ffd98a" opacity="0.62" transform="rotate(347 451.8 366.1)"/><ellipse cx="870.0" cy="599.1" rx="9" ry="4.5" fill="#ffd98a" opacity="0.40" transform="rotate(168 870.0 599.1)"/><ellipse cx="77.8" cy="503.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.70" transform="rotate(139 77.8 503.2)"/><ellipse cx="865.5" cy="256.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.84" transform="rotate(323 865.5 256.4)"/><ellipse cx="413.7" cy="470.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.44" transform="rotate(350 413.7 470.6)"/><ellipse cx="23.5" cy="134.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.61" transform="rotate(305 23.5 134.0)"/><ellipse cx="311.0" cy="304.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.81" transform="rotate(196 311.0 304.0)"/><ellipse cx="401.8" cy="75.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.79" transform="rotate(325 401.8 75.0)"/>
+        <g transform="translate(456 347.20000000000005)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0f1726" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Eri traced the quiet trail past the old milepost.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3549564"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3549564-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3549564)">
+        <rect width="912" height="736" fill="url(#cp5-3549564-g)"/>
+        <ellipse cx="800.9" cy="72.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.68" transform="rotate(235 800.9 72.2)"/><ellipse cx="18.1" cy="145.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.50" transform="rotate(315 18.1 145.7)"/><ellipse cx="393.6" cy="505.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.56" transform="rotate(9 393.6 505.2)"/><ellipse cx="88.0" cy="333.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.55" transform="rotate(61 88.0 333.4)"/><ellipse cx="352.1" cy="581.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.67" transform="rotate(56 352.1 581.7)"/><ellipse cx="5.3" cy="383.0" rx="9" ry="4.5" fill="#ffd98a" opacity="0.59" transform="rotate(85 5.3 383.0)"/><ellipse cx="672.3" cy="731.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.42" transform="rotate(184 672.3 731.7)"/><ellipse cx="564.6" cy="214.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.67" transform="rotate(184 564.6 214.2)"/><ellipse cx="418.3" cy="144.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.59" transform="rotate(130 418.3 144.9)"/><ellipse cx="739.2" cy="580.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.47" transform="rotate(132 739.2 580.2)"/><ellipse cx="745.8" cy="516.1" rx="9" ry="4.5" fill="#ffd98a" opacity="0.50" transform="rotate(341 745.8 516.1)"/><ellipse cx="504.3" cy="303.8" rx="9" ry="4.5" fill="#ffd98a" opacity="0.73" transform="rotate(106 504.3 303.8)"/><ellipse cx="685.3" cy="83.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.83" transform="rotate(59 685.3 83.3)"/><ellipse cx="69.5" cy="734.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.80" transform="rotate(231 69.5 734.3)"/><ellipse cx="279.2" cy="40.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.65" transform="rotate(306 279.2 40.4)"/><ellipse cx="79.9" cy="500.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.41" transform="rotate(325 79.9 500.3)"/>
+        <g transform="translate(456 412.16)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0f1726" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="124" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    <text x="46" y="52" fill="#d95b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">ERI</text>
+    <text x="46" y="86" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Look—someone left a lantern right where we needed</text><text x="46" y="118" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">it.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Open Folio Guild · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

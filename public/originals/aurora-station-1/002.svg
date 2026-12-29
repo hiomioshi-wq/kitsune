@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Aurora Station · 01 / Northern Frequency · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#112233"/>
+    <circle cx="114" cy="98" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="193" cy="151" r="2.4" fill="#88ffd4" opacity="0.44"/><circle cx="272" cy="204" r="3.4" fill="#88ffd4" opacity="0.60"/><circle cx="351" cy="257" r="1.4" fill="#88ffd4" opacity="0.76"/><circle cx="430" cy="310" r="2.4" fill="#88ffd4" opacity="0.28"/><circle cx="509" cy="363" r="3.4" fill="#88ffd4" opacity="0.44"/><circle cx="588" cy="416" r="1.4" fill="#88ffd4" opacity="0.60"/><circle cx="667" cy="29" r="2.4" fill="#88ffd4" opacity="0.76"/><circle cx="746" cy="82" r="3.4" fill="#88ffd4" opacity="0.28"/><circle cx="825" cy="135" r="1.4" fill="#88ffd4" opacity="0.44"/><circle cx="44" cy="188" r="2.4" fill="#88ffd4" opacity="0.60"/><circle cx="123" cy="241" r="3.4" fill="#88ffd4" opacity="0.76"/><circle cx="202" cy="294" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="281" cy="347" r="2.4" fill="#88ffd4" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 368.2V272.2L476.32 200.2L571.3199999999999 272.2V368.2Z" fill="#d99266" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="288.2" width="68" height="46" rx="6" fill="#88ffd4" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 368.2V334.2h40v34" fill="#191a28"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Beyond the archway, lanterns swayed slowly</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">counting the wind along the quiet street.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#1f425c"/>
+    <circle cx="157" cy="135" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="236" cy="188" r="2.4" fill="#88ffd4" opacity="0.44"/><circle cx="315" cy="241" r="3.4" fill="#88ffd4" opacity="0.60"/><circle cx="394" cy="294" r="1.4" fill="#88ffd4" opacity="0.76"/><circle cx="473" cy="347" r="2.4" fill="#88ffd4" opacity="0.28"/><circle cx="552" cy="400" r="3.4" fill="#88ffd4" opacity="0.44"/><circle cx="631" cy="453" r="1.4" fill="#88ffd4" opacity="0.60"/><circle cx="710" cy="506" r="2.4" fill="#88ffd4" opacity="0.76"/><circle cx="789" cy="559" r="3.4" fill="#88ffd4" opacity="0.28"/><circle cx="868" cy="44" r="1.4" fill="#88ffd4" opacity="0.44"/><circle cx="87" cy="97" r="2.4" fill="#88ffd4" opacity="0.60"/><circle cx="166" cy="150" r="3.4" fill="#88ffd4" opacity="0.76"/><circle cx="245" cy="203" r="1.4" fill="#88ffd4" opacity="0.28"/><circle cx="324" cy="256" r="2.4" fill="#88ffd4" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="365.48" r="60" fill="#d99266" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 331.48L448.32 277.48L472.32 313.48M522.3199999999999 331.48L504.32 277.48L480.32 313.48" fill="#d99266" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="357.48" r="6" fill="#191a28"/><circle cx="494.32" cy="357.48" r="6" fill="#191a28"/>
+        <path d="M464.32 381.48Q476.32 393.48 488.32 381.48" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The air smelled of cedar, rain, and warm paper,</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">promising a story worth staying up for.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

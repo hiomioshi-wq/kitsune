@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('warren-color-scheme') ?? 'light dark';
+      } catch {}
+    </script>
+    <title>Down the Warren — An Archive of Historical Rabbit Holes</title>
+    <meta
+      name="description"
+      content="An editorial index of bizarre, unsolved, and deeply weird historical rabbit holes—complete with timelines, theories, depth ratings, and cross-referenced trails."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <a href="#top" class="brand" aria-label="Down the Warren home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="14" cy="14" r="12" opacity="0.35" />
+              <circle cx="14" cy="14" r="8.2" opacity="0.6" />
+              <circle cx="14" cy="14" r="4.4" />
+              <circle cx="14" cy="14" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Down the Warren</strong>
+            <small>Curated Historical Rabbit Holes</small>
+          </span>
+        </a>
+
+        <div class="masthead-search">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" />
+            <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search mysteries, eras, places..."
+            aria-label="Search rabbit holes"
+            autocomplete="off"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <nav class="masthead-actions" aria-label="Archive tools">
+          <button type="button" id="randomBtn" class="btn btn-ghost" title="Open a random rabbit hole">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="3" width="14" height="14" rx="3" />
+              <circle cx="7" cy="7" r="1" fill="currentColor" stroke="none" />
+              <circle cx="13" cy="13" r="1" fill="currentColor" stroke="none" />
+              <circle cx="10" cy="10" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="btn-label">Random</span>
+          </button>
+
+          <button type="button" id="savedBtn" class="btn btn-ghost" aria-haspopup="dialog" aria-controls="savedDialog">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M5 3.5h10a1 1 0 0 1 1 1v12.5l-6-3.5-6 3.5V4.5a1 1 0 0 1 1-1z" stroke-linejoin="round" />
+            </svg>
+            <span class="btn-label">Queue</span>
+            <span id="savedCount" class="count-badge" hidden>0</span>
+          </button>
+
+          <button type="button" id="themeToggle" class="btn btn-icon" aria-label="Toggle color theme" title="Toggle light/dark theme">
+            <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a7 7 0 1 0 8.8 8.8z" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.8" />
+              <path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke-linecap="round" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Archival Index · Est. Late Night</p>
+            <h1>History is much stranger than the textbooks admit.</h1>
+            <p class="hero-lead">
+              A field guide to documented oddities, uncrackable manuscripts, accidental wars,
+              and unsolved radio signals. Pick a dossier, check the depth meter, and follow the
+              cross-referenced trails until morning.
+            </p>
+            <dl class="hero-stats">
+              <div>
+                <dt>Dossiers</dt>
+                <dd id="statCount">18</dd>
+              </div>
+              <div>
+                <dt>Explored</dt>
+                <dd id="statExplored">0</dd>
+              </div>
+              <div>
+                <dt>Connected Trails</dt>
+                <dd id="statTrails">0</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside id="featuredSlot" class="featured-card" aria-label="Featured rabbit hole"></aside>
+        </div>
+      </section>
+
+      <section class="controls-bar" aria-label="Filter and sort dossiers">
+        <div class="container">
+          <div class="controls-top">
+            <div class="era-pills" id="eraFilters" role="group" aria-label="Filter by historical era"></div>
+
+            <div class="controls-selects">
+              <label class="select-wrap">
+                <span class="sr-only">Category</span>
+                <select id="categoryFilter" aria-label="Filter by category"></select>
+              </label>
+
+              <label class="select-wrap">
+                <span class="sr-only">Sort dossiers</span>
+                <select id="sortSelect" aria-label="Sort dossiers">
+                  <option value="curated">Sort: Curated Order</option>
+                  <option value="depth-desc">Sort: Deepest First</option>
+                  <option value="chrono-asc">Sort: Oldest First</option>
+                  <option value="chrono-desc">Sort: Most Recent</option>
+                  <option value="read-asc">Sort: Shortest Read</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <p id="resultsCount" class="mono-meta"></p>
+            <button type="button" id="resetFiltersBtn" class="text-btn" hidden>Reset filters</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-section" aria-label="Rabbit hole dossiers">
+        <div class="container">
+          <div id="cardsGrid" class="cards-grid"></div>
+
+          <div id="emptyState" class="empty-state" hidden>
+            <p class="eyebrow">No Dossiers Found</p>
+            <h2>That trail went cold.</h2>
+            <p>Try clearing a filter or searching for another era, place, or mystery.</p>
+            <button type="button" id="emptyResetBtn" class="btn btn-primary">Show all rabbit holes</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong class="footer-brand">Down the Warren</strong>
+          <p class="footer-note">
+            Every entry links to public historical summaries so you can verify facts, inspect theories,
+            and keep digging.
+          </p>
+        </div>
+        <p class="mono-meta">Depth scale: ●○○○○ Afternoon Detour → ●●●●● 3 AM Abyss</p>
+      </div>
+    </footer>
+
+    <!-- Dossier Reader Modal -->
+    <dialog id="dossierDialog" class="dossier-dialog" closedby="any" aria-labelledby="dossierTitle">
+      <div class="dossier-shell">
+        <div class="dossier-topbar">
+          <div id="dossierTrail" class="trail-bar" aria-label="Reading trail"></div>
+          <div class="dossier-top-actions">
+            <button type="button" id="prevDossierBtn" class="btn btn-icon" aria-label="Previous dossier" title="Previous (←)">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12.5 5L7.5 10l5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" id="nextDossierBtn" class="btn btn-icon" aria-label="Next dossier" title="Next (→)">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" id="closeDossierBtn" class="btn btn-icon" aria-label="Close dossier" title="Close (Esc)" autofocus>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <article id="dossierBody" class="dossier-body"></article>
+      </div>
+    </dialog>
+
+    <!-- Saved Reading Queue Modal -->
+    <dialog id="savedDialog" class="queue-dialog" closedby="any" aria-labelledby="savedTitle">
+      <div class="queue-shell">
+        <div class="queue-header">
+          <div>
+            <p class="eyebrow">Late-Night Reading List</p>
+            <h1 id="savedTitle">Your Queue</h1>
+          </div>
+          <button type="button" id="closeSavedBtn" class="btn btn-icon" aria-label="Close queue" autofocus>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

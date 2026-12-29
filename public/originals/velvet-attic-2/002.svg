@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Velvet Attic · 02 / Starlit Hem · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#4a3659"/>
+    <circle cx="29" cy="235" r="1.4" fill="#f5cf93" opacity="0.28"/><circle cx="112" cy="294" r="2.4" fill="#f5cf93" opacity="0.44"/><circle cx="195" cy="353" r="3.4" fill="#f5cf93" opacity="0.60"/><circle cx="278" cy="412" r="1.4" fill="#f5cf93" opacity="0.76"/><circle cx="361" cy="31" r="2.4" fill="#f5cf93" opacity="0.28"/><circle cx="444" cy="90" r="3.4" fill="#f5cf93" opacity="0.44"/><circle cx="527" cy="149" r="1.4" fill="#f5cf93" opacity="0.60"/><circle cx="610" cy="208" r="2.4" fill="#f5cf93" opacity="0.76"/><circle cx="693" cy="267" r="3.4" fill="#f5cf93" opacity="0.28"/><circle cx="776" cy="326" r="1.4" fill="#f5cf93" opacity="0.44"/><circle cx="859" cy="385" r="2.4" fill="#f5cf93" opacity="0.60"/><circle cx="82" cy="444" r="3.4" fill="#f5cf93" opacity="0.76"/><circle cx="165" cy="63" r="1.4" fill="#f5cf93" opacity="0.28"/><circle cx="248" cy="122" r="2.4" fill="#f5cf93" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 372.2Q476.32 211.2 611.3199999999999 372.2" stroke="#f5cf93" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 374.2H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="302.2" r="15" fill="#998ce6" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="302.2" r="15" fill="#f5cf93" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">A folded note rested on the wooden sill,</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">addressed in neat, careful brushstrokes.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#261c2e"/>
+    <circle cx="70" cy="138" r="1.4" fill="#f5cf93" opacity="0.28"/><circle cx="153" cy="197" r="2.4" fill="#f5cf93" opacity="0.44"/><circle cx="236" cy="256" r="3.4" fill="#f5cf93" opacity="0.60"/><circle cx="319" cy="315" r="1.4" fill="#f5cf93" opacity="0.76"/><circle cx="402" cy="374" r="2.4" fill="#f5cf93" opacity="0.28"/><circle cx="485" cy="433" r="3.4" fill="#f5cf93" opacity="0.44"/><circle cx="568" cy="492" r="1.4" fill="#f5cf93" opacity="0.60"/><circle cx="651" cy="551" r="2.4" fill="#f5cf93" opacity="0.76"/><circle cx="734" cy="42" r="3.4" fill="#f5cf93" opacity="0.28"/><circle cx="817" cy="101" r="1.4" fill="#f5cf93" opacity="0.44"/><circle cx="40" cy="160" r="2.4" fill="#f5cf93" opacity="0.60"/><circle cx="123" cy="219" r="3.4" fill="#f5cf93" opacity="0.76"/><circle cx="206" cy="278" r="1.4" fill="#f5cf93" opacity="0.28"/><circle cx="289" cy="337" r="2.4" fill="#f5cf93" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 433.48V337.48L476.32 265.48L571.3199999999999 337.48V433.48Z" fill="#998ce6" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="353.48" width="68" height="46" rx="6" fill="#f5cf93" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 433.48V399.48h40v34" fill="#191a28"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">They stepped outside into the cool air,</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">listening to the quiet hum of the town.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

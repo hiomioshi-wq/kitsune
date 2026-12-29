@@ -1,7 +1,26 @@
-// Focus timer: a small countdown that stays on screen in every view and reader.
+// Unified Focus & Reading Sprint Timer: one global countdown with pause/resume,
+// session log, live tick listeners, and a floating pill visible in every view & reader.
 import { toast, fmtDuration } from "./util.js";
 
-let end = 0, iv = 0, pill = null, length = 0;
+const SPRINT_LOG_KEY = "kitsune.rs.sprints.v1";
+
+let totalSec = 0;
+let leftSec = 0;
+let running = false;
+let paused = false;
+let iv = 0;
+let pill = null;
+const listeners = new Set();
+
+function loadLog() {
+  try {
+    const v = JSON.parse(localStorage.getItem(SPRINT_LOG_KEY) || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch { return []; }
+}
+function saveLog(list) {
+  try { localStorage.setItem(SPRINT_LOG_KEY, JSON.stringify(list.slice(0, 100))); } catch {}
+}
 
 function chime() {
   try {
@@ -12,42 +31,116 @@ function chime() {
       g.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.28);
       g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.28 + 0.03);
       g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.28 + 0.9);
-      o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + i * 0.28); o.stop(ctx.currentTime + i * 0.28 + 1);
+      o.connect(g).connect(ctx.destination);
+      o.start(ctx.currentTime + i * 0.28);
+      o.stop(ctx.currentTime + i * 0.28 + 1);
     });
   } catch {}
 }
 
-function draw() {
-  if (!pill) return;
-  const left = Math.max(0, Math.round((end - Date.now()) / 1000));
-  pill.querySelector("span").textContent = fmtDuration(left);
-  pill.style.setProperty("--p", `${100 - (left / (length * 60)) * 100}%`);
-  if (left <= 0) {
-    stopFocus(true);
-    chime();
-    toast(`Focus session done: ${length} minutes. Stretch, then go again?`, { action: "Again", onAction: () => startFocus(length), ms: 9000 });
+function emit() {
+  const st = getFocusState();
+  for (const fn of listeners) {
+    try { fn(st); } catch {}
   }
 }
 
-export function startFocus(minutes) {
-  stopFocus(true);
-  length = minutes;
-  end = Date.now() + minutes * 60_000;
+export function onFocusTick(fn) {
+  if (typeof fn !== "function") return () => {};
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+export function getFocusState() {
+  const log = loadLog();
+  return {
+    totalSec,
+    leftSec,
+    running: running && !paused,
+    paused,
+    active: running,
+    completedCount: log.length,
+    totalMinutes: log.reduce((a, x) => a + (x.mins || 0), 0),
+  };
+}
+
+function ensurePill() {
+  if (pill) return pill;
   pill = document.createElement("button");
   pill.type = "button";
   pill.className = "focus-pill";
-  pill.title = "Focus timer. Click to stop.";
+  pill.title = "Focus timer. Click to pause/resume (Shift-click to stop).";
   pill.innerHTML = `<i></i><span></span>`;
-  pill.onclick = () => { stopFocus(); };
+  pill.onclick = (e) => {
+    if (e.shiftKey) stopFocus();
+    else toggleFocusPause();
+  };
   document.body.append(pill);
+  return pill;
+}
+
+function draw() {
+  if (!pill) return;
+  const label = paused ? `${fmtDuration(leftSec)} ⏸` : fmtDuration(leftSec);
+  pill.querySelector("span").textContent = label;
+  pill.style.setProperty("--p", `${totalSec ? 100 - (leftSec / totalSec) * 100 : 0}%`);
+}
+
+function tick() {
+  if (!running || paused) return;
+  leftSec = Math.max(0, leftSec - 1);
   draw();
-  iv = setInterval(draw, 1000);
+  emit();
+  if (leftSec <= 0) {
+    const mins = Math.max(1, Math.round(totalSec / 60));
+    const log = loadLog();
+    log.unshift({ mins, at: new Date().toISOString() });
+    saveLog(log);
+    stopFocus(true);
+    chime();
+    toast(`Focus session done: ${mins} minutes (${log.length} completed). Stretch, then go again?`, {
+      action: "Again",
+      onAction: () => startFocus(mins),
+      ms: 9000,
+    });
+  }
+}
+
+export function startFocus(minutes = 25, onTick) {
+  if (onTick) listeners.add(onTick);
+  clearInterval(iv);
+  totalSec = Math.max(1, Math.round(minutes * 60));
+  leftSec = totalSec;
+  running = true;
+  paused = false;
+  ensurePill();
+  draw();
+  iv = setInterval(tick, 1000);
+  emit();
   toast(`Focus timer: ${minutes} minutes. Happy reading.`);
 }
 
-export function stopFocus(silent = false) {
-  clearInterval(iv); iv = 0;
-  if (pill) { pill.remove(); pill = null; if (!silent) toast("Focus timer stopped."); }
+export function toggleFocusPause(onTick) {
+  if (onTick) listeners.add(onTick);
+  if (!running) return startFocus(Math.max(1, Math.round((totalSec || 25 * 60) / 60)));
+  paused = !paused;
+  draw();
+  emit();
+  toast(paused ? "Focus timer paused." : "Focus timer resumed.");
 }
 
-export const focusRunning = () => !!pill;
+export function stopFocus(silent = false) {
+  clearInterval(iv);
+  iv = 0;
+  running = false;
+  paused = false;
+  leftSec = totalSec;
+  if (pill) {
+    pill.remove();
+    pill = null;
+    if (!silent) toast("Focus timer stopped.");
+  }
+  emit();
+}
+
+export const focusRunning = () => running;

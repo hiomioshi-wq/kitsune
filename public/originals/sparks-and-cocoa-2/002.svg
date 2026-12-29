@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Sparks &amp; Cocoa · Ch. 2 · Page 2</title>
+    <rect width="1000" height="1500" fill="#fff6ec"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3881542"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3881542-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3881542)">
+        <rect width="912" height="620" fill="url(#cp5-3881542-g)"/>
+        <circle cx="489.8" cy="303.3" r="2.2" fill="#ffd178" opacity="0.39"/><circle cx="141.5" cy="304.8" r="2.1" fill="#ffd178" opacity="0.71"/><circle cx="605.7" cy="129.9" r="2.7" fill="#ffd178" opacity="0.77"/><circle cx="489.2" cy="388.4" r="1.9" fill="#ffd178" opacity="0.64"/><circle cx="196.2" cy="386.6" r="1.8" fill="#ffd178" opacity="0.41"/><circle cx="620.8" cy="125.8" r="2.2" fill="#ffd178" opacity="0.45"/><circle cx="180.4" cy="223.7" r="2.6" fill="#ffd178" opacity="0.32"/><circle cx="8.0" cy="145.1" r="0.7" fill="#ffd178" opacity="0.68"/><circle cx="902.3" cy="60.7" r="2.3" fill="#ffd178" opacity="0.69"/><circle cx="484.1" cy="69.6" r="2.7" fill="#ffd178" opacity="0.62"/><circle cx="152.2" cy="293.3" r="2.2" fill="#ffd178" opacity="0.69"/><circle cx="645.5" cy="208.9" r="0.7" fill="#ffd178" opacity="0.69"/><circle cx="820.8" cy="126.0" r="1.2" fill="#ffd178" opacity="0.42"/><circle cx="798.1" cy="152.6" r="2.0" fill="#ffd178" opacity="0.33"/><circle cx="825.7" cy="157.9" r="1.4" fill="#ffd178" opacity="0.49"/><circle cx="209.1" cy="310.4" r="1.8" fill="#ffd178" opacity="0.73"/><circle cx="880.1" cy="257.9" r="2.8" fill="#ffd178" opacity="0.49"/><circle cx="343.2" cy="355.1" r="2.0" fill="#ffd178" opacity="0.32"/><circle cx="5.4" cy="387.9" r="1.7" fill="#ffd178" opacity="0.56"/><circle cx="404.4" cy="207.7" r="2.5" fill="#ffd178" opacity="0.55"/><circle cx="677.2" cy="341.5" r="1.2" fill="#ffd178" opacity="0.70"/><circle cx="686.5" cy="344.7" r="0.6" fill="#ffd178" opacity="0.66"/><circle cx="804.7" cy="13.1" r="1.7" fill="#ffd178" opacity="0.57"/><circle cx="52.4" cy="214.6" r="2.2" fill="#ffd178" opacity="0.53"/><circle cx="814.4" cy="194.7" r="2.2" fill="#ffd178" opacity="0.72"/><circle cx="311.0" cy="5.1" r="1.5" fill="#ffd178" opacity="0.68"/><circle cx="303.3" cy="275.5" r="2.2" fill="#ffd178" opacity="0.57"/><circle cx="162.3" cy="118.1" r="1.5" fill="#ffd178" opacity="0.54"/><circle cx="676.7" cy="96.9" r="1.3" fill="#ffd178" opacity="0.54"/><circle cx="600.4" cy="367.9" r="2.8" fill="#ffd178" opacity="0.46"/><circle cx="91.7" cy="321.9" r="1.4" fill="#ffd178" opacity="0.34"/><circle cx="796.6" cy="110.4" r="2.1" fill="#ffd178" opacity="0.32"/><circle cx="768.6" cy="109.0" r="1.8" fill="#ffd178" opacity="0.38"/><circle cx="880.2" cy="111.6" r="1.6" fill="#ffd178" opacity="0.77"/><circle cx="400.4" cy="151.4" r="2.0" fill="#ffd178" opacity="0.37"/><circle cx="672.0" cy="108.2" r="0.7" fill="#ffd178" opacity="0.54"/><circle cx="490.9" cy="199.7" r="1.5" fill="#ffd178" opacity="0.56"/><circle cx="754.7" cy="120.8" r="1.2" fill="#ffd178" opacity="0.76"/>
+        <path d="M 0 620 L 0 471.2 Q 456 409.20000000000005 912 471.2 L 912 620 Z" fill="#1a1310" opacity=".55"/>
+        <circle cx="456" cy="403" r="140" fill="#ffd178" opacity=".22"/>
+        <path d="M 456 279 Q 532 359.59999999999997 498 434 Q 456 458.8 414 434 Q 380 359.59999999999997 456 279 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M 456 328.6 Q 494 384.4 456 434 Q 418 384.4 456 328.6 Z" fill="#ffd178"/>
+        <rect x="382" y="427.79999999999995" width="148" height="22" rx="8" fill="#5e3e29" stroke="#1a1310" stroke-width="4"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Nico traced the quiet trail past the old milepost.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3881543"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3881543-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#664838"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3881543)">
+        <rect width="912" height="736" fill="url(#cp5-3881543-g)"/>
+        <ellipse cx="490.2" cy="620.7" rx="9" ry="4.5" fill="#ffd178" opacity="0.53" transform="rotate(152 490.2 620.7)"/><ellipse cx="749.3" cy="370.9" rx="9" ry="4.5" fill="#ffd178" opacity="0.74" transform="rotate(43 749.3 370.9)"/><ellipse cx="157.7" cy="279.5" rx="9" ry="4.5" fill="#ffd178" opacity="0.68" transform="rotate(148 157.7 279.5)"/><ellipse cx="468.1" cy="673.8" rx="9" ry="4.5" fill="#ffd178" opacity="0.48" transform="rotate(299 468.1 673.8)"/><ellipse cx="335.9" cy="717.3" rx="9" ry="4.5" fill="#ffd178" opacity="0.48" transform="rotate(304 335.9 717.3)"/><ellipse cx="339.1" cy="643.9" rx="9" ry="4.5" fill="#ffd178" opacity="0.59" transform="rotate(149 339.1 643.9)"/><ellipse cx="287.5" cy="733.7" rx="9" ry="4.5" fill="#ffd178" opacity="0.80" transform="rotate(175 287.5 733.7)"/><ellipse cx="746.6" cy="719.4" rx="9" ry="4.5" fill="#ffd178" opacity="0.82" transform="rotate(223 746.6 719.4)"/><ellipse cx="868.8" cy="557.1" rx="9" ry="4.5" fill="#ffd178" opacity="0.73" transform="rotate(64 868.8 557.1)"/><ellipse cx="353.3" cy="732.1" rx="9" ry="4.5" fill="#ffd178" opacity="0.77" transform="rotate(300 353.3 732.1)"/><ellipse cx="820.3" cy="454.4" rx="9" ry="4.5" fill="#ffd178" opacity="0.56" transform="rotate(102 820.3 454.4)"/><ellipse cx="284.3" cy="380.9" rx="9" ry="4.5" fill="#ffd178" opacity="0.64" transform="rotate(155 284.3 380.9)"/><ellipse cx="180.4" cy="490.7" rx="9" ry="4.5" fill="#ffd178" opacity="0.47" transform="rotate(161 180.4 490.7)"/><ellipse cx="844.1" cy="117.9" rx="9" ry="4.5" fill="#ffd178" opacity="0.65" transform="rotate(160 844.1 117.9)"/><ellipse cx="793.9" cy="703.8" rx="9" ry="4.5" fill="#ffd178" opacity="0.44" transform="rotate(244 793.9 703.8)"/><ellipse cx="799.2" cy="242.2" rx="9" ry="4.5" fill="#ffd178" opacity="0.42" transform="rotate(194 799.2 242.2)"/>
+        <path d="M 0 736 L 0 559.36 Q 456 485.76000000000005 912 559.36 L 912 736 Z" fill="#1a1310" opacity=".55"/>
+        <circle cx="456" cy="478.40000000000003" r="140" fill="#ffd178" opacity=".22"/>
+        <path d="M 456 331.2 Q 532 426.88 498 515.1999999999999 Q 456 544.64 414 515.1999999999999 Q 380 426.88 456 331.2 Z" fill="#cc5d4b" stroke="#1a1310" stroke-width="4"/>
+        <path d="M 456 390.08000000000004 Q 494 456.32 456 515.1999999999999 Q 418 456.32 456 390.08000000000004 Z" fill="#ffd178"/>
+        <rect x="382" y="507.84" width="148" height="22" rx="8" fill="#5e3e29" stroke="#1a1310" stroke-width="4"/>
+        <g>
+    <rect x="24" y="22" width="864" height="124" rx="12" fill="#fff6ec" stroke="#1a1310" stroke-width="4"/>
+    <text x="46" y="52" fill="#cc5d4b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">NICO</text>
+    <text x="46" y="86" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Look—someone left a lantern right where we needed</text><text x="46" y="118" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">it.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Sparks &amp; Cocoa · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

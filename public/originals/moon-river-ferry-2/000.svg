@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Moon River Ferry · Ch. 2: Unexpected Guest · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)"><rect width="916" height="600" fill="#171f36"/><circle cx="458" cy="160" r="84" fill="#81ecec" opacity=".85"/><path d="M0 330 Q260 280 458 340 T916 310 V600 H0Z" fill="#212e45"/><path d="M360 330 Q420 430 310 600 H610 Q500 430 560 330 Z" fill="#2d3b5c"/></g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#81ecec" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · SUPERNATURAL</text>
+  <text x="92" y="224" fill="#fff4da" font-size="58" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Moon River Ferry</text>
+  <text x="92" y="294" fill="#2d3b5c" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 2: Unexpected Guest</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Someone arrives carrying a folded note and a grin.</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="27" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">The plan doubles in size before noon.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="The Clockwork Tea Room on Platform 9">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1526"/>
+      <stop offset="55%" stop-color="#1e243d"/>
+      <stop offset="100%" stop-color="#3a231c"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#ffb85c" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#e0702f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0f1526" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe1a3"/>
+      <stop offset="50%" stop-color="#d49642"/>
+      <stop offset="100%" stop-color="#8a5620"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <circle cx="300" cy="430" r="270" fill="url(#lamp)"/>
+  <g fill="#f4f3f8" opacity="0.55">
+    <circle cx="92" cy="148" r="2.5"/><circle cx="176" cy="212" r="1.8"/><circle cx="488" cy="176" r="2.2"/>
+    <circle cx="520" cy="290" r="3"/><circle cx="72" cy="340" r="1.6"/><circle cx="430" cy="256" r="2"/>
+    <circle cx="144" cy="410" r="2.2"/><circle cx="478" cy="432" r="1.8"/><circle cx="110" cy="610" r="2.4"/>
+  </g>
+  <rect x="44" y="44" width="512" height="812" rx="18" fill="none" stroke="url(#brass)" stroke-width="2" opacity="0.55"/>
+  <!-- Clockwork arch -->
+  <circle cx="300" cy="470" r="128" fill="none" stroke="url(#brass)" stroke-width="5" opacity="0.85"/>
+  <circle cx="300" cy="470" r="102" fill="none" stroke="url(#brass)" stroke-width="2" stroke-dasharray="6 10" opacity="0.65"/>
+  <circle cx="300" cy="470" r="78" fill="#171b2d" stroke="url(#brass)" stroke-width="2.5"/>
+  <!-- Clock hands -->
+  <line x1="300" y1="470" x2="300" y2="418" stroke="#ffe1a3" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="470" x2="338" y2="492" stroke="#e0702f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="300" cy="470" r="6" fill="#ffe1a3"/>
+  <!-- Steam ribbons -->
+  <path d="M278 595 C262 565, 294 548, 282 522" fill="none" stroke="#ffd9a0" stroke-width="2.5" opacity="0.65" stroke-linecap="round"/>
+  <path d="M300 595 C318 560, 286 544, 304 514" fill="none" stroke="#ffd9a0" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+  <path d="M322 595 C336 568, 308 552, 322 528" fill="none" stroke="#ffd9a0" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+  <!-- Teacup silhouette -->
+  <path d="M242 608 H358 C358 652, 336 676, 300 676 C264 676, 242 652, 242 608 Z" fill="#232842" stroke="url(#brass)" stroke-width="3"/>
+  <path d="M358 620 C384 620, 384 654, 353 656" fill="none" stroke="url(#brass)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="224" y="680" width="152" height="10" rx="5" fill="url(#brass)" opacity="0.9"/>
+  <!-- Typography -->
+  <text x="300" y="114" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="5" fill="#ffb85c">MIDWINTER ANTHOLOGY · I</text>
+  <text x="300" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#f7f2e8">The Clockwork</text>
+  <text x="300" y="242" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#f7f2e8">Tea Room</text>
+  <text x="300" y="286" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic" fill="#d8c3a5">on Platform 9</text>
+  <text x="300" y="792" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="4" fill="#d49642">KITSUNE ORIGINALS</text>
+  <text x="300" y="818" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="2" fill="#9ea6be">ONE-SHOT · CC BY 4.0</text>
+</svg>

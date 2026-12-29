@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>North Star Dial · Ch. 1 · Page 2</title>
+    <rect width="1000" height="1500" fill="#f7f5f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2204535"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2204535-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102033"/><stop offset="1" stop-color="#284c70"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2204535)">
+        <rect width="912" height="620" fill="url(#cp4-2204535-g)"/>
+        <circle cx="555.4" cy="364.1" r="1.0" fill="#ffe08c" opacity="0.55"/><circle cx="525.0" cy="160.5" r="1.8" fill="#ffe08c" opacity="0.75"/><circle cx="751.9" cy="321.0" r="2.5" fill="#ffe08c" opacity="0.32"/><circle cx="367.2" cy="59.6" r="1.0" fill="#ffe08c" opacity="0.66"/><circle cx="482.5" cy="375.0" r="2.2" fill="#ffe08c" opacity="0.69"/><circle cx="884.8" cy="166.2" r="2.4" fill="#ffe08c" opacity="0.34"/><circle cx="362.6" cy="108.7" r="1.3" fill="#ffe08c" opacity="0.63"/><circle cx="735.0" cy="194.1" r="1.5" fill="#ffe08c" opacity="0.57"/><circle cx="289.4" cy="307.3" r="2.4" fill="#ffe08c" opacity="0.36"/><circle cx="868.5" cy="21.2" r="1.4" fill="#ffe08c" opacity="0.31"/><circle cx="177.7" cy="333.5" r="1.6" fill="#ffe08c" opacity="0.31"/><circle cx="391.1" cy="99.4" r="0.8" fill="#ffe08c" opacity="0.54"/><circle cx="524.7" cy="162.2" r="2.5" fill="#ffe08c" opacity="0.75"/><circle cx="463.2" cy="76.3" r="1.1" fill="#ffe08c" opacity="0.39"/><circle cx="67.6" cy="223.7" r="1.5" fill="#ffe08c" opacity="0.26"/><circle cx="731.8" cy="61.8" r="2.5" fill="#ffe08c" opacity="0.57"/><circle cx="566.1" cy="265.3" r="0.9" fill="#ffe08c" opacity="0.39"/><circle cx="151.9" cy="106.2" r="1.4" fill="#ffe08c" opacity="0.62"/><circle cx="470.3" cy="50.2" r="1.8" fill="#ffe08c" opacity="0.37"/><circle cx="372.3" cy="308.0" r="0.6" fill="#ffe08c" opacity="0.74"/><circle cx="273.1" cy="284.6" r="1.2" fill="#ffe08c" opacity="0.69"/><circle cx="742.9" cy="342.6" r="2.6" fill="#ffe08c" opacity="0.27"/><circle cx="396.1" cy="143.8" r="1.9" fill="#ffe08c" opacity="0.67"/><circle cx="447.1" cy="23.3" r="2.3" fill="#ffe08c" opacity="0.64"/><circle cx="728.0" cy="263.5" r="1.8" fill="#ffe08c" opacity="0.45"/><circle cx="462.5" cy="89.1" r="2.0" fill="#ffe08c" opacity="0.63"/><circle cx="904.5" cy="316.7" r="0.9" fill="#ffe08c" opacity="0.26"/><circle cx="791.4" cy="398.6" r="1.6" fill="#ffe08c" opacity="0.51"/><circle cx="416.8" cy="40.7" r="0.8" fill="#ffe08c" opacity="0.31"/><circle cx="256.0" cy="365.1" r="0.9" fill="#ffe08c" opacity="0.64"/><circle cx="373.4" cy="88.2" r="2.1" fill="#ffe08c" opacity="0.65"/><circle cx="682.1" cy="21.6" r="2.8" fill="#ffe08c" opacity="0.75"/><circle cx="530.6" cy="283.6" r="1.1" fill="#ffe08c" opacity="0.59"/><circle cx="880.8" cy="103.4" r="1.1" fill="#ffe08c" opacity="0.79"/><circle cx="712.1" cy="121.3" r="1.2" fill="#ffe08c" opacity="0.30"/><circle cx="490.4" cy="342.4" r="0.9" fill="#ffe08c" opacity="0.29"/><circle cx="234.0" cy="296.7" r="2.6" fill="#ffe08c" opacity="0.78"/><circle cx="911.5" cy="3.2" r="0.9" fill="#ffe08c" opacity="0.39"/>
+        <circle cx="456" cy="322.40000000000003" r="145" fill="#f7f5f0" stroke="#0c1624" stroke-width="6"/>
+        <circle cx="456" cy="322.40000000000003" r="120" fill="none" stroke="#d95b5b" stroke-width="3" stroke-dasharray="10 8"/>
+        <polygon points="456,212.40000000000003 484,322.40000000000003 456,432.40000000000003 428,322.40000000000003" fill="#ffe08c" stroke="#0c1624" stroke-width="4"/>
+        <polygon points="456,212.40000000000003 484,322.40000000000003 428,322.40000000000003" fill="#d95b5b" stroke="#0c1624" stroke-width="4"/>
+        <circle cx="456" cy="322.40000000000003" r="14" fill="#0c1624"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f7f5f0" stroke="#0c1624" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Leo glanced up as the horizon shifted color.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0c1624" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2204536"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2204536-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102033"/><stop offset="1" stop-color="#284c70"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2204536)">
+        <rect width="912" height="736" fill="url(#cp4-2204536-g)"/>
+        <ellipse cx="555.7" cy="731.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.66" transform="rotate(308 555.7 731.7)"/><ellipse cx="220.8" cy="107.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.77" transform="rotate(360 220.8 107.4)"/><ellipse cx="303.8" cy="628.5" rx="9" ry="4.5" fill="#ffe08c" opacity="0.77" transform="rotate(116 303.8 628.5)"/><ellipse cx="346.1" cy="73.4" rx="9" ry="4.5" fill="#ffe08c" opacity="0.50" transform="rotate(141 346.1 73.4)"/><ellipse cx="622.2" cy="696.0" rx="9" ry="4.5" fill="#ffe08c" opacity="0.71" transform="rotate(11 622.2 696.0)"/><ellipse cx="603.1" cy="717.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.51" transform="rotate(179 603.1 717.7)"/><ellipse cx="469.7" cy="523.7" rx="9" ry="4.5" fill="#ffe08c" opacity="0.61" transform="rotate(331 469.7 523.7)"/><ellipse cx="561.6" cy="72.8" rx="9" ry="4.5" fill="#ffe08c" opacity="0.73" transform="rotate(358 561.6 72.8)"/><ellipse cx="255.9" cy="271.6" rx="9" ry="4.5" fill="#ffe08c" opacity="0.45" transform="rotate(84 255.9 271.6)"/><ellipse cx="737.7" cy="643.8" rx="9" ry="4.5" fill="#ffe08c" opacity="0.52" transform="rotate(99 737.7 643.8)"/><ellipse cx="845.7" cy="527.9" rx="9" ry="4.5" fill="#ffe08c" opacity="0.70" transform="rotate(357 845.7 527.9)"/><ellipse cx="29.9" cy="180.9" rx="9" ry="4.5" fill="#ffe08c" opacity="0.52" transform="rotate(168 29.9 180.9)"/><ellipse cx="796.4" cy="556.8" rx="9" ry="4.5" fill="#ffe08c" opacity="0.74" transform="rotate(17 796.4 556.8)"/><ellipse cx="509.2" cy="714.6" rx="9" ry="4.5" fill="#ffe08c" opacity="0.70" transform="rotate(8 509.2 714.6)"/><ellipse cx="35.8" cy="88.1" rx="9" ry="4.5" fill="#ffe08c" opacity="0.70" transform="rotate(251 35.8 88.1)"/><ellipse cx="409.9" cy="524.0" rx="9" ry="4.5" fill="#ffe08c" opacity="0.73" transform="rotate(306 409.9 524.0)"/>
+        <circle cx="456" cy="382.72" r="145" fill="#f7f5f0" stroke="#0c1624" stroke-width="6"/>
+        <circle cx="456" cy="382.72" r="120" fill="none" stroke="#d95b5b" stroke-width="3" stroke-dasharray="10 8"/>
+        <polygon points="456,272.72 484,382.72 456,492.72 428,382.72" fill="#ffe08c" stroke="#0c1624" stroke-width="4"/>
+        <polygon points="456,272.72 484,382.72 428,382.72" fill="#d95b5b" stroke="#0c1624" stroke-width="4"/>
+        <circle cx="456" cy="382.72" r="14" fill="#0c1624"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7f5f0" stroke="#0c1624" stroke-width="4"/>
+    <text x="46" y="52" fill="#d95b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">LEO</text>
+    <text x="46" y="86" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">We found it right when we needed to.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0c1624" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">North Star Dial · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0c1624" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

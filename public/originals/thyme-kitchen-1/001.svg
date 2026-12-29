@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Thyme Kitchen · 01 / Soup Pot · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#26221a"/>
+    <circle cx="802" cy="42" r="1.4" fill="#ffe38c" opacity="0.28"/><circle cx="869" cy="95" r="2.4" fill="#ffe38c" opacity="0.44"/><circle cx="76" cy="148" r="3.4" fill="#ffe38c" opacity="0.60"/><circle cx="143" cy="201" r="1.4" fill="#ffe38c" opacity="0.76"/><circle cx="210" cy="254" r="2.4" fill="#ffe38c" opacity="0.28"/><circle cx="277" cy="307" r="3.4" fill="#ffe38c" opacity="0.44"/><circle cx="344" cy="360" r="1.4" fill="#ffe38c" opacity="0.60"/><circle cx="411" cy="413" r="2.4" fill="#ffe38c" opacity="0.76"/><circle cx="478" cy="466" r="3.4" fill="#ffe38c" opacity="0.28"/><circle cx="545" cy="519" r="1.4" fill="#ffe38c" opacity="0.44"/><circle cx="612" cy="32" r="2.4" fill="#ffe38c" opacity="0.60"/><circle cx="679" cy="85" r="3.4" fill="#ffe38c" opacity="0.76"/><circle cx="746" cy="138" r="1.4" fill="#ffe38c" opacity="0.28"/><circle cx="813" cy="191" r="2.4" fill="#ffe38c" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="337.2" r="88" fill="#ffe38c" opacity="0.18"/>
+        <rect x="438.32" y="291.2" width="76" height="98" rx="22" fill="#ffe38c" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 291.2v-20h48v20M476.32 389.2v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Clouds drifted slowly over the dark hills,</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">leaving bright stars reflected in the canal.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#4a4232"/>
+    <circle cx="845" cy="145" r="1.4" fill="#ffe38c" opacity="0.28"/><circle cx="52" cy="198" r="2.4" fill="#ffe38c" opacity="0.44"/><circle cx="119" cy="251" r="3.4" fill="#ffe38c" opacity="0.60"/><circle cx="186" cy="304" r="1.4" fill="#ffe38c" opacity="0.76"/><circle cx="253" cy="357" r="2.4" fill="#ffe38c" opacity="0.28"/><circle cx="320" cy="410" r="3.4" fill="#ffe38c" opacity="0.44"/><circle cx="387" cy="463" r="1.4" fill="#ffe38c" opacity="0.60"/><circle cx="454" cy="48" r="2.4" fill="#ffe38c" opacity="0.76"/><circle cx="521" cy="101" r="3.4" fill="#ffe38c" opacity="0.28"/><circle cx="588" cy="154" r="1.4" fill="#ffe38c" opacity="0.44"/><circle cx="655" cy="207" r="2.4" fill="#ffe38c" opacity="0.60"/><circle cx="722" cy="260" r="3.4" fill="#ffe38c" opacity="0.76"/><circle cx="789" cy="313" r="1.4" fill="#ffe38c" opacity="0.28"/><circle cx="856" cy="366" r="2.4" fill="#ffe38c" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 386.48Q476.32 225.48000000000002 611.3199999999999 386.48" stroke="#ffe38c" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 388.48H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="316.48" r="15" fill="#cc7d7d" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="316.48" r="15" fill="#ffe38c" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Before closing up, they paused by the door:</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">tomorrow would be another bright beginning.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

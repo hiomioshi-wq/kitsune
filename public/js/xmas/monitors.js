@@ -16,7 +16,7 @@ import {
   DAILY_CRICKET_CAP,
   ensureSanctuary,
   rollReptilePod,
-} from "./reptiledata.js";
+} from "./reptiles.js";
 
 export { REPTILE_TIERS, HABITATS, REPTILE_LIST, REPTILE_META, REPTILE_IDS, rollReptilePod };
 export const MONITOR_META = REPTILE_META;

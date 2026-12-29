@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#091018"/><stop offset="55%" stop-color="#152333"/><stop offset="100%" stop-color="#05090d"/></linearGradient>
+    <radialGradient id="gl" cx="0.5" cy="0.58" r="0.46"><stop offset="0%" stop-color="#9ccce6" stop-opacity="0.34"/><stop offset="65%" stop-color="#9ccce6" stop-opacity="0.06"/><stop offset="100%" stop-color="#9ccce6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#d8e4ed" stroke-width="1.1" opacity="0.45"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#9ccce6" stroke-width="0.6" opacity="0.22"/>
+  <circle cx="180" cy="306" r="140" fill="url(#gl)"/>
+  <path d="M84 342 L276 342 L258 372 L102 372 Z" fill="#0c151f" stroke="#9ccce6" stroke-width="2"/><rect x="122" y="314" width="116" height="28" fill="#132230" stroke="#d8e4ed" stroke-width="1.4"/>
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="4.8" fill="#9ccce6">THE LAST FERRY · EP 2</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#d8e4ed" stroke-width="0.8" opacity="0.55"/>
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f3efe8"><tspan x="180" dy="0">The Upper</tspan><tspan x="180" dy="40">Deck</tspan></text>
+  <line x1="88" y1="450" x2="272" y2="450" stroke="#d8e4ed" stroke-width="0.8" opacity="0.48"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.5" fill="#d8e4ed">MARITIME MYSTERY</text>
+</svg>

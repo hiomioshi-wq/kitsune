@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Abyssal Post Office · Ch. 1 · Page 5</title>
+    <rect width="1000" height="1500" fill="#f4f7f9"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-656116"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp2-656116-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f33"/><stop offset="1" stop-color="#16425b"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-656116)">
+      <rect width="912" height="730" fill="url(#cp2-656116-g)"/>
+      <circle cx="470.1" cy="223.1" r="2.5" fill="#f4f7f9" opacity="0.63"/><circle cx="510.0" cy="325.1" r="2.0" fill="#f4f7f9" opacity="0.39"/><circle cx="589.4" cy="217.1" r="1.6" fill="#f4f7f9" opacity="0.78"/><circle cx="822.4" cy="311.5" r="2.3" fill="#f4f7f9" opacity="0.28"/><circle cx="580.8" cy="227.4" r="1.2" fill="#f4f7f9" opacity="0.62"/><circle cx="686.5" cy="259.6" r="2.3" fill="#f4f7f9" opacity="0.77"/><circle cx="488.5" cy="279.2" r="0.6" fill="#f4f7f9" opacity="0.75"/><circle cx="898.1" cy="258.2" r="1.9" fill="#f4f7f9" opacity="0.39"/><circle cx="57.3" cy="79.4" r="1.5" fill="#f4f7f9" opacity="0.27"/><circle cx="465.2" cy="213.5" r="1.2" fill="#f4f7f9" opacity="0.76"/><circle cx="102.6" cy="214.7" r="0.6" fill="#f4f7f9" opacity="0.51"/><circle cx="514.9" cy="172.5" r="1.0" fill="#f4f7f9" opacity="0.64"/><circle cx="289.4" cy="413.9" r="1.8" fill="#f4f7f9" opacity="0.70"/><circle cx="48.3" cy="82.8" r="2.7" fill="#f4f7f9" opacity="0.67"/><circle cx="615.6" cy="94.0" r="2.6" fill="#f4f7f9" opacity="0.39"/><circle cx="872.9" cy="412.9" r="2.5" fill="#f4f7f9" opacity="0.42"/><circle cx="217.2" cy="240.5" r="2.3" fill="#f4f7f9" opacity="0.39"/><circle cx="736.1" cy="310.5" r="0.9" fill="#f4f7f9" opacity="0.77"/><circle cx="789.8" cy="453.7" r="1.7" fill="#f4f7f9" opacity="0.62"/><circle cx="194.9" cy="417.1" r="0.9" fill="#f4f7f9" opacity="0.77"/><circle cx="35.5" cy="176.6" r="2.5" fill="#f4f7f9" opacity="0.29"/><circle cx="424.0" cy="374.3" r="0.9" fill="#f4f7f9" opacity="0.34"/><circle cx="670.8" cy="308.7" r="1.3" fill="#f4f7f9" opacity="0.45"/><circle cx="167.4" cy="36.8" r="1.4" fill="#f4f7f9" opacity="0.78"/><circle cx="339.1" cy="459.7" r="2.0" fill="#f4f7f9" opacity="0.72"/><circle cx="43.8" cy="121.7" r="0.6" fill="#f4f7f9" opacity="0.63"/><circle cx="732.7" cy="385.3" r="1.3" fill="#f4f7f9" opacity="0.50"/><circle cx="525.3" cy="397.3" r="1.4" fill="#f4f7f9" opacity="0.44"/><circle cx="355.5" cy="384.7" r="1.8" fill="#f4f7f9" opacity="0.43"/><circle cx="884.1" cy="154.4" r="2.6" fill="#f4f7f9" opacity="0.58"/><circle cx="110.8" cy="185.3" r="1.6" fill="#f4f7f9" opacity="0.71"/><circle cx="21.3" cy="12.9" r="2.3" fill="#f4f7f9" opacity="0.31"/><circle cx="738.2" cy="112.2" r="1.2" fill="#f4f7f9" opacity="0.63"/><circle cx="87.9" cy="317.0" r="2.2" fill="#f4f7f9" opacity="0.33"/>
+      
+        <rect x="0" y="0" width="912" height="730" fill="#16425b" opacity=".35"/>
+        <circle cx="228" cy="189.8" r="14" fill="#f4f7f9" opacity=".35"/>
+        <circle cx="711.36" cy="248.20000000000002" r="10" fill="#f4f7f9" opacity=".35"/>
+        <g transform="translate(456 379.6)">
+          <rect x="-40" y="-100" width="76" height="54" rx="10" fill="#f5cf6b" stroke="#0a1420" stroke-width="5"/>
+          <line x1="0" y1="-100" x2="0" y2="-135" stroke="#0a1420" stroke-width="8"/>
+          <line x1="0" y1="-135" x2="28" y2="-135" stroke="#0a1420" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="0" cy="0" rx="190" ry="68" fill="#f5cf6b" stroke="#0a1420" stroke-width="5"/>
+          <circle cx="-90" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/><circle cx="-30" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/><circle cx="30" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/><circle cx="90" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/>
+          <path d="M -190 0 L -230 -40 L -230 40 Z" fill="#e06c65" stroke="#0a1420" stroke-width="4"/>
+          <path d="M 185 -10 L 390 -90 L 390 70 Z" fill="#f4f7f9" opacity=".18"/>
+        </g>
+      <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/>
+    <text x="46" y="595" fill="#e06c65" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KEEPER</text>
+    <text x="46" y="629" fill="#0a1420" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Take this lantern for the road back. The next</text><text x="46" y="661" fill="#0a1420" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter starts at sunrise.</text>
+  </g>
+    </g>
+    <rect width="912" height="730" rx="6" fill="none" stroke="#0a1420" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 798)">
+    <defs>
+      <clipPath id="cp2-656117"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp2-656117-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f33"/><stop offset="1" stop-color="#16425b"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-656117)">
+      <rect width="912" height="626" fill="url(#cp2-656117-g)"/>
+      <circle cx="470.4" cy="228.2" r="1.8" fill="#f4f7f9" opacity="0.65"/><circle cx="205.9" cy="176.1" r="0.8" fill="#f4f7f9" opacity="0.35"/><circle cx="141.3" cy="209.6" r="2.6" fill="#f4f7f9" opacity="0.60"/><circle cx="801.3" cy="247.5" r="0.6" fill="#f4f7f9" opacity="0.53"/><circle cx="720.5" cy="201.2" r="1.8" fill="#f4f7f9" opacity="0.56"/><circle cx="404.8" cy="44.7" r="1.6" fill="#f4f7f9" opacity="0.26"/><circle cx="595.6" cy="12.3" r="2.0" fill="#f4f7f9" opacity="0.62"/><circle cx="724.7" cy="65.7" r="1.0" fill="#f4f7f9" opacity="0.47"/><circle cx="23.8" cy="314.8" r="2.4" fill="#f4f7f9" opacity="0.78"/><circle cx="334.4" cy="110.7" r="1.0" fill="#f4f7f9" opacity="0.29"/><circle cx="770.7" cy="139.2" r="1.8" fill="#f4f7f9" opacity="0.27"/><circle cx="153.7" cy="147.6" r="1.9" fill="#f4f7f9" opacity="0.50"/><circle cx="561.1" cy="92.1" r="2.2" fill="#f4f7f9" opacity="0.63"/><circle cx="94.3" cy="389.1" r="2.3" fill="#f4f7f9" opacity="0.34"/><circle cx="583.9" cy="310.3" r="1.1" fill="#f4f7f9" opacity="0.74"/><circle cx="551.0" cy="174.5" r="2.5" fill="#f4f7f9" opacity="0.50"/><circle cx="513.3" cy="67.2" r="1.7" fill="#f4f7f9" opacity="0.52"/><circle cx="529.5" cy="132.3" r="2.3" fill="#f4f7f9" opacity="0.50"/><circle cx="199.1" cy="252.9" r="2.3" fill="#f4f7f9" opacity="0.38"/><circle cx="619.2" cy="298.8" r="0.9" fill="#f4f7f9" opacity="0.68"/><circle cx="730.6" cy="183.6" r="2.8" fill="#f4f7f9" opacity="0.64"/><circle cx="779.5" cy="297.1" r="2.6" fill="#f4f7f9" opacity="0.75"/><circle cx="312.1" cy="132.8" r="2.6" fill="#f4f7f9" opacity="0.48"/><circle cx="234.1" cy="355.2" r="2.6" fill="#f4f7f9" opacity="0.75"/><circle cx="457.4" cy="226.0" r="1.6" fill="#f4f7f9" opacity="0.71"/><circle cx="387.3" cy="314.8" r="1.5" fill="#f4f7f9" opacity="0.76"/><circle cx="611.2" cy="174.0" r="2.0" fill="#f4f7f9" opacity="0.63"/><circle cx="729.0" cy="293.4" r="2.6" fill="#f4f7f9" opacity="0.28"/><circle cx="353.2" cy="253.2" r="1.6" fill="#f4f7f9" opacity="0.29"/><circle cx="496.3" cy="151.1" r="1.2" fill="#f4f7f9" opacity="0.74"/><circle cx="62.3" cy="276.2" r="1.1" fill="#f4f7f9" opacity="0.72"/><circle cx="620.6" cy="203.4" r="2.1" fill="#f4f7f9" opacity="0.61"/><circle cx="41.9" cy="215.9" r="1.8" fill="#f4f7f9" opacity="0.76"/><circle cx="487.4" cy="331.7" r="2.4" fill="#f4f7f9" opacity="0.65"/>
+      
+        <rect x="0" y="0" width="912" height="626" fill="#16425b" opacity=".35"/>
+        <circle cx="228" cy="162.76000000000002" r="14" fill="#f4f7f9" opacity=".35"/>
+        <circle cx="711.36" cy="212.84" r="10" fill="#f4f7f9" opacity=".35"/>
+        <g transform="translate(456 325.52000000000004)">
+          <rect x="-40" y="-100" width="76" height="54" rx="10" fill="#f5cf6b" stroke="#0a1420" stroke-width="5"/>
+          <line x1="0" y1="-100" x2="0" y2="-135" stroke="#0a1420" stroke-width="8"/>
+          <line x1="0" y1="-135" x2="28" y2="-135" stroke="#0a1420" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="0" cy="0" rx="190" ry="68" fill="#f5cf6b" stroke="#0a1420" stroke-width="5"/>
+          <circle cx="-90" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/><circle cx="-30" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/><circle cx="30" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/><circle cx="90" cy="0" r="20" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/>
+          <path d="M -190 0 L -230 -40 L -230 40 Z" fill="#e06c65" stroke="#0a1420" stroke-width="4"/>
+          <path d="M 185 -10 L 390 -90 L 390 70 Z" fill="#f4f7f9" opacity=".18"/>
+        </g>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f4f7f9" stroke="#0a1420" stroke-width="4"/>
+    <text x="46" y="52" fill="#e06c65" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">NORI</text>
+    <text x="46" y="86" fill="#0a1420" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Thank you. I'll bring it back safe.</text>
+  </g>
+    </g>
+    <rect width="912" height="626" rx="6" fill="none" stroke="#0a1420" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#0a1420" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Abyssal Post Office · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0a1420" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

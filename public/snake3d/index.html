@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Serpent 3D — Volumetric Lantern Snake</title>
+  <meta name="description" content="A standalone 3D Snake spinoff of Kitsune. Guide the lantern fox-serpent through a glowing volumetric shrine cube with orbit camera, spatial guides, combos, and Web Audio chimes.">
+  <meta name="theme-color" content="#090b14">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Serpent 3D — Volumetric Lantern Snake">
+  <meta property="og:description" content="A standalone 3D Snake spinoff of Kitsune. Guide the lantern fox-serpent through a glowing volumetric shrine cube with orbit camera, spatial guides, combos, and Web Audio chimes.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Serpent 3D — Volumetric Lantern Snake — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Serpent 3D — Volumetric Lantern Snake">
+  <meta name="twitter:description" content="A standalone 3D Snake spinoff of Kitsune. Guide the lantern fox-serpent through a glowing volumetric shrine cube with orbit camera, spatial guides, combos, and Web Audio chimes.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Serpent 3D — Volumetric Lantern Snake — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/snake3d/styles.css">
+  <script>
+    try {
+      const p = JSON.parse(localStorage.getItem("kitsuneSnake3D.prefs") || "{}");
+      if (p.theme) document.documentElement.dataset.theme = p.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <a class="skip-link" href="#game-stage">Skip to game</a>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="s3-header">
+    <div class="s3-brand">
+      <div class="brand-mark" aria-hidden="true">巳</div>
+      <div class="brand-text">
+        <span class="brand-name">Kitsune Serpent 3D</span>
+        <span class="brand-sub">Volumetric Shrine Snake</span>
+      </div>
+    </div>
+
+    <div class="s3-stats" role="status" aria-live="polite" aria-atomic="false">
+      <div class="stat-pill primary">
+        <span class="stat-label">Score</span>
+        <strong id="hud-score">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Best</span>
+        <strong id="hud-best">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Len</span>
+        <strong id="hud-len">4</strong>
+      </div>
+      <div class="stat-pill combo" id="hud-combo-pill" hidden>
+        <span class="stat-label">Combo</span>
+        <strong id="hud-combo">×1</strong>
+      </div>
+      <div class="stat-pill slow" id="hud-slow-pill" hidden>
+        <span class="stat-label">Zen</span>
+        <strong id="hud-slow">6s</strong>
+      </div>
+      <div class="stat-pill shield" id="hud-shield-pill" hidden>
+        <span class="stat-label">Shield</span>
+        <strong id="hud-shield">1</strong>
+      </div>
+      <div class="stat-pill dash" id="hud-dash-pill" hidden>
+        <span class="stat-label">Dash</span>
+        <strong>×1.5</strong>
+      </div>
+    </div>
+
+    <div class="s3-actions">
+      <button id="skin-btn" class="chip-btn" type="button" title="Cycle serpent skin (K)" aria-label="Cycle serpent skin">
+        <span class="skin-dot" id="skin-dot" aria-hidden="true"></span>
+        <span id="skin-label">Kitsune</span>
+      </button>
+      <button id="biome-btn" class="chip-btn" type="button" title="Cycle habitat biome (B)" aria-label="Cycle habitat biome">
+        <span id="biome-icon" aria-hidden="true">🌙</span>
+        <span id="biome-label">Shrine</span>
+      </button>
+      <button id="cam-btn" class="chip-btn" type="button" title="Cycle camera angle (V)" aria-label="Cycle camera angle">
+        <span class="chip-icon" aria-hidden="true">◎</span>
+        <span id="cam-label">Orbit</span>
+      </button>
+      <button id="pause-btn" class="icon-btn" type="button" title="Pause / Resume (P)" aria-label="Pause or resume" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+      <button id="sound-btn" class="icon-btn" type="button" title="Toggle sound effects" aria-label="Toggle sound">
+        <svg id="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <button id="theme-btn" class="icon-btn" type="button" title="Toggle dark / washi theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41 1.41"/></svg>
+      </button>
+      <nav class="s3-nav" aria-label="Kitsune suite">
+        <a href="/arcade/">Arcade</a>
+        <a href="/hub/">Hub</a>
+        <a href="/">Kitsune</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== FULL-BLEED 3D STAGE ==================== -->
+  <main id="game-stage" class="s3-stage">
+    <div class="combo-bar" id="combo-bar" aria-hidden="true"><div class="combo-bar-fill" id="combo-bar-fill"></div></div>
+    <canvas id="snake-canvas" tabindex="0" aria-label="Kitsune Serpent 3D interactive arena. Use arrow keys or WASD to move horizontally, E or Space to move up, Q or Shift to move down, drag to orbit camera."></canvas>
+
+    <!-- Floating subtle layer indicator (3D modes) -->
+    <div class="layer-gauge" id="layer-gauge" aria-hidden="true">
+      <span class="gauge-label">Y</span>
+      <div class="gauge-track">
+        <div class="gauge-food" id="gauge-food"></div>
+        <div class="gauge-head" id="gauge-head"></div>
+      </div>
+      <span class="gauge-val" id="gauge-val">0</span>
+    </div>
+
+    <!-- Corner quick-status toast for pickups / wraps -->
+    <div class="stage-toast" id="stage-toast" aria-hidden="true"></div>
+
+    <!-- Compact key legend (bottom-left) -->
+    <div class="key-legend" id="key-legend" aria-hidden="true">
+      <span><kbd>WASD</kbd>/<kbd>↑↓←→</kbd> Plane</span>
+      <span id="legend-y"><kbd>E</kbd>/<kbd>Space</kbd> Up · <kbd>Q</kbd>/<kbd>Shift</kbd> Down</span>
+      <span><kbd>F</kbd> Dash · <kbd>K</kbd> Skin · <kbd>B</kbd> Habitat · <kbd>G</kbd> Guides</span>
+    </div>
+
+    <!-- Touch / pointer 3D control pad (bottom-right) -->
+    <div class="touch-pad" id="touch-pad" aria-label="Direction controls">
+      <button type="button" class="pad-dash" id="dash-btn" aria-label="Hold to Spirit Dash" title="Hold to Dash (F)">⚡<span>Dash</span></button>
+      <div class="pad-y" id="pad-y">
+        <button type="button" data-dir="up" aria-label="Move Up (+Y)" title="Up (E / Space)">▲<span>Y+</span></button>
+        <button type="button" data-dir="down" aria-label="Move Down (-Y)" title="Down (Q / Shift)">▼<span>Y−</span></button>
+      </div>
+      <div class="pad-xz">
+        <span class="pad-spacer"></span>
+        <button type="button" data-dir="north" aria-label="Move Forward" title="Forward (W / Up)">↑</button>
+        <span class="pad-spacer"></span>
+        <button type="button" data-dir="west" aria-label="Move Left" title="Left (A / Left)">←</button>
+        <button type="button" data-dir="south" aria-label="Move Back" title="Back (S / Down)">↓</button>
+        <button type="button" data-dir="east" aria-label="Move Right" title="Right (D / Right)">→</button>
+      </div>
+    </div>
+
+    <!-- ==================== START OVERLAY ==================== -->
+    <section class="overlay" id="start-overlay" aria-labelledby="start-title">
+      <div class="overlay-card">
+        <div class="ov-kicker">Kitsune Spinoff · Zero Dependencies · Local Saves</div>
+        <h1 id="start-title">Lantern Serpent <span class="accent">3D</span></h1>
+        <p class="ov-desc">Pilot a glowing fox-serpent through a suspended shrine chamber. Follow the axis drop-lines to line up orbs in all three dimensions, chain combos, and drag to orbit anytime.</p>
+
+        <div class="mode-grid" role="radiogroup" aria-label="Game mode">
+          <button type="button" class="mode-card active" data-mode="wrap" role="radio" aria-checked="true">
+            <span class="mode-top"><span class="mode-ico" aria-hidden="true">◇</span><span class="mode-best" id="best-wrap">0</span></span>
+            <strong>Cube Wrap</strong>
+            <small>3D chamber · walls teleport across</small>
+          </button>
+          <button type="button" class="mode-card" data-mode="solid" role="radio" aria-checked="false">
+            <span class="mode-top"><span class="mode-ico" aria-hidden="true">▣</span><span class="mode-best" id="best-solid">0</span></span>
+            <strong>Solid Cube</strong>
+            <small>3D chamber · walls end the run</small>
+          </button>
+          <button type="button" class="mode-card" data-mode="terrace" role="radio" aria-checked="false">
+            <span class="mode-top"><span class="mode-ico" aria-hidden="true">⛩</span><span class="mode-best" id="best-terrace">0</span></span>
+            <strong>Shrine Terrace</strong>
+            <small>Tilted 3D garden · torii pillars</small>
+          </button>
+        </div>
+
+        <div class="skin-section">
+          <div class="skin-header">
+            <span class="opt-label">Serpent Skin <small class="skin-count" id="skin-count">25 species</small></span>
+            <span class="skin-meta"><span class="skin-latin" id="skin-latin">Lantern Fox Spirit</span><span class="skin-trait" id="skin-trait">Fox Ears</span></span>
+          </div>
+          <input id="skin-search" class="skin-search" type="search" placeholder="Filter species, latin name, or trait (e.g. viper, hood, slit)…" autocomplete="off" aria-label="Filter serpent skins">
+          <div class="skin-grid" id="skin-grid" role="radiogroup" aria-label="Serpent skin"></div>
+        </div>
+
+        <div class="options-row">
+          <div class="opt-group" id="size-group" role="group" aria-label="Arena size">
+            <span class="opt-label">Grid</span>
+            <button type="button" class="opt-chip" data-size="8">8</button>
+            <button type="button" class="opt-chip active" data-size="10">10</button>
+            <button type="button" class="opt-chip" data-size="12">12</button>
+          </div>
+          <div class="opt-group" role="group" aria-label="Speed">
+            <span class="opt-label">Pace</span>
+            <button type="button" class="opt-chip" data-pace="calm">Calm</button>
+            <button type="button" class="opt-chip active" data-pace="normal">Swift</button>
+            <button type="button" class="opt-chip" data-pace="turbo">Blaze</button>
+          </div>
+          <div class="opt-group" role="group" aria-label="Mobs">
+            <span class="opt-label">Mobs</span>
+            <button type="button" class="opt-chip active" id="mobs-toggle" aria-pressed="true">On</button>
+          </div>
+          <button type="button" class="ach-btn" id="ach-btn" title="View achievements" aria-expanded="false" aria-controls="ach-panel">
+            <span aria-hidden="true">🏆</span>
+            <strong id="ov-ach">0/7</strong>
+          </button>
+          <div class="koban-mini" title="Total Koban earned in Serpent 3D">
+            <span aria-hidden="true">🪙</span>
+            <strong id="ov-koban">0</strong>
+            <span>KBN</span>
+          </div>
+        </div>
+
+        <div class="ach-panel" id="ach-panel" hidden></div>
+
+        <div class="ov-actions">
+          <button type="button" id="start-btn" class="cta-btn">Play Serpent 3D</button>
+          <button type="button" id="surprise-btn" class="sec-btn" title="Pick a random species and its matching habitat">🎲 Surprise</button>
+          <span class="ov-hint">or press <kbd>Enter</kbd></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAUSE OVERLAY ==================== -->
+    <section class="overlay" id="pause-overlay" hidden aria-labelledby="pause-title">
+      <div class="overlay-card compact">
+        <span class="ov-kicker">Paused</span>
+        <h2 id="pause-title">Take a breath.</h2>
+        <div class="result-grid pause-grid">
+          <div class="res-box primary"><span>Score</span><strong id="p-score">0</strong></div>
+          <div class="res-box"><span>Length</span><strong id="p-len">4</strong></div>
+          <div class="res-box"><span>Combo</span><strong id="p-combo">×1</strong></div>
+        </div>
+        <div class="mob-legend" aria-label="Mob guide">
+          <span><strong>🐁 Mouse</strong> +40 prey</span>
+          <span><strong>🐸 Frog</strong> +55 + Zen</span>
+          <span><strong>👻 Wisp</strong> Dash ⚡ +60</span>
+          <span><strong>🌑 Tengu</strong> Dash ⚡ +100</span>
+          <span><strong>🤖 Drone</strong> Patrol hazard</span>
+        </div>
+        <p class="ov-desc">Drag to orbit · <kbd>F</kbd> dash · <kbd>V</kbd> cam · <kbd>K</kbd> skin · <kbd>B</kbd> habitat · <kbd>G</kbd> guides · <kbd>M</kbd> mute.</p>
+        <div class="ov-actions">
+          <button type="button" id="resume-btn" class="cta-btn">Resume</button>
+          <button type="button" id="restart-btn-pause" class="sec-btn">Restart</button>
+          <button type="button" id="menu-btn-pause" class="sec-btn">Modes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME OVER OVERLAY ==================== -->
+    <section class="overlay" id="over-overlay" hidden aria-labelledby="over-title">
+      <div class="overlay-card compact">
+        <span class="ov-kicker" id="over-reason">Lantern Extinguished</span>
+        <h2 id="over-title">Run Complete</h2>
+        <div class="over-species" id="over-species"></div>
+
+        <div class="result-grid">
+          <div class="res-box primary">
+            <span>Score</span>
+            <strong id="res-score">0</strong>
+          </div>
+          <div class="res-box">
+            <span>Best</span>
+            <strong id="res-best">0</strong>
+          </div>
+          <div class="res-box">
+            <span>Length</span>
+            <strong id="res-len">4</strong>
+          </div>
+          <div class="res-box">
+            <span>Orbs</span>
+            <strong id="res-orbs">0</strong>
+          </div>
+          <div class="res-box">
+            <span>Max Combo</span>
+            <strong id="res-combo">×1</strong>
+          </div>
+          <div class="res-box gold">
+            <span>Koban</span>
+            <strong id="res-koban">+0</strong>
+          </div>
+        </div>
+
+        <div class="ov-actions">
+          <button type="button" id="retry-btn" class="cta-btn">Play Again</button>
+          <button type="button" id="copy-score-btn" class="sec-btn">Copy Score</button>
+          <button type="button" id="menu-btn-over" class="sec-btn">Modes</button>
+          <span class="ov-hint">or press <kbd>R</kbd> / <kbd>Enter</kbd></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/snake3d/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="snake3d" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

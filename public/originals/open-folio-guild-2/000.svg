@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Open Folio Guild · Ch. 2: The Quiet Clue (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="492.2" cy="156.5" rx="9" ry="4.5" fill="#faf6f0" opacity="0.72" transform="rotate(143 492.2 156.5)"/><ellipse cx="831.9" cy="1074.8" rx="9" ry="4.5" fill="#faf6f0" opacity="0.77" transform="rotate(67 831.9 1074.8)"/><ellipse cx="723.7" cy="1282.6" rx="9" ry="4.5" fill="#faf6f0" opacity="0.48" transform="rotate(196 723.7 1282.6)"/><ellipse cx="306.0" cy="1120.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.76" transform="rotate(196 306.0 1120.1)"/><ellipse cx="999.9" cy="144.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.71" transform="rotate(327 999.9 144.1)"/><ellipse cx="512.0" cy="326.9" rx="9" ry="4.5" fill="#faf6f0" opacity="0.41" transform="rotate(343 512.0 326.9)"/><ellipse cx="127.8" cy="661.0" rx="9" ry="4.5" fill="#faf6f0" opacity="0.85" transform="rotate(191 127.8 661.0)"/><ellipse cx="810.2" cy="724.2" rx="9" ry="4.5" fill="#faf6f0" opacity="0.43" transform="rotate(60 810.2 724.2)"/><ellipse cx="869.4" cy="1134.9" rx="9" ry="4.5" fill="#faf6f0" opacity="0.41" transform="rotate(258 869.4 1134.9)"/><ellipse cx="219.9" cy="1202.2" rx="9" ry="4.5" fill="#faf6f0" opacity="0.83" transform="rotate(75 219.9 1202.2)"/><ellipse cx="489.9" cy="450.6" rx="9" ry="4.5" fill="#faf6f0" opacity="0.68" transform="rotate(288 489.9 450.6)"/><ellipse cx="499.0" cy="573.8" rx="9" ry="4.5" fill="#faf6f0" opacity="0.55" transform="rotate(324 499.0 573.8)"/><ellipse cx="869.5" cy="247.3" rx="9" ry="4.5" fill="#faf6f0" opacity="0.46" transform="rotate(344 869.5 247.3)"/><ellipse cx="787.0" cy="1105.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.83" transform="rotate(164 787.0 1105.1)"/><ellipse cx="176.8" cy="58.5" rx="9" ry="4.5" fill="#faf6f0" opacity="0.78" transform="rotate(29 176.8 58.5)"/><ellipse cx="809.9" cy="514.3" rx="9" ry="4.5" fill="#faf6f0" opacity="0.62" transform="rotate(52 809.9 514.3)"/>
+    <g transform="translate(500 840.0000000000001)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0f1726" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#faf6f0" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#0f1726" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd98a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#faf6f0" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Open Folio Guild</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffd98a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 2: The Quiet Clue</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 2 · CC BY 4.0</text>
+  </svg>

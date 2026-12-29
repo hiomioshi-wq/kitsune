@@ -60,13 +60,33 @@ const {
   clubChallengeUrl,
   decodeClubChallenge,
   acceptClubChallenge,
+  CLUB_RELICS,
+  CLUB_BOSSES,
+  CLUB_ACHIEVEMENTS,
+  CLUB_PASS_TIERS,
+  getPassProgress,
+  claimPassTier,
+  claimAllPassTiers,
+  startClubExpedition,
+  completeClubExpedition,
+  createClubPoll,
+  voteClubPoll,
+  setClubBookOfWeek,
+  advanceBookOfWeek,
+  promoteClubMember,
+  exportClubBackup,
+  importClubBackup,
 } = await import("../public/js/clubs-data.js");
 
 const { loadCurrency } = await import("../public/js/currency.js");
 
 // 1. Starter state & league tiers
 let st = await loadClubsState();
-assert.equal(st.clubs.length, 5, "Should initialize 5 starter clubs");
+assert.equal(st.clubs.length, 8, "Should initialize 8 starter clubs");
+assert.equal(CLUB_RELICS.length, 8, "Should have 8 relics");
+assert.equal(CLUB_BOSSES.length, 5, "Should have 5 bosses");
+assert.equal(CLUB_ACHIEVEMENTS.length, 10, "Should have 10 achievements");
+assert.equal(CLUB_PASS_TIERS.length, 10, "Should have 10 season pass tiers");
 assert.equal(getLeagueTier(1000).name, "Bronze Fox");
 assert.equal(getLeagueTier(1100).name, "Silver Lantern");
 assert.equal(getLeagueTier(1200).name, "Gold Kitsune");
@@ -170,6 +190,33 @@ assert.equal(decodedChal.id, "club-starfall");
 const acceptedChal = await acceptClubChallenge(decodedChal);
 assert.equal(acceptedChal.ok, true);
 assert.equal(acceptedChal.state.activeWar.rivalClubId, "club-starfall");
+assert.ok(acceptedChal.state.activeWar.modifier?.id, "War should roll a battlefield modifier");
+
+// 10. Clubs 2.0: Book of the Week, Polls, Expeditions, Season Pass, Roles & Backup
+assert.equal((await setClubBookOfWeek({ title: "Blackwood Vol. 1", totalChapters: 5 })).ok, true);
+const bowRes = await advanceBookOfWeek(5);
+assert.equal(bowRes.ok, true);
+assert.equal(bowRes.finished, true);
+
+const pollRes = await createClubPoll({ question: "Next read?", options: "Blackwood, Moonwake" });
+assert.equal(pollRes.ok, true);
+assert.equal((await voteClubPoll(pollRes.poll.id, 0)).ok, true);
+
+const expRes = await startClubExpedition("exp_saltwick");
+assert.equal(expRes.ok, true);
+assert.equal((await completeClubExpedition(expRes.expedition.id, true)).ok, true);
+
+const passCheck = getPassProgress(await loadClubsState());
+assert.ok(passCheck.currentTier >= 1, "Should have reached at least Season Pass Tier 1");
+assert.equal((await claimPassTier(1)).ok, true);
+await claimAllPassTiers();
+
+const myClubNow = getClub(await loadClubsState());
+assert.equal((await promoteClubMember(myClubNow.members[0].id, "Officer")).ok, true);
+
+const backupJson = await exportClubBackup();
+assert.ok(backupJson.includes("Velvet Foxes"));
+assert.equal((await importClubBackup(backupJson)).ok, true);
 
 const cur = await loadCurrency();
 assert.ok(cur.balance > 50, "Player should have earned Koban across club activities");

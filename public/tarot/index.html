@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Tarot — Shrine Oracle &amp; Arcana Desk</title>
+  <meta name="description" content="A standalone interactive Tarot spinoff of Kitsune. Draw from 22 shrine-inspired Major Arcana with procedural filigree art, 3D card flips, singing-bowl chimes, spreads, and a private reading journal.">
+  <meta name="theme-color" content="#090a12">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Tarot — Shrine Oracle &amp; Arcana Desk">
+  <meta property="og:description" content="A standalone interactive Tarot spinoff of Kitsune. Draw from 22 shrine-inspired Major Arcana with procedural filigree art, 3D card flips, singing-bowl chimes, spreads, and a private reading journal.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Tarot — Shrine Oracle &amp; Arcana Desk — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Tarot — Shrine Oracle &amp; Arcana Desk">
+  <meta name="twitter:description" content="A standalone interactive Tarot spinoff of Kitsune. Draw from 22 shrine-inspired Major Arcana with procedural filigree art, 3D card flips, singing-bowl chimes, spreads, and a private reading journal.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Tarot — Shrine Oracle &amp; Arcana Desk — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/tarot/styles.css">
+  <script>
+    try {
+      const p = JSON.parse(localStorage.getItem("kitsuneTarot.prefs") || "{}");
+      if (p.theme) document.documentElement.dataset.theme = p.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <a class="skip-link" href="#oracle-main">Skip to oracle</a>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="kt-header">
+    <div class="kt-brand">
+      <div class="brand-mark" aria-hidden="true">占</div>
+      <div class="brand-text">
+        <span class="brand-name">Kitsune Tarot</span>
+        <span class="brand-sub">Shrine Oracle &amp; Arcana Desk</span>
+      </div>
+    </div>
+
+    <nav class="kt-tabs" role="tablist" aria-label="Oracle views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-view="desk">Oracle Desk</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="gallery">Arcana (22)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="journal">Journal <span class="tab-count" id="journal-count">0</span></button>
+    </nav>
+
+    <div class="kt-actions">
+      <div class="streak-pill" id="streak-pill" title="Daily draw streak">
+        <span class="streak-dot" aria-hidden="true">✦</span>
+        <span id="streak-label">0d streak</span>
+      </div>
+      <button id="sound-btn" class="icon-btn" type="button" title="Toggle singing-bowl chimes" aria-label="Toggle sound">
+        <svg id="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <button id="theme-btn" class="icon-btn" type="button" title="Toggle dark / washi theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41 1.41"/></svg>
+      </button>
+      <nav class="kt-suite-nav" aria-label="Kitsune suite">
+        <a href="/hub/">Hub</a>
+        <a href="/">Kitsune</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main id="oracle-main" class="kt-main">
+
+    <!-- VIEW 1: ORACLE DESK -->
+    <section id="view-desk" class="view active" role="tabpanel">
+      <div class="desk-hero">
+        <div class="spread-controls">
+          <div class="spread-picker" role="group" aria-label="Select spread">
+            <button class="spread-chip active" data-spread="daily">
+              <strong>Daily Draw</strong>
+              <span>1 card</span>
+            </button>
+            <button class="spread-chip" data-spread="ppf">
+              <strong>Past · Present · Future</strong>
+              <span>3 cards</span>
+            </button>
+            <button class="spread-chip" data-spread="decision">
+              <strong>Foxfire Decision</strong>
+              <span>3 cards</span>
+            </button>
+            <button class="spread-chip" data-spread="cross">
+              <strong>Five-Element Cross</strong>
+              <span>5 cards</span>
+            </button>
+            <button class="spread-chip" data-spread="newyear2027">
+              <strong>🎆 2027 Year Ahead</strong>
+              <span>3 cards</span>
+            </button>
+          </div>
+
+          <div class="intention-row">
+            <input id="intention-input" type="text" maxlength="160" placeholder="Whisper an intention or question for the shrine… (optional)" autocomplete="off">
+            <label class="toggle-chip" title="Allow cards to appear reversed">
+              <input type="checkbox" id="reversal-toggle" checked>
+              <span>Reversals</span>
+            </label>
+          </div>
+
+          <div class="desk-buttons">
+            <button id="draw-btn" class="btn-primary" type="button">
+              <span aria-hidden="true">✦</span>
+              <span id="draw-btn-label">Shuffle &amp; Draw</span>
+            </button>
+            <button id="reveal-all-btn" class="btn-ghost" type="button" hidden>Reveal All</button>
+            <button id="save-reading-btn" class="btn-ghost" type="button" hidden>Save to Journal</button>
+            <button id="copy-reading-btn" class="btn-ghost" type="button" hidden>Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Altar / Card Stage -->
+      <div class="altar" id="altar" aria-live="polite">
+        <div class="altar-empty" id="altar-empty">
+          <div class="shrine-sigil" aria-hidden="true">
+            <div class="sigil-ring"></div>
+            <span class="sigil-kanji">狐</span>
+          </div>
+          <h1>The lantern altar is quiet.</h1>
+          <p>Choose a spread above, hold a question in mind, and draw from the 22 shrine-bound Major Arcana. Click each face-down card to turn it when you are ready.</p>
+        </div>
+        <div class="card-spread" id="card-spread" hidden></div>
+      </div>
+
+      <!-- Synthesized Reading -->
+      <article class="reading-panel" id="reading-panel" hidden>
+        <div class="reading-head">
+          <div>
+            <span class="eyebrow" id="reading-eyebrow">Daily Draw</span>
+            <h2 id="reading-title">Your Shrine Reading</h2>
+            <p class="reading-intention" id="reading-intention" hidden></p>
+          </div>
+          <div class="element-balance" id="element-balance"></div>
+        </div>
+        <div class="reading-cards" id="reading-cards"></div>
+        <div class="reading-synthesis" id="reading-synthesis"></div>
+        <div class="reading-note-wrap">
+          <label for="reading-note">Personal reflection</label>
+          <textarea id="reading-note" rows="2" placeholder="Write what resonates or what you noticed… (saved with journal entry)"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: ARCANA GALLERY -->
+    <section id="view-gallery" class="view" role="tabpanel" hidden>
+      <div class="gallery-bar">
+        <div>
+          <h1>Major Arcana Compendium</h1>
+          <p>All 22 shrine-inspired cards with upright &amp; reversed meanings, elements, and reflection prompts.</p>
+        </div>
+        <div class="gallery-filters">
+          <button class="filter-chip active" data-el="all">All (22)</button>
+          <button class="filter-chip" data-el="Fire">Fire</button>
+          <button class="filter-chip" data-el="Water">Water</button>
+          <button class="filter-chip" data-el="Earth">Earth</button>
+          <button class="filter-chip" data-el="Air">Air</button>
+          <button class="filter-chip" data-el="Spirit">Spirit</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- VIEW 3: JOURNAL -->
+    <section id="view-journal" class="view" role="tabpanel" hidden>
+      <div class="gallery-bar">
+        <div>
+          <h1>Reading Journal</h1>
+          <p>Stored privately in your browser under <code>kitsuneTarot.journal</code>.</p>
+        </div>
+        <div class="journal-tools">
+          <input id="journal-search" type="search" placeholder="Search notes, questions, or cards…">
+          <button id="export-journal-btn" class="btn-ghost" type="button">Export JSON</button>
+        </div>
+      </div>
+      <div class="journal-list" id="journal-list"></div>
+    </section>
+  </main>
+
+  <!-- ==================== CARD INSPECTOR MODAL ==================== -->
+  <div class="modal-backdrop" id="card-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+      <div class="modal-body">
+        <div class="modal-art" id="modal-art"></div>
+        <div class="modal-info">
+          <div class="modal-meta">
+            <span class="badge" id="modal-num">0</span>
+            <span class="badge element" id="modal-element">Spirit</span>
+            <span class="badge reversed" id="modal-orientation" hidden>Reversed</span>
+          </div>
+          <h2 id="modal-title">The Kitsune</h2>
+          <p class="modal-archetype" id="modal-archetype">Classic archetype: The Fool</p>
+          <div class="modal-keywords" id="modal-keywords"></div>
+          <div class="modal-block">
+            <h3>Upright Meaning</h3>
+            <p id="modal-upright"></p>
+          </div>
+          <div class="modal-block">
+            <h3>Reversed Meaning</h3>
+            <p id="modal-reversed"></p>
+          </div>
+          <div class="modal-block proverb">
+            <h3>Shrine Proverb</h3>
+            <p id="modal-proverb"></p>
+          </div>
+          <div class="modal-block">
+            <h3>Reflection Prompt</h3>
+            <p id="modal-prompt"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/tarot/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="tarot"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Copper Tramway · 01 / Morning Bell · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#26211c"/>
+    <circle cx="286" cy="246" r="1.4" fill="#ffc97d" opacity="0.28"/><circle cx="365" cy="299" r="2.4" fill="#ffc97d" opacity="0.44"/><circle cx="444" cy="352" r="3.4" fill="#ffc97d" opacity="0.60"/><circle cx="523" cy="405" r="1.4" fill="#ffc97d" opacity="0.76"/><circle cx="602" cy="458" r="2.4" fill="#ffc97d" opacity="0.28"/><circle cx="681" cy="71" r="3.4" fill="#ffc97d" opacity="0.44"/><circle cx="760" cy="124" r="1.4" fill="#ffc97d" opacity="0.60"/><circle cx="839" cy="177" r="2.4" fill="#ffc97d" opacity="0.76"/><circle cx="58" cy="230" r="3.4" fill="#ffc97d" opacity="0.28"/><circle cx="137" cy="283" r="1.4" fill="#ffc97d" opacity="0.44"/><circle cx="216" cy="336" r="2.4" fill="#ffc97d" opacity="0.60"/><circle cx="295" cy="389" r="3.4" fill="#ffc97d" opacity="0.76"/><circle cx="374" cy="442" r="1.4" fill="#ffc97d" opacity="0.28"/><circle cx="453" cy="55" r="2.4" fill="#ffc97d" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="286.2" r="88" fill="#ffc97d" opacity="0.18"/>
+        <rect x="438.32" y="240.2" width="76" height="98" rx="22" fill="#ffc97d" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 240.2v-20h48v20M476.32 338.2v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">One lantern dimmed while two more brightened,</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">guiding travelers past the stone steps.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#4d4238"/>
+    <circle cx="329" cy="283" r="1.4" fill="#ffc97d" opacity="0.28"/><circle cx="408" cy="336" r="2.4" fill="#ffc97d" opacity="0.44"/><circle cx="487" cy="389" r="3.4" fill="#ffc97d" opacity="0.60"/><circle cx="566" cy="442" r="1.4" fill="#ffc97d" opacity="0.76"/><circle cx="645" cy="495" r="2.4" fill="#ffc97d" opacity="0.28"/><circle cx="724" cy="548" r="3.4" fill="#ffc97d" opacity="0.44"/><circle cx="803" cy="33" r="1.4" fill="#ffc97d" opacity="0.60"/><circle cx="882" cy="86" r="2.4" fill="#ffc97d" opacity="0.76"/><circle cx="101" cy="139" r="3.4" fill="#ffc97d" opacity="0.28"/><circle cx="180" cy="192" r="1.4" fill="#ffc97d" opacity="0.44"/><circle cx="259" cy="245" r="2.4" fill="#ffc97d" opacity="0.60"/><circle cx="338" cy="298" r="3.4" fill="#ffc97d" opacity="0.76"/><circle cx="417" cy="351" r="1.4" fill="#ffc97d" opacity="0.28"/><circle cx="496" cy="404" r="2.4" fill="#ffc97d" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 437.48Q476.32 276.48 611.3199999999999 437.48" stroke="#ffc97d" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 439.48H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="367.48" r="15" fill="#6fb3bd" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="367.48" r="15" fill="#ffc97d" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Every shelf held a small forgotten kindness</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">waiting patiently to be borrowed again.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

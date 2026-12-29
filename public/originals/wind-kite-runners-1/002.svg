@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Wind Kite Runners · Ch. 1 · Page 2</title>
+    <rect width="1000" height="1500" fill="#fffaf2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2235535"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2235535-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203854"/><stop offset="1" stop-color="#5080a6"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2235535)">
+        <rect width="912" height="620" fill="url(#cp4-2235535-g)"/>
+        <ellipse cx="568.3" cy="446.5" rx="9" ry="4.5" fill="#ffd478" opacity="0.42" transform="rotate(46 568.3 446.5)"/><ellipse cx="27.0" cy="269.7" rx="9" ry="4.5" fill="#ffd478" opacity="0.69" transform="rotate(258 27.0 269.7)"/><ellipse cx="906.1" cy="433.9" rx="9" ry="4.5" fill="#ffd478" opacity="0.54" transform="rotate(131 906.1 433.9)"/><ellipse cx="92.1" cy="306.4" rx="9" ry="4.5" fill="#ffd478" opacity="0.72" transform="rotate(104 92.1 306.4)"/><ellipse cx="282.4" cy="86.9" rx="9" ry="4.5" fill="#ffd478" opacity="0.85" transform="rotate(303 282.4 86.9)"/><ellipse cx="608.0" cy="65.9" rx="9" ry="4.5" fill="#ffd478" opacity="0.47" transform="rotate(15 608.0 65.9)"/><ellipse cx="663.0" cy="256.3" rx="9" ry="4.5" fill="#ffd478" opacity="0.41" transform="rotate(165 663.0 256.3)"/><ellipse cx="227.9" cy="99.1" rx="9" ry="4.5" fill="#ffd478" opacity="0.57" transform="rotate(44 227.9 99.1)"/><ellipse cx="2.1" cy="575.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.59" transform="rotate(155 2.1 575.8)"/><ellipse cx="680.4" cy="59.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.47" transform="rotate(81 680.4 59.8)"/><ellipse cx="673.2" cy="189.2" rx="9" ry="4.5" fill="#ffd478" opacity="0.73" transform="rotate(200 673.2 189.2)"/><ellipse cx="294.1" cy="382.0" rx="9" ry="4.5" fill="#ffd478" opacity="0.79" transform="rotate(267 294.1 382.0)"/><ellipse cx="400.4" cy="67.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.63" transform="rotate(282 400.4 67.8)"/><ellipse cx="120.3" cy="585.9" rx="9" ry="4.5" fill="#ffd478" opacity="0.75" transform="rotate(87 120.3 585.9)"/><ellipse cx="347.3" cy="94.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.71" transform="rotate(37 347.3 94.8)"/><ellipse cx="763.8" cy="412.2" rx="9" ry="4.5" fill="#ffd478" opacity="0.47" transform="rotate(99 763.8 412.2)"/>
+        <path d="M 236 527 Q 336 384.4 456 297.59999999999997" fill="none" stroke="#fffaf2" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 272.8) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd478" stroke="#122236" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e06d6d"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#122236" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#122236" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fffaf2" stroke="#122236" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Kiko glanced up as the horizon shifted color.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#122236" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2235536"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2235536-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203854"/><stop offset="1" stop-color="#5080a6"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2235536)">
+        <rect width="912" height="736" fill="url(#cp4-2235536-g)"/>
+        <ellipse cx="568.6" cy="596.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.44" transform="rotate(292 568.6 596.8)"/><ellipse cx="634.8" cy="134.5" rx="9" ry="4.5" fill="#ffd478" opacity="0.66" transform="rotate(53 634.8 134.5)"/><ellipse cx="458.1" cy="557.4" rx="9" ry="4.5" fill="#ffd478" opacity="0.85" transform="rotate(294 458.1 557.4)"/><ellipse cx="71.0" cy="328.2" rx="9" ry="4.5" fill="#ffd478" opacity="0.48" transform="rotate(187 71.0 328.2)"/><ellipse cx="422.1" cy="114.3" rx="9" ry="4.5" fill="#ffd478" opacity="0.80" transform="rotate(51 422.1 114.3)"/><ellipse cx="326.3" cy="492.5" rx="9" ry="4.5" fill="#ffd478" opacity="0.50" transform="rotate(256 326.3 492.5)"/><ellipse cx="770.1" cy="629.5" rx="9" ry="4.5" fill="#ffd478" opacity="0.75" transform="rotate(21 770.1 629.5)"/><ellipse cx="54.5" cy="572.0" rx="9" ry="4.5" fill="#ffd478" opacity="0.64" transform="rotate(256 54.5 572.0)"/><ellipse cx="880.7" cy="393.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.55" transform="rotate(298 880.7 393.8)"/><ellipse cx="549.6" cy="676.0" rx="9" ry="4.5" fill="#ffd478" opacity="0.53" transform="rotate(45 549.6 676.0)"/><ellipse cx="429.3" cy="143.4" rx="9" ry="4.5" fill="#ffd478" opacity="0.53" transform="rotate(41 429.3 143.4)"/><ellipse cx="844.9" cy="452.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.68" transform="rotate(50 844.9 452.8)"/><ellipse cx="672.1" cy="341.0" rx="9" ry="4.5" fill="#ffd478" opacity="0.57" transform="rotate(351 672.1 341.0)"/><ellipse cx="166.3" cy="534.8" rx="9" ry="4.5" fill="#ffd478" opacity="0.48" transform="rotate(13 166.3 534.8)"/><ellipse cx="315.5" cy="528.1" rx="9" ry="4.5" fill="#ffd478" opacity="0.55" transform="rotate(147 315.5 528.1)"/><ellipse cx="441.9" cy="164.5" rx="9" ry="4.5" fill="#ffd478" opacity="0.54" transform="rotate(99 441.9 164.5)"/>
+        <path d="M 236 625.6 Q 336 456.32 456 353.28" fill="none" stroke="#fffaf2" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 323.84) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd478" stroke="#122236" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e06d6d"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#122236" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#122236" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fffaf2" stroke="#122236" stroke-width="4"/>
+    <text x="46" y="52" fill="#e06d6d" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KIKO</text>
+    <text x="46" y="86" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">We found it right when we needed to.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#122236" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Wind Kite Runners · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

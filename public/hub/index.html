@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune OS — Unified Suite Hub</title>
+  <meta name="description" content="Launch and monitor all 17 standalone Kitsune spinoffs from one atmospheric command dashboard.">
+  <meta name="theme-color" content="#080a12">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune OS — Unified Suite Hub">
+  <meta property="og:description" content="Launch and monitor all 17 standalone Kitsune spinoffs from one atmospheric command dashboard.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune OS — Unified Suite Hub — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune OS — Unified Suite Hub">
+  <meta name="twitter:description" content="Launch and monitor all 17 standalone Kitsune spinoffs from one atmospheric command dashboard.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune OS — Unified Suite Hub — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,50;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/hub/styles.css">
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="hub-main">
+    <header class="hub-top">
+      <div class="hub-brand">
+        <div class="fox-badge" aria-hidden="true">狐</div>
+        <div>
+          <span class="brand-name">Kitsune OS</span>
+          <span class="brand-sub">17-App Creative &amp; Reading Suite</span>
+        </div>
+      </div>
+      <div class="hub-clock-wrap">
+        <strong id="hub-clock">00:00</strong>
+        <span id="hub-date"></span>
+      </div>
+    </header>
+
+    <section class="hub-hero">
+      <h1 id="hub-greeting">Welcome back.</h1>
+      <form id="hub-search-form" class="hub-search">
+        <input id="hub-search" type="search" placeholder="Jump to any app, feature, or press / to filter…" autocomplete="off">
+        <kbd>↵</kbd>
+      </form>
+    </section>
+
+    <section class="app-grid" id="app-grid"></section>
+
+    <footer class="hub-foot">
+      <span>All spinoffs store data privately in your browser using isolated namespaces.</span>
+      <a href="/">Open Full Kitsune App ›</a>
+    </footer>
+  </main>
+
+  <script type="module" src="/hub/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="hub" data-ny-banner></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

@@ -12,9 +12,10 @@ const odds = (n) => Math.round(100 / n).toLocaleString("en-US");
 export function buildHouse(pack, art) {
   const rows = pack.pets.map(([id, name, tier, zone, body, belly, accent, sci, habit, personality]) => ({ id, name, tier, zone, body, belly, accent, sci, habit, personality }));
   const tiers = Object.fromEntries(Object.values(TIERS).map((t) => {
-    const count = rows.filter((r) => r.tier === t.key).length, each = t.pct / (count || 1);
-    const note = t.key === "chase" ? `${fmt(t.pct)} total (each 1 in ${odds(each)})` : `${fmt(t.pct)} total (${fmt(each)} each)`;
-    return [t.key, { ...t, count, each, totalPct: fmt(t.pct), perPct: fmt(each), note }];
+    const pct = pack.tierPcts?.[t.key] ?? t.pct;
+    const count = rows.filter((r) => r.tier === t.key).length, each = pct / (count || 1);
+    const note = t.key === "chase" ? `${fmt(pct)} total (each 1 in ${odds(each)})` : `${fmt(pct)} total (${fmt(each)} each)`;
+    return [t.key, { ...t, pct, count, each, totalPct: fmt(pct), perPct: fmt(each), note }];
   }));
   for (const r of rows) r.chance = r.tier === "chase" ? `${tiers.chase.perPct} (1 in ${odds(tiers.chase.each)})` : tiers[r.tier].perPct;
   const behaviours = Object.fromEntries(Object.entries(pack.behaviours).map(([id, [tag, btn, desc]]) => [id, { tag, btn, desc }]));

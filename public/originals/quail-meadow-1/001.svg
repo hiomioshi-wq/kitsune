@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Quail Meadow · 01 / Dirt Track · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#1f291c"/>
+    <circle cx="684" cy="488" r="1.4" fill="#f2eb99" opacity="0.28"/><circle cx="755" cy="547" r="2.4" fill="#f2eb99" opacity="0.44"/><circle cx="826" cy="66" r="3.4" fill="#f2eb99" opacity="0.60"/><circle cx="37" cy="125" r="1.4" fill="#f2eb99" opacity="0.76"/><circle cx="108" cy="184" r="2.4" fill="#f2eb99" opacity="0.28"/><circle cx="179" cy="243" r="3.4" fill="#f2eb99" opacity="0.44"/><circle cx="250" cy="302" r="1.4" fill="#f2eb99" opacity="0.60"/><circle cx="321" cy="361" r="2.4" fill="#f2eb99" opacity="0.76"/><circle cx="392" cy="420" r="3.4" fill="#f2eb99" opacity="0.28"/><circle cx="463" cy="479" r="1.4" fill="#f2eb99" opacity="0.44"/><circle cx="534" cy="538" r="2.4" fill="#f2eb99" opacity="0.60"/><circle cx="605" cy="57" r="3.4" fill="#f2eb99" opacity="0.76"/><circle cx="676" cy="116" r="1.4" fill="#f2eb99" opacity="0.28"/><circle cx="747" cy="175" r="2.4" fill="#f2eb99" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <polygon points="476.32,271.2 502.32,339.2 574.3199999999999,343.2 518.3199999999999,387.2 536.3199999999999,457.2 476.32,417.2 416.32,457.2 434.32,387.2 378.32,343.2 450.32,339.2" fill="#f2eb99" stroke="#191a28" stroke-width="5"/>
+        <circle cx="476.32" cy="369.2" r="20" fill="#d98266" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Under the archway, a stray cat blinked once</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">before leading the way toward the canal.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#3c4f36"/>
+    <circle cx="725" cy="49" r="1.4" fill="#f2eb99" opacity="0.28"/><circle cx="796" cy="108" r="2.4" fill="#f2eb99" opacity="0.44"/><circle cx="867" cy="167" r="3.4" fill="#f2eb99" opacity="0.60"/><circle cx="78" cy="226" r="1.4" fill="#f2eb99" opacity="0.76"/><circle cx="149" cy="285" r="2.4" fill="#f2eb99" opacity="0.28"/><circle cx="220" cy="344" r="3.4" fill="#f2eb99" opacity="0.44"/><circle cx="291" cy="403" r="1.4" fill="#f2eb99" opacity="0.60"/><circle cx="362" cy="462" r="2.4" fill="#f2eb99" opacity="0.76"/><circle cx="433" cy="53" r="3.4" fill="#f2eb99" opacity="0.28"/><circle cx="504" cy="112" r="1.4" fill="#f2eb99" opacity="0.44"/><circle cx="575" cy="171" r="2.4" fill="#f2eb99" opacity="0.60"/><circle cx="646" cy="230" r="3.4" fill="#f2eb99" opacity="0.76"/><circle cx="717" cy="289" r="1.4" fill="#f2eb99" opacity="0.28"/><circle cx="788" cy="348" r="2.4" fill="#f2eb99" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <rect x="388.32" y="266.48" width="176" height="128" rx="10" fill="#f2eb99" stroke="#191a28" stroke-width="5"/>
+        <path d="M476.32 266.48V394.48M410.32 298.48h46M410.32 330.48h46M496.32 298.48h46M496.32 330.48h46" stroke="#191a28" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Warm steam curled toward the wooden beams</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">while outside the twilight turned deep blue.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

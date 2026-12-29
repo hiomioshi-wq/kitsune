@@ -221,12 +221,7 @@ export async function quoteCard({ text, title, author }, theme = "night") {
   g.font = '500 20px "IBM Plex Mono", monospace'; g.fillStyle = muted; g.textAlign = "right"; g.fillText("KITSUNE", S - P - 70, S - P - 50);
   return new Promise((res) => c.toBlob(res, "image/png"));
 }
-export function saveBlob(blob, name) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 20_000);
-}
+export { downloadBlob as saveBlob } from "./util.js";
 
 // Author biography: Gutenberg names look like "Shelley, Mary Wollstonecraft".
 export async function authorBio(name, years) {

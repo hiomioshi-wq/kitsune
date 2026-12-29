@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Pinecone Radio · Ch. 2 · Page 5</title>
+    <rect width="1000" height="1500" fill="#f7f9f2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2333123"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp4-2333123-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3328"/><stop offset="1" stop-color="#3f6954"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2333123)">
+        <rect width="912" height="730" fill="url(#cp4-2333123-g)"/>
+        <circle cx="404.5" cy="151.5" r="1.6" fill="#ffd685" opacity="0.47"/><circle cx="126.6" cy="20.5" r="2.3" fill="#ffd685" opacity="0.35"/><circle cx="443.2" cy="466.6" r="1.8" fill="#ffd685" opacity="0.67"/><circle cx="32.4" cy="224.1" r="1.1" fill="#ffd685" opacity="0.25"/><circle cx="294.5" cy="241.1" r="0.8" fill="#ffd685" opacity="0.34"/><circle cx="422.6" cy="212.0" r="2.2" fill="#ffd685" opacity="0.33"/><circle cx="306.2" cy="414.6" r="1.9" fill="#ffd685" opacity="0.44"/><circle cx="171.1" cy="200.5" r="1.0" fill="#ffd685" opacity="0.50"/><circle cx="670.2" cy="263.5" r="1.4" fill="#ffd685" opacity="0.61"/><circle cx="80.8" cy="270.5" r="2.5" fill="#ffd685" opacity="0.51"/><circle cx="77.2" cy="167.3" r="1.3" fill="#ffd685" opacity="0.35"/><circle cx="769.3" cy="301.4" r="0.9" fill="#ffd685" opacity="0.80"/><circle cx="585.5" cy="371.3" r="2.6" fill="#ffd685" opacity="0.37"/><circle cx="383.2" cy="172.6" r="1.4" fill="#ffd685" opacity="0.60"/><circle cx="461.7" cy="16.4" r="2.6" fill="#ffd685" opacity="0.62"/><circle cx="350.2" cy="231.2" r="1.8" fill="#ffd685" opacity="0.58"/><circle cx="531.2" cy="231.9" r="2.0" fill="#ffd685" opacity="0.49"/><circle cx="15.3" cy="129.0" r="1.5" fill="#ffd685" opacity="0.46"/><circle cx="324.9" cy="376.8" r="1.6" fill="#ffd685" opacity="0.26"/><circle cx="227.1" cy="299.0" r="2.7" fill="#ffd685" opacity="0.58"/><circle cx="439.6" cy="243.6" r="2.5" fill="#ffd685" opacity="0.31"/><circle cx="367.6" cy="376.8" r="1.2" fill="#ffd685" opacity="0.74"/><circle cx="167.4" cy="154.8" r="1.1" fill="#ffd685" opacity="0.36"/><circle cx="684.7" cy="262.0" r="1.4" fill="#ffd685" opacity="0.68"/><circle cx="425.5" cy="378.7" r="2.3" fill="#ffd685" opacity="0.45"/><circle cx="804.3" cy="22.8" r="2.3" fill="#ffd685" opacity="0.68"/><circle cx="131.5" cy="336.8" r="2.6" fill="#ffd685" opacity="0.26"/><circle cx="808.2" cy="67.1" r="1.3" fill="#ffd685" opacity="0.47"/><circle cx="615.4" cy="450.8" r="2.3" fill="#ffd685" opacity="0.67"/><circle cx="316.6" cy="157.7" r="2.2" fill="#ffd685" opacity="0.40"/><circle cx="741.1" cy="460.4" r="0.8" fill="#ffd685" opacity="0.40"/><circle cx="135.9" cy="117.4" r="1.7" fill="#ffd685" opacity="0.43"/><circle cx="64.2" cy="381.1" r="2.0" fill="#ffd685" opacity="0.41"/><circle cx="87.3" cy="326.8" r="2.8" fill="#ffd685" opacity="0.31"/><circle cx="907.4" cy="304.5" r="1.5" fill="#ffd685" opacity="0.62"/><circle cx="312.5" cy="116.0" r="2.4" fill="#ffd685" opacity="0.26"/><circle cx="232.6" cy="466.0" r="2.6" fill="#ffd685" opacity="0.50"/><circle cx="584.3" cy="220.3" r="2.5" fill="#ffd685" opacity="0.65"/>
+        <g transform="translate(456 423.4)">
+        <line x1="70" y1="-80" x2="150" y2="-200" stroke="#f7f9f2" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="-200" r="10" fill="#ffd685"/>
+        <rect x="-140" y="-80" width="280" height="165" rx="22" fill="#f7f9f2" stroke="#112119" stroke-width="6"/>
+        <circle cx="-60" cy="4" r="46" fill="#3f6954" stroke="#112119" stroke-width="4"/>
+        <rect x="14" y="-42" width="102" height="36" rx="8" fill="#ffd685" stroke="#112119" stroke-width="4"/>
+        <circle cx="40" cy="36" r="18" fill="#d9775b" stroke="#112119" stroke-width="4"/>
+        <circle cx="94" cy="36" r="18" fill="#d9775b" stroke="#112119" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="92" rx="12" fill="#f7f9f2" stroke="#112119" stroke-width="4"/>
+    <text x="46" y="595" fill="#d9775b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">COMPANION</text>
+    <text x="46" y="629" fill="#112119" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Meet me here again for the next chapter.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#112119" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp4-2333124"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp4-2333124-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3328"/><stop offset="1" stop-color="#3f6954"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2333124)">
+        <rect width="912" height="626" fill="url(#cp4-2333124-g)"/>
+        <circle cx="404.9" cy="166.8" r="0.9" fill="#ffd685" opacity="0.49"/><circle cx="734.4" cy="321.8" r="1.0" fill="#ffd685" opacity="0.31"/><circle cx="907.2" cy="16.6" r="2.8" fill="#ffd685" opacity="0.50"/><circle cx="11.3" cy="172.6" r="1.6" fill="#ffd685" opacity="0.51"/><circle cx="434.2" cy="213.0" r="1.4" fill="#ffd685" opacity="0.27"/><circle cx="140.8" cy="3.9" r="1.4" fill="#ffd685" opacity="0.37"/><circle cx="413.3" cy="128.4" r="1.0" fill="#ffd685" opacity="0.32"/><circle cx="909.7" cy="16.3" r="2.3" fill="#ffd685" opacity="0.58"/><circle cx="636.7" cy="65.8" r="2.3" fill="#ffd685" opacity="0.56"/><circle cx="862.0" cy="159.5" r="2.2" fill="#ffd685" opacity="0.59"/><circle cx="745.2" cy="98.5" r="2.5" fill="#ffd685" opacity="0.65"/><circle cx="408.1" cy="258.1" r="1.8" fill="#ffd685" opacity="0.66"/><circle cx="857.1" cy="55.6" r="0.9" fill="#ffd685" opacity="0.30"/><circle cx="429.2" cy="59.2" r="1.0" fill="#ffd685" opacity="0.28"/><circle cx="430.0" cy="243.8" r="1.0" fill="#ffd685" opacity="0.42"/><circle cx="28.2" cy="18.7" r="1.8" fill="#ffd685" opacity="0.67"/><circle cx="827.2" cy="59.8" r="1.4" fill="#ffd685" opacity="0.62"/><circle cx="720.7" cy="383.6" r="0.8" fill="#ffd685" opacity="0.74"/><circle cx="646.2" cy="187.0" r="2.2" fill="#ffd685" opacity="0.57"/><circle cx="651.4" cy="197.5" r="2.7" fill="#ffd685" opacity="0.49"/><circle cx="222.6" cy="241.0" r="2.7" fill="#ffd685" opacity="0.65"/><circle cx="723.1" cy="299.2" r="0.6" fill="#ffd685" opacity="0.59"/><circle cx="720.7" cy="0.9" r="2.3" fill="#ffd685" opacity="0.38"/><circle cx="751.4" cy="141.4" r="2.6" fill="#ffd685" opacity="0.65"/><circle cx="543.8" cy="156.6" r="2.0" fill="#ffd685" opacity="0.44"/><circle cx="235.8" cy="230.0" r="1.1" fill="#ffd685" opacity="0.26"/><circle cx="10.0" cy="132.4" r="1.1" fill="#ffd685" opacity="0.40"/><circle cx="99.9" cy="10.3" r="2.5" fill="#ffd685" opacity="0.31"/><circle cx="613.1" cy="309.8" r="2.1" fill="#ffd685" opacity="0.53"/><circle cx="840.8" cy="153.9" r="0.9" fill="#ffd685" opacity="0.56"/><circle cx="692.5" cy="105.2" r="2.6" fill="#ffd685" opacity="0.41"/><circle cx="735.1" cy="293.0" r="1.4" fill="#ffd685" opacity="0.73"/><circle cx="279.8" cy="39.7" r="2.5" fill="#ffd685" opacity="0.54"/><circle cx="486.8" cy="340.0" r="0.7" fill="#ffd685" opacity="0.63"/><circle cx="530.6" cy="71.3" r="1.1" fill="#ffd685" opacity="0.73"/><circle cx="634.9" cy="104.2" r="1.9" fill="#ffd685" opacity="0.48"/><circle cx="477.2" cy="292.1" r="2.1" fill="#ffd685" opacity="0.40"/><circle cx="843.0" cy="51.7" r="2.0" fill="#ffd685" opacity="0.31"/>
+        <g transform="translate(456 363.08)">
+        <line x1="70" y1="-80" x2="150" y2="-200" stroke="#f7f9f2" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="-200" r="10" fill="#ffd685"/>
+        <rect x="-140" y="-80" width="280" height="165" rx="22" fill="#f7f9f2" stroke="#112119" stroke-width="6"/>
+        <circle cx="-60" cy="4" r="46" fill="#3f6954" stroke="#112119" stroke-width="4"/>
+        <rect x="14" y="-42" width="102" height="36" rx="8" fill="#ffd685" stroke="#112119" stroke-width="4"/>
+        <circle cx="40" cy="36" r="18" fill="#d9775b" stroke="#112119" stroke-width="4"/>
+        <circle cx="94" cy="36" r="18" fill="#d9775b" stroke="#112119" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7f9f2" stroke="#112119" stroke-width="4"/>
+    <text x="46" y="52" fill="#d9775b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">PIP</text>
+    <text x="46" y="86" fill="#112119" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">I'll bring the tea.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#112119" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#112119" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Pinecone Radio · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#112119" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Lotus Pond Books · Ch. 1: Petals Between Pages (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3834"/><stop offset="1" stop-color="#3b6e65"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="326.0" cy="63.7" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.84" transform="rotate(144 326.0 63.7)"/><ellipse cx="546.6" cy="641.9" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.51" transform="rotate(282 546.6 641.9)"/><ellipse cx="319.0" cy="1332.0" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.80" transform="rotate(265 319.0 1332.0)"/><ellipse cx="263.8" cy="280.2" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.81" transform="rotate(190 263.8 280.2)"/><ellipse cx="349.0" cy="899.7" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.41" transform="rotate(19 349.0 899.7)"/><ellipse cx="387.6" cy="907.4" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.59" transform="rotate(234 387.6 907.4)"/><ellipse cx="899.7" cy="1213.4" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.55" transform="rotate(182 899.7 1213.4)"/><ellipse cx="542.2" cy="1124.4" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.60" transform="rotate(326 542.2 1124.4)"/><ellipse cx="558.6" cy="697.3" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.44" transform="rotate(357 558.6 697.3)"/><ellipse cx="952.8" cy="1452.8" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.64" transform="rotate(283 952.8 1452.8)"/><ellipse cx="339.4" cy="37.3" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.77" transform="rotate(215 339.4 37.3)"/><ellipse cx="673.9" cy="1290.7" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.43" transform="rotate(49 673.9 1290.7)"/><ellipse cx="316.4" cy="1059.3" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.81" transform="rotate(318 316.4 1059.3)"/><ellipse cx="130.5" cy="462.5" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.80" transform="rotate(215 130.5 462.5)"/><ellipse cx="572.4" cy="1200.4" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.72" transform="rotate(350 572.4 1200.4)"/><ellipse cx="971.5" cy="862.6" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.64" transform="rotate(302 971.5 862.6)"/>
+    <rect x="0" y="930" width="1000" height="570" fill="#3b6e65" opacity=".75"/>
+        <ellipse cx="500" cy="975" rx="170" ry="34" fill="#7ec4a8" stroke="#122421" stroke-width="4"/>
+        <g transform="translate(500 930)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#f9fbf8" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#122421" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffc4d4" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#f9fbf8" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Lotus Pond Books</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffc4d4" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 1: Petals Between Pages</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 1 · CC BY 4.0</text>
+  </svg>

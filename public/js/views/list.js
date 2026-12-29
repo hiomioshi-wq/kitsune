@@ -6,7 +6,12 @@ import { openItem, emptyState } from "./common.js";
 import { setCrumbs } from "../main.js";
 
 const b64 = {
-  enc: (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+  enc: (s) => {
+    const bytes = new TextEncoder().encode(s);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  },
   dec: (s) => {
     s = s.replace(/-/g, "+").replace(/_/g, "/");
     s += "=".repeat((4 - (s.length % 4)) % 4);
@@ -56,9 +61,9 @@ export function shareListDialog(items, name = "") {
   $("#sl-open", m.root).onclick = () => { const url = build(); m.close(); location.hash = url.split("#")[1]; };
 }
 
-const coverFor = (e) => e.t === "gb" ? `https://www.gutenberg.org/cache/epub/${e.id}/pg${e.id}.cover.medium.jpg`
+const coverFor = (e) => e.t === "gb" ? `https://www.gutenberg.org/cache/epub/${encodeURIComponent(e.id)}/pg${encodeURIComponent(e.id)}.cover.medium.jpg`
   : e.t === "ia" ? `https://archive.org/services/img/${encodeURIComponent(e.id)}` : null;
-const hrefFor = (e) => ({ gb: `gutenberg/${e.id}`, ia: `scan/${encodeURIComponent(e.id)}`, loc: `loc/${encodeURIComponent(e.id)}`, lv: `audiobook/${e.id}`, al: `manga/${e.id}` }[e.t]);
+const hrefFor = (e) => ({ gb: `gutenberg/${encodeURIComponent(e.id)}`, ia: `scan/${encodeURIComponent(e.id)}`, loc: `loc/${encodeURIComponent(e.id)}`, lv: `audiobook/${encodeURIComponent(e.id)}`, al: `manga/${encodeURIComponent(e.id)}` }[e.t]);
 const KIND = { gb: "Ebook · Project Gutenberg", ia: "Scan · Internet Archive", loc: "Scan · Library of Congress", ws: "Text · Wikisource", lv: "Audiobook · LibriVox", al: "Manga series", own: "From their own shelf" };
 
 export async function render(view, _name, params) {

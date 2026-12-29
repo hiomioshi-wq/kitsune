@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Ridge &amp; Cloud · Ch. 5 · Page 5</title>
+    <rect width="1000" height="1500" fill="#f9f6f0"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-358144"><rect width="912" height="730" rx="6"/></clipPath>
+        <linearGradient id="cp-358144-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#23394d"/>
+          <stop offset="1" stop-color="#547c96"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-358144)">
+        <rect width="912" height="730" fill="url(#cp-358144-g)"/>
+        <circle cx="32.5" cy="136.6" r="2.8" fill="#f9f6f0" opacity="0.72"/><circle cx="251.3" cy="371.3" r="2.1" fill="#f9f6f0" opacity="0.43"/><circle cx="711.8" cy="197.0" r="2.6" fill="#f9f6f0" opacity="0.31"/><circle cx="551.7" cy="311.2" r="2.4" fill="#f9f6f0" opacity="0.65"/><circle cx="884.6" cy="100.6" r="1.8" fill="#f9f6f0" opacity="0.71"/><circle cx="165.8" cy="148.4" r="1.1" fill="#f9f6f0" opacity="0.55"/><circle cx="275.3" cy="121.2" r="1.4" fill="#f9f6f0" opacity="0.79"/><circle cx="417.0" cy="376.6" r="0.8" fill="#f9f6f0" opacity="0.33"/><circle cx="852.1" cy="92.7" r="0.8" fill="#f9f6f0" opacity="0.61"/><circle cx="405.8" cy="21.7" r="1.3" fill="#f9f6f0" opacity="0.72"/><circle cx="187.8" cy="59.9" r="1.6" fill="#f9f6f0" opacity="0.57"/><circle cx="659.5" cy="449.9" r="1.6" fill="#f9f6f0" opacity="0.41"/><circle cx="382.5" cy="363.5" r="1.7" fill="#f9f6f0" opacity="0.65"/><circle cx="455.2" cy="71.7" r="2.7" fill="#f9f6f0" opacity="0.75"/><circle cx="626.6" cy="214.7" r="1.6" fill="#f9f6f0" opacity="0.46"/><circle cx="671.2" cy="344.0" r="1.3" fill="#f9f6f0" opacity="0.79"/><circle cx="765.2" cy="450.2" r="1.6" fill="#f9f6f0" opacity="0.49"/><circle cx="312.1" cy="296.1" r="1.4" fill="#f9f6f0" opacity="0.68"/><circle cx="359.1" cy="29.8" r="1.2" fill="#f9f6f0" opacity="0.28"/><circle cx="386.4" cy="456.3" r="2.0" fill="#f9f6f0" opacity="0.33"/><circle cx="539.8" cy="37.4" r="1.1" fill="#f9f6f0" opacity="0.55"/><circle cx="545.4" cy="46.3" r="2.0" fill="#f9f6f0" opacity="0.43"/><circle cx="447.9" cy="0.6" r="1.0" fill="#f9f6f0" opacity="0.65"/><circle cx="338.8" cy="255.9" r="1.6" fill="#f9f6f0" opacity="0.33"/><circle cx="113.9" cy="290.5" r="1.2" fill="#f9f6f0" opacity="0.47"/><circle cx="527.9" cy="310.5" r="0.8" fill="#f9f6f0" opacity="0.52"/><circle cx="659.5" cy="161.4" r="1.2" fill="#f9f6f0" opacity="0.42"/><circle cx="806.6" cy="92.9" r="1.4" fill="#f9f6f0" opacity="0.29"/><circle cx="907.6" cy="446.4" r="1.7" fill="#f9f6f0" opacity="0.42"/><circle cx="317.2" cy="303.7" r="0.8" fill="#f9f6f0" opacity="0.58"/><circle cx="433.8" cy="471.1" r="0.9" fill="#f9f6f0" opacity="0.71"/><circle cx="45.3" cy="160.3" r="1.1" fill="#f9f6f0" opacity="0.31"/><circle cx="850.6" cy="96.2" r="1.1" fill="#f9f6f0" opacity="0.70"/><circle cx="713.0" cy="225.8" r="1.3" fill="#f9f6f0" opacity="0.66"/><circle cx="764.8" cy="249.5" r="1.3" fill="#f9f6f0" opacity="0.65"/><circle cx="728.7" cy="404.9" r="2.0" fill="#f9f6f0" opacity="0.67"/>
+        
+        <circle cx="255.36" cy="175.2" r="62" fill="#ffd791" opacity=".85"/>
+        <path d="M 0 730 L 0 452.6 L 200.64000000000001 262.8 L 383.03999999999996 408.8 L 601.9200000000001 189.8 L 802.5600000000001 365 L 912 306.59999999999997 L 912 730 Z" fill="#547c96" stroke="#182531" stroke-width="4"/>
+        <path d="M 601.9200000000001 189.8 L 528.9599999999999 262.8 L 583.6800000000001 277.4 L 629.28 255.49999999999997 L 674.88 262.8 Z" fill="#f9f6f0"/>
+        <path d="M 0 730 L 0 525.6 Q 319.2 423.4 592.8000000000001 540.2 T 912 481.8 L 912 730 Z" fill="#182531" opacity=".45"/>
+        
+    <g>
+      <rect x="24" y="565" width="864" height="92" rx="12" fill="#f9f6f0" stroke="#182531" stroke-width="4"/>
+      <text x="46" y="595" fill="#d97b66" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">STRANGER</text>
+      <text x="46" y="629" fill="#182531" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Keep this. You'll know who needs it before sunrise.</text>
+    </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#182531" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 798)">
+      <defs>
+        <clipPath id="cp-358145"><rect width="912" height="626" rx="6"/></clipPath>
+        <linearGradient id="cp-358145-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#23394d"/>
+          <stop offset="1" stop-color="#547c96"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-358145)">
+        <rect width="912" height="626" fill="url(#cp-358145-g)"/>
+        <circle cx="32.9" cy="154.0" r="2.1" fill="#f9f6f0" opacity="0.74"/><circle cx="859.1" cy="215.8" r="0.8" fill="#f9f6f0" opacity="0.38"/><circle cx="263.8" cy="192.3" r="1.4" fill="#f9f6f0" opacity="0.69"/><circle cx="530.6" cy="247.2" r="0.7" fill="#f9f6f0" opacity="0.35"/><circle cx="112.3" cy="92.5" r="2.4" fill="#f9f6f0" opacity="0.65"/><circle cx="796.1" cy="356.3" r="2.6" fill="#f9f6f0" opacity="0.59"/><circle cx="382.4" cy="283.7" r="2.7" fill="#f9f6f0" opacity="0.66"/><circle cx="243.6" cy="167.2" r="2.1" fill="#f9f6f0" opacity="0.42"/><circle cx="818.6" cy="326.3" r="1.7" fill="#f9f6f0" opacity="0.57"/><circle cx="274.9" cy="353.0" r="1.0" fill="#f9f6f0" opacity="0.25"/><circle cx="855.9" cy="6.4" r="0.6" fill="#f9f6f0" opacity="0.32"/><circle cx="298.3" cy="385.4" r="2.5" fill="#f9f6f0" opacity="0.27"/><circle cx="654.2" cy="48.9" r="2.1" fill="#f9f6f0" opacity="0.57"/><circle cx="501.2" cy="379.5" r="2.2" fill="#f9f6f0" opacity="0.43"/><circle cx="594.9" cy="7.0" r="2.3" fill="#f9f6f0" opacity="0.26"/><circle cx="349.2" cy="115.4" r="1.3" fill="#f9f6f0" opacity="0.32"/><circle cx="149.2" cy="247.0" r="1.0" fill="#f9f6f0" opacity="0.62"/><circle cx="105.5" cy="120.0" r="0.7" fill="#f9f6f0" opacity="0.41"/><circle cx="680.5" cy="296.3" r="1.8" fill="#f9f6f0" opacity="0.59"/><circle cx="810.7" cy="332.4" r="2.1" fill="#f9f6f0" opacity="0.78"/><circle cx="322.8" cy="64.2" r="1.4" fill="#f9f6f0" opacity="0.34"/><circle cx="900.8" cy="15.8" r="1.5" fill="#f9f6f0" opacity="0.28"/><circle cx="89.2" cy="275.5" r="2.2" fill="#f9f6f0" opacity="0.67"/><circle cx="405.5" cy="136.2" r="0.6" fill="#f9f6f0" opacity="0.30"/><circle cx="232.2" cy="80.9" r="0.8" fill="#f9f6f0" opacity="0.45"/><circle cx="871.4" cy="69.8" r="1.7" fill="#f9f6f0" opacity="0.64"/><circle cx="538.0" cy="388.8" r="1.9" fill="#f9f6f0" opacity="0.56"/><circle cx="98.4" cy="32.4" r="2.6" fill="#f9f6f0" opacity="0.68"/><circle cx="905.3" cy="306.1" r="1.6" fill="#f9f6f0" opacity="0.27"/><circle cx="841.4" cy="279.2" r="1.6" fill="#f9f6f0" opacity="0.74"/><circle cx="385.2" cy="114.3" r="2.7" fill="#f9f6f0" opacity="0.73"/><circle cx="644.5" cy="329.7" r="0.8" fill="#f9f6f0" opacity="0.61"/><circle cx="154.2" cy="202.3" r="1.7" fill="#f9f6f0" opacity="0.28"/><circle cx="200.5" cy="253.4" r="1.5" fill="#f9f6f0" opacity="0.42"/><circle cx="387.9" cy="24.2" r="0.8" fill="#f9f6f0" opacity="0.76"/><circle cx="139.1" cy="351.9" r="1.5" fill="#f9f6f0" opacity="0.34"/>
+        
+        <circle cx="255.36" cy="150.23999999999998" r="62" fill="#ffd791" opacity=".85"/>
+        <path d="M 0 626 L 0 388.12 L 200.64000000000001 225.35999999999999 L 383.03999999999996 350.56000000000006 L 601.9200000000001 162.76000000000002 L 802.5600000000001 313 L 912 262.92 L 912 626 Z" fill="#547c96" stroke="#182531" stroke-width="4"/>
+        <path d="M 601.9200000000001 162.76000000000002 L 528.9599999999999 225.35999999999999 L 583.6800000000001 237.88 L 629.28 219.1 L 674.88 225.35999999999999 Z" fill="#f9f6f0"/>
+        <path d="M 0 626 L 0 450.71999999999997 Q 319.2 363.08 592.8000000000001 463.24 T 912 413.16 L 912 626 Z" fill="#182531" opacity=".45"/>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="92" rx="12" fill="#f9f6f0" stroke="#182531" stroke-width="4"/>
+      <text x="46" y="52" fill="#d97b66" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">YUKI</text>
+      <text x="46" y="86" fill="#182531" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">I'll make sure it gets there safely.</text>
+    </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#182531" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#182531" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Ridge &amp; Cloud · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#182531" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

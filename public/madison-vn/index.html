@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>MADISON: DEAD AIR — Extended Horror Visual Novel</title>
+  <meta name="description" content="MADISON: DEAD AIR — extended horror visual novel." />
+  <meta name="theme-color" content="#0d0a12" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="MADISON: DEAD AIR — Extended Horror Visual Novel">
+  <meta property="og:description" content="Part of Kitsune — local-first manga, book, and audiobook reader.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MADISON: DEAD AIR — Extended Horror Visual Novel — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MADISON: DEAD AIR — Extended Horror Visual Novel">
+  <meta name="twitter:description" content="Part of Kitsune — local-first manga, book, and audiobook reader.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="MADISON: DEAD AIR — Extended Horror Visual Novel — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <main class="vn-app" id="app">
+    <div class="bg-layer" id="bgLayer"></div>
+    <div class="bg-tint" id="bgTint"></div>
+    <canvas class="fx-canvas" id="fxCanvas"></canvas>
+    <div class="hypno-ring" id="hypnoRing"></div>
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="vignette" id="vignette"></div>
+
+    <div class="stage" id="stage" aria-live="off"></div>
+    <div class="fx-flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+
+    <!-- Top HUD -->
+    <header class="hud-top" id="hudTop" aria-label="Game controls">
+      <div class="hud-left">
+        <div class="ep-pill" id="epPill">CH 413 · K-BLK</div>
+        <div class="meters" aria-label="Status gauges">
+          <div class="meter">
+            <span>LUCIDITY</span>
+            <div class="meter-bar"><div class="meter-fill lucidity" id="lucidityFill" style="width:100%"></div></div>
+            <span id="lucidityVal">100</span>
+          </div>
+          <div class="meter">
+            <span>SIGNAL</span>
+            <div class="meter-bar"><div class="meter-fill signal" id="signalFill" style="width:12%"></div></div>
+            <span id="signalVal">12</span>
+          </div>
+        </div>
+      </div>
+      <nav class="hud-actions">
+        <button type="button" class="hud-btn" id="btnLog">Log</button>
+        <button type="button" class="hud-btn" id="btnClues">Clues <span id="clueCount">0</span></button>
+        <button type="button" class="hud-btn" id="btnCast">Cast</button>
+        <button type="button" class="hud-btn" id="btnMap">Map</button>
+        <button type="button" class="hud-btn" id="btnAuto">Auto</button>
+        <button type="button" class="hud-btn" id="btnSkip">Skip</button>
+        <button type="button" class="hud-btn" id="btnSave">Save</button>
+        <button type="button" class="hud-btn" id="btnMute">SFX On</button>
+        <button type="button" class="hud-btn" id="btnHide">Hide</button>
+        <button type="button" class="hud-btn" id="btnSettings">⚙</button>
+      </nav>
+    </header>
+
+    <!-- Choices -->
+    <section class="choice-layer hidden" id="choiceLayer" aria-label="Story choices"></section>
+
+    <!-- Dialogue -->
+    <section class="dialogue-wrap" id="dialogueWrap">
+      <div class="dialogue-box" id="dialogueBox" role="button" tabindex="0" aria-label="Advance dialogue">
+        <div class="speaker-badge hidden" id="speakerBadge"></div>
+        <div class="dialogue-text" id="dialogueText"></div>
+        <div class="dialogue-footer">
+          <span id="locLabel">K-BLK Control Booth · Basement</span>
+          <span class="advance-ind" id="advanceInd">CLICK / SPACE ▸</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Title Screen -->
+    <section class="title-screen" id="titleScreen" aria-label="Title screen">
+      <div class="title-cast-preview" aria-hidden="true">
+        <img src="sprites/lux.png" alt="" class="tc-lux" />
+        <img src="sprites/sasha.png" alt="" class="tc-sasha" />
+        <img src="sprites/velvette.png" alt="" class="tc-velvette" />
+        <img src="sprites/madison.png" alt="" class="tc-madison" />
+      </div>
+      <div class="title-kicker"><span class="rec-dot"></span> ON AIR · UHF CH 413 · BLACKWOOD</div>
+      <h1 class="title-logo">MADISON:<br />DEAD AIR</h1>
+      <p class="title-sub">
+        An expansive psychological &amp; cosmic horror visual novel featuring <strong>Madison</strong>,
+        <strong>Sasha</strong>, <strong>Velvette</strong>, and <strong>Lux</strong>. Four acts, deep character routes,
+        crossover standoffs, twenty-four evidence clues, dynamic hypnosis sprites, procedural horror audio, and twelve endings.
+      </p>
+      <div class="title-actions">
+        <button type="button" class="btn-primary" id="btnNewGame"><span>New Broadcast</span><span>▸</span></button>
+        <button type="button" class="btn-ghost" id="btnContinue"><span>Continue Save</span><span>▸</span></button>
+        <button type="button" class="btn-ghost" id="btnTitleMap"><span>Chapter Select</span><span>▸</span></button>
+        <button type="button" class="btn-ghost" id="btnTitleGallery"><span>Endings (<span id="endingsCount">0</span>/12)</span><span>▸</span></button>
+      </div>
+      <div class="title-meta">
+        <span>CONTENT WARNING: Psychological Horror &amp; Hypnotic Imagery</span>
+        <span>Keys: Space · 1–9 · L · S · M · H</span>
+      </div>
+    </section>
+
+    <!-- Ending Screen -->
+    <section class="ending-overlay hidden" id="endingOverlay" aria-label="Ending screen">
+      <div class="ending-tier" id="endingTier">TRUE ENDING</div>
+      <h2 class="ending-title" id="endingTitle">CANCELLED</h2>
+      <p class="ending-desc" id="endingDesc"></p>
+      <div class="ending-btns">
+        <button type="button" class="btn-primary" id="btnEndReplay">Replay Finale</button>
+        <button type="button" class="btn-ghost" id="btnEndMap">Branch Map</button>
+        <button type="button" class="btn-ghost" id="btnEndTitle">Title Screen</button>
+      </div>
+    </section>
+
+    <div class="toast-container" id="toasts" aria-live="polite"></div>
+
+    <!-- Native Modal Dialogs -->
+    <dialog class="vn-modal" id="dlgLog" closedby="any" aria-labelledby="titleLog">
+      <div class="modal-head"><h1 id="titleLog">Broadcast Log</h1><form method="dialog"><button class="modal-close">Close</button></form></div>
+      <div class="modal-body" id="bodyLog"></div>
+    </dialog>
+
+    <dialog class="vn-modal" id="dlgClues" closedby="any" aria-labelledby="titleClues">
+      <div class="modal-head"><h1 id="titleClues">Evidence Dossier</h1><form method="dialog"><button class="modal-close">Close</button></form></div>
+      <div class="modal-body" id="bodyClues"></div>
+    </dialog>
+
+    <dialog class="vn-modal" id="dlgCast" closedby="any" aria-labelledby="titleCast">
+      <div class="modal-head"><h1 id="titleCast">Cast &amp; Affinity</h1><form method="dialog"><button class="modal-close">Close</button></form></div>
+      <div class="modal-body" id="bodyCast"></div>
+    </dialog>
+
+    <dialog class="vn-modal" id="dlgMap" closedby="any" aria-labelledby="titleMap">
+      <div class="modal-head"><h1 id="titleMap">Branch Map &amp; Chapters</h1><form method="dialog"><button class="modal-close">Close</button></form></div>
+      <div class="modal-body" id="bodyMap"></div>
+    </dialog>
+
+    <dialog class="vn-modal" id="dlgSave" closedby="any" aria-labelledby="titleSave">
+      <div class="modal-head"><h1 id="titleSave">Save / Load Slots</h1><form method="dialog"><button class="modal-close">Close</button></form></div>
+      <div class="modal-body" id="bodySave"></div>
+    </dialog>
+
+    <dialog class="vn-modal" id="dlgSettings" closedby="any" aria-labelledby="titleSettings">
+      <div class="modal-head"><h1 id="titleSettings">Settings</h1><form method="dialog"><button class="modal-close">Close</button></form></div>
+      <div class="modal-body" id="bodySettings">
+        <div class="setting-row">
+          <label for="optSpeed">Typewriter Speed</label>
+          <input id="optSpeed" type="range" min="10" max="65" value="24" />
+        </div>
+        <div class="setting-row">
+          <label for="optVol">Audio Volume</label>
+          <input id="optVol" type="range" min="0" max="100" value="55" />
+        </div>
+        <div class="setting-row">
+          <label for="optCrt">CRT Scanlines Overlay</label>
+          <input id="optCrt" type="checkbox" checked />
+        </div>
+        <div class="setting-row">
+          <label for="optFx">Atmospheric Particles &amp; Shake</label>
+          <input id="optFx" type="checkbox" checked />
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script type="module" src="js/engine.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="madison-vn" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

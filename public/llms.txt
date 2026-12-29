@@ -1,0 +1,37 @@
+# Kitsune
+
+> Local-first manga, book, and audiobook reader with offline PWA support, an opt-in Lite Mode, and a suite of standalone companion apps (Kitsune OS).
+
+## Main App
+- [Kitsune v2](/) — Main reader, library, public-domain books, manga, browser, and tools.
+- [Kitsune Lite Mode](/?lite=1#home) — Opt-in fast, zero-bloat reading shell (skips decorative CSS, external fonts, UI studio/dock/tabstrip, background feeds, and widgets).
+- [Kitsune No-JS Mode](/nojs.html) — Pure HTML/CSS zero-JavaScript directory and search form.
+- [Classic Kitsune v1](/v1/) — Legacy v1 shell.
+
+## Standalone Companion Apps (Kitsune OS)
+- [Kitsune OS Hub](/hub/) — Directory of all standalone spinoffs.
+- [Folio Reader](/reader/) — Deep book reader.
+- [Kitsune Browser](/browser/) — Built-in reading browser workspace.
+- [Kitsune Chat](/chat/) — Omni AI workbench.
+- [Kitsune Quest](/rpg/) — Spirit-realm RPG.
+- [Serpent 3D](/snake3d/) — 3D shrine snake game.
+- [Kitsune Tarot](/tarot/) — Shrine oracle.
+- [Kitsune Arcade](/arcade/) — Mini-games collection.
+- [Kitsune Garden](/garden/) — Karesansui zen sandbox.
+- [Kitsune Studio](/studio/) — Writing desk.
+- [Soundscape Mixer](/ambient/) — Ambient reading audio.
+- [Kitsune Radio](/radio/) — Vinyl deck.
+- [Kitsune Canvas](/canvas/) — Ink & mind-map canvas.
+- [Kitsune Planner](/planner/) — Tasks & kanban.
+- [Kitsune Cinema](/cinema/) — Public-domain films.
+- [Kitsune Economy](/economy/) — Koban exchange.
+- [Observatory](/observatory/) — Interactive observatory.
+- [Madison: Dead Air](/madison-vn/) — Visual novel.
+
+## Policies & Metadata
+- [Terms of Service](/terms.html)
+- [Station Removal / DMCA](/dmca.html)
+- [Sitemap](/sitemap.xml)
+- [Web App Manifest](/manifest.webmanifest)
+- [OpenSearch](/opensearch.xml)
+- [Security](/security.txt)

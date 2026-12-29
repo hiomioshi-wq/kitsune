@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Cape Ember Lighthouse · Ch. 2: Foghorn Notes · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)">
+    <rect x="0" y="0" width="916" height="600" fill="#1a2f46"/>
+    <polygon points="458,155 0,40 0,250" fill="#ffe699" opacity=".28"/>
+    <polygon points="458,155 916,55 916,275" fill="#ffe699" opacity=".28"/>
+    <path d="M0 430 Q220 390 458 430 T916 420 V600 H0Z" fill="#234866"/>
+    <path d="M360 470 Q458 370 570 470 V600 H360Z" fill="#202438"/>
+    <polygon points="424,415 440,175 476,175 492,415" fill="#fff4da" stroke="#20213a" stroke-width="5"/>
+    <rect x="434" y="250" width="48" height="32" fill="#e06d53"/><rect x="428" y="330" width="60" height="34" fill="#e06d53"/>
+    <rect x="434" y="138" width="48" height="38" rx="6" fill="#ffcf73" stroke="#20213a" stroke-width="4"/>
+    <path d="M424 140 L458 104 L492 140 Z" fill="#c24f4f" stroke="#20213a" stroke-width="4"/>
+  </g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#e06d53" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · MYSTERY</text>
+  <text x="92" y="224" fill="#fff4da" font-size="64" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Cape Ember Lighthouse</text>
+  <text x="92" y="294" fill="#c24f4f" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 2: Foghorn Notes</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Decoding the flashes reveals coordinates just beyond the basal</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">t reef.</text>
+</svg>

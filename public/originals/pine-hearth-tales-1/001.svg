@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Pine Hearth Tales · Ch. 1 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fbf5f2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3692008"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3692008-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3692008)">
+        <rect width="912" height="730" fill="url(#cp5-3692008-g)"/>
+        <circle cx="75.4" cy="144.8" r="1.1" fill="#ffe099" opacity="0.46"/><circle cx="127.2" cy="59.2" r="1.7" fill="#ffe099" opacity="0.64"/><circle cx="775.3" cy="417.4" r="1.7" fill="#ffe099" opacity="0.66"/><circle cx="108.2" cy="77.1" r="2.7" fill="#ffe099" opacity="0.70"/><circle cx="259.7" cy="466.7" r="2.1" fill="#ffe099" opacity="0.35"/><circle cx="182.6" cy="52.8" r="2.5" fill="#ffe099" opacity="0.79"/><circle cx="308.4" cy="157.8" r="0.7" fill="#ffe099" opacity="0.42"/><circle cx="295.8" cy="336.8" r="0.9" fill="#ffe099" opacity="0.71"/><circle cx="486.2" cy="77.6" r="2.6" fill="#ffe099" opacity="0.52"/><circle cx="580.1" cy="454.2" r="2.2" fill="#ffe099" opacity="0.61"/><circle cx="225.2" cy="434.6" r="1.5" fill="#ffe099" opacity="0.31"/><circle cx="45.8" cy="214.2" r="0.7" fill="#ffe099" opacity="0.59"/><circle cx="52.3" cy="345.0" r="0.7" fill="#ffe099" opacity="0.26"/><circle cx="800.8" cy="255.5" r="0.7" fill="#ffe099" opacity="0.30"/><circle cx="137.0" cy="349.7" r="1.6" fill="#ffe099" opacity="0.48"/><circle cx="471.3" cy="131.3" r="1.8" fill="#ffe099" opacity="0.49"/><circle cx="721.4" cy="99.4" r="1.1" fill="#ffe099" opacity="0.77"/><circle cx="183.9" cy="100.3" r="1.7" fill="#ffe099" opacity="0.26"/><circle cx="781.7" cy="219.4" r="2.3" fill="#ffe099" opacity="0.31"/><circle cx="748.2" cy="456.9" r="1.7" fill="#ffe099" opacity="0.57"/><circle cx="396.2" cy="290.5" r="0.9" fill="#ffe099" opacity="0.32"/><circle cx="720.4" cy="297.6" r="0.8" fill="#ffe099" opacity="0.72"/><circle cx="432.9" cy="62.1" r="1.2" fill="#ffe099" opacity="0.74"/><circle cx="908.4" cy="468.7" r="1.6" fill="#ffe099" opacity="0.61"/><circle cx="471.4" cy="101.8" r="2.0" fill="#ffe099" opacity="0.50"/><circle cx="725.3" cy="257.6" r="2.3" fill="#ffe099" opacity="0.25"/><circle cx="428.7" cy="458.2" r="2.3" fill="#ffe099" opacity="0.62"/><circle cx="72.6" cy="162.0" r="0.8" fill="#ffe099" opacity="0.75"/><circle cx="418.8" cy="183.5" r="1.0" fill="#ffe099" opacity="0.36"/><circle cx="367.3" cy="301.2" r="2.4" fill="#ffe099" opacity="0.34"/><circle cx="668.8" cy="88.9" r="2.0" fill="#ffe099" opacity="0.74"/><circle cx="155.5" cy="160.9" r="2.3" fill="#ffe099" opacity="0.58"/><circle cx="580.4" cy="191.1" r="1.7" fill="#ffe099" opacity="0.41"/><circle cx="813.3" cy="147.4" r="2.0" fill="#ffe099" opacity="0.61"/><circle cx="583.9" cy="391.9" r="0.9" fill="#ffe099" opacity="0.67"/><circle cx="450.5" cy="206.0" r="1.2" fill="#ffe099" opacity="0.37"/><circle cx="401.5" cy="119.4" r="1.0" fill="#ffe099" opacity="0.58"/><circle cx="637.7" cy="247.8" r="1.0" fill="#ffe099" opacity="0.65"/>
+        <path d="M 0 730 L 0 554.8 Q 456 481.8 912 554.8 L 912 730 Z" fill="#171121" opacity=".55"/>
+        <circle cx="456" cy="474.5" r="140" fill="#ffe099" opacity=".22"/>
+        <path d="M 456 328.5 Q 532 423.4 498 510.99999999999994 Q 456 540.2 414 510.99999999999994 Q 380 423.4 456 328.5 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M 456 386.90000000000003 Q 494 452.6 456 510.99999999999994 Q 418 452.6 456 386.90000000000003 Z" fill="#ffe099"/>
+        <rect x="382" y="503.7" width="148" height="22" rx="8" fill="#5e3e29" stroke="#171121" stroke-width="4"/>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Pine Hearth Tales — Ch. 1: First Light.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3692009"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3692009-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3692009)">
+        <rect width="912" height="626" fill="url(#cp5-3692009-g)"/>
+        <circle cx="75.8" cy="161.1" r="2.6" fill="#ffe099" opacity="0.48"/><circle cx="735.0" cy="355.0" r="2.7" fill="#ffe099" opacity="0.59"/><circle cx="327.2" cy="381.3" r="2.7" fill="#ffe099" opacity="0.49"/><circle cx="87.1" cy="46.5" r="1.0" fill="#ffe099" opacity="0.40"/><circle cx="399.3" cy="406.4" r="2.8" fill="#ffe099" opacity="0.29"/><circle cx="812.9" cy="274.3" r="1.8" fill="#ffe099" opacity="0.28"/><circle cx="415.4" cy="315.1" r="2.0" fill="#ffe099" opacity="0.29"/><circle cx="122.4" cy="133.1" r="2.2" fill="#ffe099" opacity="0.79"/><circle cx="452.7" cy="313.3" r="1.3" fill="#ffe099" opacity="0.48"/><circle cx="449.3" cy="317.1" r="2.0" fill="#ffe099" opacity="0.69"/><circle cx="893.2" cy="327.8" r="2.7" fill="#ffe099" opacity="0.61"/><circle cx="596.6" cy="183.3" r="1.6" fill="#ffe099" opacity="0.45"/><circle cx="323.9" cy="33.0" r="1.1" fill="#ffe099" opacity="0.74"/><circle cx="846.8" cy="130.2" r="2.4" fill="#ffe099" opacity="0.53"/><circle cx="105.3" cy="122.7" r="2.3" fill="#ffe099" opacity="0.29"/><circle cx="149.4" cy="339.9" r="1.8" fill="#ffe099" opacity="0.58"/><circle cx="105.4" cy="353.1" r="2.7" fill="#ffe099" opacity="0.35"/><circle cx="889.3" cy="359.0" r="0.9" fill="#ffe099" opacity="0.55"/><circle cx="191.1" cy="52.0" r="0.6" fill="#ffe099" opacity="0.62"/><circle cx="260.5" cy="332.9" r="1.7" fill="#ffe099" opacity="0.47"/><circle cx="179.2" cy="281.2" r="1.2" fill="#ffe099" opacity="0.66"/><circle cx="163.9" cy="231.3" r="2.5" fill="#ffe099" opacity="0.58"/><circle cx="74.2" cy="328.3" r="2.4" fill="#ffe099" opacity="0.76"/><circle cx="63.1" cy="318.7" r="0.6" fill="#ffe099" opacity="0.58"/><circle cx="589.6" cy="326.0" r="1.7" fill="#ffe099" opacity="0.49"/><circle cx="156.9" cy="24.5" r="1.0" fill="#ffe099" opacity="0.38"/><circle cx="307.1" cy="236.5" r="0.9" fill="#ffe099" opacity="0.75"/><circle cx="276.3" cy="91.7" r="2.0" fill="#ffe099" opacity="0.59"/><circle cx="416.5" cy="80.7" r="0.8" fill="#ffe099" opacity="0.77"/><circle cx="891.5" cy="277.0" r="1.1" fill="#ffe099" opacity="0.50"/><circle cx="620.3" cy="193.5" r="1.6" fill="#ffe099" opacity="0.75"/><circle cx="754.7" cy="330.3" r="2.1" fill="#ffe099" opacity="0.33"/><circle cx="796.1" cy="283.6" r="2.3" fill="#ffe099" opacity="0.54"/><circle cx="300.8" cy="186.3" r="2.2" fill="#ffe099" opacity="0.38"/><circle cx="207.0" cy="146.3" r="2.7" fill="#ffe099" opacity="0.77"/><circle cx="772.9" cy="181.3" r="0.7" fill="#ffe099" opacity="0.59"/><circle cx="646.1" cy="401.7" r="2.7" fill="#ffe099" opacity="0.47"/><circle cx="896.4" cy="75.2" r="2.7" fill="#ffe099" opacity="0.31"/>
+        <path d="M 0 626 L 0 475.76 Q 456 413.16 912 475.76 L 912 626 Z" fill="#171121" opacity=".55"/>
+        <circle cx="456" cy="406.90000000000003" r="140" fill="#ffe099" opacity=".22"/>
+        <path d="M 456 281.7 Q 532 363.08 498 438.2 Q 456 463.24 414 438.2 Q 380 363.08 456 281.7 Z" fill="#d46a82" stroke="#171121" stroke-width="4"/>
+        <path d="M 456 331.78000000000003 Q 494 388.12 456 438.2 Q 418 388.12 456 331.78000000000003 Z" fill="#ffe099"/>
+        <rect x="382" y="431.93999999999994" width="148" height="22" rx="8" fill="#5e3e29" stroke="#171121" stroke-width="4"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="46" y="52" fill="#d46a82" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KANA</text>
+    <text x="46" y="86" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">One small step and the whole map opens up.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Pine Hearth Tales · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

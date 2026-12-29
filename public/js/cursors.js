@@ -1,3 +1,7 @@
+// Unified Cursors, Cursor FX & Decor module
+import { ls } from "./util.js";
+
+// --- Merged from cursors.js ---
 // The cursor collection: original drawings (festival goldfish and firefly among them), grouped for the picker in Settings and the Theme studio.
 const tip = (c = "#1b1d33") => `<path d='M2 2 L10 4.5 L4.5 10 Z' fill='${c}' stroke='#fff' stroke-width='.7'/>`;
 const arrow = (fill, line = "#000", extra = "") => `<path d='M3 3 L3 25 L9 19.5 L13 28.5 L17 26.7 L13 18 L21 18 Z' fill='${fill}' stroke='${line}' stroke-width='1.6' stroke-linejoin='round'/>${extra}`;
@@ -96,3 +100,136 @@ export const MORE_CURSORS = {
   foxfire: P("Foxfire Spark", "Treasury", "<path d='M18 5 C22 11 26 14 26 20 C26 25 22 29 18 29 C14 29 10 25 10 20 C10 14 14 11 18 5 Z' fill='#6ce5ff' stroke='#165c7a' stroke-width='1.4'/><circle cx='18' cy='21' r='4' fill='#fff6b8'/>"),
   imperialseal: P("Imperial Seal", "Treasury", "<rect x='9' y='9' width='18' height='18' rx='4' fill='#b8252a' stroke='#f4c44e' stroke-width='1.8'/><path d='M13 14h10M15 14v9M21 14v9' stroke='#fff4dc' stroke-width='1.6' stroke-linecap='round'/>"),
 };
+
+// --- Merged from cursorfx.js ---
+// Cursor effects: trails behind the mouse and little bursts when you click. One small canvas that only
+// draws while something is moving, stays out of the way of clicks, and switches off for reduced motion.
+export const TRAILS = { none: "Off", foxfire: "Foxfire", sparkle: "Sparkles", sakura: "Sakura", snow: "Snow", stars: "Stars", ink: "Ink", bubbles: "Bubbles", embers: "Embers", leaves: "Autumn leaves", rainbow: "Rainbow", confetti: "Confetti", comet: "Comet" };
+export const CLICKS = { none: "Off", ripple: "Ripple", burst: "Burst", petals: "Petals", stars: "Stars", ink: "Ink splat", foxfire: "Foxfire ring", confetti: "Confetti", paw: "Paw print" };
+
+const R = (a, b) => a + Math.random() * (b - a), pick = (l) => l[Math.floor(Math.random() * l.length)];
+const PARTY = ["#ff4d4d", "#ffc53d", "#46d369", "#3da5ff", "#a855f7", "#ff7ac6"];
+const TRAIL = {
+  foxfire: () => ({ s: "glow", c: "110,180,255", r: R(2, 5), vx: R(-.3, .3), vy: R(-1.2, -.4), d: .025 }),
+  sparkle: () => ({ s: "star4", c: pick(["#fff", "#ffe9a8", "#ffd36b"]), r: R(2, 6), vx: R(-.6, .6), vy: R(-.6, .6), d: .03, vr: R(-.1, .1) }),
+  sakura: () => ({ s: "petal", c: pick(["#f7b6c9", "#ffd3df", "#f08fb0"]), r: R(3, 6), vx: R(-.6, .6), vy: R(.3, 1), g: .005, d: .014, vr: R(-.06, .06) }),
+  snow: () => ({ s: "dot", c: "#ffffff", r: R(1, 3.2), vx: R(-.4, .4), vy: R(.4, 1.1), d: .014 }),
+  stars: () => ({ s: "star5", c: pick(["#ffd36b", "#fff0b8", "#9ad7ff"]), r: R(3, 6), vx: R(-.5, .5), vy: R(-.5, .7), d: .024, vr: R(-.08, .08) }),
+  ink: () => ({ s: "dot", c: pick(["#111", "#1b1d33", "#333"]), r: R(1.5, 5), vx: R(-.15, .15), vy: R(.1, .5), d: .02, shrink: 1 }),
+  bubbles: () => ({ s: "ring", c: pick(["#9ad7ff", "#c6efff", "#fff"]), r: R(2, 7), vx: R(-.3, .3), vy: R(-1.2, -.5), d: .016 }),
+  embers: () => ({ s: "glow", c: pick(["255,150,50", "255,90,40", "255,210,90"]), r: R(1, 3), vx: R(-.6, .6), vy: R(-1.8, -.6), d: .025 }),
+  leaves: () => ({ s: "petal", c: pick(["#d9531e", "#e8962e", "#b8341b", "#c9a227"]), r: R(3, 7), vx: R(-.8, .8), vy: R(.3, 1), g: .008, d: .013, vr: R(-.09, .09) }),
+  rainbow: (n) => ({ s: "dot", c: `hsl(${(n * 5) % 360} 95% 62%)`, r: 4, vx: 0, vy: 0, d: .035, shrink: 1 }),
+  confetti: () => ({ s: "rect", c: pick(PARTY), r: R(2, 4), vx: R(-1, 1), vy: R(-.8, .4), g: .04, d: .018, vr: R(-.2, .2) }),
+  comet: () => ({ s: "glow", c: "255,235,190", r: 3.4, vx: 0, vy: 0, d: .05 }),
+};
+const ring = (n, f) => Array.from({ length: n }, (_, k) => f((k / n) * Math.PI * 2));
+const CLICK = {
+  ripple: () => [{ s: "wave", c: "#e0702f", r: 3, grow: 1.7, d: .035 }, { s: "wave", c: "#ffd36b", r: 1, grow: 1.2, d: .035 }],
+  burst: () => ring(14, (a) => ({ s: "dot", c: pick(["#ffd36b", "#e0702f", "#fff"]), r: R(1.5, 3), vx: Math.cos(a) * R(1.5, 3.6), vy: Math.sin(a) * R(1.5, 3.6), d: .032, shrink: 1 })),
+  petals: () => ring(10, (a) => ({ s: "petal", c: pick(["#f7b6c9", "#ffd3df", "#f08fb0"]), r: R(3, 6), vx: Math.cos(a) * R(.8, 2.2), vy: Math.sin(a) * R(.8, 2.2), g: .03, d: .018, vr: R(-.12, .12) })),
+  stars: () => ring(8, (a) => ({ s: "star5", c: pick(["#ffd36b", "#fff0b8"]), r: R(3, 6), vx: Math.cos(a) * R(1, 2.8), vy: Math.sin(a) * R(1, 2.8), d: .028, vr: .1 })),
+  ink: () => ring(13, (a) => ({ s: "dot", c: "#14141c", r: R(1, 5), vx: Math.cos(a) * R(.3, 2.8), vy: Math.sin(a) * R(.3, 2.8), f: .9, d: .022 })),
+  foxfire: () => ring(16, (a) => ({ s: "glow", c: "110,180,255", r: 3, vx: Math.cos(a) * 2.2, vy: Math.sin(a) * 2.2, f: .96, d: .03 })),
+  confetti: () => ring(18, (a) => ({ s: "rect", c: pick(PARTY), r: R(2, 4), vx: Math.cos(a) * R(1, 3.6), vy: Math.sin(a) * R(1, 3.6) - 1.4, g: .09, d: .017, vr: R(-.3, .3) })),
+  paw: () => [{ s: "paw", c: "#e0702f", r: 11, d: .022 }],
+};
+
+function draw(g, p) {
+  const a = Math.max(0, p.life), r = p.shrink ? p.r * a : p.r; g.save(); g.globalAlpha = p.s === "glow" ? 1 : a; g.translate(p.x, p.y); if (p.rot) g.rotate(p.rot); g.fillStyle = g.strokeStyle = p.s === "glow" ? "#fff" : p.c;
+  if (p.s === "glow") { const q = g.createRadialGradient(0, 0, 0, 0, 0, r * 3); q.addColorStop(0, `rgba(235,247,255,${a})`); q.addColorStop(.4, `rgba(${p.c},${a * .6})`); q.addColorStop(1, `rgba(${p.c},0)`); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r * 3, 0, 7); g.fill(); }
+  else if (p.s === "dot") { g.beginPath(); g.arc(0, 0, Math.max(.2, r), 0, 7); g.fill(); }
+  else if (p.s === "ring" || p.s === "wave") { g.lineWidth = p.s === "wave" ? 2.5 * a + .4 : 1.2; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+  else if (p.s === "rect") g.fillRect(-r, -r / 2, r * 2, r);
+  else if (p.s === "petal") { g.beginPath(); g.moveTo(0, -r); g.bezierCurveTo(r, -r * .4, r * .8, r * .7, 0, r); g.bezierCurveTo(-r * .8, r * .7, -r, -r * .4, 0, -r); g.fill(); }
+  else if (p.s === "star4" || p.s === "star5") { const n = p.s === "star4" ? 4 : 5, ins = p.s === "star4" ? .28 : .45; g.beginPath(); for (let k = 0; k < n * 2; k++) { const m = k % 2 ? r * ins : r, t = (k / (n * 2)) * Math.PI * 2 - Math.PI / 2; g.lineTo(Math.cos(t) * m, Math.sin(t) * m); } g.closePath(); g.fill(); }
+  else if (p.s === "paw") { g.beginPath(); g.ellipse(0, 3, 6.5, 5.5, 0, 0, 7); g.fill(); for (const [x, y] of [[-7, -3], [-2.6, -8], [2.6, -8], [7, -3]]) { g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); } }
+  g.restore();
+}
+
+let st = null;
+// "Show effects anyway" overrides the device setting, but never Motion: Reduce chosen in Kitsune itself.
+let force = false;
+const reducedMotion = () => document.documentElement.dataset.motion === "reduce" || (!force && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const reading = () => !!document.querySelector(".reader:not([hidden]), .book:not([hidden])");
+
+function stop() { if (!st) return; cancelAnimationFrame(st.raf); removeEventListener("pointermove", st.move); removeEventListener("pointerdown", st.down, true); removeEventListener("resize", st.size); st.c.remove(); st = null; }
+function start() {
+  const c = document.createElement("canvas"); c.id = "kt-cursorfx"; c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200"; document.body.append(c);
+  const g = c.getContext("2d"), parts = [], S = { c, parts, raf: 0, n: 0, lx: 0, ly: 0, cfg: {} }; st = S;
+  S.size = () => { const d = Math.min(2, devicePixelRatio || 1); c.width = innerWidth * d; c.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0); }; S.size(); addEventListener("resize", S.size);
+  const tick = () => { S.raf = 0; g.clearRect(0, 0, innerWidth, innerHeight); for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; if (p.f) { p.vx *= p.f; p.vy *= p.f; } p.vy += p.g || 0; p.x += p.vx || 0; p.y += p.vy || 0; if (p.vr) p.rot = (p.rot || 0) + p.vr; if (p.grow) p.r += p.grow; p.life -= p.d; if (p.life <= 0) { parts.splice(i, 1); continue; } draw(g, p); } if (parts.length) S.raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!S.raf && !document.hidden) S.raf = requestAnimationFrame(tick); };
+  const add = (x, y, o) => { parts.push({ life: 1, x, y, ...o }); if (parts.length > 220) parts.splice(0, parts.length - 220); };
+  S.move = (e) => { const f = TRAIL[S.cfg.trail]; if (!f || e.pointerType !== "mouse" || (S.cfg.quiet && reading())) return; const dx = e.clientX - S.lx, dy = e.clientY - S.ly, far = Math.hypot(dx, dy); if (far < 5) return; S.lx = e.clientX; S.ly = e.clientY; const n = S.cfg.trail === "rainbow" || S.cfg.trail === "comet" ? Math.min(6, Math.ceil(far / 5)) : 1 + (far > 16 ? 1 : 0); for (let k = 1; k <= n; k++) add(e.clientX - (dx * (k - 1)) / n, e.clientY - (dy * (k - 1)) / n, f(++S.n)); wake(); };
+  S.down = (e) => { const f = CLICK[S.cfg.click]; if (!f || (S.cfg.quiet && reading())) return; for (const o of f()) add(e.clientX, e.clientY, o); wake(); };
+  addEventListener("pointermove", S.move, { passive: true }); addEventListener("pointerdown", S.down, { passive: true, capture: true });
+}
+
+export function applyFx(s) {
+  force = !!s.cursorFx?.force; const fx = s.cursorFx || {}, trail = fx.trail ?? (s.trail ? "foxfire" : "none"), click = fx.click || "none";
+  if ((trail === "none" && click === "none") || reducedMotion()) return stop();
+  if (!st) start(); st.cfg = { trail, click, quiet: fx.quiet !== false };
+}
+// A little show for the buttons in Settings, even if the effect isn't switched on yet.
+export function preview(kind, name, x, y) {
+  if (reducedMotion()) return; const had = !!st; if (!had) start(); const old = st.cfg; st.cfg = { ...old, quiet: false, [kind]: name };
+  if (kind === "click") st.down({ clientX: x, clientY: y }); else for (let k = 0; k < 16; k++) { st.lx = x + 40; st.ly = y; st.move({ pointerType: "mouse", clientX: x - k * 7, clientY: y + Math.sin(k / 2) * 10 }); }
+  st.cfg = old; if (!had) setTimeout(() => { if (st && !st.parts.length && !st.cfg.trail && !st.cfg.click) stop(); }, 2600);
+}
+
+// --- Merged from decor.js ---
+// Wallpapers (quiet patterns behind the app, drawn in your theme's colours — falling maple,
+// paper lanterns and fireflies included) and interface sounds
+// (synthesised on the device, so there are no audio files to download). Both are off until you choose them.
+
+const s = (w, h, body) => ({ w, h, svg: `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><g fill='none' stroke='#000' stroke-width='1.2'>${body}</g></svg>` });
+const arcs = (cx, cy) => [20, 14, 8].map((r) => `<circle cx='${cx}' cy='${cy}' r='${r}'/>`).join("");
+const star = (x, y, r) => `<path fill='#000' stroke='none' d='M${x} ${y - r}L${x + r * .28} ${y - r * .28}L${x + r} ${y}L${x + r * .28} ${y + r * .28}L${x} ${y + r}L${x - r * .28} ${y + r * .28}L${x - r} ${y}L${x - r * .28} ${y - r * .28}Z'/>`;
+const paw = (x, y) => `<g fill='#000' stroke='none' transform='translate(${x} ${y})'><ellipse cy='3' rx='5' ry='4'/><circle cx='-5.5' cy='-2' r='2'/><circle cx='-2' cy='-6' r='2'/><circle cx='2' cy='-6' r='2'/><circle cx='5.5' cy='-2' r='2'/></g>`;
+const flower = (x, y, r) => [0, 72, 144, 216, 288].map((a) => `<path fill='#000' stroke='none' transform='translate(${x} ${y}) rotate(${a})' d='M0 0C${r * .55} ${-r * .3} ${r * .45} ${-r} 0 ${-r * .82}C${-r * .45} ${-r} ${-r * .55} ${-r * .3} 0 0Z'/>`).join("");
+export const WALLPAPERS = {
+  none: { name: "None" },
+  xsnow: { name: "Snowflakes", xmas: 1, ...s(64, 64, [[16, 16], [48, 48]].map(([x, y]) => [0, 60, 120].map((r) => `<path transform='rotate(${r} ${x} ${y})' d='M${x} ${y - 11}V${y + 11}M${x - 3} ${y - 8}l3 3 3-3M${x - 3} ${y + 8}l3-3 3 3'/>`).join("")).join("")) },
+  xholly: { name: "Holly", xmas: 1, ...s(72, 56, "<path d='M18 18C12 10 8 12 4 8C4 14 2 16 4 20C9 18 14 22 18 18C24 10 28 12 32 8C32 14 34 16 32 20C27 18 22 22 18 18Z'/><circle cx='18' cy='22' r='3' fill='#000'/><path transform='translate(36 28)' d='M18 18C12 10 8 12 4 8C4 14 2 16 4 20C9 18 14 22 18 18C24 10 28 12 32 8C32 14 34 16 32 20C27 18 22 22 18 18Z'/><circle cx='54' cy='50' r='3' fill='#000'/>") },
+  xtrees: { name: "Pine forest", xmas: 1, ...s(60, 60, "<path d='M15 6L24 20H19L27 32H3L11 20H6Z'/><path d='M15 32V37'/><path d='M45 34L52 45H48L54 54H36L42 45H38Z'/><path d='M45 54V58'/>") },
+  xaurora: { name: "Northern lights", xmas: 1, ...s(80, 60, "<path d='M0 24Q20 8 40 24T80 24M0 38Q20 22 40 38T80 38'/>" + star(18, 12, 3) + star(60, 48, 3)) },
+  xsugar: { name: "Sugarplums", xmas: 1, ...s(72, 72, "<circle cx='20' cy='22' r='8'/><path d='M20 14C20 8 26 8 26 12'/><circle cx='52' cy='50' r='8'/><path d='M52 42C52 36 58 36 58 40'/>" + star(50, 18, 3) + star(18, 54, 3)) },
+  xstars: { name: "Solstice Constellations", xmas: 1, ...s(84, 84, "<polyline points='14,20 34,12 50,30 70,22'/><polyline points='18,62 42,50 66,68'/>" + star(14, 20, 3) + star(34, 12, 3) + star(50, 30, 3) + star(70, 22, 3) + star(18, 62, 3) + star(42, 50, 3) + star(66, 68, 3)) },
+  seigaiha: { name: "Seigaiha waves", ...s(40, 20, arcs(0, 20) + arcs(40, 20) + arcs(20, 10).replace(/<circle/g, "<circle")) },
+  asanoha: { name: "Asanoha hemp", ...s(40, 70, "<path d='M20 0L40 11.7V35L20 46.7L0 35V11.7ZM20 0V46.7M0 11.7L40 35M40 11.7L0 35M20 46.7V70M0 35V58.3L20 70L40 58.3V35'/>") },
+  shippo: { name: "Shippo circles", ...s(40, 40, "<circle cx='20' cy='20' r='20'/><circle cx='0' cy='0' r='20'/><circle cx='40' cy='0' r='20'/><circle cx='0' cy='40' r='20'/><circle cx='40' cy='40' r='20'/>") },
+  kikko: { name: "Tortoise shell", ...s(42, 72, "<path d='M21 0L42 12V36L21 48L0 36V12ZM21 48V72M0 36V60M42 36V60M0 60L21 72L42 60'/>") },
+  ichimatsu: { name: "Checker", w: 48, h: 48, svg: "<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M0 0h24v24H0zM24 24h24v24H24z'/></svg>" },
+  yagasuri: { name: "Arrow feathers", ...s(32, 48, "<path d='M0 0L16 12L32 0M0 12L16 24L32 12M16 0V24M0 24V48M32 24V48M0 24L16 36L0 48M32 24L16 36L32 48'/>") },
+  stars: { name: "Night stars", ...s(90, 90, star(18, 20, 5) + star(64, 12, 3) + star(44, 50, 6) + star(80, 66, 4) + star(14, 74, 3)) },
+  sakura: { name: "Falling sakura", ...s(90, 90, flower(22, 24, 11) + flower(68, 62, 8)) },
+  paws: { name: "Fox prints", ...s(80, 80, paw(20, 22) + paw(60, 60)) },
+  dots: { name: "Polka dots", w: 24, h: 24, svg: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='6' cy='6' r='2'/><circle cx='18' cy='18' r='2'/></svg>" },
+  tone: { name: "Manga screentone", w: 8, h: 8, svg: "<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><circle cx='2' cy='2' r='1.15'/><circle cx='6' cy='6' r='1.15'/></svg>" },
+  lines: { name: "Speed lines", ...s(24, 24, "<path d='M-6 6L6 -6M0 24L24 0M18 30L30 18'/>") },
+  grid: { name: "Graph paper", ...s(32, 32, "<path d='M32 0H0V32'/>") },
+  ruled: { name: "Ruled notebook", ...s(32, 32, "<path d='M0 31.5H32'/>") },
+  rain: { name: "Rain", ...s(60, 60, "<path stroke-linecap='round' d='M12 6L8 18M42 2L38 14M28 30L24 42M54 36L50 48M6 44L2 56'/>") },
+  hills: { name: "Rolling hills", ...s(80, 30, "<path d='M0 20Q20 2 40 20T80 20M0 30Q20 12 40 30T80 30'/>") },
+  maple: { name: "Falling maple", ...s(90, 90, [[4, 0, .95, 0], [66, 40, .85, 155], [17, 60, .75, 210]].map(([x, y, sc, r]) => `<path transform='translate(${x} ${y}) rotate(${r}) scale(${sc})' d='M17 5L19 11L24 9L22.5 15L28 16L23 20L25 24L18.5 23L18 30H16L15.5 23L9 24L11 20L6 16L11.5 15L10 9L15 11Z'/>`).join("")) },
+  lanterns: { name: "Paper lanterns", ...s(64, 64, "<path d='M18 0V11M50 0V40'/><ellipse cx='18' cy='21' rx='8' ry='9'/><path d='M18 12v18M12.6 13.6c-2.6 4.3-2.6 10.6 0 14.8M23.4 13.6c2.6 4.3 2.6 10.6 0 14.8'/><path d='M14 12h8M14 30h8M18 30v5'/><ellipse cx='50' cy='49' rx='7' ry='8'/><path d='M50 41v16M45.3 42.4c-2.6 3.8-2.6 9.4 0 13.2M54.7 42.4c2.6 3.8 2.6 9.4 0 13.2'/><path d='M46.5 41h7M46.5 57h7M50 57v5'/>") },
+  fireflies: { name: "Fireflies", ...s(96, 96, [[18, 20, 2, 6], [70, 14, 1.6, 5], [48, 52, 2.2, 7], [84, 70, 1.8, 5.5], [10, 78, 1.7, 5], [60, 88, 1.4, 4.5]].map(([x, y, r, ro]) => `<circle cx='${x}' cy='${y}' r='${r}' fill='#000' stroke='none'/><circle cx='${x}' cy='${y}' r='${ro}'/>`).join("")) },
+  kobancoins: { name: "Koban Coins", ...s(72, 72, "<ellipse cx='20' cy='22' rx='8' ry='11'/><path d='M17 19h6M17 25h6M20 15v14'/><ellipse cx='54' cy='52' rx='8' ry='11'/><path d='M51 49h6M51 55h6M54 45v14'/>" + star(54, 18, 3) + star(18, 56, 2.5)) },
+  torii: { name: "Shrine Torii", ...s(80, 80, "<path d='M14 22h28M18 28h20M22 22v22M34 22v22'/><path d='M48 50h24M51 55h18M54 50v18M66 50v18'/>") },
+  ninetails: { name: "Nine-Tail Crest", ...s(84, 84, "<circle cx='24' cy='24' r='10'/><path d='M19 18l5 5 5-5M24 23v8'/><circle cx='64' cy='60' r='9'/><path d='M59 55l5 5 5-5M64 60v7'/>" + star(64, 20, 3.5) + star(22, 64, 3)) },
+};
+export const STRENGTHS = { 4: "Faint", 8: "Soft", 14: "Bold" };
+
+export function decorCss(id, strength = 8) {
+  const w = WALLPAPERS[id]; if (!w?.svg) return "";
+  const u = `url("data:image/svg+xml,${encodeURIComponent(w.svg)}")`;
+  return `body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ink);opacity:${strength / 100};-webkit-mask:${u} repeat;mask:${u} repeat}.main{background:transparent!important}`;
+}
+export function applyDecor(st) {
+  document.getElementById("kt-decor")?.remove();
+  const css = decorCss(st.wallpaper || "none", st.wallStrength || 8); ls.set("decorCss", css); if (!css) return;
+  const el = document.createElement("style"); el.id = "kt-decor"; el.textContent = css; document.head.append(el);
+}
+
+export { SOUND_PACKS, playSound, applySounds } from "./sfx.js";

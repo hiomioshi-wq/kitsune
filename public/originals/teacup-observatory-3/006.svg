@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Teacup Observatory · Ch. 3 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fdf7f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1344657"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1344657-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24213b"/><stop offset="1" stop-color="#544875"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1344657)">
+        <rect width="912" height="620" fill="url(#cp3-1344657-g)"/>
+        <ellipse cx="329.4" cy="453.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.84" transform="rotate(213 329.4 453.4)"/><ellipse cx="823.4" cy="169.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.46" transform="rotate(110 823.4 169.4)"/><ellipse cx="796.1" cy="62.5" rx="9" ry="4.5" fill="#f7d486" opacity="0.50" transform="rotate(60 796.1 62.5)"/><ellipse cx="834.7" cy="70.8" rx="9" ry="4.5" fill="#f7d486" opacity="0.72" transform="rotate(27 834.7 70.8)"/><ellipse cx="539.3" cy="320.5" rx="9" ry="4.5" fill="#f7d486" opacity="0.65" transform="rotate(265 539.3 320.5)"/><ellipse cx="434.2" cy="172.0" rx="9" ry="4.5" fill="#f7d486" opacity="0.77" transform="rotate(173 434.2 172.0)"/><ellipse cx="620.1" cy="394.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.68" transform="rotate(80 620.1 394.3)"/><ellipse cx="0.8" cy="187.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.55" transform="rotate(309 0.8 187.7)"/><ellipse cx="145.9" cy="144.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.67" transform="rotate(250 145.9 144.6)"/><ellipse cx="749.9" cy="76.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.44" transform="rotate(268 749.9 76.6)"/><ellipse cx="326.2" cy="10.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.80" transform="rotate(340 326.2 10.7)"/><ellipse cx="495.8" cy="410.5" rx="9" ry="4.5" fill="#f7d486" opacity="0.68" transform="rotate(230 495.8 410.5)"/><ellipse cx="605.6" cy="314.9" rx="9" ry="4.5" fill="#f7d486" opacity="0.56" transform="rotate(326 605.6 314.9)"/><ellipse cx="643.4" cy="302.9" rx="9" ry="4.5" fill="#f7d486" opacity="0.53" transform="rotate(198 643.4 302.9)"/><ellipse cx="553.6" cy="604.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.42" transform="rotate(305 553.6 604.4)"/><ellipse cx="696.2" cy="335.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.44" transform="rotate(131 696.2 335.7)"/>
+        <ellipse cx="456" cy="421.6" rx="150" ry="26" fill="#fdf7f0" stroke="#161326" stroke-width="5"/>
+        <path d="M 361 310 Q 361 421.6 456 421.6 Q 551 421.6 551 310 Z" fill="#f7d486" stroke="#161326" stroke-width="5"/>
+        <path d="M 548 328.6 a 26 26 0 1 1 0 42" fill="none" stroke="#f7d486" stroke-width="12"/>
+        <path d="M 424 272.8 Q 406 217 432 173.60000000000002" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <path d="M 472 272.8 Q 492 210.8 466 161.20000000000002" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fdf7f0" stroke="#161326" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Soft morning light settled over the town below.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#161326" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1344658"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1344658-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24213b"/><stop offset="1" stop-color="#544875"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1344658)">
+        <rect width="912" height="736" fill="url(#cp3-1344658-g)"/>
+        <circle cx="329.7" cy="393.3" r="1.2" fill="#f7d486" opacity="0.26"/><circle cx="519.2" cy="10.0" r="2.2" fill="#f7d486" opacity="0.28"/><circle cx="348.1" cy="75.7" r="2.0" fill="#f7d486" opacity="0.75"/><circle cx="813.6" cy="31.5" r="1.3" fill="#f7d486" opacity="0.35"/><circle cx="679.0" cy="254.6" r="0.7" fill="#f7d486" opacity="0.49"/><circle cx="152.5" cy="402.0" r="0.9" fill="#f7d486" opacity="0.74"/><circle cx="727.2" cy="37.2" r="2.4" fill="#f7d486" opacity="0.46"/><circle cx="739.4" cy="440.2" r="1.6" fill="#f7d486" opacity="0.51"/><circle cx="112.4" cy="401.6" r="0.8" fill="#f7d486" opacity="0.53"/><circle cx="619.1" cy="452.3" r="2.0" fill="#f7d486" opacity="0.38"/><circle cx="82.2" cy="433.9" r="1.7" fill="#f7d486" opacity="0.49"/><circle cx="134.6" cy="316.3" r="0.7" fill="#f7d486" opacity="0.46"/><circle cx="877.2" cy="412.4" r="0.8" fill="#f7d486" opacity="0.37"/><circle cx="689.4" cy="129.3" r="1.4" fill="#f7d486" opacity="0.64"/><circle cx="521.9" cy="258.0" r="0.9" fill="#f7d486" opacity="0.62"/><circle cx="374.2" cy="47.9" r="1.4" fill="#f7d486" opacity="0.39"/><circle cx="511.8" cy="46.7" r="0.9" fill="#f7d486" opacity="0.65"/><circle cx="139.3" cy="278.1" r="2.2" fill="#f7d486" opacity="0.60"/><circle cx="158.5" cy="193.8" r="2.2" fill="#f7d486" opacity="0.42"/><circle cx="447.3" cy="257.2" r="1.9" fill="#f7d486" opacity="0.35"/><circle cx="566.8" cy="352.3" r="2.4" fill="#f7d486" opacity="0.40"/><circle cx="263.3" cy="378.2" r="1.9" fill="#f7d486" opacity="0.79"/><circle cx="5.4" cy="374.5" r="2.2" fill="#f7d486" opacity="0.80"/><circle cx="205.9" cy="36.1" r="2.2" fill="#f7d486" opacity="0.63"/><circle cx="734.4" cy="465.8" r="1.2" fill="#f7d486" opacity="0.73"/><circle cx="739.2" cy="128.5" r="1.2" fill="#f7d486" opacity="0.31"/><circle cx="841.6" cy="53.7" r="1.0" fill="#f7d486" opacity="0.56"/><circle cx="878.0" cy="444.9" r="2.6" fill="#f7d486" opacity="0.62"/><circle cx="272.5" cy="154.0" r="1.3" fill="#f7d486" opacity="0.34"/><circle cx="141.6" cy="74.6" r="2.0" fill="#f7d486" opacity="0.59"/><circle cx="76.7" cy="146.8" r="2.6" fill="#f7d486" opacity="0.78"/><circle cx="108.8" cy="356.3" r="1.0" fill="#f7d486" opacity="0.31"/><circle cx="342.9" cy="441.8" r="1.4" fill="#f7d486" opacity="0.41"/><circle cx="102.3" cy="323.5" r="0.7" fill="#f7d486" opacity="0.29"/><circle cx="472.3" cy="31.7" r="1.4" fill="#f7d486" opacity="0.77"/><circle cx="681.4" cy="431.4" r="2.3" fill="#f7d486" opacity="0.75"/><circle cx="875.3" cy="413.0" r="2.0" fill="#f7d486" opacity="0.59"/><circle cx="352.0" cy="214.6" r="1.7" fill="#f7d486" opacity="0.77"/>
+        <ellipse cx="456" cy="500.48" rx="150" ry="26" fill="#fdf7f0" stroke="#161326" stroke-width="5"/>
+        <path d="M 361 368 Q 361 500.48 456 500.48 Q 551 500.48 551 368 Z" fill="#f7d486" stroke="#161326" stroke-width="5"/>
+        <path d="M 548 390.08000000000004 a 26 26 0 1 1 0 42" fill="none" stroke="#f7d486" stroke-width="12"/>
+        <path d="M 424 323.84 Q 406 257.59999999999997 432 206.08" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <path d="M 472 323.84 Q 492 250.24 466 191.36" fill="none" stroke="#fdf7f0" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fdf7f0" stroke="#161326" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 3: The Porcelain Rim · Kitsune Originals</text><text x="46" y="96" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">(CC BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#161326" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Teacup Observatory · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#161326" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Midnight Platform 9 · Ch. 4 · Page 3</title>
+    <rect width="1000" height="1500" fill="#f8f3e9"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-75083"><rect width="912" height="730" rx="6"/></clipPath>
+        <linearGradient id="cp-75083-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e2e47"/>
+          <stop offset="1" stop-color="#3e5878"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-75083)">
+        <rect width="912" height="730" fill="url(#cp-75083-g)"/>
+        <circle cx="305.2" cy="279.7" r="2.3" fill="#f8f3e9" opacity="0.78"/><circle cx="611.1" cy="473.0" r="2.6" fill="#f8f3e9" opacity="0.33"/><circle cx="333.9" cy="468.3" r="2.5" fill="#f8f3e9" opacity="0.52"/><circle cx="261.0" cy="98.5" r="1.6" fill="#f8f3e9" opacity="0.44"/><circle cx="898.7" cy="283.1" r="2.8" fill="#f8f3e9" opacity="0.69"/><circle cx="372.9" cy="199.0" r="1.7" fill="#f8f3e9" opacity="0.47"/><circle cx="534.0" cy="364.1" r="1.2" fill="#f8f3e9" opacity="0.75"/><circle cx="591.2" cy="372.7" r="1.5" fill="#f8f3e9" opacity="0.29"/><circle cx="690.6" cy="67.1" r="0.6" fill="#f8f3e9" opacity="0.47"/><circle cx="688.1" cy="239.3" r="0.7" fill="#f8f3e9" opacity="0.54"/><circle cx="572.5" cy="22.6" r="2.5" fill="#f8f3e9" opacity="0.62"/><circle cx="102.6" cy="115.0" r="1.1" fill="#f8f3e9" opacity="0.27"/><circle cx="9.1" cy="216.3" r="0.9" fill="#f8f3e9" opacity="0.52"/><circle cx="44.1" cy="57.4" r="1.7" fill="#f8f3e9" opacity="0.61"/><circle cx="334.4" cy="234.6" r="1.5" fill="#f8f3e9" opacity="0.44"/><circle cx="865.1" cy="125.7" r="1.2" fill="#f8f3e9" opacity="0.77"/><circle cx="533.4" cy="252.0" r="2.5" fill="#f8f3e9" opacity="0.28"/><circle cx="174.8" cy="433.4" r="1.3" fill="#f8f3e9" opacity="0.69"/><circle cx="514.5" cy="386.4" r="1.6" fill="#f8f3e9" opacity="0.43"/><circle cx="813.6" cy="44.9" r="1.6" fill="#f8f3e9" opacity="0.46"/><circle cx="562.7" cy="322.4" r="1.8" fill="#f8f3e9" opacity="0.46"/><circle cx="417.2" cy="408.9" r="2.2" fill="#f8f3e9" opacity="0.77"/><circle cx="621.9" cy="150.0" r="0.6" fill="#f8f3e9" opacity="0.69"/><circle cx="872.7" cy="43.5" r="2.3" fill="#f8f3e9" opacity="0.77"/><circle cx="317.5" cy="46.2" r="1.5" fill="#f8f3e9" opacity="0.32"/><circle cx="276.7" cy="401.6" r="1.5" fill="#f8f3e9" opacity="0.27"/><circle cx="633.4" cy="224.8" r="2.1" fill="#f8f3e9" opacity="0.73"/><circle cx="225.8" cy="140.8" r="2.0" fill="#f8f3e9" opacity="0.37"/><circle cx="856.3" cy="202.7" r="0.7" fill="#f8f3e9" opacity="0.43"/><circle cx="168.2" cy="99.1" r="1.2" fill="#f8f3e9" opacity="0.29"/><circle cx="822.5" cy="232.0" r="0.8" fill="#f8f3e9" opacity="0.57"/><circle cx="704.4" cy="471.4" r="0.8" fill="#f8f3e9" opacity="0.76"/><circle cx="256.6" cy="151.9" r="1.9" fill="#f8f3e9" opacity="0.54"/><circle cx="332.8" cy="149.9" r="1.0" fill="#f8f3e9" opacity="0.38"/><circle cx="676.0" cy="404.9" r="0.7" fill="#f8f3e9" opacity="0.79"/><circle cx="232.5" cy="128.8" r="0.7" fill="#f8f3e9" opacity="0.75"/>
+        
+        <line x1="0" y1="496.40000000000003" x2="912" y2="496.40000000000003" stroke="#162030" stroke-width="6"/>
+        <line x1="0" y1="507.34999999999997" x2="912" y2="507.34999999999997" stroke="#f4b95a" stroke-width="3" opacity=".5"/>
+        <g transform="translate(246 321.2)">
+          <rect x="0" y="0" width="420" height="118" rx="18" fill="#f8f3e9" stroke="#162030" stroke-width="5"/>
+          <rect x="0" y="76" width="420" height="22" fill="#f4b95a"/>
+          <rect x="28" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="34" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="108" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="114" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="188" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="194" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="268" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="274" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="348" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="354" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/>
+          <circle cx="64" cy="122" r="18" fill="#162030"/><circle cx="136" cy="122" r="18" fill="#162030"/>
+          <circle cx="284" cy="122" r="18" fill="#162030"/><circle cx="356" cy="122" r="18" fill="#162030"/>
+          <circle cx="422" cy="54" r="14" fill="#f4b95a" stroke="#162030" stroke-width="3"/>
+          <path d="M 432 54 L 620 20 L 620 88 Z" fill="#f4b95a" opacity=".2"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="565" width="864" height="124" rx="12" fill="#f8f3e9" stroke="#162030" stroke-width="4"/>
+      <text x="46" y="595" fill="#79b4b7" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">STRANGER</text>
+      <text x="46" y="629" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Most people hurry right past &quot;Station of Borrowed</text><text x="46" y="661" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Coats.&quot; I'm glad you stopped.</text>
+    </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#162030" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 798)">
+      <defs>
+        <clipPath id="cp-75084"><rect width="912" height="626" rx="6"/></clipPath>
+        <linearGradient id="cp-75084-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e2e47"/>
+          <stop offset="1" stop-color="#3e5878"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-75084)">
+        <rect width="912" height="626" fill="url(#cp-75084-g)"/>
+        <circle cx="305.6" cy="276.7" r="1.6" fill="#f8f3e9" opacity="0.25"/><circle cx="307.0" cy="303.0" r="1.3" fill="#f8f3e9" opacity="0.29"/><circle cx="797.9" cy="18.1" r="1.3" fill="#f8f3e9" opacity="0.35"/><circle cx="239.9" cy="64.9" r="2.1" fill="#f8f3e9" opacity="0.69"/><circle cx="126.4" cy="249.0" r="1.2" fill="#f8f3e9" opacity="0.63"/><circle cx="91.2" cy="399.6" r="0.9" fill="#f8f3e9" opacity="0.51"/><circle cx="641.1" cy="85.1" r="2.5" fill="#f8f3e9" opacity="0.63"/><circle cx="417.8" cy="163.9" r="2.8" fill="#f8f3e9" opacity="0.37"/><circle cx="657.2" cy="304.3" r="1.5" fill="#f8f3e9" opacity="0.42"/><circle cx="557.3" cy="132.8" r="2.7" fill="#f8f3e9" opacity="0.62"/><circle cx="328.5" cy="381.4" r="1.6" fill="#f8f3e9" opacity="0.37"/><circle cx="653.4" cy="98.3" r="2.0" fill="#f8f3e9" opacity="0.68"/><circle cx="280.8" cy="329.5" r="1.3" fill="#f8f3e9" opacity="0.44"/><circle cx="90.1" cy="367.3" r="1.3" fill="#f8f3e9" opacity="0.28"/><circle cx="302.6" cy="24.0" r="2.2" fill="#f8f3e9" opacity="0.79"/><circle cx="543.2" cy="335.1" r="1.2" fill="#f8f3e9" opacity="0.30"/><circle cx="829.4" cy="77.0" r="1.9" fill="#f8f3e9" opacity="0.41"/><circle cx="880.2" cy="237.7" r="2.7" fill="#f8f3e9" opacity="0.43"/><circle cx="835.8" cy="195.2" r="2.2" fill="#f8f3e9" opacity="0.74"/><circle cx="325.9" cy="386.5" r="1.6" fill="#f8f3e9" opacity="0.37"/><circle cx="345.7" cy="308.7" r="2.1" fill="#f8f3e9" opacity="0.26"/><circle cx="772.6" cy="326.7" r="1.7" fill="#f8f3e9" opacity="0.63"/><circle cx="263.2" cy="403.7" r="1.9" fill="#f8f3e9" opacity="0.71"/><circle cx="27.4" cy="361.0" r="1.3" fill="#f8f3e9" opacity="0.74"/><circle cx="435.8" cy="278.3" r="1.2" fill="#f8f3e9" opacity="0.30"/><circle cx="620.2" cy="147.9" r="2.4" fill="#f8f3e9" opacity="0.39"/><circle cx="511.9" cy="36.3" r="0.6" fill="#f8f3e9" opacity="0.31"/><circle cx="429.6" cy="73.5" r="1.0" fill="#f8f3e9" opacity="0.76"/><circle cx="854.0" cy="97.1" r="2.7" fill="#f8f3e9" opacity="0.28"/><circle cx="692.4" cy="103.7" r="2.0" fill="#f8f3e9" opacity="0.45"/><circle cx="773.9" cy="316.3" r="2.6" fill="#f8f3e9" opacity="0.58"/><circle cx="391.6" cy="189.6" r="2.7" fill="#f8f3e9" opacity="0.50"/><circle cx="472.2" cy="250.0" r="2.4" fill="#f8f3e9" opacity="0.67"/><circle cx="732.3" cy="188.4" r="1.2" fill="#f8f3e9" opacity="0.69"/><circle cx="299.2" cy="157.4" r="2.5" fill="#f8f3e9" opacity="0.35"/><circle cx="554.8" cy="115.1" r="2.5" fill="#f8f3e9" opacity="0.42"/>
+        
+        <line x1="0" y1="425.68" x2="912" y2="425.68" stroke="#162030" stroke-width="6"/>
+        <line x1="0" y1="435.07" x2="912" y2="435.07" stroke="#f4b95a" stroke-width="3" opacity=".5"/>
+        <g transform="translate(246 275.44)">
+          <rect x="0" y="0" width="420" height="118" rx="18" fill="#f8f3e9" stroke="#162030" stroke-width="5"/>
+          <rect x="0" y="76" width="420" height="22" fill="#f4b95a"/>
+          <rect x="28" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="34" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="108" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="114" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="188" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="194" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="268" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="274" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="348" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="354" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/>
+          <circle cx="64" cy="122" r="18" fill="#162030"/><circle cx="136" cy="122" r="18" fill="#162030"/>
+          <circle cx="284" cy="122" r="18" fill="#162030"/><circle cx="356" cy="122" r="18" fill="#162030"/>
+          <circle cx="422" cy="54" r="14" fill="#f4b95a" stroke="#162030" stroke-width="3"/>
+          <path d="M 432 54 L 620 20 L 620 88 Z" fill="#f4b95a" opacity=".2"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="92" rx="12" fill="#f8f3e9" stroke="#162030" stroke-width="4"/>
+      <text x="46" y="52" fill="#79b4b7" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">HANA</text>
+      <text x="46" y="86" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then tell me what happens next.</text>
+    </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#162030" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Midnight Platform 9 · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

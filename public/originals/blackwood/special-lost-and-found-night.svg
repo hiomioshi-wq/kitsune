@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#110f1a"/>
+      <stop offset="100%" stop-color="#2e1828"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <circle cx="240" cy="310" r="64" fill="none" stroke="#ffd27a" stroke-width="3"/>
+  <rect x="304" y="294" width="120" height="32" rx="6" fill="none" stroke="#ffd27a" stroke-width="3"/>
+  <line x1="365" y1="326" x2="365" y2="362" stroke="#e879f9" stroke-width="3"/>
+  <line x1="398" y1="326" x2="398" y2="352" stroke="#e879f9" stroke-width="3"/>
+  <text x="300" y="715" text-anchor="middle" font-size="27" font-family="Georgia,serif" fill="#fff1d0">AFTER HOURS</text>
+  <text x="300" y="752" text-anchor="middle" font-size="27" font-family="Georgia,serif" fill="#fff1d0">LOST &amp; FOUND</text>
+  <text x="300" y="794" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#ffd27a" letter-spacing="4">BLACKWOOD SPECIAL EPISODE</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Open Folio Guild · Ch. 1: First Light (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="454.6" cy="459.1" rx="9" ry="4.5" fill="#faf6f0" opacity="0.46" transform="rotate(353 454.6 459.1)"/><ellipse cx="184.7" cy="282.9" rx="9" ry="4.5" fill="#faf6f0" opacity="0.83" transform="rotate(135 184.7 282.9)"/><ellipse cx="378.4" cy="423.8" rx="9" ry="4.5" fill="#faf6f0" opacity="0.74" transform="rotate(192 378.4 423.8)"/><ellipse cx="550.5" cy="630.6" rx="9" ry="4.5" fill="#faf6f0" opacity="0.66" transform="rotate(143 550.5 630.6)"/><ellipse cx="143.9" cy="932.4" rx="9" ry="4.5" fill="#faf6f0" opacity="0.70" transform="rotate(341 143.9 932.4)"/><ellipse cx="476.5" cy="935.3" rx="9" ry="4.5" fill="#faf6f0" opacity="0.43" transform="rotate(338 476.5 935.3)"/><ellipse cx="740.2" cy="877.5" rx="9" ry="4.5" fill="#faf6f0" opacity="0.66" transform="rotate(142 740.2 877.5)"/><ellipse cx="254.4" cy="905.3" rx="9" ry="4.5" fill="#faf6f0" opacity="0.41" transform="rotate(61 254.4 905.3)"/><ellipse cx="428.1" cy="1404.8" rx="9" ry="4.5" fill="#faf6f0" opacity="0.64" transform="rotate(61 428.1 1404.8)"/><ellipse cx="132.2" cy="101.0" rx="9" ry="4.5" fill="#faf6f0" opacity="0.74" transform="rotate(22 132.2 101.0)"/><ellipse cx="437.2" cy="9.7" rx="9" ry="4.5" fill="#faf6f0" opacity="0.69" transform="rotate(187 437.2 9.7)"/><ellipse cx="917.6" cy="703.4" rx="9" ry="4.5" fill="#faf6f0" opacity="0.56" transform="rotate(141 917.6 703.4)"/><ellipse cx="976.4" cy="1227.6" rx="9" ry="4.5" fill="#faf6f0" opacity="0.73" transform="rotate(109 976.4 1227.6)"/><ellipse cx="894.4" cy="1376.8" rx="9" ry="4.5" fill="#faf6f0" opacity="0.44" transform="rotate(201 894.4 1376.8)"/><ellipse cx="555.2" cy="418.6" rx="9" ry="4.5" fill="#faf6f0" opacity="0.52" transform="rotate(160 555.2 418.6)"/><ellipse cx="50.8" cy="224.3" rx="9" ry="4.5" fill="#faf6f0" opacity="0.59" transform="rotate(68 50.8 224.3)"/>
+    <g transform="translate(500 840.0000000000001)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0f1726" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#d95b5b" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#ffd98a" stroke-width="6" opacity=".7"/>
+      </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#faf6f0" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#0f1726" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd98a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#faf6f0" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Open Folio Guild</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffd98a" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 1: First Light</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 1 · CC BY 4.0</text>
+  </svg>

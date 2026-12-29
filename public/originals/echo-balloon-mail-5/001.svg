@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Echo Balloon Mail · Ch. 5 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fff8ee"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1286036"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1286036-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b4d"/><stop offset="1" stop-color="#4d6fa3"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1286036)">
+        <rect width="912" height="730" fill="url(#cp3-1286036-g)"/>
+        <circle cx="585.9" cy="278.0" r="1.3" fill="#ffd27a" opacity="0.28"/><circle cx="897.7" cy="339.0" r="1.7" fill="#ffd27a" opacity="0.43"/><circle cx="440.6" cy="195.8" r="1.3" fill="#ffd27a" opacity="0.71"/><circle cx="303.3" cy="291.0" r="1.3" fill="#ffd27a" opacity="0.66"/><circle cx="490.9" cy="218.1" r="1.5" fill="#ffd27a" opacity="0.57"/><circle cx="242.6" cy="326.5" r="2.3" fill="#ffd27a" opacity="0.33"/><circle cx="645.8" cy="108.3" r="0.8" fill="#ffd27a" opacity="0.75"/><circle cx="553.0" cy="400.7" r="2.7" fill="#ffd27a" opacity="0.74"/><circle cx="750.2" cy="427.6" r="1.1" fill="#ffd27a" opacity="0.31"/><circle cx="545.7" cy="274.6" r="2.6" fill="#ffd27a" opacity="0.31"/><circle cx="358.6" cy="55.2" r="1.8" fill="#ffd27a" opacity="0.40"/><circle cx="403.9" cy="432.4" r="2.2" fill="#ffd27a" opacity="0.78"/><circle cx="390.1" cy="263.5" r="2.6" fill="#ffd27a" opacity="0.52"/><circle cx="814.0" cy="61.5" r="1.0" fill="#ffd27a" opacity="0.54"/><circle cx="280.1" cy="163.4" r="2.2" fill="#ffd27a" opacity="0.61"/><circle cx="829.9" cy="163.8" r="0.7" fill="#ffd27a" opacity="0.71"/><circle cx="660.9" cy="126.5" r="2.2" fill="#ffd27a" opacity="0.45"/><circle cx="354.5" cy="409.2" r="2.0" fill="#ffd27a" opacity="0.39"/><circle cx="627.7" cy="373.6" r="0.8" fill="#ffd27a" opacity="0.39"/><circle cx="853.7" cy="171.4" r="1.9" fill="#ffd27a" opacity="0.33"/><circle cx="533.6" cy="423.5" r="2.0" fill="#ffd27a" opacity="0.56"/><circle cx="655.6" cy="422.2" r="1.5" fill="#ffd27a" opacity="0.77"/><circle cx="280.6" cy="350.4" r="2.8" fill="#ffd27a" opacity="0.30"/><circle cx="339.3" cy="318.9" r="0.8" fill="#ffd27a" opacity="0.50"/><circle cx="405.3" cy="54.8" r="2.4" fill="#ffd27a" opacity="0.45"/><circle cx="883.6" cy="345.1" r="1.2" fill="#ffd27a" opacity="0.51"/><circle cx="484.0" cy="342.8" r="1.2" fill="#ffd27a" opacity="0.40"/><circle cx="49.7" cy="142.4" r="2.3" fill="#ffd27a" opacity="0.64"/><circle cx="331.9" cy="121.4" r="1.2" fill="#ffd27a" opacity="0.71"/><circle cx="676.1" cy="50.6" r="1.8" fill="#ffd27a" opacity="0.33"/><circle cx="346.6" cy="146.4" r="2.7" fill="#ffd27a" opacity="0.46"/><circle cx="791.3" cy="184.9" r="2.5" fill="#ffd27a" opacity="0.50"/><circle cx="85.1" cy="39.8" r="1.2" fill="#ffd27a" opacity="0.29"/><circle cx="198.7" cy="373.9" r="1.2" fill="#ffd27a" opacity="0.28"/><circle cx="545.5" cy="437.2" r="1.8" fill="#ffd27a" opacity="0.61"/><circle cx="735.2" cy="9.1" r="1.6" fill="#ffd27a" opacity="0.35"/><circle cx="121.7" cy="300.4" r="0.7" fill="#ffd27a" opacity="0.58"/><circle cx="202.2" cy="176.5" r="2.5" fill="#ffd27a" opacity="0.49"/>
+        <circle cx="456" cy="277.4" r="126" fill="#ffd27a" stroke="#121a30" stroke-width="5"/>
+        <path d="M 336 277.4 Q 456 452.6 576 277.4" fill="none" stroke="#e06d6d" stroke-width="18"/>
+        <line x1="416" y1="365" x2="428" y2="438" stroke="#121a30" stroke-width="4"/>
+        <line x1="496" y1="365" x2="484" y2="438" stroke="#121a30" stroke-width="4"/>
+        <rect x="416" y="438" width="80" height="58" rx="8" fill="#fff8ee" stroke="#121a30" stroke-width="5"/>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fff8ee" stroke="#121a30" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Echo Balloon Mail — Ch. 5: Landing at Dawn.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#121a30" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1286037"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1286037-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b4d"/><stop offset="1" stop-color="#4d6fa3"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1286037)">
+        <rect width="912" height="626" fill="url(#cp3-1286037-g)"/>
+        <circle cx="586.3" cy="275.3" r="2.8" fill="#ffd27a" opacity="0.30"/><circle cx="593.5" cy="188.1" r="2.6" fill="#ffd27a" opacity="0.39"/><circle cx="904.5" cy="191.3" r="2.3" fill="#ffd27a" opacity="0.54"/><circle cx="282.2" cy="229.9" r="1.8" fill="#ffd27a" opacity="0.37"/><circle cx="630.6" cy="193.2" r="2.2" fill="#ffd27a" opacity="0.51"/><circle cx="872.9" cy="102.1" r="1.6" fill="#ffd27a" opacity="0.37"/><circle cx="752.9" cy="272.7" r="2.1" fill="#ffd27a" opacity="0.62"/><circle cx="379.6" cy="187.9" r="1.8" fill="#ffd27a" opacity="0.28"/><circle cx="716.7" cy="206.5" r="2.0" fill="#ffd27a" opacity="0.27"/><circle cx="414.9" cy="163.1" r="2.3" fill="#ffd27a" opacity="0.39"/><circle cx="114.6" cy="2.4" r="0.8" fill="#ffd27a" opacity="0.70"/><circle cx="42.7" cy="370.5" r="0.9" fill="#ffd27a" opacity="0.64"/><circle cx="661.8" cy="370.0" r="0.8" fill="#ffd27a" opacity="0.44"/><circle cx="860.0" cy="370.8" r="2.8" fill="#ffd27a" opacity="0.77"/><circle cx="248.3" cy="369.9" r="0.7" fill="#ffd27a" opacity="0.41"/><circle cx="508.0" cy="367.8" r="0.7" fill="#ffd27a" opacity="0.80"/><circle cx="44.9" cy="376.3" r="1.6" fill="#ffd27a" opacity="0.58"/><circle cx="147.9" cy="217.0" r="1.3" fill="#ffd27a" opacity="0.67"/><circle cx="37.1" cy="184.2" r="1.4" fill="#ffd27a" opacity="0.70"/><circle cx="366.0" cy="88.0" r="1.9" fill="#ffd27a" opacity="0.78"/><circle cx="316.6" cy="395.3" r="2.3" fill="#ffd27a" opacity="0.36"/><circle cx="99.1" cy="338.1" r="0.9" fill="#ffd27a" opacity="0.63"/><circle cx="833.9" cy="168.6" r="1.8" fill="#ffd27a" opacity="0.32"/><circle cx="406.0" cy="190.3" r="2.0" fill="#ffd27a" opacity="0.47"/><circle cx="523.5" cy="285.7" r="2.1" fill="#ffd27a" opacity="0.44"/><circle cx="315.1" cy="99.5" r="2.2" fill="#ffd27a" opacity="0.64"/><circle cx="362.5" cy="137.5" r="1.9" fill="#ffd27a" opacity="0.54"/><circle cx="253.4" cy="74.9" r="1.2" fill="#ffd27a" opacity="0.48"/><circle cx="329.6" cy="27.4" r="1.0" fill="#ffd27a" opacity="0.56"/><circle cx="288.3" cy="62.1" r="2.7" fill="#ffd27a" opacity="0.49"/><circle cx="298.0" cy="242.8" r="2.3" fill="#ffd27a" opacity="0.47"/><circle cx="478.5" cy="350.8" r="2.3" fill="#ffd27a" opacity="0.80"/><circle cx="300.7" cy="153.9" r="1.7" fill="#ffd27a" opacity="0.41"/><circle cx="598.2" cy="380.5" r="1.3" fill="#ffd27a" opacity="0.60"/><circle cx="168.6" cy="185.1" r="1.4" fill="#ffd27a" opacity="0.72"/><circle cx="145.6" cy="12.4" r="1.1" fill="#ffd27a" opacity="0.57"/><circle cx="366.3" cy="150.1" r="2.4" fill="#ffd27a" opacity="0.48"/><circle cx="461.0" cy="14.1" r="2.0" fill="#ffd27a" opacity="0.70"/>
+        <circle cx="456" cy="237.88" r="126" fill="#ffd27a" stroke="#121a30" stroke-width="5"/>
+        <path d="M 336 237.88 Q 456 388.12 576 237.88" fill="none" stroke="#e06d6d" stroke-width="18"/>
+        <line x1="416" y1="313" x2="428" y2="375.59999999999997" stroke="#121a30" stroke-width="4"/>
+        <line x1="496" y1="313" x2="484" y2="375.59999999999997" stroke="#121a30" stroke-width="4"/>
+        <rect x="416" y="375.59999999999997" width="80" height="58" rx="8" fill="#fff8ee" stroke="#121a30" stroke-width="5"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff8ee" stroke="#121a30" stroke-width="4"/>
+    <text x="46" y="52" fill="#e06d6d" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">LINA</text>
+    <text x="46" y="86" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Today feels like the start of a story worth keeping.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#121a30" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Echo Balloon Mail · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

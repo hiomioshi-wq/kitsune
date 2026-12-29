@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg-bk12-commencement" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e060b"/>
+      <stop offset="0.55" stop-color="#3d0c1e"/>
+      <stop offset="1" stop-color="#050204"/>
+    </linearGradient>
+    <radialGradient id="glow-bk12-commencement" cx="0.5" cy="0.6" r="0.45">
+      <stop offset="0" stop-color="#ff2a6d" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ff2a6d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg-bk12-commencement)"/>
+  <circle cx="300" cy="545" r="245" fill="url(#glow-bk12-commencement)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#ff2a6d" stroke-width="2" opacity="0.4"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.32"/>
+
+  <rect x="210" y="76" width="180" height="32" rx="16" fill="#ff2a6d" fill-opacity="0.2" stroke="#ff2a6d" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffd700" letter-spacing="4">RATED R · 18+</text>
+
+  <text x="300" y="152" text-anchor="middle" font-size="17" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffd700" letter-spacing="6">AUDIT · BOOK XII</text>
+  <text x="300" y="232" text-anchor="middle" font-size="54" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#fff8f0" letter-spacing="2"><tspan x="300" dy="0">COMMENCE-</tspan><tspan x="300" dy="58">MENT</tspan></text>
+  <line x1="160" y1="322" x2="440" y2="322" stroke="#ffd700" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="352" text-anchor="middle" font-size="15" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ff2a6d" letter-spacing="4">CLASS OF NOBODY · FINALE</text>
+
+  
+        <circle cx="300" cy="545" r="142" fill="none" stroke="#ffd700" stroke-width="4" opacity="0.85"/>
+        <circle cx="300" cy="545" r="105" fill="none" stroke="#ff2a6d" stroke-width="3" stroke-dasharray="18 8" opacity="0.9"/>
+        <polygon points="300,455 415,520 300,585 185,520" fill="#ff2a6d" fill-opacity="0.28" stroke="#ffd700" stroke-width="3"/>
+        <line x1="415" y1="520" x2="415" y2="615" stroke="#ffd700" stroke-width="3"/>
+        <circle cx="415" cy="622" r="9" fill="#ff2a6d"/>
+
+  <text x="300" y="760" text-anchor="middle" font-size="18" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#fff8f0" letter-spacing="5">ALDERBROOK STATE</text>
+  <text x="300" y="794" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="600" fill="#ffd700" letter-spacing="3" opacity="0.88">A MIND CONTROLLER AT A NORMAL COLLEGE</text>
+  <text x="300" y="832" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ff2a6d" letter-spacing="4" opacity="0.8">KITSUNE ORIGINALS</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Lantern Courier · Page 1</title>
+      <rect width="1000" height="1500" fill="#fff6e6"/>
+      <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#1f2947"/>
+    <circle cx="28" cy="24" r="1.5" fill="#f7c96f" opacity="0.30"/><circle cx="125" cy="85" r="2.5" fill="#f7c96f" opacity="0.46"/><circle cx="222" cy="146" r="3.5" fill="#f7c96f" opacity="0.62"/><circle cx="319" cy="207" r="1.5" fill="#f7c96f" opacity="0.78"/><circle cx="416" cy="268" r="2.5" fill="#f7c96f" opacity="0.30"/><circle cx="513" cy="329" r="3.5" fill="#f7c96f" opacity="0.46"/><circle cx="610" cy="390" r="1.5" fill="#f7c96f" opacity="0.62"/><circle cx="707" cy="451" r="2.5" fill="#f7c96f" opacity="0.78"/><circle cx="804" cy="512" r="3.5" fill="#f7c96f" opacity="0.30"/><circle cx="41" cy="33" r="1.5" fill="#f7c96f" opacity="0.46"/><circle cx="138" cy="94" r="2.5" fill="#f7c96f" opacity="0.62"/><circle cx="235" cy="155" r="3.5" fill="#f7c96f" opacity="0.78"/>
+    <path d="M0 518.4Q240 403.20000000000005 500 532.8T916 460.8V720H0Z" fill="#151829" opacity="0.55"/>
+    <circle cx="476.32" cy="334.40000000000003" r="74" fill="#f7c96f" opacity="0.22"/>
+      <rect x="442.32" y="296.40000000000003" width="68" height="90" rx="18" fill="#f7c96f" stroke="#1c1c2e" stroke-width="5"/>
+      <path d="M454.32 296.40000000000003v-18h44v18M476.32 386.40000000000003v36" stroke="#1c1c2e" stroke-width="5" fill="none"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="644" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The quiet hour arrived over the valley.</text>
+    <text x="48" y="682" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">One warm window stayed lit for travelers.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#354470"/>
+    <circle cx="81" cy="53" r="1.5" fill="#f7c96f" opacity="0.30"/><circle cx="178" cy="114" r="2.5" fill="#f7c96f" opacity="0.46"/><circle cx="275" cy="175" r="3.5" fill="#f7c96f" opacity="0.62"/><circle cx="372" cy="236" r="1.5" fill="#f7c96f" opacity="0.78"/><circle cx="469" cy="297" r="2.5" fill="#f7c96f" opacity="0.30"/><circle cx="566" cy="358" r="3.5" fill="#f7c96f" opacity="0.46"/><circle cx="663" cy="419" r="1.5" fill="#f7c96f" opacity="0.62"/><circle cx="760" cy="480" r="2.5" fill="#f7c96f" opacity="0.78"/><circle cx="857" cy="73" r="3.5" fill="#f7c96f" opacity="0.30"/><circle cx="94" cy="134" r="1.5" fill="#f7c96f" opacity="0.46"/><circle cx="191" cy="195" r="2.5" fill="#f7c96f" opacity="0.62"/><circle cx="288" cy="256" r="3.5" fill="#f7c96f" opacity="0.78"/>
+    <path d="M0 466.56Q240 362.88000000000005 500 479.52T916 414.72V648H0Z" fill="#151829" opacity="0.55"/>
+    <path d="M356.32 386.96000000000004Q476.32 246.96000000000004 596.3199999999999 386.96000000000004" stroke="#f7c96f" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M316.32 388.96000000000004H636.3199999999999" stroke="#1c1c2e" stroke-width="6" fill="none"/>
+      <circle cx="416.32" cy="318.96000000000004" r="14" fill="#e67f4d" stroke="#1c1c2e" stroke-width="4"/>
+      <circle cx="536.3199999999999" cy="318.96000000000004" r="14" fill="#f7c96f" stroke="#1c1c2e" stroke-width="4"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="572" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">A small clue waited beside the doorway:</text>
+    <text x="48" y="610" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">folded paper, silver ink, and a faint hum.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <text x="500" y="1474" text-anchor="middle" fill="#1c1c2e" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+    </svg>

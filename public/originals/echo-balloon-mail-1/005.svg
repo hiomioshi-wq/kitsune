@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Echo Balloon Mail · Ch. 1 · Page 5</title>
+    <rect width="1000" height="1500" fill="#fff8ee"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1276116"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1276116-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b4d"/><stop offset="1" stop-color="#4d6fa3"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1276116)">
+        <rect width="912" height="730" fill="url(#cp3-1276116-g)"/>
+        <circle cx="727.7" cy="381.8" r="0.6" fill="#ffd27a" opacity="0.71"/><circle cx="582.8" cy="200.6" r="1.9" fill="#ffd27a" opacity="0.30"/><circle cx="26.4" cy="248.4" r="1.4" fill="#ffd27a" opacity="0.53"/><circle cx="792.7" cy="276.4" r="1.3" fill="#ffd27a" opacity="0.30"/><circle cx="226.6" cy="319.1" r="1.6" fill="#ffd27a" opacity="0.65"/><circle cx="623.0" cy="202.2" r="0.7" fill="#ffd27a" opacity="0.68"/><circle cx="111.9" cy="219.4" r="2.3" fill="#ffd27a" opacity="0.54"/><circle cx="788.2" cy="51.0" r="2.6" fill="#ffd27a" opacity="0.30"/><circle cx="696.2" cy="231.6" r="1.2" fill="#ffd27a" opacity="0.50"/><circle cx="350.5" cy="154.1" r="1.3" fill="#ffd27a" opacity="0.61"/><circle cx="893.2" cy="1.6" r="1.6" fill="#ffd27a" opacity="0.31"/><circle cx="398.4" cy="357.4" r="1.9" fill="#ffd27a" opacity="0.71"/><circle cx="539.3" cy="4.3" r="0.8" fill="#ffd27a" opacity="0.26"/><circle cx="485.9" cy="136.6" r="1.0" fill="#ffd27a" opacity="0.78"/><circle cx="737.8" cy="72.7" r="0.8" fill="#ffd27a" opacity="0.66"/><circle cx="600.8" cy="48.1" r="1.4" fill="#ffd27a" opacity="0.72"/><circle cx="610.8" cy="210.5" r="2.5" fill="#ffd27a" opacity="0.51"/><circle cx="453.9" cy="243.3" r="1.7" fill="#ffd27a" opacity="0.67"/><circle cx="493.9" cy="367.4" r="2.8" fill="#ffd27a" opacity="0.63"/><circle cx="649.4" cy="317.2" r="2.6" fill="#ffd27a" opacity="0.55"/><circle cx="626.3" cy="124.4" r="1.9" fill="#ffd27a" opacity="0.42"/><circle cx="264.2" cy="17.9" r="1.4" fill="#ffd27a" opacity="0.35"/><circle cx="811.0" cy="189.1" r="1.8" fill="#ffd27a" opacity="0.35"/><circle cx="868.0" cy="340.6" r="0.7" fill="#ffd27a" opacity="0.58"/><circle cx="131.4" cy="5.1" r="2.0" fill="#ffd27a" opacity="0.63"/><circle cx="568.8" cy="263.1" r="2.8" fill="#ffd27a" opacity="0.68"/><circle cx="373.0" cy="18.5" r="2.8" fill="#ffd27a" opacity="0.73"/><circle cx="883.0" cy="34.4" r="1.4" fill="#ffd27a" opacity="0.40"/><circle cx="382.5" cy="58.3" r="1.6" fill="#ffd27a" opacity="0.68"/><circle cx="894.8" cy="104.6" r="0.8" fill="#ffd27a" opacity="0.72"/><circle cx="515.2" cy="1.3" r="2.6" fill="#ffd27a" opacity="0.31"/><circle cx="592.4" cy="440.0" r="2.6" fill="#ffd27a" opacity="0.63"/><circle cx="756.0" cy="347.4" r="0.7" fill="#ffd27a" opacity="0.33"/><circle cx="613.5" cy="223.6" r="1.7" fill="#ffd27a" opacity="0.62"/><circle cx="721.3" cy="333.7" r="2.2" fill="#ffd27a" opacity="0.34"/><circle cx="223.0" cy="314.0" r="1.8" fill="#ffd27a" opacity="0.34"/><circle cx="629.3" cy="230.1" r="2.1" fill="#ffd27a" opacity="0.76"/><circle cx="821.1" cy="395.5" r="2.3" fill="#ffd27a" opacity="0.76"/>
+        <circle cx="456" cy="277.4" r="126" fill="#ffd27a" stroke="#121a30" stroke-width="5"/>
+        <path d="M 336 277.4 Q 456 452.6 576 277.4" fill="none" stroke="#e06d6d" stroke-width="18"/>
+        <line x1="416" y1="365" x2="428" y2="438" stroke="#121a30" stroke-width="4"/>
+        <line x1="496" y1="365" x2="484" y2="438" stroke="#121a30" stroke-width="4"/>
+        <rect x="416" y="438" width="80" height="58" rx="8" fill="#fff8ee" stroke="#121a30" stroke-width="5"/>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fff8ee" stroke="#121a30" stroke-width="4"/>
+    <text x="46" y="595" fill="#e06d6d" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">FRIEND</text>
+    <text x="46" y="629" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Keep the next page open. Tomorrow brings another</text><text x="46" y="661" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#121a30" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1276117"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1276117-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b4d"/><stop offset="1" stop-color="#4d6fa3"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1276117)">
+        <rect width="912" height="626" fill="url(#cp3-1276117-g)"/>
+        <circle cx="728.1" cy="364.3" r="2.1" fill="#ffd27a" opacity="0.73"/><circle cx="278.7" cy="69.3" r="0.7" fill="#ffd27a" opacity="0.26"/><circle cx="490.4" cy="236.4" r="2.4" fill="#ffd27a" opacity="0.35"/><circle cx="771.6" cy="217.4" r="1.8" fill="#ffd27a" opacity="0.55"/><circle cx="366.3" cy="279.8" r="2.3" fill="#ffd27a" opacity="0.58"/><circle cx="341.3" cy="402.4" r="2.2" fill="#ffd27a" opacity="0.72"/><circle cx="219.0" cy="367.9" r="1.4" fill="#ffd27a" opacity="0.41"/><circle cx="614.8" cy="294.9" r="1.7" fill="#ffd27a" opacity="0.38"/><circle cx="662.7" cy="38.4" r="2.1" fill="#ffd27a" opacity="0.45"/><circle cx="219.7" cy="59.7" r="1.0" fill="#ffd27a" opacity="0.69"/><circle cx="649.2" cy="363.4" r="0.6" fill="#ffd27a" opacity="0.61"/><circle cx="37.2" cy="306.1" r="2.8" fill="#ffd27a" opacity="0.57"/><circle cx="811.0" cy="147.8" r="1.2" fill="#ffd27a" opacity="0.73"/><circle cx="531.9" cy="28.3" r="2.8" fill="#ffd27a" opacity="0.46"/><circle cx="706.0" cy="292.0" r="1.5" fill="#ffd27a" opacity="0.47"/><circle cx="278.9" cy="268.6" r="1.4" fill="#ffd27a" opacity="0.26"/><circle cx="906.8" cy="41.5" r="1.9" fill="#ffd27a" opacity="0.64"/><circle cx="247.3" cy="74.7" r="1.0" fill="#ffd27a" opacity="0.40"/><circle cx="815.2" cy="178.9" r="1.1" fill="#ffd27a" opacity="0.39"/><circle cx="161.7" cy="213.1" r="2.6" fill="#ffd27a" opacity="0.46"/><circle cx="409.3" cy="138.8" r="2.2" fill="#ffd27a" opacity="0.77"/><circle cx="619.7" cy="398.3" r="0.9" fill="#ffd27a" opacity="0.76"/><circle cx="452.3" cy="30.3" r="0.8" fill="#ffd27a" opacity="0.37"/><circle cx="22.7" cy="208.9" r="1.9" fill="#ffd27a" opacity="0.55"/><circle cx="249.6" cy="243.1" r="1.7" fill="#ffd27a" opacity="0.61"/><circle cx="0.3" cy="29.2" r="1.5" fill="#ffd27a" opacity="0.26"/><circle cx="251.5" cy="266.3" r="1.3" fill="#ffd27a" opacity="0.32"/><circle cx="174.7" cy="389.1" r="2.6" fill="#ffd27a" opacity="0.78"/><circle cx="380.2" cy="380.2" r="1.4" fill="#ffd27a" opacity="0.54"/><circle cx="507.0" cy="108.4" r="1.6" fill="#ffd27a" opacity="0.33"/><circle cx="466.6" cy="118.4" r="2.2" fill="#ffd27a" opacity="0.32"/><circle cx="279.7" cy="162.7" r="2.4" fill="#ffd27a" opacity="0.37"/><circle cx="59.7" cy="10.7" r="1.3" fill="#ffd27a" opacity="0.46"/><circle cx="101.0" cy="251.5" r="1.9" fill="#ffd27a" opacity="0.39"/><circle cx="344.4" cy="96.4" r="1.7" fill="#ffd27a" opacity="0.44"/><circle cx="545.4" cy="273.9" r="1.3" fill="#ffd27a" opacity="0.56"/><circle cx="873.8" cy="89.8" r="1.6" fill="#ffd27a" opacity="0.65"/><circle cx="167.8" cy="201.9" r="1.8" fill="#ffd27a" opacity="0.42"/>
+        <circle cx="456" cy="237.88" r="126" fill="#ffd27a" stroke="#121a30" stroke-width="5"/>
+        <path d="M 336 237.88 Q 456 388.12 576 237.88" fill="none" stroke="#e06d6d" stroke-width="18"/>
+        <line x1="416" y1="313" x2="428" y2="375.59999999999997" stroke="#121a30" stroke-width="4"/>
+        <line x1="496" y1="313" x2="484" y2="375.59999999999997" stroke="#121a30" stroke-width="4"/>
+        <rect x="416" y="375.59999999999997" width="80" height="58" rx="8" fill="#fff8ee" stroke="#121a30" stroke-width="5"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fff8ee" stroke="#121a30" stroke-width="4"/>
+    <text x="46" y="52" fill="#e06d6d" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">LINA</text>
+    <text x="46" y="86" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Deal. See you at sunrise.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#121a30" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Echo Balloon Mail · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

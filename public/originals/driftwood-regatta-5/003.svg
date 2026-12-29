@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Driftwood Regatta · Ch. 5 · Page 3</title>
+    <rect width="1000" height="1500" fill="#faf6f0"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3674090"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3674090-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3674090)">
+        <rect width="912" height="730" fill="url(#cp5-3674090-g)"/>
+        <circle cx="126.4" cy="35.6" r="2.0" fill="#ffd98a" opacity="0.32"/><circle cx="362.1" cy="304.4" r="1.0" fill="#ffd98a" opacity="0.29"/><circle cx="631.4" cy="245.5" r="2.1" fill="#ffd98a" opacity="0.41"/><circle cx="655.7" cy="234.5" r="2.3" fill="#ffd98a" opacity="0.42"/><circle cx="61.6" cy="296.2" r="2.0" fill="#ffd98a" opacity="0.72"/><circle cx="276.9" cy="163.3" r="2.0" fill="#ffd98a" opacity="0.30"/><circle cx="734.8" cy="456.2" r="1.3" fill="#ffd98a" opacity="0.72"/><circle cx="344.5" cy="336.8" r="1.6" fill="#ffd98a" opacity="0.44"/><circle cx="821.8" cy="390.7" r="2.3" fill="#ffd98a" opacity="0.62"/><circle cx="495.5" cy="159.5" r="1.4" fill="#ffd98a" opacity="0.45"/><circle cx="261.6" cy="263.8" r="2.3" fill="#ffd98a" opacity="0.53"/><circle cx="725.7" cy="200.1" r="2.3" fill="#ffd98a" opacity="0.48"/><circle cx="806.3" cy="90.4" r="0.7" fill="#ffd98a" opacity="0.61"/><circle cx="94.3" cy="76.7" r="2.1" fill="#ffd98a" opacity="0.35"/><circle cx="194.2" cy="185.8" r="1.4" fill="#ffd98a" opacity="0.59"/><circle cx="502.0" cy="284.2" r="1.4" fill="#ffd98a" opacity="0.27"/><circle cx="517.0" cy="340.1" r="1.2" fill="#ffd98a" opacity="0.77"/><circle cx="38.5" cy="375.9" r="2.7" fill="#ffd98a" opacity="0.26"/><circle cx="682.4" cy="89.6" r="0.8" fill="#ffd98a" opacity="0.80"/><circle cx="521.7" cy="139.1" r="1.4" fill="#ffd98a" opacity="0.67"/><circle cx="335.6" cy="85.4" r="2.6" fill="#ffd98a" opacity="0.51"/><circle cx="47.6" cy="445.2" r="2.1" fill="#ffd98a" opacity="0.37"/><circle cx="644.2" cy="289.7" r="2.1" fill="#ffd98a" opacity="0.65"/><circle cx="643.5" cy="451.6" r="1.9" fill="#ffd98a" opacity="0.26"/><circle cx="124.8" cy="216.7" r="1.0" fill="#ffd98a" opacity="0.75"/><circle cx="19.9" cy="171.8" r="1.8" fill="#ffd98a" opacity="0.76"/><circle cx="102.8" cy="272.7" r="2.0" fill="#ffd98a" opacity="0.78"/><circle cx="249.7" cy="346.4" r="1.8" fill="#ffd98a" opacity="0.71"/><circle cx="652.7" cy="395.8" r="1.2" fill="#ffd98a" opacity="0.45"/><circle cx="545.8" cy="90.2" r="1.4" fill="#ffd98a" opacity="0.69"/><circle cx="699.8" cy="268.7" r="1.5" fill="#ffd98a" opacity="0.66"/><circle cx="582.9" cy="381.5" r="1.6" fill="#ffd98a" opacity="0.65"/><circle cx="458.5" cy="153.4" r="1.0" fill="#ffd98a" opacity="0.39"/><circle cx="684.7" cy="107.2" r="1.4" fill="#ffd98a" opacity="0.76"/><circle cx="736.1" cy="451.0" r="1.5" fill="#ffd98a" opacity="0.70"/><circle cx="699.6" cy="323.8" r="1.8" fill="#ffd98a" opacity="0.52"/><circle cx="13.0" cy="460.9" r="2.4" fill="#ffd98a" opacity="0.31"/><circle cx="302.0" cy="124.3" r="0.8" fill="#ffd98a" opacity="0.54"/>
+        <rect x="0" y="467.2" width="912" height="262.8" fill="#39567d" opacity=".85"/>
+        <g transform="translate(456 467.2)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0f1726"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#faf6f0" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#ffd98a" stroke="#0f1726" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="92" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    <text x="46" y="595" fill="#d95b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TRAVELER</text>
+    <text x="46" y="629" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every journey in &quot;Dawn Home&quot; begins with curiosity.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3674091"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3674091-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182438"/><stop offset="1" stop-color="#39567d"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3674091)">
+        <rect width="912" height="626" fill="url(#cp5-3674091-g)"/>
+        <circle cx="126.7" cy="67.5" r="1.3" fill="#ffd98a" opacity="0.34"/><circle cx="58.0" cy="158.4" r="2.0" fill="#ffd98a" opacity="0.80"/><circle cx="183.3" cy="233.9" r="0.9" fill="#ffd98a" opacity="0.78"/><circle cx="634.6" cy="181.5" r="0.6" fill="#ffd98a" opacity="0.68"/><circle cx="201.3" cy="260.2" r="2.7" fill="#ffd98a" opacity="0.65"/><circle cx="907.2" cy="369.1" r="1.3" fill="#ffd98a" opacity="0.34"/><circle cx="841.9" cy="164.1" r="2.6" fill="#ffd98a" opacity="0.59"/><circle cx="171.1" cy="133.1" r="0.7" fill="#ffd98a" opacity="0.53"/><circle cx="788.4" cy="174.9" r="0.9" fill="#ffd98a" opacity="0.58"/><circle cx="364.7" cy="64.3" r="1.1" fill="#ffd98a" opacity="0.53"/><circle cx="17.7" cy="181.3" r="1.3" fill="#ffd98a" opacity="0.28"/><circle cx="364.5" cy="171.3" r="1.0" fill="#ffd98a" opacity="0.34"/><circle cx="165.9" cy="221.6" r="1.1" fill="#ffd98a" opacity="0.54"/><circle cx="140.3" cy="383.8" r="1.6" fill="#ffd98a" opacity="0.58"/><circle cx="162.5" cy="389.0" r="2.1" fill="#ffd98a" opacity="0.39"/><circle cx="180.1" cy="64.1" r="1.4" fill="#ffd98a" opacity="0.35"/><circle cx="813.0" cy="152.6" r="2.8" fill="#ffd98a" opacity="0.34"/><circle cx="743.9" cy="188.4" r="2.0" fill="#ffd98a" opacity="0.54"/><circle cx="91.7" cy="347.5" r="1.4" fill="#ffd98a" opacity="0.56"/><circle cx="34.1" cy="60.4" r="1.4" fill="#ffd98a" opacity="0.58"/><circle cx="118.6" cy="105.4" r="0.6" fill="#ffd98a" opacity="0.31"/><circle cx="403.0" cy="357.8" r="1.6" fill="#ffd98a" opacity="0.77"/><circle cx="285.5" cy="116.6" r="1.1" fill="#ffd98a" opacity="0.67"/><circle cx="710.2" cy="304.0" r="0.9" fill="#ffd98a" opacity="0.78"/><circle cx="243.0" cy="17.6" r="0.7" fill="#ffd98a" opacity="0.73"/><circle cx="363.4" cy="357.8" r="2.7" fill="#ffd98a" opacity="0.33"/><circle cx="893.3" cy="77.4" r="2.7" fill="#ffd98a" opacity="0.36"/><circle cx="453.4" cy="249.8" r="0.7" fill="#ffd98a" opacity="0.54"/><circle cx="650.4" cy="262.7" r="1.1" fill="#ffd98a" opacity="0.31"/><circle cx="158.0" cy="96.1" r="2.3" fill="#ffd98a" opacity="0.30"/><circle cx="651.3" cy="347.7" r="1.1" fill="#ffd98a" opacity="0.67"/><circle cx="270.2" cy="112.5" r="1.4" fill="#ffd98a" opacity="0.40"/><circle cx="674.1" cy="251.3" r="1.5" fill="#ffd98a" opacity="0.52"/><circle cx="172.2" cy="151.8" r="1.6" fill="#ffd98a" opacity="0.52"/><circle cx="359.2" cy="197.0" r="1.0" fill="#ffd98a" opacity="0.25"/><circle cx="109.9" cy="282.3" r="1.3" fill="#ffd98a" opacity="0.74"/><circle cx="257.6" cy="287.7" r="1.8" fill="#ffd98a" opacity="0.76"/><circle cx="560.7" cy="376.2" r="2.5" fill="#ffd98a" opacity="0.74"/>
+        <rect x="0" y="400.64" width="912" height="225.35999999999999" fill="#39567d" opacity=".85"/>
+        <g transform="translate(456 400.64)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0f1726"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#faf6f0" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#ffd98a" stroke="#0f1726" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#faf6f0" stroke="#0f1726" stroke-width="4"/>
+    <text x="46" y="52" fill="#d95b5b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">HARU</text>
+    <text x="46" y="86" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Let's keep going until we see the horizon.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#0f1726" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Driftwood Regatta · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0f1726" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

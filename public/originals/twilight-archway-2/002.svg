@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Twilight Archway · Ch. 2 · Page 2</title>
+    <rect width="1000" height="1500" fill="#faf6f5"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2672542"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2672542-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1f38"/><stop offset="1" stop-color="#484975"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2672542)">
+        <rect width="912" height="620" fill="url(#cp4-2672542-g)"/>
+        <circle cx="899.4" cy="362.9" r="1.6" fill="#ffd98a" opacity="0.50"/><circle cx="410.0" cy="128.1" r="2.6" fill="#ffd98a" opacity="0.75"/><circle cx="61.9" cy="37.7" r="2.0" fill="#ffd98a" opacity="0.26"/><circle cx="273.6" cy="184.6" r="2.0" fill="#ffd98a" opacity="0.57"/><circle cx="704.6" cy="315.4" r="1.1" fill="#ffd98a" opacity="0.46"/><circle cx="471.1" cy="99.9" r="1.5" fill="#ffd98a" opacity="0.62"/><circle cx="321.9" cy="383.3" r="1.8" fill="#ffd98a" opacity="0.38"/><circle cx="632.6" cy="367.5" r="0.8" fill="#ffd98a" opacity="0.75"/><circle cx="249.2" cy="272.1" r="2.0" fill="#ffd98a" opacity="0.36"/><circle cx="525.3" cy="188.2" r="2.3" fill="#ffd98a" opacity="0.38"/><circle cx="890.7" cy="41.6" r="2.7" fill="#ffd98a" opacity="0.35"/><circle cx="781.4" cy="43.8" r="2.5" fill="#ffd98a" opacity="0.74"/><circle cx="196.7" cy="300.5" r="0.8" fill="#ffd98a" opacity="0.55"/><circle cx="491.9" cy="365.7" r="1.0" fill="#ffd98a" opacity="0.38"/><circle cx="861.2" cy="32.0" r="2.1" fill="#ffd98a" opacity="0.31"/><circle cx="785.3" cy="330.2" r="2.6" fill="#ffd98a" opacity="0.45"/><circle cx="705.5" cy="186.7" r="1.4" fill="#ffd98a" opacity="0.25"/><circle cx="711.0" cy="2.8" r="2.8" fill="#ffd98a" opacity="0.59"/><circle cx="901.7" cy="147.9" r="2.0" fill="#ffd98a" opacity="0.36"/><circle cx="19.8" cy="191.7" r="1.0" fill="#ffd98a" opacity="0.71"/><circle cx="118.1" cy="367.5" r="2.6" fill="#ffd98a" opacity="0.25"/><circle cx="633.4" cy="8.1" r="1.9" fill="#ffd98a" opacity="0.51"/><circle cx="121.0" cy="291.8" r="2.0" fill="#ffd98a" opacity="0.42"/><circle cx="419.0" cy="194.9" r="2.5" fill="#ffd98a" opacity="0.49"/><circle cx="33.9" cy="40.9" r="1.7" fill="#ffd98a" opacity="0.58"/><circle cx="244.9" cy="133.5" r="2.0" fill="#ffd98a" opacity="0.72"/><circle cx="229.5" cy="198.0" r="1.8" fill="#ffd98a" opacity="0.72"/><circle cx="604.8" cy="215.4" r="1.1" fill="#ffd98a" opacity="0.57"/><circle cx="350.5" cy="113.5" r="2.0" fill="#ffd98a" opacity="0.39"/><circle cx="579.6" cy="309.4" r="2.8" fill="#ffd98a" opacity="0.56"/><circle cx="580.0" cy="364.7" r="1.8" fill="#ffd98a" opacity="0.58"/><circle cx="47.8" cy="370.3" r="2.8" fill="#ffd98a" opacity="0.75"/><circle cx="688.2" cy="102.4" r="1.7" fill="#ffd98a" opacity="0.63"/><circle cx="585.0" cy="367.2" r="2.3" fill="#ffd98a" opacity="0.79"/><circle cx="504.9" cy="165.2" r="2.3" fill="#ffd98a" opacity="0.48"/><circle cx="492.4" cy="337.7" r="0.8" fill="#ffd98a" opacity="0.26"/><circle cx="903.7" cy="275.7" r="0.6" fill="#ffd98a" opacity="0.64"/><circle cx="370.7" cy="165.5" r="2.0" fill="#ffd98a" opacity="0.73"/>
+        <rect x="0" y="421.6" width="912" height="198.4" fill="#484975" opacity=".8"/>
+        <path d="M 40 421.6 Q 456 223.2 872 421.6" fill="none" stroke="#d45f6f" stroke-width="24"/>
+        <path d="M 40 421.6 Q 456 223.2 872 421.6" fill="none" stroke="#121324" stroke-width="4"/>
+        <line x1="228" y1="322.40000000000003" x2="228" y2="421.6" stroke="#ffd98a" stroke-width="6"/><line x1="346.56" y1="322.40000000000003" x2="346.56" y2="421.6" stroke="#ffd98a" stroke-width="6"/><line x1="456" y1="322.40000000000003" x2="456" y2="421.6" stroke="#ffd98a" stroke-width="6"/><line x1="565.4399999999999" y1="322.40000000000003" x2="565.4399999999999" y2="421.6" stroke="#ffd98a" stroke-width="6"/><line x1="684" y1="322.40000000000003" x2="684" y2="421.6" stroke="#ffd98a" stroke-width="6"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#faf6f5" stroke="#121324" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#121324" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Rina glanced up as the horizon shifted color.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#121324" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2672543"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2672543-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1f38"/><stop offset="1" stop-color="#484975"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2672543)">
+        <rect width="912" height="736" fill="url(#cp4-2672543-g)"/>
+        <ellipse cx="899.8" cy="729.5" rx="9" ry="4.5" fill="#ffd98a" opacity="0.62" transform="rotate(43 899.8 729.5)"/><ellipse cx="105.8" cy="48.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.77" transform="rotate(125 105.8 48.3)"/><ellipse cx="525.8" cy="111.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.72" transform="rotate(37 525.8 111.2)"/><ellipse cx="252.5" cy="301.6" rx="9" ry="4.5" fill="#ffd98a" opacity="0.42" transform="rotate(315 252.5 301.6)"/><ellipse cx="844.2" cy="587.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.52" transform="rotate(191 844.2 587.3)"/><ellipse cx="189.3" cy="596.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.74" transform="rotate(32 189.3 596.7)"/><ellipse cx="428.9" cy="289.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.40" transform="rotate(54 428.9 289.2)"/><ellipse cx="459.2" cy="389.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.43" transform="rotate(241 459.2 389.4)"/><ellipse cx="215.7" cy="207.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.46" transform="rotate(14 215.7 207.3)"/><ellipse cx="394.5" cy="212.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.57" transform="rotate(238 394.5 212.7)"/><ellipse cx="646.7" cy="730.7" rx="9" ry="4.5" fill="#ffd98a" opacity="0.73" transform="rotate(181 646.7 730.7)"/><ellipse cx="420.1" cy="79.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.69" transform="rotate(99 420.1 79.3)"/><ellipse cx="468.3" cy="73.4" rx="9" ry="4.5" fill="#ffd98a" opacity="0.58" transform="rotate(97 468.3 73.4)"/><ellipse cx="537.9" cy="507.3" rx="9" ry="4.5" fill="#ffd98a" opacity="0.69" transform="rotate(352 537.9 507.3)"/><ellipse cx="829.4" cy="473.9" rx="9" ry="4.5" fill="#ffd98a" opacity="0.74" transform="rotate(1 829.4 473.9)"/><ellipse cx="463.4" cy="278.2" rx="9" ry="4.5" fill="#ffd98a" opacity="0.63" transform="rotate(332 463.4 278.2)"/>
+        <rect x="0" y="500.48" width="912" height="235.52" fill="#484975" opacity=".8"/>
+        <path d="M 40 500.48 Q 456 264.96 872 500.48" fill="none" stroke="#d45f6f" stroke-width="24"/>
+        <path d="M 40 500.48 Q 456 264.96 872 500.48" fill="none" stroke="#121324" stroke-width="4"/>
+        <line x1="228" y1="382.72" x2="228" y2="500.48" stroke="#ffd98a" stroke-width="6"/><line x1="346.56" y1="382.72" x2="346.56" y2="500.48" stroke="#ffd98a" stroke-width="6"/><line x1="456" y1="382.72" x2="456" y2="500.48" stroke="#ffd98a" stroke-width="6"/><line x1="565.4399999999999" y1="382.72" x2="565.4399999999999" y2="500.48" stroke="#ffd98a" stroke-width="6"/><line x1="684" y1="382.72" x2="684" y2="500.48" stroke="#ffd98a" stroke-width="6"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#faf6f5" stroke="#121324" stroke-width="4"/>
+    <text x="46" y="52" fill="#d45f6f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">RINA</text>
+    <text x="46" y="86" fill="#121324" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">We found it right when we needed to.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#121324" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#121324" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Twilight Archway · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#121324" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Heather Observatory · 01 / Wing Shadow · Page 3</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#231e33"/>
+    <circle cx="630" cy="542" r="1.4" fill="#d4bfff" opacity="0.28"/><circle cx="709" cy="55" r="2.4" fill="#d4bfff" opacity="0.44"/><circle cx="788" cy="108" r="3.4" fill="#d4bfff" opacity="0.60"/><circle cx="867" cy="161" r="1.4" fill="#d4bfff" opacity="0.76"/><circle cx="86" cy="214" r="2.4" fill="#d4bfff" opacity="0.28"/><circle cx="165" cy="267" r="3.4" fill="#d4bfff" opacity="0.44"/><circle cx="244" cy="320" r="1.4" fill="#d4bfff" opacity="0.60"/><circle cx="323" cy="373" r="2.4" fill="#d4bfff" opacity="0.76"/><circle cx="402" cy="426" r="3.4" fill="#d4bfff" opacity="0.28"/><circle cx="481" cy="479" r="1.4" fill="#d4bfff" opacity="0.44"/><circle cx="560" cy="532" r="2.4" fill="#d4bfff" opacity="0.60"/><circle cx="639" cy="45" r="3.4" fill="#d4bfff" opacity="0.76"/><circle cx="718" cy="98" r="1.4" fill="#d4bfff" opacity="0.28"/><circle cx="797" cy="151" r="2.4" fill="#d4bfff" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 419.2V323.2L476.32 251.2L571.3199999999999 323.2V419.2Z" fill="#7fc9a8" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="339.2" width="68" height="46" rx="6" fill="#d4bfff" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 419.2V385.2h40v34" fill="#191a28"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">A gentle hum drifted down from the loft—</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">steady, familiar, and impossible to ignore.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#433a61"/>
+    <circle cx="673" cy="111" r="1.4" fill="#d4bfff" opacity="0.28"/><circle cx="752" cy="164" r="2.4" fill="#d4bfff" opacity="0.44"/><circle cx="831" cy="217" r="3.4" fill="#d4bfff" opacity="0.60"/><circle cx="50" cy="270" r="1.4" fill="#d4bfff" opacity="0.76"/><circle cx="129" cy="323" r="2.4" fill="#d4bfff" opacity="0.28"/><circle cx="208" cy="376" r="3.4" fill="#d4bfff" opacity="0.44"/><circle cx="287" cy="429" r="1.4" fill="#d4bfff" opacity="0.60"/><circle cx="366" cy="482" r="2.4" fill="#d4bfff" opacity="0.76"/><circle cx="445" cy="67" r="3.4" fill="#d4bfff" opacity="0.28"/><circle cx="524" cy="120" r="1.4" fill="#d4bfff" opacity="0.44"/><circle cx="603" cy="173" r="2.4" fill="#d4bfff" opacity="0.60"/><circle cx="682" cy="226" r="3.4" fill="#d4bfff" opacity="0.76"/><circle cx="761" cy="279" r="1.4" fill="#d4bfff" opacity="0.28"/><circle cx="840" cy="332" r="2.4" fill="#d4bfff" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="314.48" r="60" fill="#7fc9a8" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 280.48L448.32 226.48000000000002L472.32 262.48M522.3199999999999 280.48L504.32 226.48000000000002L480.32 262.48" fill="#7fc9a8" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="306.48" r="6" fill="#191a28"/><circle cx="494.32" cy="306.48" r="6" fill="#191a28"/>
+        <path d="M464.32 330.48Q476.32 342.48 488.32 330.48" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">They traced the inked line across the map</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">until it met the curve of the harbor.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">3</text>
+      </svg>

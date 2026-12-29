@@ -1,8 +1,7 @@
 // Kitsune Browser, v106: paged sites. Next / previous page buttons and keys, loading the next pages onto the one you're on,
 // endless scroll for sites that only have "Next", and a hint when a page is in another language.
 import { $, esc, toast, modal, plural } from "./util.js";
-import { fixDoc } from "./webcompat.js";
-import { fixDoc2 } from "./webcompat2.js";
+import { fixDoc, fixDoc2 } from "./webcompat.js";
 
 const NEXT_TXT = /^\s*(next( page)?|older( posts?| entries| comments?)?|more( results| posts)?|continue( reading)?|forward|[›»→>]+|next\s*[›»→>]+)\s*$/i;
 const PREV_TXT = /^\s*(prev(ious)?( page)?|newer( posts?| entries)?|back|[‹«←<]+|[‹«←<]+\s*prev(ious)?)\s*$/i;

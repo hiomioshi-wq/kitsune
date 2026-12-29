@@ -5,27 +5,32 @@ import { kvGet, kvSet, settings, saveSettings } from "../store.js";
 import { setCrumbs } from "../main.js";
 import { isKids } from "../profiles.js";
 import { ORIGINALS, SERIES, itemOut } from "../originals.js";
-import { parseStory, parseComic } from "../vnparse.js";
-import { buildChoices, allEndings, endingFor } from "../vnchoices.js";
-import { applyBranches, flagsOf, availableOptions, rememberChoice, mergeChoiceJournals } from "../vnbranch.js";
+import { parseStory, parseComic } from "../vn-engine.js";
+import { buildChoices, allEndings, endingFor } from "../vn-engine.js";
+import { applyBranches, flagsOf, availableOptions, rememberChoice, mergeChoiceJournals } from "../vn-engine.js";
 
 let specs = null;
 const branchSpecs = async () => { if (!specs) { try { const r = await fetch("/originals/vn-branches.json?v=6"); specs = r.ok ? await r.json() : {}; } catch { return {}; } } return specs; };
-import { sceneBackdrop, portraitSvg as basicPortrait, nameColor } from "../vnart.js";
-import { characterSvg, outfitFor, poseFor, OUTFITS, MOODS } from "../vnchar.js";
+import { sceneBackdrop, portraitSvg as basicPortrait, nameColor } from "../vn-engine.js";
+import { characterSvg, outfitFor, poseFor, OUTFITS, MOODS } from "../vn-engine.js";
 
 let castDB = null;
 export const loadCast = async () => { if (!castDB) { try { const r = await fetch("/originals/vn-cast.json?v=11"); castDB = r.ok ? await r.json() : {}; } catch { return {}; } } return castDB; };
 export const castKey = (n) => String(n).replace(/^(?:Mrs?\.|Ms\.|Dr\.|Professor|Master|Captain|Old|Lady|Lord|Queen|King|Princess|Prince)\s/, "").trim();
 const brandSlug = (id, label) => ({ "the-rain-appeal": "rain-appeal", "the-vow-auditor": "vow-auditor", "the-night-bridge": "night-bridge", blackwood: "blackwood-university" }[id] || String(label || id || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
 const brandUrl = (id, label) => `/originals/series-logos/${brandSlug(id, label)}.png`;
+const brandFallbackCache = new Map();
 const brandFallback = (label) => {
-  const title = String(label || "Kitsune Originals").trim().slice(0, 54);
+  const key = String(label || "Kitsune Originals").trim().slice(0, 54);
+  if (brandFallbackCache.has(key)) return brandFallbackCache.get(key);
+  const title = key;
   const xml = title.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
   const hue = [...title].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % 360;
   const initials = title.split(/\s+/).filter((word) => !/^(the|a|an)$/i.test(word)).slice(0, 2).map((word) => word[0]).join("").toUpperCase() || "K";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${hue} 52% 28%)"/><stop offset="1" stop-color="hsl(${(hue + 48) % 360} 62% 12%)"/></linearGradient></defs><rect width="512" height="512" rx="42" fill="url(#g)"/><circle cx="256" cy="184" r="126" fill="none" stroke="#f3d79a" stroke-opacity=".78" stroke-width="3"/><path d="M256 70 280 160 370 184 280 208 256 298 232 208 142 184 232 160Z" fill="#f3d79a" fill-opacity=".2" stroke="#f3d79a" stroke-width="3"/><text x="256" y="212" text-anchor="middle" fill="#fff7e8" font-family="Georgia,serif" font-size="86">${initials}</text><path d="M52 330h408" stroke="#f3d79a" stroke-opacity=".7"/><text x="256" y="374" text-anchor="middle" fill="#fff7e8" font-family="Georgia,serif" font-size="23" letter-spacing="1">${xml}</text><text x="256" y="420" text-anchor="middle" fill="#f3d79a" font-family="sans-serif" font-size="13" letter-spacing="5">KITSUNE ORIGINALS</text></svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  brandFallbackCache.set(key, url);
+  return url;
 };
 const brandFallbackHandler = (label) => `this.onerror=null;this.src='${esc(brandFallback(label))}'`;
 
@@ -285,10 +290,10 @@ export async function render(view, _n, params = []) {
     return `<article class="vnl-card-wrap"><a class="vnl-c" href="#vn/${encodeURIComponent(item.id)}">
       <div class="vnl-cover">
         ${item.cover ? `<img src="${esc(item.cover)}" alt="" loading="lazy" decoding="async">` : ""}
-        ${item.seriesLogo && !resume ? `<img class="vnl-cover-brand" src="${esc(item.seriesLogo)}" alt="" aria-hidden="true" loading="lazy" onerror="${brandFallbackHandler(item.seriesName || item.group)}">` : ""}
+        ${item.seriesLogo && !resume ? `<img class="vnl-cover-brand" src="${esc(item.seriesLogo)}" alt="" aria-hidden="true" loading="lazy" data-brand-fallback="${esc(item.seriesName || item.group)}">` : ""}
         ${branched[item.id] && !resume ? '<span class="vnl-branch">Branching plot</span>' : ""}
       </div>
-      <div class="vnl-info"><b>${esc(item.title)}</b>${item.seriesLogo ? `<img class="vnl-series-mark" src="${esc(item.seriesLogo)}" alt="${esc(item.seriesName || item.group)} logo" loading="lazy" onerror="${brandFallbackHandler(item.seriesName || item.group)}">` : ""}<small class="muted">${esc(details.join(" · "))}</small></div>
+      <div class="vnl-info"><b>${esc(item.title)}</b>${item.seriesLogo ? `<img class="vnl-series-mark" src="${esc(item.seriesLogo)}" alt="${esc(item.seriesName || item.group)} logo" loading="lazy" data-brand-fallback="${esc(item.seriesName || item.group)}">` : ""}<small class="muted">${esc(details.join(" · "))}</small></div>
       ${save ? `<span class="vnl-b" role="img" aria-label="${progress}% explored"><i style="width:${progress}%"></i></span>` : ""}
     </a><button class="vnl-fav" type="button" data-favorite="${esc(item.id)}" aria-pressed="${favorites.has(item.id)}" aria-label="${favorites.has(item.id) ? "Remove from" : "Add to"} favorites: ${esc(item.title)}">${favorites.has(item.id) ? "♥" : "♡"}</button></article>`;
   };
@@ -301,8 +306,11 @@ export async function render(view, _n, params = []) {
   const list = $("#vnl-l", view);
   const seriesPanel = $("#vnl-series-panel", view);
   const resultCount = $("#vnl-results", view);
+  const VN_PAGE = 60;
+  let shown = VN_PAGE;
   let matchesNow = [];
-  const draw = () => {
+  const draw = (resetPage = true) => {
+    if (resetPage !== false) shown = VN_PAGE;
     const query = search.value.toLowerCase().trim();
     const matches = cat.filter((item) => (group === "All" || item.group === group) &&
       (!branchOnly || !!branched[item.id]) &&
@@ -327,8 +335,32 @@ export async function render(view, _n, params = []) {
       seriesPanel.innerHTML = `${logo ? `<img src="${esc(logo)}" alt="${esc(group)} logo" loading="lazy" onerror="${brandFallbackHandler(group)}">` : ""}<div><h3>${esc(group)}</h3><p>${esc(description)}</p><p class="vnl-series-count">${matches.length} ${matches.length === 1 ? "story" : "stories"}${filtered ? " matching your filters" : " in this series"}</p></div>`;
       seriesPanel.hidden = false;
     }
-    list.innerHTML = matches.map((item) => card(item)).join("") || '<p class="muted vnl-empty">No matching stories.</p>';
+    const visible = matches.slice(0, shown);
+    const rem = matches.length - visible.length;
+    list.innerHTML = visible.map((item) => card(item)).join("") || '<p class="muted vnl-empty">No matching stories.</p>';
+    let moreBtn = $("#vnl-more", view);
+    if (rem > 0) {
+      if (!moreBtn) {
+        moreBtn = document.createElement("button");
+        moreBtn.id = "vnl-more";
+        moreBtn.type = "button";
+        moreBtn.className = "btn";
+        moreBtn.style.cssText = "display:block;margin:18px auto 0";
+        list.after(moreBtn);
+      }
+      moreBtn.textContent = `Show ${Math.min(rem, VN_PAGE)} more (${rem} remaining)`;
+      moreBtn.hidden = false;
+      moreBtn.onclick = () => { shown += VN_PAGE; draw(false); };
+    } else if (moreBtn) {
+      moreBtn.hidden = true;
+    }
   };
+  list.addEventListener("error", (event) => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.brandFallback || img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = "1";
+    img.src = brandFallback(img.dataset.brandFallback);
+  }, true);
   search.oninput = draw;
   $("#vnl-g", view).onchange = (event) => { group = event.target.value; draw(); };
   $("#vnl-progress", view).onchange = (event) => { progressFilter = event.target.value; draw(); };

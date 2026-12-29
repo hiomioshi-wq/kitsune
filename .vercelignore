@@ -6,3 +6,6 @@ generated_images
 kitsune
 *.cbz
 *.zip
+
+public/models/*.tmp
+tools

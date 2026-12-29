@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Reed Canal · 03 / Shallow Bend · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#162b28"/>
+    <circle cx="108" cy="104" r="1.4" fill="#a8ffe0" opacity="0.28"/><circle cx="181" cy="157" r="2.4" fill="#a8ffe0" opacity="0.44"/><circle cx="254" cy="210" r="3.4" fill="#a8ffe0" opacity="0.60"/><circle cx="327" cy="263" r="1.4" fill="#a8ffe0" opacity="0.76"/><circle cx="400" cy="316" r="2.4" fill="#a8ffe0" opacity="0.28"/><circle cx="473" cy="369" r="3.4" fill="#a8ffe0" opacity="0.44"/><circle cx="546" cy="422" r="1.4" fill="#a8ffe0" opacity="0.60"/><circle cx="619" cy="475" r="2.4" fill="#a8ffe0" opacity="0.76"/><circle cx="692" cy="528" r="3.4" fill="#a8ffe0" opacity="0.28"/><circle cx="765" cy="41" r="1.4" fill="#a8ffe0" opacity="0.44"/><circle cx="838" cy="94" r="2.4" fill="#a8ffe0" opacity="0.60"/><circle cx="51" cy="147" r="3.4" fill="#a8ffe0" opacity="0.76"/><circle cx="124" cy="200" r="1.4" fill="#a8ffe0" opacity="0.28"/><circle cx="197" cy="253" r="2.4" fill="#a8ffe0" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 419.2V323.2L476.32 251.2L571.3199999999999 323.2V419.2Z" fill="#e69e6c" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="339.2" width="68" height="46" rx="6" fill="#a8ffe0" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 419.2V385.2h40v34" fill="#191a28"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Evening settled gently over the town,</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">turning every window into a golden square.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#2a524c"/>
+    <circle cx="155" cy="207" r="1.4" fill="#a8ffe0" opacity="0.28"/><circle cx="228" cy="260" r="2.4" fill="#a8ffe0" opacity="0.44"/><circle cx="301" cy="313" r="3.4" fill="#a8ffe0" opacity="0.60"/><circle cx="374" cy="366" r="1.4" fill="#a8ffe0" opacity="0.76"/><circle cx="447" cy="419" r="2.4" fill="#a8ffe0" opacity="0.28"/><circle cx="520" cy="472" r="3.4" fill="#a8ffe0" opacity="0.44"/><circle cx="593" cy="57" r="1.4" fill="#a8ffe0" opacity="0.60"/><circle cx="666" cy="110" r="2.4" fill="#a8ffe0" opacity="0.76"/><circle cx="739" cy="163" r="3.4" fill="#a8ffe0" opacity="0.28"/><circle cx="812" cy="216" r="1.4" fill="#a8ffe0" opacity="0.44"/><circle cx="885" cy="269" r="2.4" fill="#a8ffe0" opacity="0.60"/><circle cx="98" cy="322" r="3.4" fill="#a8ffe0" opacity="0.76"/><circle cx="171" cy="375" r="1.4" fill="#a8ffe0" opacity="0.28"/><circle cx="244" cy="428" r="2.4" fill="#a8ffe0" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="314.48" r="60" fill="#e69e6c" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 280.48L448.32 226.48000000000002L472.32 262.48M522.3199999999999 280.48L504.32 226.48000000000002L480.32 262.48" fill="#e69e6c" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="306.48" r="6" fill="#191a28"/><circle cx="494.32" cy="306.48" r="6" fill="#191a28"/>
+        <path d="M464.32 330.48Q476.32 342.48 488.32 330.48" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Inside the satchel waited a sealed letter</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">stamped with a tiny crescent moon.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

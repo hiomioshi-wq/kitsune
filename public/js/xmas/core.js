@@ -8,8 +8,8 @@ let fullData = null, fullChase = null, fullPromise = null;
 function loadFullData() {
   return (fullPromise ||= Promise.all([
     import("./data.js"),
-    import("./reptiledata.js"),
-    import("./birddata.js"),
+    import("./reptiles.js"),
+    import("./birds.js"),
     import("./houses/index.js"),
   ]).then(([d, r, b, h]) => {
     fullData = d;
@@ -34,7 +34,7 @@ export const onXmas = (f) => (subs.add(f), () => subs.delete(f));
 const emit = () => subs.forEach((f) => { try { f(S); } catch {} });
 export const xs = () => S;
 export function save() { if (!S) return; kvSet("xmas", S); ls.set("xmasOwned", S.owned); emit(); }
-const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+import { hashStr as hash } from "../util.js";
 
 export function loadXmas() {
   if (S) { roll(); return Promise.resolve(S); }
@@ -142,20 +142,36 @@ export function saveWreath(cfg) { S.wreaths ||= []; S.wreaths.unshift({ ...cfg, 
 export const sculptReady = () => S.sculptDay !== today();
 export function saveSculpture(cfg) { S.sculpts ||= []; S.sculpts.unshift({ ...cfg, at: Date.now() }); if (S.sculpts.length > 18) S.sculpts.length = 18; const first = sculptReady(); if (first) { S.sculptDay = today(); grant(15); } else save(); return first; }
 export const tastingReady = () => S.tastingDay !== today();
-export function saveTasting(cfg) { S.tastings ||= []; S.tastings.unshift({ ...cfg, at: Date.now() }); if (S.tastings.length > 18) S.tastings.length = 18; const first = tastingReady(); if (first) { S.tastingDay = today(); grant(15); warmEggs(5); } else save(); return first; }
+export function saveTasting(cfg) { S.tastings ||= []; S.tastings.unshift({ ...cfg, at: Date.now() }); if (S.tastings.length > 18) S.tastings.length = 18; const first = tastingReady(); if (first) { S.tastingDay = today(); grant(15); warmEgg(5); } else save(); return first; }
 export const gingerReady = () => S.gingerDay !== today();
 export function saveGingerbread(cfg) { S.gingerbreads ||= []; S.gingerbreads.unshift({ ...cfg, at: Date.now() }); if (S.gingerbreads.length > 18) S.gingerbreads.length = 18; const first = gingerReady(); if (first) { S.gingerDay = today(); grant(15); } else save(); return first; }
 export const wheelReady = () => S.wheelDay !== today();
 export function spinWinterWheel() {
   if (!wheelReady()) return null;
   S.wheelDay = today();
-  const PRIZES = [["+25 Snowbells", () => grant(25)], ["+45 Snowbells", () => grant(45)], ["+75 Snowbells", () => grant(75)], ["+120 Snowbells", () => grant(120)], ["+15 Snowbells & +6 Egg Warmth", () => { grant(15); warmEggs(6); }], ["+2 Sugar Cookies & +20 Snowbells", () => { S.treats.cookie = (S.treats.cookie || 0) + 2; grant(20); }]];
+  const PRIZES = [["+25 Snowbells", () => grant(25)], ["+45 Snowbells", () => grant(45)], ["+75 Snowbells", () => grant(75)], ["+120 Snowbells", () => grant(120)], ["+15 Snowbells & +6 Egg Warmth", () => { grant(15); warmEgg(6); }], ["+2 Sugar Cookies & +20 Snowbells", () => { S.treats.cookie = (S.treats.cookie || 0) + 2; grant(20); }]];
   const pick = PRIZES[Math.floor(Math.random() * PRIZES.length)];
   pick[1]();
   S.wheelSpins = (S.wheelSpins || 0) + 1;
   save();
   return pick[0];
 }
+export const candleReady = () => S.candleDay !== today();
+export function saveCandle(cfg) { S.candles ||= []; S.candles.unshift({ ...cfg, at: Date.now() }); if (S.candles.length > 18) S.candles.length = 18; const first = candleReady(); if (first) { S.candleDay = today(); grant(15); } else save(); return first; }
+export const wishTreeReady = () => S.wishTreeDay !== today();
+export function hangWish(cfg) { S.wishRibbons ||= []; S.wishRibbons.unshift({ ...cfg, at: Date.now() }); if (S.wishRibbons.length > 24) S.wishRibbons.length = 24; const first = wishTreeReady(); if (first) { S.wishTreeDay = today(); grant(12); warmEgg(4); } else save(); return first; }
+export const clockReady = () => S.clockDay !== today();
+export function saveClockwork(cfg) { S.clockworks ||= []; S.clockworks.unshift({ ...cfg, at: Date.now() }); if (S.clockworks.length > 18) S.clockworks.length = 18; const first = clockReady(); if (first) { S.clockDay = today(); grant(15); } else save(); return first; }
+export const stargazeReady = () => S.stargazeDay !== today();
+export function logStargaze(cfg) { S.stargazes ||= []; S.stargazes.unshift({ ...cfg, at: Date.now() }); if (S.stargazes.length > 18) S.stargazes.length = 18; const first = stargazeReady(); if (first) { S.stargazeDay = today(); grant(15); } else save(); return first; }
+export const conservatoryReady = () => S.conservatoryDay !== today();
+export function saveConservatory(cfg) { S.conservatories ||= []; S.conservatories.unshift({ ...cfg, at: Date.now() }); if (S.conservatories.length > 18) S.conservatories.length = 18; const first = conservatoryReady(); if (first) { S.conservatoryDay = today(); grant(15); } else save(); return first; }
+export const feastReady = () => S.feastDay !== today();
+export function hostFeast(cfg) { S.feasts ||= []; S.feasts.unshift({ ...cfg, at: Date.now() }); if (S.feasts.length > 18) S.feasts.length = 18; const first = feastReady(); if (first) { S.feastDay = today(); grant(15); warmEgg(5); } else save(); return first; }
+export const harborReady = () => S.harborDay !== today();
+export function saveHarborLantern(cfg) { S.harborLanterns ||= []; S.harborLanterns.unshift({ ...cfg, at: Date.now() }); if (S.harborLanterns.length > 18) S.harborLanterns.length = 18; const first = harborReady(); if (first) { S.harborDay = today(); grant(15); } else save(); return first; }
+export const mailroomReady = () => S.mailroomDay !== today();
+export function sendParcel(cfg) { S.parcels ||= []; S.parcels.unshift({ ...cfg, at: Date.now() }); if (S.parcels.length > 18) S.parcels.length = 18; const first = mailroomReady(); if (first) { S.mailroomDay = today(); grant(15); } else save(); return first; }
 
 export { EGG_ULTRA_CHASE_ID, EGG_ULTRA_CHASE_ODDS };
 const eggFor = (rar, includeUltra = true) => {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#f7f3ea"/>
+  <svg x="42" y="38" width="916" height="650" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#141c30"/><path d="M0 300 Q220 120 460 260 T916 180 V380 Q680 280 460 360 T0 420Z" fill="#00f5d4" opacity=".45"/><path d="M0 380 Q260 210 500 330 T916 250 V600 H0Z" fill="#9b5de5" opacity=".75"/><circle cx="710" cy="120" r="46" fill="#fff4da" opacity=".9"/>
+    <rect x="24" y="24" width="868" height="92" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="66" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Lanterns flicker on as the sky turns violet.</text>
+    <text x="48" y="100" fill="#4d4d68" font-size="22" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Driftwood Arcade · Ch. 2</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="708" width="916" height="718" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#141c30"/><path d="M0 300 Q220 120 460 260 T916 180 V380 Q680 280 460 360 T0 420Z" fill="#9b5de5" opacity=".45"/><path d="M0 380 Q260 210 500 330 T916 250 V600 H0Z" fill="#00f5d4" opacity=".75"/><circle cx="710" cy="120" r="46" fill="#fff4da" opacity=".9"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">End of Chapter 2 · Driftwood Arcade</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">End of chapter · CC BY 4.0</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">5</text>
+</svg>

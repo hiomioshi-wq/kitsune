@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Salt &amp; Compass · Ch. 1 · Page 5</title>
+    <rect width="1000" height="1500" fill="#f7f3eb"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-191116"><rect width="912" height="730" rx="6"/></clipPath>
+        <linearGradient id="cp-191116-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#18334a"/>
+          <stop offset="1" stop-color="#316885"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-191116)">
+        <rect width="912" height="730" fill="url(#cp-191116-g)"/>
+        <circle cx="276.8" cy="104.1" r="1.8" fill="#f7f3eb" opacity="0.30"/><circle cx="683.4" cy="62.6" r="1.5" fill="#f7f3eb" opacity="0.32"/><circle cx="99.6" cy="430.9" r="0.7" fill="#f7f3eb" opacity="0.42"/><circle cx="388.6" cy="219.2" r="2.6" fill="#f7f3eb" opacity="0.67"/><circle cx="846.5" cy="158.7" r="1.9" fill="#f7f3eb" opacity="0.60"/><circle cx="278.1" cy="65.4" r="1.9" fill="#f7f3eb" opacity="0.29"/><circle cx="542.9" cy="205.5" r="2.7" fill="#f7f3eb" opacity="0.77"/><circle cx="296.5" cy="176.4" r="2.4" fill="#f7f3eb" opacity="0.46"/><circle cx="718.1" cy="321.2" r="1.7" fill="#f7f3eb" opacity="0.65"/><circle cx="551.2" cy="376.7" r="1.8" fill="#f7f3eb" opacity="0.45"/><circle cx="877.7" cy="137.2" r="1.0" fill="#f7f3eb" opacity="0.26"/><circle cx="146.2" cy="389.7" r="0.9" fill="#f7f3eb" opacity="0.45"/><circle cx="330.0" cy="127.9" r="2.0" fill="#f7f3eb" opacity="0.63"/><circle cx="632.0" cy="398.4" r="2.3" fill="#f7f3eb" opacity="0.30"/><circle cx="68.1" cy="110.0" r="1.2" fill="#f7f3eb" opacity="0.32"/><circle cx="393.0" cy="93.3" r="1.6" fill="#f7f3eb" opacity="0.61"/><circle cx="150.1" cy="25.8" r="2.1" fill="#f7f3eb" opacity="0.30"/><circle cx="35.7" cy="4.9" r="1.3" fill="#f7f3eb" opacity="0.70"/><circle cx="783.8" cy="162.5" r="2.0" fill="#f7f3eb" opacity="0.76"/><circle cx="538.1" cy="373.4" r="2.4" fill="#f7f3eb" opacity="0.67"/><circle cx="732.5" cy="334.3" r="1.9" fill="#f7f3eb" opacity="0.33"/><circle cx="543.9" cy="404.4" r="1.0" fill="#f7f3eb" opacity="0.75"/><circle cx="337.7" cy="398.4" r="2.6" fill="#f7f3eb" opacity="0.40"/><circle cx="97.9" cy="283.3" r="2.5" fill="#f7f3eb" opacity="0.38"/><circle cx="38.9" cy="207.5" r="2.0" fill="#f7f3eb" opacity="0.79"/><circle cx="790.1" cy="252.8" r="0.6" fill="#f7f3eb" opacity="0.73"/><circle cx="774.4" cy="423.3" r="1.9" fill="#f7f3eb" opacity="0.60"/><circle cx="485.0" cy="76.3" r="2.4" fill="#f7f3eb" opacity="0.75"/><circle cx="791.2" cy="392.2" r="1.4" fill="#f7f3eb" opacity="0.80"/><circle cx="876.1" cy="310.4" r="1.7" fill="#f7f3eb" opacity="0.62"/><circle cx="719.6" cy="204.7" r="1.9" fill="#f7f3eb" opacity="0.46"/><circle cx="505.0" cy="167.1" r="2.0" fill="#f7f3eb" opacity="0.35"/><circle cx="496.9" cy="291.7" r="2.7" fill="#f7f3eb" opacity="0.30"/><circle cx="605.7" cy="31.2" r="1.0" fill="#f7f3eb" opacity="0.25"/><circle cx="908.6" cy="457.8" r="2.3" fill="#f7f3eb" opacity="0.30"/><circle cx="61.8" cy="94.2" r="2.6" fill="#f7f3eb" opacity="0.46"/>
+        
+        <circle cx="456" cy="306.59999999999997" r="95" fill="#ffe08c" opacity=".4"/>
+        <circle cx="456" cy="306.59999999999997" r="58" fill="#f7f3eb" opacity=".85"/>
+        <rect x="0" y="408.8" width="912" height="321.2" fill="#316885" opacity=".75"/>
+        <line x1="182.4" y1="452.6" x2="729.6" y2="452.6" stroke="#f7f3eb" stroke-width="3" opacity="0.5"/><line x1="255.36" y1="489.1" x2="656.6400000000001" y2="489.1" stroke="#f7f3eb" stroke-width="3" opacity="0.4"/><line x1="328.32" y1="525.6" x2="583.6800000000001" y2="525.6" stroke="#f7f3eb" stroke-width="3" opacity="0.3"/><line x1="401.28000000000003" y1="562.1" x2="510.72" y2="562.1" stroke="#f7f3eb" stroke-width="3" opacity="0.19999999999999996"/>
+        <g transform="translate(346 408.8)">
+          <path d="M -80 0 Q 0 38 80 0 L 60 -20 L -60 -20 Z" fill="#12212e"/>
+          <line x1="0" y1="-20" x2="0" y2="-160" stroke="#12212e" stroke-width="6"/>
+          <path d="M 4 -154 L 78 -42 L 4 -34 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+        </g>
+        <g transform="translate(729.6 408.8)">
+          <path d="M -28 0 L -18 -170 L 18 -170 L 28 0 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+          <rect x="-24" y="-60" width="48" height="28" fill="#e06d53"/>
+          <rect x="-20" y="-130" width="40" height="24" fill="#e06d53"/>
+          <rect x="-20" y="-196" width="40" height="26" fill="#ffe08c" stroke="#12212e" stroke-width="4"/>
+          <path d="M -20 -183 L -220 -230 L -220 -140 Z" fill="#ffe08c" opacity=".18"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="565" width="864" height="92" rx="12" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+      <text x="46" y="595" fill="#e06d53" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">STRANGER</text>
+      <text x="46" y="629" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Keep this. You'll know who needs it before sunrise.</text>
+    </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#12212e" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 798)">
+      <defs>
+        <clipPath id="cp-191117"><rect width="912" height="626" rx="6"/></clipPath>
+        <linearGradient id="cp-191117-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#18334a"/>
+          <stop offset="1" stop-color="#316885"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-191117)">
+        <rect width="912" height="626" fill="url(#cp-191117-g)"/>
+        <circle cx="277.2" cy="126.2" r="1.1" fill="#f7f3eb" opacity="0.32"/><circle cx="379.3" cy="357.9" r="2.5" fill="#f7f3eb" opacity="0.28"/><circle cx="563.6" cy="392.9" r="1.7" fill="#f7f3eb" opacity="0.79"/><circle cx="367.5" cy="168.3" r="0.9" fill="#f7f3eb" opacity="0.38"/><circle cx="74.2" cy="142.3" r="2.6" fill="#f7f3eb" opacity="0.53"/><circle cx="908.4" cy="285.1" r="1.2" fill="#f7f3eb" opacity="0.32"/><circle cx="650.0" cy="356.0" r="1.8" fill="#f7f3eb" opacity="0.65"/><circle cx="123.0" cy="402.5" r="1.5" fill="#f7f3eb" opacity="0.54"/><circle cx="684.6" cy="115.2" r="2.6" fill="#f7f3eb" opacity="0.61"/><circle cx="420.4" cy="250.6" r="1.6" fill="#f7f3eb" opacity="0.53"/><circle cx="633.8" cy="72.7" r="2.2" fill="#f7f3eb" opacity="0.56"/><circle cx="697.0" cy="333.9" r="1.7" fill="#f7f3eb" opacity="0.31"/><circle cx="601.6" cy="253.8" r="2.4" fill="#f7f3eb" opacity="0.55"/><circle cx="678.0" cy="252.8" r="1.9" fill="#f7f3eb" opacity="0.53"/><circle cx="36.3" cy="324.1" r="1.9" fill="#f7f3eb" opacity="0.68"/><circle cx="71.1" cy="307.4" r="1.6" fill="#f7f3eb" opacity="0.69"/><circle cx="446.1" cy="289.9" r="1.5" fill="#f7f3eb" opacity="0.42"/><circle cx="741.1" cy="277.2" r="0.6" fill="#f7f3eb" opacity="0.43"/><circle cx="193.1" cy="3.2" r="2.6" fill="#f7f3eb" opacity="0.52"/><circle cx="50.4" cy="261.3" r="2.4" fill="#f7f3eb" opacity="0.57"/><circle cx="515.5" cy="318.8" r="2.1" fill="#f7f3eb" opacity="0.67"/><circle cx="899.4" cy="322.9" r="2.7" fill="#f7f3eb" opacity="0.60"/><circle cx="891.0" cy="209.7" r="1.6" fill="#f7f3eb" opacity="0.42"/><circle cx="164.6" cy="159.7" r="1.6" fill="#f7f3eb" opacity="0.35"/><circle cx="157.2" cy="9.8" r="1.6" fill="#f7f3eb" opacity="0.78"/><circle cx="221.6" cy="20.4" r="1.5" fill="#f7f3eb" opacity="0.31"/><circle cx="652.9" cy="206.5" r="2.6" fill="#f7f3eb" opacity="0.73"/><circle cx="688.7" cy="18.2" r="1.4" fill="#f7f3eb" opacity="0.59"/><circle cx="788.9" cy="259.6" r="1.2" fill="#f7f3eb" opacity="0.65"/><circle cx="488.3" cy="284.9" r="2.6" fill="#f7f3eb" opacity="0.78"/><circle cx="671.0" cy="292.9" r="1.5" fill="#f7f3eb" opacity="0.48"/><circle cx="192.3" cy="335.6" r="1.8" fill="#f7f3eb" opacity="0.64"/><circle cx="712.5" cy="369.9" r="1.1" fill="#f7f3eb" opacity="0.43"/><circle cx="93.2" cy="86.6" r="1.1" fill="#f7f3eb" opacity="0.57"/><circle cx="531.7" cy="202.8" r="1.9" fill="#f7f3eb" opacity="0.40"/><circle cx="384.2" cy="85.4" r="2.2" fill="#f7f3eb" opacity="0.68"/>
+        
+        <circle cx="456" cy="262.92" r="95" fill="#ffe08c" opacity=".4"/>
+        <circle cx="456" cy="262.92" r="58" fill="#f7f3eb" opacity=".85"/>
+        <rect x="0" y="350.56000000000006" width="912" height="275.44" fill="#316885" opacity=".75"/>
+        <line x1="182.4" y1="388.12" x2="729.6" y2="388.12" stroke="#f7f3eb" stroke-width="3" opacity="0.5"/><line x1="255.36" y1="419.42" x2="656.6400000000001" y2="419.42" stroke="#f7f3eb" stroke-width="3" opacity="0.4"/><line x1="328.32" y1="450.71999999999997" x2="583.6800000000001" y2="450.71999999999997" stroke="#f7f3eb" stroke-width="3" opacity="0.3"/><line x1="401.28000000000003" y1="482.02000000000004" x2="510.72" y2="482.02000000000004" stroke="#f7f3eb" stroke-width="3" opacity="0.19999999999999996"/>
+        <g transform="translate(346 350.56000000000006)">
+          <path d="M -80 0 Q 0 38 80 0 L 60 -20 L -60 -20 Z" fill="#12212e"/>
+          <line x1="0" y1="-20" x2="0" y2="-160" stroke="#12212e" stroke-width="6"/>
+          <path d="M 4 -154 L 78 -42 L 4 -34 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+        </g>
+        <g transform="translate(729.6 350.56000000000006)">
+          <path d="M -28 0 L -18 -170 L 18 -170 L 28 0 Z" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+          <rect x="-24" y="-60" width="48" height="28" fill="#e06d53"/>
+          <rect x="-20" y="-130" width="40" height="24" fill="#e06d53"/>
+          <rect x="-20" y="-196" width="40" height="26" fill="#ffe08c" stroke="#12212e" stroke-width="4"/>
+          <path d="M -20 -183 L -220 -230 L -220 -140 Z" fill="#ffe08c" opacity=".18"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7f3eb" stroke="#12212e" stroke-width="4"/>
+      <text x="46" y="52" fill="#e06d53" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KAI</text>
+      <text x="46" y="86" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">I'll make sure it gets there safely.</text>
+    </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#12212e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Salt &amp; Compass · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#12212e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

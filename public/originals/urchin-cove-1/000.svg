@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152536"/><stop offset="1" stop-color="#284766"/></linearGradient></defs>
+      <rect width="1000" height="1500" fill="url(#g)"/>
+      <circle cx="500" cy="860" r="300" fill="#9ceeff" opacity="0.16"/>
+      <circle cx="520" cy="749" r="60" fill="#f29970" stroke="#191a28" stroke-width="5"/>
+        <path d="M474 715L492 661L516 697M566 715L548 661L524 697" fill="#f29970" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="502" cy="741" r="6" fill="#191a28"/><circle cx="538" cy="741" r="6" fill="#191a28"/>
+        <path d="M508 765Q520 777 532 765" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="52" y="56" width="896" height="284" rx="16" fill="#161726" stroke="#9ceeff" stroke-width="4"/>
+      <text x="96" y="128" fill="#9ceeff" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold" letter-spacing="5">KITSUNE ORIGINALS</text>
+      <text x="96" y="222" fill="#fff7ea" font-size="64" font-family="Trebuchet MS, sans-serif" font-weight="bold">Urchin Cove</text>
+      <text x="96" y="290" fill="#9ceeff" font-size="34" font-family="Trebuchet MS, sans-serif" font-weight="bold">01 / Rock Pool</text>
+      <text x="500" y="1430" text-anchor="middle" fill="#fff7ea" font-size="26" font-family="Trebuchet MS, sans-serif" opacity="0.8">CC BY 4.0 · Kitsune Originals</text>
+    </svg>

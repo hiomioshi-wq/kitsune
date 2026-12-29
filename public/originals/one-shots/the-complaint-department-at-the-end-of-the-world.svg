@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="g-the-complaint-department-at-the-end-of-the-world" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a080c"/>
+      <stop offset="0.55" stop-color="#3b131b"/>
+      <stop offset="1" stop-color="#0d0406"/>
+    </linearGradient>
+    <radialGradient id="r-the-complaint-department-at-the-end-of-the-world" cx="0.5" cy="0.6" r="0.46">
+      <stop offset="0" stop-color="#ff5c5c" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ff5c5c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g-the-complaint-department-at-the-end-of-the-world)"/>
+  <circle cx="300" cy="548" r="240" fill="url(#r-the-complaint-department-at-the-end-of-the-world)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#ff5c5c" stroke-width="2" opacity="0.42"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#ffd166" stroke-width="1" opacity="0.35"/>
+
+  <rect x="190" y="76" width="220" height="32" rx="16" fill="#ff5c5c" fill-opacity="0.2" stroke="#ff5c5c" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffd166" letter-spacing="3.5">RATED R · SATIRE</text>
+
+  <text x="300" y="200" text-anchor="middle" font-size="42" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#fff6ec" letter-spacing="2"><tspan x="300" dy="0">THE COMPLAINT</tspan><tspan x="300" dy="48">DEPARTMENT</tspan><tspan x="300" dy="48">AT THE END OF</tspan><tspan x="300" dy="48">THE WORLD</tspan></text>
+  <line x1="150" y1="382" x2="450" y2="382" stroke="#ffd166" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="410" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ff5c5c" letter-spacing="3.2">TAKE A NUMBER · NO RECEIPT, NO APOCALYPSE</text>
+
+  <rect x="195" y="485" width="210" height="125" rx="14" fill="none" stroke="#ff5c5c" stroke-width="4" transform="rotate(-7 300 548)"/>
+      <text x="300" y="558" text-anchor="middle" font-size="34" font-family="'Trebuchet MS',sans-serif" font-weight="900" fill="#ffd166" letter-spacing="5" transform="rotate(-7 300 548)">TICKET 999</text>
+      <circle cx="300" cy="548" r="145" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.5"/>
+
+  <text x="300" y="786" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ffd166" letter-spacing="4">KITSUNE ORIGINALS</text>
+  <text x="300" y="818" text-anchor="middle" font-size="12" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="600" fill="#fff6ec" letter-spacing="3" opacity="0.65">CC BY 4.0 · STANDALONE EDITION</text>
+</svg>

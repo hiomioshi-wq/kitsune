@@ -1,6 +1,6 @@
 import { $, $$, esc, icon, coverHtml, api, plural, ls, toast, timeAgo, fmtDuration, naturalCompare, modal, contentNotes, confirmBox } from "../util.js";
-import { lib, coverSrc, allProgress, progressPct, seriesGroups, seriesKey, getItem, saveItem, rescanFolder, kvGet, kvSet, getMarks, getQueue, setQueue, toggleQueue, canDownload, removeDownload } from "../store.js";
-import { itemCard, itemRow, wireItems, openItem, STATUS, TYPE_LABEL, editItem, linkToAniList, removeItems, statusMenu, getCopies, editCopy, copiesHtml, emptyState, downloadDialog } from "./common.js";
+import { lib, coverSrc, allProgress, setProgress, progressPct, seriesGroups, seriesKey, getItem, saveItem, rescanFolder, kvGet, kvSet, getMarks, getQueue, setQueue, toggleQueue, canDownload, removeDownload } from "../store.js";
+import { itemCard, itemRow, wireItems, openItem, STATUS, MOOD_OPTIONS, PACE_OPTIONS, TYPE_LABEL, editItem, linkToAniList, removeItems, statusMenu, getCopies, editCopy, copiesHtml, emptyState, downloadDialog } from "./common.js";
 import { setCrumbs } from "../main.js";
 import { shelfSpines } from "./home.js";
 
@@ -158,9 +158,9 @@ async function renderQueue(view) {
   $("#q-list", view)?.addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const q = ids.slice();
-    if (b.dataset.up) { const i = Number(b.dataset.up); [q[i - 1], q[i]] = [q[i], q[i - 1]]; }
-    else if (b.dataset.down) { const i = Number(b.dataset.down); [q[i + 1], q[i]] = [q[i], q[i + 1]]; }
-    else if (b.dataset.rmq) q.splice(q.indexOf(b.dataset.rmq), 1);
+    if (b.dataset.up) { const i = Number(b.dataset.up); if (i > 0) [q[i - 1], q[i]] = [q[i], q[i - 1]]; }
+    else if (b.dataset.down) { const i = Number(b.dataset.down); if (i >= 0 && i < q.length - 1) [q[i + 1], q[i]] = [q[i], q[i + 1]]; }
+    else if (b.dataset.rmq) { const idx = q.indexOf(b.dataset.rmq); if (idx >= 0) q.splice(idx, 1); }
     else if (b.dataset.go) return openItem(getItem(b.dataset.go));
     await setQueue(q); renderQueue(view);
   });
@@ -179,7 +179,7 @@ function contStrip(tab, tag, smart, prog) {
 }
 
 // ---------- library grid ----------
-const SORTS = { recent: "Recently read", added: "Recently added", title: "Title", series: "Series", progress: "Progress", rating: "Your rating" };
+const SORTS = { recent: "Recently read", added: "Recently added", oldest: "Oldest added", title: "Title", series: "Series", progress: "Progress", rating: "Your rating", pagesDesc: "Longest (pages)", pagesAsc: "Shortest (pages)" };
 
 async function renderLibrary(view, tab, tag = "") {
   let smart = "";
@@ -205,16 +205,20 @@ async function renderLibrary(view, tab, tag = "") {
       </div>
       <div class="library-actions">
         ${lib.features.libraryFolder ? `<button class="btn btn-sm" type="button" id="rescan">${icon("folder")}Rescan</button>` : ""}
-        ${lib.items.length ? `<button class="btn btn-sm" type="button" id="lib-pick">${icon("star")}Pick next read</button>` : ""}
+        ${lib.items.length ? `<a class="btn btn-sm" href="#stats">${icon("chart")}Stats &amp; tools</a><button class="btn btn-sm" type="button" id="lib-pick">${icon("star")}Pick next read</button>` : ""}
         <button class="btn btn-sm btn-accent" type="button" id="lib-add">${icon("plus")}Add</button>
       </div>
     </header>
     ${libTabs(tab, counts)}
     ${contStrip(tab, tag, smart, prog)}
+    <div id="lib-qpills" class="chips" style="margin:0 0 12px;flex-wrap:wrap" role="group" aria-label="Quick status filters"></div>
     <div class="library-controls lib-bar">
       <div class="lib-bar-left" role="group" aria-label="Filter your library">
         <div class="search">${icon("search")}<input class="field" id="lib-q" type="search" placeholder="Search library…" aria-label="Search your library"></div>
         <select class="field" id="lib-status" aria-label="Status"><option value="">Any status</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+        <select class="field" id="lib-mood" aria-label="Mood"><option value="">Any mood</option>${MOOD_OPTIONS.map((md) => `<option value="${esc(md)}">${esc(md)}</option>`).join("")}</select>
+        <select class="field" id="lib-pace" aria-label="Pace"><option value="">Any pace</option>${PACE_OPTIONS.filter(Boolean).map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}</select>
+        <select class="field" id="lib-rating" aria-label="Rating"><option value="">Any rating</option><option value="5">5★</option><option value="4.5">4.5★+</option><option value="4">4★+</option><option value="3">3★+</option><option value="unrated">Unrated</option></select>
         ${tags.length ? `<select class="field" id="lib-tag" aria-label="Collection"><option value="">All collections</option>${tags.map((t) => `<option ${t === tag ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
         ${smart ? `<button class="chip" type="button" id="lib-smart" aria-label="Remove ${esc(smart)} filter">${esc(smart)} ${icon("x")}</button>` : ""}
         <button class="btn btn-sm" type="button" id="lib-reset" hidden>Clear</button>
@@ -231,8 +235,11 @@ async function renderLibrary(view, tab, tag = "") {
           <summary class="btn btn-sm">Tools</summary>
           <div class="library-tools-menu">
             <button class="btn btn-sm btn-ghost" type="button" id="lib-ft">${icon("search")}Search inside books</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="lib-mood-report">${icon("chart")}Mood, pace &amp; DNF report</button>
             <button class="btn btn-sm btn-ghost" type="button" id="lib-dups">${icon("list")}Find duplicates</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="lib-random">${icon("spark")}Pick random unread</button>
             <button class="btn btn-sm btn-ghost" type="button" id="lib-csv">${icon("download")}Export as CSV</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="lib-json">${icon("download")}Export catalog JSON</button>
           </div>
         </details>
       </div>
@@ -240,10 +247,18 @@ async function renderLibrary(view, tab, tag = "") {
     <div class="toolbar" id="bulk" hidden style="padding:10px 12px;border-radius:10px;background:var(--accent-soft)">
       <strong id="bulk-n">0 selected</strong><span class="spacer"></span>
       <button class="btn btn-sm" type="button" data-bulk="all">Select all</button>
+      <button class="btn btn-sm" type="button" data-bulk="invert">Invert</button>
+      <button class="btn btn-sm" type="button" data-bulk="none">Clear</button>
+      <button class="btn btn-sm" type="button" data-bulk="queue">+ Up Next</button>
+      <button class="btn btn-sm" type="button" data-bulk="dir">Direction</button>
+      <button class="btn btn-sm" type="button" data-bulk="progress">Progress</button>
       <button class="btn btn-sm" type="button" data-bulk="status">Set status</button>
+      <button class="btn btn-sm" type="button" data-bulk="rating">Set rating</button>
+      <button class="btn btn-sm" type="button" data-bulk="mood">Set mood/pace</button>
       <button class="btn btn-sm" type="button" data-bulk="tag">Add to collection</button>
       <button class="btn btn-sm" type="button" data-bulk="series">Set series</button>
       <button class="btn btn-sm" type="button" data-bulk="link">Link to AniList</button>
+      <button class="btn btn-sm" type="button" data-bulk="json">${icon("download")}JSON</button>
       <button class="btn btn-sm" type="button" data-bulk="share">${icon("link")}Share list</button>
       <button class="btn btn-sm" type="button" data-bulk="delete" style="color:var(--bad)">Remove</button>
     </div>
@@ -254,27 +269,41 @@ async function renderLibrary(view, tab, tag = "") {
   const reset = $("#lib-reset", view);
   const search = $("#lib-q", view);
   const statusFilter = $("#lib-status", view);
+  const moodFilter = $("#lib-mood", view);
+  const paceFilter = $("#lib-pace", view);
+  const ratingFilter = $("#lib-rating", view);
   const collection = $("#lib-tag", view);
   const filtered = () => {
     const q = state.q.toLowerCase();
     let items = lib.items.filter((i) => (tab === "all" || tab === "series" || i.type === tab) && (tab !== "series" || i.type === "manga"));
-    if (q) items = items.filter((i) => [i.title, i.series, i.author, i.link?.title, ...(i.tags || [])].join(" ").toLowerCase().includes(q));
+    if (q) items = items.filter((i) => [i.title, i.series, i.author, i.link?.title, i.pace, i.dnfReason, ...(i.moods || []), ...(i.tags || [])].join(" ").toLowerCase().includes(q));
     if (state.status) items = items.filter((i) => (i.status || "unread") === state.status);
+    if (state.mood) items = items.filter((i) => (i.moods || []).includes(state.mood));
+    if (state.pace) items = items.filter((i) => (i.pace || "") === state.pace);
+    if (state.rating === "unrated") items = items.filter((i) => !Number(i.rating));
+    else if (state.rating) items = items.filter((i) => Number(i.rating) >= Number(state.rating));
     if (state.tag) items = items.filter((i) => (i.tags || []).includes(state.tag));
     if (state.smart) items = items.filter((i) => ({
       "Favorites": () => (i.rating || 0) >= 4,
+      "Rated 4.5+": () => (i.rating || 0) >= 4.5,
       "In progress": () => { const p = progressPct(prog[i.id]); return p > 0 && p < 100; },
+      "On hold": () => i.status === "paused",
+      "DNF / Dropped": () => i.status === "dropped",
       "Finished": () => i.status === "completed",
+      "Has notes": () => !!(i.notes && i.notes.trim()),
       "Saved offline": () => !!i.offline?.length,
       "Public domain": () => ["gutenberg", "librivox"].includes(i.source?.kind) || !!i.source?.ia,
     }[state.smart] || (() => true))());
     const by = {
       recent: (a, b) => (prog[b.id]?.updated || b.lastRead || 0) - (prog[a.id]?.updated || a.lastRead || 0) || (b.added || 0) - (a.added || 0),
       added: (a, b) => (b.added || 0) - (a.added || 0),
+      oldest: (a, b) => (a.added || 0) - (b.added || 0),
       title: (a, b) => naturalCompare(a.title, b.title),
       series: (a, b) => naturalCompare(a.series || a.author, b.series || b.author) || naturalCompare(a.title, b.title),
       progress: (a, b) => progressPct(prog[b.id]) - progressPct(prog[a.id]),
       rating: (a, b) => (b.rating || 0) - (a.rating || 0),
+      pagesDesc: (a, b) => (b.pages || 0) - (a.pages || 0),
+      pagesAsc: (a, b) => (a.pages || 1e9) - (b.pages || 1e9),
     }[state.sort];
     return items.sort(by);
   };
@@ -290,7 +319,20 @@ async function renderLibrary(view, tab, tag = "") {
     const groups = tab === "series" ? seriesGroups(items).sort((a, b) => naturalCompare(a.title, b.title)) : null;
     const count = groups ? `${groups.length} series` : plural(items.length, "item");
     if (resultCount.textContent !== count) resultCount.textContent = count;
-    reset.hidden = !(state.q || state.status || state.tag || state.smart);
+    reset.hidden = !(state.q || state.status || state.mood || state.pace || state.rating || state.tag || state.smart);
+    // Quick status pills + Saved Virtual Shelves
+    const qpills = $("#lib-qpills", view);
+    if (qpills) {
+      const base = lib.items.filter((i) => (tab === "all" || tab === "series" || i.type === tab) && (tab !== "series" || i.type === "manga"));
+      const sc = {};
+      for (const i of base) { const s = i.status || "unread"; sc[s] = (sc[s] || 0) + 1; }
+      const presets = ls.get("libPresets", []) || [];
+      const hasFilter = !!(state.q || state.status || state.mood || state.pace || state.tag);
+      qpills.innerHTML = `<button type="button" class="chip" data-qp="" aria-pressed="${!state.status}">All (${base.length})</button>`
+        + Object.entries(STATUS).filter(([k]) => sc[k]).map(([k, v]) => `<button type="button" class="chip" data-qp="${k}" aria-pressed="${state.status === k}">${v} (${sc[k]})</button>`).join("")
+        + presets.map((p, idx) => `<button type="button" class="chip" data-preset="${idx}" title="Saved virtual shelf">${icon("spark")}${esc(p.name)} <span data-del-preset="${idx}" style="margin-left:4px;opacity:.7" title="Remove">×</span></button>`).join("")
+        + (hasFilter ? `<button type="button" class="chip" id="lib-save-preset">${icon("plus")}Save view</button>` : "");
+    }
     if (!lib.items.length) {
       out.innerHTML = emptyState("Your library is empty.", "Add CBZ, ZIP, PDF or EPUB files you own, link a server, or open a public-domain book.", `<button class="btn btn-accent" type="button" data-imp>${icon("upload")}Add files</button>`);
       $("[data-imp]", out).onclick = async () => (await import("./link.js")).openImport();
@@ -334,6 +376,40 @@ async function renderLibrary(view, tab, tag = "") {
   }, true);
   $$("[data-cont]", view).forEach((b) => b.addEventListener("click", () => openItem(getItem(b.dataset.cont))));
   $("#lib-ft", view)?.addEventListener("click", async () => (await import("../fulltext.js")).openFullText($("#lib-q", view)?.value || ""));
+  $("#lib-mood-report", view)?.addEventListener("click", () => {
+    const items = filtered();
+    const count = (fn) => {
+      const m = new Map();
+      for (const it of items) for (const k of fn(it)) if (k) m.set(k, (m.get(k) || 0) + 1);
+      return [...m.entries()].sort((a, b) => b[1] - a[1]);
+    };
+    const moods = count((i) => i.moods || []);
+    const paces = count((i) => (i.pace ? [i.pace] : []));
+    const dnfs = count((i) => (i.status === "dropped" ? [i.dnfReason || "No reason logged"] : []));
+    const rated = items.filter((i) => Number(i.rating) > 0);
+    const avg = rated.length ? (rated.reduce((s, i) => s + Number(i.rating), 0) / rated.length).toFixed(2) : "—";
+    const bars = (rows, emptyMsg) => {
+      if (!rows.length) return `<p class="muted" style="margin:4px 0 0;font-size:13px">${emptyMsg}</p>`;
+      const max = rows[0][1] || 1;
+      return `<div style="display:grid;gap:6px;margin-top:8px">${rows.map(([k, n]) =>
+        `<div style="display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;font-size:13px"><span>${esc(k)}</span><div style="height:8px;border-radius:99px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.round((n / max) * 100)}%;background:var(--accent);border-radius:99px"></div></div><span class="mono muted" style="text-align:right">${n}</span></div>`
+      ).join("")}</div>`;
+    };
+    modal({
+      title: "Mood, Pace & DNF Report",
+      wide: true,
+      body: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px">
+          <div class="nb-stat-card"><span class="nb-stat-k">Titles shown</span><span class="nb-stat-v">${items.length}</span></div>
+          <div class="nb-stat-card"><span class="nb-stat-k">Avg rating</span><span class="nb-stat-v">${avg}${rated.length ? "★" : ""}</span><span class="nb-stat-sub">${rated.length} rated</span></div>
+          <div class="nb-stat-card"><span class="nb-stat-k">DNF / Dropped</span><span class="nb-stat-v">${items.filter((i) => i.status === "dropped").length}</span></div>
+          <div class="nb-stat-card"><span class="nb-stat-k">Mood-tagged</span><span class="nb-stat-v">${items.filter((i) => i.moods?.length).length}</span></div>
+        </div>
+        <h3 class="h3">Mood breakdown</h3>${bars(moods, "No moods tagged yet — open any title → Edit details to add moods.")}
+        <h3 class="h3" style="margin-top:16px">Pacing breakdown</h3>${bars(paces, "No pacing tagged yet.")}
+        <h3 class="h3" style="margin-top:16px">DNF reasons</h3>${bars(dnfs, "No DNF / Dropped titles in this view.")}`,
+      actions: `<button class="btn btn-accent" type="button" data-close>Close</button>`,
+    });
+  });
   $("#lib-dups", view)?.addEventListener("click", async () => (await import("./common.js")).findDuplicates());
   reset.addEventListener("click", () => {
     if (state.smart || tag) {
@@ -342,6 +418,9 @@ async function renderLibrary(view, tab, tag = "") {
     }
     state.q = search.value = "";
     state.status = statusFilter.value = "";
+    state.mood = moodFilter.value = "";
+    state.pace = paceFilter.value = "";
+    state.rating = ratingFilter.value = "";
     state.tag = "";
     if (collection) collection.value = "";
     draw();
@@ -349,22 +428,78 @@ async function renderLibrary(view, tab, tag = "") {
   });
   search.addEventListener("input", (e) => { state.q = e.target.value; draw(); });
   statusFilter.addEventListener("change", (e) => { state.status = e.target.value; draw(); });
+  moodFilter.addEventListener("change", (e) => { state.mood = e.target.value; draw(); });
+  paceFilter.addEventListener("change", (e) => { state.pace = e.target.value; draw(); });
+  ratingFilter.addEventListener("change", (e) => { state.rating = e.target.value; draw(); });
   collection?.addEventListener("change", (e) => { state.tag = e.target.value; draw(); });
   $("#lib-smart", view)?.addEventListener("click", () => (location.hash = "library/all"));
+  $("#lib-qpills", view)?.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del-preset]");
+    if (del) {
+      e.stopPropagation();
+      const presets = ls.get("libPresets", []) || [];
+      presets.splice(Number(del.dataset.delPreset), 1);
+      ls.set("libPresets", presets);
+      toast("Removed virtual shelf.");
+      draw();
+      return;
+    }
+    const qp = e.target.closest("[data-qp]");
+    if (qp) { state.status = statusFilter.value = qp.dataset.qp; draw(); return; }
+    const pr = e.target.closest("[data-preset]");
+    if (pr) {
+      const p = (ls.get("libPresets", []) || [])[Number(pr.dataset.preset)];
+      if (!p) return;
+      state.q = search.value = p.q || "";
+      state.status = statusFilter.value = p.status || "";
+      state.mood = moodFilter.value = p.mood || "";
+      state.pace = paceFilter.value = p.pace || "";
+      state.tag = p.tag || "";
+      if (collection) collection.value = state.tag;
+      draw();
+      return;
+    }
+    if (e.target.closest("#lib-save-preset")) {
+      const name = prompt("Name this virtual shelf (saved filter view):", [state.status && STATUS[state.status], state.mood, state.pace, state.tag, state.q].filter(Boolean).join(" · ") || "My shelf");
+      if (!name?.trim()) return;
+      const presets = ls.get("libPresets", []) || [];
+      presets.push({ name: name.trim().slice(0, 32), q: state.q, status: state.status, mood: state.mood, pace: state.pace, tag: state.tag });
+      ls.set("libPresets", presets.slice(0, 12));
+      toast(`Saved virtual shelf “${name.trim()}”.`);
+      draw();
+    }
+  });
   $("#lib-sort", view).addEventListener("change", (e) => { state.sort = e.target.value; ls.set("libSort", state.sort); draw(); });
   $$("[data-layout]", view).forEach((b) => b.addEventListener("click", () => { state.layout = b.dataset.layout; ls.set("libLayout", state.layout); $$("[data-layout]", view).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
   $("#lib-select", view).addEventListener("click", () => { state.select = !state.select; state.selected.clear(); if (state.select && state.layout !== "grid") { state.layout = "grid"; $$("[data-layout]", view).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layout === "grid"))); } $("#lib-select", view).setAttribute("aria-pressed", String(state.select)); draw(); updateBulk(); });
   $("#lib-add", view).addEventListener("click", async () => (await import("./link.js")).openImport());
+  $("#lib-random", view)?.addEventListener("click", () => {
+    const pool = filtered().filter((i) => !i.status || i.status === "unread" || progressPct(prog[i.id]) < 10);
+    if (!pool.length) return toast("No unread titles match this filter.");
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    toast(`Picked: ${pick.title}`);
+    openItem(pick);
+  });
+  $("#lib-json", view)?.addEventListener("click", () => {
+    const rows = filtered().map((i) => ({ id: i.id, title: i.title, series: i.series || "", author: i.author || "", type: i.type, status: i.status || "unread", rating: i.rating || null, progress: progressPct(prog[i.id]), pages: i.pages || null, tags: i.tags || [], moods: i.moods || [], pace: i.pace || "", dir: i.dir || "", origin: i.origin || "", notes: i.notes || "", anilistId: i.link?.anilistId || null, added: i.added || null }));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "Kitsune", exported: new Date().toISOString(), count: rows.length, items: rows }, null, 2)], { type: "application/json" }));
+    a.download = `kitsune-library-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(`Exported ${plural(rows.length, "title")} as JSON.`);
+  });
   $("#lib-csv", view).addEventListener("click", () => {
     const cell = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
-    const head = ["Title", "Series or author", "Type", "Status", "Rating", "Progress %", "Pages", "Source", "Collections", "AniList", "Added", "Notes"];
-    const rows = filtered().map((i) => [i.title, i.series || i.author, TYPE_LABEL[i.type], STATUS[i.status || "unread"], i.rating || "", progressPct(prog[i.id]), i.pages || "", i.origin || "", (i.tags || []).join("; "),
+    const head = ["Title", "Series or author", "Type", "Status", "Rating", "Pace", "Moods", "DNF reason", "Progress %", "Pages", "Source", "Collections", "AniList", "Added", "Notes"];
+    const rows = filtered().map((i) => [i.title, i.series || i.author, TYPE_LABEL[i.type], STATUS[i.status || "unread"], i.rating || "", i.pace || "", (i.moods || []).join("; "), i.dnfReason || "", progressPct(prog[i.id]), i.pages || "", i.origin || "", (i.tags || []).join("; "),
       i.link?.anilistId ? `https://anilist.co/manga/${i.link.anilistId}` : "", i.added > 1 ? new Date(i.added * 1000).toISOString().slice(0, 10) : "", i.notes || ""]);
     const csv = [head, ...rows].map((r) => r.map(cell).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+    a.href = url;
     a.download = `kitsune-library-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
     toast(`Exported ${plural(rows.length, "item")}.`);
   });
   $("#rescan", view)?.addEventListener("click", async (e) => {
@@ -376,8 +511,109 @@ async function renderLibrary(view, tab, tag = "") {
     const sel = [...state.selected].map(getItem).filter(Boolean);
     const done = () => { state.selected.clear(); draw(); updateBulk(); };
     if (b.dataset.bulk === "all") { filtered().forEach((i) => state.selected.add(i.id)); draw(); return updateBulk(); }
+    if (b.dataset.bulk === "invert") { filtered().forEach((i) => state.selected.has(i.id) ? state.selected.delete(i.id) : state.selected.add(i.id)); draw(); return updateBulk(); }
+    if (b.dataset.bulk === "none") { state.selected.clear(); draw(); return updateBulk(); }
     if (!sel.length) return toast("Select some items first.");
+    if (b.dataset.bulk === "queue") {
+      const q = await getQueue();
+      const merged = [...new Set([...q, ...sel.map((i) => i.id)])];
+      await setQueue(merged);
+      toast(`Added ${plural(merged.length - q.length, "title")} to Up Next.`);
+      return done();
+    }
+    if (b.dataset.bulk === "json") {
+      const rows = sel.map((i) => ({ id: i.id, title: i.title, series: i.series || "", author: i.author || "", type: i.type, status: i.status || "unread", rating: i.rating || null, progress: progressPct(prog[i.id]), pages: i.pages || null, tags: i.tags || [], moods: i.moods || [], dir: i.dir || "", notes: i.notes || "" }));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "Kitsune", exported: new Date().toISOString(), count: rows.length, items: rows }, null, 2)], { type: "application/json" }));
+      a.download = `kitsune-selected-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      return toast(`Exported ${plural(rows.length, "selected item")} as JSON.`);
+    }
+    if (b.dataset.bulk === "dir") {
+      const m = modal({
+        title: `Set reading direction (${sel.length} selected)`,
+        body: `<div style="display:grid;gap:8px">
+          <button class="btn" type="button" data-bdir="rtl">Right to left (Manga)</button>
+          <button class="btn" type="button" data-bdir="ltr">Left to right (Comic / Book)</button>
+          <button class="btn" type="button" data-bdir="scroll">Long strip / Webtoon</button>
+        </div>`,
+      });
+      $$("[data-bdir]", m.root).forEach((btn) => (btn.onclick = async () => {
+        for (const it of sel) { it.dir = btn.dataset.bdir; await saveItem(it); }
+        m.close(); toast(`Updated reading direction on ${plural(sel.length, "item")}.`); done();
+      }));
+      return;
+    }
+    if (b.dataset.bulk === "progress") {
+      const m = modal({
+        title: `Bulk progress (${sel.length} selected)`,
+        body: `<div style="display:grid;gap:8px">
+          <button class="btn btn-accent" type="button" data-bprog="done">Mark all finished (100%)</button>
+          <button class="btn" type="button" data-bprog="reset">Reset all progress to 0%</button>
+        </div>`,
+      });
+      $$("[data-bprog]", m.root).forEach((btn) => (btn.onclick = async () => {
+        const isDone = btn.dataset.bprog === "done";
+        for (const it of sel) {
+          const total = it.pages || it.source?.chapters?.length || 1;
+          await setProgress(it.id, { pos: isDone ? Math.max(0, total - 1) : 0, total, t: 0 });
+          if (isDone) { it.status = "completed"; await saveItem(it); }
+          else if (it.status === "completed") { it.status = "unread"; await saveItem(it); }
+        }
+        m.close(); toast(isDone ? `Marked ${plural(sel.length, "item")} finished.` : `Reset progress on ${plural(sel.length, "item")}.`); done();
+      }));
+      return;
+    }
     if (b.dataset.bulk === "status") statusMenu(b, sel, done);
+    if (b.dataset.bulk === "rating") {
+      const m = modal({
+        title: `Set rating (${sel.length} selected)`,
+        body: `<form class="form" id="bk-rate-f">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="lbl" style="margin:0">Quarter-star rating</span>
+            <strong class="mono" id="bk-rate-v">4 / 5</strong>
+          </div>
+          <input type="range" id="bk-rate-r" min="0" max="5" step="0.25" value="4" style="width:100%">
+        </form>`,
+        actions: `<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" type="submit" form="bk-rate-f">Apply to ${sel.length}</button>`,
+      });
+      const r = $("#bk-rate-r", m.root), v = $("#bk-rate-v", m.root);
+      r.addEventListener("input", () => (v.textContent = Number(r.value) ? `${Number(r.value)} / 5` : "Unrated"));
+      $("#bk-rate-f", m.root).addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const val = Number(r.value) || 0;
+        for (const it of sel) { it.rating = val; await saveItem(it); }
+        m.close(); toast(`Rated ${plural(sel.length, "item")}${val ? ` (${val}★)` : " (cleared)"}.`); done();
+      });
+    }
+    if (b.dataset.bulk === "mood") {
+      const pickedMoods = new Set();
+      const m = modal({
+        title: `Set mood & pace (${sel.length} selected)`,
+        body: `<form class="form" id="bk-mp">
+          <div><label class="lbl" for="bk-pace">Pacing (leave blank to keep existing)</label>
+            <select class="field" id="bk-pace"><option value="">Don't change</option>${PACE_OPTIONS.filter(Boolean).map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}</select></div>
+          <div><span class="lbl">Add moods</span><div class="chips" id="bk-moods">${MOOD_OPTIONS.map((md) => `<button type="button" class="chip" data-bm="${esc(md)}" aria-pressed="false">${esc(md)}</button>`).join("")}</div></div>
+        </form>`,
+        actions: `<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" type="submit" form="bk-mp">Apply to ${sel.length}</button>`,
+      });
+      $("#bk-moods", m.root).addEventListener("click", (ev) => {
+        const chip = ev.target.closest("[data-bm]"); if (!chip) return;
+        const md = chip.dataset.bm;
+        if (pickedMoods.has(md)) pickedMoods.delete(md); else pickedMoods.add(md);
+        chip.setAttribute("aria-pressed", String(pickedMoods.has(md)));
+      });
+      $("#bk-mp", m.root).addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const pace = $("#bk-pace", m.root).value;
+        for (const it of sel) {
+          if (pace) it.pace = pace;
+          if (pickedMoods.size) it.moods = [...new Set([...(it.moods || []), ...pickedMoods])];
+          await saveItem(it);
+        }
+        m.close(); toast(`Updated mood & pace on ${plural(sel.length, "item")}.`); done();
+      });
+    }
     if (b.dataset.bulk === "delete") removeItems(sel, done);
     if (b.dataset.bulk === "link") linkToAniList(sel.filter((i) => i.type === "manga"), done);
     if (b.dataset.bulk === "share") (await import("./list.js")).shareListDialog(sel, state.tag || state.smart || "");
@@ -420,16 +656,19 @@ async function renderItem(view, id) {
       <div class="cine-cover">${coverHtml(coverSrc(item), item.title, { pct })}</div>
       <div class="cine-txt">
       <p class="eyebrow">${esc(TYPE_LABEL[item.type])} · <span class="pill ${esc(item.status || "unread")}">${STATUS[item.status || "unread"]}</span></p>
+      <div class="chips" id="it-qstatus" style="margin:6px 0 10px" role="group" aria-label="Quick status">${Object.entries(STATUS).map(([k, v]) => `<button type="button" class="chip" data-qs="${k}" aria-pressed="${(item.status || "unread") === k}">${v}</button>`).join("")}</div>
       <h1>${esc(item.title)}</h1>
       <p class="alt">${esc(item.series || item.author || "")}</p>
       ${item.work || item.credit?.license || item.credit?.creator ? `<p class="pill rights-line" style="margin:0 0 12px;white-space:normal">${icon("star")}${esc(item.work ? `Your work · ${(await import("./create.js")).LICENSES[item.work.license]?.[0] || ""}` : [item.credit.creator && `By ${item.credit.creator}`, item.credit.license].filter(Boolean).join(" · "))}</p>` : ""}
-      ${item.rating ? `<div class="stars" aria-label="${item.rating} stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" tabindex="-1" class="${item.rating >= n ? "on" : ""}">${icon("star")}</button>`).join("")}</div>` : ""}
+      ${item.rating ? `<div class="stars" aria-label="${item.rating} stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" tabindex="-1" class="${item.rating >= n - 0.5 ? "on" : ""}">${icon("star")}</button>`).join("")}<span class="mono muted" style="font-size:12.5px;margin-left:6px;align-self:center">${Number(item.rating).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1")}★</span></div>` : ""}
+      ${item.status === "dropped" && (item.dnfReason || item.dnfNote) ? `<p class="pill" style="margin:6px 0 10px;white-space:normal">DNF · ${esc([item.dnfReason, item.dnfNote].filter(Boolean).join(" — "))}</p>` : ""}
       ${item.review ? `<p class="it-review">“${esc(item.review)}”</p>` : ""}
       <div class="cine-actions">
         ${siblings.length > 1 && siblings.findIndex((s) => s.id === item.id) > 0 ? `<button class="btn" type="button" id="it-markprev">${icon("check")}Mark earlier volumes read</button>` : ""}
         ${item.source?.kind === "shelf" ? `<p class="pill" style="justify-content:center;padding:10px">${icon("shelf")}Owned · ${esc(item.origin || "elsewhere")}</p>` : ""}
         <button class="btn btn-accent btn-lg" type="button" id="it-open" ${item.source?.kind === "shelf" ? "hidden" : ""}>${icon(item.type === "audio" ? "play" : "book")}${pct ? (item.type === "audio" ? "Resume" : "Continue") : item.type === "audio" ? "Play" : "Start reading"}</button>
         ${pct ? `<button class="btn" type="button" id="it-restart">Start over</button>` : ""}
+        <button class="btn" type="button" id="it-prog">${icon("chart")}Log progress</button>
         <button class="btn" type="button" id="it-edit">${icon("edit")}Edit details</button>
         ${item.work ? `<button class="btn btn-accent" type="button" id="it-sharework">${icon("upload")}Share this work</button>` : `<a class="btn" href="#find/${encodeURIComponent([item.link?.title || item.title.replace(/\s*(vol(ume)?\.?|#)\s*\d+.*$/i, ""), item.type === "manga" ? "" : item.author || ""].join(" ").trim())}">${icon("search")}Where to read</a>`}
         ${item.type === "manga" && !item.work ? `<button class="btn" type="button" id="it-fanwiki">${icon("globe")}${item.fanWiki ? esc(item.fanWiki.name) : "Fan wiki"}</button>` : ""}
@@ -448,7 +687,7 @@ async function renderItem(view, id) {
         <div><dt>Added</dt><dd>${item.added > 1 ? timeAgo(item.added) : "Built in"}</dd></div>
         ${item.dir ? `<div><dt>Direction</dt><dd>${{ rtl: "Right to left", ltr: "Left to right", scroll: "Long strip" }[item.dir]}</dd></div>` : ""}
       </dl>
-      ${item.tags?.length ? `<div class="tagrow">${item.tags.map((t) => `<span>${icon("tag")} ${esc(t)}</span>`).join("")}</div>` : ""}
+      ${item.tags?.length || item.pace || item.moods?.length ? `<div class="tagrow">${item.pace ? `<span class="pill">${esc(item.pace)}</span>` : ""}${(item.moods || []).map((md) => `<span class="pill">${esc(md)}</span>`).join("")}${(item.tags || []).map((t) => `<span>${icon("tag")} ${esc(t)}</span>`).join("")}</div>` : ""}
       ${item.description ? `<div class="section" style="margin-top:24px"><h3 class="h3" style="margin-bottom:8px">About</h3><p class="prose">${esc(item.description)}</p></div>` : ""}
       ${(() => { const n = contentNotes(item.source?.text); return n ? `<div class="section cn-detail" style="margin-top:24px"><h3 class="h3" style="margin-bottom:8px">Content notes</h3><p class="prose">${esc(n)}</p></div>` : ""; })()}
       ${item.notes ? `<div class="section" style="margin-top:24px"><h3 class="h3" style="margin-bottom:8px">Your notes</h3><p class="prose">${esc(item.notes)}</p></div>` : ""}
@@ -463,7 +702,41 @@ async function renderItem(view, id) {
         <button class="btn btn-ghost" type="button" id="it-del" style="color:var(--bad)">${icon("trash")}Remove from library</button></div>
     </div></div>`;
   $("#it-open", view).onclick = () => openItem(item);
+  $("#it-qstatus", view)?.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-qs]"); if (!b) return;
+    item.status = b.dataset.qs;
+    await saveItem(item);
+    toast(`Status set to ${STATUS[item.status]}.`);
+    renderItem(view, id);
+  });
   $("#it-restart", view)?.addEventListener("click", () => openItem(item, { from: 0 }));
+  $("#it-prog", view)?.addEventListener("click", async () => {
+    const total = item.pages || prog?.total || 100;
+    const curPos = prog?.pos ?? Math.round((pct / 100) * total);
+    const m = modal({
+      title: "Log reading progress",
+      body: `<form class="form" id="lp-form">
+        <p class="muted" style="margin:0 0 8px">Update progress for <strong>${esc(item.title)}</strong> (great for physical copies or reading in another app).</p>
+        <div class="row2">
+          <label class="lbl">Percentage (%)<input class="field mono" type="number" id="lp-pct" min="0" max="100" value="${pct}"></label>
+          <label class="lbl">Page / unit (of ${total})<input class="field mono" type="number" id="lp-pos" min="0" max="${total}" value="${curPos}"></label>
+        </div>
+      </form>`,
+      actions: `<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" type="submit" form="lp-form">Save</button>`,
+    });
+    const pctIn = $("#lp-pct", m.root), posIn = $("#lp-pos", m.root);
+    pctIn.addEventListener("input", () => { const v = Math.max(0, Math.min(100, Number(pctIn.value) || 0)); posIn.value = String(Math.round((v / 100) * total)); });
+    posIn.addEventListener("input", () => { const v = Math.max(0, Math.min(total, Number(posIn.value) || 0)); pctIn.value = String(Math.round((v / total) * 100)); });
+    $("#lp-form", m.root).addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newPos = Math.max(0, Math.min(total, Number(posIn.value) || 0));
+      const { setProgress } = await import("../store.js");
+      await setProgress(item.id, { pos: newPos, total });
+      if (newPos >= total && item.status !== "completed") { item.status = "completed"; await saveItem(item); }
+      else if (newPos > 0 && (!item.status || item.status === "unread" || item.status === "plan")) { item.status = "reading"; await saveItem(item); }
+      m.close(); toast(`Progress updated to ${Math.round((newPos / total) * 100)}%.`); renderItem(view, id);
+    });
+  });
   $("#it-markprev", view)?.addEventListener("click", async () => {
     const before = siblings.slice(0, siblings.findIndex((s) => s.id === item.id));
     await (await import("../store.js")).markRead(before, true);
@@ -521,7 +794,11 @@ async function renderSeries(view, key) {
         <div style="display:flex;gap:8px"><button class="btn btn-sm" type="button" id="s-allread" style="flex:1">${icon("check")}Mark all read</button><button class="btn btn-sm" type="button" id="s-allunread" style="flex:1">Mark all unread</button></div></div></div>
       <div style="min-width:0">
         <p class="eyebrow">Series on your shelf</p><h1>${esc(g.title)}</h1>
-        <p class="alt">${plural(g.items.length, "volume")} on this device · ${read} finished${info?.volumes ? ` · ${info.volumes} published` : ""}</p>
+        <p class="alt">${plural(g.items.length, "volume")} on this device · ${read} finished${info?.volumes ? ` · ${info.volumes} published` : ""}${(() => { const rs = g.items.filter((i) => Number(i.rating) > 0); return rs.length ? ` · avg ${(rs.reduce((s, i) => s + Number(i.rating), 0) / rs.length).toFixed(2)}★` : ""; })()}</p>
+        ${(() => {
+          const pct = Math.round((g.items.reduce((s, i) => s + progressPct(prog[i.id]), 0) / Math.max(1, g.items.length)));
+          return `<div style="margin:10px 0 14px;max-width:420px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px" class="muted"><span>Series completion</span><strong class="mono">${pct}% (${read}/${g.items.length})</strong></div><div class="progressbar"><i style="width:${pct}%"></i></div></div>`;
+        })()}
         ${(() => { const nums = g.items.map((it) => Number((String(it.title).match(/(?:vol(?:ume)?\.?|#|v)\s*0*(\d{1,3})\b/i) || String(it.title).match(/\b0*(\d{1,3})\s*$/) || [])[1])).filter((n) => n > 0);
           if (nums.length < 1) return "";
           const have = new Set(nums), top = Math.max(info?.volumes || 0, ...nums);

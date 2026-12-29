@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Origami Weather · Ch. 2 · Page 3</title>
+    <rect width="1000" height="1500" fill="#fbf6ef"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1309069"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1309069-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#58809e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1309069)">
+        <rect width="912" height="730" fill="url(#cp3-1309069-g)"/>
+        <circle cx="518.9" cy="363.3" r="1.0" fill="#ffe399" opacity="0.60"/><circle cx="639.9" cy="350.6" r="1.8" fill="#ffe399" opacity="0.29"/><circle cx="655.5" cy="296.0" r="2.8" fill="#ffe399" opacity="0.32"/><circle cx="344.3" cy="393.2" r="1.4" fill="#ffe399" opacity="0.43"/><circle cx="127.0" cy="269.7" r="2.2" fill="#ffe399" opacity="0.69"/><circle cx="66.1" cy="154.1" r="1.1" fill="#ffe399" opacity="0.70"/><circle cx="665.6" cy="219.7" r="1.4" fill="#ffe399" opacity="0.77"/><circle cx="867.5" cy="188.0" r="1.1" fill="#ffe399" opacity="0.71"/><circle cx="727.4" cy="445.3" r="2.7" fill="#ffe399" opacity="0.69"/><circle cx="61.2" cy="349.8" r="2.4" fill="#ffe399" opacity="0.71"/><circle cx="89.3" cy="438.9" r="1.6" fill="#ffe399" opacity="0.64"/><circle cx="738.5" cy="181.2" r="1.9" fill="#ffe399" opacity="0.37"/><circle cx="171.9" cy="117.9" r="1.9" fill="#ffe399" opacity="0.72"/><circle cx="606.6" cy="275.7" r="1.6" fill="#ffe399" opacity="0.49"/><circle cx="86.6" cy="136.9" r="1.6" fill="#ffe399" opacity="0.47"/><circle cx="261.8" cy="352.2" r="2.7" fill="#ffe399" opacity="0.70"/><circle cx="264.1" cy="331.8" r="2.2" fill="#ffe399" opacity="0.45"/><circle cx="805.0" cy="204.4" r="1.3" fill="#ffe399" opacity="0.71"/><circle cx="895.9" cy="91.5" r="2.6" fill="#ffe399" opacity="0.75"/><circle cx="829.2" cy="206.4" r="1.2" fill="#ffe399" opacity="0.29"/><circle cx="660.4" cy="182.2" r="1.5" fill="#ffe399" opacity="0.43"/><circle cx="76.8" cy="423.7" r="2.0" fill="#ffe399" opacity="0.61"/><circle cx="294.6" cy="332.0" r="1.0" fill="#ffe399" opacity="0.55"/><circle cx="645.1" cy="228.5" r="2.6" fill="#ffe399" opacity="0.37"/><circle cx="66.6" cy="165.6" r="2.0" fill="#ffe399" opacity="0.28"/><circle cx="269.4" cy="317.5" r="1.3" fill="#ffe399" opacity="0.55"/><circle cx="268.6" cy="169.3" r="2.0" fill="#ffe399" opacity="0.63"/><circle cx="483.2" cy="13.8" r="1.1" fill="#ffe399" opacity="0.64"/><circle cx="171.5" cy="312.4" r="0.9" fill="#ffe399" opacity="0.60"/><circle cx="470.4" cy="293.1" r="2.2" fill="#ffe399" opacity="0.66"/><circle cx="0.6" cy="122.9" r="0.7" fill="#ffe399" opacity="0.41"/><circle cx="323.8" cy="196.1" r="2.0" fill="#ffe399" opacity="0.76"/><circle cx="459.5" cy="215.5" r="1.0" fill="#ffe399" opacity="0.53"/><circle cx="28.0" cy="387.9" r="2.2" fill="#ffe399" opacity="0.58"/><circle cx="715.9" cy="53.3" r="2.4" fill="#ffe399" opacity="0.51"/><circle cx="550.7" cy="104.8" r="1.3" fill="#ffe399" opacity="0.58"/><circle cx="319.8" cy="10.0" r="1.4" fill="#ffe399" opacity="0.30"/><circle cx="660.5" cy="298.4" r="1.1" fill="#ffe399" opacity="0.34"/>
+        <g transform="translate(456 379.6)">
+        <polygon points="-180,40 0,-110 180,20 0,80" fill="#fbf6ef" stroke="#152230" stroke-width="5"/>
+        <polygon points="0,-110 180,20 20,-10" fill="#ffe399" stroke="#152230" stroke-width="4"/>
+        <polygon points="-180,40 0,80 20,-10" fill="#d97868" stroke="#152230" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#fbf6ef" stroke="#152230" stroke-width="4"/>
+    <text x="46" y="595" fill="#d97868" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">FRIEND</text>
+    <text x="46" y="629" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Every road in &quot;Paper Cranes at Noon&quot; loops back to</text><text x="46" y="661" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">kindness.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#152230" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1309070"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1309070-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#58809e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1309070)">
+        <rect width="912" height="626" fill="url(#cp3-1309070-g)"/>
+        <circle cx="519.2" cy="348.5" r="2.5" fill="#ffe399" opacity="0.63"/><circle cx="335.7" cy="198.0" r="2.8" fill="#ffe399" opacity="0.80"/><circle cx="207.5" cy="277.2" r="1.5" fill="#ffe399" opacity="0.69"/><circle cx="323.2" cy="317.5" r="1.9" fill="#ffe399" opacity="0.68"/><circle cx="266.7" cy="237.4" r="0.6" fill="#ffe399" opacity="0.63"/><circle cx="696.4" cy="361.2" r="2.6" fill="#ffe399" opacity="0.74"/><circle cx="772.7" cy="368.2" r="2.7" fill="#ffe399" opacity="0.64"/><circle cx="694.1" cy="5.5" r="2.4" fill="#ffe399" opacity="0.79"/><circle cx="693.9" cy="221.7" r="1.4" fill="#ffe399" opacity="0.65"/><circle cx="842.4" cy="227.6" r="2.2" fill="#ffe399" opacity="0.79"/><circle cx="757.3" cy="331.5" r="0.6" fill="#ffe399" opacity="0.40"/><circle cx="377.3" cy="155.0" r="2.8" fill="#ffe399" opacity="0.78"/><circle cx="443.5" cy="245.2" r="2.4" fill="#ffe399" opacity="0.65"/><circle cx="652.6" cy="147.6" r="1.1" fill="#ffe399" opacity="0.72"/><circle cx="54.8" cy="347.1" r="2.3" fill="#ffe399" opacity="0.28"/><circle cx="851.9" cy="122.4" r="2.7" fill="#ffe399" opacity="0.78"/><circle cx="560.2" cy="145.5" r="1.6" fill="#ffe399" opacity="0.57"/><circle cx="598.4" cy="41.3" r="0.6" fill="#ffe399" opacity="0.44"/><circle cx="305.2" cy="349.2" r="1.0" fill="#ffe399" opacity="0.51"/><circle cx="341.5" cy="118.1" r="1.2" fill="#ffe399" opacity="0.75"/><circle cx="443.4" cy="188.4" r="1.7" fill="#ffe399" opacity="0.78"/><circle cx="432.2" cy="339.4" r="1.5" fill="#ffe399" opacity="0.46"/><circle cx="847.9" cy="152.8" r="2.3" fill="#ffe399" opacity="0.57"/><circle cx="711.7" cy="112.7" r="1.6" fill="#ffe399" opacity="0.34"/><circle cx="184.9" cy="380.7" r="1.6" fill="#ffe399" opacity="0.27"/><circle cx="612.9" cy="75.8" r="2.2" fill="#ffe399" opacity="0.68"/><circle cx="147.0" cy="395.6" r="2.7" fill="#ffe399" opacity="0.76"/><circle cx="686.9" cy="371.5" r="2.3" fill="#ffe399" opacity="0.48"/><circle cx="169.2" cy="191.2" r="0.7" fill="#ffe399" opacity="0.46"/><circle cx="82.6" cy="270.1" r="0.9" fill="#ffe399" opacity="0.27"/><circle cx="864.1" cy="222.7" r="2.5" fill="#ffe399" opacity="0.43"/><circle cx="11.1" cy="360.5" r="1.7" fill="#ffe399" opacity="0.51"/><circle cx="675.2" cy="304.6" r="1.6" fill="#ffe399" opacity="0.66"/><circle cx="427.5" cy="392.4" r="2.4" fill="#ffe399" opacity="0.35"/><circle cx="339.1" cy="262.8" r="2.0" fill="#ffe399" opacity="0.61"/><circle cx="873.1" cy="94.5" r="0.8" fill="#ffe399" opacity="0.25"/><circle cx="564.3" cy="307.9" r="0.9" fill="#ffe399" opacity="0.74"/><circle cx="7.2" cy="118.6" r="0.6" fill="#ffe399" opacity="0.55"/>
+        <g transform="translate(456 325.52000000000004)">
+        <polygon points="-180,40 0,-110 180,20 0,80" fill="#fbf6ef" stroke="#152230" stroke-width="5"/>
+        <polygon points="0,-110 180,20 20,-10" fill="#ffe399" stroke="#152230" stroke-width="4"/>
+        <polygon points="-180,40 0,80 20,-10" fill="#d97868" stroke="#152230" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf6ef" stroke="#152230" stroke-width="4"/>
+    <text x="46" y="52" fill="#d97868" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">SAKU</text>
+    <text x="46" y="86" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Then let's walk it all the way to the end.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#152230" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Origami Weather · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">3 / 6</text>
+  </svg>

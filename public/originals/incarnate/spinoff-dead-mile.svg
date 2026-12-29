@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg-dm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0d10"/>
+      <stop offset="52%" stop-color="#191e24"/>
+      <stop offset="100%" stop-color="#07080a"/>
+    </linearGradient>
+    <radialGradient id="amber-dm" cx="0.5" cy="0.62" r="0.46">
+      <stop offset="0%" stop-color="#e3a652" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#e3a652" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#e3a652" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road-dm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222830"/>
+      <stop offset="100%" stop-color="#090b0d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="520" fill="url(#bg-dm)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#505862" stroke-width="1.2" opacity="0.55"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#e3a652" stroke-width="0.6" opacity="0.22"/>
+
+  <!-- Headlight haze -->
+  <circle cx="180" cy="316" r="144" fill="url(#amber-dm)"/>
+
+  <!-- Vanishing highway perspective -->
+  <polygon points="158,242 202,242 328,430 32,430" fill="url(#road-dm)" opacity="0.95"/>
+  <line x1="180" y1="246" x2="180" y2="426" stroke="#d8a256" stroke-width="2.4" stroke-dasharray="16 14" opacity="0.72"/>
+
+  <!-- Freightliner silhouette on horizon -->
+  <rect x="148" y="218" width="64" height="36" rx="3" fill="#0d1014" stroke="#6c7580" stroke-width="1.4"/>
+  <rect x="136" y="252" width="88" height="8" rx="2" fill="#3a424c"/>
+  <!-- Amber parking bulbs -->
+  <circle cx="158" cy="244" r="3.4" fill="#e3a652"/>
+  <circle cx="202" cy="244" r="3.4" fill="#e3a652"/>
+  <!-- Headlight beams cone -->
+  <polygon points="158,248 76,426 168,426" fill="#e3a652" opacity="0.09"/>
+  <polygon points="202,248 192,426 284,426" fill="#e3a652" opacity="0.09"/>
+
+  <!-- Milepost marker -->
+  <rect x="276" y="314" width="26" height="44" rx="2" fill="#161b20" stroke="#7c8794" stroke-width="1.4"/>
+  <text x="289" y="334" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="9" font-weight="800" fill="#c9d1d9">I-19</text>
+  <text x="289" y="348" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="10" font-weight="900" fill="#e3a652">109</text>
+
+  <!-- Blowing sleet streaks -->
+  <path d="M62 190 L42 204 M110 218 L90 232 M250 184 L230 198 M298 228 L278 242 M88 292 L64 308 M234 274 L214 288 M142 356 L116 372" stroke="#b0bac4" stroke-width="1" opacity="0.32"/>
+
+  <!-- Header -->
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="5.5" fill="#e3a652">INCARNATE · SPINOFF</text>
+  <line x1="108" y1="66" x2="252" y2="66" stroke="#6c7580" stroke-width="0.9" opacity="0.6"/>
+
+  <!-- Title -->
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#ece8e0">Dead Mile</text>
+
+  <!-- Footer -->
+  <line x1="88" y1="450" x2="272" y2="450" stroke="#505862" stroke-width="0.8" opacity="0.6"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.5" fill="#b7afa2">8 CHAPTERS · INTERSTATE 19</text>
+</svg>

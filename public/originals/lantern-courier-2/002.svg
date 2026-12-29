@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Lantern Courier · Page 2</title>
+      <rect width="1000" height="1500" fill="#fff6e6"/>
+      <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#315669"/>
+    <circle cx="187" cy="111" r="1.5" fill="#8de0d6" opacity="0.30"/><circle cx="284" cy="172" r="2.5" fill="#8de0d6" opacity="0.46"/><circle cx="381" cy="233" r="3.5" fill="#8de0d6" opacity="0.62"/><circle cx="478" cy="294" r="1.5" fill="#8de0d6" opacity="0.78"/><circle cx="575" cy="355" r="2.5" fill="#8de0d6" opacity="0.30"/><circle cx="672" cy="416" r="3.5" fill="#8de0d6" opacity="0.46"/><circle cx="769" cy="37" r="1.5" fill="#8de0d6" opacity="0.62"/><circle cx="866" cy="98" r="2.5" fill="#8de0d6" opacity="0.78"/><circle cx="103" cy="159" r="3.5" fill="#8de0d6" opacity="0.30"/><circle cx="200" cy="220" r="1.5" fill="#8de0d6" opacity="0.46"/><circle cx="297" cy="281" r="2.5" fill="#8de0d6" opacity="0.62"/><circle cx="394" cy="342" r="3.5" fill="#8de0d6" opacity="0.78"/>
+    <path d="M0 446.4Q240 347.20000000000005 500 458.8T916 396.8V620H0Z" fill="#151829" opacity="0.55"/>
+    <circle cx="476.32" cy="302.40000000000003" r="58" fill="#e67f4d" stroke="#1c1c2e" stroke-width="5"/>
+    <path d="M430.32 270.40000000000003L446.32 220.40000000000003L470.32 254.40000000000003M522.3199999999999 270.40000000000003L506.32 220.40000000000003L482.32 254.40000000000003" fill="#e67f4d" stroke="#1c1c2e" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="458.32" cy="296.40000000000003" r="6" fill="#1c1c2e"/><circle cx="494.32" cy="296.40000000000003" r="6" fill="#1c1c2e"/>
+    <path d="M464.32 318.40000000000003Q476.32 332.40000000000003 488.32 318.40000000000003" stroke="#1c1c2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="544" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">At the turning point, nothing looked lost.</text>
+    <text x="48" y="582" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">It had simply waited to be noticed.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#1c3340"/>
+    <circle cx="240" cy="140" r="1.5" fill="#8de0d6" opacity="0.30"/><circle cx="337" cy="201" r="2.5" fill="#8de0d6" opacity="0.46"/><circle cx="434" cy="262" r="3.5" fill="#8de0d6" opacity="0.62"/><circle cx="531" cy="323" r="1.5" fill="#8de0d6" opacity="0.78"/><circle cx="628" cy="384" r="2.5" fill="#8de0d6" opacity="0.30"/><circle cx="725" cy="445" r="3.5" fill="#8de0d6" opacity="0.46"/><circle cx="822" cy="506" r="1.5" fill="#8de0d6" opacity="0.62"/><circle cx="59" cy="567" r="2.5" fill="#8de0d6" opacity="0.78"/><circle cx="156" cy="60" r="3.5" fill="#8de0d6" opacity="0.30"/><circle cx="253" cy="121" r="1.5" fill="#8de0d6" opacity="0.46"/><circle cx="350" cy="182" r="2.5" fill="#8de0d6" opacity="0.62"/><circle cx="447" cy="243" r="3.5" fill="#8de0d6" opacity="0.78"/>
+    <path d="M0 538.56Q240 418.88000000000005 500 553.52T916 478.72V748H0Z" fill="#151829" opacity="0.55"/>
+    <circle cx="476.32" cy="348.96000000000004" r="74" fill="#8de0d6" opacity="0.22"/>
+      <rect x="442.32" y="310.96000000000004" width="68" height="90" rx="18" fill="#8de0d6" stroke="#1c1c2e" stroke-width="5"/>
+      <path d="M454.32 310.96000000000004v-18h44v18M476.32 400.96000000000004v36" stroke="#1c1c2e" stroke-width="5" fill="none"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="672" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">By the time the harbor bells rang once,</text>
+    <text x="48" y="710" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">the sky opened wide above the rooftops.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <text x="500" y="1474" text-anchor="middle" fill="#1c1c2e" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+    </svg>

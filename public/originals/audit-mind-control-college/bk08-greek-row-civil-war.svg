@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg-bk08-greek-row-civil-war" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14080f"/>
+      <stop offset="0.55" stop-color="#3a1026"/>
+      <stop offset="1" stop-color="#090306"/>
+    </linearGradient>
+    <radialGradient id="glow-bk08-greek-row-civil-war" cx="0.5" cy="0.6" r="0.45">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg-bk08-greek-row-civil-war)"/>
+  <circle cx="300" cy="545" r="245" fill="url(#glow-bk08-greek-row-civil-war)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#fb7185" stroke-width="2" opacity="0.4"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#facc15" stroke-width="1" opacity="0.32"/>
+
+  <rect x="210" y="76" width="180" height="32" rx="16" fill="#fb7185" fill-opacity="0.2" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#facc15" letter-spacing="4">RATED R · 18+</text>
+
+  <text x="300" y="152" text-anchor="middle" font-size="17" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#facc15" letter-spacing="6">AUDIT · BOOK VIII</text>
+  <text x="300" y="232" text-anchor="middle" font-size="54" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#fff2f4" letter-spacing="2"><tspan x="300" dy="0">GREEK ROW</tspan><tspan x="300" dy="58">CIVIL WAR</tspan></text>
+  <line x1="160" y1="322" x2="440" y2="322" stroke="#facc15" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="352" text-anchor="middle" font-size="15" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#fb7185" letter-spacing="4">ALPHA BETA · SIGMA TAU</text>
+
+  
+        <line x1="200" y1="445" x2="400" y2="645" stroke="#fb7185" stroke-width="5"/>
+        <line x1="400" y1="445" x2="200" y2="645" stroke="#facc15" stroke-width="5"/>
+        <circle cx="300" cy="545" r="108" fill="none" stroke="#fb7185" stroke-width="2.5" opacity="0.65"/>
+        <polygon points="300,490 345,545 300,600 255,545" fill="#facc15" fill-opacity="0.25" stroke="#facc15" stroke-width="3"/>
+
+  <text x="300" y="760" text-anchor="middle" font-size="18" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#fff2f4" letter-spacing="5">ALDERBROOK STATE</text>
+  <text x="300" y="794" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="600" fill="#facc15" letter-spacing="3" opacity="0.88">A MIND CONTROLLER AT A NORMAL COLLEGE</text>
+  <text x="300" y="832" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#fb7185" letter-spacing="4" opacity="0.8">KITSUNE ORIGINALS</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Umber Press · 03 / First Edition · Page 4</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#4a3a32"/>
+    <circle cx="501" cy="291" r="1.4" fill="#ffe099" opacity="0.28"/><circle cx="580" cy="344" r="2.4" fill="#ffe099" opacity="0.44"/><circle cx="659" cy="397" r="3.4" fill="#ffe099" opacity="0.60"/><circle cx="738" cy="450" r="1.4" fill="#ffe099" opacity="0.76"/><circle cx="817" cy="63" r="2.4" fill="#ffe099" opacity="0.28"/><circle cx="36" cy="116" r="3.4" fill="#ffe099" opacity="0.44"/><circle cx="115" cy="169" r="1.4" fill="#ffe099" opacity="0.60"/><circle cx="194" cy="222" r="2.4" fill="#ffe099" opacity="0.76"/><circle cx="273" cy="275" r="3.4" fill="#ffe099" opacity="0.28"/><circle cx="352" cy="328" r="1.4" fill="#ffe099" opacity="0.44"/><circle cx="431" cy="381" r="2.4" fill="#ffe099" opacity="0.60"/><circle cx="510" cy="434" r="3.4" fill="#ffe099" opacity="0.76"/><circle cx="589" cy="47" r="1.4" fill="#ffe099" opacity="0.28"/><circle cx="668" cy="100" r="2.4" fill="#ffe099" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 372.2Q476.32 211.2 611.3199999999999 372.2" stroke="#ffe099" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 374.2H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="302.2" r="15" fill="#78b0c4" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="302.2" r="15" fill="#ffe099" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Someone had tucked a pressed leaf inside</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">marking the exact page where they paused.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#261e1a"/>
+    <circle cx="544" cy="72" r="1.4" fill="#ffe099" opacity="0.28"/><circle cx="623" cy="125" r="2.4" fill="#ffe099" opacity="0.44"/><circle cx="702" cy="178" r="3.4" fill="#ffe099" opacity="0.60"/><circle cx="781" cy="231" r="1.4" fill="#ffe099" opacity="0.76"/><circle cx="860" cy="284" r="2.4" fill="#ffe099" opacity="0.28"/><circle cx="79" cy="337" r="3.4" fill="#ffe099" opacity="0.44"/><circle cx="158" cy="390" r="1.4" fill="#ffe099" opacity="0.60"/><circle cx="237" cy="443" r="2.4" fill="#ffe099" opacity="0.76"/><circle cx="316" cy="496" r="3.4" fill="#ffe099" opacity="0.28"/><circle cx="395" cy="549" r="1.4" fill="#ffe099" opacity="0.44"/><circle cx="474" cy="34" r="2.4" fill="#ffe099" opacity="0.60"/><circle cx="553" cy="87" r="3.4" fill="#ffe099" opacity="0.76"/><circle cx="632" cy="140" r="1.4" fill="#ffe099" opacity="0.28"/><circle cx="711" cy="193" r="2.4" fill="#ffe099" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M381.32 433.48V337.48L476.32 265.48L571.3199999999999 337.48V433.48Z" fill="#78b0c4" stroke="#191a28" stroke-width="5"/>
+        <rect x="442.32" y="353.48" width="68" height="46" rx="6" fill="#ffe099" stroke="#191a28" stroke-width="4"/>
+        <path d="M456.32 433.48V399.48h40v34" fill="#191a28"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Beyond the archway, lanterns swayed slowly</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">counting the wind along the quiet street.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">4</text>
+      </svg>

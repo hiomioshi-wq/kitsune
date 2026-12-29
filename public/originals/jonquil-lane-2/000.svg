@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b261a"/><stop offset="1" stop-color="#544a33"/></linearGradient></defs>
+      <rect width="1000" height="1500" fill="url(#g)"/>
+      <circle cx="500" cy="860" r="300" fill="#fff088" opacity="0.16"/>
+      <polygon points="520,669 546,737 618,741 562,785 580,855 520,815 460,855 478,785 422,741 494,737" fill="#fff088" stroke="#191a28" stroke-width="5"/>
+        <circle cx="520" cy="767" r="20" fill="#9980cc" stroke="#191a28" stroke-width="4"/>
+      <rect x="52" y="56" width="896" height="284" rx="16" fill="#161726" stroke="#fff088" stroke-width="4"/>
+      <text x="96" y="128" fill="#fff088" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold" letter-spacing="5">KITSUNE ORIGINALS</text>
+      <text x="96" y="222" fill="#fff7ea" font-size="64" font-family="Trebuchet MS, sans-serif" font-weight="bold">Jonquil Lane</text>
+      <text x="96" y="290" fill="#fff088" font-size="34" font-family="Trebuchet MS, sans-serif" font-weight="bold">02 / Yellow Row</text>
+      <text x="500" y="1430" text-anchor="middle" fill="#fff7ea" font-size="26" font-family="Trebuchet MS, sans-serif" opacity="0.8">CC BY 4.0 · Kitsune Originals</text>
+    </svg>

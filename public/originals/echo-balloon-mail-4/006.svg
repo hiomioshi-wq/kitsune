@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Echo Balloon Mail · Ch. 4 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff8ee"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1285664"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1285664-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b4d"/><stop offset="1" stop-color="#4d6fa3"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1285664)">
+        <rect width="912" height="620" fill="url(#cp3-1285664-g)"/>
+        <ellipse cx="454.4" cy="523.3" rx="9" ry="4.5" fill="#ffd27a" opacity="0.52" transform="rotate(214 454.4 523.3)"/><ellipse cx="53.7" cy="350.9" rx="9" ry="4.5" fill="#ffd27a" opacity="0.63" transform="rotate(50 53.7 350.9)"/><ellipse cx="219.9" cy="25.9" rx="9" ry="4.5" fill="#ffd27a" opacity="0.44" transform="rotate(190 219.9 25.9)"/><ellipse cx="857.5" cy="333.0" rx="9" ry="4.5" fill="#ffd27a" opacity="0.56" transform="rotate(144 857.5 333.0)"/><ellipse cx="515.2" cy="499.1" rx="9" ry="4.5" fill="#ffd27a" opacity="0.72" transform="rotate(129 515.2 499.1)"/><ellipse cx="165.7" cy="195.8" rx="9" ry="4.5" fill="#ffd27a" opacity="0.61" transform="rotate(160 165.7 195.8)"/><ellipse cx="33.0" cy="542.2" rx="9" ry="4.5" fill="#ffd27a" opacity="0.65" transform="rotate(45 33.0 542.2)"/><ellipse cx="311.0" cy="126.6" rx="9" ry="4.5" fill="#ffd27a" opacity="0.49" transform="rotate(126 311.0 126.6)"/><ellipse cx="429.0" cy="200.4" rx="9" ry="4.5" fill="#ffd27a" opacity="0.78" transform="rotate(148 429.0 200.4)"/><ellipse cx="869.0" cy="492.4" rx="9" ry="4.5" fill="#ffd27a" opacity="0.67" transform="rotate(242 869.0 492.4)"/><ellipse cx="823.2" cy="108.2" rx="9" ry="4.5" fill="#ffd27a" opacity="0.50" transform="rotate(133 823.2 108.2)"/><ellipse cx="711.5" cy="150.6" rx="9" ry="4.5" fill="#ffd27a" opacity="0.83" transform="rotate(16 711.5 150.6)"/><ellipse cx="566.7" cy="517.6" rx="9" ry="4.5" fill="#ffd27a" opacity="0.68" transform="rotate(128 566.7 517.6)"/><ellipse cx="117.7" cy="223.6" rx="9" ry="4.5" fill="#ffd27a" opacity="0.66" transform="rotate(109 117.7 223.6)"/><ellipse cx="240.2" cy="209.1" rx="9" ry="4.5" fill="#ffd27a" opacity="0.69" transform="rotate(31 240.2 209.1)"/><ellipse cx="205.7" cy="316.8" rx="9" ry="4.5" fill="#ffd27a" opacity="0.42" transform="rotate(70 205.7 316.8)"/>
+        <circle cx="456" cy="235.6" r="126" fill="#ffd27a" stroke="#121a30" stroke-width="5"/>
+        <path d="M 336 235.6 Q 456 384.4 576 235.6" fill="none" stroke="#e06d6d" stroke-width="18"/>
+        <line x1="416" y1="310" x2="428" y2="372" stroke="#121a30" stroke-width="4"/>
+        <line x1="496" y1="310" x2="484" y2="372" stroke="#121a30" stroke-width="4"/>
+        <rect x="416" y="372" width="80" height="58" rx="8" fill="#fff8ee" stroke="#121a30" stroke-width="5"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fff8ee" stroke="#121a30" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Soft morning light settled over the town below.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#121a30" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1285665"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1285665-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b4d"/><stop offset="1" stop-color="#4d6fa3"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1285665)">
+        <rect width="912" height="736" fill="url(#cp3-1285665-g)"/>
+        <circle cx="454.8" cy="447.2" r="1.2" fill="#ffd27a" opacity="0.42"/><circle cx="661.5" cy="150.1" r="1.9" fill="#ffd27a" opacity="0.49"/><circle cx="683.8" cy="47.5" r="2.8" fill="#ffd27a" opacity="0.68"/><circle cx="836.4" cy="233.9" r="2.0" fill="#ffd27a" opacity="0.71"/><circle cx="654.9" cy="392.4" r="2.0" fill="#ffd27a" opacity="0.57"/><circle cx="795.9" cy="420.4" r="0.9" fill="#ffd27a" opacity="0.54"/><circle cx="140.1" cy="151.4" r="2.2" fill="#ffd27a" opacity="0.43"/><circle cx="137.6" cy="393.0" r="2.7" fill="#ffd27a" opacity="0.44"/><circle cx="395.5" cy="444.7" r="2.4" fill="#ffd27a" opacity="0.68"/><circle cx="738.2" cy="294.8" r="1.9" fill="#ffd27a" opacity="0.66"/><circle cx="579.3" cy="30.7" r="2.6" fill="#ffd27a" opacity="0.68"/><circle cx="350.3" cy="115.8" r="1.6" fill="#ffd27a" opacity="0.63"/><circle cx="838.4" cy="90.4" r="1.8" fill="#ffd27a" opacity="0.52"/><circle cx="163.7" cy="68.0" r="0.8" fill="#ffd27a" opacity="0.80"/><circle cx="208.5" cy="431.4" r="1.5" fill="#ffd27a" opacity="0.41"/><circle cx="795.8" cy="33.3" r="1.0" fill="#ffd27a" opacity="0.37"/><circle cx="271.0" cy="27.0" r="0.8" fill="#ffd27a" opacity="0.41"/><circle cx="391.1" cy="476.1" r="1.3" fill="#ffd27a" opacity="0.34"/><circle cx="887.1" cy="455.5" r="2.2" fill="#ffd27a" opacity="0.38"/><circle cx="301.3" cy="37.3" r="2.0" fill="#ffd27a" opacity="0.78"/><circle cx="776.1" cy="280.0" r="2.7" fill="#ffd27a" opacity="0.37"/><circle cx="107.2" cy="334.4" r="1.1" fill="#ffd27a" opacity="0.60"/><circle cx="204.0" cy="461.2" r="1.1" fill="#ffd27a" opacity="0.66"/><circle cx="220.6" cy="266.4" r="1.6" fill="#ffd27a" opacity="0.43"/><circle cx="308.1" cy="232.3" r="1.9" fill="#ffd27a" opacity="0.49"/><circle cx="212.1" cy="394.9" r="2.6" fill="#ffd27a" opacity="0.77"/><circle cx="882.7" cy="179.4" r="1.8" fill="#ffd27a" opacity="0.44"/><circle cx="159.3" cy="179.7" r="1.4" fill="#ffd27a" opacity="0.55"/><circle cx="274.4" cy="89.6" r="1.4" fill="#ffd27a" opacity="0.65"/><circle cx="456.1" cy="27.2" r="1.4" fill="#ffd27a" opacity="0.36"/><circle cx="121.9" cy="178.3" r="2.0" fill="#ffd27a" opacity="0.50"/><circle cx="83.5" cy="21.5" r="2.5" fill="#ffd27a" opacity="0.42"/><circle cx="348.7" cy="431.8" r="1.3" fill="#ffd27a" opacity="0.26"/><circle cx="636.6" cy="118.7" r="1.4" fill="#ffd27a" opacity="0.67"/><circle cx="825.0" cy="458.9" r="2.0" fill="#ffd27a" opacity="0.78"/><circle cx="605.2" cy="373.0" r="0.9" fill="#ffd27a" opacity="0.41"/><circle cx="579.1" cy="329.3" r="2.8" fill="#ffd27a" opacity="0.28"/><circle cx="883.2" cy="234.2" r="1.0" fill="#ffd27a" opacity="0.67"/>
+        <circle cx="456" cy="279.68" r="126" fill="#ffd27a" stroke="#121a30" stroke-width="5"/>
+        <path d="M 336 279.68 Q 456 456.32 576 279.68" fill="none" stroke="#e06d6d" stroke-width="18"/>
+        <line x1="416" y1="368" x2="428" y2="441.59999999999997" stroke="#121a30" stroke-width="4"/>
+        <line x1="496" y1="368" x2="484" y2="441.59999999999997" stroke="#121a30" stroke-width="4"/>
+        <rect x="416" y="441.59999999999997" width="80" height="58" rx="8" fill="#fff8ee" stroke="#121a30" stroke-width="5"/>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff8ee" stroke="#121a30" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 4: Basket Full of Lanterns · Kitsune</text><text x="46" y="96" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Originals (CC BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#121a30" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Echo Balloon Mail · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#121a30" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

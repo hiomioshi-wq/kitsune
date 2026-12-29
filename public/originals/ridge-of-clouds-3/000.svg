@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Ridge of Clouds · Ch. 3: Hut at 3400m · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)">
+    <rect x="0" y="0" width="916" height="600" fill="#293b5f"/>
+    <circle cx="710" cy="145" r="78" fill="#ffd38c" opacity=".9"/>
+    <polygon points="0,470 290,190 560,470" fill="#46587b"/>
+    <polygon points="290,190 220,260 270,250 295,280 330,252 360,262" fill="#fff4da"/>
+    <polygon points="280,500 580,150 916,500" fill="#2c3a57"/>
+    <polygon points="580,150 495,248 545,235 585,270 625,238 665,250" fill="#fff4da"/>
+    <rect x="0" y="465" width="916" height="135" fill="#7ea1d6" opacity=".45"/>
+  </g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#7ea1d6" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · ADVENTURE</text>
+  <text x="92" y="224" fill="#fff4da" font-size="64" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ridge of Clouds</text>
+  <text x="92" y="294" fill="#ffd38c" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 3: Hut at 3400m</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">A timber shelter greets her with hot barley tea and a logbook </text>
+  <text x="92" y="1408" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">full of sketches.</text>
+</svg>

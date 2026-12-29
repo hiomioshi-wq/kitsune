@@ -109,7 +109,7 @@ export const PLUSH = [["otter", "Otter plush", "🦦"], ["crab", "Crab plush", "
 export const GIFT_TIERS = [["drift", "Driftwood Gift", 120, 300, "A rough little parcel"], ["moon", "Moonwake Gift", 320, 300, "Tied with moonlight ribbon"], ["star", "Starlight Gift", 850, 300, "It hums faintly"]];
 const GIFT_WAIT = 5 * 60 * 1000;
 
-const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0; }, rngFor = (k) => { let h = hash(k); return () => { h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0; return h / 4294967296; }; };
+import { hashStr as hash, rngFor } from "../util.js";
 
 export function ensureWild(b) {
   const record = (v) => v && typeof v === "object" && !Array.isArray(v);

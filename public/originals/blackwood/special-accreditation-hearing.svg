@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#190b16"/>
+      <stop offset="100%" stop-color="#3a1626"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <rect x="190" y="210" width="220" height="290" rx="14" fill="none" stroke="#ffd27a" stroke-width="3"/>
+  <rect x="255" y="185" width="90" height="44" rx="8" fill="#190b16" stroke="#ffd27a" stroke-width="3"/>
+  <line x1="225" y1="295" x2="375" y2="295" stroke="#e879f9" stroke-width="3"/>
+  <line x1="225" y1="340" x2="345" y2="340" stroke="#ffd27a" stroke-width="2.5"/>
+  <line x1="225" y1="385" x2="360" y2="385" stroke="#ffd27a" stroke-width="2.5"/>
+  <rect x="235" y="422" width="130" height="38" rx="6" fill="none" stroke="#f43f5e" stroke-width="3"/>
+  <text x="300" y="447" text-anchor="middle" font-size="16" font-weight="700" font-family="system-ui,sans-serif" fill="#fda4af" letter-spacing="3">REDACTED</text>
+  <text x="300" y="715" text-anchor="middle" font-size="28" font-family="Georgia,serif" fill="#fff1d0">THE COATROOM</text>
+  <text x="300" y="752" text-anchor="middle" font-size="28" font-family="Georgia,serif" fill="#fff1d0">APPEAL</text>
+  <text x="300" y="794" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#ffd27a" letter-spacing="4">BLACKWOOD SPECIAL EPISODE</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Folio at Midnight · Ch. 4 · Page 5</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3734137"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp5-3734137-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3734137)">
+        <rect width="912" height="730" fill="url(#cp5-3734137-g)"/>
+        <circle cx="373.9" cy="267.7" r="1.3" fill="#b8f2b2" opacity="0.72"/><circle cx="635.2" cy="206.8" r="2.1" fill="#b8f2b2" opacity="0.42"/><circle cx="465.1" cy="60.3" r="1.8" fill="#b8f2b2" opacity="0.36"/><circle cx="278.8" cy="136.2" r="0.8" fill="#b8f2b2" opacity="0.77"/><circle cx="472.9" cy="169.6" r="2.2" fill="#b8f2b2" opacity="0.45"/><circle cx="3.5" cy="250.2" r="0.8" fill="#b8f2b2" opacity="0.27"/><circle cx="170.3" cy="185.9" r="0.8" fill="#b8f2b2" opacity="0.48"/><circle cx="567.9" cy="216.1" r="1.3" fill="#b8f2b2" opacity="0.79"/><circle cx="840.9" cy="413.3" r="2.5" fill="#b8f2b2" opacity="0.79"/><circle cx="220.5" cy="26.0" r="1.4" fill="#b8f2b2" opacity="0.41"/><circle cx="728.1" cy="31.8" r="0.9" fill="#b8f2b2" opacity="0.68"/><circle cx="94.5" cy="427.8" r="2.4" fill="#b8f2b2" opacity="0.31"/><circle cx="800.8" cy="34.0" r="1.2" fill="#b8f2b2" opacity="0.60"/><circle cx="768.9" cy="64.2" r="1.6" fill="#b8f2b2" opacity="0.38"/><circle cx="772.5" cy="23.4" r="0.9" fill="#b8f2b2" opacity="0.79"/><circle cx="25.0" cy="233.9" r="0.8" fill="#b8f2b2" opacity="0.69"/><circle cx="877.1" cy="261.7" r="1.1" fill="#b8f2b2" opacity="0.30"/><circle cx="9.9" cy="191.2" r="1.7" fill="#b8f2b2" opacity="0.45"/><circle cx="281.6" cy="423.7" r="1.8" fill="#b8f2b2" opacity="0.65"/><circle cx="90.9" cy="68.9" r="2.0" fill="#b8f2b2" opacity="0.62"/><circle cx="344.5" cy="280.9" r="1.4" fill="#b8f2b2" opacity="0.49"/><circle cx="28.6" cy="33.4" r="1.9" fill="#b8f2b2" opacity="0.25"/><circle cx="862.4" cy="413.5" r="2.1" fill="#b8f2b2" opacity="0.46"/><circle cx="698.0" cy="419.5" r="0.6" fill="#b8f2b2" opacity="0.77"/><circle cx="249.6" cy="106.6" r="2.0" fill="#b8f2b2" opacity="0.64"/><circle cx="534.8" cy="470.8" r="2.4" fill="#b8f2b2" opacity="0.76"/><circle cx="563.7" cy="19.4" r="1.8" fill="#b8f2b2" opacity="0.54"/><circle cx="475.2" cy="431.2" r="1.5" fill="#b8f2b2" opacity="0.29"/><circle cx="47.0" cy="140.2" r="0.7" fill="#b8f2b2" opacity="0.46"/><circle cx="59.8" cy="345.0" r="2.4" fill="#b8f2b2" opacity="0.74"/><circle cx="545.5" cy="143.1" r="2.0" fill="#b8f2b2" opacity="0.49"/><circle cx="207.6" cy="309.8" r="1.9" fill="#b8f2b2" opacity="0.40"/><circle cx="620.9" cy="249.3" r="1.7" fill="#b8f2b2" opacity="0.26"/><circle cx="801.8" cy="284.8" r="2.1" fill="#b8f2b2" opacity="0.37"/><circle cx="803.6" cy="219.1" r="2.2" fill="#b8f2b2" opacity="0.69"/><circle cx="385.6" cy="402.7" r="2.3" fill="#b8f2b2" opacity="0.30"/><circle cx="10.1" cy="272.7" r="2.0" fill="#b8f2b2" opacity="0.64"/><circle cx="702.6" cy="363.3" r="2.4" fill="#b8f2b2" opacity="0.45"/>
+        <g transform="translate(456 408.8)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0e211e" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="565" width="864" height="124" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="595" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">TRAVELER</text>
+    <text x="46" y="629" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Save a bookmark here. Tomorrow brings the next</text><text x="46" y="661" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp5-3734138"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp5-3734138-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3734138)">
+        <rect width="912" height="626" fill="url(#cp5-3734138-g)"/>
+        <circle cx="374.2" cy="266.4" r="2.8" fill="#b8f2b2" opacity="0.74"/><circle cx="331.0" cy="74.7" r="0.8" fill="#b8f2b2" opacity="0.38"/><circle cx="17.0" cy="75.1" r="2.8" fill="#b8f2b2" opacity="0.74"/><circle cx="257.7" cy="97.2" r="1.3" fill="#b8f2b2" opacity="0.47"/><circle cx="612.6" cy="151.6" r="0.7" fill="#b8f2b2" opacity="0.39"/><circle cx="633.7" cy="36.7" r="2.3" fill="#b8f2b2" opacity="0.31"/><circle cx="277.3" cy="339.2" r="2.1" fill="#b8f2b2" opacity="0.35"/><circle cx="394.5" cy="29.6" r="2.6" fill="#b8f2b2" opacity="0.32"/><circle cx="807.4" cy="194.3" r="1.2" fill="#b8f2b2" opacity="0.75"/><circle cx="89.7" cy="356.8" r="1.2" fill="#b8f2b2" opacity="0.49"/><circle cx="484.1" cy="389.2" r="2.2" fill="#b8f2b2" opacity="0.44"/><circle cx="645.3" cy="366.4" r="1.1" fill="#b8f2b2" opacity="0.72"/><circle cx="160.5" cy="173.2" r="1.7" fill="#b8f2b2" opacity="0.52"/><circle cx="814.9" cy="373.1" r="1.2" fill="#b8f2b2" opacity="0.61"/><circle cx="740.7" cy="249.8" r="1.6" fill="#b8f2b2" opacity="0.60"/><circle cx="615.1" cy="21.0" r="0.8" fill="#b8f2b2" opacity="0.78"/><circle cx="261.1" cy="85.4" r="2.7" fill="#b8f2b2" opacity="0.43"/><circle cx="715.3" cy="30.0" r="1.0" fill="#b8f2b2" opacity="0.74"/><circle cx="602.9" cy="227.2" r="2.4" fill="#b8f2b2" opacity="0.41"/><circle cx="515.2" cy="0.1" r="2.1" fill="#b8f2b2" opacity="0.53"/><circle cx="127.6" cy="273.0" r="1.7" fill="#b8f2b2" opacity="0.29"/><circle cx="384.1" cy="4.7" r="1.4" fill="#b8f2b2" opacity="0.66"/><circle cx="503.7" cy="222.8" r="1.2" fill="#b8f2b2" opacity="0.49"/><circle cx="764.7" cy="276.5" r="1.9" fill="#b8f2b2" opacity="0.74"/><circle cx="367.8" cy="330.1" r="1.6" fill="#b8f2b2" opacity="0.63"/><circle cx="878.3" cy="207.3" r="1.1" fill="#b8f2b2" opacity="0.34"/><circle cx="442.1" cy="267.1" r="2.5" fill="#b8f2b2" opacity="0.67"/><circle cx="678.9" cy="322.5" r="2.7" fill="#b8f2b2" opacity="0.68"/><circle cx="44.6" cy="43.5" r="2.7" fill="#b8f2b2" opacity="0.32"/><circle cx="584.0" cy="314.5" r="1.0" fill="#b8f2b2" opacity="0.35"/><circle cx="496.9" cy="240.0" r="1.6" fill="#b8f2b2" opacity="0.51"/><circle cx="806.8" cy="51.1" r="1.7" fill="#b8f2b2" opacity="0.69"/><circle cx="836.5" cy="333.5" r="2.2" fill="#b8f2b2" opacity="0.38"/><circle cx="289.3" cy="304.0" r="2.2" fill="#b8f2b2" opacity="0.69"/><circle cx="426.7" cy="405.0" r="1.8" fill="#b8f2b2" opacity="0.80"/><circle cx="708.0" cy="350.0" r="1.8" fill="#b8f2b2" opacity="0.52"/><circle cx="254.7" cy="126.3" r="1.4" fill="#b8f2b2" opacity="0.54"/><circle cx="49.3" cy="174.3" r="1.9" fill="#b8f2b2" opacity="0.66"/>
+        <g transform="translate(456 350.56000000000006)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0e211e" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="52" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">YUU</text>
+    <text x="46" y="86" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Always.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Folio at Midnight · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

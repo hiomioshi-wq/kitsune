@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kitsune</title>
+<meta name="description" content="Read the manga you own, track your series, and read or listen to thousands of public-domain books.">
+<meta name="theme-color" content="#12142a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="Kitsune">
+<meta name="apple-mobile-web-app-title" content="Kitsune">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="msapplication-TileColor" content="#1b1d33">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kitsune">
+<meta property="og:title" content="Kitsune (Classic v1)">
+<meta property="og:description" content="Read the manga you own, track your series, and read or listen to thousands of public-domain books.">
+<meta property="og:image" content="/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Kitsune — local-first manga, book, and audiobook reader">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og-image.png">
+<meta name="twitter:image:alt" content="Kitsune — local-first manga, book, and audiobook reader">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+<link rel="alternate" type="application/json+oembed" href="/api/oembed" title="Kitsune">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Shippori+Mincho:wght@400;600&family=Lexend:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Shippori+Mincho:wght@400;600&family=Lexend:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/overhaul.css">
+<link rel="stylesheet" href="/css/suites.css">
+<link rel="stylesheet" href="/css/creative-upgrade.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/premium.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/collectibles.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/css/creative-upgrade.css"><link rel="stylesheet" href="/css/premium.css"><link rel="stylesheet" href="/css/collectibles.css"></noscript>
+<link rel="modulepreload" href="/js/main.js">
+<link rel="modulepreload" href="/js/lite.js">
+<link rel="modulepreload" href="/js/util.js">
+<link rel="modulepreload" href="/js/store.js">
+<script>
+  // Storage fallback for sandboxed / third-party iframes where storage access throws SecurityError.
+  (function () {
+    const memStore = () => {
+      const m = new Map();
+      return {
+        get length() { return m.size; },
+        key(i) { return [...m.keys()][i] ?? null; },
+        getItem(k) { return m.has(String(k)) ? m.get(String(k)) : null; },
+        setItem(k, v) { m.set(String(k), String(v)); },
+        removeItem(k) { m.delete(String(k)); },
+        clear() { m.clear(); }
+      };
+    };
+    for (const name of ["localStorage", "sessionStorage"]) {
+      let ok = false;
+      try { const s = window[name]; s.setItem("__kt_t", "1"); s.removeItem("__kt_t"); ok = true; } catch {}
+      if (!ok) {
+        try { Object.defineProperty(window, name, { value: memStore(), configurable: true }); } catch {}
+      }
+    }
+    // Early iframe & embed-mode detection before paint (prevents layout/theme flash).
+    const root = document.documentElement;
+    let inFrame = false;
+    try { inFrame = window.self !== window.top; } catch { inFrame = true; }
+    const sp = new URLSearchParams(location.search);
+    const hq = location.hash.includes("?") ? new URLSearchParams(location.hash.split("?")[1]) : null;
+    const param = (k) => sp.get(k) ?? hq?.get(k) ?? null;
+    const isEmbed = inFrame || param("embed") === "1" || param("iframe") === "1" || param("chrome") != null;
+    const anc = (() => { try { return [...(location.ancestorOrigins || [])].join(" "); } catch { return ""; } })();
+    const inWebSim = inFrame && (/websim\./i.test(document.referrer) || /websim\./i.test(anc) || param("websim") === "1");
+    if (inFrame) root.classList.add("in-iframe");
+    if (inWebSim) root.classList.add("in-websim");
+    if (isEmbed) root.classList.add("is-embed");
+    const chrome = param("chrome") || (param("embed") === "1" || param("iframe") === "1" ? "minimal" : inFrame ? "minimal" : "full");
+    if (isEmbed) root.classList.add("embed-chrome-" + (chrome === "0" ? "none" : chrome));
+    if (param("locked") === "1" || param("nav") === "0") root.classList.add("embed-locked");
+    const hide = (param("hide") || "").split(",").map((x) => x.trim()).filter(Boolean);
+    for (const h of hide) root.classList.add("embed-hide-" + h);
+    const viewParam = param("view");
+    if (viewParam && (!location.hash || location.hash === "#")) {
+      try { history.replaceState(null, "", location.pathname + location.search + "#" + viewParam.replace(/^#/, "")); } catch {}
+    }
+    window.__kitsuneEmbed = { inFrame, inWebSim, isEmbed, chrome: chrome === "0" ? "none" : chrome, locked: param("locked") === "1" || param("nav") === "0", hide, theme: param("theme"), accent: param("accent") };
+  })();
+  // Apply saved theme before paint.
+  try {
+    const p = JSON.parse(localStorage.getItem("kitsune.profile") || '"main"');
+    const key = (k) => (p === "main" ? "kitsune." : `kitsune.${p}.`) + k;
+    const get = (k) => { try { return JSON.parse(localStorage.getItem(key(k)) || "null"); } catch { return null; } };
+    const [t] = get("theme") || [];
+    const ovTheme = window.__kitsuneEmbed?.theme;
+    if (ovTheme && ovTheme !== "system") document.documentElement.dataset.theme = ovTheme;
+    else if (ovTheme === "system") delete document.documentElement.dataset.theme;
+    else if (t && t !== "system") document.documentElement.dataset.theme = t;
+    // Custom theme and cursor, compiled earlier by themes.js
+    const addCss = (id, text) => { const el = document.createElement("style"); el.id = id; el.textContent = text; document.head.appendChild(el); };
+    const css = get("themeCss"), mode = get("themeMode"), cur = get("cursorCss");
+    if (css) { document.documentElement.dataset.theme = mode || "dark"; addCss("kt-theme", css); }
+    if (cur) addCss("kt-cursor", cur);
+    const dc = get("decorCss"); if (dc) addCss("kt-decor", dc);
+    const s = get("settings") || {};
+    const wallpaper=s.wallpaper||"";
+    let wallpaperImage="";
+    if (wallpaper.startsWith("saved:")) { const saved=(s.savedWallpapers||[]).find((item)=>item.id===wallpaper.slice(6)); if(saved?.data) wallpaperImage=`url("${saved.data}")`; }
+    else if (wallpaper.startsWith("custom:")) wallpaperImage=`url("${wallpaper.slice(7)}")`;
+    else if (wallpaper) { try { wallpaperImage=localStorage.getItem(key("wallpaperCss"))||""; } catch {} }
+    if (wallpaperImage) {
+      const root=document.documentElement.style; const zoom=Math.min(180,Math.max(50,Number(s.wallpaperZoom)||100));
+      root.setProperty("--user-wallpaper",wallpaperImage); root.setProperty("--user-wallpaper-fit",s.wallpaperFit==="contain"?"contain":"cover");
+      root.setProperty("--user-wallpaper-size",s.wallpaperFit==="contain"?`${zoom}% auto`:`${zoom}vw ${zoom}vh`);
+      root.setProperty("--user-wallpaper-position",s.wallpaperPosition||"center"); root.setProperty("--user-wallpaper-attachment",s.wallpaperAttachment==="scroll"?"scroll":"fixed");
+      root.setProperty("--user-wallpaper-dim",String(Math.min(70,Math.max(0,Number(s.wallpaperDim)||0))/100)); const tints={warm:"#ffb95e",rose:"#dd779d",ocean:"#54adcc",moss:"#7da466",custom:s.wallpaperTintColor}; const tint=tints[s.wallpaperTint],strength=Math.min(40,Math.max(5,Number(s.wallpaperTintStrength)||17)); root.setProperty("--user-wallpaper-tint",tint&&/^#[0-9a-f]{6}$/i.test(tint)?`${tint}${Math.round(strength*2.55).toString(16).padStart(2,"0")}`:"transparent");
+    }
+    const iconName=s.faviconChoice==="kitsune"?"fox":s.faviconChoice;
+    const iconHref=s.faviconChoice==="custom"?s.customFavicon:(iconName&&/^[a-z0-9-]+$/i.test(iconName)?iconName:"");
+    if (iconHref) { const href=s.faviconChoice==="custom"?iconHref:`/icons/${iconHref}.svg`; const l=document.querySelector('link[rel="icon"]'); if(l) l.href=href; const a=document.querySelector('link[rel="apple-touch-icon"]'); if(a) a.href=href; }
+  } catch {}
+</script>
+<script src="/js/tos-gate.js" defer></script>
+<script src="/js/copyright-guard.js" defer></script>
+<script src="/js/main.js" type="module"></script>
+</head>
+<body>
+  <noscript>
+    <link rel="stylesheet" href="/css/nojs.css">
+    <div class="nojs-banner">
+      <img src="/icon-192.png" alt="Kitsune" width="64" height="64">
+      <h1>Kitsune (No-JS Mode)</h1>
+      <p>JavaScript is disabled. Use the pure HTML/CSS No-JS directory to browse apps, policies, and direct catalog searches.</p>
+      <div class="nojs-actions">
+        <a class="primary" href="/nojs.html">Open No-JS Mode</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/dmca.html">DMCA</a>
+      </div>
+    </div>
+  </noscript>
+  <button class="skip-link" type="button" id="skip-link">Skip to content</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="fox" viewBox="-100 -160 200 260">
+      <path d="M-90 -40 L-60 -150 L-10 -70 L10 -70 L60 -150 L90 -40 L60 50 L0 90 L-60 50 Z" fill="var(--accent)" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M-60 50 L0 90 L60 50 L30 20 L0 40 L-30 20 Z" fill="var(--surface)" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M-52 -8 q15 -14 30 0 M22 -8 q15 -14 30 0" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="0" cy="62" r="10" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 3h3v18H4zM9 3h3v18H9zM14.5 4.2l2.9-.8 4.1 16.4-2.9.8z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-rew" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">15</text></symbol>
+    <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">30</text></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M9 20v-5h6v5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-pages" viewBox="0 0 24 24"><path d="M3 5h8v14H3zM13 5h8v14h-8z"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
+    <symbol id="i-tails" viewBox="0 0 24 24"><path d="M12 20c-3 0-5-2-5-5 0-2 1-3 2-4M12 20c3 0 5-2 5-5 0-2-1-3-2-4M12 20V9M9 11C6 9 4 6 5 3c2 1 4 3 4 6M15 11c3-2 5-5 4-8-2 1-4 3-4 6M12 9c-1-2-1-4 0-6 1 2 1 4 0 6"/></symbol>
+    <symbol id="i-atlas" viewBox="0 0 24 24"><path d="M5 18l4-7 5 3 5-9M5 18h.01M9 11h.01M14 14h.01M19 5h.01"/><circle cx="5" cy="18" r="1.6"/><circle cx="9" cy="11" r="1.6"/><circle cx="14" cy="14" r="1.6"/><circle cx="19" cy="5" r="1.6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+    <symbol id="i-highlight" viewBox="0 0 24 24"><path d="m9 11-5 5v4h4l5-5M14 6l4 4M12 8l6 6 3-3-6-6z"/></symbol>
+    <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><path d="M8 7h.01M8 17h.01"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 0 0 7 7z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M4 4h6l-6 7h6M14 10h6l-6 7h6"/></symbol>
+    <symbol id="i-xray" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.8 14.3c2.3.1 4 1.6 4.6 4.2"/></symbol>
+    <symbol id="i-comics" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h9M12 3v18"/><path d="M15 7.5h3M15 10h2"/><path d="M15.5 15.5c0-1.4 1.1-2.5 2.5-2.5"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><circle cx="5.5" cy="6.3" r=".6" fill="currentColor"/><circle cx="7.8" cy="6.3" r=".6" fill="currentColor"/><circle cx="12" cy="14.2" r="3.2"/><path d="M14.3 16.5l2.2 2.2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v3M3.5 18.5h3"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="6.2"/><path d="M12 8.5v7"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="side" aria-label="Sidebar">
+    <a class="brand" href="#home" aria-label="Kitsune home">
+      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#fox"/></svg>
+      <span class="brand-word">KITSUNE</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary"></nav>
+    <div class="side-foot">
+      <a class="side-momentum" id="side-momentum" href="#stats" aria-label="Today's reading goal and streak" hidden></a>
+      <button class="profile-chip" type="button" id="profile-btn" aria-label="Switch profile"></button>
+      <button class="side-search" type="button" id="open-palette"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Search everything</span><kbd>⌘K</kbd></button>
+      <p class="side-note" id="side-note"></p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand brand-mobile" href="#home" aria-label="Kitsune home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#fox"/></svg><span class="brand-word">KITSUNE</span></a>
+        <div class="crumbs" id="crumbs"></div>
+        <button class="topbar-search" type="button" id="open-palette-top" aria-label="Search everything">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+          <span>Search books, manga, or jump…</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <div class="topbar-right">
+          <button class="profile-dot" type="button" id="profile-btn-m" aria-label="Switch profile"></button>
+          <button class="icon-btn" type="button" id="open-palette-m" aria-label="Search everything"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></button>
+          <button class="icon-btn" type="button" id="theme-toggle-btn" title="Toggle light/dark theme" aria-label="Toggle light/dark theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+          <button class="icon-btn topbar-tools-trigger" type="button" id="topbar-tools-btn" popovertarget="topbar-tools-pop" title="Studio &amp; quick tools" aria-label="Studio &amp; quick tools" aria-haspopup="menu"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg></button>
+          <button class="btn btn-accent topbar-add" type="button" id="add-btn" aria-label="Add to library"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span>Add</span></button>
+        </div>
+        <div class="topbar-tools-pop" id="topbar-tools-pop" popover="auto" role="menu" aria-label="Quick tools">
+          <a class="ttp-item" href="#stats" role="menuitem" title="Reading Stats"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Reading Stats</strong></span></a>
+          <a class="ttp-item" href="#ai" role="menuitem" title="AI Helper"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><span><strong>AI Helper</strong></span></a>
+          <a class="ttp-item" href="#premium" role="menuitem" title="Membership"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span><strong>Membership</strong></span></a>
+          <button class="ttp-item" type="button" id="ambience-btn" role="menuitem" title="Reading soundscapes" aria-label="Reading soundscapes"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg><span><strong>Soundscapes</strong></span></button>
+          <button class="ttp-item" type="button" id="focus-quick-btn" role="menuitem" title="Start 25-min reading focus timer" aria-label="Start 25-min reading focus timer"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span><strong>Focus Timer (25m)</strong></span></button>
+          <button class="ttp-item" type="button" id="theme-picker-btn" role="menuitem" title="Themes &amp; appearance" aria-label="Themes &amp; appearance"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg><span><strong>Themes</strong></span></button>
+          <a class="ttp-item" href="#hub" role="menuitem" title="All Tools"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span><strong>All Tools</strong></span></a>
+        </div>
+      </div>
+    </header>
+    <main id="view" tabindex="-1" aria-label="Kitsune content" aria-live="off"></main>
+    <footer aria-label="Site footer" style="text-align:center;padding:18px 24px 36px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)">
+      Kitsune · <a href="/terms.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terms of Service</a> · <a href="/dmca.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Station Removal / DMCA Contact</a>
+    </footer>
+  </div>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Mobile"></nav>
+
+<div class="player" id="player" hidden></div>
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Manga reader"></div>
+<div class="book" id="book" hidden role="dialog" aria-modal="true" aria-label="Book reader"></div>
+<div class="toast" id="toast" hidden></div>
+<div class="visually-hidden" id="toast-status" role="status" aria-atomic="true"></div>
+<input type="file" id="global-file" multiple hidden>
+</body>
+</html>

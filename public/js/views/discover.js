@@ -7,17 +7,39 @@ const STATUS = { RELEASING: "Ongoing", FINISHED: "Finished", HIATUS: "On hiatus"
 const ORIGIN = { JP: "Manga", KR: "Manhwa", CN: "Manhua", TW: "Manhua" };
 const GENRES = ["Action", "Adventure", "Comedy", "Drama", "Fantasy", "Horror", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller", "Mecha", "Music", "Mahou Shoujo", "Historical", "Gourmet"];
 
-export async function render(view, name, params) {
+export async function render(view, name, params = []) {
   if (name === "manga") return renderManga(view, params[0]);
+  if (name === "find") return renderEmbeddedTab(view, "find", params, "./find.js", name);
+  if (name === "search") return renderEmbeddedTab(view, "search", params, "./search.js", name);
   const tab = params[0] || "browse";
+  if (tab === "find") return renderEmbeddedTab(view, "find", params.slice(1), "./find.js", "find");
+  if (tab === "search") return renderEmbeddedTab(view, "search", params.slice(1), "./search.js", "search");
   if (tab === "classic") return renderClassic(view, params[1] || "");
   if (tab === "free") return renderFree(view);
   if (tab === "shelves") return renderShelves(view);
-  return renderBrowse(view, tab === "search" ? params[1] || "" : "");
+  return renderBrowse(view, "");
 }
 
-const tabsHtml = (cur) => `<div class="tabs" role="tablist">${[["browse", "Browse"], ["shelves", "Curated shelves"], ["classic", "Classic manga · public domain"], ["free", "Read free & official"]].map(([k, l]) => `<button role="tab" type="button" data-dtab="${k}" aria-selected="${cur === k}">${l}</button>`).join("")}</div>`;
+const DISCOVER_TABS = [
+  ["browse", "Browse"],
+  ["search", "Search everywhere"],
+  ["find", "Where to read"],
+  ["shelves", "Curated shelves"],
+  ["classic", "Classic manga"],
+  ["free", "Free & official"],
+];
+const tabsHtml = (cur) => `<div class="tabs" role="tablist">${DISCOVER_TABS.map(([k, l]) => `<button role="tab" type="button" data-dtab="${k}" aria-selected="${cur === k}">${l}</button>`).join("")}</div>`;
 const wireTabs = (view) => $$("[data-dtab]", view).forEach((b) => (b.onclick = () => (location.hash = "discover/" + b.dataset.dtab)));
+
+async function renderEmbeddedTab(view, tab, subParams, modPath, routeName) {
+  view.innerHTML = `<div class="kt-merged-tabs" style="margin-bottom:16px">${tabsHtml(tab)}</div><div data-tab-body></div>`;
+  wireTabs(view);
+  const body = $("[data-tab-body]", view);
+  const mod = await import(modPath);
+  const dispose = await mod.render(body, routeName, subParams);
+  setCrumbs([["Discover", "discover"], [tab === "find" ? "Where to read" : "Search everywhere", "discover/" + tab]], view);
+  return dispose || null;
+}
 const ownedIds = () => new Set(lib.items.map((i) => i.link?.anilistId).filter(Boolean));
 
 function mangaCard(m, owned) {
@@ -137,22 +159,44 @@ const FREE = [
     ["WEBTOON", "https://www.webtoons.com", "Free official webcomics, updated weekly, from Korea and around the world."],
     ["Tapas", "https://tapas.io", "Webcomics and novels; lots of free episodes, plus wait-to-unlock."],
     ["Pocket Comics", "https://www.pocketcomics.com", "Comico's international app with free episodes of licensed series."],
+    ["Manga UP!", "https://global.manga-up.com", "Square Enix's official manga app with daily free chapters."],
+    ["Comikey", "https://comikey.com", "Licensed manga and webtoons with free first chapters and daily unlocks."],
+    ["Azuki", "https://www.azuki.co", "Official digital manga with free preview chapters and simulpubs."],
+    ["Manta", "https://manta.net", "Subscription manhwa and webcomic platform with official translations."],
+    ["Tappytoon", "https://www.tappytoon.com", "Official Korean manhwa and webcomics with wait-to-unlock episodes."],
+    ["KadoComi / ComicWalker", "https://comic-walker.com", "Kadokawa's free official digital manga portal across genres."],
+    ["Pepper&Carrot", "https://www.peppercarrot.com", "Open-source (CC BY 4.0) fantasy webcomic in 70+ languages."],
   ]],
   ["Borrow free with a library card", [
     ["Libby", "https://libbyapp.com", "Borrow manga ebooks from your public library."],
     ["Hoopla", "https://www.hoopladigital.com", "Instant borrows of manga and comics through participating libraries."],
+    ["Comics Plus", "https://comicsplusapp.com", "Unlimited digital manga and graphic novels through participating libraries & schools."],
+    ["Palace Project", "https://thepalaceproject.org", "Free library e-reading app connecting multiple public collections."],
+    ["WorldCat", "https://search.worldcat.org", "Find physical books and manga at public libraries near you."],
   ]],
-  ["Public-domain comics", [
+  ["Public-domain comics & books", [
     ["Kitsune Comics", "#comics", "Webcomics from their creators' own feeds, the whole of xkcd, and Pepper&Carrot in 70+ languages, right here in Kitsune."],
     ["Digital Comic Museum", "https://digitalcomicmuseum.com", "Golden Age comics (1930s–50s) that are in the public domain, free to download."],
     ["Comic Book Plus", "https://comicbookplus.com", "A large library of public-domain comics and magazines."],
+    ["Comic Strip Library", "https://comicstriplibrary.org", "Classic public-domain newspaper comic strips."],
     ["Standard Ebooks", "https://standardebooks.org", "Carefully formatted, proofread public-domain ebooks free to download."],
     ["Project Gutenberg", "https://www.gutenberg.org", "Over 75,000 free public-domain ebooks in EPUB and plain text."],
     ["Open Library", "https://openlibrary.org", "Borrow or read millions of books from the Internet Archive's open catalog."],
+    ["National Diet Library Digital", "https://dl.ndl.go.jp", "Public-domain Japanese ehon, kibyōshi, and Edo woodblock books."],
+    ["LibriVox", "https://librivox.org", "Free volunteer-read audiobooks of public-domain classics."],
+    ["Wikisource", "https://en.wikisource.org", "Community-proofread source texts, poems, and historical works."],
+    ["ManyBooks", "https://manybooks.net", "Free classic and indie ebooks across dozens of genres."],
+    ["DOAB (Open Books)", "https://directory.doabooks.org", "Peer-reviewed open-access academic books and monographs."],
   ]],
   ["Indie & creator-owned comics", [
     ["GlobalComix", "https://globalcomix.com", "Thousands of indie comics and graphic novels with free first issues."],
     ["MANGA Plus Creators", "https://medibang.com/mpc/", "Shueisha & MediBang's global platform for indie manga creators."],
+    ["NamiComi", "https://namicomi.com", "Creator platform for independent manga, comics, and vertical webtoons."],
+    ["VoyceMe", "https://www.voyce.me", "Creator-led anime-style manga and action webtoons."],
+    ["Hiveworks Comics", "https://hiveworkscomics.com", "Collective of acclaimed long-running independent webcomics."],
+    ["itch.io Comics", "https://itch.io/comics", "DRM-free indie manga, zines, and comics from independent artists."],
+    ["Shortbox", "https://shortbox.co.uk", "Independent comic press showcasing vivid anthology zines and manga."],
+    ["Irodori Comics", "https://irodoricomics.com", "DRM-free English indie manga directly from Japanese creators."],
   ]],
 ];
 function renderFree(view) {

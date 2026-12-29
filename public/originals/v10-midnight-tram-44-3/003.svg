@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#f7f3ea"/>
+  <svg x="42" y="38" width="916" height="650" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#111524"/><circle cx="458" cy="160" r="88" fill="#fd79a8"/><rect x="40" y="280" width="110" height="320" fill="#74b9ff"/><rect x="170" y="210" width="130" height="390" fill="#1c2238"/><rect x="320" y="310" width="95" height="290" fill="#74b9ff"/><rect x="435" y="185" width="145" height="415" fill="#1a1f33"/><rect x="605" y="255" width="115" height="345" fill="#74b9ff"/><rect x="745" y="295" width="130" height="305" fill="#1d243b"/><g fill="#fff4da" opacity=".65"><rect x="195" y="240" width="18" height="24"/><rect x="230" y="240" width="18" height="24"/><rect x="468" y="220" width="22" height="28"/><rect x="515" y="220" width="22" height="28"/><rect x="468" y="275" width="22" height="28"/><rect x="635" y="290" width="18" height="24"/></g>
+    <rect x="24" y="24" width="868" height="92" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="66" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">A shared glance says what notes never could.</text>
+    <text x="48" y="100" fill="#4d4d68" font-size="22" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Midnight Tram 44 · Ch. 3</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="708" width="916" height="718" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#111524"/><circle cx="458" cy="160" r="88" fill="#74b9ff"/><rect x="40" y="280" width="110" height="320" fill="#fd79a8"/><rect x="170" y="210" width="130" height="390" fill="#1c2238"/><rect x="320" y="310" width="95" height="290" fill="#fd79a8"/><rect x="435" y="185" width="145" height="415" fill="#1a1f33"/><rect x="605" y="255" width="115" height="345" fill="#fd79a8"/><rect x="745" y="295" width="130" height="305" fill="#1d243b"/><g fill="#fff4da" opacity=".65"><rect x="195" y="240" width="18" height="24"/><rect x="230" y="240" width="18" height="24"/><rect x="468" y="220" width="22" height="28"/><rect x="515" y="220" width="22" height="28"/><rect x="468" y="275" width="22" height="28"/><rect x="635" y="290" width="18" height="24"/></g>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Every detail feels closer than it did yesterday.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 4 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">3</text>
+</svg>

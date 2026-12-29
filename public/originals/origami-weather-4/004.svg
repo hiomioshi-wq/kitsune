@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Origami Weather · Ch. 4 · Page 4</title>
+    <rect width="1000" height="1500" fill="#fbf6ef"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1315610"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1315610-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#58809e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1315610)">
+        <rect width="912" height="620" fill="url(#cp3-1315610-g)"/>
+        <ellipse cx="94.8" cy="36.6" rx="9" ry="4.5" fill="#ffe399" opacity="0.75" transform="rotate(313 94.8 36.6)"/><ellipse cx="52.4" cy="319.7" rx="9" ry="4.5" fill="#ffe399" opacity="0.69" transform="rotate(351 52.4 319.7)"/><ellipse cx="204.7" cy="244.5" rx="9" ry="4.5" fill="#ffe399" opacity="0.61" transform="rotate(287 204.7 244.5)"/><ellipse cx="24.5" cy="413.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.42" transform="rotate(313 24.5 413.9)"/><ellipse cx="839.9" cy="616.0" rx="9" ry="4.5" fill="#ffe399" opacity="0.51" transform="rotate(274 839.9 616.0)"/><ellipse cx="430.9" cy="488.7" rx="9" ry="4.5" fill="#ffe399" opacity="0.79" transform="rotate(84 430.9 488.7)"/><ellipse cx="573.1" cy="216.6" rx="9" ry="4.5" fill="#ffe399" opacity="0.57" transform="rotate(206 573.1 216.6)"/><ellipse cx="182.3" cy="145.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.62" transform="rotate(263 182.3 145.9)"/><ellipse cx="751.6" cy="218.0" rx="9" ry="4.5" fill="#ffe399" opacity="0.62" transform="rotate(62 751.6 218.0)"/><ellipse cx="836.8" cy="278.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.49" transform="rotate(202 836.8 278.1)"/><ellipse cx="355.3" cy="610.0" rx="9" ry="4.5" fill="#ffe399" opacity="0.50" transform="rotate(249 355.3 610.0)"/><ellipse cx="118.0" cy="342.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.53" transform="rotate(104 118.0 342.1)"/><ellipse cx="486.7" cy="206.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.84" transform="rotate(208 486.7 206.9)"/><ellipse cx="537.9" cy="167.7" rx="9" ry="4.5" fill="#ffe399" opacity="0.74" transform="rotate(275 537.9 167.7)"/><ellipse cx="255.1" cy="567.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.55" transform="rotate(285 255.1 567.1)"/><ellipse cx="293.2" cy="98.7" rx="9" ry="4.5" fill="#ffe399" opacity="0.81" transform="rotate(30 293.2 98.7)"/>
+        <g transform="translate(456 322.40000000000003)">
+        <polygon points="-180,40 0,-110 180,20 0,80" fill="#fbf6ef" stroke="#152230" stroke-width="5"/>
+        <polygon points="0,-110 180,20 20,-10" fill="#ffe399" stroke="#152230" stroke-width="4"/>
+        <polygon points="-180,40 0,80 20,-10" fill="#d97868" stroke="#152230" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#fbf6ef" stroke="#152230" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A warm glow spread across the sky as they shared a</text><text x="46" y="529" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">laugh.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#152230" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1315611"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1315611-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#58809e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1315611)">
+        <rect width="912" height="736" fill="url(#cp3-1315611-g)"/>
+        <ellipse cx="95.1" cy="110.2" rx="9" ry="4.5" fill="#ffe399" opacity="0.76" transform="rotate(200 95.1 110.2)"/><ellipse cx="660.2" cy="193.8" rx="9" ry="4.5" fill="#ffe399" opacity="0.65" transform="rotate(146 660.2 193.8)"/><ellipse cx="668.6" cy="332.6" rx="9" ry="4.5" fill="#ffe399" opacity="0.47" transform="rotate(90 668.6 332.6)"/><ellipse cx="3.4" cy="455.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.63" transform="rotate(35 3.4 455.9)"/><ellipse cx="67.6" cy="6.4" rx="9" ry="4.5" fill="#ffe399" opacity="0.46" transform="rotate(21 67.6 6.4)"/><ellipse cx="149.2" cy="258.4" rx="9" ry="4.5" fill="#ffe399" opacity="0.83" transform="rotate(325 149.2 258.4)"/><ellipse cx="680.1" cy="582.3" rx="9" ry="4.5" fill="#ffe399" opacity="0.47" transform="rotate(62 680.1 582.3)"/><ellipse cx="8.9" cy="627.6" rx="9" ry="4.5" fill="#ffe399" opacity="0.69" transform="rotate(115 8.9 627.6)"/><ellipse cx="718.1" cy="705.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.59" transform="rotate(205 718.1 705.1)"/><ellipse cx="706.0" cy="199.1" rx="9" ry="4.5" fill="#ffe399" opacity="0.56" transform="rotate(165 706.0 199.1)"/><ellipse cx="111.3" cy="642.9" rx="9" ry="4.5" fill="#ffe399" opacity="0.76" transform="rotate(90 111.3 642.9)"/><ellipse cx="668.8" cy="405.5" rx="9" ry="4.5" fill="#ffe399" opacity="0.42" transform="rotate(247 668.8 405.5)"/><ellipse cx="758.4" cy="506.2" rx="9" ry="4.5" fill="#ffe399" opacity="0.78" transform="rotate(278 758.4 506.2)"/><ellipse cx="583.9" cy="38.4" rx="9" ry="4.5" fill="#ffe399" opacity="0.47" transform="rotate(200 583.9 38.4)"/><ellipse cx="223.3" cy="352.7" rx="9" ry="4.5" fill="#ffe399" opacity="0.84" transform="rotate(35 223.3 352.7)"/><ellipse cx="883.2" cy="528.3" rx="9" ry="4.5" fill="#ffe399" opacity="0.43" transform="rotate(29 883.2 528.3)"/>
+        <g transform="translate(456 382.72)">
+        <polygon points="-180,40 0,-110 180,20 0,80" fill="#fbf6ef" stroke="#152230" stroke-width="5"/>
+        <polygon points="0,-110 180,20 20,-10" fill="#ffe399" stroke="#152230" stroke-width="4"/>
+        <polygon points="-180,40 0,80 20,-10" fill="#d97868" stroke="#152230" stroke-width="4"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf6ef" stroke="#152230" stroke-width="4"/>
+    <text x="46" y="52" fill="#d97868" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">SAKU</text>
+    <text x="46" y="86" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Hold on—I want to remember this exact minute.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#152230" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Origami Weather · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#152230" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

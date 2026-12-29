@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kitsune Canvas — Ink Sketch &amp; Mind-Map Board</title>
+  <meta name="description" content="A tactile visual thinking board with freehand calligraphy ink, draggable thought cards, bezier connectors, and PNG export.">
+  <meta name="theme-color" content="#10121a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f2a03f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kitsune" href="/opensearch.xml">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Kitsune">
+  <meta name="apple-mobile-web-app-title" content="Kitsune">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kitsune">
+  <meta property="og:title" content="Kitsune Canvas — Ink Sketch &amp; Mind-Map Board">
+  <meta property="og:description" content="A tactile visual thinking board with freehand calligraphy ink, draggable thought cards, bezier connectors, and PNG export.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kitsune Canvas — Ink Sketch &amp; Mind-Map Board — local-first manga, book, and audiobook reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kitsune Canvas — Ink Sketch &amp; Mind-Map Board">
+  <meta name="twitter:description" content="A tactile visual thinking board with freehand calligraphy ink, draggable thought cards, bezier connectors, and PNG export.">
+  <meta name="twitter:image" content="/og-image.png">
+  <meta name="twitter:image:alt" content="Kitsune Canvas — Ink Sketch &amp; Mind-Map Board — local-first manga, book, and audiobook reader">
+  <meta name="msapplication-TileColor" content="#1b1d33">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/canvas/styles.css">
+  <script>
+    try {
+      const p = JSON.parse(localStorage.getItem("kitsuneCanvas.prefs") || "{}");
+      if (p.theme) document.documentElement.dataset.theme = p.theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <noscript><div style="padding:12px 16px;background:#181b30;color:#f4f3fb;border-bottom:1px solid rgba(255,255,255,.15);font:14px/1.4 system-ui,-apple-system,sans-serif;text-align:center">JavaScript is disabled. <a href="/nojs.html" style="color:#f2a03f;font-weight:600;text-decoration:underline">Open Kitsune No-JS Mode →</a></div></noscript>
+  <!-- Top Bar -->
+  <header class="cv-header">
+    <div class="cv-brand">
+      <div class="brand-mark" aria-hidden="true">筆</div>
+      <div>
+        <span class="brand-name">Kitsune Canvas</span>
+        <span class="brand-sub">Ink &amp; Mind-Map Board</span>
+      </div>
+    </div>
+
+    <div class="board-tabs" id="board-tabs"></div>
+
+    <nav class="cv-nav" aria-label="Kitsune suite">
+      <a href="/reader/">Folio</a>
+      <a href="/studio/">Studio</a>
+      <a href="/browser/">Browser</a>
+      <a href="/arcade/">Arcade</a>
+      <a href="/ambient/">Sound</a>
+      <a href="/economy/">Economy</a>
+      <a href="/">Kitsune</a>
+    </nav>
+  </header>
+
+  <!-- Main Canvas Workspace -->
+  <main class="cv-stage" id="cv-stage">
+    <!-- Dot Grid Background -->
+    <div class="cv-grid-bg" id="cv-grid-bg"></div>
+
+    <!-- Freehand Ink Canvas -->
+    <canvas id="ink-canvas" class="ink-canvas"></canvas>
+
+    <!-- SVG Bezier Connector Layer -->
+    <svg id="link-layer" class="link-layer" aria-hidden="true"></svg>
+
+    <!-- Sticky Note / Thought Card Layer -->
+    <div id="node-layer" class="node-layer"></div>
+
+    <!-- Floating Bottom Tool Dock -->
+    <div class="tool-dock" role="toolbar" aria-label="Canvas tools">
+      <button class="tool-btn active" data-tool="select" type="button" title="Select &amp; drag cards (V)">↖ Move</button>
+      <button class="tool-btn" data-tool="note" type="button" title="Add thought card (N)">📝 Card</button>
+      <button class="tool-btn" data-tool="link" type="button" title="Connect two cards (L)">↗ Link</button>
+      <span class="dock-sep"></span>
+      <button class="tool-btn" data-tool="pen" type="button" title="Ink pen (P)">✒️ Ink</button>
+      <button class="tool-btn" data-tool="highlight" type="button" title="Highlighter (H)">🖍 Highlight</button>
+      <button class="tool-btn" data-tool="eraser" type="button" title="Eraser (E)">⌫ Erase</button>
+      <span class="dock-sep"></span>
+      <div class="swatch-row" id="swatch-row" aria-label="Ink &amp; card colors">
+        <button class="swatch active" data-color="#f59e42" style="background:#f59e42" type="button" aria-label="Amber"></button>
+        <button class="swatch" data-color="#4ecdc4" style="background:#4ecdc4" type="button" aria-label="Teal"></button>
+        <button class="swatch" data-color="#f472b6" style="background:#f472b6" type="button" aria-label="Rose"></button>
+        <button class="swatch" data-color="#7aa7f5" style="background:#7aa7f5" type="button" aria-label="Sky"></button>
+        <button class="swatch" data-color="#e8ecf5" style="background:#e8ecf5" type="button" aria-label="Chalk"></button>
+      </div>
+      <span class="dock-sep"></span>
+      <input id="brush-size" type="range" min="2" max="20" value="4" title="Brush width" aria-label="Brush width">
+      <button class="tool-btn" id="theme-btn" type="button" title="Toggle Dark / Paper theme">◐</button>
+      <button class="tool-btn" id="undo-btn" type="button" title="Undo stroke (Ctrl+Z)">↶</button>
+      <button class="tool-btn" id="export-btn" type="button" title="Export ink layer as PNG">PNG</button>
+      <button class="tool-btn danger" id="clear-btn" type="button" title="Clear current board">Clear</button>
+    </div>
+
+    <div class="mode-hint" id="mode-hint">Drag cards to arrange · Double-click any card to edit text</div>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script type="module" src="/canvas/app.js"></script>
+  <script type="module" src="/js/new-years-2027.js" data-ny-app="canvas" data-ny-pos="tr"></script>
+  <script src="/js/os-dock.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Green Stalk Hollow · Ch. 4 · Page 1</title>
+    <rect width="1000" height="1500" fill="#f4f8f0"/>
+    <g transform="translate(44 44)">
+    <defs>
+      <clipPath id="cp2-849029"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp2-849029-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172d23"/><stop offset="1" stop-color="#2f5744"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-849029)">
+      <rect width="912" height="730" fill="url(#cp2-849029-g)"/>
+      <ellipse cx="254.7" cy="296.1" rx="9" ry="4.5" fill="#9be090" opacity="0.69" transform="rotate(360 254.7 296.1)"/><ellipse cx="514.8" cy="607.1" rx="9" ry="4.5" fill="#9be090" opacity="0.43" transform="rotate(102 514.8 607.1)"/><ellipse cx="372.8" cy="13.7" rx="9" ry="4.5" fill="#9be090" opacity="0.46" transform="rotate(11 372.8 13.7)"/><ellipse cx="121.9" cy="474.1" rx="9" ry="4.5" fill="#9be090" opacity="0.79" transform="rotate(352 121.9 474.1)"/><ellipse cx="68.8" cy="596.4" rx="9" ry="4.5" fill="#9be090" opacity="0.49" transform="rotate(14 68.8 596.4)"/><ellipse cx="379.6" cy="399.0" rx="9" ry="4.5" fill="#9be090" opacity="0.68" transform="rotate(141 379.6 399.0)"/><ellipse cx="75.0" cy="504.2" rx="9" ry="4.5" fill="#9be090" opacity="0.71" transform="rotate(354 75.0 504.2)"/><ellipse cx="148.3" cy="67.4" rx="9" ry="4.5" fill="#9be090" opacity="0.56" transform="rotate(352 148.3 67.4)"/><ellipse cx="503.2" cy="112.9" rx="9" ry="4.5" fill="#9be090" opacity="0.55" transform="rotate(8 503.2 112.9)"/><ellipse cx="700.8" cy="152.0" rx="9" ry="4.5" fill="#9be090" opacity="0.41" transform="rotate(129 700.8 152.0)"/><ellipse cx="141.1" cy="232.3" rx="9" ry="4.5" fill="#9be090" opacity="0.77" transform="rotate(54 141.1 232.3)"/><ellipse cx="828.6" cy="305.7" rx="9" ry="4.5" fill="#9be090" opacity="0.82" transform="rotate(212 828.6 305.7)"/><ellipse cx="593.9" cy="670.8" rx="9" ry="4.5" fill="#9be090" opacity="0.61" transform="rotate(218 593.9 670.8)"/><ellipse cx="442.4" cy="121.9" rx="9" ry="4.5" fill="#9be090" opacity="0.43" transform="rotate(93 442.4 121.9)"/><ellipse cx="678.2" cy="305.1" rx="9" ry="4.5" fill="#9be090" opacity="0.50" transform="rotate(51 678.2 305.1)"/><ellipse cx="808.4" cy="139.1" rx="9" ry="4.5" fill="#9be090" opacity="0.69" transform="rotate(138 808.4 139.1)"/>
+      
+        <rect x="117.68" y="0" width="18" height="730" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="115.68" y1="146" x2="143.68" y2="146" stroke="#101f18" stroke-width="4"/>
+            <line x1="115.68" y1="401.50000000000006" x2="143.68" y2="401.50000000000006" stroke="#101f18" stroke-width="4"/><rect x="245.36" y="0" width="24" height="730" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="243.36" y1="248.20000000000002" x2="271.36" y2="248.20000000000002" stroke="#101f18" stroke-width="4"/>
+            <line x1="243.36" y1="511.00000000000006" x2="271.36" y2="511.00000000000006" stroke="#101f18" stroke-width="4"/><rect x="373.03999999999996" y="0" width="18" height="730" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="371.03999999999996" y1="350.40000000000003" x2="399.03999999999996" y2="350.40000000000003" stroke="#101f18" stroke-width="4"/>
+            <line x1="371.03999999999996" y1="401.50000000000006" x2="399.03999999999996" y2="401.50000000000006" stroke="#101f18" stroke-width="4"/><rect x="537.1999999999999" y="0" width="24" height="730" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="535.1999999999999" y1="146" x2="563.1999999999999" y2="146" stroke="#101f18" stroke-width="4"/>
+            <line x1="535.1999999999999" y1="511.00000000000006" x2="563.1999999999999" y2="511.00000000000006" stroke="#101f18" stroke-width="4"/><rect x="664.88" y="0" width="18" height="730" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="662.88" y1="248.20000000000002" x2="690.88" y2="248.20000000000002" stroke="#101f18" stroke-width="4"/>
+            <line x1="662.88" y1="401.50000000000006" x2="690.88" y2="401.50000000000006" stroke="#101f18" stroke-width="4"/><rect x="792.5600000000001" y="0" width="24" height="730" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="790.5600000000001" y1="350.40000000000003" x2="818.5600000000001" y2="350.40000000000003" stroke="#101f18" stroke-width="4"/>
+            <line x1="790.5600000000001" y1="511.00000000000006" x2="818.5600000000001" y2="511.00000000000006" stroke="#101f18" stroke-width="4"/>
+        <circle cx="456" cy="255.49999999999997" r="82" fill="#f4f8f0" opacity=".3"/>
+      <g>
+    <rect x="24" y="565" width="864" height="132" rx="12" fill="#f4f8f0" stroke="#101f18" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Green Stalk Hollow — Firefly Detour. Hundreds of</text><text x="46" y="639" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">tiny lights steer Kiro back to the cedar lantern</text><text x="46" y="671" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">path.</text>
+  </g>
+    </g>
+    <rect width="912" height="730" rx="6" fill="none" stroke="#101f18" stroke-width="6"/>
+  </g>
+    <g transform="translate(44 798)">
+    <defs>
+      <clipPath id="cp2-849030"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp2-849030-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172d23"/><stop offset="1" stop-color="#2f5744"/></linearGradient>
+    </defs>
+    <g clip-path="url(#cp2-849030)">
+      <rect width="912" height="626" fill="url(#cp2-849030-g)"/>
+      <circle cx="255.1" cy="201.9" r="2.1" fill="#f4f8f0" opacity="0.62"/><circle cx="210.6" cy="235.7" r="2.2" fill="#f4f8f0" opacity="0.79"/><circle cx="836.8" cy="31.0" r="1.7" fill="#f4f8f0" opacity="0.70"/><circle cx="100.8" cy="244.7" r="1.1" fill="#f4f8f0" opacity="0.44"/><circle cx="208.5" cy="338.6" r="1.3" fill="#f4f8f0" opacity="0.30"/><circle cx="97.8" cy="44.5" r="0.7" fill="#f4f8f0" opacity="0.63"/><circle cx="182.0" cy="53.9" r="1.9" fill="#f4f8f0" opacity="0.50"/><circle cx="886.9" cy="288.8" r="1.8" fill="#f4f8f0" opacity="0.53"/><circle cx="469.7" cy="309.6" r="1.5" fill="#f4f8f0" opacity="0.39"/><circle cx="569.9" cy="12.3" r="1.2" fill="#f4f8f0" opacity="0.34"/><circle cx="809.2" cy="84.6" r="2.2" fill="#f4f8f0" opacity="0.46"/><circle cx="467.4" cy="170.1" r="2.8" fill="#f4f8f0" opacity="0.62"/><circle cx="865.5" cy="111.1" r="2.4" fill="#f4f8f0" opacity="0.43"/><circle cx="488.4" cy="386.0" r="0.7" fill="#f4f8f0" opacity="0.51"/><circle cx="646.4" cy="399.8" r="1.6" fill="#f4f8f0" opacity="0.73"/><circle cx="486.5" cy="304.9" r="1.4" fill="#f4f8f0" opacity="0.69"/><circle cx="518.0" cy="332.3" r="2.3" fill="#f4f8f0" opacity="0.72"/><circle cx="304.3" cy="257.4" r="2.4" fill="#f4f8f0" opacity="0.79"/><circle cx="822.1" cy="102.1" r="1.4" fill="#f4f8f0" opacity="0.52"/><circle cx="330.8" cy="18.1" r="1.3" fill="#f4f8f0" opacity="0.53"/><circle cx="182.0" cy="248.4" r="1.1" fill="#f4f8f0" opacity="0.61"/><circle cx="747.8" cy="131.6" r="1.7" fill="#f4f8f0" opacity="0.25"/><circle cx="705.6" cy="95.5" r="0.8" fill="#f4f8f0" opacity="0.76"/><circle cx="377.9" cy="111.4" r="2.8" fill="#f4f8f0" opacity="0.73"/><circle cx="21.6" cy="389.2" r="1.8" fill="#f4f8f0" opacity="0.53"/><circle cx="604.6" cy="20.0" r="2.6" fill="#f4f8f0" opacity="0.69"/><circle cx="244.3" cy="363.7" r="1.4" fill="#f4f8f0" opacity="0.69"/><circle cx="686.0" cy="142.6" r="1.5" fill="#f4f8f0" opacity="0.36"/><circle cx="123.6" cy="224.7" r="2.3" fill="#f4f8f0" opacity="0.28"/><circle cx="877.2" cy="380.7" r="1.6" fill="#f4f8f0" opacity="0.39"/><circle cx="476.5" cy="98.1" r="0.7" fill="#f4f8f0" opacity="0.53"/><circle cx="594.2" cy="179.9" r="1.4" fill="#f4f8f0" opacity="0.76"/><circle cx="98.3" cy="326.7" r="2.2" fill="#f4f8f0" opacity="0.59"/><circle cx="737.9" cy="211.8" r="1.9" fill="#f4f8f0" opacity="0.65"/>
+      
+        <rect x="117.68" y="0" width="18" height="626" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="115.68" y1="125.2" x2="143.68" y2="125.2" stroke="#101f18" stroke-width="4"/>
+            <line x1="115.68" y1="344.3" x2="143.68" y2="344.3" stroke="#101f18" stroke-width="4"/><rect x="245.36" y="0" width="24" height="626" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="243.36" y1="212.84" x2="271.36" y2="212.84" stroke="#101f18" stroke-width="4"/>
+            <line x1="243.36" y1="438.20000000000005" x2="271.36" y2="438.20000000000005" stroke="#101f18" stroke-width="4"/><rect x="373.03999999999996" y="0" width="18" height="626" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="371.03999999999996" y1="300.48" x2="399.03999999999996" y2="300.48" stroke="#101f18" stroke-width="4"/>
+            <line x1="371.03999999999996" y1="344.3" x2="399.03999999999996" y2="344.3" stroke="#101f18" stroke-width="4"/><rect x="537.1999999999999" y="0" width="24" height="626" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="535.1999999999999" y1="125.2" x2="563.1999999999999" y2="125.2" stroke="#101f18" stroke-width="4"/>
+            <line x1="535.1999999999999" y1="438.20000000000005" x2="563.1999999999999" y2="438.20000000000005" stroke="#101f18" stroke-width="4"/><rect x="664.88" y="0" width="18" height="626" fill="#5d9e70" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="662.88" y1="212.84" x2="690.88" y2="212.84" stroke="#101f18" stroke-width="4"/>
+            <line x1="662.88" y1="344.3" x2="690.88" y2="344.3" stroke="#101f18" stroke-width="4"/><rect x="792.5600000000001" y="0" width="24" height="626" fill="#9be090" stroke="#101f18" stroke-width="3" opacity=".82"/>
+            <line x1="790.5600000000001" y1="300.48" x2="818.5600000000001" y2="300.48" stroke="#101f18" stroke-width="4"/>
+            <line x1="790.5600000000001" y1="438.20000000000005" x2="818.5600000000001" y2="438.20000000000005" stroke="#101f18" stroke-width="4"/>
+        <circle cx="456" cy="219.1" r="82" fill="#f4f8f0" opacity=".3"/>
+      <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f4f8f0" stroke="#101f18" stroke-width="4"/>
+    <text x="46" y="52" fill="#5d9e70" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KIRO</text>
+    <text x="46" y="86" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">It's quiet out here… the best time to look closer.</text>
+  </g>
+    </g>
+    <rect width="912" height="626" rx="6" fill="none" stroke="#101f18" stroke-width="6"/>
+  </g>
+    <text x="64" y="1464" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Green Stalk Hollow · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#101f18" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

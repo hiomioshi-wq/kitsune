@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Midnight Bookshop · Page 2</title>
+      <rect width="1000" height="1500" fill="#fff6e6"/>
+      <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#262138"/>
+    <circle cx="664" cy="372" r="1.5" fill="#a8e3cb" opacity="0.30"/><circle cx="761" cy="433" r="2.5" fill="#a8e3cb" opacity="0.46"/><circle cx="858" cy="54" r="3.5" fill="#a8e3cb" opacity="0.62"/><circle cx="95" cy="115" r="1.5" fill="#a8e3cb" opacity="0.78"/><circle cx="192" cy="176" r="2.5" fill="#a8e3cb" opacity="0.30"/><circle cx="289" cy="237" r="3.5" fill="#a8e3cb" opacity="0.46"/><circle cx="386" cy="298" r="1.5" fill="#a8e3cb" opacity="0.62"/><circle cx="483" cy="359" r="2.5" fill="#a8e3cb" opacity="0.78"/><circle cx="580" cy="420" r="3.5" fill="#a8e3cb" opacity="0.30"/><circle cx="677" cy="41" r="1.5" fill="#a8e3cb" opacity="0.46"/><circle cx="774" cy="102" r="2.5" fill="#a8e3cb" opacity="0.62"/><circle cx="871" cy="163" r="3.5" fill="#a8e3cb" opacity="0.78"/>
+    <path d="M0 446.4Q240 347.20000000000005 500 458.8T916 396.8V620H0Z" fill="#151829" opacity="0.55"/>
+    <circle cx="476.32" cy="282.40000000000003" r="74" fill="#a8e3cb" opacity="0.22"/>
+      <rect x="442.32" y="244.40000000000003" width="68" height="90" rx="18" fill="#a8e3cb" stroke="#1c1c2e" stroke-width="5"/>
+      <path d="M454.32 244.40000000000003v-18h44v18M476.32 334.40000000000003v36" stroke="#1c1c2e" stroke-width="5" fill="none"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="544" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">They followed the trail past stone lanterns</text>
+    <text x="48" y="582" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">until the evening breeze began to sing.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#463c66"/>
+    <circle cx="717" cy="401" r="1.5" fill="#a8e3cb" opacity="0.30"/><circle cx="814" cy="462" r="2.5" fill="#a8e3cb" opacity="0.46"/><circle cx="51" cy="523" r="3.5" fill="#a8e3cb" opacity="0.62"/><circle cx="148" cy="584" r="1.5" fill="#a8e3cb" opacity="0.78"/><circle cx="245" cy="77" r="2.5" fill="#a8e3cb" opacity="0.30"/><circle cx="342" cy="138" r="3.5" fill="#a8e3cb" opacity="0.46"/><circle cx="439" cy="199" r="1.5" fill="#a8e3cb" opacity="0.62"/><circle cx="536" cy="260" r="2.5" fill="#a8e3cb" opacity="0.78"/><circle cx="633" cy="321" r="3.5" fill="#a8e3cb" opacity="0.30"/><circle cx="730" cy="382" r="1.5" fill="#a8e3cb" opacity="0.46"/><circle cx="827" cy="443" r="2.5" fill="#a8e3cb" opacity="0.62"/><circle cx="64" cy="504" r="3.5" fill="#a8e3cb" opacity="0.78"/>
+    <path d="M0 538.56Q240 418.88000000000005 500 553.52T916 478.72V748H0Z" fill="#151829" opacity="0.55"/>
+    <path d="M356.32 438.96000000000004Q476.32 298.96000000000004 596.3199999999999 438.96000000000004" stroke="#a8e3cb" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M316.32 440.96000000000004H636.3199999999999" stroke="#1c1c2e" stroke-width="6" fill="none"/>
+      <circle cx="416.32" cy="370.96000000000004" r="14" fill="#8fa8e0" stroke="#1c1c2e" stroke-width="4"/>
+      <circle cx="536.3199999999999" cy="370.96000000000004" r="14" fill="#a8e3cb" stroke="#1c1c2e" stroke-width="4"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="672" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">At the turning point, nothing looked lost.</text>
+    <text x="48" y="710" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">It had simply waited to be noticed.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <text x="500" y="1474" text-anchor="middle" fill="#1c1c2e" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+    </svg>

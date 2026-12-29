@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#130e1c"/>
+      <stop offset="100%" stop-color="#36182c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <rect x="190" y="220" width="220" height="270" rx="12" fill="none" stroke="#ffd27a" stroke-width="3"/>
+  <path d="M225 320 L250 345 L295 290" fill="none" stroke="#86efac" stroke-width="4" stroke-linecap="round"/>
+  <line x1="315" y1="322" x2="380" y2="322" stroke="#ffd27a" stroke-width="3"/>
+  <path d="M230 390 L265 425 M265 390 L230 425" fill="none" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+  <line x1="315" y1="408" x2="380" y2="408" stroke="#ffd27a" stroke-width="3"/>
+  <text x="300" y="715" text-anchor="middle" font-size="25" font-family="Georgia,serif" fill="#fff1d0">MANDATORY</text>
+  <text x="300" y="752" text-anchor="middle" font-size="25" font-family="Georgia,serif" fill="#fff1d0">WELLNESS</text>
+  <text x="300" y="794" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#ffd27a" letter-spacing="4">BLACKWOOD SPECIAL EPISODE</text>
+</svg>

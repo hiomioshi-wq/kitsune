@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Garnet Alley · 01 / Bead Tray · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#2e1a1f"/>
+    <circle cx="286" cy="210" r="1.4" fill="#ffcca3" opacity="0.28"/><circle cx="353" cy="263" r="2.4" fill="#ffcca3" opacity="0.44"/><circle cx="420" cy="316" r="3.4" fill="#ffcca3" opacity="0.60"/><circle cx="487" cy="369" r="1.4" fill="#ffcca3" opacity="0.76"/><circle cx="554" cy="422" r="2.4" fill="#ffcca3" opacity="0.28"/><circle cx="621" cy="475" r="3.4" fill="#ffcca3" opacity="0.44"/><circle cx="688" cy="528" r="1.4" fill="#ffcca3" opacity="0.60"/><circle cx="755" cy="41" r="2.4" fill="#ffcca3" opacity="0.76"/><circle cx="822" cy="94" r="3.4" fill="#ffcca3" opacity="0.28"/><circle cx="29" cy="147" r="1.4" fill="#ffcca3" opacity="0.44"/><circle cx="96" cy="200" r="2.4" fill="#ffcca3" opacity="0.60"/><circle cx="163" cy="253" r="3.4" fill="#ffcca3" opacity="0.76"/><circle cx="230" cy="306" r="1.4" fill="#ffcca3" opacity="0.28"/><circle cx="297" cy="359" r="2.4" fill="#ffcca3" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="337.2" r="88" fill="#ffcca3" opacity="0.18"/>
+        <rect x="438.32" y="291.2" width="76" height="98" rx="22" fill="#ffcca3" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 291.2v-20h48v20M476.32 389.2v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">A stray cat curled calmly on the warm sill,</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">listening to the slow tick of the clock.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#59323c"/>
+    <circle cx="329" cy="241" r="1.4" fill="#ffcca3" opacity="0.28"/><circle cx="396" cy="294" r="2.4" fill="#ffcca3" opacity="0.44"/><circle cx="463" cy="347" r="3.4" fill="#ffcca3" opacity="0.60"/><circle cx="530" cy="400" r="1.4" fill="#ffcca3" opacity="0.76"/><circle cx="597" cy="453" r="2.4" fill="#ffcca3" opacity="0.28"/><circle cx="664" cy="38" r="3.4" fill="#ffcca3" opacity="0.44"/><circle cx="731" cy="91" r="1.4" fill="#ffcca3" opacity="0.60"/><circle cx="798" cy="144" r="2.4" fill="#ffcca3" opacity="0.76"/><circle cx="865" cy="197" r="3.4" fill="#ffcca3" opacity="0.28"/><circle cx="72" cy="250" r="1.4" fill="#ffcca3" opacity="0.44"/><circle cx="139" cy="303" r="2.4" fill="#ffcca3" opacity="0.60"/><circle cx="206" cy="356" r="3.4" fill="#ffcca3" opacity="0.76"/><circle cx="273" cy="409" r="1.4" fill="#ffcca3" opacity="0.28"/><circle cx="340" cy="462" r="2.4" fill="#ffcca3" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 386.48Q476.32 225.48000000000002 611.3199999999999 386.48" stroke="#ffcca3" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 388.48H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="316.48" r="15" fill="#80b8c9" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="316.48" r="15" fill="#ffcca3" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Folded neatly inside the cover was a note:</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">remember to pause and enjoy the view.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

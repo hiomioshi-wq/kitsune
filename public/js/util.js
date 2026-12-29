@@ -6,6 +6,32 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const naturalCompare = (a, b) => String(a ?? "").localeCompare(String(b ?? ""), undefined, { numeric: true, sensitivity: "base" });
 export const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 export const uid = (p = "") => p + (crypto.randomUUID ? crypto.randomUUID().slice(0, 13) : Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+// Canonical FNV-1a 32-bit hash & seeded PRNG (shared across World, VN, Xmas, Alerts).
+export function hashStr(s) {
+  const str = String(s ?? "");
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+export function rngFor(seed) {
+  let h = hashStr(seed);
+  return () => {
+    h = (Math.imul(h ^ (h >>> 13), 1274126177) + 7) >>> 0;
+    return h / 4294967296;
+  };
+}
+export const slugify = (s, fallback = "item", max = 60) =>
+  String(s || fallback).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, max) || fallback;
+export async function copyText(text, okMsg = "Copied.", errMsg = "Couldn't copy here.") {
+  try {
+    await navigator.clipboard.writeText(String(text ?? ""));
+    if (okMsg) toast(okMsg);
+    return true;
+  } catch {
+    if (errMsg) toast(errMsg);
+    return false;
+  }
+}
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const IMG_RE = /\.(jpe?g|png|webp|gif|avif|svg|bmp)$/i;
 export const icon = (name, cls = "") => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -22,7 +48,7 @@ export async function api(path, opts = {}) {
   try { res = await fetch("/api/" + path, opts); }
   catch { throw new Error("Kitsune's server isn't reachable. Check your connection."); }
   const type = res.headers.get("content-type") || "";
-  const data = type.includes("json") ? await res.json() : await res.text();
+  const data = type.includes("json") ? await res.json().catch(() => null) : await res.text();
   if (!res.ok) throw new Error(data?.error || `Request failed (${res.status}).`);
   return data;
 }
@@ -71,15 +97,24 @@ export function toast(msg, { action, onAction, ms = 3600 } = {}) {
     clearTimeout(toastAnnouncement);
     toastAnnouncement = setTimeout(() => { status.textContent = action ? msg + " Action available: " + action + "." : msg; }, 50);
   }
-  t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action)}</button>` : ""}`;
+  let effMs = ms;
+  try {
+    const mode = JSON.parse(localStorage.getItem(LS_PREFIX + "settings") || "{}")?.a11y?.toastDuration;
+    if (mode === "sticky") effMs = 0;
+    else if (mode === "long") effMs = Math.max(ms * 2.5, 9000);
+  } catch {}
+  t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button" data-toast-act>${esc(action)}</button>` : ""}${effMs === 0 ? `<button type="button" data-toast-dismiss aria-label="Dismiss notification">Dismiss</button>` : ""}`;
   t.hidden = false;
-  if (action) $("button", t).onclick = () => { t.hidden = true; onAction?.(); };
+  if (action) $("[data-toast-act]", t).onclick = () => { t.hidden = true; onAction?.(); };
+  if (effMs === 0) $("[data-toast-dismiss]", t).onclick = () => { t.hidden = true; };
   clearTimeout(toastTimer);
-  const dismiss = () => {
-    if (t.matches(":hover, :focus-within")) { toastTimer = setTimeout(dismiss, 1000); return; }
-    t.hidden = true;
-  };
-  toastTimer = setTimeout(dismiss, ms);
+  if (effMs > 0) {
+    const dismiss = () => {
+      if (t.matches(":hover, :focus-within")) { toastTimer = setTimeout(dismiss, 1000); return; }
+      t.hidden = true;
+    };
+    toastTimer = setTimeout(dismiss, effMs);
+  }
 }
 
 // ---------- modal ----------
@@ -206,10 +241,31 @@ export function menu(anchor, items) {
 const scripts = {};
 export function loadScript(src) {
   return (scripts[src] ??= new Promise((res, rej) => {
+    if ([...document.scripts].some((x) => x.src === src)) return res();
     const s = document.createElement("script");
     s.src = src; s.onload = res; s.onerror = () => { delete scripts[src]; rej(new Error("A helper library failed to load. Check your connection.")); };
     document.head.append(s);
   }));
+}
+// Shared file download helper (accepts a Blob or raw string/data).
+export function downloadBlob(data, name, type = "application/octet-stream") {
+  const blob = data instanceof Blob ? data : new Blob([data], { type });
+  const a = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 20_000);
+}
+// Shared sleep timer menu for Audiobook & Book Read-Aloud players.
+export function openSleepMenu(anchor, { minutes = [10, 15, 30, 45, 60], active = false, onMinutes, onChapter, onSnooze, onOff, chapterLabel = "At the end of this chapter", itemIcon } = {}) {
+  if (!anchor) return;
+  const rows = [
+    ...(active && onSnooze ? [{ label: "+5 minutes (snooze)", ...(itemIcon && { icon: "sleep" }), run: onSnooze }] : []),
+    ...minutes.map((m) => ({ label: `Stop in ${m} minutes`, ...(itemIcon && { icon: "sleep" }), run: () => onMinutes(m) })),
+    ...(onChapter ? [{ label: chapterLabel, ...(itemIcon && { icon: "toc" }), run: onChapter }] : []),
+    ...(active && onOff ? ["-", { label: "Turn off sleep timer", ...(itemIcon && { icon: "x" }), run: onOff }] : []),
+  ];
+  menu(anchor, rows);
 }
 export const JSZIP = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
 export const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";

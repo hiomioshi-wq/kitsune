@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Birch Observatory · 04 / Star Journal · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#1c2433"/>
+    <circle cx="274" cy="198" r="1.4" fill="#c7e8ff" opacity="0.28"/><circle cx="345" cy="257" r="2.4" fill="#c7e8ff" opacity="0.44"/><circle cx="416" cy="316" r="3.4" fill="#c7e8ff" opacity="0.60"/><circle cx="487" cy="375" r="1.4" fill="#c7e8ff" opacity="0.76"/><circle cx="558" cy="434" r="2.4" fill="#c7e8ff" opacity="0.28"/><circle cx="629" cy="53" r="3.4" fill="#c7e8ff" opacity="0.44"/><circle cx="700" cy="112" r="1.4" fill="#c7e8ff" opacity="0.60"/><circle cx="771" cy="171" r="2.4" fill="#c7e8ff" opacity="0.76"/><circle cx="842" cy="230" r="3.4" fill="#c7e8ff" opacity="0.28"/><circle cx="53" cy="289" r="1.4" fill="#c7e8ff" opacity="0.44"/><circle cx="124" cy="348" r="2.4" fill="#c7e8ff" opacity="0.60"/><circle cx="195" cy="407" r="3.4" fill="#c7e8ff" opacity="0.76"/><circle cx="266" cy="26" r="1.4" fill="#c7e8ff" opacity="0.28"/><circle cx="337" cy="85" r="2.4" fill="#c7e8ff" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="286.2" r="88" fill="#c7e8ff" opacity="0.18"/>
+        <rect x="438.32" y="240.2" width="76" height="98" rx="22" fill="#c7e8ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 240.2v-20h48v20M476.32 338.2v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Under the archway, a stray cat blinked once</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">before leading the way toward the canal.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#354461"/>
+    <circle cx="315" cy="227" r="1.4" fill="#c7e8ff" opacity="0.28"/><circle cx="386" cy="286" r="2.4" fill="#c7e8ff" opacity="0.44"/><circle cx="457" cy="345" r="3.4" fill="#c7e8ff" opacity="0.60"/><circle cx="528" cy="404" r="1.4" fill="#c7e8ff" opacity="0.76"/><circle cx="599" cy="463" r="2.4" fill="#c7e8ff" opacity="0.28"/><circle cx="670" cy="522" r="3.4" fill="#c7e8ff" opacity="0.44"/><circle cx="741" cy="581" r="1.4" fill="#c7e8ff" opacity="0.60"/><circle cx="812" cy="72" r="2.4" fill="#c7e8ff" opacity="0.76"/><circle cx="883" cy="131" r="3.4" fill="#c7e8ff" opacity="0.28"/><circle cx="94" cy="190" r="1.4" fill="#c7e8ff" opacity="0.44"/><circle cx="165" cy="249" r="2.4" fill="#c7e8ff" opacity="0.60"/><circle cx="236" cy="308" r="3.4" fill="#c7e8ff" opacity="0.76"/><circle cx="307" cy="367" r="1.4" fill="#c7e8ff" opacity="0.28"/><circle cx="378" cy="426" r="2.4" fill="#c7e8ff" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 437.48Q476.32 276.48 611.3199999999999 437.48" stroke="#c7e8ff" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 439.48H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="367.48" r="15" fill="#e69c70" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="367.48" r="15" fill="#c7e8ff" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Warm steam curled toward the wooden beams</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">while outside the twilight turned deep blue.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

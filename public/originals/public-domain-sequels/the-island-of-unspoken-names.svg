@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f233b"/>
+      <stop offset="55%" stop-color="#214970"/>
+      <stop offset="100%" stop-color="#081424"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  
+      <circle cx="435" cy="155" r="68" fill="#f5ebd3" opacity="0.85"/>
+      <path d="M0 445 Q150 410 300 445 T600 430 L600 660 L0 660 Z" fill="#214970"/>
+      <path d="M0 515 Q150 485 300 520 T600 500 L600 660 L0 660 Z" fill="#081424"/>
+      <path d="M160 440 L440 440 L405 510 L195 510 Z" fill="#1b1d33" stroke="#f5ebd3" stroke-width="4"/>
+      <line x1="295" y1="440" x2="295" y2="210" stroke="#1b1d33" stroke-width="9"/>
+      <path d="M295 225 Q400 285 385 395 L295 395 Z" fill="#fff6e6"/>
+      <path d="M295 255 Q215 305 220 395 L295 395 Z" fill="#f0c869" opacity="0.85"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#f5ebd3" stroke-width="2" opacity="0.45"/>
+  <rect x="30" y="640" width="540" height="206" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="52" y="718" font-size="46" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33"><tspan x="52" dy="0">The Island of</tspan><tspan x="52" dy="50">Unspoken Names</tspan></text>
+  <text x="52" y="822" font-size="19" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#b42a3a" font-weight="700" letter-spacing="1.2">A KITSUNE ORIGINAL · ODYSSEY SEQUEL</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140c1a"/>
+      <stop offset="100%" stop-color="#351629"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <line x1="300" y1="200" x2="300" y2="440" stroke="#ffd27a" stroke-width="4"/>
+  <line x1="175" y1="265" x2="425" y2="265" stroke="#ffd27a" stroke-width="4"/>
+  <path d="M175 265 L145 345 L205 345 Z" fill="none" stroke="#e879f9" stroke-width="3"/>
+  <path d="M425 265 L395 345 L455 345 Z" fill="none" stroke="#e879f9" stroke-width="3"/>
+  <rect x="240" y="440" width="120" height="18" rx="6" fill="none" stroke="#ffd27a" stroke-width="3"/>
+  <text x="300" y="715" text-anchor="middle" font-size="27" font-family="Georgia,serif" fill="#fff1d0">KEVIN VS. THE</text>
+  <text x="300" y="752" text-anchor="middle" font-size="27" font-family="Georgia,serif" fill="#fff1d0">MICROWAVE</text>
+  <text x="300" y="794" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#ffd27a" letter-spacing="4">BLACKWOOD SPECIAL EPISODE</text>
+</svg>

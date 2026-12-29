@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#08121c"/><stop offset="55%" stop-color="#13293d"/><stop offset="100%" stop-color="#050b11"/></linearGradient>
+    <radialGradient id="gl" cx="0.5" cy="0.58" r="0.46"><stop offset="0%" stop-color="#f0cf7e" stop-opacity="0.34"/><stop offset="65%" stop-color="#f0cf7e" stop-opacity="0.06"/><stop offset="100%" stop-color="#f0cf7e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#9ed4e6" stroke-width="1.1" opacity="0.45"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#f0cf7e" stroke-width="0.6" opacity="0.22"/>
+  <circle cx="180" cy="306" r="140" fill="url(#gl)"/>
+  <polygon points="168,386 192,386 186,262 174,262" fill="#0d1b26" stroke="#9ed4e6" stroke-width="2"/><polygon points="180,256 80,220 80,280" fill="#f0cf7e" opacity="0.16"/><circle cx="180" cy="256" r="10" fill="#f0cf7e"/>
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="4.8" fill="#f0cf7e">HARBOR LIGHT · EP 3</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#9ed4e6" stroke-width="0.8" opacity="0.55"/>
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f3efe8"><tspan x="180" dy="0">Clear</tspan><tspan x="180" dy="40">Bearing</tspan></text>
+  <line x1="88" y1="450" x2="272" y2="450" stroke="#9ed4e6" stroke-width="0.8" opacity="0.48"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.5" fill="#9ed4e6">COASTAL MYSTERY</text>
+</svg>

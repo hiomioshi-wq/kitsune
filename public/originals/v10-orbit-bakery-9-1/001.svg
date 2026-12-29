@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#f7f3ea"/>
+  <svg x="42" y="38" width="916" height="650" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#11162c"/><path d="M120 460 L660 150 L690 190 Z" fill="#80ed99" opacity=".45"/><circle cx="675" cy="170" r="38" fill="#fff4da"/><circle cx="675" cy="170" r="22" fill="#f78c6b"/><g fill="#fff4da" opacity=".8"><circle cx="170" cy="130" r="4"/><circle cx="290" cy="95" r="3"/><circle cx="420" cy="160" r="5"/><circle cx="810" cy="270" r="4"/><circle cx="770" cy="400" r="3"/><circle cx="210" cy="310" r="3"/></g><path d="M0 490 Q458 410 916 500 V600 H0Z" fill="#181f33"/>
+    <rect x="24" y="24" width="868" height="92" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="66" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">A new page opens before the street wakes up.</text>
+    <text x="48" y="100" fill="#4d4d68" font-size="22" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Orbit Bakery No. 9 · Ch. 1</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="708" width="916" height="718" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#11162c"/><path d="M120 460 L660 150 L690 190 Z" fill="#f78c6b" opacity=".45"/><circle cx="675" cy="170" r="38" fill="#fff4da"/><circle cx="675" cy="170" r="22" fill="#80ed99"/><g fill="#fff4da" opacity=".8"><circle cx="170" cy="130" r="4"/><circle cx="290" cy="95" r="3"/><circle cx="420" cy="160" r="5"/><circle cx="810" cy="270" r="4"/><circle cx="770" cy="400" r="3"/><circle cx="210" cy="310" r="3"/></g><path d="M0 490 Q458 410 916 500 V600 H0Z" fill="#181f33"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">At a ring-station storefront, sourdough rises in low gravity w</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 2 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">1</text>
+</svg>

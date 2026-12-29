@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Amber Clocktower · Ch. 2 · Page 2</title>
+    <rect width="1000" height="1500" fill="#fcf4e8"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1432542"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1432542-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#61483b"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1432542)">
+        <rect width="912" height="620" fill="url(#cp3-1432542-g)"/>
+        <circle cx="384.1" cy="93.4" r="1.0" fill="#f5c26b" opacity="0.34"/><circle cx="264.4" cy="339.6" r="2.8" fill="#f5c26b" opacity="0.38"/><circle cx="275.8" cy="387.5" r="2.5" fill="#f5c26b" opacity="0.76"/><circle cx="333.0" cy="244.2" r="1.8" fill="#f5c26b" opacity="0.52"/><circle cx="501.0" cy="159.7" r="2.4" fill="#f5c26b" opacity="0.41"/><circle cx="598.1" cy="197.4" r="2.5" fill="#f5c26b" opacity="0.80"/><circle cx="163.0" cy="82.0" r="0.8" fill="#f5c26b" opacity="0.26"/><circle cx="852.3" cy="316.5" r="1.5" fill="#f5c26b" opacity="0.39"/><circle cx="795.3" cy="13.6" r="2.6" fill="#f5c26b" opacity="0.46"/><circle cx="754.6" cy="289.1" r="2.2" fill="#f5c26b" opacity="0.67"/><circle cx="221.6" cy="0.5" r="0.7" fill="#f5c26b" opacity="0.76"/><circle cx="102.2" cy="132.8" r="0.7" fill="#f5c26b" opacity="0.60"/><circle cx="608.8" cy="190.2" r="2.7" fill="#f5c26b" opacity="0.34"/><circle cx="528.5" cy="274.4" r="2.2" fill="#f5c26b" opacity="0.70"/><circle cx="617.0" cy="68.3" r="1.3" fill="#f5c26b" opacity="0.31"/><circle cx="417.5" cy="143.8" r="2.5" fill="#f5c26b" opacity="0.39"/><circle cx="830.4" cy="237.7" r="1.0" fill="#f5c26b" opacity="0.55"/><circle cx="363.4" cy="116.9" r="1.1" fill="#f5c26b" opacity="0.78"/><circle cx="581.6" cy="294.5" r="2.1" fill="#f5c26b" opacity="0.35"/><circle cx="22.9" cy="361.4" r="2.0" fill="#f5c26b" opacity="0.61"/><circle cx="760.6" cy="53.0" r="1.6" fill="#f5c26b" opacity="0.53"/><circle cx="41.1" cy="210.5" r="0.9" fill="#f5c26b" opacity="0.49"/><circle cx="752.7" cy="91.9" r="1.0" fill="#f5c26b" opacity="0.63"/><circle cx="841.8" cy="81.7" r="1.8" fill="#f5c26b" opacity="0.34"/><circle cx="449.4" cy="7.1" r="1.6" fill="#f5c26b" opacity="0.76"/><circle cx="106.9" cy="296.2" r="2.1" fill="#f5c26b" opacity="0.61"/><circle cx="36.8" cy="15.2" r="1.1" fill="#f5c26b" opacity="0.25"/><circle cx="801.3" cy="25.8" r="1.0" fill="#f5c26b" opacity="0.66"/><circle cx="296.5" cy="264.9" r="2.4" fill="#f5c26b" opacity="0.43"/><circle cx="558.2" cy="394.0" r="1.9" fill="#f5c26b" opacity="0.29"/><circle cx="683.3" cy="274.4" r="1.9" fill="#f5c26b" opacity="0.28"/><circle cx="729.6" cy="47.8" r="2.1" fill="#f5c26b" opacity="0.67"/><circle cx="652.6" cy="105.9" r="2.8" fill="#f5c26b" opacity="0.67"/><circle cx="445.8" cy="122.9" r="1.2" fill="#f5c26b" opacity="0.76"/><circle cx="588.6" cy="55.4" r="1.6" fill="#f5c26b" opacity="0.36"/><circle cx="308.2" cy="66.8" r="2.5" fill="#f5c26b" opacity="0.71"/><circle cx="508.8" cy="64.2" r="1.6" fill="#f5c26b" opacity="0.57"/><circle cx="210.6" cy="35.7" r="2.0" fill="#f5c26b" opacity="0.31"/>
+        <path d="M 0 620 L 0 446.4 Q 456 372 912 446.4 L 912 620 Z" fill="#61483b" opacity=".7"/>
+        <g transform="translate(456 446.4)">
+          <rect x="-66" y="-260" width="132" height="270" fill="#fcf4e8" stroke="#1a1310" stroke-width="5"/>
+          <polygon points="-86,-260 0,-360 86,-260" fill="#cc664b" stroke="#1a1310" stroke-width="5"/>
+          <circle cx="0" cy="-180" r="46" fill="#f5c26b" stroke="#1a1310" stroke-width="5"/>
+          <line x1="0" y1="-180" x2="0" y2="-212" stroke="#1a1310" stroke-width="6" stroke-linecap="round"/>
+          <line x1="0" y1="-180" x2="22" y2="-172" stroke="#1a1310" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#fcf4e8" stroke="#1a1310" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Cora paused by the railing and listened to the wind</text><text x="46" y="529" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">change.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1432543"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1432543-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#61483b"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1432543)">
+        <rect width="912" height="736" fill="url(#cp3-1432543-g)"/>
+        <ellipse cx="384.5" cy="237.3" rx="9" ry="4.5" fill="#f5c26b" opacity="0.49" transform="rotate(310 384.5 237.3)"/><ellipse cx="872.2" cy="434.6" rx="9" ry="4.5" fill="#f5c26b" opacity="0.47" transform="rotate(154 872.2 434.6)"/><ellipse cx="739.8" cy="14.1" rx="9" ry="4.5" fill="#f5c26b" opacity="0.68" transform="rotate(107 739.8 14.1)"/><ellipse cx="311.9" cy="410.5" rx="9" ry="4.5" fill="#f5c26b" opacity="0.83" transform="rotate(286 311.9 410.5)"/><ellipse cx="640.6" cy="302.9" rx="9" ry="4.5" fill="#f5c26b" opacity="0.48" transform="rotate(39 640.6 302.9)"/><ellipse cx="316.3" cy="38.7" rx="9" ry="4.5" fill="#f5c26b" opacity="0.43" transform="rotate(199 316.3 38.7)"/><ellipse cx="270.0" cy="474.9" rx="9" ry="4.5" fill="#f5c26b" opacity="0.75" transform="rotate(243 270.0 474.9)"/><ellipse cx="678.9" cy="296.4" rx="9" ry="4.5" fill="#f5c26b" opacity="0.58" transform="rotate(1 678.9 296.4)"/><ellipse cx="761.8" cy="471.2" rx="9" ry="4.5" fill="#f5c26b" opacity="0.54" transform="rotate(109 761.8 471.2)"/><ellipse cx="623.8" cy="397.1" rx="9" ry="4.5" fill="#f5c26b" opacity="0.81" transform="rotate(230 623.8 397.1)"/><ellipse cx="889.7" cy="655.6" rx="9" ry="4.5" fill="#f5c26b" opacity="0.62" transform="rotate(215 889.7 655.6)"/><ellipse cx="653.0" cy="241.9" rx="9" ry="4.5" fill="#f5c26b" opacity="0.57" transform="rotate(161 653.0 241.9)"/><ellipse cx="880.5" cy="607.9" rx="9" ry="4.5" fill="#f5c26b" opacity="0.41" transform="rotate(59 880.5 607.9)"/><ellipse cx="574.5" cy="340.4" rx="9" ry="4.5" fill="#f5c26b" opacity="0.50" transform="rotate(180 574.5 340.4)"/><ellipse cx="585.2" cy="540.2" rx="9" ry="4.5" fill="#f5c26b" opacity="0.74" transform="rotate(221 585.2 540.2)"/><ellipse cx="95.6" cy="673.8" rx="9" ry="4.5" fill="#f5c26b" opacity="0.59" transform="rotate(317 95.6 673.8)"/>
+        <path d="M 0 736 L 0 529.92 Q 456 441.59999999999997 912 529.92 L 912 736 Z" fill="#61483b" opacity=".7"/>
+        <g transform="translate(456 529.92)">
+          <rect x="-66" y="-260" width="132" height="270" fill="#fcf4e8" stroke="#1a1310" stroke-width="5"/>
+          <polygon points="-86,-260 0,-360 86,-260" fill="#cc664b" stroke="#1a1310" stroke-width="5"/>
+          <circle cx="0" cy="-180" r="46" fill="#f5c26b" stroke="#1a1310" stroke-width="5"/>
+          <line x1="0" y1="-180" x2="0" y2="-212" stroke="#1a1310" stroke-width="6" stroke-linecap="round"/>
+          <line x1="0" y1="-180" x2="22" y2="-172" stroke="#1a1310" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fcf4e8" stroke="#1a1310" stroke-width="4"/>
+    <text x="46" y="52" fill="#cc664b" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">CORA</text>
+    <text x="46" y="86" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">There it is—the quiet clue we almost missed.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1a1310" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Amber Clocktower · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1a1310" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

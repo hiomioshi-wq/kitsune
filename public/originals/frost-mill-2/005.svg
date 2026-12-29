@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Frost Mill · 02 / Warm Hearth · Page 5</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#364d6b"/>
+    <circle cx="759" cy="113" r="1.4" fill="#d1ecff" opacity="0.28"/><circle cx="838" cy="166" r="2.4" fill="#d1ecff" opacity="0.44"/><circle cx="57" cy="219" r="3.4" fill="#d1ecff" opacity="0.60"/><circle cx="136" cy="272" r="1.4" fill="#d1ecff" opacity="0.76"/><circle cx="215" cy="325" r="2.4" fill="#d1ecff" opacity="0.28"/><circle cx="294" cy="378" r="3.4" fill="#d1ecff" opacity="0.44"/><circle cx="373" cy="431" r="1.4" fill="#d1ecff" opacity="0.60"/><circle cx="452" cy="484" r="2.4" fill="#d1ecff" opacity="0.76"/><circle cx="531" cy="537" r="3.4" fill="#d1ecff" opacity="0.28"/><circle cx="610" cy="50" r="1.4" fill="#d1ecff" opacity="0.44"/><circle cx="689" cy="103" r="2.4" fill="#d1ecff" opacity="0.60"/><circle cx="768" cy="156" r="3.4" fill="#d1ecff" opacity="0.76"/><circle cx="847" cy="209" r="1.4" fill="#d1ecff" opacity="0.28"/><circle cx="66" cy="262" r="2.4" fill="#d1ecff" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <rect x="388.32" y="303.2" width="176" height="128" rx="10" fill="#d1ecff" stroke="#191a28" stroke-width="5"/>
+        <path d="M476.32 303.2V431.2M410.32 335.2h46M410.32 367.2h46M496.32 335.2h46M496.32 367.2h46" stroke="#191a28" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Every shelf held a small forgotten kindness</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">waiting patiently to be borrowed again.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#1c2838"/>
+    <circle cx="802" cy="222" r="1.4" fill="#d1ecff" opacity="0.28"/><circle cx="881" cy="275" r="2.4" fill="#d1ecff" opacity="0.44"/><circle cx="100" cy="328" r="3.4" fill="#d1ecff" opacity="0.60"/><circle cx="179" cy="381" r="1.4" fill="#d1ecff" opacity="0.76"/><circle cx="258" cy="434" r="2.4" fill="#d1ecff" opacity="0.28"/><circle cx="337" cy="487" r="3.4" fill="#d1ecff" opacity="0.44"/><circle cx="416" cy="72" r="1.4" fill="#d1ecff" opacity="0.60"/><circle cx="495" cy="125" r="2.4" fill="#d1ecff" opacity="0.76"/><circle cx="574" cy="178" r="3.4" fill="#d1ecff" opacity="0.28"/><circle cx="653" cy="231" r="1.4" fill="#d1ecff" opacity="0.44"/><circle cx="732" cy="284" r="2.4" fill="#d1ecff" opacity="0.60"/><circle cx="811" cy="337" r="3.4" fill="#d1ecff" opacity="0.76"/><circle cx="30" cy="390" r="1.4" fill="#d1ecff" opacity="0.28"/><circle cx="109" cy="443" r="2.4" fill="#d1ecff" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="300.48" r="88" fill="#d1ecff" opacity="0.18"/>
+        <rect x="438.32" y="254.48000000000002" width="76" height="98" rx="22" fill="#d1ecff" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 254.48000000000002v-20h48v20M476.32 352.48v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Outside, clouds parted over the ridge line</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">revealing a crescent moon drawn in silver.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">5</text>
+      </svg>

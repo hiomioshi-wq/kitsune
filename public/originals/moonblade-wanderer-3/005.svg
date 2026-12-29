@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Moonblade Wanderer · Ch. 3: The Bellmaker · Page 5</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="640" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#232542"/>
+    <circle cx="458" cy="240" r="145" fill="#f6dba4"/>
+    <path d="M0 420 L210 315 L390 410 L610 295 L916 435 V600 H0Z" fill="#1f2035"/>
+    <g transform="translate(458 370)" fill="#161626">
+      <path d="M-38 80 L-22 -40 L22 -40 L44 80 Z"/>
+      <circle cx="0" cy="-65" r="24"/>
+      <path d="M-64 -76 Q0 -116 64 -76 Z" fill="#c94c5b"/>
+      <line x1="-110" y1="22" x2="120" y2="-82" stroke="#fff4da" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Closing note.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Moonblade Wanderer · Ch. 3: The Bellmaker</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="698" width="916" height="728" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#232542"/>
+    <circle cx="458" cy="240" r="145" fill="#c94c5b"/>
+    <path d="M0 420 L210 315 L390 410 L610 295 L916 435 V600 H0Z" fill="#1f2035"/>
+    <g transform="translate(458 370)" fill="#161626">
+      <path d="M-38 80 L-22 -40 L22 -40 L44 80 Z"/>
+      <circle cx="0" cy="-65" r="24"/>
+      <path d="M-64 -76 Q0 -116 64 -76 Z" fill="#f6dba4"/>
+      <line x1="-110" y1="22" x2="120" y2="-82" stroke="#fff4da" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">A calm frame before the next chapter unfolds.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">End of chapter · Kitsune Originals (CC BY 4.0)</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">5</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Wind Kite Runners · Ch. 2 · Page 5</title>
+    <rect width="1000" height="1500" fill="#fffaf2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2240123"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp4-2240123-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203854"/><stop offset="1" stop-color="#5080a6"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2240123)">
+        <rect width="912" height="730" fill="url(#cp4-2240123-g)"/>
+        <circle cx="365.9" cy="412.4" r="1.9" fill="#ffd478" opacity="0.73"/><circle cx="708.5" cy="442.5" r="1.3" fill="#ffd478" opacity="0.78"/><circle cx="892.5" cy="129.8" r="0.7" fill="#ffd478" opacity="0.38"/><circle cx="857.6" cy="205.6" r="2.5" fill="#ffd478" opacity="0.33"/><circle cx="894.9" cy="417.2" r="2.2" fill="#ffd478" opacity="0.55"/><circle cx="340.9" cy="173.2" r="0.8" fill="#ffd478" opacity="0.34"/><circle cx="317.1" cy="210.1" r="1.0" fill="#ffd478" opacity="0.45"/><circle cx="780.4" cy="184.2" r="0.7" fill="#ffd478" opacity="0.29"/><circle cx="619.9" cy="27.2" r="1.9" fill="#ffd478" opacity="0.79"/><circle cx="645.2" cy="208.3" r="1.3" fill="#ffd478" opacity="0.45"/><circle cx="414.6" cy="436.5" r="2.6" fill="#ffd478" opacity="0.40"/><circle cx="148.4" cy="250.0" r="0.9" fill="#ffd478" opacity="0.76"/><circle cx="46.4" cy="314.1" r="0.9" fill="#ffd478" opacity="0.47"/><circle cx="500.0" cy="45.9" r="1.4" fill="#ffd478" opacity="0.31"/><circle cx="534.6" cy="114.5" r="2.3" fill="#ffd478" opacity="0.61"/><circle cx="254.2" cy="452.0" r="1.2" fill="#ffd478" opacity="0.73"/><circle cx="517.8" cy="188.9" r="2.4" fill="#ffd478" opacity="0.47"/><circle cx="604.9" cy="352.6" r="0.7" fill="#ffd478" opacity="0.78"/><circle cx="323.6" cy="318.6" r="0.8" fill="#ffd478" opacity="0.29"/><circle cx="478.1" cy="5.5" r="1.3" fill="#ffd478" opacity="0.34"/><circle cx="396.6" cy="464.9" r="1.9" fill="#ffd478" opacity="0.31"/><circle cx="574.0" cy="382.8" r="0.7" fill="#ffd478" opacity="0.60"/><circle cx="465.6" cy="362.5" r="1.8" fill="#ffd478" opacity="0.34"/><circle cx="853.2" cy="406.2" r="0.7" fill="#ffd478" opacity="0.38"/><circle cx="365.5" cy="328.3" r="1.4" fill="#ffd478" opacity="0.35"/><circle cx="588.8" cy="143.9" r="1.0" fill="#ffd478" opacity="0.26"/><circle cx="687.0" cy="439.3" r="1.4" fill="#ffd478" opacity="0.61"/><circle cx="70.5" cy="2.9" r="1.9" fill="#ffd478" opacity="0.65"/><circle cx="520.1" cy="452.3" r="1.3" fill="#ffd478" opacity="0.74"/><circle cx="315.0" cy="188.9" r="2.1" fill="#ffd478" opacity="0.41"/><circle cx="498.0" cy="464.3" r="2.2" fill="#ffd478" opacity="0.46"/><circle cx="779.8" cy="433.0" r="2.0" fill="#ffd478" opacity="0.55"/><circle cx="198.4" cy="417.0" r="0.9" fill="#ffd478" opacity="0.35"/><circle cx="555.7" cy="459.4" r="1.6" fill="#ffd478" opacity="0.73"/><circle cx="845.3" cy="342.2" r="2.7" fill="#ffd478" opacity="0.46"/><circle cx="298.7" cy="246.3" r="2.4" fill="#ffd478" opacity="0.79"/><circle cx="545.0" cy="399.9" r="1.5" fill="#ffd478" opacity="0.64"/><circle cx="344.3" cy="78.3" r="2.0" fill="#ffd478" opacity="0.61"/>
+        <path d="M 236 620.5 Q 336 452.6 456 350.4" fill="none" stroke="#fffaf2" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 321.2) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd478" stroke="#122236" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e06d6d"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#122236" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#122236" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="92" rx="12" fill="#fffaf2" stroke="#122236" stroke-width="4"/>
+    <text x="46" y="595" fill="#e06d6d" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">COMPANION</text>
+    <text x="46" y="629" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Meet me here again for the next chapter.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#122236" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp4-2240124"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp4-2240124-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203854"/><stop offset="1" stop-color="#5080a6"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2240124)">
+        <rect width="912" height="626" fill="url(#cp4-2240124-g)"/>
+        <circle cx="366.2" cy="390.5" r="1.2" fill="#ffd478" opacity="0.75"/><circle cx="404.3" cy="276.8" r="2.2" fill="#ffd478" opacity="0.73"/><circle cx="444.4" cy="134.7" r="1.7" fill="#ffd478" opacity="0.75"/><circle cx="836.5" cy="156.7" r="0.8" fill="#ffd478" opacity="0.59"/><circle cx="122.5" cy="363.9" r="0.7" fill="#ffd478" opacity="0.49"/><circle cx="59.2" cy="377.5" r="2.2" fill="#ffd478" opacity="0.38"/><circle cx="424.2" cy="359.9" r="2.3" fill="#ffd478" opacity="0.32"/><circle cx="606.9" cy="2.2" r="2.0" fill="#ffd478" opacity="0.38"/><circle cx="586.5" cy="270.0" r="2.8" fill="#ffd478" opacity="0.75"/><circle cx="514.4" cy="106.2" r="1.0" fill="#ffd478" opacity="0.53"/><circle cx="170.6" cy="329.4" r="1.7" fill="#ffd478" opacity="0.71"/><circle cx="699.2" cy="214.0" r="1.8" fill="#ffd478" opacity="0.62"/><circle cx="318.0" cy="6.5" r="1.3" fill="#ffd478" opacity="0.39"/><circle cx="546.0" cy="357.4" r="0.9" fill="#ffd478" opacity="0.54"/><circle cx="502.9" cy="327.9" r="0.8" fill="#ffd478" opacity="0.41"/><circle cx="844.3" cy="208.0" r="1.2" fill="#ffd478" opacity="0.26"/><circle cx="813.8" cy="23.0" r="1.8" fill="#ffd478" opacity="0.60"/><circle cx="398.3" cy="168.4" r="2.2" fill="#ffd478" opacity="0.51"/><circle cx="645.0" cy="137.0" r="1.4" fill="#ffd478" opacity="0.60"/><circle cx="902.4" cy="352.7" r="1.3" fill="#ffd478" opacity="0.80"/><circle cx="179.6" cy="23.9" r="2.2" fill="#ffd478" opacity="0.66"/><circle cx="17.4" cy="304.3" r="2.4" fill="#ffd478" opacity="0.45"/><circle cx="106.9" cy="179.0" r="0.8" fill="#ffd478" opacity="0.37"/><circle cx="7.9" cy="265.1" r="1.9" fill="#ffd478" opacity="0.35"/><circle cx="483.7" cy="113.3" r="1.1" fill="#ffd478" opacity="0.34"/><circle cx="20.3" cy="333.9" r="1.9" fill="#ffd478" opacity="0.39"/><circle cx="565.5" cy="220.3" r="2.1" fill="#ffd478" opacity="0.75"/><circle cx="274.3" cy="362.1" r="0.9" fill="#ffd478" opacity="0.48"/><circle cx="517.8" cy="311.1" r="1.2" fill="#ffd478" opacity="0.60"/><circle cx="839.2" cy="180.7" r="0.7" fill="#ffd478" opacity="0.57"/><circle cx="449.5" cy="108.5" r="1.8" fill="#ffd478" opacity="0.47"/><circle cx="467.1" cy="156.7" r="1.8" fill="#ffd478" opacity="0.30"/><circle cx="414.0" cy="70.4" r="1.5" fill="#ffd478" opacity="0.47"/><circle cx="43.2" cy="46.9" r="1.8" fill="#ffd478" opacity="0.50"/><circle cx="468.5" cy="103.7" r="2.3" fill="#ffd478" opacity="0.57"/><circle cx="621.1" cy="215.9" r="1.9" fill="#ffd478" opacity="0.46"/><circle cx="789.6" cy="235.4" r="1.0" fill="#ffd478" opacity="0.53"/><circle cx="603.0" cy="336.9" r="1.5" fill="#ffd478" opacity="0.26"/>
+        <path d="M 236 532.1 Q 336 388.12 456 300.47999999999996" fill="none" stroke="#fffaf2" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 275.44) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd478" stroke="#122236" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e06d6d"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#122236" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#122236" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fffaf2" stroke="#122236" stroke-width="4"/>
+    <text x="46" y="52" fill="#e06d6d" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">KIKO</text>
+    <text x="46" y="86" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">I'll bring the tea.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#122236" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Wind Kite Runners · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">5 / 6</text>
+  </svg>

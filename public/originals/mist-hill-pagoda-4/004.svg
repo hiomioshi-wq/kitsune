@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Mist Hill Pagoda · Ch. 4 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f9f6f1"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2555610"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2555610-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#192638"/><stop offset="1" stop-color="#36506e"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2555610)">
+        <rect width="912" height="620" fill="url(#cp4-2555610-g)"/>
+        <circle cx="610.1" cy="293.3" r="0.9" fill="#ffd98c" opacity="0.28"/><circle cx="198.0" cy="399.3" r="2.6" fill="#ffd98c" opacity="0.42"/><circle cx="902.8" cy="212.1" r="1.9" fill="#ffd98c" opacity="0.56"/><circle cx="877.1" cy="209.4" r="2.7" fill="#ffd98c" opacity="0.32"/><circle cx="131.5" cy="153.1" r="1.0" fill="#ffd98c" opacity="0.44"/><circle cx="303.9" cy="220.2" r="2.3" fill="#ffd98c" opacity="0.55"/><circle cx="732.0" cy="39.1" r="0.7" fill="#ffd98c" opacity="0.58"/><circle cx="874.6" cy="145.8" r="1.5" fill="#ffd98c" opacity="0.33"/><circle cx="205.4" cy="400.2" r="2.6" fill="#ffd98c" opacity="0.42"/><circle cx="607.5" cy="79.8" r="1.9" fill="#ffd98c" opacity="0.62"/><circle cx="112.3" cy="34.6" r="1.9" fill="#ffd98c" opacity="0.52"/><circle cx="797.1" cy="133.4" r="0.9" fill="#ffd98c" opacity="0.56"/><circle cx="74.6" cy="244.8" r="2.1" fill="#ffd98c" opacity="0.45"/><circle cx="501.2" cy="200.4" r="1.1" fill="#ffd98c" opacity="0.34"/><circle cx="499.3" cy="332.4" r="1.0" fill="#ffd98c" opacity="0.44"/><circle cx="661.0" cy="250.6" r="0.9" fill="#ffd98c" opacity="0.25"/><circle cx="343.2" cy="70.5" r="1.2" fill="#ffd98c" opacity="0.70"/><circle cx="525.7" cy="346.4" r="1.5" fill="#ffd98c" opacity="0.56"/><circle cx="862.5" cy="287.2" r="0.8" fill="#ffd98c" opacity="0.63"/><circle cx="63.1" cy="382.4" r="2.2" fill="#ffd98c" opacity="0.31"/><circle cx="754.7" cy="350.7" r="2.3" fill="#ffd98c" opacity="0.70"/><circle cx="146.3" cy="353.6" r="1.6" fill="#ffd98c" opacity="0.38"/><circle cx="22.9" cy="213.3" r="0.9" fill="#ffd98c" opacity="0.38"/><circle cx="517.8" cy="346.7" r="1.7" fill="#ffd98c" opacity="0.40"/><circle cx="703.8" cy="163.2" r="2.4" fill="#ffd98c" opacity="0.33"/><circle cx="90.6" cy="254.8" r="2.3" fill="#ffd98c" opacity="0.43"/><circle cx="813.7" cy="300.4" r="1.6" fill="#ffd98c" opacity="0.66"/><circle cx="498.1" cy="20.0" r="1.6" fill="#ffd98c" opacity="0.51"/><circle cx="662.4" cy="136.6" r="1.9" fill="#ffd98c" opacity="0.76"/><circle cx="125.2" cy="3.1" r="1.9" fill="#ffd98c" opacity="0.46"/><circle cx="561.3" cy="337.7" r="2.7" fill="#ffd98c" opacity="0.66"/><circle cx="508.4" cy="269.3" r="0.8" fill="#ffd98c" opacity="0.31"/><circle cx="867.8" cy="158.4" r="2.3" fill="#ffd98c" opacity="0.58"/><circle cx="480.7" cy="0.5" r="0.7" fill="#ffd98c" opacity="0.43"/><circle cx="718.6" cy="242.1" r="0.7" fill="#ffd98c" opacity="0.49"/><circle cx="861.8" cy="257.1" r="1.4" fill="#ffd98c" opacity="0.68"/><circle cx="12.4" cy="307.2" r="2.4" fill="#ffd98c" opacity="0.57"/><circle cx="540.7" cy="15.0" r="1.5" fill="#ffd98c" opacity="0.34"/>
+        <g transform="translate(456 458.8)">
+        <rect x="-71.5" y="-68" width="143" height="68" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+            <path d="M -136 -68 Q 0 -106 136 -68 Z" fill="#c95353" stroke="#101924" stroke-width="4"/><rect x="-57.2" y="-156" width="114.4" height="68" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+            <path d="M -114 -156 Q 0 -194 114 -156 Z" fill="#c95353" stroke="#101924" stroke-width="4"/><rect x="-42.9" y="-244" width="85.8" height="68" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+            <path d="M -92 -244 Q 0 -282 92 -244 Z" fill="#c95353" stroke="#101924" stroke-width="4"/>
+        <line x1="0" y1="-264" x2="0" y2="-338" stroke="#ffd98c" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="0" cy="-340" r="12" fill="#ffd98c"/>
+      </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#101924" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Silence fell gently across the valley around them.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#101924" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2555611"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2555611-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#192638"/><stop offset="1" stop-color="#36506e"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2555611)">
+        <rect width="912" height="736" fill="url(#cp4-2555611-g)"/>
+        <ellipse cx="610.4" cy="602.5" rx="9" ry="4.5" fill="#ffd98c" opacity="0.44" transform="rotate(292 610.4 602.5)"/><ellipse cx="805.8" cy="543.6" rx="9" ry="4.5" fill="#ffd98c" opacity="0.50" transform="rotate(117 805.8 543.6)"/><ellipse cx="454.7" cy="429.7" rx="9" ry="4.5" fill="#ffd98c" opacity="0.51" transform="rotate(20 454.7 429.7)"/><ellipse cx="856.0" cy="347.0" rx="9" ry="4.5" fill="#ffd98c" opacity="0.67" transform="rotate(65 856.0 347.0)"/><ellipse cx="271.2" cy="290.8" rx="9" ry="4.5" fill="#ffd98c" opacity="0.50" transform="rotate(174 271.2 290.8)"/><ellipse cx="22.2" cy="80.3" rx="9" ry="4.5" fill="#ffd98c" opacity="0.68" transform="rotate(159 22.2 80.3)"/><ellipse cx="839.0" cy="396.6" rx="9" ry="4.5" fill="#ffd98c" opacity="0.57" transform="rotate(232 839.0 396.6)"/><ellipse cx="701.2" cy="720.6" rx="9" ry="4.5" fill="#ffd98c" opacity="0.54" transform="rotate(355 701.2 720.6)"/><ellipse cx="172.0" cy="441.1" rx="9" ry="4.5" fill="#ffd98c" opacity="0.51" transform="rotate(109 172.0 441.1)"/><ellipse cx="476.7" cy="14.7" rx="9" ry="4.5" fill="#ffd98c" opacity="0.77" transform="rotate(173 476.7 14.7)"/><ellipse cx="780.4" cy="718.0" rx="9" ry="4.5" fill="#ffd98c" opacity="0.42" transform="rotate(56 780.4 718.0)"/><ellipse cx="435.9" cy="243.0" rx="9" ry="4.5" fill="#ffd98c" opacity="0.53" transform="rotate(185 435.9 243.0)"/><ellipse cx="346.2" cy="707.7" rx="9" ry="4.5" fill="#ffd98c" opacity="0.50" transform="rotate(316 346.2 707.7)"/><ellipse cx="547.2" cy="205.2" rx="9" ry="4.5" fill="#ffd98c" opacity="0.66" transform="rotate(12 547.2 205.2)"/><ellipse cx="467.5" cy="286.5" rx="9" ry="4.5" fill="#ffd98c" opacity="0.84" transform="rotate(175 467.5 286.5)"/><ellipse cx="339.0" cy="132.8" rx="9" ry="4.5" fill="#ffd98c" opacity="0.47" transform="rotate(45 339.0 132.8)"/>
+        <g transform="translate(456 544.64)">
+        <rect x="-71.5" y="-68" width="143" height="68" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+            <path d="M -136 -68 Q 0 -106 136 -68 Z" fill="#c95353" stroke="#101924" stroke-width="4"/><rect x="-57.2" y="-156" width="114.4" height="68" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+            <path d="M -114 -156 Q 0 -194 114 -156 Z" fill="#c95353" stroke="#101924" stroke-width="4"/><rect x="-42.9" y="-244" width="85.8" height="68" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+            <path d="M -92 -244 Q 0 -282 92 -244 Z" fill="#c95353" stroke="#101924" stroke-width="4"/>
+        <line x1="0" y1="-264" x2="0" y2="-338" stroke="#ffd98c" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="0" cy="-340" r="12" fill="#ffd98c"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f9f6f1" stroke="#101924" stroke-width="4"/>
+    <text x="46" y="52" fill="#c95353" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">HINA</text>
+    <text x="46" y="86" fill="#101924" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Listen—the town is waking up.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#101924" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#101924" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Mist Hill Pagoda · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#101924" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

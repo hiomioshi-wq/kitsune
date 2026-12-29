@@ -1,0 +1,60 @@
+// Astral Starbeast Observatory: ultra-rare cosmic guardians, comet spirits & constellation companions. Pure data.
+export default {
+  slug: "celestials",
+  name: "Astral Starbeast Observatory",
+  icon: "🌌",
+  noun: "starbeasts",
+  pod: "Starlight Lens Box",
+  blurb: "A brass-domed observatory perched at the edge of night where constellation spirits orbit glowing nebulae. Ultra-rare odds: each Chase is 1 in 6,667!",
+  roam: "fly",
+  tierPcts: { c: 28, r: 28, e: 27, l: 16.94, chase: 0.06 },
+  theme: { wall: "#1a1a38", floor: "#30325c", plank: "rgba(255,255,255,.08)", rug: "#24264a", accent: "#ffd868", roof: "#101026", front: "#f2f4ff", window: ["#c4c8ff", "#ffd888"] },
+  habitats: [
+    { id: "lens", name: "Brass Telescope Dome", badge: "🔭", color: "#98b8ff", sky: ["#1f2650", "#464a84"], decor: "night", desc: "Starlight pours through antique lenses onto orbiting moon-puffs.", showcase: ["cel_stardrop", "cel_crescent", "cel_comet"] },
+    { id: "nebula", name: "Rose Nebula Gallery", badge: "🌠", color: "#f498d8", sky: ["#3a2254", "#6e3e80"], decor: "night", desc: "Drifting pastel clouds warmed by newborn stars.", showcase: ["cel_nebula", "cel_aurora_pup", "cel_opal"] },
+    { id: "zodiac", name: "Golden Zodiac Clock", badge: "✨", color: "#ffd258", sky: ["#26244c", "#584878"], decor: "night", desc: "Rotating brass rings echoing with celestial bell chimes.", showcase: ["cel_sun", "cel_moon", "cel_atlas"] },
+    { id: "void", name: "Infinite Crown Sanctum", badge: "👑", color: "#ff78c8", sky: ["#121028", "#382458"], decor: "night", desc: "The outer balcony reserved for ultra-rare galactic sovereigns.", showcase: ["cel_galaxy", "cel_eclipse", "cel_eternal"] },
+  ],
+  pets: [
+    // Common (4)
+    ["cel_stardrop", "Sparkle Stardrop", "c", "lens", "#7888d4", "#eef2ff", "#ffd858", "Astra gutta", "Telescope dome · soft glow", "Hovers beside the brass lens blinking cheerfully like a tiny lantern."],
+    ["cel_crescent", "Moon-Crescent Pup", "c", "lens", "#c4d0f0", "#ffffff", "#7898e8", "Astra luna", "Dome rail · curled horn", "Balances a delicate silver crescent neatly between its ears."],
+    ["cel_dust", "Stardust Puffball", "c", "nebula", "#d4b0f0", "#fcf8ff", "#ff9cd0", "Astra pulvis", "Nebula hall · cotton wing", "Sheds harmless glittering sparkles whenever it stretches."],
+    ["cel_ring", "Saturn Ringling", "c", "zodiac", "#e8c488", "#fff8e8", "#987448", "Astra anulus", "Clock beam · tilted ring", "Spins a tiny wooden-gold ring around its plump glowing waist."],
+    // Rare (5)
+    ["cel_comet", "Tail-Star Comet Kit", "r", "lens", "#5898e8", "#eef8ff", "#ffe068", "Astra cometa", "Skylight · glowing wake", "Zooms across the gallery trailing a bright shimmering tail."],
+    ["cel_nebula", "Rose-Nebula Sprite", "r", "nebula", "#e888c8", "#fff4fc", "#88c8ff", "Astra nebula", "Cloud arch · pastel mist", "Changes softly from blush pink to periwinkle after midnight."],
+    ["cel_opal", "Opal-Nova Jelly", "r", "nebula", "#b8d8fc", "#ffffff", "#ff9cd0", "Astra opal", "Glass shelf · pearl glow", "Drifts silently through the air radiating cool moonbeam shimmer."],
+    ["cel_sun", "Helios Sun-Cub", "r", "zodiac", "#f4b848", "#fffbe0", "#ff7838", "Astra solis", "Brass dial · warm mane", "Warms the chilly telescope platform like a pocket-sized sunrise."],
+    ["cel_moon", "Selene Moon-Rabbit", "r", "zodiac", "#dce4f8", "#ffffff", "#a898ff", "Astra selene", "Pendulum · tall ears", "Stamps tiny glowing footprints along the rotating clock face."],
+    // Epic (6)
+    ["cel_aurora_pup", "Aurora Borealis Fox", "e", "nebula", "#58d8c8", "#f4fffc", "#b874ff", "Astra aurora", "Curtain sky · silk tail", "Unfurls shimmering waves of polar light whenever it leaps."],
+    ["cel_atlas", "Astrolabe Keeper", "e", "zodiac", "#485498", "#eef2ff", "#f4c848", "Astra sphaera", "Dial hub · brass rings", "Orbits two spinning golden rings neatly around its haloed crown."],
+    ["cel_prism", "Prism-Lens Dragon", "e", "lens", "#a8e4ff", "#ffffff", "#ff98d0", "Astra prisma", "Mirror dome · rainbow", "Splits stray starbeams into tiny drifting pastel rainbows."],
+    ["cel_meteor", "Meteor-Shower Stag", "e", "zodiac", "#584c94", "#f0eeff", "#ffd868", "Astra meteor", "Dome peak · bright rack", "Carries flickering amber star-sparks across its stately antlers."],
+    ["cel_sakura", "Sakura Starlight Swan", "e", "nebula", "#f8b8cc", "#fff8fa", "#d8487c", "Astra sakura", "Spring lens · petal star", "Drifts gracefully across the sky scattering glowing blossoms."],
+    ["cel_quasar", "Quasar Beacon Owl", "e", "void", "#384488", "#eef4ff", "#68e8ff", "Astra quasar", "Outer rail · bright eye", "Watches the farthest galaxies with calm luminous teal eyes."],
+    // Legendary (5)
+    ["cel_galaxy", "Spiral Galaxy Dragon", "l", "void", "#2c3478", "#eef4ff", "#ffd858", "Astra galaxia", "Sanctum · swirling core", "Houses a tiny softly spinning spiral galaxy behind its wings."],
+    ["cel_zodiac", "Crown Zodiac Kirin", "l", "zodiac", "#f4c848", "#fffce4", "#ff78c8", "Astra zodiac", "Clock legend · gilt horn", "Walks gently across invisible rings marking the turning seasons."],
+    ["cel_nova", "Supernova Phoenix", "l", "nebula", "#ff7868", "#fff4ec", "#ffd848", "Astra nova", "Nebula legend · halo", "Flares gently in pastel rose and gold without ever scorching a page."],
+    ["cel_cosmos", "Astral Observatory Stag", "l", "void", "#4454a8", "#f4f6ff", "#88f0ff", "Astra cosmos", "Dome legend · twin orb", "Cradles a miniature sun and moon smoothly between its antlers."],
+    ["cel_seraph", "Silver-Ringed Seraph", "l", "void", "#e8ecf8", "#ffffff", "#ffd868", "Astra seraph", "Balcony legend · chimes", "Rings softly like distant temple bells whenever stars appear."],
+    // Ultra-Rare Chase (4) — 0.06% total (0.015% = 1 in 6,667 EACH!)
+    ["cel_eclipse", "Eclipse Sovereign", "chase", "void", "#1c1830", "#f8eef8", "#ff68b4", "Astra eclipsis", "Ultra Chase · 1 in 6,667", "Crowned with a blazing corona halo of magenta and starlight."],
+    ["cel_eternal", "Eternal Starbeast", "chase", "void", "#282c70", "#eef4ff", "#ffd858", "Astra aeternus", "Ultra Chase · 1 in 6,667", "The luminous spirit watching over every star in Kitsune World."],
+    ["cel_infinity", "Infinity Prism Wyrm", "chase", "void", "#60e8d8", "#fff8ff", "#c478ff", "Astra infinitus", "Ultra Chase · 1 in 6,667", "Traces glowing figure-eight aurora loops around the observatory."],
+    ["cel_wish", "Wishbearer Comet", "chase", "void", "#fff4fc", "#ffffff", "#ff5cb8", "Astra votum", "Ultra Chase · 1 in 6,667", "Appears only when a thousand stars blink in unison."],
+  ],
+  behaviours: {
+    cel_stardrop: ["Star blink", "Twinkle!", "Blinks softly like a freshly lit bedroom star sticker."],
+    cel_comet: ["Comet zoom", "Whoosh!", "Loops brightly around the brass lens trailing golden dust."],
+    cel_nebula: ["Mist bloom", "Glow!", "Swirls pink and periwinkle stardust across its tiny ears."],
+    cel_galaxy: ["Core spin", "Swirl!", "Reveals a shimmering miniature spiral rotating in slow motion."],
+    cel_eclipse: ["Corona flare", "Radiant!", "Ignites a dazzling ring of magenta starlight behind its crown."],
+    cel_eternal: ["Sky blessing", "Divine!", "Paints the ceiling with quiet drifting constellations."],
+  },
+  treat: { name: "Polish a starlight prism", icon: "🔭", line: "The astronomer hands you a glittering constellation coin:" },
+  game: { name: "Starlight Lens Catch", icon: "🌌", blurb: "Float across 4 cosmic lanes catching stars (⭐) and comets (☄️ +2), dodging black holes (🕳️)!", unit: "stars", freeAt: 20, pay: 1 },
+  ambassadors: ["cel_stardrop", "cel_comet", "cel_aurora_pup", "cel_galaxy", "cel_eclipse", "cel_eternal"],
+};

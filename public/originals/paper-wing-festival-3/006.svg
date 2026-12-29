@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Paper Wing Festival · Ch. 3 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff6fa"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp4-2615657"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp4-2615657-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2615657)">
+        <rect width="912" height="620" fill="url(#cp4-2615657-g)"/>
+        <ellipse cx="857.5" cy="134.4" rx="9" ry="4.5" fill="#ffd480" opacity="0.75" transform="rotate(290 857.5 134.4)"/><ellipse cx="471.0" cy="486.9" rx="9" ry="4.5" fill="#ffd480" opacity="0.65" transform="rotate(135 471.0 486.9)"/><ellipse cx="736.4" cy="84.4" rx="9" ry="4.5" fill="#ffd480" opacity="0.62" transform="rotate(167 736.4 84.4)"/><ellipse cx="500.2" cy="193.8" rx="9" ry="4.5" fill="#ffd480" opacity="0.74" transform="rotate(102 500.2 193.8)"/><ellipse cx="542.8" cy="70.1" rx="9" ry="4.5" fill="#ffd480" opacity="0.79" transform="rotate(97 542.8 70.1)"/><ellipse cx="30.5" cy="452.3" rx="9" ry="4.5" fill="#ffd480" opacity="0.62" transform="rotate(84 30.5 452.3)"/><ellipse cx="167.4" cy="327.0" rx="9" ry="4.5" fill="#ffd480" opacity="0.48" transform="rotate(300 167.4 327.0)"/><ellipse cx="186.0" cy="66.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.75" transform="rotate(87 186.0 66.6)"/><ellipse cx="224.5" cy="25.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.68" transform="rotate(8 224.5 25.2)"/><ellipse cx="332.5" cy="568.4" rx="9" ry="4.5" fill="#ffd480" opacity="0.67" transform="rotate(222 332.5 568.4)"/><ellipse cx="578.8" cy="370.1" rx="9" ry="4.5" fill="#ffd480" opacity="0.75" transform="rotate(350 578.8 370.1)"/><ellipse cx="166.0" cy="502.6" rx="9" ry="4.5" fill="#ffd480" opacity="0.51" transform="rotate(49 166.0 502.6)"/><ellipse cx="69.1" cy="302.9" rx="9" ry="4.5" fill="#ffd480" opacity="0.55" transform="rotate(338 69.1 302.9)"/><ellipse cx="263.8" cy="292.0" rx="9" ry="4.5" fill="#ffd480" opacity="0.50" transform="rotate(14 263.8 292.0)"/><ellipse cx="165.5" cy="299.2" rx="9" ry="4.5" fill="#ffd480" opacity="0.72" transform="rotate(340 165.5 299.2)"/><ellipse cx="183.9" cy="319.7" rx="9" ry="4.5" fill="#ffd480" opacity="0.75" transform="rotate(299 183.9 319.7)"/>
+        <path d="M 236 527 Q 336 384.4 456 297.59999999999997" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 272.8) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Golden morning spilled across the rooftops.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1c1629" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp4-2615658"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp4-2615658-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2542"/><stop offset="1" stop-color="#6b4f82"/></linearGradient></defs>
+      <g clip-path="url(#cp4-2615658)">
+        <rect width="912" height="736" fill="url(#cp4-2615658-g)"/>
+        <circle cx="857.9" cy="147.1" r="1.7" fill="#ffd480" opacity="0.70"/><circle cx="166.8" cy="255.0" r="2.4" fill="#ffd480" opacity="0.51"/><circle cx="288.4" cy="92.6" r="2.6" fill="#ffd480" opacity="0.34"/><circle cx="479.1" cy="126.4" r="1.7" fill="#ffd480" opacity="0.37"/><circle cx="682.5" cy="61.3" r="1.9" fill="#ffd480" opacity="0.66"/><circle cx="660.7" cy="139.9" r="2.6" fill="#ffd480" opacity="0.56"/><circle cx="274.5" cy="463.7" r="1.6" fill="#ffd480" opacity="0.77"/><circle cx="12.6" cy="346.7" r="2.4" fill="#ffd480" opacity="0.76"/><circle cx="191.0" cy="309.5" r="1.5" fill="#ffd480" opacity="0.55"/><circle cx="201.7" cy="353.4" r="1.7" fill="#ffd480" opacity="0.66"/><circle cx="334.8" cy="232.8" r="1.8" fill="#ffd480" opacity="0.43"/><circle cx="716.7" cy="387.4" r="1.8" fill="#ffd480" opacity="0.79"/><circle cx="340.7" cy="403.2" r="0.9" fill="#ffd480" opacity="0.36"/><circle cx="309.8" cy="120.8" r="2.4" fill="#ffd480" opacity="0.60"/><circle cx="133.8" cy="22.5" r="1.1" fill="#ffd480" opacity="0.45"/><circle cx="774.0" cy="35.6" r="2.4" fill="#ffd480" opacity="0.76"/><circle cx="87.4" cy="319.5" r="2.7" fill="#ffd480" opacity="0.36"/><circle cx="290.5" cy="67.5" r="1.9" fill="#ffd480" opacity="0.48"/><circle cx="783.0" cy="39.4" r="2.4" fill="#ffd480" opacity="0.79"/><circle cx="56.5" cy="313.9" r="0.6" fill="#ffd480" opacity="0.71"/><circle cx="546.6" cy="172.8" r="1.4" fill="#ffd480" opacity="0.48"/><circle cx="482.8" cy="454.8" r="0.9" fill="#ffd480" opacity="0.67"/><circle cx="794.4" cy="223.0" r="2.1" fill="#ffd480" opacity="0.77"/><circle cx="638.9" cy="281.4" r="1.6" fill="#ffd480" opacity="0.33"/><circle cx="34.9" cy="363.4" r="0.8" fill="#ffd480" opacity="0.75"/><circle cx="37.0" cy="373.0" r="1.6" fill="#ffd480" opacity="0.56"/><circle cx="241.0" cy="395.7" r="2.2" fill="#ffd480" opacity="0.55"/><circle cx="15.3" cy="53.7" r="2.5" fill="#ffd480" opacity="0.47"/><circle cx="54.3" cy="292.7" r="1.2" fill="#ffd480" opacity="0.63"/><circle cx="163.5" cy="282.5" r="1.4" fill="#ffd480" opacity="0.67"/><circle cx="358.4" cy="412.2" r="2.8" fill="#ffd480" opacity="0.51"/><circle cx="732.4" cy="473.5" r="0.8" fill="#ffd480" opacity="0.35"/><circle cx="333.8" cy="425.6" r="1.4" fill="#ffd480" opacity="0.57"/><circle cx="85.4" cy="249.9" r="1.4" fill="#ffd480" opacity="0.36"/><circle cx="409.2" cy="308.8" r="1.0" fill="#ffd480" opacity="0.59"/><circle cx="870.2" cy="390.3" r="1.4" fill="#ffd480" opacity="0.68"/><circle cx="254.1" cy="48.4" r="1.4" fill="#ffd480" opacity="0.80"/><circle cx="288.0" cy="97.5" r="2.6" fill="#ffd480" opacity="0.46"/>
+        <path d="M 236 625.6 Q 336 456.32 456 353.28" fill="none" stroke="#fff6fa" stroke-width="4" opacity=".8"/>
+        <g transform="translate(456 323.84) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd480" stroke="#1c1629" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e87898"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#1c1629" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#1c1629" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff6fa" stroke="#1c1629" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 3: Ribbon Stream · Kitsune Originals (CC</text><text x="46" y="96" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1c1629" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Paper Wing Festival · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1c1629" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

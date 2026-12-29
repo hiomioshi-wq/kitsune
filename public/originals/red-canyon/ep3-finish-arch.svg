@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c0c08"/><stop offset="55%" stop-color="#381810"/><stop offset="100%" stop-color="#0d0604"/></linearGradient>
+    <radialGradient id="gl" cx="0.5" cy="0.58" r="0.46"><stop offset="0%" stop-color="#ff8f57" stop-opacity="0.34"/><stop offset="65%" stop-color="#ff8f57" stop-opacity="0.06"/><stop offset="100%" stop-color="#ff8f57" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="#f0d0a8" stroke-width="1.1" opacity="0.45"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#ff8f57" stroke-width="0.6" opacity="0.22"/>
+  <circle cx="180" cy="306" r="140" fill="url(#gl)"/>
+  <polygon points="68,386 144,256 208,324 292,248 292,386" fill="#21100a" stroke="#ff8f57" stroke-width="2"/>
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="4.8" fill="#ff8f57">RED CANYON · EP 3</text>
+  <line x1="106" y1="66" x2="254" y2="66" stroke="#f0d0a8" stroke-width="0.8" opacity="0.55"/>
+  <text x="180" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f3efe8"><tspan x="180" dy="0">Finish Arch</tspan></text>
+  <line x1="88" y1="450" x2="272" y2="450" stroke="#f0d0a8" stroke-width="0.8" opacity="0.48"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.5" fill="#f0d0a8">DESERT RALLY</text>
+</svg>

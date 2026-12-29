@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Sunlit Ruins · Page 5</title>
+      <rect width="1000" height="1500" fill="#fff6e6"/>
+      <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#47614e"/>
+    <circle cx="705" cy="325" r="1.5" fill="#ffe394" opacity="0.30"/><circle cx="802" cy="386" r="2.5" fill="#ffe394" opacity="0.46"/><circle cx="39" cy="447" r="3.5" fill="#ffe394" opacity="0.62"/><circle cx="136" cy="508" r="1.5" fill="#ffe394" opacity="0.78"/><circle cx="233" cy="29" r="2.5" fill="#ffe394" opacity="0.30"/><circle cx="330" cy="90" r="3.5" fill="#ffe394" opacity="0.46"/><circle cx="427" cy="151" r="1.5" fill="#ffe394" opacity="0.62"/><circle cx="524" cy="212" r="2.5" fill="#ffe394" opacity="0.78"/><circle cx="621" cy="273" r="3.5" fill="#ffe394" opacity="0.30"/><circle cx="718" cy="334" r="1.5" fill="#ffe394" opacity="0.46"/><circle cx="815" cy="395" r="2.5" fill="#ffe394" opacity="0.62"/><circle cx="52" cy="456" r="3.5" fill="#ffe394" opacity="0.78"/>
+    <path d="M0 518.4Q240 403.20000000000005 500 532.8T916 460.8V720H0Z" fill="#151829" opacity="0.55"/>
+    <path d="M356.32 424.40000000000003Q476.32 284.40000000000003 596.3199999999999 424.40000000000003" stroke="#ffe394" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M316.32 426.40000000000003H636.3199999999999" stroke="#1c1c2e" stroke-width="6" fill="none"/>
+      <circle cx="416.32" cy="356.40000000000003" r="14" fill="#7fc9a0" stroke="#1c1c2e" stroke-width="4"/>
+      <circle cx="536.3199999999999" cy="356.40000000000003" r="14" fill="#ffe394" stroke="#1c1c2e" stroke-width="4"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="644" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Before closing the door, they looked back:</text>
+    <text x="48" y="682" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">the light inside was steady and warm.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#27362b"/>
+    <circle cx="758" cy="426" r="1.5" fill="#ffe394" opacity="0.30"/><circle cx="855" cy="487" r="2.5" fill="#ffe394" opacity="0.46"/><circle cx="92" cy="80" r="3.5" fill="#ffe394" opacity="0.62"/><circle cx="189" cy="141" r="1.5" fill="#ffe394" opacity="0.78"/><circle cx="286" cy="202" r="2.5" fill="#ffe394" opacity="0.30"/><circle cx="383" cy="263" r="3.5" fill="#ffe394" opacity="0.46"/><circle cx="480" cy="324" r="1.5" fill="#ffe394" opacity="0.62"/><circle cx="577" cy="385" r="2.5" fill="#ffe394" opacity="0.78"/><circle cx="674" cy="446" r="3.5" fill="#ffe394" opacity="0.30"/><circle cx="771" cy="39" r="1.5" fill="#ffe394" opacity="0.46"/><circle cx="868" cy="100" r="2.5" fill="#ffe394" opacity="0.62"/><circle cx="105" cy="161" r="3.5" fill="#ffe394" opacity="0.78"/>
+    <path d="M0 466.56Q240 362.88000000000005 500 479.52T916 414.72V648H0Z" fill="#151829" opacity="0.55"/>
+    <path d="M386.32 381.96000000000004V291.96000000000004L476.32 226.96000000000004L566.3199999999999 291.96000000000004V381.96000000000004Z" fill="#7fc9a0" stroke="#1c1c2e" stroke-width="5"/>
+      <rect x="444.32" y="308.96000000000004" width="64" height="44" rx="4" fill="#ffe394" stroke="#1c1c2e" stroke-width="4"/>
+      <path d="M458.32 381.96000000000004V352.96000000000004h36v29" fill="#1c1c2e"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="572" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The quiet hour arrived over the valley.</text>
+    <text x="48" y="610" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">One warm window stayed lit for travelers.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <text x="500" y="1474" text-anchor="middle" fill="#1c1c2e" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">5</text>
+    </svg>

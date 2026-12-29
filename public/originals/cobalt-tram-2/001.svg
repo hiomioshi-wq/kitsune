@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Cobalt Tram · 02 / Autumn Ticket · Page 1</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#283c6e"/>
+    <circle cx="233" cy="179" r="1.4" fill="#a8d8ff" opacity="0.28"/><circle cx="316" cy="238" r="2.4" fill="#a8d8ff" opacity="0.44"/><circle cx="399" cy="297" r="3.4" fill="#a8d8ff" opacity="0.60"/><circle cx="482" cy="356" r="1.4" fill="#a8d8ff" opacity="0.76"/><circle cx="565" cy="415" r="2.4" fill="#a8d8ff" opacity="0.28"/><circle cx="648" cy="474" r="3.4" fill="#a8d8ff" opacity="0.44"/><circle cx="731" cy="533" r="1.4" fill="#a8d8ff" opacity="0.60"/><circle cx="814" cy="52" r="2.4" fill="#a8d8ff" opacity="0.76"/><circle cx="37" cy="111" r="3.4" fill="#a8d8ff" opacity="0.28"/><circle cx="120" cy="170" r="1.4" fill="#a8d8ff" opacity="0.44"/><circle cx="203" cy="229" r="2.4" fill="#a8d8ff" opacity="0.60"/><circle cx="286" cy="288" r="3.4" fill="#a8d8ff" opacity="0.76"/><circle cx="369" cy="347" r="1.4" fill="#a8d8ff" opacity="0.28"/><circle cx="452" cy="406" r="2.4" fill="#a8d8ff" opacity="0.44"/>
+    <path d="M0 518.4Q260 388.8 520 540T916 446.4V720H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="337.2" r="88" fill="#a8d8ff" opacity="0.18"/>
+        <rect x="438.32" y="291.2" width="76" height="98" rx="22" fill="#a8d8ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 291.2v-20h48v20M476.32 389.2v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="644" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Warm steam curled up from the teacup</text>
+    <text x="48" y="682" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">while distant bells counted the hour.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#16213d"/>
+    <circle cx="274" cy="210" r="1.4" fill="#a8d8ff" opacity="0.28"/><circle cx="357" cy="269" r="2.4" fill="#a8d8ff" opacity="0.44"/><circle cx="440" cy="328" r="3.4" fill="#a8d8ff" opacity="0.60"/><circle cx="523" cy="387" r="1.4" fill="#a8d8ff" opacity="0.76"/><circle cx="606" cy="446" r="2.4" fill="#a8d8ff" opacity="0.28"/><circle cx="689" cy="37" r="3.4" fill="#a8d8ff" opacity="0.44"/><circle cx="772" cy="96" r="1.4" fill="#a8d8ff" opacity="0.60"/><circle cx="855" cy="155" r="2.4" fill="#a8d8ff" opacity="0.76"/><circle cx="78" cy="214" r="3.4" fill="#a8d8ff" opacity="0.28"/><circle cx="161" cy="273" r="1.4" fill="#a8d8ff" opacity="0.44"/><circle cx="244" cy="332" r="2.4" fill="#a8d8ff" opacity="0.60"/><circle cx="327" cy="391" r="3.4" fill="#a8d8ff" opacity="0.76"/><circle cx="410" cy="450" r="1.4" fill="#a8d8ff" opacity="0.28"/><circle cx="493" cy="41" r="2.4" fill="#a8d8ff" opacity="0.44"/>
+    <path d="M0 466.56Q260 349.92 520 486T916 401.76V648H0Z" fill="#121424" opacity="0.58"/>
+    <path d="M341.32 386.48Q476.32 225.48000000000002 611.3199999999999 386.48" stroke="#a8d8ff" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M306.32 388.48H646.3199999999999" stroke="#191a28" stroke-width="6" fill="none"/>
+        <circle cx="418.32" cy="316.48" r="15" fill="#f08a6c" stroke="#191a28" stroke-width="4"/>
+        <circle cx="534.3199999999999" cy="316.48" r="15" fill="#a8d8ff" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="572" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Across the courtyard, a window opened.</text>
+    <text x="48" y="610" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">A familiar voice called them inside.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+      </svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Velvet Curtain Players · Ch. 2 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff6ec"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-380650"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-380650-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#241624"/>
+          <stop offset="1" stop-color="#4d2b44"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-380650)">
+        <rect width="912" height="620" fill="url(#cp-380650-g)"/>
+        <ellipse cx="691.2" cy="413.4" rx="9" ry="4.5" fill="#ffd479" opacity="0.83" transform="rotate(8 691.2 413.4)"/><ellipse cx="697.8" cy="473.3" rx="9" ry="4.5" fill="#ffd479" opacity="0.52" transform="rotate(212 697.8 473.3)"/><ellipse cx="842.1" cy="217.5" rx="9" ry="4.5" fill="#ffd479" opacity="0.62" transform="rotate(167 842.1 217.5)"/><ellipse cx="769.7" cy="163.2" rx="9" ry="4.5" fill="#ffd479" opacity="0.70" transform="rotate(201 769.7 163.2)"/><ellipse cx="783.1" cy="192.4" rx="9" ry="4.5" fill="#ffd479" opacity="0.73" transform="rotate(167 783.1 192.4)"/><ellipse cx="716.4" cy="209.9" rx="9" ry="4.5" fill="#ffd479" opacity="0.60" transform="rotate(171 716.4 209.9)"/><ellipse cx="414.9" cy="406.5" rx="9" ry="4.5" fill="#ffd479" opacity="0.75" transform="rotate(290 414.9 406.5)"/><ellipse cx="8.7" cy="13.7" rx="9" ry="4.5" fill="#ffd479" opacity="0.55" transform="rotate(258 8.7 13.7)"/><ellipse cx="222.2" cy="411.7" rx="9" ry="4.5" fill="#ffd479" opacity="0.42" transform="rotate(143 222.2 411.7)"/><ellipse cx="455.2" cy="5.8" rx="9" ry="4.5" fill="#ffd479" opacity="0.57" transform="rotate(269 455.2 5.8)"/><ellipse cx="804.8" cy="62.5" rx="9" ry="4.5" fill="#ffd479" opacity="0.72" transform="rotate(170 804.8 62.5)"/><ellipse cx="745.9" cy="550.8" rx="9" ry="4.5" fill="#ffd479" opacity="0.65" transform="rotate(36 745.9 550.8)"/><ellipse cx="186.5" cy="530.2" rx="9" ry="4.5" fill="#ffd479" opacity="0.84" transform="rotate(303 186.5 530.2)"/><ellipse cx="629.4" cy="421.4" rx="9" ry="4.5" fill="#ffd479" opacity="0.47" transform="rotate(145 629.4 421.4)"/><ellipse cx="756.7" cy="549.6" rx="9" ry="4.5" fill="#ffd479" opacity="0.46" transform="rotate(68 756.7 549.6)"/><ellipse cx="130.8" cy="428.0" rx="9" ry="4.5" fill="#ffd479" opacity="0.44" transform="rotate(170 130.8 428.0)"/><ellipse cx="308.8" cy="300.6" rx="9" ry="4.5" fill="#ffd479" opacity="0.66" transform="rotate(171 308.8 300.6)"/><ellipse cx="194.9" cy="421.6" rx="9" ry="4.5" fill="#ffd479" opacity="0.81" transform="rotate(173 194.9 421.6)"/>
+        
+        <path d="M 0 0 Q 164.16 279 0 620 L 0 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 912 0 Q 747.8399999999999 279 912 620 L 912 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 456 0 L 216 620 L 696 620 Z" fill="#ffd479" opacity=".2"/>
+        <ellipse cx="456" cy="483.6" rx="230" ry="38" fill="#fff6ec" opacity=".35"/>
+        <g transform="translate(456 465)">
+          <ellipse cx="0" cy="-64" rx="34" ry="56" fill="#170d17"/>
+          <circle cx="0" cy="-140" r="24" fill="#170d17"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#fff6ec" stroke="#170d17" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#170d17" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-380651"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-380651-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#241624"/>
+          <stop offset="1" stop-color="#4d2b44"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-380651)">
+        <rect width="912" height="736" fill="url(#cp-380651-g)"/>
+        <circle cx="691.6" cy="362.4" r="2.2" fill="#fff6ec" opacity="0.79"/><circle cx="393.6" cy="244.5" r="0.6" fill="#fff6ec" opacity="0.35"/><circle cx="394.0" cy="195.3" r="2.6" fill="#fff6ec" opacity="0.35"/><circle cx="748.6" cy="102.9" r="2.3" fill="#fff6ec" opacity="0.32"/><circle cx="10.8" cy="155.7" r="2.3" fill="#fff6ec" opacity="0.59"/><circle cx="434.6" cy="431.2" r="0.9" fill="#fff6ec" opacity="0.53"/><circle cx="522.0" cy="46.6" r="1.5" fill="#fff6ec" opacity="0.55"/><circle cx="747.3" cy="305.9" r="1.3" fill="#fff6ec" opacity="0.52"/><circle cx="188.7" cy="129.3" r="2.3" fill="#fff6ec" opacity="0.78"/><circle cx="324.4" cy="397.7" r="2.0" fill="#fff6ec" opacity="0.54"/><circle cx="560.8" cy="473.8" r="0.7" fill="#fff6ec" opacity="0.40"/><circle cx="384.7" cy="424.6" r="1.7" fill="#fff6ec" opacity="0.41"/><circle cx="458.2" cy="100.1" r="0.7" fill="#fff6ec" opacity="0.70"/><circle cx="675.4" cy="220.7" r="1.0" fill="#fff6ec" opacity="0.56"/><circle cx="725.0" cy="215.8" r="1.7" fill="#fff6ec" opacity="0.68"/><circle cx="720.8" cy="119.2" r="1.6" fill="#fff6ec" opacity="0.38"/><circle cx="604.8" cy="68.4" r="1.0" fill="#fff6ec" opacity="0.70"/><circle cx="900.4" cy="167.9" r="0.9" fill="#fff6ec" opacity="0.49"/><circle cx="328.7" cy="243.0" r="2.0" fill="#fff6ec" opacity="0.76"/><circle cx="618.6" cy="93.0" r="1.0" fill="#fff6ec" opacity="0.56"/><circle cx="796.5" cy="9.0" r="2.4" fill="#fff6ec" opacity="0.51"/><circle cx="865.5" cy="10.4" r="2.6" fill="#fff6ec" opacity="0.55"/><circle cx="350.8" cy="199.6" r="2.2" fill="#fff6ec" opacity="0.25"/><circle cx="220.6" cy="448.3" r="2.2" fill="#fff6ec" opacity="0.28"/><circle cx="500.2" cy="140.0" r="1.8" fill="#fff6ec" opacity="0.45"/><circle cx="719.2" cy="248.7" r="0.8" fill="#fff6ec" opacity="0.74"/><circle cx="527.5" cy="107.8" r="2.4" fill="#fff6ec" opacity="0.69"/><circle cx="778.5" cy="476.7" r="2.1" fill="#fff6ec" opacity="0.37"/><circle cx="134.9" cy="235.2" r="1.5" fill="#fff6ec" opacity="0.28"/><circle cx="721.4" cy="468.0" r="0.7" fill="#fff6ec" opacity="0.35"/><circle cx="93.9" cy="158.4" r="0.8" fill="#fff6ec" opacity="0.63"/><circle cx="833.4" cy="363.3" r="1.6" fill="#fff6ec" opacity="0.38"/><circle cx="900.6" cy="371.6" r="1.2" fill="#fff6ec" opacity="0.40"/><circle cx="160.1" cy="85.7" r="0.7" fill="#fff6ec" opacity="0.73"/><circle cx="348.2" cy="23.1" r="0.8" fill="#fff6ec" opacity="0.65"/><circle cx="605.7" cy="21.2" r="1.7" fill="#fff6ec" opacity="0.30"/>
+        
+        <path d="M 0 0 Q 164.16 331.2 0 736 L 0 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 912 0 Q 747.8399999999999 331.2 912 736 L 912 0 Z" fill="#b83b5e" opacity=".85"/>
+        <path d="M 456 0 L 216 736 L 696 736 Z" fill="#ffd479" opacity=".2"/>
+        <ellipse cx="456" cy="574.08" rx="230" ry="38" fill="#fff6ec" opacity=".35"/>
+        <g transform="translate(456 552)">
+          <ellipse cx="0" cy="-64" rx="34" ry="56" fill="#170d17"/>
+          <circle cx="0" cy="-140" r="24" fill="#170d17"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff6ec" stroke="#170d17" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 2: The Prompt Book. Next chapter</text><text x="46" y="96" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">ready in Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#170d17" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Velvet Curtain Players · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#170d17" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

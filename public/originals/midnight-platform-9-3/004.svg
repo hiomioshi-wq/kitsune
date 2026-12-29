@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Midnight Platform 9 · Ch. 3 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f8f3e9"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-72603"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-72603-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e2e47"/>
+          <stop offset="1" stop-color="#3e5878"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-72603)">
+        <rect width="912" height="620" fill="url(#cp-72603-g)"/>
+        <circle cx="340.7" cy="259.5" r="2.1" fill="#f8f3e9" opacity="0.34"/><circle cx="760.4" cy="271.6" r="2.6" fill="#f8f3e9" opacity="0.30"/><circle cx="686.4" cy="207.5" r="2.0" fill="#f8f3e9" opacity="0.34"/><circle cx="611.3" cy="282.1" r="1.1" fill="#f8f3e9" opacity="0.48"/><circle cx="148.7" cy="362.7" r="1.7" fill="#f8f3e9" opacity="0.57"/><circle cx="468.0" cy="243.3" r="1.3" fill="#f8f3e9" opacity="0.56"/><circle cx="400.5" cy="30.5" r="2.6" fill="#f8f3e9" opacity="0.56"/><circle cx="194.0" cy="343.0" r="0.9" fill="#f8f3e9" opacity="0.45"/><circle cx="677.2" cy="116.1" r="1.8" fill="#f8f3e9" opacity="0.79"/><circle cx="411.3" cy="379.1" r="2.6" fill="#f8f3e9" opacity="0.34"/><circle cx="22.1" cy="310.1" r="0.9" fill="#f8f3e9" opacity="0.46"/><circle cx="329.2" cy="182.5" r="2.2" fill="#f8f3e9" opacity="0.25"/><circle cx="274.4" cy="128.7" r="1.0" fill="#f8f3e9" opacity="0.31"/><circle cx="874.1" cy="266.2" r="1.7" fill="#f8f3e9" opacity="0.26"/><circle cx="676.8" cy="180.0" r="2.2" fill="#f8f3e9" opacity="0.45"/><circle cx="351.8" cy="283.7" r="1.4" fill="#f8f3e9" opacity="0.63"/><circle cx="520.9" cy="30.4" r="2.1" fill="#f8f3e9" opacity="0.43"/><circle cx="883.6" cy="131.4" r="0.6" fill="#f8f3e9" opacity="0.49"/><circle cx="709.0" cy="326.9" r="2.6" fill="#f8f3e9" opacity="0.49"/><circle cx="78.5" cy="69.1" r="2.3" fill="#f8f3e9" opacity="0.79"/><circle cx="585.9" cy="311.1" r="1.8" fill="#f8f3e9" opacity="0.57"/><circle cx="775.3" cy="261.5" r="2.2" fill="#f8f3e9" opacity="0.25"/><circle cx="70.5" cy="395.4" r="2.0" fill="#f8f3e9" opacity="0.56"/><circle cx="548.9" cy="142.3" r="1.2" fill="#f8f3e9" opacity="0.65"/><circle cx="705.1" cy="129.5" r="2.5" fill="#f8f3e9" opacity="0.50"/><circle cx="198.0" cy="21.4" r="2.4" fill="#f8f3e9" opacity="0.58"/><circle cx="149.7" cy="21.3" r="0.9" fill="#f8f3e9" opacity="0.26"/><circle cx="206.2" cy="96.6" r="0.7" fill="#f8f3e9" opacity="0.31"/><circle cx="185.0" cy="360.3" r="1.9" fill="#f8f3e9" opacity="0.42"/><circle cx="678.9" cy="95.7" r="1.4" fill="#f8f3e9" opacity="0.52"/><circle cx="864.6" cy="267.0" r="0.8" fill="#f8f3e9" opacity="0.39"/><circle cx="198.7" cy="353.8" r="1.9" fill="#f8f3e9" opacity="0.65"/><circle cx="880.3" cy="194.3" r="2.3" fill="#f8f3e9" opacity="0.41"/><circle cx="892.5" cy="296.9" r="0.6" fill="#f8f3e9" opacity="0.46"/><circle cx="492.0" cy="221.2" r="0.8" fill="#f8f3e9" opacity="0.31"/><circle cx="560.4" cy="375.7" r="2.4" fill="#f8f3e9" opacity="0.61"/>
+        
+        <line x1="0" y1="421.6" x2="912" y2="421.6" stroke="#162030" stroke-width="6"/>
+        <line x1="0" y1="430.9" x2="912" y2="430.9" stroke="#f4b95a" stroke-width="3" opacity=".5"/>
+        <g transform="translate(246 272.8)">
+          <rect x="0" y="0" width="420" height="118" rx="18" fill="#f8f3e9" stroke="#162030" stroke-width="5"/>
+          <rect x="0" y="76" width="420" height="22" fill="#f4b95a"/>
+          <rect x="28" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="34" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="108" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="114" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="188" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="194" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="268" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="274" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="348" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="354" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/>
+          <circle cx="64" cy="122" r="18" fill="#162030"/><circle cx="136" cy="122" r="18" fill="#162030"/>
+          <circle cx="284" cy="122" r="18" fill="#162030"/><circle cx="356" cy="122" r="18" fill="#162030"/>
+          <circle cx="422" cy="54" r="14" fill="#f4b95a" stroke="#162030" stroke-width="3"/>
+          <path d="M 432 54 L 620 20 L 620 88 Z" fill="#f4b95a" opacity=".2"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#f8f3e9" stroke="#162030" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">For a long moment, the whole room held its breath</text><text x="46" y="529" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">around them.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#162030" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-72604"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-72604-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e2e47"/>
+          <stop offset="1" stop-color="#3e5878"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-72604)">
+        <rect width="912" height="736" fill="url(#cp-72604-g)"/>
+        <ellipse cx="341.0" cy="540.8" rx="9" ry="4.5" fill="#f4b95a" opacity="0.49" transform="rotate(136 341.0 540.8)"/><ellipse cx="456.2" cy="310.3" rx="9" ry="4.5" fill="#f4b95a" opacity="0.40" transform="rotate(128 456.2 310.3)"/><ellipse cx="238.3" cy="421.2" rx="9" ry="4.5" fill="#f4b95a" opacity="0.78" transform="rotate(34 238.3 421.2)"/><ellipse cx="590.2" cy="479.7" rx="9" ry="4.5" fill="#f4b95a" opacity="0.80" transform="rotate(157 590.2 479.7)"/><ellipse cx="288.3" cy="673.5" rx="9" ry="4.5" fill="#f4b95a" opacity="0.61" transform="rotate(285 288.3 673.5)"/><ellipse cx="186.3" cy="122.6" rx="9" ry="4.5" fill="#f4b95a" opacity="0.69" transform="rotate(351 186.3 122.6)"/><ellipse cx="507.6" cy="380.9" rx="9" ry="4.5" fill="#f4b95a" opacity="0.55" transform="rotate(187 507.6 380.9)"/><ellipse cx="20.6" cy="344.8" rx="9" ry="4.5" fill="#f4b95a" opacity="0.64" transform="rotate(262 20.6 344.8)"/><ellipse cx="643.7" cy="658.3" rx="9" ry="4.5" fill="#f4b95a" opacity="0.80" transform="rotate(335 643.7 658.3)"/><ellipse cx="280.5" cy="561.4" rx="9" ry="4.5" fill="#f4b95a" opacity="0.54" transform="rotate(291 280.5 561.4)"/><ellipse cx="690.1" cy="485.1" rx="9" ry="4.5" fill="#f4b95a" opacity="0.82" transform="rotate(243 690.1 485.1)"/><ellipse cx="880.0" cy="332.7" rx="9" ry="4.5" fill="#f4b95a" opacity="0.74" transform="rotate(40 880.0 332.7)"/><ellipse cx="546.1" cy="495.6" rx="9" ry="4.5" fill="#f4b95a" opacity="0.84" transform="rotate(129 546.1 495.6)"/><ellipse cx="8.1" cy="325.5" rx="9" ry="4.5" fill="#f4b95a" opacity="0.59" transform="rotate(109 8.1 325.5)"/><ellipse cx="645.1" cy="8.3" rx="9" ry="4.5" fill="#f4b95a" opacity="0.41" transform="rotate(19 645.1 8.3)"/><ellipse cx="29.9" cy="193.3" rx="9" ry="4.5" fill="#f4b95a" opacity="0.78" transform="rotate(128 29.9 193.3)"/><ellipse cx="816.9" cy="539.9" rx="9" ry="4.5" fill="#f4b95a" opacity="0.65" transform="rotate(140 816.9 539.9)"/><ellipse cx="677.0" cy="733.6" rx="9" ry="4.5" fill="#f4b95a" opacity="0.83" transform="rotate(245 677.0 733.6)"/>
+        
+        <line x1="0" y1="500.48" x2="912" y2="500.48" stroke="#162030" stroke-width="6"/>
+        <line x1="0" y1="511.52" x2="912" y2="511.52" stroke="#f4b95a" stroke-width="3" opacity=".5"/>
+        <g transform="translate(246 323.84)">
+          <rect x="0" y="0" width="420" height="118" rx="18" fill="#f8f3e9" stroke="#162030" stroke-width="5"/>
+          <rect x="0" y="76" width="420" height="22" fill="#f4b95a"/>
+          <rect x="28" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="34" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="108" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="114" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="188" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="194" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="268" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="274" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/><rect x="348" y="20" width="56" height="44" rx="7" fill="#3e5878" stroke="#162030" stroke-width="3"/><rect x="354" y="26" width="44" height="32" rx="4" fill="#f4b95a" opacity=".55"/>
+          <circle cx="64" cy="122" r="18" fill="#162030"/><circle cx="136" cy="122" r="18" fill="#162030"/>
+          <circle cx="284" cy="122" r="18" fill="#162030"/><circle cx="356" cy="122" r="18" fill="#162030"/>
+          <circle cx="422" cy="54" r="14" fill="#f4b95a" stroke="#162030" stroke-width="3"/>
+          <path d="M 432 54 L 620 20 L 620 88 Z" fill="#f4b95a" opacity=".2"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="124" rx="12" fill="#f8f3e9" stroke="#162030" stroke-width="4"/>
+      <text x="46" y="52" fill="#79b4b7" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">HANA</text>
+      <text x="46" y="86" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">It wasn't lost at all. It was just waiting for the</text><text x="46" y="118" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">right moment.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#162030" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Midnight Platform 9 · Ch. 3</text>
+    <text x="936" y="1464" text-anchor="end" fill="#162030" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

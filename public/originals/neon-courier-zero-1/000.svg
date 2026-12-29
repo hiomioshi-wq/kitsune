@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Neon Courier Zero · Ch. 1: Signal in the Rain · Cover</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <g transform="scale(1.092 2.5)">
+    <rect x="0" y="0" width="916" height="600" fill="#181d38"/>
+    <rect x="70" y="130" width="110" height="470" fill="#181c36"/><rect x="195" y="70" width="130" height="530" fill="#212648"/>
+    <rect x="350" y="180" width="120" height="420" fill="#141830"/><rect x="510" y="90" width="150" height="510" fill="#1f2344"/>
+    <rect x="690" y="150" width="140" height="450" fill="#171b34"/>
+    <g fill="#ff6b9d" opacity=".85">
+      <rect x="215" y="110" width="22" height="14"/><rect x="255" y="110" width="22" height="14"/><rect x="215" y="150" width="22" height="14"/>
+      <rect x="540" y="135" width="30" height="14"/><rect x="590" y="175" width="30" height="14"/><rect x="720" y="210" width="28" height="12"/>
+    </g>
+    <g fill="#5be7e7" opacity=".9">
+      <rect x="92" y="190" width="18" height="120" rx="4"/><rect x="380" y="230" width="16" height="90" rx="4"/><rect x="780" y="240" width="18" height="110" rx="4"/>
+    </g>
+    <circle cx="460" cy="280" r="180" fill="#ff6b9d" opacity=".08"/>
+  </g>
+  <rect x="52" y="64" width="896" height="295" rx="14" fill="#181a2e" opacity=".92"/>
+  <text x="92" y="128" fill="#ff6b9d" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">KITSUNE ORIGINALS · CYBERPUNK</text>
+  <text x="92" y="224" fill="#fff4da" font-size="64" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Neon Courier Zero</text>
+  <text x="92" y="294" fill="#5be7e7" font-size="38" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Ch. 1: Signal in the Rain</text>
+  <rect x="52" y="1310" width="896" height="126" rx="12" fill="#181a2e" opacity=".88"/>
+  <text x="92" y="1366" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Across District Nine's stacked highways, Mira hauls memory chi</text>
+  <text x="92" y="1408" fill="#fff4da" font-size="28" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">ps on a silent e-bike.</text>
+</svg>

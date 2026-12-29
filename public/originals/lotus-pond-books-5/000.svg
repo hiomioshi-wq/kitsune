@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Lotus Pond Books · Ch. 5: Morning Bloom (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3834"/><stop offset="1" stop-color="#3b6e65"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="476.3" cy="353.3" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.55" transform="rotate(24 476.3 353.3)"/><ellipse cx="135.6" cy="809.6" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.72" transform="rotate(9 135.6 809.6)"/><ellipse cx="700.5" cy="267.0" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.67" transform="rotate(282 700.5 267.0)"/><ellipse cx="286.0" cy="738.1" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.74" transform="rotate(43 286.0 738.1)"/><ellipse cx="772.9" cy="746.3" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.44" transform="rotate(325 772.9 746.3)"/><ellipse cx="529.4" cy="1473.8" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.51" transform="rotate(253 529.4 1473.8)"/><ellipse cx="450.0" cy="347.5" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.83" transform="rotate(16 450.0 347.5)"/><ellipse cx="765.2" cy="400.1" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.69" transform="rotate(323 765.2 400.1)"/><ellipse cx="323.9" cy="1117.7" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.45" transform="rotate(62 323.9 1117.7)"/><ellipse cx="303.5" cy="1357.7" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.57" transform="rotate(138 303.5 1357.7)"/><ellipse cx="549.9" cy="301.0" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.75" transform="rotate(258 549.9 301.0)"/><ellipse cx="999.6" cy="772.0" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.82" transform="rotate(60 999.6 772.0)"/><ellipse cx="888.7" cy="138.1" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.64" transform="rotate(182 888.7 138.1)"/><ellipse cx="701.1" cy="875.4" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.59" transform="rotate(65 701.1 875.4)"/><ellipse cx="58.8" cy="1260.0" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.41" transform="rotate(183 58.8 1260.0)"/><ellipse cx="8.0" cy="522.4" rx="9" ry="4.5" fill="#f9fbf8" opacity="0.76" transform="rotate(241 8.0 522.4)"/>
+    <rect x="0" y="930" width="1000" height="570" fill="#3b6e65" opacity=".75"/>
+        <ellipse cx="500" cy="975" rx="170" ry="34" fill="#7ec4a8" stroke="#122421" stroke-width="4"/>
+        <g transform="translate(500 930)">
+          <ellipse cx="0" cy="-42" rx="34" ry="70" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+          <ellipse cx="-44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(-32 -44 -26)"/>
+          <ellipse cx="44" cy="-26" rx="30" ry="62" fill="#ffc4d4" stroke="#122421" stroke-width="4" transform="rotate(32 44 -26)"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#f9fbf8" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#122421" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffc4d4" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#f9fbf8" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Lotus Pond Books</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffc4d4" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 5: Morning Bloom</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#f9fbf8" stroke="#122421" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#122421" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 5 · CC BY 4.0</text>
+  </svg>

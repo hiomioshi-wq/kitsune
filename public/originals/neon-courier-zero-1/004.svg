@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Neon Courier Zero · Ch. 1: Signal in the Rain · Page 4</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#181d38"/>
+    <rect x="70" y="130" width="110" height="470" fill="#181c36"/><rect x="195" y="70" width="130" height="530" fill="#212648"/>
+    <rect x="350" y="180" width="120" height="420" fill="#141830"/><rect x="510" y="90" width="150" height="510" fill="#1f2344"/>
+    <rect x="690" y="150" width="140" height="450" fill="#171b34"/>
+    <g fill="#ff6b9d" opacity=".85">
+      <rect x="215" y="110" width="22" height="14"/><rect x="255" y="110" width="22" height="14"/><rect x="215" y="150" width="22" height="14"/>
+      <rect x="540" y="135" width="30" height="14"/><rect x="590" y="175" width="30" height="14"/><rect x="720" y="210" width="28" height="12"/>
+    </g>
+    <g fill="#5be7e7" opacity=".9">
+      <rect x="92" y="190" width="18" height="120" rx="4"/><rect x="380" y="230" width="16" height="90" rx="4"/><rect x="780" y="240" width="18" height="110" rx="4"/>
+    </g>
+    <circle cx="460" cy="280" r="180" fill="#ff6b9d" opacity=".08"/>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">The moment turns.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Neon Courier Zero · Ch. 1: Signal in the Rain</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    
+    <rect x="0" y="0" width="916" height="600" fill="#181d38"/>
+    <rect x="70" y="130" width="110" height="470" fill="#181c36"/><rect x="195" y="70" width="130" height="530" fill="#212648"/>
+    <rect x="350" y="180" width="120" height="420" fill="#141830"/><rect x="510" y="90" width="150" height="510" fill="#1f2344"/>
+    <rect x="690" y="150" width="140" height="450" fill="#171b34"/>
+    <g fill="#5be7e7" opacity=".85">
+      <rect x="215" y="110" width="22" height="14"/><rect x="255" y="110" width="22" height="14"/><rect x="215" y="150" width="22" height="14"/>
+      <rect x="540" y="135" width="30" height="14"/><rect x="590" y="175" width="30" height="14"/><rect x="720" y="210" width="28" height="12"/>
+    </g>
+    <g fill="#ff6b9d" opacity=".9">
+      <rect x="92" y="190" width="18" height="120" rx="4"/><rect x="380" y="230" width="16" height="90" rx="4"/><rect x="780" y="240" width="18" height="110" rx="4"/>
+    </g>
+    <circle cx="460" cy="280" r="180" fill="#5be7e7" opacity=".08"/>
+  
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">What looked like an ending opens a second door.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Continued on page 5 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">4</text>
+</svg>

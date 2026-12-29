@@ -1,5 +1,5 @@
 // Book reader for Gutenberg texts, EPUBs and plain text files.
-import { $, $$, esc, icon, toast, clamp, api, debounce, fmtMinutes, contentNotes, coverTint, topModal } from "../util.js";
+import { $, $$, esc, icon, toast, clamp, api, debounce, fmtMinutes, contentNotes, coverTint, topModal, modal, ls } from "../util.js";
 import { settings, saveSettings, getProgress, setProgress, logStat, sessionTimer, getMarks, setMarks, saveItem, kvGet, kvSet, coverSrc } from "../store.js";
 import { openEpub, epubChapters } from "../epub.js";
 import { SOUNDSCAPES, playSoundscape, stopSoundscape, setSoundscapeVolume, currentSoundscape } from "../ambience.js";
@@ -17,12 +17,26 @@ async function loadUserFont() {
 const LOOKS = [
   ["classic", "Classic", "Paper · Literata", { theme: "paper", font: "literata", size: 19, lineHeight: 1.7, width: 36, align: "left" }],
   ["evening", "Evening", "Sepia · roomy", { theme: "sepia", font: "literata", size: 20, lineHeight: 1.85, width: 34, align: "left" }],
+  ["solar", "Solar", "Solarized · serif", { theme: "solar", font: "literata", size: 19, lineHeight: 1.75, width: 36, align: "left" }],
+  ["forest", "Forest", "Everforest · soft", { theme: "everforest", font: "literata", size: 19, lineHeight: 1.8, width: 36, align: "left" }],
+  ["eink", "E-Ink", "Pure crisp · serif", { theme: "eink", font: "literata", size: 20, lineHeight: 1.7, width: 35, align: "justify" }],
   ["night", "Night owl", "Dark · soft", { theme: "night", font: "literata", size: 19, lineHeight: 1.8, width: 36, align: "left" }],
   ["large", "Large print", "Hyperlegible", { theme: "paper", font: "atkinson", size: 24, lineHeight: 1.75, width: 32, align: "left" }],
   ["focus", "Focus", "Ink · Lexend", { theme: "ink", font: "lexend", size: 18, lineHeight: 1.95, width: 30, align: "left" }],
 ];
 const ambVol = () => (settings.book.ambVol ?? 40) / 100;
-const THEMES = { paper: ["#f7f4ec", "#2a2730", "Paper"], sepia: ["#f1e5cc", "#4a3a26", "Sepia"], matcha: ["#e8eedf", "#26301f", "Matcha"], night: ["#171a2e", "#d8d6e6", "Night"], ink: ["#000", "#c9c9c9", "Ink"] };
+const THEMES = {
+  paper: ["#f7f4ec", "#2a2730", "Paper"],
+  sepia: ["#f1e5cc", "#4a3a26", "Sepia"],
+  eink: ["#ffffff", "#000000", "E-Ink"],
+  solar: ["#fdf6e3", "#586e75", "Solarized"],
+  matcha: ["#e8eedf", "#26301f", "Matcha"],
+  everforest: ["#2d353b", "#d3c6aa", "Everforest"],
+  dusk: ["#20212c", "#c8cadb", "Dusk"],
+  nord: ["#2e3440", "#d8dee9", "Nord"],
+  night: ["#171a2e", "#d8d6e6", "Night"],
+  ink: ["#000", "#c9c9c9", "OLED Ink"],
+};
 const WPM = 250;
 
 const B = { seq: 0, ready: false, item: null, blocks: [], words: [], totalWords: 0, toc: [], pos: 0, lastLogged: 0, timer: null, marks: [], hls: [], urls: [], speaking: false, panel: null, page: 0, speakAt: null, speakGen: 0, ttsAt: null, ttsChunks: null };
@@ -77,6 +91,7 @@ export async function openBook(item, opts = {}) {
   if (settings.book.ambience && !currentSoundscape()) playSoundscape(settings.book.ambience, ambVol());
   syncFx();
   B.ui = null; import("./bookui.js").then((m) => { if (seq === B.seq) { B.ui = m.attach(uiCtx()); } }).catch(() => {});
+  B.studio = null; import("./bookstudio.js").then((m) => { if (seq === B.seq) { B.studio = m.attach(uiCtx()); } }).catch(() => {});
   if (start === 0 && opts.para == null && opts.from == null && !opts.find) await contentGate(item, seq);
 }
 
@@ -120,6 +135,7 @@ function shell() {
     <button class="icon-btn sm-hide" data-panel="xray" aria-label="X-Ray: people and places (X)" title="X-Ray: people and places (X)">${icon("xray")}</button>
     <button class="icon-btn sm-only" id="b-more" aria-label="More" title="More">${icon("more")}</button>
     <span class="b-toolbar-sep" role="separator" aria-orientation="vertical"></span>
+    <button class="icon-btn rs-trigger-btn" id="b-studio" aria-label="Reader Studio 2.0 (U)" title="Reader Studio 2.0 (U)">${icon("sliders")}</button>
     <button class="icon-btn" id="b-quick" aria-label="Quick menu (K)" title="Quick menu & Sprint Read (K)">${icon("spark")}</button>
     <button class="icon-btn" data-panel="style" aria-label="Text and theme" title="Text and theme (Aa)">${icon("type")}</button>
   </div>
@@ -471,11 +487,14 @@ function applyStyle() {
   t.style.setProperty("--bk-font", (b.font === "custom" && !B.userFont ? null : FONTS[b.font]) || FONTS.literata);
   t.style.setProperty("--bk-size", b.size + "px");
   t.style.setProperty("--bk-lh", b.lineHeight);
+  t.style.setProperty("--bk-pgap", (b.paraGap ?? 0.9) + "em");
+  t.style.setProperty("--bk-ls", (b.letterSpacing ?? 0) + "em");
   t.style.setProperty("--bk-w", b.width + "em");
   // The soundscape layer needs the column's size too, to keep its scene in the margins.
   r.style.setProperty("--bk-size", b.size + "px");
   r.style.setProperty("--bk-w", b.width + "em");
   t.classList.toggle("justify", b.align === "justify");
+  t.classList.toggle("b-indent", !!b.indent);
 }
 function layout() {
   const t = $("#b-text"), sc = $("#b-scroll");
@@ -633,9 +652,26 @@ function onMove() {
   const chLeft = nextCh ? (B.cum[nextCh.p] || 0) - (B.cum[B.pos] || 0) : 0;
   const chTxt = chLeft > 0 ? `${fmtMinutes(Math.max(60, (chLeft / wpm()) * 60))} left in chapter` : "";
   const leftTxt = innerWidth < 560 && chTxt ? chTxt : [chTxt, `${fmtMinutes((left / wpm()) * 60)} left${chTxt ? " in book" : ""}`].filter(Boolean).join(" · ");
-  $("#b-left").textContent = done ? "Finished" : paged() ? `Page ${Math.round($("#b-scroll").scrollLeft / pageW()) + 1} of ${pageCount()} · ${leftTxt}` : leftTxt;
-  if (B.item.finishBy && !done) { const days = Math.max(1, Math.ceil((new Date(B.item.finishBy + "T23:59:59") - Date.now()) / 864e5)); const per = Math.max(1, Math.ceil(left / wpm() / days)); $("#b-left").textContent += days >= 1 && per > 0 ? ` · ${per} min a day to finish by ${new Date(B.item.finishBy + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : ""; }
-  $("#b-left").title = B.speed?.secs > 240 ? `Based on your reading speed: ${wpm()} words a minute` : "Based on an average of 250 words a minute until Kitsune learns your speed";
+  const fm = settings.book.footMode || "time";
+  let modeTxt = leftTxt;
+  if (fm === "words") modeTxt = `${left.toLocaleString()} words left`;
+  else if (fm === "paras") modeTxt = `${Math.max(0, B.blocks.length - 1 - B.pos)} paras left`;
+  else if (fm === "pct") modeTxt = `${Math.round(((B.cum?.[B.pos] || 0) / Math.max(1, B.totalWords)) * 100)}% read`;
+  else if (fm === "eta") modeTxt = left > 0 ? `Done ~${new Date(Date.now() + (left / wpm()) * 60_000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "Finished";
+  const leftEl = $("#b-left");
+  leftEl.style.cursor = "pointer";
+  leftEl.textContent = done ? "Finished" : paged() ? `Page ${Math.round($("#b-scroll").scrollLeft / pageW()) + 1} of ${pageCount()} · ${modeTxt}` : modeTxt;
+  if (!leftEl.dataset.wired) {
+    leftEl.dataset.wired = "1";
+    leftEl.onclick = () => {
+      const order = ["time", "eta", "words", "pct", "paras"];
+      const names = { time: "Time remaining", eta: "Finish-at clock", words: "Words remaining", pct: "Percent read", paras: "Paragraphs remaining" };
+      const nx = order[(order.indexOf(settings.book.footMode || "time") + 1) % order.length];
+      settings.book.footMode = nx; saveSettings(); onMove(); toast(`Footer: ${names[nx]}.`);
+    };
+  }
+  if (B.item.finishBy && !done) { const days = Math.max(1, Math.ceil((new Date(B.item.finishBy + "T23:59:59") - Date.now()) / 864e5)); const per = Math.max(1, Math.ceil(left / wpm() / days)); leftEl.textContent += days >= 1 && per > 0 ? ` · ${per} min a day to finish by ${new Date(B.item.finishBy + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : ""; }
+  leftEl.title = `Click to cycle display · ${B.speed?.secs > 240 ? `Based on your reading speed: ${wpm()} WPM` : "Based on 250 WPM"}`;
   $("#b-bm").setAttribute("aria-pressed", String(B.marks.some((m) => Math.abs(m.pos - B.pos) <= 1)));
   B.ui?.ticks?.();
   if (B.panel === "toc") $$(".b-toc button").forEach((b) => b.classList.toggle("cur", ch && Number(b.dataset.p) === ch.p));
@@ -651,8 +687,20 @@ function openPanel(name) {
   $$("[data-panel]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.panel === name)));
   if (name === "toc") {
     const cur = [...B.toc].reverse().find((t) => t.p <= B.pos);
-    side.innerHTML = `<h4>Contents</h4>${B.toc.length ? `<div class="b-toc">${B.toc.map((t) => `<button type="button" data-p="${t.p}" class="${cur === t ? "cur" : ""} ${t.p < (cur?.p ?? 0) ? "done" : ""}"><span>${t.p < (cur?.p ?? 0) ? "✓ " : ""}${esc(t.label)}</span><em>${B.totalWords ? Math.round((B.cum[t.p] / B.totalWords) * 100) : 0}%</em></button>`).join("")}</div>` : `<p style="margin:0;color:var(--bk-muted)">This book has no chapter headings Kitsune could find.</p>`}`;
+    side.innerHTML = `<h4>Contents</h4><button class="field" id="compare-editions">Compare editions ↗</button>${B.toc.length ? `<div class="b-toc">${B.toc.map((t) => `<button type="button" data-p="${t.p}" class="${cur === t ? "cur" : ""} ${t.p < (cur?.p ?? 0) ? "done" : ""}"><span>${t.p < (cur?.p ?? 0) ? "✓ " : ""}${esc(t.label)}</span><em>${B.totalWords ? Math.round((B.cum[t.p] / B.totalWords) * 100) : 0}%</em></button>`).join("")}</div>` : `<p style="margin:0;color:var(--bk-muted)">This book has no chapter headings Kitsune could find.</p>`}`;
     side.onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) { goTo(Number(b.dataset.p)); if (innerWidth < 760) openPanel("toc"); } };
+    $("#compare-editions", side).onclick = async () => {
+      const seq = B.seq;
+      const { openComparison } = await import("./editions.js");
+      if (seq !== B.seq || el().hidden) return;
+      toggleAuto(false);
+      if (B.speaking) stopSpeak();
+      openComparison(B, p => {
+        if (seq !== B.seq) return;
+        if (B.panel === "toc") openPanel("toc");
+        goTo(p, false);
+      });
+    };
     $(".b-toc .cur", side)?.scrollIntoView({ block: "center" });
   }
   if (name === "search") {
@@ -855,13 +903,25 @@ function placeRuler(y) {
 }
 function relayout() { if (paged()) { const p = B.pos; layout(); requestAnimationFrame(() => goTo(p, false)); } }
 
-function drawNotes(filterColor = "all") {
+function drawNotes(filterColor = "all", filterQuery = "", sortMode = "order") {
   const side = $("#b-side");
   const colors = { yellow: "#e8c34a", green: "#6fbf6f", blue: "#6f9fe0", pink: "#e07aa5" };
   const colorNames = { yellow: "Amber", green: "Sage", blue: "Sky", pink: "Rose" };
-  const filteredHls = B.hls.map((h, i) => ({ h, i })).filter(({ h }) => filterColor === "all" || (h.color || "yellow") === filterColor);
-  side.innerHTML = `<h4>Bookmarks (${B.marks.length})</h4>${B.marks.length ? B.marks.map((m, i) => `<button class="b-note" type="button" data-bm="${i}"><q>${esc(B.blocks[m.pos]?.textContent.slice(0, 140) || "")}</q><span>${B.totalWords ? Math.round((B.cum[m.pos] / B.totalWords) * 100) : 0}% · ${new Date(m.created * 1000).toLocaleDateString()}</span></button>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">Press B or the bookmark button to save your place.</p>`}
-    <h4>Highlights (${B.hls.length})</h4>
+  const q = filterQuery.toLowerCase().trim();
+  const filteredBms = B.marks.map((m, i) => ({ m, i })).filter(({ m }) => !q || (B.blocks[m.pos]?.textContent || "").toLowerCase().includes(q));
+  let filteredHls = B.hls.map((h, i) => ({ h, i })).filter(({ h }) => (filterColor === "all" || (h.color || "yellow") === filterColor) && (!q || `${h.text || ""} ${h.note || ""}`.toLowerCase().includes(q)));
+  if (sortMode === "newest") filteredHls.sort((a, b) => (b.h.created || 0) - (a.h.created || 0));
+  else filteredHls.sort((a, b) => (a.h.p || 0) - (b.h.p || 0));
+
+  side.innerHTML = `${B.hls.length || B.marks.length ? `<div style="display:flex;gap:6px;margin-bottom:8px">
+      <input class="field" id="b-notes-q" type="search" value="${esc(filterQuery)}" placeholder="Search notes & highlights…" aria-label="Search notes and highlights" style="flex:1;min-width:110px;padding:6px 9px;font-size:12.5px">
+      <select class="field" id="b-notes-sort" aria-label="Sort highlights" style="width:auto;padding:5px 7px;font-size:12px">
+        <option value="order" ${sortMode === "order" ? "selected" : ""}>Order</option>
+        <option value="newest" ${sortMode === "newest" ? "selected" : ""}>Newest</option>
+      </select>
+    </div>` : ""}
+    <h4>Bookmarks (${filteredBms.length}${q && filteredBms.length !== B.marks.length ? `/${B.marks.length}` : ""})</h4>${filteredBms.length ? filteredBms.map(({ m, i }) => `<div class="b-note" style="display:grid;gap:4px"><button type="button" data-bm="${i}" style="all:unset;cursor:pointer;display:grid;gap:3px"><q>${esc(B.blocks[m.pos]?.textContent.slice(0, 140) || "")}</q><span>${B.totalWords ? Math.round((B.cum[m.pos] / B.totalWords) * 100) : 0}% · ${new Date(m.created * 1000).toLocaleDateString()}</span></button><button type="button" class="btn btn-sm" data-bm-del="${i}" style="justify-self:start;font-size:11px;padding:2px 8px;opacity:.78">Remove</button></div>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">${B.marks.length ? "No bookmarks match." : "Press B or the bookmark button to save your place."}</p>`}
+    <h4>Highlights (${filteredHls.length}${(q || filterColor !== "all") && filteredHls.length !== B.hls.length ? `/${B.hls.length}` : ""})</h4>
     ${B.hls.length ? `<div class="b-hl-filters" role="group" aria-label="Filter highlights by color">
       <button type="button" class="b-hl-filter" data-hf="all" aria-pressed="${filterColor === "all"}">All (${B.hls.length})</button>
       ${Object.entries(colors).map(([c, hex]) => {
@@ -869,14 +929,22 @@ function drawNotes(filterColor = "all") {
         return cnt ? `<button type="button" class="b-hl-filter" data-hf="${c}" aria-pressed="${filterColor === c}"><i class="b-hl-dot" style="background:${hex}"></i>${colorNames[c]} (${cnt})</button>` : "";
       }).join("")}
     </div>` : ""}
-    ${filteredHls.length ? filteredHls.map(({ h, i }) => `<div class="b-note" style="display:grid;gap:6px"><button type="button" data-hl="${i}" style="all:unset;cursor:pointer;display:grid;gap:4px"><q style="border-color:${colors[h.color] || "#e8c34a"}">${esc(h.text)}</q>${h.note ? `<span style="font-family:var(--f-body);color:var(--bk-ink);font-size:13px">${esc(h.note)}</span>` : ""}<span>${new Date(h.created * 1000).toLocaleDateString()}</span></button><button type="button" class="btn btn-sm" data-hl-edit="${i}" style="justify-self:start;font-size:11.5px;padding:3px 9px">Edit note</button></div>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">${B.hls.length ? "No highlights in this color." : "Select any text in the book to highlight it in 4 colors, add a note, or make a Quote Card."}</p>`}
+    ${filteredHls.length ? filteredHls.map(({ h, i }) => `<div class="b-note" style="display:grid;gap:6px"><button type="button" data-hl="${i}" style="all:unset;cursor:pointer;display:grid;gap:4px"><q style="border-color:${colors[h.color] || "#e8c34a"}">${esc(h.text)}</q>${h.note ? `<span style="font-family:var(--f-body);color:var(--bk-ink);font-size:13px">${esc(h.note)}</span>` : ""}<span>${B.totalWords ? Math.round(((B.cum[h.p] || 0) / B.totalWords) * 100) : 0}% · ${new Date(h.created * 1000).toLocaleDateString()}</span></button><div style="display:flex;gap:6px"><button type="button" class="btn btn-sm" data-hl-edit="${i}" style="font-size:11.5px;padding:3px 9px">Edit note</button><button type="button" class="btn btn-sm" data-hl-del="${i}" style="font-size:11.5px;padding:3px 9px;opacity:.78">Delete</button></div></div>`).join("") : `<p style="margin:0;font-size:13px;color:var(--bk-muted)">${B.hls.length ? "No highlights match this filter." : "Select any text in the book to highlight it in 4 colors, add a note, or make a Quote Card."}</p>`}
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
       ${B.hls.length ? `<button class="btn btn-sm btn-accent" type="button" id="b-hl-ai">${icon("spark")}Summarize highlights</button><button class="btn btn-sm" type="button" id="b-hl-sheet">Highlights sheet (H)</button><button class="btn btn-sm" type="button" id="b-export">Copy all</button>` : ""}
       ${B.hls.length || B.marks.length ? `<button class="btn btn-sm" type="button" id="b-notes-download">Export .md</button>` : ""}
     </div>`;
-  side.onclick = (e) => {
+  const qEl = $("#b-notes-q", side);
+  if (qEl) qEl.oninput = () => drawNotes(filterColor, qEl.value, sortMode);
+  const sEl = $("#b-notes-sort", side);
+  if (sEl) sEl.onchange = () => drawNotes(filterColor, filterQuery, sEl.value);
+  side.onclick = async (e) => {
     const hf = e.target.closest("[data-hf]");
-    if (hf) { drawNotes(hf.dataset.hf); return; }
+    if (hf) { drawNotes(hf.dataset.hf, filterQuery, sortMode); return; }
+    const bd = e.target.closest("[data-bm-del]");
+    if (bd) { B.marks.splice(Number(bd.dataset.bmDel), 1); await setMarks("bookmarks", B.item.id, B.marks); onMove(); drawNotes(filterColor, filterQuery, sortMode); toast("Bookmark removed."); return; }
+    const hd = e.target.closest("[data-hl-del]");
+    if (hd) { B.hls.splice(Number(hd.dataset.hlDel), 1); await setMarks("highlights", B.item.id, B.hls); renderHighlights(); drawNotes(filterColor, filterQuery, sortMode); toast("Highlight deleted."); return; }
     const ed = e.target.closest("[data-hl-edit]");
     if (ed) { editHighlight(Number(ed.dataset.hlEdit)); return; }
     const bm = e.target.closest("[data-bm]"), hl = e.target.closest("[data-hl]");
@@ -906,6 +974,8 @@ function drawStyle() {
     <h4>Typeface</h4><div class="seg" data-k="font">${[["literata", "Literata"], ["mincho", "Mincho"], ["atkinson", "Hyperlegible"], ["lexend", "Lexend"], ["dyslexic", "OpenDyslexic"], ["sans", "Sans"], ...(B.userFont ? [["custom", "Yours"]] : [])].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${b.font === v}">${l}</button>`).join("")}</div>
     <h4>Size · <span id="sv-size">${b.size}px</span></h4><input type="range" data-r="size" min="13" max="32" step="1" value="${b.size}">
     <h4>Line spacing · <span id="sv-lineHeight">${b.lineHeight}</span></h4><input type="range" data-r="lineHeight" min="1.2" max="2.2" step="0.05" value="${b.lineHeight}">
+    <h4>Paragraph spacing · <span id="sv-paraGap">${b.paraGap ?? 0.9}em</span></h4><input type="range" data-r="paraGap" min="0.2" max="2.2" step="0.1" value="${b.paraGap ?? 0.9}">
+    <h4>Letter spacing · <span id="sv-letterSpacing">${b.letterSpacing ?? 0}em</span></h4><input type="range" data-r="letterSpacing" min="-0.02" max="0.12" step="0.01" value="${b.letterSpacing ?? 0}">
     <h4>Line width · <span id="sv-width">${b.width}em</span></h4><input type="range" data-r="width" min="24" max="56" step="1" value="${b.width}">
     <h4>Alignment</h4><div class="seg" data-k="align">${[["left", "Left"], ["justify", "Justified"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${b.align === v}">${l}</button>`).join("")}</div>
     <h4>Layout</h4><div class="seg" data-k="layout">${[["scroll", "Scroll"], ["paged", "Pages"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${b.layout === v}">${l}</button>`).join("")}</div>
@@ -923,6 +993,9 @@ function drawStyle() {
     <label class="check" style="font-size:14px"><input type="checkbox" id="b-amb-fx" ${settings.book.ambFx !== false ? "checked" : ""}> Show the soundscape in the margins (rain, firelight, waves, fireflies)</label>
     <h4>Focus</h4>
     <div class="seg" id="b-focus">${[15, 25, 45].map((n) => `<button type="button" data-min="${n}">${n} min timer</button>`).join("")}</div>
+    <label class="check" style="font-size:14px"><input type="checkbox" id="b-indent-on" ${b.indent ? "checked" : ""}> Classic paperback first-line indent</label>
+    <label class="check" style="font-size:14px"><input type="checkbox" id="b-hyph-on" ${(() => { try { return localStorage.getItem("kitsune.hyphens") ? "checked" : ""; } catch { return ""; } })()}> Hyphenate long words across lines</label>
+    <label class="check" style="font-size:14px"><input type="checkbox" id="b-focusp-on" ${B.focusPara ? "checked" : ""}> Focus paragraph (dim surrounding text)</label>
     <label class="check" style="font-size:14px"><input type="checkbox" id="b-ruler-on" ${settings.book.ruler ? "checked" : ""}> Reading ruler (L) — dims everything but the line you're on</label>
     <label class="check" style="font-size:14px"><input type="checkbox" id="b-cn-on" ${settings.book.contentNotes !== false ? "checked" : ""}> Show content notes before stories that have them</label>
     ${B.item.source.kind === "gutenberg" ? `<h4>Edition</h4><div class="seg" id="b-edition"><button type="button" data-ed="text" aria-pressed="${!B.item.source.illustrated}">Plain text</button><button type="button" data-ed="illustrated" aria-pressed="${!!B.item.source.illustrated}">Illustrated</button></div>
@@ -930,7 +1003,13 @@ function drawStyle() {
     <h4>Read aloud · <span id="sv-rate">${b.rate}×</span></h4><input type="range" data-r="rate" min="0.6" max="2" step="0.1" value="${b.rate}">
     <label class="check" style="font-size:14px"><input type="checkbox" id="b-follow" ${b.follow !== false ? "checked" : ""}> Highlight each word as it's read aloud</label>
     ${voices.length ? `<select class="field" id="b-voice"><option value="">Default voice</option>${voices.map((v) => `<option value="${esc(v.name)}" ${b.voice === v.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>` : ""}
-    <button class="btn btn-sm" type="button" id="b-sleep" style="justify-self:start">${icon("sleep")}Sleep timer${B.sleep ? " (on)" : ""}</button>`;
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-sm" type="button" id="b-rsvp-btn">${icon("spark")}RSVP Speed Reader</button>
+      <button class="btn btn-sm" type="button" id="b-hlsheet-btn">${icon("list")}Highlights (H)</button>
+      <button class="btn btn-sm" type="button" id="b-cite-btn">${icon("highlight")}Copy quote + cite</button>
+      <button class="btn btn-sm btn-ghost" type="button" id="b-reset-style">Reset style</button>
+      <button class="btn btn-sm" type="button" id="b-sleep">${icon("sleep")}Sleep timer${B.sleep ? " (on)" : ""}</button>
+    </div>`;
   side.onclick = (e) => {
     const lk = e.target.closest("[data-look]");
     if (lk) { const look = LOOKS.find((x) => x[0] === lk.dataset.look); if (look) { const p = B.pos; Object.assign(b, look[3]); saveSettings(); keepBookLook(); applyStyle(); drawStyle(); layout(); requestAnimationFrame(() => goTo(p, false)); toast(`Look: ${look[1]}.`); } return; }
@@ -943,9 +1022,23 @@ function drawStyle() {
   };
   $$("[data-r]", side).forEach((r) => (r.oninput = () => {
     const p = B.pos; b[r.dataset.r] = Number(r.value); saveSettings(); keepBookLook(); applyStyle();
-    $("#sv-" + r.dataset.r).textContent = r.dataset.r === "size" ? r.value + "px" : r.dataset.r === "width" ? r.value + "em" : r.dataset.r === "rate" ? r.value + "×" : r.value;
-    if (r.dataset.r !== "rate") { layout(); goTo(p, false); }
+    const k = r.dataset.r;
+    $("#sv-" + k).textContent = k === "size" ? r.value + "px" : (k === "width" || k === "paraGap" || k === "letterSpacing") ? r.value + "em" : k === "rate" ? r.value + "×" : r.value;
+    if (k !== "rate") { layout(); goTo(p, false); }
   }));
+  $("#b-indent-on")?.addEventListener("change", (e) => { b.indent = e.target.checked; saveSettings(); keepBookLook(); applyStyle(); });
+  $("#b-hyph-on")?.addEventListener("change", (e) => { try { e.target.checked ? localStorage.setItem("kitsune.hyphens", "1") : localStorage.removeItem("kitsune.hyphens"); } catch {} $("#b-text")?.classList.toggle("b-hyph", e.target.checked); });
+  $("#b-focusp-on")?.addEventListener("change", (e) => { B.focusPara = e.target.checked; try { B.focusPara ? localStorage.setItem("kitsune.focusPara", "1") : localStorage.removeItem("kitsune.focusPara"); } catch {} $("#b-text")?.classList.toggle("b-focusmode", B.focusPara); });
+  $("#b-cite-btn")?.addEventListener("click", copyQuoteWithCitation);
+  $("#b-reset-style")?.addEventListener("click", () => {
+    const p = B.pos;
+    Object.assign(settings.book, { theme: "paper", font: "literata", size: 19, lineHeight: 1.7, paraGap: 0.9, letterSpacing: 0, width: 36, align: "left", indent: false });
+    saveSettings(); keepBookLook(); applyStyle(); drawStyle(); layout();
+    requestAnimationFrame(() => goTo(p, false));
+    toast("Book typography & theme reset to default.");
+  });
+  $("#b-hlsheet-btn")?.addEventListener("click", () => bookUi((m) => m.highlightsSheet(uiCtx())));
+  $("#b-rsvp-btn")?.addEventListener("click", openRsvp);
   $("#b-sleep")?.addEventListener("click", sleepMenu);
   $("#b-perbook")?.addEventListener("change", async (e) => {
     const all = await kvGet("bookPrefs", {});
@@ -1128,17 +1221,19 @@ function setAmbience(kind) {
 
 // Sleep timer for read aloud: stop after some minutes, or at the end of the chapter.
 async function sleepMenu() {
-  const { menu } = await import("../util.js");
-  const btn = $("#b-speak"); if (!btn) return;
-  menu(btn, [
-    ...[10, 15, 30, 45, 60].map((m) => ({ label: `Stop in ${m} minutes`, icon: "sleep", run: () => setSleep({ at: Date.now() + m * 60_000 }, `Read aloud stops in ${m} minutes.`) })),
-    { label: "Stop at the end of this chapter", icon: "toc", run: () => {
+  const { openSleepMenu } = await import("../util.js");
+  openSleepMenu($("#b-speak"), {
+    itemIcon: true,
+    minutes: [10, 15, 30, 45, 60],
+    active: !!B.sleep,
+    onMinutes: (m) => setSleep({ at: Date.now() + m * 60_000 }, `Read aloud stops in ${m} minutes.`),
+    onChapter: () => {
       const from = B.speaking ? B.speakP : B.pos;
       const nx = B.toc.find((t) => t.p > from);
       setSleep({ ch: nx ? nx.p : B.blocks.length }, nx ? "Read aloud stops at the end of this chapter." : "Read aloud stops at the end of the book.");
-    } },
-    ...(B.sleep ? ["-", { label: "Turn off sleep timer", icon: "x", run: () => setSleep(null, "Sleep timer off.") }] : []),
-  ]);
+    },
+    onOff: () => setSleep(null, "Sleep timer off."),
+  });
 }
 function setSleep(s, msg) {
   B.sleep = s;
@@ -1184,6 +1279,7 @@ function wire() {
   $("#b-close").onclick = () => closeBook();
   $("#b-bm").onclick = toggleBookmark;
   $("#b-speak").onclick = () => speak();
+  $("#b-studio").onclick = () => bookStudio((m) => m.toggleDrawer());
   $("#b-quick").onclick = () => bookUi((m) => m.quickMenu(uiCtx()));
   $("#b-more").onclick = async () => {
     const { menu } = await import("../util.js");
@@ -1211,9 +1307,76 @@ function wire() {
       { label: "Go to a percentage (G)", icon: "search", run: () => import("./bookplus.js").then((p) => p.goToPercent()) },
       { label: "Quote card from selection (Q)", icon: "highlight", run: () => import("./bookplus.js").then((p) => p.quoteCard(B.item)) },
       { label: "About this book (W)", icon: "chart", run: () => import("./bookplus.js").then((p) => p.bookFacts(B.item, B.blocks || [])) },
-      { label: "Sprint Read (RSVP speed reader)", icon: "play", run: rsvpReader },
+      { label: "Custom CSS & typography", icon: "type", run: () => import("./bookplus.js").then((p) => p.openCustomCss()) },
+      { label: localStorage.getItem("kitsune.bookTwoCol") ? "Dual-column layout: off" : "Dual-column layout: on", icon: "columns", run: () => {
+        const on = !localStorage.getItem("kitsune.bookTwoCol");
+        try { on ? localStorage.setItem("kitsune.bookTwoCol", "1") : localStorage.removeItem("kitsune.bookTwoCol"); } catch {}
+        let st = document.getElementById("bk-twocol-css");
+        if (!st) { st = document.createElement("style"); st.id = "bk-twocol-css"; document.head.appendChild(st); }
+        st.textContent = on ? `@media (min-width: 900px) { #b-text { column-count: 2 !important; column-gap: 3.5rem !important; max-width: min(1280px, 94vw) !important; column-rule: 1px solid rgba(127,127,160,.22); } #b-text h1, #b-text h2, #b-text h3 { column-span: all; } }` : "";
+        toast(on ? "Dual-column reading on (wide screens)." : "Dual-column reading off.");
+      } },
+      { label: "Export this book's highlights (.md)", icon: "download", run: async () => {
+        const { getMarks } = await import("../store.js");
+        const hls = await getMarks("highlights", B.item.id);
+        if (!hls.length) return toast("No highlights saved in this book yet.");
+        const md = `# ${B.item.title}${B.item.author ? ` — ${B.item.author}` : ""}\n\n` + hls.map((h) => `> ${String(h.text || "").replace(/\n/g, "\n> ")}${h.note ? `\n\n${h.note}` : ""}`).join("\n\n---\n\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+        a.download = `${String(B.item.title || "book").replace(/[^\w\s-]/g, "").trim().slice(0, 40)}-highlights.md`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        toast(`Exported ${hls.length} highlight${hls.length === 1 ? "" : "s"}.`);
+      } },
+      { label: "Copy current text to clipboard", icon: "copy", run: async () => {
+        const txt = (B.blocks || []).slice(Math.max(0, B.pos - 5), B.pos + 60).map((b) => b.textContent).join("\n\n").trim();
+        if (!txt) return toast("No text loaded yet.");
+        try { await navigator.clipboard.writeText(txt); toast("Copied current reading excerpt."); } catch { toast("Clipboard blocked by browser."); }
+      } },
+      { label: "Reading progress snapshot", icon: "chart", run: () => {
+        const pct = Math.max(0, Math.min(100, Math.round((+($("#b-scrub")?.value || 0)) / 10)));
+        const total = B.totalWords || 0;
+        const done = Math.round((pct / 100) * total);
+        const left = Math.max(0, total - done);
+        const minsLeft = Math.round(left / 230);
+        const eta = minsLeft >= 60 ? `${(minsLeft / 60).toFixed(1)} h` : `${Math.max(1, minsLeft)} min`;
+        toast(`${pct}% complete · ${done.toLocaleString()} / ${total.toLocaleString()} words · ~${eta} left @ 230 WPM`, { ms: 4500 });
+      } },
+      { label: "Print / Save as PDF", icon: "download", run: () => {
+        let st = document.getElementById("bk-print-css");
+        if (!st) {
+          st = document.createElement("style");
+          st.id = "bk-print-css";
+          st.textContent = `@media print { body > *:not(#reader-book), #reader-book .r-bar, #reader-book #b-side, #reader-book .b-foot, #reader-book #b-ruler { display: none !important; } #reader-book, #b-scroll { position: static !important; height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; } #b-text { max-width: 100% !important; color: #000 !important; } }`;
+          document.head.appendChild(st);
+        }
+        window.print();
+      } },
+      { label: "Sprint Read (RSVP speed reader)", icon: "play", run: openRsvp },
       { label: "Log to Reading Sessions", icon: "clock", run: logReadingSession },
       { label: "Copy selection with citation", icon: "highlight", run: copyQuoteWithCitation },
+      { label: "Copy book citation (APA / MLA / Chicago)", icon: "highlight", run: () => {
+        const title = B.item.title || "Untitled", author = B.item.author || "Unknown Author";
+        const year = B.item.year || new Date().getFullYear();
+        const pct = Math.round((+($("#b-scrub")?.value || 0)) / 10);
+        const apa = `${author}. (${year}). ${title}.`;
+        const mla = `${author}. *${title}*. ${year}.`;
+        const chi = `${author}. ${title}. ${year}.`;
+        const m = modal({
+          title: "Cite this book",
+          body: `<div class="form">
+            <label class="lbl">APA<div style="display:flex;gap:6px"><input class="field" readonly value="${esc(apa)}"><button type="button" class="btn btn-sm" data-cc="${esc(apa)}">Copy</button></div></label>
+            <label class="lbl">MLA<div style="display:flex;gap:6px"><input class="field" readonly value="${esc(mla)}"><button type="button" class="btn btn-sm" data-cc="${esc(mla)}">Copy</button></div></label>
+            <label class="lbl">Chicago<div style="display:flex;gap:6px"><input class="field" readonly value="${esc(chi)}"><button type="button" class="btn btn-sm" data-cc="${esc(chi)}">Copy</button></div></label>
+            <p class="hint">Current position: ${pct}% through the book.</p>
+          </div>`,
+          actions: `<button class="btn btn-accent" type="button" data-close>Done</button>`,
+        });
+        m.root.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-cc]"); if (!b) return;
+          navigator.clipboard?.writeText(b.dataset.cc).then(() => toast("Citation copied."));
+        });
+      } },
       { label: currentSoundscape() ? "Soundscape (on)" : "Soundscape", icon: "headphones", run: () => { if (B.panel !== "style") openPanel("style"); setTimeout(() => $("#b-amb-row")?.scrollIntoView({ block: "center", behavior: "smooth" }), 80); } },
     ]);
   };
@@ -1231,6 +1394,12 @@ function wire() {
   $(".b-body").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") placeRuler(e.clientY); });
   $(".b-body").addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") placeRuler(e.clientY); });
   if (settings.book.ruler) setTimeout(() => toggleRuler(true), 50);
+  if (localStorage.getItem("kitsune.bookCustomCss") || localStorage.getItem("kitsune.bookTypo")) import("./bookplus.js").then((p) => p.applyCustomCss());
+  if (localStorage.getItem("kitsune.bookTwoCol")) {
+    let st = document.getElementById("bk-twocol-css");
+    if (!st) { st = document.createElement("style"); st.id = "bk-twocol-css"; document.head.appendChild(st); }
+    st.textContent = `@media (min-width: 900px) { #b-text { column-count: 2 !important; column-gap: 3.5rem !important; max-width: min(1280px, 94vw) !important; column-rule: 1px solid rgba(127,127,160,.22); } #b-text h1, #b-text h2, #b-text h3 { column-span: all; } }`;
+  }
   const sc = $("#b-scroll");
   sc.addEventListener("scroll", debounce(onMove, 120), { passive: true });
   // Immersive reading: the bars slide away while you read down, and come back when you scroll up,
@@ -1304,6 +1473,7 @@ export function closeBook(silent = false) {
   B.autoOn = false; clearInterval(B.autoRaf);
   if (B.ready && B.blocks.length) setProgress(B.item.id, { pos: savedPos(), total: B.blocks.length }).catch(() => {});
   B.ready = false;
+  B.studio?.detach?.(); B.studio = null;
   B.timer?.stop();
   B.timer = null;
   if (!silent) { sessionSummary(); stopSoundscape(); }
@@ -1334,7 +1504,10 @@ document.addEventListener("keydown", (e) => {
   else if (k === "t" || k === "T") openPanel("toc");
   else if (k === "x" || k === "X") openPanel("xray");
   else if (k === "/") { e.preventDefault(); openPanel("search"); }
+  else if (k === "u" || k === "U") bookStudio((m) => m.toggleDrawer());
+  else if (k === "B" && e.shiftKey) bookStudio((m) => m.toggleBionic());
   else if (k === "b" || k === "B") toggleBookmark();
+  else if (k === "R" && e.shiftKey) openRsvp();
   else if (k === "r" || k === "R") speak();
   else if (k === "s" || k === "S") sleepMenu();
   else if (k === "m" || k === "M") setAmbience(currentSoundscape() ? "" : (settings.book.ambLast || "rain"));
@@ -1343,6 +1516,7 @@ document.addEventListener("keydown", (e) => {
   else if (k === "k" || k === "K") bookUi((m) => m.quickMenu(uiCtx()));
   else if (k === "v" || k === "V") bookUi((m) => m.chapterMap(uiCtx()));
   else if (k === "h" || k === "H") bookUi((m) => m.highlightsSheet(uiCtx()));
+  else if (k === "C" && e.shiftKey) copyQuoteWithCitation();
   else if (k === "c" || k === "C") import("../cast.js").then((m) => m.castDialog(B.item)).catch((x) => toast(x.message));
   else if (k === "g" || k === "G") import("./bookplus.js").then((p) => p.goToPercent());
   else if (k === "q" || k === "Q") import("./bookplus.js").then((p) => p.quoteCard(B.item));
@@ -1352,22 +1526,41 @@ document.addEventListener("keydown", (e) => {
   else if (k === "[" && B.autoOn) { B.autoMul = Math.max(0.3, B.autoMul - 0.15); toast(`Auto-scroll ${Math.round(B.autoMul * 100)}%`); }
   else if (k === "d" || k === "D") { const t = getSelection()?.toString().trim(); if (t) { document.querySelector(".sel-pop")?.remove(); lookUp(t); } else openPanel("lookup"); }
   else if (k === "?") import("../main.js").then((m) => m.showShortcuts());
+  else if (k === "I" && e.shiftKey) { settings.book.indent = !settings.book.indent; saveSettings(); keepBookLook(); applyStyle(); toast(settings.book.indent ? "Classic first-line indent on." : "Classic first-line indent off."); }
   else if (k === "+" || k === "=") { settings.book.size = Math.min(32, settings.book.size + 1); saveSettings(); keepBookLook(); applyStyle(); relayout(); }
   else if (k === "-") { settings.book.size = Math.max(13, settings.book.size - 1); saveSettings(); keepBookLook(); applyStyle(); relayout(); }
 });
 
 // ---------- quick menu, chapter map, highlights sheet ----------
 const bookUi = (f) => import("./bookui.js").then(f).catch((e) => toast(e.message));
+const bookStudio = (f) => import("./bookstudio.js").then((m) => { if (!B.studio) B.studio = m.attach(uiCtx()); return f(m); }).catch((e) => toast(e.message));
+const bookStudio3 = (f) => import("./bookstudio.js").then(f).catch((e) => toast(e.message));
 const plusB = (f) => import("./bookplus.js").then(f).catch((e) => toast(e.message));
 const uiCtx = () => ({
   item: () => B.item, blocks: () => B.blocks || [], toc: () => B.toc || [], cum: () => B.cum || [], total: () => B.totalWords || 0, pos: () => B.pos, marks: () => B.marks, hls: () => B.hls, goTo, wpm,
   spoilerSafe: (p) => p > B.pos, // the slider only quotes text you've already reached
+  onSearch: (q) => findInBook(q),
   actions: () => [
+    ["Reader Studio 2.0", "U", () => bookStudio((m) => m.toggleDrawer())],
+    ["Reading X-Ray Analytics", "", () => bookStudio3((m) => m.openReadingXray(uiCtx()))],
+    ["Power Search (Regex)", "", () => bookStudio3((m) => m.openPowerSearch(uiCtx()))],
+    ["Flashcard Study Deck", "", () => bookStudio3((m) => m.openFlashcardDeck(uiCtx()))],
+    ["Auto-Scroll Cruise Bar", "", () => bookStudio3((m) => m.toggleCruise())],
+    ["Reading Scratchpad", "", () => bookStudio3((m) => m.toggleScratchpad(uiCtx()))],
+    ["Jump History Breadcrumbs", "", () => bookStudio3((m) => m.openJumpHistory(uiCtx()))],
+    ["Jump Back to Last Spot", "", () => bookStudio3((m) => m.jumpBack(uiCtx()))],
+    ["Custom CSS & Typography Lab", "", () => plusB((p) => p.openCustomCss())],
+    ["Compare Editions", "", () => import("./editions.js").then((m) => m.openComparison(B, goTo))],
+    ["Bionic Focus reading", "Shift+B", () => bookStudio((m) => m.toggleBionic())],
+    ["Live Pace HUD", "", () => bookStudio((m) => m.toggleHud())],
+    ["Chapter Pulse & Pacing Map", "", () => bookStudio((m) => m.openChapterPulse())],
+    ["Margin Reactions Notebook", "", () => bookStudio((m) => m.openReactionsNotebook())],
+    ["Add Margin Reaction", "", () => bookStudio((m) => m.addReaction("insight"))],
     ["Contents", "T", () => openPanel("toc")], ["Chapter map", "V", () => bookUi((m) => m.chapterMap(uiCtx()))], ["Search in book", "/", () => openPanel("search")], ["Go to a percentage", "G", () => plusB((p) => p.goToPercent())],
     ["Next chapter", "]", () => jumpChapter(1)], ["Previous chapter", "[", () => jumpChapter(-1)], ["Bookmark this spot", "B", () => toggleBookmark()], ["Bookmarks and notes", "", () => openPanel("notes")], ["Highlights sheet", "H", () => bookUi((m) => m.highlightsSheet(uiCtx()))],
-    ["Quote card from selection", "Q", () => plusB((p) => p.quoteCard(B.item))], ["Cast notebook", "C", () => import("../cast.js").then((m) => m.castDialog(B.item))], ["X-Ray: people and places", "X", () => openPanel("xray")], ["Look up a word", "D", () => openPanel("lookup")], ["About this book", "W", () => plusB((p) => p.bookFacts(B.item, B.blocks || []))],
+    ["Quote card from selection", "Q", () => plusB((p) => p.quoteCard(B.item, { chapter: chapterRange().label, pct: B.totalWords ? Math.round(((B.cum[B.pos] || 0) / B.totalWords) * 100) : 0 }))], ["Cast notebook", "C", () => import("../cast.js").then((m) => m.castDialog(B.item))], ["X-Ray: people and places", "X", () => openPanel("xray")], ["Look up a word", "D", () => openPanel("lookup")], ["About this book", "W", () => plusB((p) => p.bookFacts(B.item, B.blocks || [], uiCtx()))],
     ...(/^Kitsune Original/.test(B.item?.origin || "") ? [["Play as a visual novel", "", () => { const id = B.item.id; closeBook(); location.hash = "vn/" + encodeURIComponent(id); }]] : []),
-    ["Read aloud", "R", () => speak()], ["Sleep timer", "S", () => sleepMenu()], ["Auto-scroll", "A", () => toggleAuto()], ["Reading ruler", "L", () => toggleRuler()], ["Ambient sound", "M", () => setAmbience(currentSoundscape() ? "" : (settings.book.ambLast || "rain"))], ["Text and theme", "", () => openPanel("style")],
+    ["Read aloud", "R", () => speak()], ["RSVP Speed Reader", "Shift+R", () => openRsvp()], ["Copy quote + citation", "Shift+C", () => copyQuoteWithCitation()], ["Classic first-line indent", "Shift+I", () => { settings.book.indent = !settings.book.indent; saveSettings(); keepBookLook(); applyStyle(); }], ["Sleep timer", "S", () => sleepMenu()], ["Auto-scroll", "A", () => toggleAuto()], ["Reading ruler", "L", () => toggleRuler()], ["Ambient sound", "M", () => setAmbience(currentSoundscape() ? "" : (settings.book.ambLast || "rain"))], ["Mood & ambience studio", "", () => bookUi((m) => m.ambienceSheet())], ["Text and theme", "", () => openPanel("style")],
   ],
 });
 
@@ -1580,7 +1773,7 @@ async function logReadingSession() {
   const pct = B.totalWords ? Math.round((wordsRead / B.totalWords) * 100) : 0;
   const m = modal({
     title: "Log to Reading Sessions",
-    body: `<p class="muted" style="margin:0 0 10px">Record this reading block in your <a class="link-btn" href="#sessions">Reading sessions</a> journal.</p>
+    body: `<p class="muted" style="margin:0 0 10px">Record this reading block in your <a class="link-btn" href="#stats">Stats &amp; tools</a> journal.</p>
       <label class="lbl" for="ls-min">Minutes read</label>
       <input class="field" id="ls-min" type="number" min="1" max="360" value="25">
       <label class="lbl" for="ls-mood" style="margin-top:10px">Mood</label>
@@ -1598,7 +1791,7 @@ async function logReadingSession() {
     studio.sessions.unshift({ title: it.title, minutes: mins, ended: new Date().toISOString(), mood, note, completed: true });
     ls.set("readingStudio", studio);
     m.close();
-    toast(`Logged ${mins} min for “${it.title}”.`, { action: "Sessions", onAction: () => (location.hash = "sessions") });
+    toast(`Logged ${mins} min for “${it.title}”.`, { action: "Stats", onAction: () => (location.hash = "stats") });
   };
 }
 
@@ -1611,4 +1804,141 @@ async function copyQuoteWithCitation() {
   const pct = B.totalWords ? Math.round(((B.cum?.[B.pos] || 0) / B.totalWords) * 100) : 0;
   const cite = `“${quote}”\n— ${it.title}${it.author ? `, ${it.author}` : ""} (${pct}%)`;
   try { await navigator.clipboard.writeText(cite); toast("Quote with citation copied."); } catch { toast("Couldn't copy."); }
+}
+
+// ---------- RSVP Speed Reader (Unified: ORP highlight, chunk size 1–3, scrubber, smart pauses) ----------
+function openRsvp() {
+  if (!B.blocks?.length) return toast("Nothing to read yet.");
+  const words = [];
+  for (let p = 0; p < B.blocks.length; p++) {
+    const t = B.blocks[p]?.textContent?.trim() || "";
+    if (!t) continue;
+    for (const w of t.split(/\s+/)) if (w) words.push({ w, p });
+  }
+  if (!words.length) return toast("No words found.");
+  let i = words.findIndex((x) => x.p >= B.pos);
+  if (i < 0) i = 0;
+  let running = false, timer = 0;
+  let wpm = Number(settings.book.rsvpWpm || 350);
+  let chunkSize = Number(settings.book.rsvpChunk || 1);
+  let smartPause = true;
+
+  const toc = [...(B.toc || [])].filter((x) => Number.isFinite(x.p)).sort((a, b) => a.p - b.p);
+  const chapterAt = (p) => { let lbl = ""; for (const c of toc) if (c.p <= p) lbl = c.label || ""; return lbl; };
+  const orpIdx = (w) => (w.length <= 1 ? 0 : w.length <= 5 ? 1 : w.length <= 9 ? 2 : w.length <= 13 ? 3 : 4);
+  const fmtChunk = (slice) => {
+    if (slice.length === 1) {
+      const w = slice[0].w, k = orpIdx(w);
+      return `<span style="opacity:.86">${esc(w.slice(0, k))}</span><span style="color:var(--accent,#e0702f);font-weight:700">${esc(w[k] || "")}</span><span style="opacity:.86">${esc(w.slice(k + 1))}</span>`;
+    }
+    const mid = Math.floor(slice.length / 2);
+    return slice.map((x, idx) => idx === mid ? `<span style="color:var(--accent,#e0702f);font-weight:700">${esc(x.w)}</span>` : `<span style="opacity:.86">${esc(x.w)}</span>`).join(" ");
+  };
+
+  const m = modal({
+    title: "RSVP Speed Reader",
+    wide: true,
+    body: `<div style="display:grid;gap:12px;text-align:center">
+      <div class="muted" id="rsvp-ch" style="font-size:12px;min-height:16px"></div>
+      <div style="position:relative;padding:36px 18px;border-radius:12px;background:rgba(127,127,160,.12);border:1px solid var(--line);font:500 clamp(24px,4.5vw,42px)/1.22 var(--f-book, Georgia, serif);letter-spacing:.02em;min-height:118px;display:grid;place-items:center">
+        <div id="rsvp-word" aria-live="off">Ready</div>
+      </div>
+      <input type="range" id="rsvp-scrub" min="0" max="${Math.max(0, words.length - 1)}" value="${i}" aria-label="Jump within book" style="width:100%">
+      <div style="display:flex;justify-content:space-between;font-size:12px" class="muted"><span id="rsvp-prog"></span><span id="rsvp-eta"></span></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" type="button" id="rsvp-back">← 15 words</button>
+        <button class="btn btn-accent" type="button" id="rsvp-play">Play</button>
+        <button class="btn" type="button" id="rsvp-fwd">15 words →</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;text-align:left">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><strong>Speed</strong><span id="rsvp-wpm-v" class="mono">${wpm} WPM</span></div>
+          <input type="range" id="rsvp-wpm" min="120" max="950" step="10" value="${wpm}" style="width:100%">
+          <div class="chips" id="rsvp-presets" style="margin-top:6px">${[250, 350, 500, 700].map((v) => `<button type="button" class="chip" data-w="${v}" aria-pressed="${v === wpm}">${v}</button>`).join("")}</div>
+        </div>
+        <div style="display:grid;gap:6px;justify-items:end">
+          <div class="chips" id="rsvp-chunks" aria-label="Words per flash">${[1, 2, 3].map((n) => `<button type="button" class="chip" data-ch="${n}" aria-pressed="${n === chunkSize}">${n}w</button>`).join("")}</div>
+          <label class="chip" style="cursor:pointer;font-size:12px"><input type="checkbox" id="rsvp-sp" checked style="margin-right:4px">Smart pauses</label>
+        </div>
+      </div>
+      <p class="hint" style="margin:0;text-align:left">Space play/pause · ←/→ skip 15 words · ↑/↓ speed ±25 WPM · Closing jumps to your exact paragraph.</p>
+    </div>`,
+  });
+
+  const renderWord = () => {
+    const box = $("#rsvp-word", m.root);
+    if (!box) return;
+    const slice = words.slice(i, i + chunkSize);
+    if (!slice.length) { running = false; return; }
+    box.innerHTML = fmtChunk(slice);
+    const pct = Math.round(((i + 1) / words.length) * 100);
+    $("#rsvp-prog", m.root).textContent = `${(i + 1).toLocaleString()} / ${words.length.toLocaleString()} · ${pct}%`;
+    const minsLeft = Math.max(1, Math.round((words.length - i) / Math.max(60, wpm)));
+    $("#rsvp-eta", m.root).textContent = `~${minsLeft < 60 ? minsLeft + "m" : (minsLeft / 60).toFixed(1) + "h"} left`;
+    $("#rsvp-ch", m.root).textContent = chapterAt(slice[0].p);
+    $("#rsvp-scrub", m.root).value = String(i);
+  };
+  const step = () => {
+    if (!running) return;
+    const slice = words.slice(i, i + chunkSize);
+    if (!slice.length) { running = false; $("#rsvp-play", m.root).textContent = "Replay"; return; }
+    renderWord();
+    const lastW = slice[slice.length - 1].w;
+    const base = (60000 / Math.max(100, wpm)) * slice.length;
+    const factor = smartPause
+      ? (/[.!?…]["”’)]?$/.test(lastW) ? 2.1 : /[,;:—–]["”’)]?$/.test(lastW) ? 1.45 : lastW.length > 10 ? 1.2 : 1)
+      : 1;
+    i += chunkSize;
+    if (i < words.length) timer = setTimeout(step, base * factor);
+    else { i = words.length - 1; running = false; $("#rsvp-play", m.root).textContent = "Replay"; }
+  };
+  const setPlay = (on) => {
+    clearTimeout(timer);
+    if (on && i >= words.length - 1) i = 0;
+    running = on;
+    const btn = $("#rsvp-play", m.root);
+    if (btn) btn.textContent = running ? "Pause" : "Play";
+    if (running) step();
+  };
+  const setWpm = (v) => {
+    wpm = Math.max(120, Math.min(950, Number(v) || 350));
+    settings.book.rsvpWpm = wpm;
+    saveSettings();
+    $("#rsvp-wpm", m.root).value = String(wpm);
+    $("#rsvp-wpm-v", m.root).textContent = `${wpm} WPM`;
+    [...$("#rsvp-presets", m.root).children].forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.w) === wpm)));
+    renderWord();
+  };
+
+  renderWord();
+  $("#rsvp-play", m.root).onclick = () => setPlay(!running);
+  $("#rsvp-back", m.root).onclick = () => { i = Math.max(0, i - 15); renderWord(); };
+  $("#rsvp-fwd", m.root).onclick = () => { i = Math.min(words.length - 1, i + 15); renderWord(); };
+  $("#rsvp-scrub", m.root).oninput = (e) => { i = Number(e.target.value); renderWord(); };
+  $("#rsvp-wpm", m.root).oninput = (e) => setWpm(e.target.value);
+  $("#rsvp-presets", m.root).onclick = (e) => { const b = e.target.closest("[data-w]"); if (b) setWpm(b.dataset.w); };
+  $("#rsvp-chunks", m.root).onclick = (e) => {
+    const b = e.target.closest("[data-ch]"); if (!b) return;
+    chunkSize = Number(b.dataset.ch); settings.book.rsvpChunk = chunkSize; saveSettings();
+    [...b.parentNode.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderWord();
+  };
+  $("#rsvp-sp", m.root).onchange = (e) => { smartPause = e.target.checked; };
+  const onKey = (e) => {
+    if (!m.root.isConnected) return document.removeEventListener("keydown", onKey);
+    if (e.code === "Space") { e.preventDefault(); setPlay(!running); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); i = Math.max(0, i - 15); renderWord(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); i = Math.min(words.length - 1, i + 15); renderWord(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setWpm(wpm + 25); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); setWpm(wpm - 25); }
+  };
+  document.addEventListener("keydown", onKey);
+  const origClose = m.close.bind(m);
+  m.close = () => {
+    setPlay(false);
+    document.removeEventListener("keydown", onKey);
+    const curP = words[Math.min(i, words.length - 1)]?.p;
+    origClose();
+    if (Number.isInteger(curP)) goTo(curP, true);
+  };
 }

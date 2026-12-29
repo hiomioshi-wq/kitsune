@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#1b142d"/>
+  <svg x="42" y="190" width="916" height="600" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#1b142d"/><path d="M0 300 Q220 120 460 260 T916 180 V380 Q680 280 460 360 T0 420Z" fill="#cdb4db" opacity=".45"/><path d="M0 380 Q260 210 500 330 T916 250 V600 H0Z" fill="#ff8fab" opacity=".75"/><circle cx="710" cy="120" r="46" fill="#fff4da" opacity=".9"/>
+    <rect x="4" y="4" width="908" height="592" fill="none" stroke="#fff4da" stroke-width="8"/>
+  </svg>
+  <text x="500" y="128" fill="#cdb4db" font-size="30" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">KITSUNE ORIGINAL · ROMANCE</text>
+  <text x="500" y="915" fill="#fff4da" font-size="62" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">The Velvet Telescope</text>
+  <text x="500" y="985" fill="#ff8fab" font-size="36" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">Chapter 3: Horizon Line</text>
+  <line x1="220" y1="1038" x2="780" y2="1038" stroke="#cdb4db" stroke-width="4" opacity=".6"/>
+  <text x="500" y="1110" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">Two astronomy club volunteers trade constellation sketch</text>
+  <text x="500" y="1152" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">es from opposite hilltops.</text>
+  <text x="500" y="1418" fill="#9aa5c4" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">CC BY 4.0 · Kitsune Manga Pack 10</text>
+</svg>

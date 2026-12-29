@@ -1,0 +1,40 @@
+Floor Zero: System Log · Episode 1: Unassigned
+A Kitsune Original. CC BY 4.0.
+
+The blue box appeared directly over Devon Cross's forklift steering wheel at 6:12 a.m., three seconds before the warehouse skylights shattered inward.
+
+`[GLOBAL INTEGRATION COMPLETE]`
+`[ASSIGNED CLASS: SALVAGE MECHANIC — TIER 0]`
+`[WARNING: NO COMBAT SKILLS DETECTED]`
+
+Outside the loading bay, the Chicago skyline went quiet all at once. No horns. No elevated train screech. Just a low, heavy chime echoing off the concrete freight yard like someone had dropped a steel anvil into a lake.
+
+Two pallets over, twenty-year-old packer Ortiz stared up at his floating status prompt, pale beneath his fluorescent vest. "Mine says *Skirmisher*. Devon—what the hell is happening?"
+
+"Drop the box cutter," Devon said flatly, already reaching for his heavy insulated lineman gloves. "Get everyone behind the steel racking."
+
+The bay's roll-up door warped inward with a wet crunch of bending aluminum. Something grey, four-legged, and wrong squeezed beneath the torn lip—skin stretched too tight over too many ribs, eyes glowing flat yellow beneath the buzzing overhead fixtures.
+
+Ortiz bolted toward the breakroom.
+
+Devon didn't run. He looked at the beast, looked at the dead yellow box floating beside his collarbone, and then looked down at the 480-volt breaker panel bolted beside his boot.
+
+`[SKILL UNLOCKED: JURY-RIG (PASSIVE) — EFFICIENCY +15%]`
+
+"Good enough," Devon muttered.
+
+He kicked the steel cabinet open, yanked the coiled orange drop-cord cleanly out of the forklift charger, sliced the rubber sleeve open with his utility knife, and threw the live copper end straight into the puddle leaking beneath the bent aluminum door.
+
+The breaker flashed blinding white.
+
+The creature didn't roar. It locked stiff as a timber post, dropped sideways onto the wet concrete, and smoked in silence.
+
+A crisp line scrolled across Devon's vision:
+
+`[TARGET NEUTRALIZED: BREACH HOUND (LV. 2)]`
+`[EXPERIENCE +120 · CREDIT: IMPROVISED CONDUCTOR]`
+`[NOTICE: SYSTEM DID NOT EXPECT THAT.]`
+
+Devon wiped soot off his cheek, kicked the breaker lever back down before the fire could catch the pallets, and looked back toward the stunned warehouse crew hiding behind the racks.
+
+"Grab the insulated boots," he said calmly. "We're locking down the loading dock."

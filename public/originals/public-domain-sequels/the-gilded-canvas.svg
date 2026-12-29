@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1622"/>
+      <stop offset="55%" stop-color="#3c2939"/>
+      <stop offset="100%" stop-color="#0e0a10"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  
+      <rect x="135" y="110" width="330" height="430" rx="10" fill="#0e0a10" stroke="#f2d699" stroke-width="18"/>
+      <rect x="158" y="133" width="284" height="384" fill="#3c2939" stroke="#e8b96a" stroke-width="3"/>
+      <circle cx="300" cy="275" r="78" fill="#e8b96a" opacity="0.25"/>
+      <ellipse cx="300" cy="270" rx="52" ry="66" fill="#fff6e6" opacity="0.18" stroke="#f2d699" stroke-width="2.5"/>
+      <path d="M215 470 Q300 385 385 470 L385 517 L215 517 Z" fill="#1b1d33" opacity="0.8"/>
+      <path d="M135 110 L465 540" stroke="#f2d699" stroke-width="2" opacity="0.25"/>
+      <path d="M465 110 L135 540" stroke="#f2d699" stroke-width="2" opacity="0.25"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#f2d699" stroke-width="2" opacity="0.45"/>
+  <rect x="30" y="640" width="540" height="206" fill="#fff6e6" stroke="#1b1d33" stroke-width="6"/>
+  <text x="52" y="745" font-size="46" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" fill="#1b1d33"><tspan x="52" dy="0">The Gilded Canvas</tspan></text>
+  <text x="52" y="822" font-size="19" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" fill="#b42a3a" font-weight="700" letter-spacing="1.2">A KITSUNE ORIGINAL · DORIAN GRAY SEQUEL</text>
+</svg>

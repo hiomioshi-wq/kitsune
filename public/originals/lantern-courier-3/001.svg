@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Lantern Courier · Page 1</title>
+      <rect width="1000" height="1500" fill="#fff6e6"/>
+      <svg x="42" y="38" width="916" height="720" viewBox="0 0 916 720">
+    <rect width="916" height="720" fill="#2e2445"/>
+    <circle cx="134" cy="82" r="1.5" fill="#f5a6d3" opacity="0.30"/><circle cx="231" cy="143" r="2.5" fill="#f5a6d3" opacity="0.46"/><circle cx="328" cy="204" r="3.5" fill="#f5a6d3" opacity="0.62"/><circle cx="425" cy="265" r="1.5" fill="#f5a6d3" opacity="0.78"/><circle cx="522" cy="326" r="2.5" fill="#f5a6d3" opacity="0.30"/><circle cx="619" cy="387" r="3.5" fill="#f5a6d3" opacity="0.46"/><circle cx="716" cy="448" r="1.5" fill="#f5a6d3" opacity="0.62"/><circle cx="813" cy="509" r="2.5" fill="#f5a6d3" opacity="0.78"/><circle cx="50" cy="30" r="3.5" fill="#f5a6d3" opacity="0.30"/><circle cx="147" cy="91" r="1.5" fill="#f5a6d3" opacity="0.46"/><circle cx="244" cy="152" r="2.5" fill="#f5a6d3" opacity="0.62"/><circle cx="341" cy="213" r="3.5" fill="#f5a6d3" opacity="0.78"/>
+    <path d="M0 518.4Q240 403.20000000000005 500 532.8T916 460.8V720H0Z" fill="#151829" opacity="0.55"/>
+    <path d="M386.32 419.40000000000003V329.40000000000003L476.32 264.40000000000003L566.3199999999999 329.40000000000003V419.40000000000003Z" fill="#e67f4d" stroke="#1c1c2e" stroke-width="5"/>
+      <rect x="444.32" y="346.40000000000003" width="64" height="44" rx="4" fill="#f5a6d3" stroke="#1c1c2e" stroke-width="4"/>
+      <path d="M458.32 419.40000000000003V390.40000000000003h36v29" fill="#1c1c2e"/>
+    <rect x="24" y="604" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="644" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">They followed the trail past stone lanterns</text>
+    <text x="48" y="682" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">until the evening breeze began to sing.</text>
+    <rect x="3" y="3" width="910" height="714" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <svg x="42" y="778" width="916" height="648" viewBox="0 0 916 648">
+    <rect width="916" height="648" fill="#513f78"/>
+    <circle cx="187" cy="111" r="1.5" fill="#f5a6d3" opacity="0.30"/><circle cx="284" cy="172" r="2.5" fill="#f5a6d3" opacity="0.46"/><circle cx="381" cy="233" r="3.5" fill="#f5a6d3" opacity="0.62"/><circle cx="478" cy="294" r="1.5" fill="#f5a6d3" opacity="0.78"/><circle cx="575" cy="355" r="2.5" fill="#f5a6d3" opacity="0.30"/><circle cx="672" cy="416" r="3.5" fill="#f5a6d3" opacity="0.46"/><circle cx="769" cy="477" r="1.5" fill="#f5a6d3" opacity="0.62"/><circle cx="866" cy="70" r="2.5" fill="#f5a6d3" opacity="0.78"/><circle cx="103" cy="131" r="3.5" fill="#f5a6d3" opacity="0.30"/><circle cx="200" cy="192" r="1.5" fill="#f5a6d3" opacity="0.46"/><circle cx="297" cy="253" r="2.5" fill="#f5a6d3" opacity="0.62"/><circle cx="394" cy="314" r="3.5" fill="#f5a6d3" opacity="0.78"/>
+    <path d="M0 466.56Q240 362.88000000000005 500 479.52T916 414.72V648H0Z" fill="#151829" opacity="0.55"/>
+    <circle cx="476.32" cy="316.96000000000004" r="58" fill="#e67f4d" stroke="#1c1c2e" stroke-width="5"/>
+    <path d="M430.32 284.96000000000004L446.32 234.96000000000004L470.32 268.96000000000004M522.3199999999999 284.96000000000004L506.32 234.96000000000004L482.32 268.96000000000004" fill="#e67f4d" stroke="#1c1c2e" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="458.32" cy="310.96000000000004" r="6" fill="#1c1c2e"/><circle cx="494.32" cy="310.96000000000004" r="6" fill="#1c1c2e"/>
+    <path d="M464.32 332.96000000000004Q476.32 346.96000000000004 488.32 332.96000000000004" stroke="#1c1c2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="532" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="572" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">At the turning point, nothing looked lost.</text>
+    <text x="48" y="610" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">It had simply waited to be noticed.</text>
+    <rect x="3" y="3" width="910" height="642" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <text x="500" y="1474" text-anchor="middle" fill="#1c1c2e" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">1</text>
+    </svg>

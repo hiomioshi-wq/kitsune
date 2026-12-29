@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Snow Crest Trail · Ch. 4 · Page 4</title>
+    <rect width="1000" height="1500" fill="#fbf5f2"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3950610"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3950610-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3950610)">
+        <rect width="912" height="620" fill="url(#cp5-3950610-g)"/>
+        <circle cx="277.8" cy="193.5" r="1.0" fill="#ffe099" opacity="0.74"/><circle cx="589.8" cy="262.1" r="1.8" fill="#ffe099" opacity="0.63"/><circle cx="548.1" cy="70.5" r="2.5" fill="#ffe099" opacity="0.55"/><circle cx="354.2" cy="41.6" r="2.1" fill="#ffe099" opacity="0.78"/><circle cx="246.5" cy="328.2" r="1.0" fill="#ffe099" opacity="0.50"/><circle cx="617.0" cy="312.0" r="1.4" fill="#ffe099" opacity="0.35"/><circle cx="568.7" cy="227.0" r="1.1" fill="#ffe099" opacity="0.51"/><circle cx="855.5" cy="354.3" r="2.0" fill="#ffe099" opacity="0.67"/><circle cx="47.0" cy="187.2" r="1.9" fill="#ffe099" opacity="0.38"/><circle cx="349.5" cy="67.0" r="2.5" fill="#ffe099" opacity="0.43"/><circle cx="523.0" cy="232.0" r="0.8" fill="#ffe099" opacity="0.74"/><circle cx="79.1" cy="385.9" r="1.3" fill="#ffe099" opacity="0.58"/><circle cx="864.8" cy="167.5" r="1.5" fill="#ffe099" opacity="0.68"/><circle cx="574.0" cy="202.4" r="2.3" fill="#ffe099" opacity="0.33"/><circle cx="318.0" cy="291.6" r="0.9" fill="#ffe099" opacity="0.64"/><circle cx="276.7" cy="258.8" r="1.3" fill="#ffe099" opacity="0.79"/><circle cx="544.7" cy="214.6" r="1.7" fill="#ffe099" opacity="0.42"/><circle cx="802.8" cy="318.8" r="2.2" fill="#ffe099" opacity="0.75"/><circle cx="880.6" cy="223.1" r="2.1" fill="#ffe099" opacity="0.78"/><circle cx="857.6" cy="90.8" r="2.1" fill="#ffe099" opacity="0.63"/><circle cx="487.8" cy="351.8" r="2.1" fill="#ffe099" opacity="0.59"/><circle cx="698.6" cy="276.9" r="1.2" fill="#ffe099" opacity="0.27"/><circle cx="110.2" cy="387.7" r="1.4" fill="#ffe099" opacity="0.56"/><circle cx="726.2" cy="121.5" r="2.7" fill="#ffe099" opacity="0.49"/><circle cx="692.4" cy="402.8" r="2.5" fill="#ffe099" opacity="0.67"/><circle cx="587.8" cy="323.6" r="2.3" fill="#ffe099" opacity="0.69"/><circle cx="688.4" cy="203.8" r="2.2" fill="#ffe099" opacity="0.36"/><circle cx="619.0" cy="31.8" r="0.7" fill="#ffe099" opacity="0.68"/><circle cx="267.1" cy="117.4" r="0.9" fill="#ffe099" opacity="0.78"/><circle cx="149.3" cy="8.6" r="2.2" fill="#ffe099" opacity="0.36"/><circle cx="559.1" cy="288.2" r="1.8" fill="#ffe099" opacity="0.30"/><circle cx="881.4" cy="279.4" r="1.6" fill="#ffe099" opacity="0.74"/><circle cx="679.9" cy="104.1" r="2.3" fill="#ffe099" opacity="0.46"/><circle cx="751.3" cy="325.7" r="2.2" fill="#ffe099" opacity="0.67"/><circle cx="738.4" cy="164.1" r="2.4" fill="#ffe099" opacity="0.70"/><circle cx="157.0" cy="209.2" r="1.3" fill="#ffe099" opacity="0.45"/><circle cx="798.8" cy="343.5" r="1.0" fill="#ffe099" opacity="0.78"/><circle cx="492.7" cy="211.5" r="1.5" fill="#ffe099" opacity="0.46"/>
+        <circle cx="273.59999999999997" cy="155" r="58" fill="#ffe099" opacity=".85"/>
+        <path d="M 0 620 L 0 396.8 L 200.64000000000001 235.6 L 401.28000000000003 347.20000000000005 L 620.1600000000001 173.60000000000002 L 820.8000000000001 322.40000000000003 L 912 272.8 L 912 620 Z" fill="#5a4170" stroke="#171121" stroke-width="4"/>
+        <path d="M 620.1600000000001 173.60000000000002 L 547.1999999999999 235.6 L 620.1600000000001 248 L 693.12 235.6 Z" fill="#fbf5f2"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A gentle breeze swept across the quiet valley.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3950611"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3950611-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261d36"/><stop offset="1" stop-color="#5a4170"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3950611)">
+        <rect width="912" height="736" fill="url(#cp5-3950611-g)"/>
+        <ellipse cx="278.1" cy="420.2" rx="9" ry="4.5" fill="#ffe099" opacity="0.82" transform="rotate(307 278.1 420.2)"/><ellipse cx="285.6" cy="293.0" rx="9" ry="4.5" fill="#ffe099" opacity="0.67" transform="rotate(355 285.6 293.0)"/><ellipse cx="100.1" cy="171.0" rx="9" ry="4.5" fill="#ffe099" opacity="0.50" transform="rotate(120 100.1 171.0)"/><ellipse cx="333.1" cy="40.6" rx="9" ry="4.5" fill="#ffe099" opacity="0.60" transform="rotate(323 333.1 40.6)"/><ellipse cx="386.2" cy="610.7" rx="9" ry="4.5" fill="#ffe099" opacity="0.55" transform="rotate(165 386.2 610.7)"/><ellipse cx="335.3" cy="248.1" rx="9" ry="4.5" fill="#ffe099" opacity="0.52" transform="rotate(17 335.3 248.1)"/><ellipse cx="675.8" cy="3.7" rx="9" ry="4.5" fill="#ffe099" opacity="0.51" transform="rotate(290 675.8 3.7)"/><ellipse cx="682.0" cy="365.3" rx="9" ry="4.5" fill="#ffe099" opacity="0.82" transform="rotate(85 682.0 365.3)"/><ellipse cx="13.6" cy="52.2" rx="9" ry="4.5" fill="#ffe099" opacity="0.47" transform="rotate(2 13.6 52.2)"/><ellipse cx="218.7" cy="727.3" rx="9" ry="4.5" fill="#ffe099" opacity="0.62" transform="rotate(272 218.7 727.3)"/><ellipse cx="279.0" cy="342.5" rx="9" ry="4.5" fill="#ffe099" opacity="0.60" transform="rotate(242 279.0 342.5)"/><ellipse cx="629.9" cy="704.1" rx="9" ry="4.5" fill="#ffe099" opacity="0.55" transform="rotate(249 629.9 704.1)"/><ellipse cx="224.5" cy="566.4" rx="9" ry="4.5" fill="#ffe099" opacity="0.69" transform="rotate(224 224.5 566.4)"/><ellipse cx="620.0" cy="208.9" rx="9" ry="4.5" fill="#ffe099" opacity="0.65" transform="rotate(205 620.0 208.9)"/><ellipse cx="286.2" cy="212.0" rx="9" ry="4.5" fill="#ffe099" opacity="0.56" transform="rotate(151 286.2 212.0)"/><ellipse cx="866.8" cy="147.8" rx="9" ry="4.5" fill="#ffe099" opacity="0.46" transform="rotate(107 866.8 147.8)"/>
+        <circle cx="273.59999999999997" cy="184" r="58" fill="#ffe099" opacity=".85"/>
+        <path d="M 0 736 L 0 471.04 L 200.64000000000001 279.68 L 401.28000000000003 412.16 L 620.1600000000001 206.08 L 820.8000000000001 382.72 L 912 323.84 L 912 736 Z" fill="#5a4170" stroke="#171121" stroke-width="4"/>
+        <path d="M 620.1600000000001 206.08 L 547.1999999999999 279.68 L 620.1600000000001 294.40000000000003 L 693.12 279.68 Z" fill="#fbf5f2"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf5f2" stroke="#171121" stroke-width="4"/>
+    <text x="46" y="52" fill="#d46a82" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">YUKI</text>
+    <text x="46" y="86" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">That view alone was worth the whole climb.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#171121" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Snow Crest Trail · Ch. 4</text>
+    <text x="936" y="1464" text-anchor="end" fill="#171121" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+      <title>Midnight Bookshop · Page 2</title>
+      <rect width="1000" height="1500" fill="#fff6e6"/>
+      <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#3a3659"/>
+    <circle cx="611" cy="343" r="1.5" fill="#f2c177" opacity="0.30"/><circle cx="708" cy="404" r="2.5" fill="#f2c177" opacity="0.46"/><circle cx="805" cy="25" r="3.5" fill="#f2c177" opacity="0.62"/><circle cx="42" cy="86" r="1.5" fill="#f2c177" opacity="0.78"/><circle cx="139" cy="147" r="2.5" fill="#f2c177" opacity="0.30"/><circle cx="236" cy="208" r="3.5" fill="#f2c177" opacity="0.46"/><circle cx="333" cy="269" r="1.5" fill="#f2c177" opacity="0.62"/><circle cx="430" cy="330" r="2.5" fill="#f2c177" opacity="0.78"/><circle cx="527" cy="391" r="3.5" fill="#f2c177" opacity="0.30"/><circle cx="624" cy="452" r="1.5" fill="#f2c177" opacity="0.46"/><circle cx="721" cy="73" r="2.5" fill="#f2c177" opacity="0.62"/><circle cx="818" cy="134" r="3.5" fill="#f2c177" opacity="0.78"/>
+    <path d="M0 446.4Q240 347.20000000000005 500 458.8T916 396.8V620H0Z" fill="#151829" opacity="0.55"/>
+    <circle cx="476.32" cy="302.40000000000003" r="58" fill="#8fa8e0" stroke="#1c1c2e" stroke-width="5"/>
+    <path d="M430.32 270.40000000000003L446.32 220.40000000000003L470.32 254.40000000000003M522.3199999999999 270.40000000000003L506.32 220.40000000000003L482.32 254.40000000000003" fill="#8fa8e0" stroke="#1c1c2e" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="458.32" cy="296.40000000000003" r="6" fill="#1c1c2e"/><circle cx="494.32" cy="296.40000000000003" r="6" fill="#1c1c2e"/>
+    <path d="M464.32 318.40000000000003Q476.32 332.40000000000003 488.32 318.40000000000003" stroke="#1c1c2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="544" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">A small clue waited beside the doorway:</text>
+    <text x="48" y="582" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">folded paper, silver ink, and a faint hum.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#201e33"/>
+    <circle cx="664" cy="372" r="1.5" fill="#f2c177" opacity="0.30"/><circle cx="761" cy="433" r="2.5" fill="#f2c177" opacity="0.46"/><circle cx="858" cy="494" r="3.5" fill="#f2c177" opacity="0.62"/><circle cx="95" cy="555" r="1.5" fill="#f2c177" opacity="0.78"/><circle cx="192" cy="48" r="2.5" fill="#f2c177" opacity="0.30"/><circle cx="289" cy="109" r="3.5" fill="#f2c177" opacity="0.46"/><circle cx="386" cy="170" r="1.5" fill="#f2c177" opacity="0.62"/><circle cx="483" cy="231" r="2.5" fill="#f2c177" opacity="0.78"/><circle cx="580" cy="292" r="3.5" fill="#f2c177" opacity="0.30"/><circle cx="677" cy="353" r="1.5" fill="#f2c177" opacity="0.46"/><circle cx="774" cy="414" r="2.5" fill="#f2c177" opacity="0.62"/><circle cx="871" cy="475" r="3.5" fill="#f2c177" opacity="0.78"/>
+    <path d="M0 538.56Q240 418.88000000000005 500 553.52T916 478.72V748H0Z" fill="#151829" opacity="0.55"/>
+    <circle cx="476.32" cy="348.96000000000004" r="74" fill="#f2c177" opacity="0.22"/>
+      <rect x="442.32" y="310.96000000000004" width="68" height="90" rx="18" fill="#f2c177" stroke="#1c1c2e" stroke-width="5"/>
+      <path d="M454.32 310.96000000000004v-18h44v18M476.32 400.96000000000004v36" stroke="#1c1c2e" stroke-width="5" fill="none"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff6e6" stroke="#1c1c2e" stroke-width="4"/>
+    <text x="48" y="672" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">They followed the trail past stone lanterns</text>
+    <text x="48" y="710" fill="#1c1c2e" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">until the evening breeze began to sing.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#1c1c2e" stroke-width="6"/>
+  </svg>
+      <text x="500" y="1474" text-anchor="middle" fill="#1c1c2e" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+    </svg>

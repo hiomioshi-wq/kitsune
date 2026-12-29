@@ -1,20 +1,25 @@
-// Kitsune AI: one small interface over four engines, all optional.
+// Kitsune AI: one small interface over five engines, all optional.
+//  • Kitsune 1M (local, ~1 MB): a custom 1M-parameter Transformer LLM running in plain JS. Nothing leaves the device.
 //  • Pollinations (pollinations.ai): free, no account. Your text goes to Pollinations.
 //  • Puter (puter.com): sign in with a free Puter account for many big models. Your text goes to Puter.
 //  • On this device (WebGPU): a small open model runs in your browser with WebLLM. Nothing leaves the device.
 //  • Built into this browser: Chrome's on-device model, where available. Nothing leaves the device.
 // Nothing is sent anywhere until you pick an engine. Pictures ("Imagine") are made by Pollinations.
-import { $, $$, esc, icon, toast, modal } from "./util.js";
+import { $, $$, esc, icon, toast, modal, loadScript } from "./util.js";
 
 const KEY = "kitsune.ai";
 const WEBLLM = "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm";
 const PUTER = "https://js.puter.com/v2/";
 
 export const ENGINES = {
+  kitsune1m: { name: "Kitsune Tiny (1M–50M)", where: "device", about: "Custom local Transformer LLMs (1M to 50M params, ~1 to 48 MB). Run offline in plain JS with no WebGPU, API key, or cloud." },
+  browserqwen: { name: "Kitsune Qwen3-0.6B (Browser Download)", where: "device", about: "Download & run our fine-tuned Kitsune Qwen3-0.6B (4-bit ONNX) right in your browser via Transformers.js (WebGPU / WASM). Cached offline after first download (~960 MB)." },
+  qwen35: { name: "Kitsune Qwen3.5-0.8B (Local MLX)", where: "device", about: "Our fine-tuned Qwen3.5-0.8B running privately via local mlx_lm.server (http://127.0.0.1:8080). Run tools/qwen3-0.6b-ft/serve.sh on Mac." },
   pollinations: { name: "Pollinations", where: "cloud", about: "Free, no account. What you ask is sent to pollinations.ai." },
   puter: { name: "Puter", where: "cloud", about: "Sign in with a free Puter account to use many large models. What you ask is sent to Puter. Loads Puter's script into Kitsune." },
   webgpu: { name: "On this device (WebGPU)", where: "device", about: "Private: a small open model runs on your graphics chip. Downloads the model once (about 0.4 to 2 GB)." },
   builtin: { name: "Built into this browser", where: "device", about: "Private: your browser's own on-device model (Chrome's Gemini Nano)." },
+  byok: { name: "API Key (18 Providers)", where: "cloud", about: "Bring your own API key for OpenAI, Anthropic, Gemini, OpenRouter, Groq, DeepSeek, Mistral, xAI, Perplexity, Together, Fireworks, Cerebras, Cohere, Hugging Face, DeepInfra, SambaNova, NVIDIA NIM, or any custom endpoint." },
 };
 
 export function cfg() { try { return { provider: "", models: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { provider: "", models: {} }; } }
@@ -22,23 +27,20 @@ export function setCfg(patch) { const c = { ...cfg(), ...patch }; try { localSto
 export const engineName = (p = cfg().provider) => ENGINES[p]?.name || "None";
 
 export async function availability() {
-  const out = { pollinations: "ready", puter: "ready", webgpu: "unavailable", builtin: "unavailable" };
+  const out = { kitsune1m: "ready", browserqwen: "download", qwen35: "ready", pollinations: "ready", puter: "ready", webgpu: "unavailable", builtin: "unavailable", byok: "ready" };
   try { if (navigator.gpu && (await navigator.gpu.requestAdapter())) out.webgpu = "ready"; } catch {}
   try { if (self.LanguageModel) { const a = await LanguageModel.availability(); out.builtin = a === "available" ? "ready" : a === "unavailable" ? "unavailable" : "download"; } } catch {}
   return out;
 }
 
 // ---------- engines ----------
-function loadScript(src) {
-  return new Promise((ok, no) => { if ([...document.scripts].some((s) => s.src === src)) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Couldn't load " + new URL(src).host)); document.head.append(s); });
-}
 
 async function viaPollinations(messages, { onToken, onReasoning, onStatus, signal, model, temperature }) {
   const body = { model: model || "openai", messages, stream: true, private: true, referrer: "kitsune-reader" };
   if (typeof temperature === "number") body.temperature = temperature;
   const r = await fetch("https://text.pollinations.ai/openai", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error(r.status === 429 ? "Pollinations is busy. Wait a moment and try again." : `Pollinations answered ${r.status}.`);
-  if (!/event-stream/.test(r.headers.get("content-type") || "")) { const j = await r.json(); const t = j.choices?.[0]?.message?.content || ""; onToken(t); return t; }
+  if (!/event-stream/.test(r.headers.get("content-type") || "")) { const j = await r.json().catch(() => null); const t = j?.choices?.[0]?.message?.content || ""; onToken(t); return t; }
   const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "", full = "", thinking = false;
   for (;;) {
     const { done, value } = await rd.read(); if (done) break;
@@ -61,7 +63,7 @@ async function viaPollinations(messages, { onToken, onReasoning, onStatus, signa
   return full;
 }
 export async function pollinationsModels() {
-  try { const r = await fetch("https://text.pollinations.ai/models"); const j = await r.json(); return j.map((m) => ({ id: m.name, label: `${m.name} · ${m.description || ""}`.slice(0, 80) })); } catch { return [{ id: "openai", label: "openai" }]; }
+  try { const r = await fetch("https://text.pollinations.ai/models"); if (!r.ok) return [{ id: "openai", label: "openai" }]; const j = await r.json(); if (!Array.isArray(j) || !j.length) return [{ id: "openai", label: "openai" }]; return j.map((m) => ({ id: m.name, label: `${m.name} · ${m.description || ""}`.slice(0, 80) })); } catch { return [{ id: "openai", label: "openai" }]; }
 }
 
 async function viaPuter(messages, { onToken, onStatus, signal, model }) {
@@ -73,19 +75,68 @@ async function viaPuter(messages, { onToken, onStatus, signal, model }) {
   else { full = String(res?.message?.content ?? res ?? ""); onToken(full); }
   return full;
 }
-export const PUTER_MODELS = ["", "gpt-5-nano", "gpt-4o-mini", "claude-sonnet-4", "gemini-2.0-flash", "deepseek-chat", "mistral-large-latest"];
+export const PUTER_MODELS = [
+  "",
+  "gpt-5-nano",
+  "gpt-4o-mini",
+  "claude-sonnet-4",
+  "gemini-2.0-flash",
+  "deepseek-chat",
+  "mistral-large-latest",
+  // ★ Premium Dec 2026 Flagship Tier
+  "gpt-6-astra",
+  "gpt-6-sol",
+  "gpt-6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-5.6-luna",
+  "gpt-5.3-codex",
+  "claude-fable-5-2",
+  "claude-opus-5-6",
+  "claude-sonnet-5-6",
+  "claude-haiku-5-5",
+  "gemini-4-carbon",
+  "gemini-4-neon",
+  "gemini-helium",
+  "gemini-3.8-flash",
+  "grok-4.7",
+  "grok-4.6",
+  "deepseek-v4-pro",
+  "deepseek-v4.1-flash",
+  "mistral-large-4",
+  "mistral-5-flash",
+  "qwen4-max",
+  "qwen3.6-plus",
+  "llama-4-maverick",
+];
+
+export const PREMIUM_PUTER_MODELS = new Set([
+  "gpt-6-astra", "gpt-6-sol", "gpt-6-luna",
+  "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.3-codex",
+  "claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5",
+  "gemini-4-carbon", "gemini-4-neon", "gemini-helium", "gemini-3.8-flash",
+  "grok-4.7", "grok-4.6",
+  "deepseek-v4-pro", "deepseek-v4.1-flash",
+  "mistral-large-4", "mistral-5-flash",
+  "qwen4-max", "qwen3.6-plus",
+  "llama-4-maverick",
+]);
 
 const W = { lib: null, engine: null, id: "" };
 const webllm = async () => (W.lib ||= await import(WEBLLM));
 export async function webgpuModels() {
   const lib = await webllm();
-  return lib.prebuiltAppConfig.model_list.filter((m) => /instruct|-it-|chat/i.test(m.model_id) && !/vision/i.test(m.model_id) && (m.vram_required_MB || 0) < 7000)
+  return lib.prebuiltAppConfig.model_list.filter((m) => /instruct|-it-|chat/i.test(m.model_id) && !/vision/i.test(m.model_id) && (m.vram_required_MB || 0) < 12000)
     .map((m) => ({ id: m.model_id, mb: Math.round(m.vram_required_MB || 0) })).sort((a, b) => a.mb - b.mb);
 }
 async function defaultWebgpuModel() {
   const list = await webgpuModels(), ids = new Set(list.map((m) => m.id));
   let f16 = false; try { f16 = (await navigator.gpu.requestAdapter())?.features.has("shader-f16"); } catch {}
-  for (const base of ["Qwen2.5-1.5B-Instruct", "Llama-3.2-1B-Instruct", "Qwen2.5-0.5B-Instruct", "gemma-2-2b-it"]) { const id = `${base}-${f16 ? "q4f16_1" : "q4f32_1"}-MLC`; if (ids.has(id)) return id; }
+  for (const base of [
+    "Qwen2.5-7B-Instruct", "Llama-3.1-8B-Instruct", "gemma-2-9b-it",
+    "Qwen3-4B", "Qwen2.5-3B-Instruct", "Llama-3.2-3B-Instruct",
+    "Qwen2.5-1.5B-Instruct", "Llama-3.2-1B-Instruct", "Qwen2.5-0.5B-Instruct", "gemma-2-2b-it",
+  ]) { const id = `${base}-${f16 ? "q4f16_1" : "q4f32_1"}-MLC`; if (ids.has(id)) return id; }
   return list[0]?.id;
 }
 async function viaWebgpu(messages, { onToken, onStatus, signal, model, temperature }) {
@@ -109,13 +160,302 @@ async function viaBuiltin(messages, { onToken, onStatus, signal }) {
   if (!self.LanguageModel) throw new Error("This browser has no built-in AI model.");
   const sys = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n");
   const hist = messages.filter((m) => m.role !== "system"), last = hist.pop();
+  if (!last) return "";
   const s = await LanguageModel.create({ signal, initialPrompts: [...(sys ? [{ role: "system", content: sys }] : []), ...hist], monitor(m) { m.addEventListener("downloadprogress", (e) => onStatus("Downloading the browser's model…", e.loaded)); } });
   onStatus(""); let full = "";
   try { for await (const ch of s.promptStreaming(last.content, { signal })) { full += ch; onToken(ch); } } finally { try { s.destroy(); } catch {} }
   return full;
 }
 
-const RUN = { pollinations: viaPollinations, puter: viaPuter, webgpu: viaWebgpu, builtin: viaBuiltin };
+async function viaKitsune1m(messages, { onToken, onStatus, signal, model, temperature }) {
+  const K = await import("./kitsune-llm.js");
+  return K.chat(messages, { onToken, onStatus, signal, model, temperature });
+}
+
+async function viaQwen35(messages, { onToken, onStatus, signal, temperature }) {
+  const endpoint = "http://127.0.0.1:8080/v1/chat/completions";
+  onStatus("Connecting to local Kitsune Qwen3.5-0.8B…");
+  let r;
+  try {
+    r = await fetch(endpoint, {
+      method: "POST",
+      signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "kitsune-qwen3.5-0.8b",
+        messages,
+        stream: true,
+        max_tokens: 256,
+        temperature: typeof temperature === "number" ? temperature : 0.25,
+        top_p: 0.9,
+        repetition_penalty: 1.12,
+        chat_template_kwargs: { enable_thinking: false },
+      }),
+    });
+  } catch {
+    throw new Error("Local Qwen3.5-0.8B server isn't running. Start it with: ./tools/qwen3-0.6b-ft/serve.sh");
+  }
+  if (!r.ok) throw new Error(`Local Qwen3.5-0.8B answered ${r.status}.`);
+  onStatus("");
+  if (!/event-stream/.test(r.headers.get("content-type") || "")) {
+    const j = await r.json().catch(() => null);
+    const t = j?.choices?.[0]?.message?.content || "";
+    onToken(t);
+    return t;
+  }
+  const rd = r.body.getReader(), dec = new TextDecoder();
+  let buf = "", full = "";
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      if (!line.startsWith("data:")) continue;
+      const data = line.slice(5).trim();
+      if (data === "[DONE]") return full;
+      try {
+        const d = JSON.parse(data).choices?.[0]?.delta || {};
+        if (d.content) { full += d.content; onToken(d.content); }
+      } catch {}
+    }
+  }
+  return full;
+}
+
+// Lightweight CORS-friendly Wikipedia mini-RAG for factual questions in small browser LLMs.
+// Skips local Kitsune lore keywords so in-universe characters never pull unrelated Wiki pages.
+const LOCAL_LORE_RE = /\b(kitsu|pell|odo\s*finch|hollow\s*pine|low\s*fennel|saltwick|blackwood|madison|ena|calypso|incarnate|corruption-?027|kitsune\s*original|kitsune\s*tiny|kitsune\s*app)\b/i;
+const FACTUAL_RE = /^(?:who\s+(?:is|was|are)|what\s+(?:is|was|are)|where\s+(?:is|was)|when\s+(?:did|was)|explain|tell\s+me\s+about|history\s+of|define)\s+(.{2,80}?)[?.!]*$/i;
+const WIKI_CACHE_KEY = "kitsune.wikiCache";
+const WIKI_HEADERS = { "Api-User-Agent": "KitsuneReader/1.0 (https://kitsune-taupe-eight.vercel.app)" };
+const wikiMemCache = new Map();
+function readWikiCache(key) {
+  if (wikiMemCache.has(key)) return wikiMemCache.get(key);
+  try {
+    const all = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || "{}");
+    if (all[key]) { wikiMemCache.set(key, all[key]); return all[key]; }
+  } catch {}
+  return null;
+}
+function writeWikiCache(key, val) {
+  wikiMemCache.set(key, val);
+  try {
+    const all = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || "{}");
+    all[key] = val;
+    const keys = Object.keys(all);
+    if (keys.length > 80) for (const k of keys.slice(0, keys.length - 80)) delete all[k];
+    localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(all));
+  } catch {}
+}
+async function fetchWikiContext(userText, signal) {
+  const q = String(userText || "").trim();
+  if (!q || q.length > 120 || LOCAL_LORE_RE.test(q)) return null;
+  const m = q.match(FACTUAL_RE);
+  if (!m) return null;
+  const topic = m[1].trim();
+  const cKey = topic.toLowerCase();
+  const hit = readWikiCache(cKey);
+  if (hit) return hit;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 2500);
+  const onAbort = () => ctl.abort();
+  signal?.addEventListener("abort", onAbort, { once: true });
+  try {
+    const sRes = await fetch(
+      `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(topic)}&limit=1&format=json&origin=*`,
+      { signal: ctl.signal, headers: WIKI_HEADERS }
+    );
+    if (!sRes.ok) return null;
+    const [, titles] = await sRes.json();
+    const title = titles?.[0];
+    if (!title) return null;
+    const sumRes = await fetch(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,
+      { signal: ctl.signal, headers: WIKI_HEADERS }
+    );
+    if (!sumRes.ok) return null;
+    const data = await sumRes.json();
+    const extract = String(data?.extract || "").replace(/\s+/g, " ").trim().slice(0, 420);
+    if (!extract || data?.type === "disambiguation") return null;
+    const pageTitle = data.title || title;
+    const url = data?.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(pageTitle.replace(/\s+/g, "_"))}`;
+    const entry = { title: pageTitle, url, text: `Wikipedia (${pageTitle}): ${extract}` };
+    writeWikiCache(cKey, entry);
+    return entry;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
+  }
+}
+
+const BQ = { mod: null, wllama: null, id: "", device: "wllama" };
+const BROWSER_QWEN_MODELS = [
+  {
+    id: "denjiharumi2/kitsune-qwen3-0.6b-v2-gguf",
+    url: "https://huggingface.co/denjiharumi2/kitsune-qwen3-0.6b-v2-gguf/resolve/main/kitsune-qwen3-0.6b-v2-q8_0.gguf",
+    label: "Kitsune Qwen3-0.6B v2 · Best Browser (Q8_0 GGUF, 48% AVG / 46% GSM8K)",
+  },
+  {
+    id: "denjiharumi2/kitsune-qwen3-0.6b-soup2-gguf",
+    url: "https://huggingface.co/denjiharumi2/kitsune-qwen3-0.6b-soup2-gguf/resolve/main/kitsune-qwen3-0.6b-soup2-q8_0.gguf",
+    label: "Kitsune Qwen3-0.6B SOUP2 v1 · Q8_0 GGUF (41% AVG / 38% GSM8K)",
+  },
+  {
+    id: "Qwen/Qwen3-0.6B-GGUF",
+    url: "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf",
+    label: "Qwen3-0.6B Base · Q8_0 GGUF",
+  },
+  // ★ Premium Stronger In-Browser Models
+  {
+    id: "Qwen/Qwen3-1.7B-GGUF",
+    url: "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf",
+    label: "★ Premium · Qwen3-1.7B (Q4_K_M GGUF, ~3× stronger than 0.6B)",
+    tier: "premium",
+  },
+  {
+    id: "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    url: "https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+    label: "★ Premium · Qwen2.5-3B Instruct (Q4_K_M GGUF, sharp reasoning)",
+    tier: "premium",
+  },
+  {
+    id: "bartowski/Llama-3.2-3B-Instruct-GGUF",
+    url: "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    label: "★ Premium · Llama-3.2-3B Instruct (Q4_K_M GGUF, strong chat)",
+    tier: "premium",
+  },
+  {
+    id: "Qwen/Qwen3-4B-GGUF",
+    url: "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+    label: "★ Premium Flagship · Qwen3-4B (Q4_K_M GGUF, ~6.7× larger than 0.6B)",
+    tier: "premium",
+  },
+];
+async function loadWllamaModel(spec, onStatus) {
+  onStatus("Loading wllama runtime (WASM)…");
+  if (!BQ.mod) {
+    const [{ Wllama }, { default: WasmFromCDN }] = await Promise.all([
+      import("https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js"),
+      import("https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm-from-cdn.js"),
+    ]);
+    BQ.mod = { Wllama, WasmFromCDN };
+  }
+  if (BQ.wllama) {
+    try { await BQ.wllama.exit(); } catch {}
+    BQ.wllama = null;
+  }
+  const wllama = new BQ.mod.Wllama(BQ.mod.WasmFromCDN);
+  const loadOpts = (useCache) => ({
+    n_ctx: 4096,
+    useCache,
+    progressCallback: ({ loaded, total }) => {
+      if (total > 0) {
+        const pct = loaded / total;
+        const pctTxt = Math.round(pct * 100);
+        onStatus(`Downloading ${spec.url.split("/").pop()} ${pctTxt}% (${(loaded / 1e6).toFixed(0)}/${(total / 1e6).toFixed(0)} MB)…`, pct);
+      }
+    },
+  });
+  try {
+    await wllama.loadModelFromUrl(spec.url, loadOpts(true));
+  } catch (e) {
+    // Some browsers/webviews disallow OPFS removeEntry/writes; retry cleanly on a fresh instance without OPFS.
+    onStatus("Retrying download without OPFS cache…");
+    try { await wllama.exit(); } catch {}
+    const fresh = new BQ.mod.Wllama(BQ.mod.WasmFromCDN);
+    await fresh.loadModelFromUrl(spec.url, loadOpts(false));
+    BQ.wllama = fresh;
+    BQ.id = spec.id;
+    onStatus(`${spec.id.split("/").pop()} ready (wllama)`);
+    return;
+  }
+  BQ.wllama = wllama;
+  BQ.id = spec.id;
+  onStatus(`${spec.id.split("/").pop()} ready (wllama)`);
+}
+async function viaBrowserQwen(messages, { onToken, onStatus, signal, model, temperature }) {
+  const spec = BROWSER_QWEN_MODELS.find((m) => m.id === model) || BROWSER_QWEN_MODELS[0];
+  if (!BQ.wllama || BQ.id !== spec.id) {
+    BQ.id = "";
+    await loadWllamaModel(spec, onStatus);
+  }
+  if (signal?.aborted) return "";
+  onStatus("Thinking…");
+
+  const kitsuneSys =
+    "You are Kitsune, a helpful, concise, and coherent reading companion built into the Kitsune reader app. " +
+    "Kitsune Originals include Kitsu (lantern courier between Hollow Pine and Fold), Pell (bookbinder at the night market under the stone bridge in Low Fennel), " +
+    "and Odo Finch (weather-mapper in Saltwick using silver ink). Answer clearly and honestly—say if you don't know instead of inventing facts.";
+  const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content || "";
+  let wiki = null;
+  if (lastUser) {
+    onStatus("Checking Wikipedia…");
+    wiki = await fetchWikiContext(lastUser, signal);
+  }
+  const hasSys = messages.some((m) => m.role === "system");
+  // Keep system prompt compact for <1B local models and preserve Kitsune Originals lore.
+  const isLocalLore = /\b(kitsu|pell|odo finch|hollow pine|low fennel|saltwick|kitsune originals)\b/i.test(lastUser);
+  const rawSys = hasSys && !isLocalLore ? String(messages.find((m) => m.role === "system").content || "") : kitsuneSys;
+  const baseSys = rawSys.length > 1800 ? rawSys.slice(0, 1800) : rawSys;
+  const finalSys = wiki ? `${baseSys}\n\nReference context (use if relevant, answer concisely):\n${wiki.text}` : baseSys;
+  const msgs = [{ role: "system", content: finalSys }, ...messages.filter((m) => m.role !== "system").slice(-6)];
+  onStatus("Thinking…");
+
+  let full = "";
+  const temp = typeof temperature === "number" ? temperature : 0.4;
+  try {
+    const stream = await BQ.wllama.createChatCompletion({
+      messages: msgs,
+      max_tokens: 256,
+      temperature: temp,
+      top_p: 0.9,
+      chat_template_kwargs: { enable_thinking: false },
+      stream: true,
+    });
+    for await (const chunk of stream) {
+      if (signal?.aborted) break;
+      const piece = chunk?.choices?.[0]?.delta?.content || chunk?.choices?.[0]?.text || "";
+      if (piece) {
+        onStatus("");
+        full += piece;
+        onToken(piece);
+      }
+    }
+    if (!full.trim() && !signal?.aborted) {
+      const res = await BQ.wllama.createChatCompletion({
+        messages: msgs,
+        max_tokens: 256,
+        temperature: temp,
+        top_p: 0.9,
+        chat_template_kwargs: { enable_thinking: false },
+        stream: false,
+      });
+      const text = String(res?.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim();
+      if (text) {
+        full = text;
+        onToken(text);
+      }
+    }
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    onStatus("");
+    throw new Error(`Browser Qwen error (wllama): ${msg}`);
+  }
+  onStatus("");
+  if (wiki?.url && full.trim() && !signal?.aborted) {
+    const cite = `\n\nSource: [Wikipedia — ${wiki.title}](${wiki.url})`;
+    full += cite;
+    onToken(cite);
+  }
+  return full.replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim();
+}
+
+const RUN = { kitsune1m: viaKitsune1m, browserqwen: viaBrowserQwen, qwen35: viaQwen35, pollinations: viaPollinations, puter: viaPuter, webgpu: viaWebgpu, builtin: viaBuiltin };
 // chat(messages) → the whole answer; tokens stream to onToken as they arrive.
 export async function chat(messages, { onToken = () => {}, onReasoning = () => {}, onStatus = () => {}, signal, provider, temperature } = {}) {
   const c = cfg(), p = provider || c.provider;
@@ -150,8 +490,33 @@ export async function ensure() { return cfg().provider || (await setup()); }
 
 export async function modelPicker(anchorRoot) {
   const p = cfg().provider; let opts = [];
-  if (p === "pollinations") opts = (await pollinationsModels()).map((m) => [m.id, m.label]);
-  else if (p === "puter") opts = PUTER_MODELS.map((x) => [x, x || "Puter's default"]);
+  if (p === "kitsune1m") opts = [
+    ["kitsune-1k", "Kitsune 1K · ~3 KB (nano)"],
+    ["kitsune-10k", "Kitsune 10K · ~12 KB (micro)"],
+    ["kitsune-50k", "Kitsune 50K · ~53 KB (mini)"],
+    ["kitsune-100k", "Kitsune 100K · ~0.1 MB (ultra-tiny)"],
+    ["kitsune-500k", "Kitsune 500K · ~0.5 MB (tiny)"],
+    ["kitsune-1m", "Kitsune 1M · ~1.0 MB (fastest)"],
+    ["kitsune-2m", "Kitsune 2M · ~2.1 MB (compact)"],
+    ["kitsune-3m", "Kitsune 3M · ~3.0 MB (light)"],
+    ["kitsune-5m", "Kitsune 5M · ~4.9 MB (balanced)"],
+    ["kitsune-7m", "Kitsune 7M · ~6.7 MB (sharper)"],
+    ["kitsune-10m", "Kitsune 10M · ~9.8 MB (stronger)"],
+    ["kitsune-25m", "Kitsune 25M · ~24 MB (large local)"],
+    ["kitsune-50m", "Kitsune 50M · ~48 MB (extra large)"],
+    ["kitsune-100m", "Kitsune 100M · ~95 MB (max local)"],
+  ];
+  else if (p === "browserqwen") opts = BROWSER_QWEN_MODELS.map((m) => [m.id, m.label]);
+  else if (p === "qwen35") opts = [
+    ["kitsune-qwen3.5-0.8b-v2", "Kitsune Qwen3.5-0.8B v2 · Best Overall (52% AVG / 48% GSM8K, Local MLX)"],
+    ["kitsune-qwen3.5-0.8b", "Kitsune Qwen3.5-0.8B v1 (Local MLX)"],
+    ["kitsune-boost-r8", "Kitsune Qwen3-0.6B Boost r=8 (Local MLX)"],
+    ["kitsune-ena-rp", "Ena RP · Fictional (Local MLX)"],
+    ["kitsune-calypso-rp", "Calypso RP · Fictional (Local MLX)"],
+    ["kitsune-madison-rp", "Madison RP · Opt-In Fictional CW (Local MLX)"],
+  ];
+  else if (p === "pollinations") opts = (await pollinationsModels()).map((m) => [m.id, m.label]);
+  else if (p === "puter") opts = PUTER_MODELS.map((x) => [x, x ? (PREMIUM_PUTER_MODELS.has(x) ? `★ Premium · ${x}` : x) : "Puter's default"]);
   else if (p === "webgpu") { try { opts = (await webgpuModels()).map((m) => [m.id, `${m.id} · ${m.mb ? (m.mb / 1024).toFixed(1) + " GB" : ""}`]); } catch { opts = []; } opts.unshift(["", "Recommended for this device"]); }
   else return null;
   const cur = cfg().models?.[p] || "";
@@ -227,11 +592,12 @@ export function md(text) {
 export async function askPanel({ title = "Ask AI", system = "", prompt = "", context = "", quote = "" } = {}) {
   if (!(await ensure())) return;
   const msgs = [{ role: "system", content: (system || "You are a helpful reading companion inside Kitsune, a reading app. Be clear and concise; use short paragraphs or lists.") + (context ? `\n\nContext:\n${context.slice(0, 14000)}` : "") }];
-  const m = modal({ title, wide: true, body: `${quote ? `<blockquote class="ai-quote">${esc(quote.slice(0, 600))}${quote.length > 600 ? "…" : ""}</blockquote>` : ""}
+  let ctl = null;
+  const m = modal({ title, wide: true, onClose: () => ctl?.abort(), body: `${quote ? `<blockquote class="ai-quote">${esc(quote.slice(0, 600))}${quote.length > 600 ? "…" : ""}</blockquote>` : ""}
     <div class="ai-thread" id="ai-th" aria-live="polite"></div>
     <form class="ai-compose" id="ai-f"><textarea class="field" id="ai-q" rows="1" placeholder="Ask a follow-up…" aria-label="Your question"></textarea><button class="btn btn-accent" type="submit" id="ai-send">Ask</button></form>
     <p class="ai-foot"><span>${esc(engineName())}</span> · <button type="button" class="linkish" id="ai-eng">change engine</button></p>` });
-  const th = $("#ai-th", m.root); let ctl = null;
+  const th = $("#ai-th", m.root);
   const send = async (q) => {
     msgs.push({ role: "user", content: q });
     th.insertAdjacentHTML("beforeend", `<div class="ai-msg ai-user">${esc(q.length > 400 && prompt === q ? q.slice(0, 160) + "…" : q)}</div><div class="ai-msg ai-bot"><span class="ai-status">Starting…</span><div class="ai-text"></div></div>`);
@@ -247,8 +613,8 @@ export async function askPanel({ title = "Ask AI", system = "", prompt = "", con
   };
   m.root.addEventListener("click", (e) => {
     const cc = e.target.closest("[data-copy-code]");
-    if (cc) { const code = cc.closest(".ai-code-wrap")?.querySelector("code")?.innerText || ""; navigator.clipboard?.writeText(code).then(() => { cc.textContent = "Copied"; setTimeout(() => { cc.textContent = "Copy"; }, 1400); }); return; }
-    const c = e.target.closest(".ai-copy"); if (c) navigator.clipboard?.writeText(c.parentElement.querySelector(".ai-text").innerText).then(() => toast("Copied."));
+    if (cc) { const code = cc.closest(".ai-code-wrap")?.querySelector("code")?.innerText || ""; navigator.clipboard?.writeText(code).then(() => { cc.textContent = "Copied"; setTimeout(() => { cc.textContent = "Copy"; }, 1400); }, () => toast("Couldn't copy.")); return; }
+    const c = e.target.closest(".ai-copy"); if (c) navigator.clipboard?.writeText(c.parentElement?.querySelector(".ai-text")?.innerText || "").then(() => toast("Copied."), () => toast("Couldn't copy."));
   });
   $("#ai-eng", m.root).onclick = async () => { await setup(); $(".ai-foot span", m.root).textContent = engineName(); };
   $("#ai-f", m.root).onsubmit = (e) => { e.preventDefault(); if (ctl) return ctl.abort(); const q = $("#ai-q", m.root).value.trim(); if (!q) return; $("#ai-q", m.root).value = ""; send(q); };

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Vellum Bell Tower · Ch. 1 · Page 1</title>
+    <rect width="1000" height="1500" fill="#fbf5ee"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1615008"><rect width="912" height="730" rx="6"/></clipPath>
+      <linearGradient id="cp3-1615008-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262338"/><stop offset="1" stop-color="#50476e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1615008)">
+        <rect width="912" height="730" fill="url(#cp3-1615008-g)"/>
+        <ellipse cx="124.3" cy="427.0" rx="9" ry="4.5" fill="#f7d486" opacity="0.58" transform="rotate(57 124.3 427.0)"/><ellipse cx="658.6" cy="477.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.40" transform="rotate(216 658.6 477.3)"/><ellipse cx="472.4" cy="261.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.79" transform="rotate(125 472.4 261.7)"/><ellipse cx="298.9" cy="701.0" rx="9" ry="4.5" fill="#f7d486" opacity="0.41" transform="rotate(151 298.9 701.0)"/><ellipse cx="899.1" cy="683.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.68" transform="rotate(99 899.1 683.6)"/><ellipse cx="486.5" cy="450.0" rx="9" ry="4.5" fill="#f7d486" opacity="0.64" transform="rotate(202 486.5 450.0)"/><ellipse cx="247.4" cy="514.8" rx="9" ry="4.5" fill="#f7d486" opacity="0.47" transform="rotate(315 247.4 514.8)"/><ellipse cx="527.0" cy="199.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.76" transform="rotate(44 527.0 199.3)"/><ellipse cx="580.1" cy="28.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.72" transform="rotate(53 580.1 28.6)"/><ellipse cx="417.0" cy="19.7" rx="9" ry="4.5" fill="#f7d486" opacity="0.49" transform="rotate(264 417.0 19.7)"/><ellipse cx="768.9" cy="671.6" rx="9" ry="4.5" fill="#f7d486" opacity="0.76" transform="rotate(72 768.9 671.6)"/><ellipse cx="162.3" cy="508.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.73" transform="rotate(41 162.3 508.3)"/><ellipse cx="172.7" cy="268.9" rx="9" ry="4.5" fill="#f7d486" opacity="0.49" transform="rotate(316 172.7 268.9)"/><ellipse cx="64.2" cy="663.4" rx="9" ry="4.5" fill="#f7d486" opacity="0.80" transform="rotate(82 64.2 663.4)"/><ellipse cx="548.8" cy="502.1" rx="9" ry="4.5" fill="#f7d486" opacity="0.49" transform="rotate(326 548.8 502.1)"/><ellipse cx="151.7" cy="1.3" rx="9" ry="4.5" fill="#f7d486" opacity="0.74" transform="rotate(355 151.7 1.3)"/>
+        <path d="M 0 730 L 0 525.6 Q 456 438 912 525.6 L 912 730 Z" fill="#50476e" opacity=".7"/>
+        <g transform="translate(456 525.6)">
+          <rect x="-66" y="-260" width="132" height="270" fill="#fbf5ee" stroke="#171424" stroke-width="5"/>
+          <polygon points="-86,-260 0,-360 86,-260" fill="#bf5b6e" stroke="#171424" stroke-width="5"/>
+          <circle cx="0" cy="-180" r="46" fill="#f7d486" stroke="#171424" stroke-width="5"/>
+          <line x1="0" y1="-180" x2="0" y2="-212" stroke="#171424" stroke-width="6" stroke-linecap="round"/>
+          <line x1="0" y1="-180" x2="22" y2="-172" stroke="#171424" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g>
+    <rect x="24" y="565" width="864" height="68" rx="12" fill="#fbf5ee" stroke="#171424" stroke-width="4"/>
+    
+    <text x="46" y="607" fill="#171424" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Vellum Bell Tower — Ch. 1: High Window.</text>
+  </g>
+      </g>
+      <rect width="912" height="730" rx="6" fill="none" stroke="#171424" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 798)">
+      <defs><clipPath id="cp3-1615009"><rect width="912" height="626" rx="6"/></clipPath>
+      <linearGradient id="cp3-1615009-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262338"/><stop offset="1" stop-color="#50476e"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1615009)">
+        <rect width="912" height="626" fill="url(#cp3-1615009-g)"/>
+        <circle cx="124.7" cy="274.9" r="2.5" fill="#f7d486" opacity="0.49"/><circle cx="354.4" cy="163.4" r="0.7" fill="#f7d486" opacity="0.76"/><circle cx="24.3" cy="169.2" r="2.4" fill="#f7d486" opacity="0.56"/><circle cx="277.8" cy="371.1" r="2.0" fill="#f7d486" opacity="0.52"/><circle cx="126.7" cy="387.2" r="1.9" fill="#f7d486" opacity="0.53"/><circle cx="204.8" cy="72.9" r="1.1" fill="#f7d486" opacity="0.58"/><circle cx="354.5" cy="59.8" r="1.6" fill="#f7d486" opacity="0.76"/><circle cx="353.6" cy="362.3" r="2.2" fill="#f7d486" opacity="0.77"/><circle cx="546.7" cy="262.7" r="1.8" fill="#f7d486" opacity="0.60"/><circle cx="286.2" cy="345.4" r="2.0" fill="#f7d486" opacity="0.44"/><circle cx="525.0" cy="329.4" r="2.3" fill="#f7d486" opacity="0.45"/><circle cx="713.0" cy="283.0" r="1.7" fill="#f7d486" opacity="0.52"/><circle cx="444.3" cy="294.0" r="0.8" fill="#f7d486" opacity="0.28"/><circle cx="110.2" cy="280.9" r="0.6" fill="#f7d486" opacity="0.41"/><circle cx="517.0" cy="102.7" r="1.1" fill="#f7d486" opacity="0.72"/><circle cx="741.7" cy="228.1" r="2.8" fill="#f7d486" opacity="0.75"/><circle cx="109.4" cy="73.1" r="1.5" fill="#f7d486" opacity="0.48"/><circle cx="375.4" cy="165.3" r="1.0" fill="#f7d486" opacity="0.29"/><circle cx="772.2" cy="157.4" r="2.2" fill="#f7d486" opacity="0.30"/><circle cx="698.9" cy="274.0" r="2.7" fill="#f7d486" opacity="0.40"/><circle cx="434.7" cy="44.5" r="1.6" fill="#f7d486" opacity="0.46"/><circle cx="517.0" cy="75.2" r="2.1" fill="#f7d486" opacity="0.41"/><circle cx="653.5" cy="102.2" r="1.2" fill="#f7d486" opacity="0.32"/><circle cx="178.4" cy="96.8" r="0.6" fill="#f7d486" opacity="0.48"/><circle cx="464.7" cy="309.5" r="2.4" fill="#f7d486" opacity="0.36"/><circle cx="814.9" cy="309.8" r="2.4" fill="#f7d486" opacity="0.34"/><circle cx="554.5" cy="29.0" r="2.4" fill="#f7d486" opacity="0.68"/><circle cx="218.0" cy="218.6" r="1.0" fill="#f7d486" opacity="0.57"/><circle cx="417.2" cy="245.2" r="1.4" fill="#f7d486" opacity="0.37"/><circle cx="855.8" cy="196.4" r="0.9" fill="#f7d486" opacity="0.30"/><circle cx="360.1" cy="132.3" r="1.0" fill="#f7d486" opacity="0.45"/><circle cx="847.9" cy="405.5" r="2.7" fill="#f7d486" opacity="0.76"/><circle cx="143.6" cy="157.3" r="0.7" fill="#f7d486" opacity="0.54"/><circle cx="729.0" cy="149.5" r="1.9" fill="#f7d486" opacity="0.32"/><circle cx="643.7" cy="326.7" r="1.8" fill="#f7d486" opacity="0.30"/><circle cx="464.4" cy="99.5" r="2.4" fill="#f7d486" opacity="0.29"/><circle cx="326.5" cy="84.8" r="2.7" fill="#f7d486" opacity="0.50"/><circle cx="400.4" cy="69.3" r="0.8" fill="#f7d486" opacity="0.59"/>
+        <path d="M 0 626 L 0 450.71999999999997 Q 456 375.59999999999997 912 450.71999999999997 L 912 626 Z" fill="#50476e" opacity=".7"/>
+        <g transform="translate(456 450.71999999999997)">
+          <rect x="-66" y="-260" width="132" height="270" fill="#fbf5ee" stroke="#171424" stroke-width="5"/>
+          <polygon points="-86,-260 0,-360 86,-260" fill="#bf5b6e" stroke="#171424" stroke-width="5"/>
+          <circle cx="0" cy="-180" r="46" fill="#f7d486" stroke="#171424" stroke-width="5"/>
+          <line x1="0" y1="-180" x2="0" y2="-212" stroke="#171424" stroke-width="6" stroke-linecap="round"/>
+          <line x1="0" y1="-180" x2="22" y2="-172" stroke="#171424" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#fbf5ee" stroke="#171424" stroke-width="4"/>
+    <text x="46" y="52" fill="#bf5b6e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">AIRI</text>
+    <text x="46" y="86" fill="#171424" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Today feels like the start of a story worth keeping.</text>
+  </g>
+      </g>
+      <rect width="912" height="626" rx="6" fill="none" stroke="#171424" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#171424" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Vellum Bell Tower · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#171424" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">1 / 6</text>
+  </svg>

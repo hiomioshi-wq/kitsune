@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="g-the-bakery-of-borrowed-names" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18100a"/>
+      <stop offset="0.55" stop-color="#3b2618"/>
+      <stop offset="1" stop-color="#0b0704"/>
+    </linearGradient>
+    <radialGradient id="r-the-bakery-of-borrowed-names" cx="0.5" cy="0.6" r="0.46">
+      <stop offset="0" stop-color="#f4a261" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#f4a261" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g-the-bakery-of-borrowed-names)"/>
+  <circle cx="300" cy="548" r="240" fill="url(#r-the-bakery-of-borrowed-names)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="#f4a261" stroke-width="2" opacity="0.42"/>
+  <rect x="46" y="46" width="508" height="808" rx="12" fill="none" stroke="#ffe5a5" stroke-width="1" opacity="0.35"/>
+
+  <rect x="190" y="76" width="220" height="32" rx="16" fill="#f4a261" fill-opacity="0.2" stroke="#f4a261" stroke-width="1.5"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="800" fill="#ffe5a5" letter-spacing="3.5">DARK FOLKLORE</text>
+
+  <text x="300" y="222" text-anchor="middle" font-size="48" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="900" fill="#fff8f0" letter-spacing="2"><tspan x="300" dy="0">THE BAKERY</tspan><tspan x="300" dy="54">OF BORROWED</tspan><tspan x="300" dy="54">NAMES</tspan></text>
+  <line x1="150" y1="382" x2="450" y2="382" stroke="#ffe5a5" stroke-width="1.5" opacity="0.55"/>
+  <text x="300" y="410" text-anchor="middle" font-size="13" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#f4a261" letter-spacing="3.2">WARM RYE · OLD MEMORIES</text>
+
+  <ellipse cx="300" cy="555" rx="135" ry="72" fill="#f4a261" fill-opacity="0.2" stroke="#ffe5a5" stroke-width="4"/>
+      <path d="M210 555 Q255 510 300 555 T390 555" fill="none" stroke="#ffe5a5" stroke-width="3"/>
+      <path d="M235 535 L255 575 M295 525 L315 585 M350 535 L370 575" stroke="#f4a261" stroke-width="3" opacity="0.85"/>
+      <circle cx="300" cy="555" r="150" fill="none" stroke="#f4a261" stroke-width="1.5" stroke-dasharray="6 9" opacity="0.45"/>
+
+  <text x="300" y="786" text-anchor="middle" font-size="14" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="700" fill="#ffe5a5" letter-spacing="4">KITSUNE ORIGINALS</text>
+  <text x="300" y="818" text-anchor="middle" font-size="12" font-family="'Trebuchet MS','Segoe UI',sans-serif" font-weight="600" fill="#fff8f0" letter-spacing="3" opacity="0.65">CC BY 4.0 · STANDALONE EDITION</text>
+</svg>

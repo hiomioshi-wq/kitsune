@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Blue Sails Harbor · Ch. 2 · Page 2</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3478542"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3478542-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3478542)">
+        <rect width="912" height="620" fill="url(#cp5-3478542-g)"/>
+        <circle cx="322.4" cy="54.5" r="1.3" fill="#b8f2b2" opacity="0.61"/><circle cx="231.0" cy="111.6" r="2.3" fill="#b8f2b2" opacity="0.36"/><circle cx="424.4" cy="233.5" r="1.7" fill="#b8f2b2" opacity="0.60"/><circle cx="417.4" cy="186.1" r="2.7" fill="#b8f2b2" opacity="0.43"/><circle cx="61.7" cy="94.2" r="0.8" fill="#b8f2b2" opacity="0.61"/><circle cx="570.9" cy="117.2" r="2.7" fill="#b8f2b2" opacity="0.51"/><circle cx="835.5" cy="276.9" r="0.8" fill="#b8f2b2" opacity="0.71"/><circle cx="216.2" cy="219.2" r="2.2" fill="#b8f2b2" opacity="0.52"/><circle cx="76.6" cy="399.8" r="0.7" fill="#b8f2b2" opacity="0.77"/><circle cx="193.9" cy="243.5" r="2.5" fill="#b8f2b2" opacity="0.36"/><circle cx="94.4" cy="209.4" r="0.9" fill="#b8f2b2" opacity="0.58"/><circle cx="82.8" cy="288.2" r="1.3" fill="#b8f2b2" opacity="0.34"/><circle cx="612.7" cy="49.8" r="1.0" fill="#b8f2b2" opacity="0.46"/><circle cx="696.0" cy="223.6" r="1.7" fill="#b8f2b2" opacity="0.53"/><circle cx="837.5" cy="250.2" r="0.9" fill="#b8f2b2" opacity="0.62"/><circle cx="705.2" cy="48.4" r="0.6" fill="#b8f2b2" opacity="0.46"/><circle cx="213.9" cy="234.2" r="0.9" fill="#b8f2b2" opacity="0.41"/><circle cx="161.8" cy="372.0" r="0.8" fill="#b8f2b2" opacity="0.41"/><circle cx="608.1" cy="173.6" r="2.5" fill="#b8f2b2" opacity="0.31"/><circle cx="884.2" cy="202.4" r="1.3" fill="#b8f2b2" opacity="0.42"/><circle cx="794.8" cy="350.2" r="0.9" fill="#b8f2b2" opacity="0.37"/><circle cx="60.8" cy="98.1" r="1.1" fill="#b8f2b2" opacity="0.80"/><circle cx="576.8" cy="240.3" r="1.0" fill="#b8f2b2" opacity="0.34"/><circle cx="782.6" cy="208.0" r="0.8" fill="#b8f2b2" opacity="0.34"/><circle cx="858.2" cy="143.4" r="1.3" fill="#b8f2b2" opacity="0.67"/><circle cx="289.0" cy="47.9" r="2.4" fill="#b8f2b2" opacity="0.51"/><circle cx="582.7" cy="115.3" r="1.3" fill="#b8f2b2" opacity="0.25"/><circle cx="613.8" cy="16.2" r="2.1" fill="#b8f2b2" opacity="0.73"/><circle cx="568.0" cy="236.7" r="1.5" fill="#b8f2b2" opacity="0.49"/><circle cx="593.5" cy="214.0" r="1.3" fill="#b8f2b2" opacity="0.68"/><circle cx="558.4" cy="201.8" r="2.2" fill="#b8f2b2" opacity="0.60"/><circle cx="243.0" cy="197.0" r="2.3" fill="#b8f2b2" opacity="0.28"/><circle cx="437.8" cy="241.1" r="1.1" fill="#b8f2b2" opacity="0.46"/><circle cx="173.8" cy="62.5" r="1.9" fill="#b8f2b2" opacity="0.78"/><circle cx="131.2" cy="156.0" r="1.4" fill="#b8f2b2" opacity="0.59"/><circle cx="612.2" cy="50.4" r="2.2" fill="#b8f2b2" opacity="0.63"/><circle cx="20.5" cy="90.7" r="1.2" fill="#b8f2b2" opacity="0.40"/><circle cx="18.7" cy="270.1" r="0.7" fill="#b8f2b2" opacity="0.75"/>
+        <rect x="0" y="396.8" width="912" height="223.2" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 396.8)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Sora traced the quiet trail past the old milepost.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3478543"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3478543-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3478543)">
+        <rect width="912" height="736" fill="url(#cp5-3478543-g)"/>
+        <ellipse cx="322.7" cy="166.3" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.71" transform="rotate(355 322.7 166.3)"/><ellipse cx="838.8" cy="18.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.45" transform="rotate(70 838.8 18.1)"/><ellipse cx="888.4" cy="468.8" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.54" transform="rotate(351 888.4 468.8)"/><ellipse cx="396.2" cy="304.4" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.76" transform="rotate(65 396.2 304.4)"/><ellipse cx="201.4" cy="183.3" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.64" transform="rotate(147 201.4 183.3)"/><ellipse cx="289.2" cy="628.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.64" transform="rotate(230 289.2 628.2)"/><ellipse cx="30.6" cy="94.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.67" transform="rotate(255 30.6 94.9)"/><ellipse cx="42.8" cy="118.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.69" transform="rotate(109 42.8 118.7)"/><ellipse cx="43.1" cy="440.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.79" transform="rotate(167 43.1 440.5)"/><ellipse cx="63.1" cy="313.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.55" transform="rotate(279 63.1 313.6)"/><ellipse cx="762.4" cy="301.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.47" transform="rotate(248 762.4 301.2)"/><ellipse cx="633.6" cy="525.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.81" transform="rotate(256 633.6 525.7)"/><ellipse cx="884.4" cy="351.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.51" transform="rotate(140 884.4 351.6)"/><ellipse cx="742.0" cy="247.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.81" transform="rotate(104 742.0 247.7)"/><ellipse cx="805.8" cy="136.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.54" transform="rotate(163 805.8 136.5)"/><ellipse cx="383.2" cy="499.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.64" transform="rotate(0 383.2 499.5)"/>
+        <rect x="0" y="471.04" width="912" height="264.96" fill="#346b5f" opacity=".85"/>
+        <g transform="translate(456 471.04)">
+          <path d="M -110 0 Q 0 46 110 0 L 84 -24 L -84 -24 Z" fill="#0e211e"/>
+          <line x1="0" y1="-24" x2="0" y2="-210" stroke="#f7faf6" stroke-width="7"/>
+          <path d="M 6 -202 L 106 -52 L 6 -44 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+          <path d="M -6 -160 L -74 -56 L -6 -48 Z" fill="#b8f2b2" stroke="#0e211e" stroke-width="4"/>
+        </g>
+        <g>
+    <rect x="24" y="22" width="864" height="124" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="52" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">SORA</text>
+    <text x="46" y="86" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Look—someone left a lantern right where we needed</text><text x="46" y="118" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">it.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Blue Sails Harbor · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">2 / 6</text>
+  </svg>

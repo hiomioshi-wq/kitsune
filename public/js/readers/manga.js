@@ -59,6 +59,7 @@ export async function openManga(item, opts = {}) {
   }
   $("#r-close").focus();
   R.ui = null; import("./mangaui.js").then((m) => { if (R.seq === seq) { R.ui = m.attach(plusCtx(), opts.from == null ? saved : null); } }).catch(() => {});
+  R.studio = null; import("./mangastudio.js").then((m) => { if (R.seq === seq) { R.studio = m.attach(plusCtx()); } }).catch(() => {});
   navigator.wakeLock?.request?.("screen").then((l) => { if (R.seq === seq) R.wake = l; else l.release?.().catch(() => {}); }).catch(() => {});
 }
 
@@ -96,6 +97,7 @@ function build() {
       <button class="icon-btn" id="r-guided" aria-label="Guided view, panel by panel (G)" title="Guided panel view (G)" aria-pressed="false">${icon("pages")}</button>
       <button class="icon-btn" id="r-full" aria-label="Full screen (F)" title="Full screen (F)">${icon("expand")}</button>
       <span class="r-toolbar-sep" role="separator" aria-orientation="vertical"></span>
+      <button class="icon-btn rs-trigger-btn" id="r-studio" aria-label="Manga Studio 2.0 (Shift+S)" title="Manga Studio 2.0: Filters, Filmstrip &amp; SFX">${icon("star")}</button>
       <button class="icon-btn" id="r-quick" aria-label="Quick menu (/)" title="Quick menu (/)" >${icon("spark")}</button>
       <button class="icon-btn" id="r-info" aria-label="Source, license & attribution" title="Source & license">${icon("globe")}</button>
       <button class="icon-btn" id="r-set-btn" aria-label="Reader settings (S)" aria-expanded="false" aria-controls="r-panel" title="Settings & Tools (S)">${icon("sliders")}</button>
@@ -107,18 +109,27 @@ function build() {
       <div class="r-set"><h4 id="r-fit-label">Fit</h4><div class="seg" role="group" aria-labelledby="r-fit-label" data-k="fit">${[["height", "Screen"], ["tall", "Height"], ["width", "Width"], ["original", "Original"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></div>
       <div class="r-set"><label class="check"><input type="checkbox" id="r-offset"> Shift spreads by one page (when pairs look wrong)</label>
         <label class="check"><input type="checkbox" id="r-gap"> Gaps between pages in long strip</label>
+        <div class="r-set" id="r-gap-wrap" style="padding:2px 0 6px"><h4 style="font-size:12px">Strip gap size <span id="r-gap-v"></span></h4><input type="range" id="r-gap-size" min="0" max="64" step="2"></div>
+        <label class="check"><input type="checkbox" id="r-oled"> True OLED black background</label>
         <label class="check"><input type="checkbox" id="r-lightbg"> Light background</label>
-        <label class="check"><input type="checkbox" id="r-trim"> Crop white borders (your own files)</label>
+        <label class="check"><input type="checkbox" id="r-trim"> Auto-crop white borders (your own files)</label>
+        <div class="r-set" style="padding:2px 0 6px"><h4 style="font-size:12px">Edge crop (all sources) <span id="r-crop-v"></span></h4><input type="range" id="r-crop" min="0" max="16" step="1"></div>
         <label class="check"><input type="checkbox" id="r-series"> Remember layout and direction for this series</label>
-        <label class="check"><input type="checkbox" id="r-enhance"> Sharpen low-resolution scans</label></div>
-      <div class="r-set"><h4 id="r-zones-label">Tap zones</h4><div class="seg" id="r-zones" role="group" aria-labelledby="r-zones-label">${[["sides", "Edges"], ["wide", "Halves"], ["off", "Off"]].map(([v, l]) => `<button type="button" data-z="${v}">${l}</button>`).join("")}</div>
+        <label class="check"><input type="checkbox" id="r-enhance"> Sharpen low-resolution scans</label>
+        <label class="check"><input type="checkbox" id="r-haptics"> Subtle haptic vibration on page turns</label></div>
+      <div class="r-set"><h4 id="r-zones-label">Tap zones</h4><div class="seg" id="r-zones" role="group" aria-labelledby="r-zones-label">${[["sides", "Edges"], ["wide", "Halves"], ["lshape", "L-zone"], ["vertical", "Top/Bot"], ["off", "Off"]].map(([v, l]) => `<button type="button" data-z="${v}">${l}</button>`).join("")}</div>
         <label class="check"><input type="checkbox" id="r-invert"> Swap the left and right taps</label>
         <p class="r-keys" style="margin:4px 0 0">Page-turner remotes and media keys turn pages too, and so do volume keys on devices that pass them to the browser.</p></div>
       <div class="r-set"><h4>Brightness <span id="r-bri-v"></span></h4><input type="range" id="r-bri" min="40" max="120" step="5"></div>
-      <div class="r-set"><h4>Night warmth <span id="r-warm-v"></span></h4><input type="range" id="r-warm" min="0" max="60" step="5"></div>
+      <div class="r-set"><h4>Contrast <span id="r-con-v"></span></h4><input type="range" id="r-con" min="60" max="180" step="5"></div>
+      <div class="r-set"><h4>Saturation <span id="r-sat-v"></span></h4><input type="range" id="r-sat" min="0" max="200" step="10"></div>
+      <div class="r-set"><h4>Night warmth <span id="r-warm-v"></span></h4><input type="range" id="r-warm" min="0" max="60" step="5">
+        <button class="btn btn-sm" type="button" id="r-filter-reset" style="margin-top:6px;background:#2b2f55;border-color:#3a3e66;color:#fff;justify-self:start">Reset image filters</button></div>
       <div class="r-set"><h4 id="r-animation-label">Page turn</h4><div class="seg" id="r-anim" role="group" aria-labelledby="r-animation-label">${[["slide", "Slide"], ["fade", "Fade"], ["none", "Instant"]].map(([v, l]) => `<button type="button" data-a="${v}" aria-pressed="${(settings.manga.anim || "slide") === v}">${l}</button>`).join("")}</div></div>
-      <div class="r-set"><h4 id="r-color-label">Colour</h4><div class="seg" id="r-color" role="group" aria-labelledby="r-color-label">${[["normal", "Normal"], ["invert", "Night (invert)"], ["gray", "Grayscale"], ["paper", "Paper"]].map(([v, l]) => `<button type="button" data-c="${v}" aria-pressed="${(settings.manga.color || "normal") === v}">${l}</button>`).join("")}</div></div>
-      <div class="r-set"><button class="btn btn-sm" type="button" id="r-mag" aria-pressed="false" style="background:#2b2f55;border-color:#3a3e66;color:#fff;justify-self:start">Magnifier (M)</button></div>
+      <div class="r-set"><h4 id="r-color-label">Colour</h4><div class="seg" id="r-color" role="group" aria-labelledby="r-color-label">${[["normal", "Normal"], ["invert", "Night (invert)"], ["gray", "Grayscale"], ["eink", "E-Ink"], ["paper", "Paper"], ["candle", "Candle"]].map(([v, l]) => `<button type="button" data-c="${v}" aria-pressed="${(settings.manga.color || "normal") === v}">${l}</button>`).join("")}</div></div>
+      <div class="r-set"><h4 id="r-preload-label">Preload pages ahead</h4><div class="seg" id="r-preload" role="group" aria-labelledby="r-preload-label">${[2, 4, 8, 12].map((n) => `<button type="button" data-pl="${n}" aria-pressed="${Number(settings.manga.preload || 4) === n}">${n}</button>`).join("")}</div></div>
+      <div class="r-set"><h4 id="r-split-label">Wide-page split</h4><div class="seg" id="r-split" role="group" aria-labelledby="r-split-label">${[["off", "Full"], ["left", "Left ½"], ["right", "Right ½"]].map(([v, l]) => `<button type="button" data-sp="${v}" aria-pressed="${(R.splitHalf || "off") === v}">${l}</button>`).join("")}</div></div>
+      <div class="r-set"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" type="button" id="r-mag" aria-pressed="false" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Magnifier (M)</button><button class="btn btn-sm" type="button" id="r-reset-fx" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Reset filters &amp; crop</button></div></div>
       <div class="r-set"><h4 id="r-focus-label">Focus timer</h4><div class="seg" id="r-focus" role="group" aria-labelledby="r-focus-label">${[15, 25, 45].map((n) => `<button type="button" data-min="${n}">${n} min</button>`).join("")}</div></div>
       <div class="r-set"><h4>This volume</h4><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" type="button" id="r-cover" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Use this page as the cover</button><button class="btn btn-sm" type="button" id="r-save" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Save this page (D)</button><button class="btn btn-sm" type="button" id="r-copy" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Copy image</button><button class="btn btn-sm" type="button" id="r-clip" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Clip a panel (C)</button><button class="btn btn-sm" type="button" id="r-auto-turn" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Auto-turn pages (A)</button><button class="btn btn-sm" type="button" id="r-goto" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Go to page… (J)</button><button class="btn btn-sm" type="button" id="r-rate" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Rate this volume</button><button class="btn btn-sm" type="button" id="r-note" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Note on this page (K)</button><button class="btn btn-sm" type="button" id="r-notes" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Notes and bookmarks (L)</button><button class="btn btn-sm" type="button" id="r-pace" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Your pace (I)</button><button class="btn btn-sm" type="button" id="r-sleep" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Sleep timer</button><button class="btn btn-sm" type="button" id="r-random" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Random page you've read (R)</button><button class="btn btn-sm" type="button" id="r-fitcycle" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Cycle fit (W)</button><button class="btn btn-sm" type="button" id="r-rotate" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Rotate page (E)</button><button class="btn btn-sm" type="button" id="r-vols" style="background:#2b2f55;border-color:#3a3e66;color:#fff">All volumes (V)</button><button class="btn btn-sm" type="button" id="r-goalbtn" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Goal for this sitting (U)</button><button class="btn btn-sm" type="button" id="r-spread" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Save spread as one image (Y)</button><button class="btn btn-sm" type="button" id="r-sheet" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Contact sheet (X)</button><button class="btn btn-sm" type="button" id="r-linger" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Pages you lingered on (P)</button><button class="btn btn-sm" type="button" id="r-cast" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Cast notebook (Q)</button><button class="btn btn-sm" type="button" id="r-wheel" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Mouse wheel turns pages: ${settings.manga.wheelTurn ? "on" : "off"}</button><button class="btn btn-sm" type="button" id="r-autohide" style="background:#2b2f55;border-color:#3a3e66;color:#fff">Auto-hide controls (H): ${settings.manga.autoHide ? "on" : "off"}</button></div></div>
       <p class="r-keys">Wide two-page drawings show on their own in Spread, so the pairs after them stay right.<br>← → turn · Space next · Home/End first/last · [ ] previous/next volume<br>T pages · B bookmark · Z zoom · F full screen · ? help · Esc close<br>Double-click to zoom · drag to pan · Ctrl+scroll zooms</p>
@@ -133,6 +144,7 @@ function build() {
       <button class="icon-btn" id="r-auto-down" aria-label="Slower">−</button><span id="r-auto-v">Auto 0</span><button class="icon-btn" id="r-auto-up" aria-label="Faster">+</button>
     </div>
     <div class="r-foot"><span class="r-count" id="r-foot-l"></span><input type="range" id="r-slider" min="1" max="${it.pages}" value="1" aria-label="Page"><span class="r-count" id="r-foot-r">${it.pages}</span><button class="r-nextvol" type="button" id="r-nextvol" hidden>Next volume ›</button></div>
+    <div class="r-prog-line" id="r-prog-line" aria-hidden="true"><i></i></div>
     <p class="sr-only" id="r-live" aria-live="polite"></p>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="r-sharpen" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.6 0 -0.6 3.4 -0.6 0 -0.6 0" preserveAlpha="true"/></filter></svg>
     <div class="r-thumbs" id="r-thumbs" hidden></div>
@@ -142,14 +154,25 @@ function build() {
 
 function applyLayout() {
   const r = el(), m = settings.manga;
-  r.className = `reader mode-${mode()} fit-${m.fit} dir-${dir()} zones-${m.zones || "sides"} ${m.gap ? "gap" : ""} ${m.lightBg ? "light-bg" : ""} ${m.enhance ? "enhance" : ""}`;
+  const gapPx = Number(m.gapSize ?? 16);
+  const cropPct = Number(m.cropPct || 0);
+  r.className = `reader mode-${mode()} fit-${m.fit} dir-${dir()} zones-${m.zones || "sides"} ${m.gap ? "gap" : ""} ${m.oled ? "oled-bg" : ""} ${m.lightBg && !m.oled ? "light-bg" : ""} ${m.enhance ? "enhance" : ""} ${cropPct > 0 ? "edge-crop" : ""}`;
+  r.style.setProperty("--r-gap", `${m.gap ? gapPx : 0}px`);
+  r.style.setProperty("--r-crop", `${cropPct}%`);
+  r.style.setProperty("--r-crop-scale", cropPct > 0 ? (100 / Math.max(40, 100 - 2 * cropPct)).toFixed(4) : "1");
   $$("#r-panel [data-k]").forEach((g) => $$("button", g).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === ({ mode: mode(), dir: dir(), fit: m.fit })[g.dataset.k]))));
   $("#r-enhance").checked = !!m.enhance; $("#r-invert").checked = !!m.invertTaps; $("#r-series").checked = m.seriesMemory !== false;
+  $("#r-oled").checked = !!m.oled; $("#r-haptics").checked = m.haptics !== false;
   $$("#r-zones button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === (m.zones || "sides"))));
   { const nx = nextVolume(), nb = $("#r-nextvol"); nb.hidden = !nx && !R.onNext; nb.textContent = R.onNext && !nx ? "Next chapter ›" : "Next volume ›"; if (nx || R.nextLabel) nb.title = R.nextLabel || nx?.title || "Next"; }
   $("#r-offset").checked = !!m.offset; $("#r-gap").checked = !!m.gap; $("#r-lightbg").checked = !!m.lightBg; $("#r-trim").checked = !!m.trim;
+  $("#r-gap-size").value = gapPx; $("#r-gap-v").textContent = gapPx ? gapPx + "px" : "0px";
+  $("#r-gap-wrap").hidden = mode() !== "scroll" || !m.gap;
+  $("#r-crop").value = cropPct; $("#r-crop-v").textContent = cropPct ? cropPct + "%" : "off";
   $("#r-bri").value = m.brightness; $("#r-warm").value = m.warmth;
+  $("#r-con").value = m.contrast ?? 100; $("#r-sat").value = m.saturate ?? 100;
   $("#r-bri-v").textContent = m.brightness + "%"; $("#r-warm-v").textContent = m.warmth ? m.warmth + "%" : "off";
+  $("#r-con-v").textContent = (m.contrast ?? 100) + "%"; $("#r-sat-v").textContent = (m.saturate ?? 100) + "%";
   $("#r-pages").style.flexDirection = mode() === "scroll" ? "column" : dir() === "rtl" ? "row-reverse" : "row";
   $("#r-pages").style.filter = filterCss();
   $("#r-auto").hidden = mode() !== "scroll";
@@ -289,8 +312,9 @@ function render() {
   $$("img", box).forEach((img) => setImg(img, Number(img.dataset.i)));
   $("#r-stage").scrollTo(0, 0);
   onPage();
-  // preload ahead
-  (async () => { for (let k = 1; k <= 4; k++) { const p = pages.at(-1) + k; if (p >= n || seq !== R.loadSeq) break; try { const s = await pageSrc(R.item, p); const im = new Image(); im.onload = () => { if (seq === R.loadSeq) noteSize(p, im.naturalWidth, im.naturalHeight); }; im.src = s; } catch {} } })();
+  // preload ahead (configurable: 2, 4, 8, or 12 pages)
+  const ahead = Math.max(1, Math.min(16, Number(settings.manga.preload || 4)));
+  (async () => { for (let k = 1; k <= ahead; k++) { const p = pages.at(-1) + k; if (p >= n || seq !== R.loadSeq) break; try { const s = await pageSrc(R.item, p); const im = new Image(); im.onload = () => { if (seq === R.loadSeq) noteSize(p, im.naturalWidth, im.naturalHeight); }; im.src = s; } catch {} } })();
 }
 
 let saveT, pendingProgress;
@@ -304,13 +328,24 @@ function flushProgress() {
 addEventListener("pagehide", () => flushProgress()?.then(kvFlush));
 function onPage() {
   const n = R.item.pages, pages = mode() === "double" ? visible() : [R.i];
-  $("#r-count").textContent = `${pages.map((p) => p + 1).join("–")} / ${n}`;
+  const pct = n > 0 ? Math.min(100, Math.round(((pages.at(-1) + 1) / n) * 100)) : 0;
+  const pl = $("#r-prog-line i"); if (pl) pl.style.width = `${pct}%`;
+  const etaTxt = (() => {
+    if (!R.turns || R.turns.length < 3) return "";
+    const recent = R.turns.slice(-12);
+    const secPerPage = Math.max(2, Math.min(180, (recent.at(-1) - recent[0]) / 1000 / Math.max(1, recent.length - 1)));
+    const leftPages = Math.max(0, n - 1 - pages.at(-1));
+    const mins = Math.ceil((leftPages * secPerPage) / 60);
+    return leftPages > 0 && mins > 0 ? ` · ~${mins}m left` : "";
+  })();
+  $("#r-count").textContent = `${pages.map((p) => p + 1).join("–")} / ${n}${etaTxt}`;
   $("#r-foot-l").textContent = pages[0] + 1;
   $("#r-live").textContent = `Page ${pages.map((p) => p + 1).join(" and ")} of ${n}`;
   if (pages.at(-1) >= n - 3) warmNext();
   R.turns?.push(Date.now()); if (R.turns?.length > 400) R.turns.splice(0, 200);
   if (R.dwell) { const now = Date.now(); if (R.lastP != null && !document.hidden) R.dwell[R.lastP] = (R.dwell[R.lastP] || 0) + Math.min(180000, now - R.lastT); R.lastP = pages[0]; R.lastT = now; }
   R.ui?.ticks?.();
+  R.studio?.onPageChange?.(pages[0]);
   const nd = $("#r-note-dot"); if (nd) nd.hidden = !pages.some((q) => R.notes?.[q]);
   if (R.plusOn && pages.at(-1) >= n - 1) plus((m) => m.sleepAtEnd(plusCtx()));
   if (R.plusOn) plus((m) => m.goalTick(plusCtx()));
@@ -349,7 +384,9 @@ function go(delta) {
   } else next = R.i + delta;
   if (next < 0) return toast("This is the first page.");
   if (next >= n) return showEnd();
-  R.i = next; R.turn = delta; render(); document.dispatchEvent(new Event("kitsune:turn"));
+  R.i = next; R.turn = delta;
+  if (settings.manga.haptics !== false) navigator.vibrate?.(8);
+  render(); document.dispatchEvent(new Event("kitsune:turn"));
 }
 const leftAction = () => go((dir() === "rtl") !== !!settings.manga.invertTaps ? 1 : -1);
 const rightAction = () => go((dir() === "rtl") !== !!settings.manga.invertTaps ? -1 : 1);
@@ -572,8 +609,18 @@ function toggleGuided(force) {
 // ---------- colour modes ----------
 function filterCss() {
   const m = settings.manga;
-  const mode = { invert: "invert(1) hue-rotate(180deg)", gray: "grayscale(1) contrast(1.08)", paper: "sepia(.35) contrast(.95)" }[m.color] || "";
-  return `${m.enhance ? "url(#r-sharpen) contrast(1.04)" : ""} brightness(${m.brightness}%) sepia(${m.warmth}%) ${mode}`.trim();
+  const mode = {
+    invert: "invert(1) hue-rotate(180deg)",
+    gray: "grayscale(1) contrast(1.08)",
+    eink: "grayscale(1) contrast(1.65) brightness(1.08)",
+    paper: "sepia(.35) contrast(.95)",
+    candle: "sepia(.55) brightness(.88) contrast(.96)",
+    manga_ink: "grayscale(1) contrast(1.9) brightness(1.14)",
+    neon_night: "invert(.92) hue-rotate(180deg) sepia(.28) brightness(.9)",
+    blueprint: "grayscale(1) sepia(1) hue-rotate(175deg) saturate(1.4) brightness(.92)",
+  }[m.color] || "";
+  const con = m.contrast ?? 100, sat = m.saturate ?? 100;
+  return `${m.enhance ? "url(#r-sharpen) contrast(1.04)" : ""} brightness(${m.brightness}%) contrast(${con}%) saturate(${sat}%) sepia(${m.warmth}%) ${mode}`.trim();
 }
 
 // ---------- magnifier ----------
@@ -655,17 +702,55 @@ function wire() {
   $("#r-nextvol").onclick = () => (R.onNext ? R.onNext() : openVolume(nextVolume(), "next"));
   $("#r-offset").onchange = (e) => { settings.manga.offset = e.target.checked; saveSettings(); applyLayout(); };
   $("#r-gap").onchange = (e) => { settings.manga.gap = e.target.checked; saveSettings(); applyLayout(); };
-  $("#r-lightbg").onchange = (e) => { settings.manga.lightBg = e.target.checked; saveSettings(); applyLayout(); };
+  $("#r-gap-size").oninput = (e) => { settings.manga.gapSize = Number(e.target.value); saveSettings(); el().style.setProperty("--r-gap", `${settings.manga.gap ? settings.manga.gapSize : 0}px`); $("#r-gap-v").textContent = settings.manga.gapSize + "px"; };
+  $("#r-oled").onchange = (e) => { settings.manga.oled = e.target.checked; if (e.target.checked) settings.manga.lightBg = false; saveSettings(); applyLayout(); };
+  $("#r-lightbg").onchange = (e) => { settings.manga.lightBg = e.target.checked; if (e.target.checked) settings.manga.oled = false; saveSettings(); applyLayout(); };
   $("#r-trim").onchange = (e) => { settings.manga.trim = e.target.checked; saveSettings(); applyLayout(); };
+  $("#r-crop").oninput = (e) => { const c = Number(e.target.value); settings.manga.cropPct = c; saveSettings(); el().classList.toggle("edge-crop", c > 0); el().style.setProperty("--r-crop", `${c}%`); el().style.setProperty("--r-crop-scale", c > 0 ? (100 / Math.max(40, 100 - 2 * c)).toFixed(4) : "1"); $("#r-crop-v").textContent = c ? c + "%" : "off"; };
+  $("#r-haptics").onchange = (e) => { settings.manga.haptics = e.target.checked; saveSettings(); };
   $("#r-bri").oninput = (e) => { settings.manga.brightness = Number(e.target.value); saveSettings(); $("#r-pages").style.filter = filterCss(); $("#r-bri-v").textContent = settings.manga.brightness + "%"; };
+  $("#r-con").oninput = (e) => { settings.manga.contrast = Number(e.target.value); saveSettings(); $("#r-pages").style.filter = filterCss(); $("#r-con-v").textContent = settings.manga.contrast + "%"; };
+  $("#r-sat").oninput = (e) => { settings.manga.saturate = Number(e.target.value); saveSettings(); $("#r-pages").style.filter = filterCss(); $("#r-sat-v").textContent = settings.manga.saturate + "%"; };
   $("#r-warm").oninput = (e) => { settings.manga.warmth = Number(e.target.value); saveSettings(); $("#r-pages").style.filter = filterCss(); $("#r-warm-v").textContent = settings.manga.warmth ? settings.manga.warmth + "%" : "off"; };
+  $("#r-filter-reset").onclick = () => {
+    settings.manga.brightness = 100;
+    settings.manga.contrast = 100;
+    settings.manga.saturate = 100;
+    settings.manga.warmth = 0;
+    settings.manga.enhance = false;
+    settings.manga.color = "normal";
+    saveSettings();
+    syncPanel();
+    $("#r-pages").style.filter = filterCss();
+    toast("Image filters reset.");
+  };
   $("#r-color").onclick = (e) => {
     const b = e.target.closest("[data-c]"); if (!b) return;
     settings.manga.color = b.dataset.c; saveSettings();
     $$("#r-color button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $("#r-pages").style.filter = filterCss();
   };
+  $("#r-preload").onclick = (e) => {
+    const b = e.target.closest("[data-pl]"); if (!b) return;
+    settings.manga.preload = Number(b.dataset.pl); saveSettings();
+    $$("#r-preload button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    toast(`Preloading ${settings.manga.preload} pages ahead.`);
+  };
+  $("#r-split").onclick = (e) => {
+    const b = e.target.closest("[data-sp]"); if (!b) return;
+    R.splitHalf = b.dataset.sp;
+    $$("#r-split button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    el().classList.toggle("split-left", R.splitHalf === "left");
+    el().classList.toggle("split-right", R.splitHalf === "right");
+  };
   $("#r-mag").onclick = () => toggleMagnifier();
+  $("#r-reset-fx").onclick = () => {
+    Object.assign(settings.manga, { brightness: 100, contrast: 100, saturate: 100, warmth: 0, cropPct: 0, color: "normal", enhance: false, oled: false, lightBg: false });
+    R.splitHalf = "off";
+    saveSettings();
+    applyLayout();
+    toast("Image filters, crop & colour reset.");
+  };
   $("#r-anim").onclick = (e) => { const b = e.target.closest("[data-a]"); if (!b) return; settings.manga.anim = b.dataset.a; saveSettings(); $$("#r-anim button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); };
   $("#r-stage").addEventListener("pointermove", moveLoupe);
   $("#r-stage").addEventListener("pointerleave", () => { if (R.mag) $("#r-loupe").hidden = true; });
@@ -682,6 +767,7 @@ function wire() {
   $("#r-sleep").onclick = () => plus((m) => m.sleepTimer(plusCtx()));
   $("#r-random").onclick = () => plus((m) => m.randomPage(plusCtx()));
   $("#r-fitcycle").onclick = () => cycleFit();
+  $("#r-studio").onclick = () => import("./mangastudio.js").then((m) => { if (!R.studio) R.studio = m.attach(plusCtx()); m.toggleDrawer(); }).catch((e) => toast(e.message));
   $("#r-quick").onclick = () => import("./mangaui.js").then((m) => m.quickMenu());
   $("#r-rotate").onclick = () => rotate();
   $("#r-vols").onclick = () => plus((m) => m.volumeSwitcher(plusCtx()));
@@ -745,6 +831,7 @@ export function closeManga(silent = false) {
   clearTimeout(hideT);
   if (R.item && R.dwell) { const d = { ...R.dwell }; if (R.lastP != null) d[R.lastP] = (d[R.lastP] || 0) + Math.min(180000, Date.now() - R.lastT); const id = R.item.id; import("./mangaplus.js").then((m) => m.keepDwell(id, d)).catch(() => {}); R.dwell = null; }
   if (R.plusOn) import("./mangaplus.js").then((m) => { m.stopAutoTurn(); m.stopSleep(); m.stopGoal(); }).catch(() => {});
+  R.studio?.detach?.(); R.studio = null;
   import("../pagetext.js").then((m) => m.closePageText()).catch(() => {});
   R.wake?.release?.().catch(() => {}); R.wake = null;
   const r = el(); r.hidden = true; r.innerHTML = "";
@@ -777,15 +864,26 @@ document.addEventListener("keydown", (e) => {
   else if (k === "End") { e.preventDefault(); jump(R.item.pages - 1); }
   else if (k === "t" || k === "T") showThumbs();
   else if (k === "b" || k === "B") toggleBookmark();
-  else if (k === "f" || k === "F") toggleFull();
+  else if (k === "f" || k === "F") {
+    if (e.shiftKey) { R.flip = !R.flip; const pg = $("#r-pages"); if (pg) pg.style.transform = R.flip ? "scaleX(-1)" : ""; toast(R.flip ? "Flipped horizontally." : "Normal orientation."); }
+    else toggleFull();
+  }
   else if (k === "z" || k === "Z") (R.zoom > 1 ? resetZoom() : zoomAt(2));
+  else if (k === "S" && e.shiftKey) import("./mangastudio.js").then((m) => { if (!R.studio) R.studio = m.attach(plusCtx()); m.toggleDrawer(); }).catch((err) => toast(err.message));
   else if (k === "s" || k === "S") $("#r-set-btn").click();
   else if (k === "+" || k === "=") zoomAt(R.zoom * 1.25);
   else if (k === "-") zoomAt(R.zoom / 1.25);
   else if (k === "?") import("../main.js").then((m) => m.showShortcuts());
   else if (k === "m" || k === "M") toggleMagnifier();
   else if (k === "d" || k === "D") savePage(false);
-  else if (k === "c" || k === "C") plus((m) => m.clipPanel(plusCtx()));
+  else if (k === "c" || k === "C") {
+    if (e.shiftKey) {
+      const order = ["normal", "invert", "gray", "eink", "paper", "candle", "manga_ink", "neon_night", "blueprint"];
+      const nx = order[(order.indexOf(settings.manga.color || "normal") + 1) % order.length];
+      settings.manga.color = nx; saveSettings(); $("#r-pages").style.filter = filterCss();
+      toast(`Colour mode: ${nx.replace("_", " ")}.`);
+    } else plus((m) => m.clipPanel(plusCtx()));
+  }
   else if (k === "a" || k === "A") plus((m) => m.autoTurn(plusCtx()));
   else if (k === "j" || k === "J") plus((m) => m.goToPage(plusCtx()));
   else if (k === "k" || k === "K") plus((m) => m.notePage(plusCtx()));
@@ -799,10 +897,44 @@ document.addEventListener("keydown", (e) => {
   else if (k === "h" || k === "H") toggleAutoHide();
   else if (k === "y" || k === "Y") plus((m) => m.saveSpread(plusCtx()));
   else if (k === "x" || k === "X") plus((m) => m.contactSheet(plusCtx()));
-  else if (k === "q" || k === "Q") import("../cast.js").then((m) => m.castDialog(R.item)).catch((e) => toast(e.message));
-  else if (k === "p" || k === "P") plus((m) => m.lingered(plusCtx()));
+  else if (k === "q" || k === "Q") {
+    if (e.shiftKey) {
+      const m = modal({
+        title: `Save quote · ${R.item.title} (p. ${R.i + 1})`,
+        body: `<div style="display:grid;gap:10px">
+          <textarea class="field" id="rq-tx" rows="3" placeholder="Type the line or dialogue…" style="width:100%"></textarea>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <input class="field" id="rq-ch" placeholder="Character (optional)">
+            <select class="field" id="rq-cat"><option>Iconic</option><option>Deep</option><option>Hype</option><option>Heartbreaking</option><option>Funny</option><option>Cozy</option></select>
+          </div>
+        </div>`,
+        actions: `<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-accent" type="button" id="rq-save">Save to Quotes Vault</button>`,
+      });
+      $("#rq-save", m.root)?.addEventListener("click", async () => {
+        const text = $("#rq-tx", m.root).value.trim();
+        if (!text) return toast("Enter a quote first.");
+        const list = await kvGet("mangaQuotes", []);
+        list.unshift({ id: "qt-" + Date.now(), text, series: R.item.series || R.item.title, character: $("#rq-ch", m.root).value.trim(), chapter: `p.${R.i + 1}`, category: $("#rq-cat", m.root).value, ts: Date.now() });
+        await kvSet("mangaQuotes", list);
+        m.close();
+        toast("Saved to your Quotes Vault!");
+      });
+    } else import("../cast.js").then((m) => m.castDialog(R.item)).catch((e) => toast(e.message));
+  }
+  else if (k === "p" || k === "P") {
+    if (e.shiftKey) {
+      const order = ["off", "right", "left"];
+      R.splitHalf = order[(order.indexOf(R.splitHalf || "off") + 1) % order.length];
+      el().classList.toggle("split-left", R.splitHalf === "left");
+      el().classList.toggle("split-right", R.splitHalf === "right");
+      toast(`Wide-page split: ${R.splitHalf}.`);
+    } else plus((m) => m.lingered(plusCtx()));
+  }
   else if (k === "g" || k === "G") toggleGuided();
-  else if (k === "o" || k === "O") openText();
+  else if (k === "o" || k === "O") {
+    if (e.shiftKey) { settings.manga.oled = !settings.manga.oled; if (settings.manga.oled) settings.manga.lightBg = false; saveSettings(); applyLayout(); toast(settings.manga.oled ? "OLED black on." : "OLED black off."); }
+    else openText();
+  }
   else if (k === "n" || k === "N") { settings.manga.color = settings.manga.color === "invert" ? "normal" : "invert"; saveSettings(); $("#r-pages").style.filter = filterCss(); toast(settings.manga.color === "invert" ? "Night colours on." : "Night colours off."); }
 });
 
@@ -839,7 +971,9 @@ async function savePage(copy) {
       return toast(`Page ${p + 1} copied.`);
     }
     const ext = (blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg").split(";")[0];
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${(it.title || "page").replace(/[^\w\s-]/g, "").trim().slice(0, 50)} p${p + 1}.${ext}`; document.body.append(a); a.click(); a.remove();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = `${(it.title || "page").replace(/[^\w\s-]/g, "").trim().slice(0, 50)} p${p + 1}.${ext}`; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
     toast(`Saved page ${p + 1}.`);
   } catch { toast(copy ? "Couldn't copy this page." : "Couldn't save this page."); }
 }

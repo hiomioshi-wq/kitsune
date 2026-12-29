@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Vermilion Gate · Ch. 2 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff5ed"/>
+    
+    <g transform="translate(44 44)">
+      <defs>
+        <clipPath id="cp-287650"><rect width="912" height="620" rx="6"/></clipPath>
+        <linearGradient id="cp-287650-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-287650)">
+        <rect width="912" height="620" fill="url(#cp-287650-g)"/>
+        <ellipse cx="652.6" cy="134.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.59" transform="rotate(55 652.6 134.3)"/><ellipse cx="367.6" cy="404.7" rx="9" ry="4.5" fill="#ffd68a" opacity="0.42" transform="rotate(53 367.6 404.7)"/><ellipse cx="379.3" cy="397.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.83" transform="rotate(353 379.3 397.4)"/><ellipse cx="683.0" cy="139.0" rx="9" ry="4.5" fill="#ffd68a" opacity="0.76" transform="rotate(63 683.0 139.0)"/><ellipse cx="471.4" cy="422.4" rx="9" ry="4.5" fill="#ffd68a" opacity="0.45" transform="rotate(48 471.4 422.4)"/><ellipse cx="634.7" cy="159.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.61" transform="rotate(300 634.7 159.2)"/><ellipse cx="425.8" cy="139.2" rx="9" ry="4.5" fill="#ffd68a" opacity="0.75" transform="rotate(142 425.8 139.2)"/><ellipse cx="618.0" cy="612.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.83" transform="rotate(204 618.0 612.3)"/><ellipse cx="171.9" cy="102.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.57" transform="rotate(222 171.9 102.8)"/><ellipse cx="107.6" cy="544.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.52" transform="rotate(71 107.6 544.5)"/><ellipse cx="230.2" cy="414.3" rx="9" ry="4.5" fill="#ffd68a" opacity="0.77" transform="rotate(38 230.2 414.3)"/><ellipse cx="125.0" cy="483.6" rx="9" ry="4.5" fill="#ffd68a" opacity="0.62" transform="rotate(32 125.0 483.6)"/><ellipse cx="559.4" cy="455.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.46" transform="rotate(21 559.4 455.5)"/><ellipse cx="746.1" cy="255.9" rx="9" ry="4.5" fill="#ffd68a" opacity="0.68" transform="rotate(132 746.1 255.9)"/><ellipse cx="829.6" cy="57.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.45" transform="rotate(22 829.6 57.8)"/><ellipse cx="34.8" cy="96.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.56" transform="rotate(70 34.8 96.5)"/><ellipse cx="295.3" cy="244.5" rx="9" ry="4.5" fill="#ffd68a" opacity="0.65" transform="rotate(238 295.3 244.5)"/><ellipse cx="784.5" cy="93.8" rx="9" ry="4.5" fill="#ffd68a" opacity="0.62" transform="rotate(44 784.5 93.8)"/>
+        
+        <g transform="translate(456 446.4)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="455" width="864" height="100" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      
+      <text x="46" y="497" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Outside, the sky softened toward morning. The</text><text x="46" y="529" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">chapter closed with a quiet promise.</text>
+    </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    
+    <g transform="translate(44 688)">
+      <defs>
+        <clipPath id="cp-287651"><rect width="912" height="736" rx="6"/></clipPath>
+        <linearGradient id="cp-287651-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#291a2e"/>
+          <stop offset="1" stop-color="#5a324c"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#cp-287651)">
+        <rect width="912" height="736" fill="url(#cp-287651-g)"/>
+        <circle cx="652.9" cy="147.0" r="2.4" fill="#fff5ed" opacity="0.50"/><circle cx="63.5" cy="191.6" r="1.9" fill="#fff5ed" opacity="0.78"/><circle cx="843.3" cy="334.1" r="1.6" fill="#fff5ed" opacity="0.60"/><circle cx="661.9" cy="84.2" r="1.5" fill="#fff5ed" opacity="0.40"/><circle cx="611.1" cy="333.2" r="1.5" fill="#fff5ed" opacity="0.25"/><circle cx="353.0" cy="392.1" r="1.7" fill="#fff5ed" opacity="0.54"/><circle cx="532.9" cy="318.8" r="2.8" fill="#fff5ed" opacity="0.55"/><circle cx="444.6" cy="289.4" r="0.9" fill="#fff5ed" opacity="0.31"/><circle cx="138.5" cy="369.5" r="0.6" fill="#fff5ed" opacity="0.42"/><circle cx="888.8" cy="335.0" r="0.8" fill="#fff5ed" opacity="0.48"/><circle cx="898.2" cy="266.9" r="2.1" fill="#fff5ed" opacity="0.46"/><circle cx="675.8" cy="372.7" r="1.7" fill="#fff5ed" opacity="0.37"/><circle cx="831.1" cy="42.5" r="1.1" fill="#fff5ed" opacity="0.80"/><circle cx="792.1" cy="93.0" r="1.0" fill="#fff5ed" opacity="0.27"/><circle cx="797.9" cy="314.7" r="1.4" fill="#fff5ed" opacity="0.67"/><circle cx="624.9" cy="341.8" r="1.0" fill="#fff5ed" opacity="0.53"/><circle cx="591.4" cy="25.1" r="1.5" fill="#fff5ed" opacity="0.68"/><circle cx="577.9" cy="393.3" r="2.4" fill="#fff5ed" opacity="0.26"/><circle cx="327.5" cy="184.3" r="1.2" fill="#fff5ed" opacity="0.79"/><circle cx="869.6" cy="275.6" r="1.7" fill="#fff5ed" opacity="0.32"/><circle cx="753.5" cy="232.2" r="1.8" fill="#fff5ed" opacity="0.52"/><circle cx="159.9" cy="16.4" r="2.2" fill="#fff5ed" opacity="0.41"/><circle cx="649.0" cy="409.0" r="0.7" fill="#fff5ed" opacity="0.79"/><circle cx="389.2" cy="115.3" r="1.5" fill="#fff5ed" opacity="0.53"/><circle cx="440.2" cy="89.1" r="0.9" fill="#fff5ed" opacity="0.35"/><circle cx="503.7" cy="370.8" r="1.7" fill="#fff5ed" opacity="0.32"/><circle cx="171.1" cy="211.1" r="1.2" fill="#fff5ed" opacity="0.49"/><circle cx="40.8" cy="412.0" r="2.8" fill="#fff5ed" opacity="0.54"/><circle cx="39.6" cy="236.7" r="2.8" fill="#fff5ed" opacity="0.36"/><circle cx="719.8" cy="21.0" r="2.8" fill="#fff5ed" opacity="0.35"/><circle cx="762.8" cy="162.3" r="2.2" fill="#fff5ed" opacity="0.69"/><circle cx="565.4" cy="203.1" r="2.0" fill="#fff5ed" opacity="0.50"/><circle cx="122.8" cy="407.8" r="2.3" fill="#fff5ed" opacity="0.33"/><circle cx="628.5" cy="219.4" r="1.8" fill="#fff5ed" opacity="0.60"/><circle cx="286.1" cy="61.1" r="2.0" fill="#fff5ed" opacity="0.49"/><circle cx="591.9" cy="152.6" r="1.7" fill="#fff5ed" opacity="0.28"/>
+        
+        <g transform="translate(456 529.92)">
+          <rect x="-150" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="122" y="-200" width="28" height="210" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <path d="M -210 -215 Q 0 -195 210 -215 L 195 -186 Q 0 -170 -195 -186 Z" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-185" y="-145" width="370" height="22" fill="#d94343" stroke="#1b101f" stroke-width="4"/>
+          <rect x="-24" y="-186" width="48" height="62" rx="4" fill="#1b101f"/>
+          <line x1="0" y1="-123" x2="0" y2="-70" stroke="#fff5ed" stroke-width="3"/>
+          <path d="M -60 10 L 60 10 L 90 120 L -90 120 Z" fill="#fff5ed" opacity=".35"/>
+        </g>
+        
+    <g>
+      <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff5ed" stroke="#1b101f" stroke-width="4"/>
+      
+      <text x="46" y="64" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Chapter 2: Foxfire Tea Ceremony. Next chapter</text><text x="46" y="96" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">ready in Kitsune Originals.</text>
+    </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1b101f" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Vermilion Gate · Ch. 2</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1b101f" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

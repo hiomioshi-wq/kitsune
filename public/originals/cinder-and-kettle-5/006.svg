@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Cinder &amp; Kettle · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#fff7ef"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp3-1505671"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp3-1505671-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2422"/><stop offset="1" stop-color="#614a42"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1505671)">
+        <rect width="912" height="620" fill="url(#cp3-1505671-g)"/>
+        <ellipse cx="695.4" cy="190.6" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.46" transform="rotate(75 695.4 190.6)"/><ellipse cx="274.4" cy="118.3" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.66" transform="rotate(109 274.4 118.3)"/><ellipse cx="119.9" cy="69.8" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.65" transform="rotate(125 119.9 69.8)"/><ellipse cx="228.5" cy="47.6" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.66" transform="rotate(312 228.5 47.6)"/><ellipse cx="514.1" cy="607.6" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.70" transform="rotate(351 514.1 607.6)"/><ellipse cx="142.1" cy="371.9" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.42" transform="rotate(118 142.1 371.9)"/><ellipse cx="325.2" cy="252.0" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.61" transform="rotate(94 325.2 252.0)"/><ellipse cx="617.4" cy="129.7" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.48" transform="rotate(104 617.4 129.7)"/><ellipse cx="862.8" cy="562.7" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.45" transform="rotate(168 862.8 562.7)"/><ellipse cx="206.9" cy="532.4" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.60" transform="rotate(92 206.9 532.4)"/><ellipse cx="308.0" cy="390.4" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.51" transform="rotate(324 308.0 390.4)"/><ellipse cx="53.9" cy="92.5" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.62" transform="rotate(175 53.9 92.5)"/><ellipse cx="321.1" cy="324.5" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.58" transform="rotate(57 321.1 324.5)"/><ellipse cx="153.7" cy="20.8" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.61" transform="rotate(58 153.7 20.8)"/><ellipse cx="620.2" cy="49.3" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.56" transform="rotate(257 620.2 49.3)"/><ellipse cx="3.2" cy="52.4" rx="9" ry="4.5" fill="#ffcf7d" opacity="0.49" transform="rotate(310 3.2 52.4)"/>
+        <ellipse cx="456" cy="421.6" rx="150" ry="26" fill="#fff7ef" stroke="#1c1514" stroke-width="5"/>
+        <path d="M 361 310 Q 361 421.6 456 421.6 Q 551 421.6 551 310 Z" fill="#ffcf7d" stroke="#1c1514" stroke-width="5"/>
+        <path d="M 548 328.6 a 26 26 0 1 1 0 42" fill="none" stroke="#ffcf7d" stroke-width="12"/>
+        <path d="M 424 272.8 Q 406 217 432 173.60000000000002" fill="none" stroke="#fff7ef" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <path d="M 472 272.8 Q 492 210.8 466 161.20000000000002" fill="none" stroke="#fff7ef" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#fff7ef" stroke="#1c1514" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#1c1514" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Soft morning light settled over the town below.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#1c1514" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp3-1505672"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp3-1505672-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2422"/><stop offset="1" stop-color="#614a42"/></linearGradient></defs>
+      <g clip-path="url(#cp3-1505672)">
+        <rect width="912" height="736" fill="url(#cp3-1505672-g)"/>
+        <circle cx="695.8" cy="190.4" r="2.6" fill="#ffcf7d" opacity="0.35"/><circle cx="882.2" cy="449.0" r="2.2" fill="#ffcf7d" opacity="0.53"/><circle cx="583.8" cy="81.3" r="2.4" fill="#ffcf7d" opacity="0.39"/><circle cx="207.4" cy="13.7" r="0.8" fill="#ffcf7d" opacity="0.27"/><circle cx="653.8" cy="476.1" r="1.2" fill="#ffcf7d" opacity="0.56"/><circle cx="772.4" cy="77.8" r="2.8" fill="#ffcf7d" opacity="0.31"/><circle cx="432.3" cy="405.8" r="2.5" fill="#ffcf7d" opacity="0.38"/><circle cx="444.0" cy="395.4" r="2.5" fill="#ffcf7d" opacity="0.44"/><circle cx="829.3" cy="245.9" r="2.5" fill="#ffcf7d" opacity="0.27"/><circle cx="76.1" cy="325.6" r="0.9" fill="#ffcf7d" opacity="0.57"/><circle cx="64.1" cy="248.4" r="1.6" fill="#ffcf7d" opacity="0.69"/><circle cx="604.7" cy="70.9" r="2.5" fill="#ffcf7d" opacity="0.37"/><circle cx="592.7" cy="419.7" r="1.4" fill="#ffcf7d" opacity="0.39"/><circle cx="199.7" cy="390.0" r="2.7" fill="#ffcf7d" opacity="0.74"/><circle cx="588.4" cy="308.1" r="0.6" fill="#ffcf7d" opacity="0.80"/><circle cx="593.3" cy="307.7" r="2.5" fill="#ffcf7d" opacity="0.45"/><circle cx="70.5" cy="137.3" r="1.8" fill="#ffcf7d" opacity="0.77"/><circle cx="698.2" cy="476.2" r="0.7" fill="#ffcf7d" opacity="0.78"/><circle cx="707.2" cy="415.0" r="2.5" fill="#ffcf7d" opacity="0.25"/><circle cx="314.2" cy="226.6" r="2.2" fill="#ffcf7d" opacity="0.28"/><circle cx="202.3" cy="16.6" r="2.5" fill="#ffcf7d" opacity="0.32"/><circle cx="244.0" cy="272.4" r="1.6" fill="#ffcf7d" opacity="0.29"/><circle cx="420.0" cy="398.1" r="2.3" fill="#ffcf7d" opacity="0.56"/><circle cx="641.9" cy="60.5" r="0.8" fill="#ffcf7d" opacity="0.58"/><circle cx="61.9" cy="151.4" r="0.8" fill="#ffcf7d" opacity="0.55"/><circle cx="331.7" cy="295.0" r="1.3" fill="#ffcf7d" opacity="0.28"/><circle cx="169.1" cy="473.4" r="1.7" fill="#ffcf7d" opacity="0.37"/><circle cx="741.5" cy="108.6" r="2.6" fill="#ffcf7d" opacity="0.52"/><circle cx="562.1" cy="20.6" r="2.2" fill="#ffcf7d" opacity="0.73"/><circle cx="775.4" cy="363.9" r="1.3" fill="#ffcf7d" opacity="0.66"/><circle cx="896.3" cy="198.1" r="1.7" fill="#ffcf7d" opacity="0.58"/><circle cx="862.3" cy="167.5" r="2.8" fill="#ffcf7d" opacity="0.74"/><circle cx="864.0" cy="313.2" r="2.2" fill="#ffcf7d" opacity="0.30"/><circle cx="677.7" cy="469.6" r="1.0" fill="#ffcf7d" opacity="0.32"/><circle cx="452.1" cy="293.6" r="1.3" fill="#ffcf7d" opacity="0.72"/><circle cx="570.3" cy="398.9" r="1.6" fill="#ffcf7d" opacity="0.69"/><circle cx="257.8" cy="445.5" r="2.4" fill="#ffcf7d" opacity="0.67"/><circle cx="310.3" cy="204.7" r="1.6" fill="#ffcf7d" opacity="0.70"/>
+        <ellipse cx="456" cy="500.48" rx="150" ry="26" fill="#fff7ef" stroke="#1c1514" stroke-width="5"/>
+        <path d="M 361 368 Q 361 500.48 456 500.48 Q 551 500.48 551 368 Z" fill="#ffcf7d" stroke="#1c1514" stroke-width="5"/>
+        <path d="M 548 390.08000000000004 a 26 26 0 1 1 0 42" fill="none" stroke="#ffcf7d" stroke-width="12"/>
+        <path d="M 424 323.84 Q 406 257.59999999999997 432 206.08" fill="none" stroke="#fff7ef" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <path d="M 472 323.84 Q 492 250.24 466 191.36" fill="none" stroke="#fff7ef" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#fff7ef" stroke="#1c1514" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#1c1514" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 5: Quiet Evening Cup · Kitsune Originals</text><text x="46" y="96" fill="#1c1514" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">(CC BY 4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#1c1514" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#1c1514" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Cinder &amp; Kettle · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#1c1514" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>

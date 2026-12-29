@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Silver Moon Bay · Ch. 1 · Page 4</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3600589"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3600589-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3600589)">
+        <rect width="912" height="620" fill="url(#cp5-3600589-g)"/>
+        <line x1="595.6" y1="159.8" x2="585.6" y2="214.1" stroke="#cde4f7" stroke-width="2" opacity="0.34"/><line x1="420.1" y1="89.9" x2="410.1" y2="132.3" stroke="#cde4f7" stroke-width="2" opacity="0.52"/><line x1="566.6" y1="617.4" x2="556.6" y2="654.1" stroke="#cde4f7" stroke-width="2" opacity="0.52"/><line x1="402.3" y1="587.3" x2="392.3" y2="629.5" stroke="#cde4f7" stroke-width="2" opacity="0.50"/><line x1="72.8" y1="239.5" x2="62.8" y2="277.6" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="655.9" y1="534.3" x2="645.9" y2="587.5" stroke="#cde4f7" stroke-width="2" opacity="0.33"/><line x1="871.7" y1="251.0" x2="861.7" y2="280.8" stroke="#cde4f7" stroke-width="2" opacity="0.22"/><line x1="337.5" y1="400.5" x2="327.5" y2="458.2" stroke="#cde4f7" stroke-width="2" opacity="0.45"/><line x1="433.1" y1="230.5" x2="423.1" y2="267.1" stroke="#cde4f7" stroke-width="2" opacity="0.44"/><line x1="454.6" y1="254.4" x2="444.6" y2="299.3" stroke="#cde4f7" stroke-width="2" opacity="0.27"/><line x1="639.9" y1="611.1" x2="629.9" y2="660.7" stroke="#cde4f7" stroke-width="2" opacity="0.25"/><line x1="169.6" y1="578.9" x2="159.6" y2="626.0" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="358.6" y1="259.5" x2="348.6" y2="293.9" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="684.8" y1="24.8" x2="674.8" y2="59.6" stroke="#cde4f7" stroke-width="2" opacity="0.40"/><line x1="151.2" y1="294.1" x2="141.2" y2="329.3" stroke="#cde4f7" stroke-width="2" opacity="0.33"/><line x1="292.1" y1="23.0" x2="282.1" y2="66.0" stroke="#cde4f7" stroke-width="2" opacity="0.31"/><line x1="887.0" y1="501.9" x2="877.0" y2="536.3" stroke="#cde4f7" stroke-width="2" opacity="0.36"/><line x1="652.2" y1="136.2" x2="642.2" y2="188.9" stroke="#cde4f7" stroke-width="2" opacity="0.52"/><line x1="816.1" y1="134.4" x2="806.1" y2="177.4" stroke="#cde4f7" stroke-width="2" opacity="0.25"/><line x1="590.0" y1="268.5" x2="580.0" y2="305.0" stroke="#cde4f7" stroke-width="2" opacity="0.26"/><line x1="224.4" y1="601.3" x2="214.4" y2="652.0" stroke="#cde4f7" stroke-width="2" opacity="0.38"/><line x1="208.3" y1="434.4" x2="198.3" y2="466.2" stroke="#cde4f7" stroke-width="2" opacity="0.30"/><line x1="900.2" y1="144.0" x2="890.2" y2="179.3" stroke="#cde4f7" stroke-width="2" opacity="0.38"/><line x1="724.7" y1="565.8" x2="714.7" y2="603.6" stroke="#cde4f7" stroke-width="2" opacity="0.36"/><line x1="415.1" y1="327.4" x2="405.1" y2="362.5" stroke="#cde4f7" stroke-width="2" opacity="0.33"/><line x1="35.6" y1="358.9" x2="25.6" y2="399.8" stroke="#cde4f7" stroke-width="2" opacity="0.54"/><line x1="369.2" y1="170.5" x2="359.2" y2="215.2" stroke="#cde4f7" stroke-width="2" opacity="0.48"/><line x1="419.1" y1="398.3" x2="409.1" y2="434.6" stroke="#cde4f7" stroke-width="2" opacity="0.52"/><line x1="329.7" y1="235.6" x2="319.7" y2="275.4" stroke="#cde4f7" stroke-width="2" opacity="0.45"/><line x1="108.6" y1="221.6" x2="98.6" y2="261.4" stroke="#cde4f7" stroke-width="2" opacity="0.26"/><line x1="262.1" y1="556.4" x2="252.1" y2="587.5" stroke="#cde4f7" stroke-width="2" opacity="0.29"/><line x1="654.4" y1="141.3" x2="644.4" y2="169.7" stroke="#cde4f7" stroke-width="2" opacity="0.36"/>
+        <circle cx="456" cy="260.4" r="128" fill="#b8f2b2" opacity=".22"/>
+        <circle cx="456" cy="260.4" r="88" fill="#f7faf6" stroke="#0e211e" stroke-width="5"/>
+        <circle cx="430" cy="241.8" r="18" fill="#b8f2b2" opacity=".35"/>
+        <path d="M 0 620 L 0 446.4 Q 319.2 359.59999999999997 620.1600000000001 458.8 T 912 421.6 L 912 620 Z" fill="#346b5f" opacity=".85"/>
+        <g>
+    <rect x="24" y="455" width="864" height="68" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">A gentle breeze swept across the quiet valley.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3600590"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3600590-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3600590)">
+        <rect width="912" height="736" fill="url(#cp5-3600590-g)"/>
+        <ellipse cx="596.0" cy="256.4" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.59" transform="rotate(208 596.0 256.4)"/><ellipse cx="115.9" cy="657.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.77" transform="rotate(350 115.9 657.0)"/><ellipse cx="118.6" cy="39.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.66" transform="rotate(298 118.6 39.1)"/><ellipse cx="381.2" cy="661.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.54" transform="rotate(276 381.2 661.7)"/><ellipse cx="212.4" cy="295.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.61" transform="rotate(257 212.4 295.5)"/><ellipse cx="374.2" cy="312.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.61" transform="rotate(190 374.2 312.5)"/><ellipse cx="66.8" cy="623.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.77" transform="rotate(277 66.8 623.1)"/><ellipse cx="164.1" cy="193.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.79" transform="rotate(209 164.1 193.7)"/><ellipse cx="399.7" cy="720.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.68" transform="rotate(276 399.7 720.0)"/><ellipse cx="323.8" cy="171.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.55" transform="rotate(184 323.8 171.0)"/><ellipse cx="395.9" cy="644.2" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.72" transform="rotate(112 395.9 644.2)"/><ellipse cx="720.4" cy="686.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.54" transform="rotate(27 720.4 686.6)"/><ellipse cx="630.3" cy="568.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.60" transform="rotate(179 630.3 568.6)"/><ellipse cx="730.8" cy="604.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.85" transform="rotate(40 730.8 604.7)"/><ellipse cx="119.5" cy="28.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.41" transform="rotate(229 119.5 28.6)"/><ellipse cx="882.2" cy="438.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.61" transform="rotate(201 882.2 438.5)"/>
+        <circle cx="456" cy="309.12" r="128" fill="#b8f2b2" opacity=".22"/>
+        <circle cx="456" cy="309.12" r="88" fill="#f7faf6" stroke="#0e211e" stroke-width="5"/>
+        <circle cx="430" cy="287.04" r="18" fill="#b8f2b2" opacity=".35"/>
+        <path d="M 0 736 L 0 529.92 Q 319.2 426.88 620.1600000000001 544.64 T 912 500.48 L 912 736 Z" fill="#346b5f" opacity=".85"/>
+        <g>
+    <rect x="24" y="22" width="864" height="92" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    <text x="46" y="52" fill="#e09f5e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">NAMI</text>
+    <text x="46" y="86" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">That view alone was worth the whole climb.</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Silver Moon Bay · Ch. 1</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">4 / 6</text>
+  </svg>

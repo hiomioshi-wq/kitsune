@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Violet Arcade · 04 / Rain Glass · Page 2</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#403069"/>
+    <circle cx="437" cy="421" r="1.4" fill="#e0b3ff" opacity="0.28"/><circle cx="510" cy="34" r="2.4" fill="#e0b3ff" opacity="0.44"/><circle cx="583" cy="87" r="3.4" fill="#e0b3ff" opacity="0.60"/><circle cx="656" cy="140" r="1.4" fill="#e0b3ff" opacity="0.76"/><circle cx="729" cy="193" r="2.4" fill="#e0b3ff" opacity="0.28"/><circle cx="802" cy="246" r="3.4" fill="#e0b3ff" opacity="0.44"/><circle cx="875" cy="299" r="1.4" fill="#e0b3ff" opacity="0.60"/><circle cx="88" cy="352" r="2.4" fill="#e0b3ff" opacity="0.76"/><circle cx="161" cy="405" r="3.4" fill="#e0b3ff" opacity="0.28"/><circle cx="234" cy="458" r="1.4" fill="#e0b3ff" opacity="0.44"/><circle cx="307" cy="71" r="2.4" fill="#e0b3ff" opacity="0.60"/><circle cx="380" cy="124" r="3.4" fill="#e0b3ff" opacity="0.76"/><circle cx="453" cy="177" r="1.4" fill="#e0b3ff" opacity="0.28"/><circle cx="526" cy="230" r="2.4" fill="#e0b3ff" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="300.2" r="60" fill="#7ae6cc" stroke="#191a28" stroke-width="5"/>
+        <path d="M430.32 266.2L448.32 212.2L472.32 248.2M522.3199999999999 266.2L504.32 212.2L480.32 248.2" fill="#7ae6cc" stroke="#191a28" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="458.32" cy="292.2" r="6" fill="#191a28"/><circle cx="494.32" cy="292.2" r="6" fill="#191a28"/>
+        <path d="M464.32 316.2Q476.32 328.2 488.32 316.2" stroke="#191a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Behind the counter, two cups waited ready</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">beside a neatly folded linen towel.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#211936"/>
+    <circle cx="484" cy="324" r="1.4" fill="#e0b3ff" opacity="0.28"/><circle cx="557" cy="377" r="2.4" fill="#e0b3ff" opacity="0.44"/><circle cx="630" cy="430" r="3.4" fill="#e0b3ff" opacity="0.60"/><circle cx="703" cy="483" r="1.4" fill="#e0b3ff" opacity="0.76"/><circle cx="776" cy="536" r="2.4" fill="#e0b3ff" opacity="0.28"/><circle cx="849" cy="589" r="3.4" fill="#e0b3ff" opacity="0.44"/><circle cx="62" cy="74" r="1.4" fill="#e0b3ff" opacity="0.60"/><circle cx="135" cy="127" r="2.4" fill="#e0b3ff" opacity="0.76"/><circle cx="208" cy="180" r="3.4" fill="#e0b3ff" opacity="0.28"/><circle cx="281" cy="233" r="1.4" fill="#e0b3ff" opacity="0.44"/><circle cx="354" cy="286" r="2.4" fill="#e0b3ff" opacity="0.60"/><circle cx="427" cy="339" r="3.4" fill="#e0b3ff" opacity="0.76"/><circle cx="500" cy="392" r="1.4" fill="#e0b3ff" opacity="0.28"/><circle cx="573" cy="445" r="2.4" fill="#e0b3ff" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <polygon points="476.32,285.48 502.32,353.48 574.3199999999999,357.48 518.3199999999999,401.48 536.3199999999999,471.48 476.32,431.48 416.32,471.48 434.32,401.48 378.32,357.48 450.32,353.48" fill="#e0b3ff" stroke="#191a28" stroke-width="5"/>
+        <circle cx="476.32" cy="383.48" r="20" fill="#7ae6cc" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">High above the rooftops, clouds drifted apart</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">to show a bright ribbon of silver stars.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">2</text>
+      </svg>

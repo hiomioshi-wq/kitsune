@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+        <title>Indigo Bindery · 03 / Blue Edge · Page 4</title>
+        <rect width="1000" height="1500" fill="#fff7ea"/>
+        <svg x="42" y="38" width="916" height="620" viewBox="0 0 916 620">
+    <rect width="916" height="620" fill="#1b1d36"/>
+    <circle cx="602" cy="458" r="1.4" fill="#d1b3ff" opacity="0.28"/><circle cx="685" cy="77" r="2.4" fill="#d1b3ff" opacity="0.44"/><circle cx="768" cy="136" r="3.4" fill="#d1b3ff" opacity="0.60"/><circle cx="851" cy="195" r="1.4" fill="#d1b3ff" opacity="0.76"/><circle cx="74" cy="254" r="2.4" fill="#d1b3ff" opacity="0.28"/><circle cx="157" cy="313" r="3.4" fill="#d1b3ff" opacity="0.44"/><circle cx="240" cy="372" r="1.4" fill="#d1b3ff" opacity="0.60"/><circle cx="323" cy="431" r="2.4" fill="#d1b3ff" opacity="0.76"/><circle cx="406" cy="50" r="3.4" fill="#d1b3ff" opacity="0.28"/><circle cx="489" cy="109" r="1.4" fill="#d1b3ff" opacity="0.44"/><circle cx="572" cy="168" r="2.4" fill="#d1b3ff" opacity="0.60"/><circle cx="655" cy="227" r="3.4" fill="#d1b3ff" opacity="0.76"/><circle cx="738" cy="286" r="1.4" fill="#d1b3ff" opacity="0.28"/><circle cx="821" cy="345" r="2.4" fill="#d1b3ff" opacity="0.44"/>
+    <path d="M0 446.4Q260 334.8 520 465T916 384.4V620H0Z" fill="#121424" opacity="0.58"/>
+    <polygon points="476.32,220.2 502.32,288.2 574.3199999999999,292.2 518.3199999999999,336.2 536.3199999999999,406.2 476.32,366.2 416.32,406.2 434.32,336.2 378.32,292.2 450.32,288.2" fill="#d1b3ff" stroke="#191a28" stroke-width="5"/>
+        <circle cx="476.32" cy="318.2" r="20" fill="#6ec4b0" stroke="#191a28" stroke-width="4"/>
+    <rect x="24" y="504" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="544" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Old maps told only half the story.</text>
+    <text x="48" y="582" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">The real shortcut curved behind the pines.</text>
+    <rect x="3" y="3" width="910" height="614" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <svg x="42" y="678" width="916" height="748" viewBox="0 0 916 748">
+    <rect width="916" height="748" fill="#323663"/>
+    <circle cx="643" cy="489" r="1.4" fill="#d1b3ff" opacity="0.28"/><circle cx="726" cy="548" r="2.4" fill="#d1b3ff" opacity="0.44"/><circle cx="809" cy="39" r="3.4" fill="#d1b3ff" opacity="0.60"/><circle cx="32" cy="98" r="1.4" fill="#d1b3ff" opacity="0.76"/><circle cx="115" cy="157" r="2.4" fill="#d1b3ff" opacity="0.28"/><circle cx="198" cy="216" r="3.4" fill="#d1b3ff" opacity="0.44"/><circle cx="281" cy="275" r="1.4" fill="#d1b3ff" opacity="0.60"/><circle cx="364" cy="334" r="2.4" fill="#d1b3ff" opacity="0.76"/><circle cx="447" cy="393" r="3.4" fill="#d1b3ff" opacity="0.28"/><circle cx="530" cy="452" r="1.4" fill="#d1b3ff" opacity="0.44"/><circle cx="613" cy="511" r="2.4" fill="#d1b3ff" opacity="0.60"/><circle cx="696" cy="570" r="3.4" fill="#d1b3ff" opacity="0.76"/><circle cx="779" cy="61" r="1.4" fill="#d1b3ff" opacity="0.28"/><circle cx="862" cy="120" r="2.4" fill="#d1b3ff" opacity="0.44"/>
+    <path d="M0 538.56Q260 403.92 520 561T916 463.76V748H0Z" fill="#121424" opacity="0.58"/>
+    <circle cx="476.32" cy="351.48" r="88" fill="#d1b3ff" opacity="0.18"/>
+        <rect x="438.32" y="305.48" width="76" height="98" rx="22" fill="#d1b3ff" stroke="#191a28" stroke-width="5"/>
+        <path d="M452.32 305.48v-20h48v20M476.32 403.48v42" stroke="#191a28" stroke-width="5" fill="none"/>
+    <rect x="24" y="632" width="868" height="92" rx="12" fill="#fff7ea" stroke="#191a28" stroke-width="4"/>
+    <text x="48" y="672" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">Warm steam curled up from the teacup</text>
+    <text x="48" y="710" fill="#191a28" font-size="30" font-family="Trebuchet MS, sans-serif" font-weight="bold">while distant bells counted the hour.</text>
+    <rect x="3" y="3" width="910" height="742" rx="4" fill="none" stroke="#191a28" stroke-width="6"/>
+  </svg>
+        <text x="500" y="1474" text-anchor="middle" fill="#191a28" font-size="26" font-family="Trebuchet MS, sans-serif" font-weight="bold">4</text>
+      </svg>

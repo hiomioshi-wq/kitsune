@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08141a"/>
+      <stop offset="52%" stop-color="#112b36"/>
+      <stop offset="100%" stop-color="#040a0d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.56" r="0.46">
+      <stop offset="0%" stop-color="#5ad8ff" stop-opacity="0.42"/>
+      <stop offset="62%" stop-color="#5ad8ff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#5ad8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8f0c6"/>
+      <stop offset="100%" stop-color="#5ad8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="520" fill="url(#bg)"/>
+  <rect x="14" y="14" width="332" height="492" fill="none" stroke="url(#trim)" stroke-width="1.2" opacity="0.48"/>
+  <rect x="20" y="20" width="320" height="480" fill="none" stroke="#5ad8ff" stroke-width="0.6" opacity="0.24"/>
+  <circle cx="180" cy="300" r="148" fill="url(#glow)"/>
+  <rect x="86" y="262" width="188" height="96" rx="10" fill="#0d222b" stroke="#5ad8ff" stroke-width="2.4"/>
+    <rect x="96" y="272" width="168" height="76" rx="6" fill="none" stroke="#a8f0c6" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="180" y="320" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="30" font-weight="900" letter-spacing="3" fill="#a8f0c6">SIREN-22</text>
+  <text x="180" y="54" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="5.5" fill="#5ad8ff">CALYPSO · ENCORE 10</text>
+  <line x1="112" y1="66" x2="248" y2="66" stroke="url(#trim)" stroke-width="0.9" opacity="0.6"/>
+  <text x="180" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#f7efe3"><tspan x="180" dy="0">Cosmic DMV</tspan></text>
+  <line x1="90" y1="450" x2="270" y2="450" stroke="url(#trim)" stroke-width="0.8" opacity="0.5"/>
+  <text x="180" y="474" text-anchor="middle" font-family="Trebuchet MS, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5" fill="#a8f0c6">TICKET A-000</text>
+</svg>

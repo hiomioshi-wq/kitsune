@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Wind Kite Runners · Ch. 1: First Gust (Cover)</title>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203854"/><stop offset="1" stop-color="#5080a6"/></linearGradient></defs>
+    <rect width="1000" height="1500" fill="url(#bg)"/>
+    <ellipse cx="177.4" cy="1121.9" rx="9" ry="4.5" fill="#fffaf2" opacity="0.60" transform="rotate(83 177.4 1121.9)"/><ellipse cx="601.9" cy="498.3" rx="9" ry="4.5" fill="#fffaf2" opacity="0.63" transform="rotate(295 601.9 498.3)"/><ellipse cx="342.8" cy="668.8" rx="9" ry="4.5" fill="#fffaf2" opacity="0.69" transform="rotate(20 342.8 668.8)"/><ellipse cx="378.5" cy="120.4" rx="9" ry="4.5" fill="#fffaf2" opacity="0.66" transform="rotate(243 378.5 120.4)"/><ellipse cx="667.0" cy="312.8" rx="9" ry="4.5" fill="#fffaf2" opacity="0.79" transform="rotate(148 667.0 312.8)"/><ellipse cx="823.2" cy="1218.6" rx="9" ry="4.5" fill="#fffaf2" opacity="0.53" transform="rotate(60 823.2 1218.6)"/><ellipse cx="35.9" cy="779.0" rx="9" ry="4.5" fill="#fffaf2" opacity="0.59" transform="rotate(238 35.9 779.0)"/><ellipse cx="427.1" cy="736.8" rx="9" ry="4.5" fill="#fffaf2" opacity="0.79" transform="rotate(292 427.1 736.8)"/><ellipse cx="306.4" cy="680.3" rx="9" ry="4.5" fill="#fffaf2" opacity="0.43" transform="rotate(167 306.4 680.3)"/><ellipse cx="24.6" cy="12.1" rx="9" ry="4.5" fill="#fffaf2" opacity="0.41" transform="rotate(106 24.6 12.1)"/><ellipse cx="378.5" cy="926.2" rx="9" ry="4.5" fill="#fffaf2" opacity="0.74" transform="rotate(348 378.5 926.2)"/><ellipse cx="771.4" cy="1355.8" rx="9" ry="4.5" fill="#fffaf2" opacity="0.66" transform="rotate(302 771.4 1355.8)"/><ellipse cx="580.4" cy="226.6" rx="9" ry="4.5" fill="#fffaf2" opacity="0.42" transform="rotate(306 580.4 226.6)"/><ellipse cx="436.1" cy="228.2" rx="9" ry="4.5" fill="#fffaf2" opacity="0.84" transform="rotate(137 436.1 228.2)"/><ellipse cx="365.5" cy="1187.6" rx="9" ry="4.5" fill="#fffaf2" opacity="0.82" transform="rotate(58 365.5 1187.6)"/><ellipse cx="3.2" cy="7.3" rx="9" ry="4.5" fill="#fffaf2" opacity="0.44" transform="rotate(208 3.2 7.3)"/>
+    <path d="M 280 1275 Q 380 930 500 720" fill="none" stroke="#fffaf2" stroke-width="4" opacity=".8"/>
+        <g transform="translate(500 660) rotate(-18)">
+          <polygon points="0,-120 88,-10 0,130 -88,-10" fill="#ffd478" stroke="#122236" stroke-width="5"/>
+          <polygon points="0,-120 88,-10 0,-10" fill="#e06d6d"/>
+          <line x1="0" y1="-120" x2="0" y2="130" stroke="#122236" stroke-width="4"/>
+          <line x1="-88" y1="-10" x2="88" y2="-10" stroke="#122236" stroke-width="4"/>
+        </g>
+    <rect x="48" y="48" width="904" height="1404" rx="18" fill="none" stroke="#fffaf2" stroke-width="3" opacity=".35"/>
+    <rect x="72" y="78" width="856" height="244" rx="16" fill="#122236" opacity=".9"/>
+    <text x="500" y="138" text-anchor="middle" fill="#ffd478" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="5">KITSUNE ORIGINALS · MANGA</text>
+    <text x="500" y="220" text-anchor="middle" fill="#fffaf2" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="64" font-weight="900">Wind Kite Runners</text>
+    <text x="500" y="300" text-anchor="middle" fill="#ffd478" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700">Ch. 1: First Gust</text>
+    <rect x="280" y="1340" width="440" height="60" rx="30" fill="#fffaf2" stroke="#122236" stroke-width="4"/>
+    <text x="500" y="1379" text-anchor="middle" fill="#122236" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="2">VOLUME 1 · CC BY 4.0</text>
+  </svg>

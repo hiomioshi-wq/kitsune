@@ -31,7 +31,9 @@ const PACK = {
   space: { base: 330, gap: .09, hit: (c, o, t, f, g) => { tone(c, o, f, t, .16, "sawtooth", .04 * g, 1.6); tone(c, o, f * 1.5, t, .16, "sine", .08 * g, 1.3); } },
 };
 export function playSound(kind, pack = cfg.pack, vol = cfg.vol, pitch = cfg.pitch) {
-  const p = PACK[pack], notes = PATTERN[kind]; if (!p || !notes || document.hidden) return; const c = audio(); if (!c) return;
+  const p = PACK[pack], notes = PATTERN[kind]; if (!p || !notes || document.hidden) return;
+  try { document.dispatchEvent(new CustomEvent("kitsune:sfx", { detail: { kind } })); } catch {}
+  const c = audio(); if (!c) return;
   const out = c.createGain(); out.gain.value = Math.max(0, Math.min(1, vol / 100)); out.connect(c.destination); const t0 = c.currentTime + .003, g = QUIET[kind] ?? 1;
   notes.forEach((r, k) => p.hit(c, out, t0 + k * p.gap, p.base * r * (pitch / 100), g)); setTimeout(() => out.disconnect(), 2400);
 }

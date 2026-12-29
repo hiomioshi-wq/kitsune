@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#f7f3ea"/>
+  <svg x="42" y="38" width="916" height="650" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#1c1630"/><circle cx="458" cy="240" r="145" fill="#ffd56b" opacity=".85"/><rect x="0" y="420" width="916" height="180" fill="#181c30"/><rect x="278" y="180" width="360" height="28" rx="6" fill="#ff7b54"/><rect x="308" y="232" width="300" height="18" rx="4" fill="#ff7b54"/><rect x="328" y="208" width="26" height="230" fill="#ff7b54"/><rect x="562" y="208" width="26" height="230" fill="#ff7b54"/>
+    <rect x="24" y="24" width="868" height="92" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="66" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Two shadows cross under the same awning.</text>
+    <text x="48" y="100" fill="#4d4d68" font-size="22" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Glass Torii Mail · Ch. 1</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="708" width="916" height="718" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#1c1630"/><circle cx="458" cy="240" r="145" fill="#ff7b54" opacity=".85"/><rect x="0" y="420" width="916" height="180" fill="#181c30"/><rect x="278" y="180" width="360" height="28" rx="6" fill="#ffd56b"/><rect x="308" y="232" width="300" height="18" rx="4" fill="#ffd56b"/><rect x="328" y="208" width="26" height="230" fill="#ffd56b"/><rect x="562" y="208" width="26" height="230" fill="#ffd56b"/>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Every detail feels closer than it did yesterday.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 4 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">3</text>
+</svg>

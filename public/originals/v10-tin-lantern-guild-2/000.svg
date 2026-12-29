@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#1e1f2d"/>
+  <svg x="42" y="190" width="916" height="600" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#1e1f2d"/><circle cx="458" cy="220" r="92" fill="#56cfe1"/><rect x="0" y="385" width="916" height="215" fill="#172034"/><path d="M0 365 Q230 230 458 365 T916 365" fill="none" stroke="#c99700" stroke-width="16"/><rect x="0" y="360" width="916" height="18" fill="#c99700"/>
+    <rect x="4" y="4" width="908" height="592" fill="none" stroke="#fff4da" stroke-width="8"/>
+  </svg>
+  <text x="500" y="128" fill="#56cfe1" font-size="30" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">KITSUNE ORIGINAL · STEAMPUNK</text>
+  <text x="500" y="915" fill="#fff4da" font-size="62" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">Tin Lantern Guild</text>
+  <text x="500" y="985" fill="#c99700" font-size="36" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">Chapter 2: The Detour</text>
+  <line x1="220" y1="1038" x2="780" y2="1038" stroke="#56cfe1" stroke-width="4" opacity=".6"/>
+  <text x="500" y="1110" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">Tinkerers repair floating harbor buoys using brass lense</text>
+  <text x="500" y="1152" fill="#dfe6f5" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">s and salvaged music boxes.</text>
+  <text x="500" y="1418" fill="#9aa5c4" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="middle">CC BY 4.0 · Kitsune Manga Pack 10</text>
+</svg>

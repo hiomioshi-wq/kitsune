@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <title>Vermilion Bridge Club · Ch. 1: First Light · Page 1</title>
+  <rect width="1000" height="1500" fill="#fff4da"/>
+  <svg x="42" y="38" width="916" height="640" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#232542"/><circle cx="458" cy="220" r="105" fill="#e85d4a" opacity=".85"/><rect x="0" y="420" width="916" height="180" fill="#1d2f45"/><path d="M0 360 Q458 200 916 360" fill="none" stroke="#f6c977" stroke-width="26"/><g stroke="#f6c977" stroke-width="10"><line x1="200" y1="310" x2="200" y2="600"/><line x1="458" y1="280" x2="458" y2="600"/><line x1="716" y1="310" x2="716" y2="600"/></g>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">A small sign changes the course of an ordinary morning.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Vermilion Bridge Club · Ch. 1: First Light</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <svg x="42" y="698" width="916" height="728" viewBox="0 0 916 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="916" height="600" fill="#232542"/><circle cx="458" cy="220" r="105" fill="#f6c977" opacity=".85"/><rect x="0" y="420" width="916" height="180" fill="#1d2f45"/><path d="M0 360 Q458 200 916 360" fill="none" stroke="#e85d4a" stroke-width="26"/><g stroke="#e85d4a" stroke-width="10"><line x1="200" y1="310" x2="200" y2="600"/><line x1="458" y1="280" x2="458" y2="600"/><line x1="716" y1="310" x2="716" y2="600"/></g>
+    <rect x="24" y="476" width="868" height="98" rx="10" fill="#fff4da" stroke="#20213a" stroke-width="4"/>
+    <text x="48" y="520" fill="#20213a" font-size="29" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="start">Chapter 1 of Vermilion Bridge Club.</text>
+    <text x="48" y="558" fill="#4d4d68" font-size="24" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="normal" text-anchor="start">Page 2 →</text>
+    <rect x="3" y="3" width="910" height="594" fill="none" stroke="#20213a" stroke-width="6"/>
+  </svg>
+  <text x="500" y="1476" fill="#20213a" font-size="26" font-family="'Trebuchet MS', 'Hiragino Sans', sans-serif" font-weight="bold" text-anchor="middle">1</text>
+</svg>

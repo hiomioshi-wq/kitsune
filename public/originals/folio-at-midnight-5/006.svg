@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+    <title>Folio at Midnight · Ch. 5 · Page 6</title>
+    <rect width="1000" height="1500" fill="#f7faf6"/>
+    <g transform="translate(44 44)">
+      <defs><clipPath id="cp5-3737671"><rect width="912" height="620" rx="6"/></clipPath>
+      <linearGradient id="cp5-3737671-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3737671)">
+        <rect width="912" height="620" fill="url(#cp5-3737671-g)"/>
+        <ellipse cx="710.9" cy="68.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.70" transform="rotate(26 710.9 68.9)"/><ellipse cx="901.3" cy="524.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.85" transform="rotate(345 901.3 524.6)"/><ellipse cx="282.0" cy="93.1" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.55" transform="rotate(358 282.0 93.1)"/><ellipse cx="486.4" cy="6.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.45" transform="rotate(5 486.4 6.5)"/><ellipse cx="698.1" cy="46.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.51" transform="rotate(337 698.1 46.7)"/><ellipse cx="278.3" cy="350.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.61" transform="rotate(251 278.3 350.0)"/><ellipse cx="64.1" cy="466.4" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.52" transform="rotate(41 64.1 466.4)"/><ellipse cx="586.7" cy="22.8" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.48" transform="rotate(321 586.7 22.8)"/><ellipse cx="244.5" cy="534.5" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.84" transform="rotate(68 244.5 534.5)"/><ellipse cx="341.3" cy="4.8" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.44" transform="rotate(179 341.3 4.8)"/><ellipse cx="417.9" cy="8.3" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.72" transform="rotate(262 417.9 8.3)"/><ellipse cx="364.4" cy="466.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.47" transform="rotate(279 364.4 466.0)"/><ellipse cx="491.1" cy="258.0" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.52" transform="rotate(342 491.1 258.0)"/><ellipse cx="87.7" cy="273.7" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.50" transform="rotate(8 87.7 273.7)"/><ellipse cx="695.0" cy="72.9" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.83" transform="rotate(291 695.0 72.9)"/><ellipse cx="482.9" cy="568.6" rx="9" ry="4.5" fill="#b8f2b2" opacity="0.75" transform="rotate(193 482.9 568.6)"/>
+        <g transform="translate(456 347.20000000000005)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0e211e" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="455" width="864" height="100" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="497" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">Sunlight warmed the rooftops below as the chapter</text><text x="46" y="529" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">closed.</text>
+  </g>
+      </g>
+      <rect width="912" height="620" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <g transform="translate(44 688)">
+      <defs><clipPath id="cp5-3737672"><rect width="912" height="736" rx="6"/></clipPath>
+      <linearGradient id="cp5-3737672-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17332e"/><stop offset="1" stop-color="#346b5f"/></linearGradient></defs>
+      <g clip-path="url(#cp5-3737672)">
+        <rect width="912" height="736" fill="url(#cp5-3737672-g)"/>
+        <circle cx="711.3" cy="96.6" r="2.3" fill="#b8f2b2" opacity="0.64"/><circle cx="597.1" cy="284.1" r="1.5" fill="#b8f2b2" opacity="0.75"/><circle cx="745.9" cy="99.3" r="1.6" fill="#b8f2b2" opacity="0.26"/><circle cx="465.3" cy="460.4" r="1.1" fill="#b8f2b2" opacity="0.57"/><circle cx="837.8" cy="43.3" r="1.1" fill="#b8f2b2" opacity="0.33"/><circle cx="908.6" cy="60.9" r="1.4" fill="#b8f2b2" opacity="0.54"/><circle cx="171.1" cy="92.8" r="2.2" fill="#b8f2b2" opacity="0.26"/><circle cx="413.3" cy="312.9" r="1.7" fill="#b8f2b2" opacity="0.44"/><circle cx="211.1" cy="224.1" r="1.9" fill="#b8f2b2" opacity="0.74"/><circle cx="210.5" cy="397.0" r="1.5" fill="#b8f2b2" opacity="0.38"/><circle cx="174.0" cy="432.0" r="1.2" fill="#b8f2b2" opacity="0.39"/><circle cx="3.2" cy="359.1" r="1.0" fill="#b8f2b2" opacity="0.74"/><circle cx="762.8" cy="368.5" r="0.9" fill="#b8f2b2" opacity="0.32"/><circle cx="133.7" cy="106.7" r="2.4" fill="#b8f2b2" opacity="0.60"/><circle cx="663.2" cy="326.3" r="0.9" fill="#b8f2b2" opacity="0.58"/><circle cx="160.9" cy="227.7" r="1.8" fill="#b8f2b2" opacity="0.77"/><circle cx="392.9" cy="219.7" r="0.8" fill="#b8f2b2" opacity="0.66"/><circle cx="229.6" cy="328.1" r="1.9" fill="#b8f2b2" opacity="0.33"/><circle cx="736.1" cy="388.9" r="2.3" fill="#b8f2b2" opacity="0.71"/><circle cx="673.5" cy="151.1" r="2.1" fill="#b8f2b2" opacity="0.58"/><circle cx="322.5" cy="401.5" r="0.8" fill="#b8f2b2" opacity="0.69"/><circle cx="762.9" cy="126.8" r="2.6" fill="#b8f2b2" opacity="0.32"/><circle cx="559.8" cy="155.4" r="0.9" fill="#b8f2b2" opacity="0.29"/><circle cx="245.7" cy="398.1" r="1.2" fill="#b8f2b2" opacity="0.62"/><circle cx="590.8" cy="414.9" r="2.2" fill="#b8f2b2" opacity="0.66"/><circle cx="32.9" cy="234.3" r="2.1" fill="#b8f2b2" opacity="0.47"/><circle cx="515.9" cy="385.6" r="2.1" fill="#b8f2b2" opacity="0.77"/><circle cx="205.3" cy="226.6" r="2.5" fill="#b8f2b2" opacity="0.26"/><circle cx="112.1" cy="462.5" r="1.1" fill="#b8f2b2" opacity="0.65"/><circle cx="813.9" cy="87.3" r="1.0" fill="#b8f2b2" opacity="0.48"/><circle cx="345.6" cy="104.1" r="1.5" fill="#b8f2b2" opacity="0.79"/><circle cx="911.9" cy="186.7" r="2.3" fill="#b8f2b2" opacity="0.67"/><circle cx="380.9" cy="401.3" r="2.5" fill="#b8f2b2" opacity="0.77"/><circle cx="381.0" cy="130.4" r="1.8" fill="#b8f2b2" opacity="0.60"/><circle cx="119.0" cy="337.0" r="0.9" fill="#b8f2b2" opacity="0.72"/><circle cx="901.9" cy="116.6" r="1.4" fill="#b8f2b2" opacity="0.65"/><circle cx="56.8" cy="131.9" r="1.9" fill="#b8f2b2" opacity="0.78"/><circle cx="598.4" cy="290.8" r="1.3" fill="#b8f2b2" opacity="0.68"/>
+        <g transform="translate(456 412.16)">
+        <path d="M -180 -60 Q -90 -100 0 -56 Q 90 -100 180 -60 L 180 96 Q 90 56 0 100 Q -90 56 -180 96 Z" fill="#f7faf6" stroke="#0e211e" stroke-width="6"/>
+        <line x1="0" y1="-56" x2="0" y2="100" stroke="#0e211e" stroke-width="5"/>
+        <line x1="-140" y1="-20" x2="-34" y2="-16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="-140" y1="12" x2="-34" y2="16" stroke="#e09f5e" stroke-width="6" opacity=".6"/>
+        <line x1="34" y1="-16" x2="140" y2="-20" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+        <line x1="34" y1="16" x2="140" y2="12" stroke="#b8f2b2" stroke-width="6" opacity=".7"/>
+      </g>
+        <g>
+    <rect x="24" y="22" width="864" height="100" rx="12" fill="#f7faf6" stroke="#0e211e" stroke-width="4"/>
+    
+    <text x="46" y="64" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">End of Ch. 5: Dawn Home · Kitsune Originals (CC BY</text><text x="46" y="96" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="600">4.0).</text>
+  </g>
+      </g>
+      <rect width="912" height="736" rx="6" fill="none" stroke="#0e211e" stroke-width="6"/>
+    </g>
+    <text x="64" y="1464" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" opacity=".6">Folio at Midnight · Ch. 5</text>
+    <text x="936" y="1464" text-anchor="end" fill="#0e211e" font-family="'Trebuchet MS','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="800" opacity=".75">6 / 6</text>
+  </svg>
