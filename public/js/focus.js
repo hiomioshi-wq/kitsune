@@ -86,9 +86,10 @@ function draw() {
   pill.style.setProperty("--p", `${totalSec ? 100 - (leftSec / totalSec) * 100 : 0}%`);
 }
 
+let endAt = 0;
 function tick() {
   if (!running || paused) return;
-  leftSec = Math.max(0, leftSec - 1);
+  leftSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
   draw();
   emit();
   if (leftSec <= 0) {
@@ -111,6 +112,7 @@ export function startFocus(minutes = 25, onTick) {
   clearInterval(iv);
   totalSec = Math.max(1, Math.round(minutes * 60));
   leftSec = totalSec;
+  endAt = Date.now() + leftSec * 1000;
   running = true;
   paused = false;
   ensurePill();
@@ -124,6 +126,8 @@ export function toggleFocusPause(onTick) {
   if (onTick) listeners.add(onTick);
   if (!running) return startFocus(Math.max(1, Math.round((totalSec || 25 * 60) / 60)));
   paused = !paused;
+  if (paused) leftSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+  else endAt = Date.now() + leftSec * 1000;
   draw();
   emit();
   toast(paused ? "Focus timer paused." : "Focus timer resumed.");

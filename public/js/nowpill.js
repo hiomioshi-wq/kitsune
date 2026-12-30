@@ -31,15 +31,7 @@ async function onClick(e) {
 }
 
 export async function updateNowPill() {
-  if (!pill) {
-    pill = document.createElement("div");
-    pill.className = "now-pill";
-    pill.hidden = true;
-    pill.setAttribute("role", "region");
-    pill.setAttribute("aria-label", "Now reading");
-    pill.addEventListener("click", onClick);
-    document.body.append(pill);
-  }
+  if (document.documentElement.dataset.lite === "1") return hide();
   const page = (location.hash.slice(1) || "home").split("/")[0];
   const readerOpen = ["book", "reader"].some((id) => { const el = document.getElementById(id); return el && !el.hidden; });
   const playerOn = !!document.querySelector(".player:not([hidden])");
@@ -52,6 +44,15 @@ export async function updateNowPill() {
   let dismissed = "";
   try { dismissed = sessionStorage.getItem(HIDDEN) || ""; } catch {}
   if (!item || dismissed === item.id) return hide();
+  if (!pill) {
+    pill = document.createElement("div");
+    pill.className = "now-pill";
+    pill.hidden = true;
+    pill.setAttribute("role", "region");
+    pill.setAttribute("aria-label", "Now reading");
+    pill.addEventListener("click", onClick);
+    document.body.append(pill);
+  }
   if (shownId === item.id && !pill.hidden) return;
 
   const pct = progressPct(prog[item.id]);
