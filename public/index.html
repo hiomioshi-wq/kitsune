@@ -85,6 +85,8 @@
           root.dataset.liteTheme = lt;
           if (lt === "paper") root.dataset.theme = "light";
           else if (lt === "dark" || lt === "oled") root.dataset.theme = "dark";
+          var tc = lt === "oled" ? "#000000" : lt === "dark" ? "#0f1117" : lt === "paper" ? "#f5f0e6" : "";
+          if (tc) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = tc; });
         }
         var lf = localStorage.getItem("kitsune.lite.font");
         if (lf && lf !== "sans") root.dataset.liteFont = lf;
