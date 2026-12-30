@@ -27,6 +27,10 @@
 - [Kitsune Economy](/economy/) — Koban exchange.
 - [Observatory](/observatory/) — Interactive observatory.
 - [Madison: Dead Air](/madison-vn/) — Visual novel.
+- [Hanabi](/hanabi/) — Fireworks festival sandbox.
+- [Koto](/koto/) — Traditional koto instrument studio.
+- [Origami](/origami/) — Interactive origami studio.
+- [Teahouse](/teahouse/) — Cozy shrine teahouse.
 
 ## Policies & Metadata
 - [Terms of Service](/terms.html)

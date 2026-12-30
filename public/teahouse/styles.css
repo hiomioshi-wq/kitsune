@@ -189,3 +189,16 @@ html, body {
   .th-main { grid-template-columns: 1fr; }
   .chip-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Shared accessibility & visual polish */
+::selection { background: color-mix(in srgb, var(--accent, #f2a03f) 28%, transparent); }
+:is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent, #f2a03f); outline-offset: 2px; }
+:is(h1, h2) { text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
