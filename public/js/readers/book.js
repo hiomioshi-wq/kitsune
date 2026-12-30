@@ -1375,7 +1375,7 @@ function wire() {
         });
         m.root.addEventListener("click", (e) => {
           const b = e.target.closest("[data-cc]"); if (!b) return;
-          navigator.clipboard?.writeText(b.dataset.cc).then(() => toast("Citation copied."));
+          navigator.clipboard?.writeText(b.dataset.cc).then(() => toast("Citation copied."), () => toast("Couldn't copy."));
         });
       } },
       { label: currentSoundscape() ? "Soundscape (on)" : "Soundscape", icon: "headphones", run: () => { if (B.panel !== "style") openPanel("style"); setTimeout(() => $("#b-amb-row")?.scrollIntoView({ block: "center", behavior: "smooth" }), 80); } },
@@ -1392,8 +1392,14 @@ function wire() {
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (B.cum[mid] <= target) lo = mid; else hi = mid - 1; }
     goTo(lo, false);
   };
-  $(".b-body").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") placeRuler(e.clientY); });
-  $(".b-body").addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") placeRuler(e.clientY); });
+  let rulerRaf = 0, rulerLastY = 0;
+  $(".b-body").addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    rulerLastY = e.clientY;
+    if (rulerRaf) return;
+    rulerRaf = requestAnimationFrame(() => { rulerRaf = 0; placeRuler(rulerLastY); });
+  }, { passive: true });
+  $(".b-body").addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") placeRuler(e.clientY); }, { passive: true });
   if (settings.book.ruler) setTimeout(() => toggleRuler(true), 50);
   if (localStorage.getItem("kitsune.bookCustomCss") || localStorage.getItem("kitsune.bookTypo")) import("./bookplus.js").then((p) => p.applyCustomCss());
   if (localStorage.getItem("kitsune.bookTwoCol")) {
@@ -1413,7 +1419,7 @@ function wire() {
     el().classList.toggle("immersive", d > 0 && y > 140 && $("#b-side").hidden);
     lastY = y;
   }, { passive: true });
-  el().addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.clientY < 76) el().classList.remove("immersive"); });
+  el().addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.clientY < 76) el().classList.remove("immersive"); }, { passive: true });
   sc.addEventListener("wheel", (e) => {
     if (e.ctrlKey || e.metaKey) { // a trackpad pinch arrives as ctrl + wheel
       e.preventDefault(); B.pinch = (B.pinch || 0) + e.deltaY;

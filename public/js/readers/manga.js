@@ -752,7 +752,7 @@ function wire() {
     toast("Image filters, crop & colour reset.");
   };
   $("#r-anim").onclick = (e) => { const b = e.target.closest("[data-a]"); if (!b) return; settings.manga.anim = b.dataset.a; saveSettings(); $$("#r-anim button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); };
-  $("#r-stage").addEventListener("pointermove", moveLoupe);
+  $("#r-stage").addEventListener("pointermove", moveLoupe, { passive: true });
   $("#r-stage").addEventListener("pointerleave", () => { if (R.mag) $("#r-loupe").hidden = true; });
   $("#r-cover").onclick = useAsCover;
   $("#r-save").onclick = () => savePage(false);
