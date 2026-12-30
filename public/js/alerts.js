@@ -58,7 +58,7 @@ function pushNotification(entry, priv) {
   }
   if (priv.notifyOs && "Notification" in window && Notification.permission === "granted" && document.hidden) {
     try {
-      const n = new Notification(entry.ruleName, { body: `${entry.title} — ${entry.evidence}`, icon: "/icon.svg", tag: entry.ruleId || "kitsune-alert" });
+      const n = new Notification(entry.ruleName, { body: `${entry.title} — ${entry.evidence}`, icon: "/icon-192.png", tag: entry.ruleId || "kitsune-alert" });
       n.onclick = () => { try { window.focus(); } catch {} location.hash = "feeds/alerts"; n.close(); };
     } catch {}
   }

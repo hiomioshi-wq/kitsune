@@ -100,7 +100,7 @@ async function notify(d, text, cfgOverride = null) {
     onAction: d.url ? () => (location.hash = "web/" + encodeURIComponent(d.url)) : undefined,
   });
   if (cfg.desktop !== false && "Notification" in window && Notification.permission === "granted" && document.hidden) {
-    try { new Notification(d.name, { body: text, icon: "/icon.svg" }); } catch {}
+    try { new Notification(d.name, { body: text, icon: "/icon-192.png" }); } catch {}
   }
 }
 

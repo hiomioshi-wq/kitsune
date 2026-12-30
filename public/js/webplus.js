@@ -146,7 +146,7 @@ function items(c) {
       const end = Date.now() + +b.dataset.min * 60000, el = document.createElement("div");
       el.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;background:var(--surface,#222);color:var(--text,#fff);border:1px solid var(--border,#555);border-radius:999px;padding:6px 14px;font:600 14px ui-monospace,monospace;box-shadow:0 4px 14px #0005;cursor:pointer";
       el.title = "Click to stop"; document.body.append(el);
-      const tick = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; if (!s) { clearInterval(window.__kbTimer?.id); el.remove(); window.__kbTimer = null; toast("Time’s up. Take a break.", { ms: 8000 }); try { new Notification("Kitsune", { body: "Time’s up. Take a break." }); } catch {} } };
+      const tick = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; if (!s) { clearInterval(window.__kbTimer?.id); el.remove(); window.__kbTimer = null; toast("Time’s up. Take a break.", { ms: 8000 }); try { new Notification("Kitsune", { body: "Time’s up. Take a break.", icon: "/icon-192.png" }); } catch {} } };
       window.__kbTimer = { id: setInterval(tick, 1000), el }; el.onclick = timer; tick(); try { Notification?.requestPermission?.(); } catch {}
       toast(`Timer set for ${b.dataset.min} minutes.`);
     });
@@ -499,7 +499,7 @@ function items(c) {
       "Number lines": (s) => s.split("\n").map((l, i) => `${i + 1}. ${l}`).join("\n"), "Trim & squash spaces": (s) => s.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).join("\n"), "Remove blank lines": (s) => s.split("\n").filter((l) => l.trim()).join("\n"),
       "Join to one line": (s) => s.replace(/\s*\n\s*/g, " ").trim(), "Quote as Markdown": (s) => s.split("\n").map((l) => "> " + l).join("\n"), "Slug": (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
       "JSON prettify": (s) => { try { return JSON.stringify(JSON.parse(s), null, 2); } catch { toast("That isn’t valid JSON."); return s; } }, "JSON minify": (s) => { try { return JSON.stringify(JSON.parse(s)); } catch { toast("That isn’t valid JSON."); return s; } },
-      "Base64 encode": (s) => btoa(unescape(encodeURIComponent(s))), "Base64 decode": (s) => { try { return decodeURIComponent(escape(atob(s.trim()))); } catch { toast("Not valid Base64."); return s; } },
+      "Base64 encode": (s) => { const bytes = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }, "Base64 decode": (s) => { try { const bin = atob(s.trim()); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { toast("Not valid Base64."); return s; } },
       "URL encode": (s) => encodeURIComponent(s), "URL decode": (s) => { try { return decodeURIComponent(s); } catch { return s; } },
       "Reverse text": (s) => [...s].reverse().join(""), "Rot13": (s) => s.replace(/[a-z]/gi, (ch) => String.fromCharCode((ch <= "Z" ? 90 : 122) >= (ch = ch.charCodeAt(0) + 13) ? ch : ch - 26)),
     };
@@ -1052,7 +1052,7 @@ function items(c) {
     const seen = new Map(); r.querySelectorAll("a[href]").forEach((a) => { let u; try { u = new URL(a.getAttribute("href"), base).href; } catch { return; } if (!/^https?:/.test(u) || !re.test(new URL(u).pathname + "?") || seen.has(u)) return; const tail = u.split("/").pop().split("?")[0]; seen.set(u, (a.textContent || "").replace(/\s+/g, " ").trim() || (() => { try { return decodeURIComponent(tail); } catch { return tail; } })()); });
     if (!seen.size) return toast("No linked files (PDF, ebooks, audio, documents) on this page.");
     const rows = [...seen]; const m = modal({ title: `Files linked here (${rows.length})`, wide: true, body: `<p class="muted">Ebooks and comics open as a card where you can add them to your library.</p><div class="kb-list" style="max-height:55vh;overflow:auto">${rows.map(([u, n], i) => `<div class="kb-li" style="display:flex;gap:8px;align-items:center"><span style="flex:1;overflow:hidden;text-overflow:ellipsis"><b>${esc(n.slice(0, 70))}</b><br><small class="muted">${esc(u.split("?")[0].split(".").pop().toUpperCase())} · ${esc(host(u))}</small></span><button class="btn" data-o="${i}">Open</button></div>`).join("")}</div>`, actions: `<button class="btn" type="button" id="fl-c">Copy all links</button><button class="btn btn-accent" type="button" data-close>Done</button>` });
-    m.root.addEventListener("click", (e) => { const b = e.target.closest("[data-o]"); if (b) { m.close(); go(rows[+b.dataset.o][0]); } }); $("#fl-c", m.root).onclick = () => navigator.clipboard?.writeText(rows.map(([u]) => u).join("\n")).then(() => toast("Links copied."));
+    m.root.addEventListener("click", (e) => { const b = e.target.closest("[data-o]"); if (b) { m.close(); go(rows[+b.dataset.o][0]); } }); $("#fl-c", m.root).onclick = () => navigator.clipboard?.writeText(rows.map(([u]) => u).join("\n")).then(() => toast("Links copied."), () => toast("Couldn't copy."));
   };
 
   const feeds = async () => {
@@ -1317,7 +1317,7 @@ function items({ T, B, go, selText, drawTabs, persistTabs }) {
       const m = modal({ title: "History of this tab", body: `<div id="th-l">${t.hist.map((u, i) => `<button type="button" class="btn" data-i="${i}" style="display:block;width:100%;text-align:left;margin-bottom:4px;${i === t.idx ? "outline:2px solid var(--accent,#f2a03f)" : ""}"><b>${i === t.idx ? "▶ " : ""}${esc(new URL(u).hostname.replace(/^www\./, ""))}</b> <small class="muted" style="word-break:break-all">${esc(u.replace(/^https?:\/\/[^/]+/, "").slice(0, 120) || "/")}</small></button>`).join("")}</div>` });
       m.root.onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i; t.idx = i; m.close(); go(t.hist[i], { push: false }); };
     } },
-    { label: "Copy all tabs as a Markdown list", icon: "list", run: () => { const md = B.tabs.filter((t) => t.url).map((t) => `- [${(t.custom || t.title || t.url).replace(/[\[\]]/g, "")}](${t.url})`).join("\n"); navigator.clipboard?.writeText(md).then(() => toast(`Copied ${md.split("\n").length} tabs as Markdown.`)); } },
+    { label: "Copy all tabs as a Markdown list", icon: "list", run: () => { const open = B.tabs.filter((t) => t.url); if (!open.length) return toast("No open tabs to copy."); const md = open.map((t) => `- [${(t.custom || t.title || t.url).replace(/[\[\]]/g, "")}](${t.url})`).join("\n"); navigator.clipboard?.writeText(md).then(() => toast(`Copied ${open.length} tab${open.length === 1 ? "" : "s"} as Markdown.`), () => toast("Couldn't copy.")); } },
   ];
 }
 
@@ -1552,7 +1552,7 @@ function selectionReader(getSel, t) {
   box.querySelectorAll("*").forEach((el) => { for (const a of [...el.attributes]) if (/^on/i.test(a.name)) el.removeAttribute(a.name); });
   const m = modal({ title: "Just this part", wide: true, body: `<p class="muted" style="margin-top:0">${esc(t.title || "")} · ${esc(hostOf(t.url))}</p><article id="sr-a" style="font:18px/1.7 Georgia,serif;max-width:40rem;margin:0 auto">${box.innerHTML}</article><p style="margin-top:14px"><button class="btn" type="button" id="sr-p">Print or save as PDF</button> <button class="btn" type="button" id="sr-c">Copy text</button></p>` });
   m.root.querySelectorAll("#sr-a img").forEach((i) => { i.style.maxWidth = "100%"; i.style.height = "auto"; });
-  $("#sr-c", m.root).onclick = () => navigator.clipboard?.writeText($("#sr-a", m.root).innerText).then(() => toast("Copied."));
+  $("#sr-c", m.root).onclick = () => navigator.clipboard?.writeText($("#sr-a", m.root).innerText).then(() => toast("Copied."), () => toast("Couldn't copy."));
   $("#sr-p", m.root).onclick = () => { const w = open("", "_blank"); if (!w) return toast("Allow pop-ups to print."); w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(t.title || "")}</title><style>body{font:12pt/1.6 Georgia,serif;max-width:40rem;margin:2cm auto}img{max-width:100%}</style><h1>${esc(t.title || "")}</h1><p><small>${esc(t.url)}</small></p>${$("#sr-a", m.root).innerHTML}`); w.document.close(); w.focus(); setTimeout(() => w.print(), 300); };
 }
 
@@ -1887,7 +1887,7 @@ function recipeCard(r, t) {
     const tb = e.target.closest("[data-timer]"); if (tb) { e.preventDefault(); const s = st[+tb.dataset.timer].t, mm = s.match(/(\d+)\s*(?:-\s*\d+\s*)?(minutes?|mins?|hours?|hrs?)/i); const mins = +mm[1] * (/^h/i.test(mm[2]) ? 60 : 1); const id = ++timers, end = Date.now() + mins * 60000; tb.disabled = true; const tick = setInterval(() => { const left = Math.max(0, end - Date.now()); tb.textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor((left % 60000) / 1000)).padStart(2, "0")}`; if (!left) { clearInterval(tick); tb.textContent = "⏱ Done"; toast(`Timer ${id} is done: “${s.slice(0, 60)}…”`, { ms: 15000 }); try { navigator.vibrate?.([300, 150, 300]); } catch {} } }, 1000); }
   });
   const plain = () => `${txt(r.name)}\n\nIngredients\n${[...$("#rc-i", m.root).querySelectorAll("span")].map((s) => "- " + s.textContent).join("\n")}\n\nMethod\n${st.filter((s) => s.t).map((s, i) => `${i + 1}. ${s.t}`).join("\n")}\n\nFrom ${t.url}`;
-  $("#rc-copy", m.root).onclick = () => navigator.clipboard?.writeText(plain()).then(() => toast("Recipe copied."));
+  $("#rc-copy", m.root).onclick = () => navigator.clipboard?.writeText(plain()).then(() => toast("Recipe copied."), () => toast("Couldn't copy."));
   $("#rc-print", m.root).onclick = () => { const w = open("", "_blank"); if (!w) return toast("Allow pop-ups to print."); w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(txt(r.name))}</title><style>body{font:12pt/1.5 Georgia,serif;max-width:40rem;margin:1.5cm auto}button,input{display:none}img{max-width:100%;max-height:8cm;object-fit:cover}</style>${$("#rc", m.root).innerHTML}<p><small>${esc(t.url)}</small></p>`); w.document.close(); setTimeout(() => w.print(), 300); };
   $("#rc-save", m.root).onclick = async () => { const { saveItem } = await import("./store.js"); const html = `<p><em>${esc(txt(r.description || ""))}</em></p><h2>Ingredients</h2><ul>${ing.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><h2>Method</h2><ol>${st.filter((s) => s.t).map((s) => `<li>${esc(s.t)}</li>`).join("")}</ol>`; const item = await saveItem({ id: uid("v-"), type: "book", title: txt(r.name), author: txt(r.author?.name || "") || new URL(t.url).hostname, source: { kind: "wiki", cachedHtml: html, url: t.url, wiki: new URL(t.url).hostname, license: "" }, origin: "Saved recipe", tags: ["saved pages", "recipes"], status: "unread", rating: 0, link: null, added: Math.floor(Date.now() / 1000) }); toast(`Saved “${item.title}” to your library.`); };
 }
@@ -2071,7 +2071,7 @@ async function scanQr(go) {
     try { const codes = await det.detect(v); const c = codes[0]; if (c) { done = true; stream.getTracks().forEach((x) => x.stop()); const val = c.rawValue;
       if (/^https?:\/\//i.test(val)) { m.close(); go(val, { newTab: true }); toast("Opened the link from the code."); }
       else if (/^\d{8,14}$/.test(val)) { m.close(); go(`https://openlibrary.org/search?q=${val}`, { newTab: true }); toast("Looked up that barcode (as a book ISBN)."); }
-      else { $("#qr-s", m.root).innerHTML = `The code says: <b>${esc(val)}</b> <button class="btn btn-sm" type="button" id="qr-c">Copy</button>`; $("#qr-c", m.root).onclick = () => navigator.clipboard?.writeText(val).then(() => toast("Copied.")); }
+      else { $("#qr-s", m.root).innerHTML = `The code says: <b>${esc(val)}</b> <button class="btn btn-sm" type="button" id="qr-c">Copy</button>`; $("#qr-c", m.root).onclick = () => navigator.clipboard?.writeText(val).then(() => toast("Copied."), () => toast("Couldn't copy.")); }
       return; } } catch {}
     requestAnimationFrame(() => setTimeout(loop, 120));
   };
@@ -2105,7 +2105,7 @@ function pictureText(root) {
       } catch (err) { s.textContent = err.message; }
       return;
     }
-    if (e.target.id === "pt2-c") navigator.clipboard?.writeText($("#pt2-o", m.root).value).then(() => toast("Copied."));
+    if (e.target.id === "pt2-c") navigator.clipboard?.writeText($("#pt2-o", m.root).value).then(() => toast("Copied."), () => toast("Couldn't copy."));
     if (e.target.id === "pt2-t") { const { translate } = await import("./lookup.js"); const from = { eng: "en", jpn: "ja", kor: "ko", chi_sim: "zh-CN", chi_tra: "zh-TW", fra: "fr", spa: "es", deu: "de", rus: "ru" }[$("#pt2-l", m.root).value]; const to = (navigator.language || "en").slice(0, 2) === from.slice(0, 2) ? (from === "en" ? "es" : "en") : (navigator.language || "en").slice(0, 2); try { const r = await translate($("#pt2-o", m.root).value.slice(0, 480), from, to); $("#pt2-o", m.root).value += `\n\n— ${to}:\n${r.text}`; } catch (err) { toast(err.message); } }
   };
 }
@@ -2201,7 +2201,7 @@ function regexFind(root) {
   const move = (d) => { if (!ranges.length) return; i = (i + d + ranges.length) % ranges.length; try { CSS.highlights.set("kb-find-cur", new Highlight(ranges[i])); } catch {} ranges[i].startContainer.parentElement?.scrollIntoView({ block: "center", behavior: "smooth" }); $("#rf-s", m.root).textContent = `${i + 1} of ${ranges.length}`; };
   let tm; $("#rf-p", m.root).oninput = $("#rf-f", m.root).oninput = () => { clearTimeout(tm); tm = setTimeout(run, 250); };
   $("#rf-next", m.root).onclick = () => move(1); $("#rf-prev", m.root).onclick = () => move(-1);
-  $("#rf-copy", m.root).onclick = () => navigator.clipboard?.writeText(ranges.map((r) => r.toString()).join("\n")).then(() => toast(`Copied ${ranges.length} matches.`));
+  $("#rf-copy", m.root).onclick = () => navigator.clipboard?.writeText(ranges.map((r) => r.toString()).join("\n")).then(() => toast(`Copied ${ranges.length} matches.`), () => toast("Couldn't copy."));
   setTimeout(() => $("#rf-p", m.root).focus(), 40);
 }
 
@@ -2271,7 +2271,7 @@ async function allStickies(go) {
   await load(); const pages = Object.entries(all).filter(([, l]) => l.length); if (!pages.length) return toast("You have no sticky notes yet.");
   const m = modal({ title: "All my sticky notes", wide: true, body: pages.map(([u, l]) => `<div style="padding:8px 0;border-bottom:1px solid rgba(127,127,160,.25)"><a href="#" data-u="${esc(u)}"><b>${esc(u.replace(/^https?:\/\//, "").slice(0, 80))}</b></a>${l.map((n) => `<p style="margin:6px 0 0;padding:6px 8px;border-radius:6px;background:${COLORS[n.c] || COLORS.yellow};color:#222;white-space:pre-wrap">${esc(n.text || "(empty)")}</p>`).join("")}</div>`).join("") + `<p><button class="btn btn-sm" type="button" id="st-md">Copy all as Markdown</button></p>` });
   m.root.onclick = (e) => { const a = e.target.closest("[data-u]"); if (a) { e.preventDefault(); m.close(); go(a.dataset.u, { newTab: true }); } };
-  $("#st-md", m.root).onclick = () => navigator.clipboard?.writeText(pages.map(([u, l]) => `## ${u}\n\n${l.map((n) => `> ${(n.text || "").replace(/\n/g, "\n> ")}`).join("\n\n")}`).join("\n\n")).then(() => toast("Copied."));
+  $("#st-md", m.root).onclick = () => navigator.clipboard?.writeText(pages.map(([u, l]) => `## ${u}\n\n${l.map((n) => `> ${(n.text || "").replace(/\n/g, "\n> ")}`).join("\n\n")}`).join("\n\n")).then(() => toast("Copied."), () => toast("Couldn't copy."));
 }
 
 // ---------- compare two tabs ----------
