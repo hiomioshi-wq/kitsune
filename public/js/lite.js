@@ -27,13 +27,15 @@ export function setLiteTheme(theme) {
     if (next === "system") localStorage.removeItem(LITE_THEME_KEY);
     else localStorage.setItem(LITE_THEME_KEY, next);
   } catch {}
-  const root = document.documentElement;
-  if (next === "system") delete root.dataset.liteTheme;
-  else root.dataset.liteTheme = next;
-  if (next === "paper") root.dataset.theme = "light";
-  else if (next === "dark" || next === "oled") root.dataset.theme = "dark";
-  else delete root.dataset.theme;
-  try { window.dispatchEvent(new CustomEvent("kitsune:lite-theme", { detail: next })); } catch {}
+  if (isLite()) {
+    const root = document.documentElement;
+    if (next === "system") delete root.dataset.liteTheme;
+    else root.dataset.liteTheme = next;
+    if (next === "paper") root.dataset.theme = "light";
+    else if (next === "dark" || next === "oled") root.dataset.theme = "dark";
+    else delete root.dataset.theme;
+    try { window.dispatchEvent(new CustomEvent("kitsune:lite-theme", { detail: next })); } catch {}
+  }
   return next;
 }
 
@@ -50,9 +52,11 @@ export function setLiteFont(font) {
     if (next === "sans") localStorage.removeItem(LITE_FONT_KEY);
     else localStorage.setItem(LITE_FONT_KEY, next);
   } catch {}
-  const root = document.documentElement;
-  if (next === "sans") delete root.dataset.liteFont;
-  else root.dataset.liteFont = next;
+  if (isLite()) {
+    const root = document.documentElement;
+    if (next === "sans") delete root.dataset.liteFont;
+    else root.dataset.liteFont = next;
+  }
   return next;
 }
 
