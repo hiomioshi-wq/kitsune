@@ -400,7 +400,20 @@ async function renderLiteHome(view) {
     if (title) title.textContent = liteQuery.trim() || liteFilter !== "all" ? `Matches (${items.length})` : `Your library (${items.length})`;
     grid.innerHTML = items.length
       ? items.slice(0, liteLimit).map((i) => itemCard(i, prog[i.id])).join("")
-      : `<p class="muted" style="grid-column:1/-1;margin:8px 0">No items match your filter.</p>`;
+      : `<div class="muted" style="grid-column:1/-1;margin:8px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>No items match your filter.</span><button type="button" class="btn btn-sm" id="lite-clear-filters">Clear filters</button></div>`;
+    $2("#lite-clear-filters", grid)?.addEventListener("click", () => {
+      liteQuery = "";
+      liteFilter = "all";
+      liteLimit = 48;
+      if (qInput) qInput.value = "";
+      view.querySelectorAll("[data-lite-filter]").forEach((b) => {
+        const on = b.dataset.liteFilter === "all";
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      paintGrid();
+      qInput?.focus();
+    });
     if (moreWrap && moreBtn) {
       const rem = items.length - liteLimit;
       moreWrap.hidden = rem <= 0;
@@ -440,6 +453,7 @@ async function renderLiteHome(view) {
   view.querySelectorAll("[data-lite-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       liteFilter = btn.dataset.liteFilter;
+      liteLimit = 48;
       view.querySelectorAll("[data-lite-filter]").forEach((b) => {
         const on = b === btn;
         b.classList.toggle("is-on", on);

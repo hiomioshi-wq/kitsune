@@ -82,6 +82,17 @@ html[data-lite="1"][data-lite-theme="oled"] .topbar {
   background: var(--bg) !important;
   border-color: var(--line) !important;
 }
+html[data-lite="1"][data-lite-theme="paper"] .btn-accent {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+html[data-lite="1"][data-lite-theme="dark"] .btn-accent,
+html[data-lite="1"][data-lite-theme="oled"] .btn-accent {
+  background: var(--accent) !important;
+  color: #16100a !important;
+  border-color: transparent !important;
+}
 
 /* Keep skip-link hidden until keyboard focus (was exposed without overhaul.css) */
 html[data-lite="1"] .skip-link {

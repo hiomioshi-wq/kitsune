@@ -406,6 +406,9 @@ html[data-kitsune-ui="v2"] .hero.hero-empty {
   align-items: center !important;
   gap: 28px !important;
 }
+html[data-kitsune-ui="v2"] .hero.hero-empty p {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
+}
 @media (max-width: 860px) {
   html[data-kitsune-ui="v2"] .hero.hero-empty {
     grid-template-columns: 1fr !important;
