@@ -572,6 +572,13 @@ function renderAll() {
   $("#read-later-btn").classList.toggle("active", inRl);
   $("#open-ext-btn").onclick = () => window.open(tab.url, "_blank", "noopener");
 
+  // Active highlight on pinned sidebar launcher tiles
+  $$("#pinned-grid .pin-tile").forEach((tile) => {
+    const dest = tile.dataset.nav || "";
+    const match = dest === "/" ? tab.url === "/" : tab.url.startsWith(dest);
+    tile.classList.toggle("active", match);
+  });
+
   // Unread reading list badge
   const unread = state.readingList.filter((r) => !r.read).length;
   const rlBadge = $("#rl-badge");
@@ -1341,7 +1348,7 @@ function renderBookmarksPage() {
     listEl.innerHTML = items.length ? items.map((b) => `
       <div class="pv-row">
         <div class="pv-row-main" data-pv-open="${esc(b.url)}">
-          <strong>${tabGlyph(b.url)} ${esc(b.title)}</strong>
+          <strong>${tabIconHtml(b.url)}<span>${esc(b.title)}</span></strong>
           <span>${esc(b.url)} · ${esc(b.folder || "General")}</span>
         </div>
         <div class="pv-row-btns">
@@ -1453,7 +1460,7 @@ function renderHistoryPage() {
     ${arr.map((h) => `
       <div class="pv-row">
         <div class="pv-row-main" data-h-open="${esc(h.url)}">
-          <strong>${tabGlyph(h.url)} ${esc(h.title)}</strong>
+          <strong>${tabIconHtml(h.url)}<span>${esc(h.title)}</span></strong>
           <span>${esc(h.url)} · ${esc(h.time || "")}${h.visits > 1 ? ` · ${h.visits} visits` : ""}</span>
         </div>
         <div class="pv-row-btns">
@@ -1759,6 +1766,11 @@ function renderNewTab() {
   }
   renderTodosWidget();
   renderPomoWidget();
+  const ntNotes = $("#nt-notes-input");
+  if (ntNotes && document.activeElement !== ntNotes) {
+    ntNotes.value = state.notes || "";
+    $("#nt-notes-meta").textContent = state.notes.trim() ? `${state.notes.trim().split(/\s+/).length} words · synced` : "Auto-saved locally";
+  }
 
   const sec = $("#history-section");
   if (!state.history.length) { sec.hidden = true; return; }
@@ -1842,11 +1854,37 @@ function renderOmniboxItems() {
   });
 }
 
+function tryEvalMath(raw) {
+  const expr = String(raw || "").trim().replace(/^=\s*/, "");
+  if (!expr || expr.length > 64) return null;
+  if (!/^[\d\s+\-*/().%^]+$/.test(expr) || !/[\+\-\*/%\^]/.test(expr) || !/\d/.test(expr)) return null;
+  try {
+    const safe = expr.replace(/\^/g, "**");
+    const val = Function(`"use strict"; return (${safe});`)();
+    if (typeof val !== "number" || !Number.isFinite(val)) return null;
+    const formatted = Number.isInteger(val) ? String(val) : String(Number(val.toPrecision(10)));
+    return { expr, result: formatted };
+  } catch { return null; }
+}
+
 function updateOmniboxSuggestions(raw) {
   const q = raw.trim();
   const low = q.toLowerCase();
   if (!q) { closeOmniboxDropdown(); return; }
   const lead = [];
+  const mathHit = tryEvalMath(q);
+  if (mathHit) {
+    lead.push({
+      label: `= ${mathHit.result}`,
+      sub: `${mathHit.expr} · Click to copy answer`,
+      kind: "Calc",
+      badgeCls: "calc",
+      run: () => {
+        navigator.clipboard?.writeText(mathHit.result).then(() => toast(`Copied ${mathHit.result}`), () => toast(mathHit.result));
+        closeOmniboxDropdown();
+      },
+    });
+  }
   const bangMatch = q.match(/^(![a-z0-9-]+)\s+(.*)$/i);
   if (bangMatch) {
     const bKey = bangMatch[1].toLowerCase();
@@ -2065,18 +2103,21 @@ function renderFeedsList() {
   const statTail = state.feedStats?.total ? ` · ${state.feedStats.ok}/${state.feedStats.total} feeds responded` : "";
   $("#feed-status").textContent = items.length ? `${items.length} article${items.length === 1 ? "" : "s"}${q ? ` matching “${q}”` : ""}${statTail}` : `No feed items match. Click ↻ Refresh All or adjust filter.${statTail}`;
   const el = $("#feed-list");
-  el.innerHTML = items.slice(0, 100).map((it) => `
-    <div class="pv-row">
+  el.innerHTML = items.slice(0, 100).map((it) => {
+    const seen = state.history.some((h) => h.url === it.link);
+    return `
+    <div class="pv-row ${seen ? "visited" : ""}">
       <div class="pv-row-main" data-feed-rm="${esc(it.link)}">
-        <strong>${esc(it.title)}</strong>
-        <span>${esc(it.feed)}${it.pubDate ? ` · ${esc(new Date(it.pubDate).toLocaleDateString() || it.pubDate)}` : ""}</span>
+        <strong>${tabIconHtml(it.link)}<span>${esc(it.title)}</span></strong>
+        <span>${esc(it.feed)}${it.pubDate ? ` · ${esc(new Date(it.pubDate).toLocaleDateString() || it.pubDate)}` : ""}${seen ? " · read" : ""}</span>
         ${it.desc ? `<p>${esc(it.desc)}</p>` : ""}
       </div>
       <div class="pv-row-btns">
         <button class="api-btn" data-feed-split="${esc(it.link)}" type="button" title="Open in Split View">◫</button>
         <button class="api-btn" data-feed-rl="${esc(it.link)}" data-feed-title="${esc(it.title)}" type="button" title="Save to Reading List">＋ Read</button>
       </div>
-    </div>`).join("") || `<div class="sr-empty">No articles loaded. Try adding another RSS/Atom feed or clicking ↻ Refresh All.</div>`;
+    </div>`;
+  }).join("") || `<div class="sr-empty">No articles loaded. Try adding another RSS/Atom feed or clicking ↻ Refresh All.</div>`;
   $$("[data-feed-rm]", el).forEach((x) => x.onclick = () => { activeTab().mode = "reader"; navigate(x.dataset.feedRm); });
   $$("[data-feed-split]", el).forEach((x) => x.onclick = () => openSplitWith(x.dataset.feedSplit, "live"));
   $$("[data-feed-rl]", el).forEach((x) => x.onclick = () => toggleReadLater(x.dataset.feedRl, x.dataset.feedTitle));
@@ -2306,6 +2347,22 @@ function wire() {
     ], r.left, r.bottom + 4);
   };
   $("#reopen-tab-btn").onclick = reopenClosedTab;
+  $("#reopen-tab-btn").oncontextmenu = (e) => {
+    e.preventDefault();
+    if (!state.closedTabs.length) { toast("No recently closed tabs"); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    showGenericCtxMenu(
+      state.closedTabs.slice(0, 10).map((t, i) => ({
+        label: `↺ ${t.title || friendlyTitle(t.url)}`,
+        run: () => {
+          const [picked] = state.closedTabs.splice(i, 1);
+          saveClosed();
+          if (picked) { const nt = { ...picked, id: uid("tab"), spaceId: state.activeSpaceId }; state.tabs.push(nt); state.activeId = nt.id; renderAll(); }
+        },
+      })),
+      r.left, r.bottom + 4
+    );
+  };
   $("#tab-filter-btn").onclick = () => {
     const inp = $("#tab-filter-input");
     inp.hidden = !inp.hidden;
@@ -2539,6 +2596,9 @@ function wire() {
     const max = Math.max(1, el.scrollHeight - el.clientHeight);
     const pct = Math.min(100, Math.round((el.scrollTop / max) * 100));
     $("#rm-progress-fill").style.width = `${pct}%`;
+    const pill = $("#rm-pct-pill");
+    pill.hidden = pct === 0;
+    pill.textContent = `${pct}%`;
     const minsLeft = state.lastArticle?.mins ? Math.max(0, Math.ceil(state.lastArticle.mins * (1 - pct / 100))) : 0;
     $("#st-rm-pct").textContent = minsLeft > 0 ? `${pct}% · ~${minsLeft}m left` : `${pct}% read`;
   });
@@ -2560,6 +2620,12 @@ function wire() {
   $("#rm-copy").onclick = () => {
     if (!state.lastArticle?.plain) return;
     navigator.clipboard?.writeText(state.lastArticle.plain).then(() => toast(state.lastArticle.isJson ? "Copied JSON" : "Copied clean article text"), () => toast("Couldn't copy."));
+  };
+  $("#rm-copy-md").onclick = () => {
+    const a = state.lastArticle;
+    if (!a?.plain) return;
+    const md = a.isJson ? "```json\n" + a.plain + "\n```" : `# ${a.title}\n\nSource: ${a.url}\n\n${a.plain}`;
+    navigator.clipboard?.writeText(md).then(() => toast("Copied as Markdown"), () => toast("Couldn't copy."));
   };
   $("#rm-export").onclick = () => {
     if (!state.lastArticle) return;
@@ -2649,7 +2715,15 @@ function wire() {
     state.notes = e.target.value;
     saveNotes();
     $("#nd-stats").textContent = `${state.notes.length} chars · ${state.notes.trim() ? state.notes.trim().split(/\s+/).length : 0} words`;
+    if ($("#nt-notes-input") && document.activeElement !== $("#nt-notes-input")) $("#nt-notes-input").value = state.notes;
   };
+  $("#nt-notes-input").oninput = (e) => {
+    state.notes = e.target.value;
+    saveNotes();
+    $("#nt-notes-meta").textContent = state.notes.trim() ? `${state.notes.trim().split(/\s+/).length} words · synced` : "Auto-saved locally";
+    if (state.notesOpen) $("#nd-textarea").value = state.notes;
+  };
+  $("#nt-notes-open-btn").onclick = () => { state.notesOpen = true; state.notesTab = "scratch"; renderNotesDrawer(); };
   $("#nd-export").onclick = () => {
     const clipMd = state.clips.map((c) => `- [${c.title}](${c.url})${c.text ? `\n  > ${c.text}` : ""}`).join("\n");
     const md = `# Kitsune Browser Notes\n\n${state.notes || "_No scratchpad notes yet._"}\n${clipMd ? `\n## Saved Clips\n${clipMd}\n` : ""}`;
@@ -2734,6 +2808,10 @@ function wire() {
   };
   $("#wiki-refresh-btn").onclick = loadDailyWiki;
   $("#feed-refresh-btn").onclick = refreshAllFeeds;
+  $("#feed-export-btn").onclick = () => {
+    downloadFile("kitsune-feeds.json", JSON.stringify(state.feeds, null, 2), "application/json");
+    toast(`Exported ${state.feeds.length} feeds`);
+  };
   $("#feed-search-input").oninput = (e) => { state.feedQuery = e.target.value; renderFeedsList(); };
   $("#feed-add-btn").onclick = () => openFormDialog("Add RSS / Atom Feed", [
     { name: "name", label: "Feed Name", required: true, placeholder: "e.g. Ars Technica" },

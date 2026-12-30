@@ -323,6 +323,12 @@ svg { width: 17px; height: 17px; display: block; flex-shrink: 0; }
   transform: translateY(-1px);
   box-shadow: var(--shadow-sm);
 }
+.pin-tile.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.pin-tile.active span { color: var(--accent); }
 .pin-tile:active { transform: translateY(0); }
 
 /* Scrollable Sidebar Middle */
@@ -682,6 +688,73 @@ svg { width: 17px; height: 17px; display: block; flex-shrink: 0; }
   flex-shrink: 0;
 }
 .omni-kind.bang { background: var(--accent); color: var(--accent-ink); }
+.omni-kind.calc { background: var(--diff-add-bg); color: var(--diff-add-fg); }
+
+.rm-pct-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  margin-left: 2px;
+}
+
+.nt-notes-area {
+  width: 100%;
+  min-height: 98px;
+  flex: 1;
+  resize: none;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hi);
+  background: var(--frame-bg);
+  font-size: 12px;
+  line-height: 1.5;
+  outline: none;
+}
+.nt-notes-area:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+.pv-row-main strong {
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pv-row.visited .pv-row-main strong { color: var(--ink-soft); font-weight: 500; }
+
+.rm-article h1 {
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(26px, 4vw, 39px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.rm-article > p:first-of-type::first-letter {
+  font-size: 2.35em;
+  line-height: 0.9;
+  float: left;
+  margin: 4px 8px 0 0;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+.br-topbar .nav-btns + .top-omni-wrap { margin-left: 2px; }
+.br-topbar #ext-tools {
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+.br-topbar .nav-btns:last-child {
+  padding-left: 6px;
+  border-left: 1px solid var(--border);
+}
 
 .pill-btn {
   height: 30px; padding: 0 11px; border-radius: 999px;

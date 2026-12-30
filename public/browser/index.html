@@ -283,6 +283,11 @@
                   <p class="ntw-sub">Click ↻ to load a random Wikipedia discovery right on your start page.</p>
                 </div>
               </div>
+              <div class="nt-widget">
+                <div class="ntw-head"><strong>Quick Scratchpad</strong><button id="nt-notes-open-btn" class="ghost-btn" type="button">Drawer ›</button></div>
+                <textarea id="nt-notes-input" class="nt-notes-area" placeholder="Synced with your Notes Drawer… jot a link, idea, or snippet."></textarea>
+                <div class="ntw-sub" id="nt-notes-meta">Auto-saved locally</div>
+              </div>
             </div>
 
             <div class="nt-section" id="nt-open-section" hidden>
@@ -364,9 +369,11 @@
                 <button class="rm-btn" id="rm-bm" type="button" title="Bookmark page (Ctrl+D)">☆</button>
                 <button class="rm-btn" id="rm-clip" type="button" title="Save snippet to Notes Drawer">Clip</button>
                 <button class="rm-btn" id="rm-copy" type="button" title="Copy clean content">Copy</button>
+                <button class="rm-btn" id="rm-copy-md" type="button" title="Copy as Markdown with source link">MD</button>
                 <button class="rm-btn" id="rm-export" type="button" title="Download as Markdown or JSON">Save</button>
                 <button class="rm-btn" id="rm-print" type="button" title="Print / Save PDF">Print</button>
                 <button class="rm-btn accent" id="rm-to-studio" type="button" title="Send article to Kitsune Studio">Studio</button>
+                <span class="rm-pct-pill" id="rm-pct-pill" hidden>0%</span>
               </div>
               <aside class="rm-outline" id="rm-outline" hidden></aside>
               <article class="rm-article" id="rm-article"></article>
@@ -469,6 +476,7 @@
                 </div>
                 <div class="pv-actions">
                   <button id="feed-add-btn" class="pill-btn primary" type="button">+ Add Feed</button>
+                  <button id="feed-export-btn" class="pill-btn" type="button">Export</button>
                   <button id="feed-refresh-btn" class="pill-btn" type="button">↻ Refresh All</button>
                 </div>
               </div>
