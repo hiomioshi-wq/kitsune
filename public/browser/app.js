@@ -2940,7 +2940,12 @@ function wire() {
         { label: "Toggle Pin Active Tab", kind: "Action", run: () => togglePinTab(activeTab().id) },
         { label: "Sort Tabs by Domain", kind: "Action", run: sortSpaceTabsByDomain },
         { label: "Close Duplicate Tabs", kind: "Action", run: dedupeSpaceTabs },
+        { label: "Copy Space Tabs as Markdown", kind: "Action", run: () => {
+          const md = spaceTabs(state.activeSpaceId).map((t) => `- [${t.title}](${t.url})`).join("\n");
+          navigator.clipboard?.writeText(md).then(() => toast(`Copied ${spaceTabs(state.activeSpaceId).length} tab links`), () => toast("Couldn't copy."));
+        } },
         { label: "Surprise Me: Random Open API", kind: "API", run: () => $("#api-surprise-btn").click() },
+        { label: "Export Feeds JSON", kind: "Action", run: () => $("#feed-export-btn").click() },
         { label: "Toggle Split View", kind: "Action", run: () => { state.split.open = !state.split.open; saveSplit(); renderSplitPane(); } },
         { label: "Toggle Notes & Clips Drawer", kind: "Action", run: () => { state.notesOpen = !state.notesOpen; renderNotesDrawer(); } },
         { label: "Toggle Focus / Zen Mode", kind: "Action", run: () => $("#zen-btn").click() },
