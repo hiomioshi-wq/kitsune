@@ -1352,6 +1352,8 @@ async function render(view, _name, params) {
           <div class="seg" id="s-lite-theme">${[["system", "System"], ["paper", "Paper"], ["dark", "Dark"], ["oled", "OLED"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${(localStorage.getItem("kitsune.lite.theme") || "system") === v}">${l}</button>`).join("")}</div></div>
         <div class="setting"><div><strong>Lite font</strong><p>Uses local system fonts with zero downloads.</p></div>
           <div class="seg" id="s-lite-font">${[["sans", "Sans"], ["serif", "Serif"], ["mono", "Mono"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${(localStorage.getItem("kitsune.lite.font") || "sans") === v}">${l}</button>`).join("")}</div></div>
+        <div class="setting"><div><strong>Bookmark your Lite setup</strong><p>Copies a direct link with your chosen Lite theme and font pre-selected.</p></div>
+          <button class="btn" type="button" id="s-lite-copy">Copy Lite link</button></div>
         <div class="setting"><div><strong>No-JS Mode</strong><p>Pure HTML &amp; CSS directory with zero scripts, cookies, or trackers.</p></div>
           <a class="btn" href="/nojs.html">Open No-JS Mode</a></div>
       </div>
@@ -1636,6 +1638,22 @@ async function render(view, _name, params) {
     const { setLiteFont } = await import("../lite.js");
     const next = setLiteFont(b.dataset.v);
     $$("#s-lite-font button", view).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === next)));
+  });
+  $("#s-lite-copy", view)?.addEventListener("click", async () => {
+    const { getLiteTheme, getLiteFont } = await import("../lite.js");
+    const u = new URL(location.origin + "/");
+    u.searchParams.set("lite", "1");
+    const t = getLiteTheme();
+    const f = getLiteFont();
+    if (t !== "system") u.searchParams.set("theme", t);
+    if (f !== "sans") u.searchParams.set("font", f);
+    u.hash = "home";
+    try {
+      await navigator.clipboard.writeText(u.toString());
+      toast3(`Copied ${u.pathname}${u.search}${u.hash}`);
+    } catch {
+      toast3(u.toString());
+    }
   });
   $("#s-goal", view).oninput = (e) => {
     settings4.goal = Number(e.target.value);

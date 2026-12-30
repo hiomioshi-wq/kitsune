@@ -283,7 +283,12 @@ import { isLite, setLite, getLiteTheme, setLiteTheme, getLiteFont, setLiteFont, 
 
 let liteQuery = "";
 let liteFilter = "all";
-let liteSort = "recent";
+let liteSort = (() => {
+  try {
+    const v = localStorage.getItem("kitsune.lite.sort");
+    return v === "title" || v === "progress" ? v : "recent";
+  } catch { return "recent"; }
+})();
 let liteLimit = 48;
 
 async function renderLiteHome(view) {
@@ -442,6 +447,10 @@ async function renderLiteHome(view) {
   view.querySelectorAll("[data-lite-sort]").forEach((btn) => {
     btn.addEventListener("click", () => {
       liteSort = btn.dataset.liteSort;
+      try {
+        if (liteSort === "recent") localStorage.removeItem("kitsune.lite.sort");
+        else localStorage.setItem("kitsune.lite.sort", liteSort);
+      } catch {}
       view.querySelectorAll("[data-lite-sort]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       paintGrid();
     });

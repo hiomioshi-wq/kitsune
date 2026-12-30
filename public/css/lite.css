@@ -402,6 +402,15 @@ html[data-lite="1"] .hero {
   font: 600 11.5px/1.1 var(--font-sans);
   cursor: pointer;
 }
+.lite-search:focus {
+  border-color: var(--accent, #f2a03f);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #f2a03f) 22%, transparent);
+  outline: none;
+}
+.lite-pref-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent, #f2a03f);
+}
 .lite-pref-btn[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
