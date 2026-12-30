@@ -90,6 +90,8 @@
         }
         var lf = localStorage.getItem("kitsune.lite.font");
         if (lf && lf !== "sans") root.dataset.liteFont = lf;
+        var ld = localStorage.getItem("kitsune.lite.density");
+        if (ld === "compact") root.dataset.liteDensity = "compact";
       } catch {}
       addLink("stylesheet", "/css/lite.css");
     } else {

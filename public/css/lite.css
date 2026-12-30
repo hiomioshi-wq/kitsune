@@ -418,6 +418,59 @@ html[data-lite="1"] .hero {
   background: var(--accent-soft, rgba(242, 160, 63, 0.16));
 }
 
+/* Inline clear button inside Lite search box */
+.lite-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+}
+.lite-search-wrap .lite-search {
+  width: 100%;
+  padding-right: 34px;
+}
+.lite-search-x {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: 600 16px/1 var(--font-sans);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.lite-search-x[hidden] {
+  display: none !important;
+}
+.lite-search-x:hover {
+  color: var(--ink);
+  background: var(--surface-2, rgba(127, 127, 160, 0.18));
+}
+
+/* Compact density mode for Lite Home */
+html[data-lite="1"][data-lite-density="compact"] .lite-home {
+  gap: 14px;
+}
+html[data-lite="1"][data-lite-density="compact"] .lite-stats {
+  gap: 6px;
+}
+html[data-lite="1"][data-lite-density="compact"] .lite-stat {
+  padding: 8px 10px;
+}
+html[data-lite="1"][data-lite-density="compact"] .lite-stat b {
+  font-size: 18px;
+}
+html[data-lite="1"][data-lite-density="compact"] .lite-grid {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+
 /* ---------- Lite Mode Perf & Crisp Minimal Polish ---------- */
 html[data-lite="1"] ::selection {
   background: color-mix(in srgb, var(--accent, #f2a03f) 28%, transparent);

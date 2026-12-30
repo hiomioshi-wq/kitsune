@@ -5,9 +5,11 @@
 export const LITE_KEY = "kitsune.lite";
 export const LITE_THEME_KEY = "kitsune.lite.theme";
 export const LITE_FONT_KEY = "kitsune.lite.font";
+export const LITE_DENSITY_KEY = "kitsune.lite.density";
 
 export const LITE_THEMES = ["system", "paper", "dark", "oled"];
 export const LITE_FONTS = ["sans", "serif", "mono"];
+export const LITE_DENSITIES = ["cozy", "compact"];
 
 export function isLite() {
   if (document.documentElement.dataset.lite === "1") return true;
@@ -62,6 +64,27 @@ export function setLiteFont(font) {
   return next;
 }
 
+export function getLiteDensity() {
+  try {
+    const v = localStorage.getItem(LITE_DENSITY_KEY) || "cozy";
+    return LITE_DENSITIES.includes(v) ? v : "cozy";
+  } catch { return "cozy"; }
+}
+
+export function setLiteDensity(density) {
+  const next = LITE_DENSITIES.includes(density) ? density : "cozy";
+  try {
+    if (next === "cozy") localStorage.removeItem(LITE_DENSITY_KEY);
+    else localStorage.setItem(LITE_DENSITY_KEY, next);
+  } catch {}
+  if (isLite()) {
+    const root = document.documentElement;
+    if (next === "cozy") delete root.dataset.liteDensity;
+    else root.dataset.liteDensity = next;
+  }
+  return next;
+}
+
 export function setLite(on, reload = true) {
   const next = !!on;
   try {
@@ -75,6 +98,7 @@ export function setLite(on, reload = true) {
     delete document.documentElement.dataset.lite;
     delete document.documentElement.dataset.liteTheme;
     delete document.documentElement.dataset.liteFont;
+    delete document.documentElement.dataset.liteDensity;
     document.documentElement.classList.remove("kt-lite");
   }
   if (reload) {

@@ -279,7 +279,7 @@ function wireCoverflow(root, onOpen) {
 }
 
 // __merge_entry_home.js
-import { isLite, setLite, getLiteTheme, setLiteTheme, getLiteFont, setLiteFont, LITE_THEMES, LITE_FONTS } from "../lite.js";
+import { isLite, setLite, getLiteTheme, setLiteTheme, getLiteFont, setLiteFont, getLiteDensity, setLiteDensity, LITE_THEMES, LITE_FONTS, LITE_DENSITIES } from "../lite.js";
 
 let liteQuery = "";
 let liteFilter = (() => {
@@ -309,6 +309,7 @@ async function renderLiteHome(view) {
   const pct = Math.min(100, Math.round((pagesToday / goal) * 100));
   const curTheme = getLiteTheme();
   const curFont = getLiteFont();
+  const curDensity = getLiteDensity();
 
   const FILTERS = [
     ["all", "All"],
@@ -319,6 +320,7 @@ async function renderLiteHome(view) {
   ];
   const themeLabel = { system: "System", paper: "Paper", dark: "Dark", oled: "OLED" };
   const fontLabel = { sans: "Sans", serif: "Serif", mono: "Mono" };
+  const densityLabel = { cozy: "Cozy", compact: "Compact" };
 
   const matchItems = () => {
     const q = liteQuery.trim().toLowerCase();
@@ -353,6 +355,10 @@ async function renderLiteHome(view) {
           <span>Font</span>
           ${LITE_FONTS.map((f) => `<button type="button" class="lite-pref-btn" data-lite-font="${f}" aria-pressed="${curFont === f}">${fontLabel[f]}</button>`).join("")}
         </div>
+        <div class="lite-pref-group" role="group" aria-label="Density">
+          <span>View</span>
+          ${LITE_DENSITIES.map((d) => `<button type="button" class="lite-pref-btn" data-lite-density="${d}" aria-pressed="${curDensity === d}">${densityLabel[d]}</button>`).join("")}
+        </div>
       </div>
     </div>
 
@@ -369,12 +375,16 @@ async function renderLiteHome(view) {
       <a class="btn" href="#library">${icon3("shelf")}Library (${lib.items.length})</a>
       <a class="btn" href="#books">${icon3("book")}Books</a>
       <a class="btn" href="#manga">${icon3("pages")}Manga</a>
+      ${lib.items.length >= 2 ? `<button class="btn" type="button" id="lite-surprise">${icon3("spark")}Surprise me</button>` : ""}
       <button class="btn" type="button" data-action="import">${icon3("plus")}Add files</button>
     </div>
 
     ${lib.items.length ? `<section>
       <div class="lite-toolbar">
-        <input class="lite-search" id="lite-q" type="search" value="${esc4(liteQuery)}" placeholder="Filter your library instantly… (Esc clears)" aria-label="Filter library">
+        <div class="lite-search-wrap">
+          <input class="lite-search" id="lite-q" type="search" value="${esc4(liteQuery)}" placeholder="Filter your library instantly… (Esc clears)" aria-label="Filter library">
+          <button type="button" class="lite-search-x" id="lite-q-x" aria-label="Clear search" title="Clear search"${liteQuery ? "" : " hidden"}>×</button>
+        </div>
         <div class="lite-pref-group" role="group" aria-label="Sort library">
           <span>Sort</span>
           ${[["recent", "Recent"], ["title", "A–Z"], ["progress", "Progress"]].map(([k, l]) => `<button type="button" class="lite-pref-btn" data-lite-sort="${k}" aria-pressed="${liteSort === k}">${l}</button>`).join("")}
@@ -417,6 +427,7 @@ async function renderLiteHome(view) {
       liteLimit = 48;
       try { localStorage.removeItem("kitsune.lite.filter"); } catch {}
       if (qInput) qInput.value = "";
+      if (qClear) qClear.hidden = true;
       view.querySelectorAll("[data-lite-filter]").forEach((b) => {
         const on = b.dataset.liteFilter === "all";
         b.classList.toggle("is-on", on);
@@ -435,10 +446,21 @@ async function renderLiteHome(view) {
   paintGrid();
 
   const qInput = $2("#lite-q", view);
+  const qClear = $2("#lite-q-x", view);
+  const syncClear = () => { if (qClear) qClear.hidden = !qInput?.value; };
   qInput?.addEventListener("input", (e) => {
     liteQuery = e.target.value;
     liteLimit = 48;
+    syncClear();
     paintGrid();
+  });
+  qClear?.addEventListener("click", () => {
+    if (qInput) qInput.value = "";
+    liteQuery = "";
+    liteLimit = 48;
+    syncClear();
+    paintGrid();
+    qInput?.focus();
   });
   qInput?.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && qInput.value) {
@@ -447,8 +469,20 @@ async function renderLiteHome(view) {
       qInput.value = "";
       liteQuery = "";
       liteLimit = 48;
+      syncClear();
       paintGrid();
     }
+  });
+  $2("#lite-surprise", view)?.addEventListener("click", () => {
+    const unread = lib.items.filter((i) => progressPct2(prog[i.id]) < 100);
+    const pool = unread.length ? unread : lib.items;
+    if (pool.length) openItem2(pool[Math.floor(Math.random() * pool.length)]);
+  });
+  view.querySelectorAll("[data-lite-density]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = setLiteDensity(btn.dataset.liteDensity);
+      view.querySelectorAll("[data-lite-density]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.liteDensity === next)));
+    });
   });
   view.querySelectorAll("[data-lite-sort]").forEach((btn) => {
     btn.addEventListener("click", () => {
