@@ -547,15 +547,16 @@ function updateReadingBar() {
   const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
   bar.style.width = pct.toFixed(1) + "%";
 }
+let barRaf = 0;
 function bindReadingBar() {
   if (barBound) return;
   barBound = true;
-  window.addEventListener("scroll", () => {
-    if (document.documentElement.classList.contains("a11y-reading-bar")) updateReadingBar();
-  }, { passive: true });
-  window.addEventListener("resize", () => {
-    if (document.documentElement.classList.contains("a11y-reading-bar")) updateReadingBar();
-  }, { passive: true });
+  const schedule = () => {
+    if (barRaf || !document.documentElement.classList.contains("a11y-reading-bar")) return;
+    barRaf = requestAnimationFrame(() => { barRaf = 0; updateReadingBar(); });
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
 }
 
 // --- Floating Keyboard Focus Tracker ---
@@ -587,8 +588,13 @@ function bindFocusTrail() {
   document.addEventListener("focusout", () => {
     document.getElementById("a11y-focus-box")?.classList.remove("is-on");
   });
+  let trailRaf = 0;
   window.addEventListener("scroll", () => {
-    if (settings.a11y?.focusTrail && document.activeElement) placeFocusBox(document.activeElement);
+    if (trailRaf || !settings.a11y?.focusTrail || !document.activeElement) return;
+    trailRaf = requestAnimationFrame(() => {
+      trailRaf = 0;
+      if (settings.a11y?.focusTrail && document.activeElement) placeFocusBox(document.activeElement);
+    });
   }, { passive: true });
 }
 
