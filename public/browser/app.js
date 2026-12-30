@@ -666,15 +666,29 @@ function renderAll() {
     b.oncontextmenu = (e) => {
       e.preventDefault();
       const id = b.dataset.spaceId;
-      if (state.spaces.length <= 1) return;
       const sp = state.spaces.find((s) => s.id === id);
-      if (confirm(`Delete space "${sp?.name || id}"? Its tabs will move to another space.`)) {
-        const fallback = state.spaces.find((s) => s.id !== id).id;
-        state.tabs.forEach((t) => { if (t.spaceId === id) t.spaceId = fallback; });
-        state.spaces = state.spaces.filter((s) => s.id !== id);
-        if (state.activeSpaceId === id) state.activeSpaceId = fallback;
-        saveSpaces(); renderAll();
+      if (!sp) return;
+      const r = b.getBoundingClientRect();
+      const menuItems = [
+        { label: `New Tab in ${sp.name}`, run: () => addTab("kitsune://newtab", { spaceId: id }) },
+        { label: "Rename / Change Color", run: () => b.ondblclick(e) },
+        { label: "Copy Space Tabs as Markdown", run: () => {
+          const md = spaceTabs(id).map((t) => `- [${t.title}](${t.url})`).join("\n");
+          navigator.clipboard?.writeText(md).then(() => toast(`Copied ${spaceTabs(id).length} tab links`), () => toast("Couldn't copy."));
+        } },
+        { label: "Save Space as Collection", run: () => { switchSpace(id); saveCurrentSpaceAsCollection(); } },
+      ];
+      if (state.spaces.length > 1) {
+        menuItems.push({ sep: true });
+        menuItems.push({ label: `Delete Space “${sp.name}”`, danger: true, run: () => {
+          const fallback = state.spaces.find((s) => s.id !== id).id;
+          state.tabs.forEach((t) => { if (t.spaceId === id) t.spaceId = fallback; });
+          state.spaces = state.spaces.filter((s) => s.id !== id);
+          if (state.activeSpaceId === id) state.activeSpaceId = fallback;
+          saveSpaces(); renderAll(); toast(`Deleted space “${sp.name}”`);
+        } });
       }
+      showGenericCtxMenu(menuItems, r.left, r.bottom + 4);
     };
   });
 
