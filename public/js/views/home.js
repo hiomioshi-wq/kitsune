@@ -282,7 +282,12 @@ function wireCoverflow(root, onOpen) {
 import { isLite, setLite, getLiteTheme, setLiteTheme, getLiteFont, setLiteFont, LITE_THEMES, LITE_FONTS } from "../lite.js";
 
 let liteQuery = "";
-let liteFilter = "all";
+let liteFilter = (() => {
+  try {
+    const v = localStorage.getItem("kitsune.lite.filter");
+    return ["all", "prog", "book", "manga", "audio"].includes(v) ? v : "all";
+  } catch { return "all"; }
+})();
 let liteSort = (() => {
   try {
     const v = localStorage.getItem("kitsune.lite.sort");
@@ -410,6 +415,7 @@ async function renderLiteHome(view) {
       liteQuery = "";
       liteFilter = "all";
       liteLimit = 48;
+      try { localStorage.removeItem("kitsune.lite.filter"); } catch {}
       if (qInput) qInput.value = "";
       view.querySelectorAll("[data-lite-filter]").forEach((b) => {
         const on = b.dataset.liteFilter === "all";
@@ -463,6 +469,10 @@ async function renderLiteHome(view) {
     btn.addEventListener("click", () => {
       liteFilter = btn.dataset.liteFilter;
       liteLimit = 48;
+      try {
+        if (liteFilter === "all") localStorage.removeItem("kitsune.lite.filter");
+        else localStorage.setItem("kitsune.lite.filter", liteFilter);
+      } catch {}
       view.querySelectorAll("[data-lite-filter]").forEach((b) => {
         const on = b === btn;
         b.classList.toggle("is-on", on);

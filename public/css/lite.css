@@ -221,6 +221,7 @@ html[data-lite="1"] .hero-bg {
 }
 html[data-lite="1"] .hero {
   background: var(--surface) !important;
+  color: var(--ink) !important;
   border: 1px solid var(--line) !important;
 }
 
