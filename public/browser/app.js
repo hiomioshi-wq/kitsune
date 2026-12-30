@@ -1882,11 +1882,47 @@ function tryEvalMath(raw) {
   } catch { return null; }
 }
 
+function tryUnitConvert(raw) {
+  const m = String(raw || "").trim().match(/^(-?\d+(?:\.\d+)?)\s*([a-z]+)\s+(?:to|in)\s+([a-z]+)$/i);
+  if (!m) return null;
+  const v = Number(m[1]);
+  const from = m[2].toLowerCase(), to = m[3].toLowerCase();
+  const pairs = {
+    "km>mi": (x) => x * 0.621371, "mi>km": (x) => x / 0.621371,
+    "m>ft": (x) => x * 3.28084, "ft>m": (x) => x / 3.28084,
+    "cm>in": (x) => x / 2.54, "in>cm": (x) => x * 2.54,
+    "kg>lb": (x) => x * 2.20462, "lb>kg": (x) => x / 2.20462,
+    "kg>lbs": (x) => x * 2.20462, "lbs>kg": (x) => x / 2.20462,
+    "g>oz": (x) => x * 0.035274, "oz>g": (x) => x / 0.035274,
+    "c>f": (x) => x * 9 / 5 + 32, "f>c": (x) => (x - 32) * 5 / 9,
+    "tb>gb": (x) => x * 1024, "gb>tb": (x) => x / 1024,
+    "gb>mb": (x) => x * 1024, "mb>gb": (x) => x / 1024,
+    "mb>kb": (x) => x * 1024, "kb>mb": (x) => x / 1024,
+  };
+  const fn = pairs[`${from}>${to}`];
+  if (!fn) return null;
+  const out = Number(fn(v).toPrecision(6));
+  return { expr: `${v} ${from} → ${to}`, result: `${out} ${to}` };
+}
+
 function updateOmniboxSuggestions(raw) {
   const q = raw.trim();
   const low = q.toLowerCase();
   if (!q) { closeOmniboxDropdown(); return; }
   const lead = [];
+  const unitHit = tryUnitConvert(q);
+  if (unitHit) {
+    lead.push({
+      label: `= ${unitHit.result}`,
+      sub: `${unitHit.expr} · Click to copy`,
+      kind: "Unit",
+      badgeCls: "calc",
+      run: () => {
+        navigator.clipboard?.writeText(unitHit.result).then(() => toast(`Copied ${unitHit.result}`), () => toast(unitHit.result));
+        closeOmniboxDropdown();
+      },
+    });
+  }
   const mathHit = tryEvalMath(q);
   if (mathHit) {
     lead.push({
@@ -2361,6 +2397,10 @@ function wire() {
     showGenericCtxMenu([
       { label: "Sort Tabs by Domain", run: sortSpaceTabsByDomain },
       { label: "Close Duplicate Tabs", run: dedupeSpaceTabs },
+      { label: "Copy Space Tabs as Markdown", run: () => {
+        const md = spaceTabs(state.activeSpaceId).map((t) => `- [${t.title}](${t.url})`).join("\n");
+        navigator.clipboard?.writeText(md).then(() => toast(`Copied ${spaceTabs(state.activeSpaceId).length} tab links`), () => toast("Couldn't copy."));
+      } },
       { label: "Save Space as Collection", run: saveCurrentSpaceAsCollection },
       { sep: true },
       { label: "Tab Overview Grid", run: openTabOverview },
