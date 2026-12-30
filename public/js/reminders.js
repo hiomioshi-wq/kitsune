@@ -80,7 +80,7 @@ export function startReminders() {
     try { localStorage.setItem("kitsune.reminded", today()); } catch {}
     const msg = "Time to read. Even ten minutes keeps your streak and your fox happy.";
     if ("Notification" in window && Notification.permission === "granted" && !document.hasFocus()) {
-      try { const n = new Notification("Kitsune", { body: msg, icon: "/icon.svg", tag: "kitsune-reminder" }); n.onclick = () => { focus(); n.close(); }; return; } catch {}
+      try { const n = new Notification("Kitsune", { body: msg, icon: "/icon-192.png", tag: "kitsune-reminder" }); n.onclick = () => { focus(); n.close(); }; return; } catch {}
     }
     toast(msg, { action: "Read now", ms: 12000, onAction: async () => {
       const st = await import("./store.js"), p = await st.allProgress();
