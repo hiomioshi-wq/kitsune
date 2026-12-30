@@ -406,7 +406,7 @@ async function renderLiteHome(view) {
 
     <div class="lite-foot-note">
       <span>Zero extra bloat: no background feeds, animations, external fonts, or widgets.</span>
-      <span><a href="/nojs.html" style="color:inherit;margin-right:12px">No-JS Mode</a><button class="link-btn" type="button" id="lite-exit">Switch to full Kitsune</button></span>
+      <span><button class="link-btn" type="button" id="lite-copy-link" style="margin-right:12px">Copy link</button><a href="/nojs.html" style="color:inherit;margin-right:12px">No-JS Mode</a><button class="link-btn" type="button" id="lite-exit">Switch to full Kitsune</button></span>
     </div>
   </div>`;
 
@@ -530,6 +530,22 @@ async function renderLiteHome(view) {
 
   $2("#hero-resume", view)?.addEventListener("click", () => openItem2(hero));
   view.querySelectorAll("[data-action=import]").forEach((b) => b.addEventListener("click", async () => (await import("./link.js")).openImport()));
+  $2("#lite-copy-link", view)?.addEventListener("click", async () => {
+    const u = new URL(location.origin + "/");
+    u.searchParams.set("lite", "1");
+    const t = getLiteTheme(), f = getLiteFont(), d = getLiteDensity();
+    if (t !== "system") u.searchParams.set("theme", t);
+    if (f !== "sans") u.searchParams.set("font", f);
+    if (d !== "cozy") u.searchParams.set("density", d);
+    u.hash = "home";
+    const btn = $2("#lite-copy-link", view);
+    try {
+      await navigator.clipboard.writeText(u.toString());
+      if (btn) { const orig = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = orig; }, 1600); }
+    } catch {
+      if (btn) btn.textContent = `${u.search}${u.hash}`;
+    }
+  });
   $2("#lite-exit", view)?.addEventListener("click", () => setLite(false, true));
 }
 function shelfSpines(items, prog) {
