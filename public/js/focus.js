@@ -121,6 +121,9 @@ export function startFocus(minutes = 25, onTick) {
   emit();
   toast(`Focus timer: ${minutes} minutes. Happy reading.`);
 }
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && running && !paused) tick();
+});
 
 export function toggleFocusPause(onTick) {
   if (onTick) listeners.add(onTick);
