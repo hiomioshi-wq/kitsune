@@ -631,20 +631,32 @@ function toggleMagnifier(force) {
   $("#r-stage").style.cursor = R.mag ? "crosshair" : "";
   toast(R.mag ? "Magnifier on. Move over the page; press M to turn it off." : "Magnifier off.");
 }
+let loupeRaf = 0, loupeX = 0, loupeY = 0;
 function moveLoupe(e) {
   if (!R.mag) return;
-  const img = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.tagName === "IMG" && x.closest("#r-pages"));
-  const loupe = $("#r-loupe");
-  if (!img) { loupe.hidden = true; return; }
-  const r = img.getBoundingClientRect(), st = $("#r-stage").getBoundingClientRect();
-  const Z = 2.6, size = 220;
-  loupe.hidden = false;
-  loupe.style.left = e.clientX - st.left - size / 2 + "px";
-  loupe.style.top = e.clientY - st.top - size / 2 + "px";
-  loupe.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
-  loupe.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
-  loupe.style.backgroundPosition = `${-(e.clientX - r.left) * Z + size / 2}px ${-(e.clientY - r.top) * Z + size / 2}px`;
-  loupe.style.filter = filterCss();
+  loupeX = e.clientX;
+  loupeY = e.clientY;
+  if (loupeRaf) return;
+  loupeRaf = requestAnimationFrame(() => {
+    loupeRaf = 0;
+    if (!R.mag) return;
+    const img = document.elementsFromPoint(loupeX, loupeY).find((x) => x.tagName === "IMG" && x.closest("#r-pages"));
+    const loupe = $("#r-loupe");
+    if (!img) { loupe.hidden = true; return; }
+    const r = img.getBoundingClientRect(), st = $("#r-stage").getBoundingClientRect();
+    const Z = 2.6, size = 220;
+    const src = img.currentSrc || img.src;
+    loupe.hidden = false;
+    loupe.style.left = loupeX - st.left - size / 2 + "px";
+    loupe.style.top = loupeY - st.top - size / 2 + "px";
+    if (loupe.dataset.src !== src) {
+      loupe.dataset.src = src;
+      loupe.style.backgroundImage = `url("${src}")`;
+    }
+    loupe.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+    loupe.style.backgroundPosition = `${-(loupeX - r.left) * Z + size / 2}px ${-(loupeY - r.top) * Z + size / 2}px`;
+    loupe.style.filter = filterCss();
+  });
 }
 
 // ---------- auto-scroll (long strip) ----------
