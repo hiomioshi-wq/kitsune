@@ -26,7 +26,7 @@ export function hashVec(text, dim) {
     }
   }
   let ss = 0; for (let i = 0; i < dim; i++) ss += v[i] * v[i];
-  const n = Math.sqrt(ss); if (n > 1e-6) for (let i = 0; i < dim; i++) v[i] /= n;
+  const n = Math.sqrt(ss); if (n > 1e-6) { const inv = 1 / n; for (let i = 0; i < dim; i++) v[i] *= inv; }
   return v;
 }
 
@@ -105,14 +105,16 @@ function topSoftmax(logits, labels, topK = 3) {
   const probs = new Float32Array(logits.length);
   let sum = 0;
   for (let i = 0; i < logits.length; i++) { probs[i] = Math.exp(logits[i] - mx); sum += probs[i]; }
-  for (let i = 0; i < probs.length; i++) probs[i] /= sum;
+  const inv = sum > 0 ? 1 / sum : 0;
+  for (let i = 0; i < probs.length; i++) probs[i] *= inv;
   return Array.from(probs, (p, i) => ({ label: labels?.[i] || `${i}`, confidence: p }))
     .sort((a, b) => b.confidence - a.confidence)
     .slice(0, topK);
 }
 
 export function extractAudioFeatures(samples) {
-  const n = samples.length;
+  const n = samples?.length || 0;
+  if (n < 8) return new Float32Array(16);
   let sq = 0, pk = 0, zcr = 0, d1 = 0, d2 = 0, d4 = 0;
   for (let i = 0; i < n; i++) {
     const v = samples[i], a = Math.abs(v);

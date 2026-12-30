@@ -25,7 +25,7 @@ function softmaxTop(logits, labels, topK = 3) {
   let mx = -Infinity; for (let i = 0; i < logits.length; i++) if (logits[i] > mx) mx = logits[i];
   const p = new Float32Array(logits.length); let sum = 0;
   for (let i = 0; i < logits.length; i++) { p[i] = Math.exp(logits[i] - mx); sum += p[i]; }
-  for (let i = 0; i < p.length; i++) p[i] /= sum;
+  const inv = sum > 0 ? 1 / sum : 0; for (let i = 0; i < p.length; i++) p[i] *= inv;
   return Array.from(p, (prob, i) => ({ label: labels?.[i] || `${i}`, confidence: prob }))
     .sort((a, b) => b.confidence - a.confidence).slice(0, topK);
 }

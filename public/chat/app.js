@@ -14,6 +14,7 @@ import {
 } from "/js/kitsune-omni.js";
 import { deepAgentSearch } from "/js/kitsune-agent-search.js";
 import { KITSUNE_IMAGE_MODELS, splitSpriteSheetFrames } from "/js/kitsune-image.js";
+import { KITSUNE_AUDIO_MODELS } from "/js/kitsune-audio.js";
 import {
   esc, fmtNum, fmtPct, drawPixelsToCanvas, drawWaveform, drawPianoRoll,
   playMelody, playWavBytes, downloadBlob, speakWithProsody,
@@ -206,11 +207,11 @@ function buildGroupedModelOptions(filter = "") {
         .filter((id) => id !== "kitsune-1k")
         .filter((id) => {
           if (!q) return true;
-          const m = KITSUNE_MODELS[id];
-          return `${id} ${m?.name || ""} ${fam} ${famLabel}`.toLowerCase().includes(q);
+          const m = KITSUNE_MODELS[id] || KITSUNE_IMAGE_MODELS[id] || KITSUNE_AUDIO_MODELS[id];
+          return `${id} ${m?.name || ""} ${m?.approxMB || ""} ${fam} ${famLabel}`.toLowerCase().includes(q);
         })
         .map((id) => {
-          const m = KITSUNE_MODELS[id];
+          const m = KITSUNE_MODELS[id] || KITSUNE_IMAGE_MODELS[id] || KITSUNE_AUDIO_MODELS[id];
           const label = m ? `${m.name} (${m.approxMB})` : id;
           return `<option value="${esc(id)}">${esc(label)}</option>`;
         })
@@ -279,6 +280,18 @@ function updateModelInfoText() {
   if (m) {
     $("#model-info-text").textContent = `${m.params.toLocaleString()} params · ${m.approxMB} int8 quantized · causal RoPE/SwiGLU Transformer.`;
     $("#badge-model").textContent = m.name;
+    return;
+  }
+  const im = KITSUNE_IMAGE_MODELS[val];
+  if (im) {
+    $("#model-info-text").textContent = `${im.imgSize}×${im.imgSize} RGB${im.frames ? ` (${im.frames}×${im.frameSize}px)` : ""} · ${im.approxMB} int8 flow-matching.`;
+    $("#badge-model").textContent = im.name;
+    return;
+  }
+  const am = KITSUNE_AUDIO_MODELS[val];
+  if (am) {
+    $("#model-info-text").textContent = `${am.sampleRate / 1000}kHz × ${am.durationSec.toFixed(2)}s · ${am.approxMB} int8 flow-matching.`;
+    $("#badge-model").textContent = am.name;
     return;
   }
   const entry = findModelEntry(val);

@@ -63,10 +63,10 @@ export const KITSUNE_IMAGE_MODELS = {
   },
   "kitsune-image-omega": {
     id: "kitsune-image-omega",
-    name: "Kitsune Image Omega (256px · ~204M)",
+    name: "Kitsune Image Omega (256px · 101.8M · 6B)",
     imgSize: 256,
     weightsUrl: OMEGA_WEIGHTS_URL,
-    approxMB: "196.0 MB",
+    approxMB: "98.4 MB",
   },
   "kitsune-animate": {
     id: "kitsune-animate",
@@ -276,8 +276,8 @@ function rmsnorm(out, x, g) {
   for (let i = 0; i < n; i++) out[i] = x[i] * inv * g[i];
 }
 
-function forwardVelocity(m, x, cond, tEmb, buf) {
-  const { xDim, condDim, tDim } = m;
+function forwardVelocity(m, x, cond, tEmb, buf, out) {
+  const { xDim, condDim } = m;
   buf.xin.set(x, 0);
   if (cond) buf.xin.set(cond, xDim);
   else buf.xin.fill(0, xDim, xDim + condDim);
@@ -292,7 +292,6 @@ function forwardVelocity(m, x, cond, tEmb, buf) {
     matvecQ8Bias(buf.h, blk.w2, buf.z, blk.b2, true);
   }
   rmsnorm(buf.u, buf.h, m.rmsOut);
-  const out = new Float32Array(xDim);
   matvecQ8Bias(out, m.wOut, buf.u, m.bOut, false);
   return out;
 }
@@ -381,15 +380,17 @@ export async function generateImage(
     h: new Float32Array(hidden),
     u: new Float32Array(hidden),
     z: new Float32Array(hidden),
+    vCond: new Float32Array(xDim),
+    vUncond: new Float32Array(xDim),
   };
 
   const dt = 1 / steps;
   for (let s = 0; s < steps; s++) {
     const t = s * dt;
     embedTime(t, tEmb, tDim);
-    const vCond = forwardVelocity(m, x, cond, tEmb, buf);
+    const vCond = forwardVelocity(m, x, cond, tEmb, buf, buf.vCond);
     if (guidance > 1.0 && prompt && prompt.trim()) {
-      const vUncond = forwardVelocity(m, x, null, tEmb, buf);
+      const vUncond = forwardVelocity(m, x, null, tEmb, buf, buf.vUncond);
       for (let i = 0; i < xDim; i++) {
         const v = vUncond[i] + guidance * (vCond[i] - vUncond[i]);
         x[i] += v * dt;

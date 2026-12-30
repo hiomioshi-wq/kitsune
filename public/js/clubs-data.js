@@ -1000,9 +1000,11 @@ export async function forfeitWar() {
 
 // ---------- Invite Links & Club Progress Contributions ----------
 
+const _TE_CLUBS = new TextEncoder();
+const _TD_CLUBS = new TextDecoder("utf-8", { fatal: true });
 const b64url = {
   enc(str) {
-    const bytes = new TextEncoder().encode(str);
+    const bytes = _TE_CLUBS.encode(str);
     let bin = "";
     for (const b of bytes) bin += String.fromCharCode(b);
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -1013,7 +1015,7 @@ const b64url = {
     const bin = atob(s);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return _TD_CLUBS.decode(bytes);
   },
 };
 

@@ -124,7 +124,7 @@ export function hashVecV2(text, dim = 256) {
     v[hb % dim] += ((hb >>> 8) & 1) === 0 ? 0.75 : -0.75;
   }
   let ss = 0; for (let i = 0; i < dim; i++) ss += v[i] * v[i];
-  const n = Math.sqrt(ss); if (n > 1e-6) for (let i = 0; i < dim; i++) v[i] /= n;
+  const n = Math.sqrt(ss); if (n > 1e-6) { const inv = 1 / n; for (let i = 0; i < dim; i++) v[i] *= inv; }
   return v;
 }
 
@@ -154,7 +154,7 @@ function softmaxSorted(logits, labels) {
   let mx = -Infinity; for (let i = 0; i < logits.length; i++) if (logits[i] > mx) mx = logits[i];
   const p = new Float32Array(logits.length); let sum = 0;
   for (let i = 0; i < logits.length; i++) { p[i] = Math.exp(logits[i] - mx); sum += p[i]; }
-  for (let i = 0; i < p.length; i++) p[i] /= sum;
+  const inv = sum > 0 ? 1 / sum : 0; for (let i = 0; i < p.length; i++) p[i] *= inv;
   return Array.from(p, (prob, i) => ({ route: labels[i], confidence: prob }))
     .sort((a, b) => b.confidence - a.confidence);
 }
@@ -272,6 +272,8 @@ function repetitionRatio(text) {
   return dupes / Math.max(1, words.length - 1);
 }
 
+const SCORE_STOP = new Set(["the", "and", "for", "with", "that", "this", "from", "what", "who", "are", "was", "about", "into", "your", "have"]);
+const SCORE_ENTITIES = ["kitsu", "odo finch", "odo", "pell", "saltwick", "low fennel", "hollow pine", "frankenstein"];
 export function scoreResponse(query, candidate) {
   const clean = String(candidate || "").trim();
   if (!clean) return -1;
@@ -283,7 +285,7 @@ export function scoreResponse(query, candidate) {
   const cLower = clean.toLowerCase();
   // Entity grounding bonus: reward answers that mention queried Kitsune entities
   let entityBonus = 0;
-  for (const ent of ["kitsu", "odo finch", "odo", "pell", "saltwick", "low fennel", "hollow pine", "frankenstein"]) {
+  for (const ent of SCORE_ENTITIES) {
     if (qLower.includes(ent)) entityBonus += cLower.includes(ent) ? 0.18 : -0.12;
   }
   const repPenalty = repetitionRatio(clean) * 0.8;
@@ -291,8 +293,7 @@ export function scoreResponse(query, candidate) {
   const lenScore = Math.min(1, clean.length / 70) * 0.15;
   const shortPenalty = clean.length < 10 ? 0.3 : 0.0;
   // General lexical overlap bonus beyond hardcoded entity list
-  const stop = new Set(["the", "and", "for", "with", "that", "this", "from", "what", "who", "are", "was", "about", "into", "your", "have"]);
-  const qTokens = new Set((qLower.match(/[a-z0-9]{3,}/g) || []).filter((t) => !stop.has(t)));
+  const qTokens = new Set((qLower.match(/[a-z0-9]{3,}/g) || []).filter((t) => !SCORE_STOP.has(t)));
   let overlapHits = 0;
   for (const tok of qTokens) if (cLower.includes(tok)) overlapHits++;
   const overlapBonus = qTokens.size ? (overlapHits / qTokens.size) * 0.15 : 0;
@@ -335,15 +336,16 @@ function pickMusicMood(prompt, analysis) {
 
 // Dominant color extractor + kitsune-colorname grounding
 export async function dominantColorName(pixels) {
-  const isRGBA = pixels.length % 4 === 0 && pixels.length / 4 === 32 * 32 || pixels.length === 64 * 64 * 4;
+  const isRGBA = pixels.length > 0 && pixels.length % 4 === 0 && Number.isInteger(Math.sqrt(pixels.length / 4));
   const stride = isRGBA ? 4 : 3;
-  const count = Math.floor(pixels.length / stride);
+  const count = Math.floor((pixels?.length || 0) / stride);
+  if (!count) return { hex: "#000000", rgb: [0, 0, 0], name: "slate", confidence: 0 };
   let r = 0, g = 0, b = 0;
   for (let i = 0; i < count; i++) { r += pixels[i * stride]; g += pixels[i * stride + 1]; b += pixels[i * stride + 2]; }
   r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
   const hx = (v) => v.toString(16).padStart(2, "0");
   let named = { label: "slate", confidence: 0 };
-  try { named = (await nameColor(r, g, b, 1))[0]; } catch {}
+  try { named = (await nameColor(r, g, b, 1))?.[0] || named; } catch {}
   return { hex: `#${hx(r)}${hx(g)}${hx(b)}`, rgb: [r, g, b], name: named.label, confidence: named.confidence };
 }
 
@@ -407,7 +409,7 @@ export async function omniGenerateVerifiedImage(prompt, { model = "kitsune-image
     if (!best || conf > best.confidence) best = item;
     if (conf >= minConfidence) break;
   }
-  return { ...best, attempts, selfCorrected: attempts > 1 };
+  return { ...(best || {}), attempts, selfCorrected: attempts > 1 };
 }
 
 // Cross-modal captioning: factually grounded Image -> Vision + Style + ColorName (zero hallucination!)

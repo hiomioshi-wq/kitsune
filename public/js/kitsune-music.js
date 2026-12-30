@@ -28,7 +28,7 @@ function hashVec(text, dim) {
     }
   }
   let ss = 0; for (let i = 0; i < dim; i++) ss += v[i] * v[i];
-  const n = Math.sqrt(ss); if (n > 1e-6) for (let i = 0; i < dim; i++) v[i] /= n;
+  const n = Math.sqrt(ss); if (n > 1e-6) { const inv = 1 / n; for (let i = 0; i < dim; i++) v[i] *= inv; }
   return v;
 }
 function readQ8(view, bytes, ref, rows, cols) {

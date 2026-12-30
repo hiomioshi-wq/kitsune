@@ -26,7 +26,7 @@ function hashVec(text, dim) {
     }
   }
   let ss = 0; for (let i = 0; i < dim; i++) ss += v[i] * v[i];
-  const n = Math.sqrt(ss); if (n > 1e-6) for (let i = 0; i < dim; i++) v[i] /= n;
+  const n = Math.sqrt(ss); if (n > 1e-6) { const inv = 1 / n; for (let i = 0; i < dim; i++) v[i] *= inv; }
   return v;
 }
 function readQ8(view, bytes, ref, rows, cols) {
@@ -69,7 +69,9 @@ export function loadFromBuffer(arrayBuffer) {
 
 export async function loadKitsuneEmbed({ weightsUrl = DEFAULT_WEIGHTS_URL } = {}) {
   if (model) return { id: "kitsune-embed", params: model.nParams, dim: model.outDim, sizeBytes: model.sizeBytes };
-  return loadFromBuffer(await fetch(weightsUrl).then((r) => r.arrayBuffer()));
+  const r = await fetch(weightsUrl);
+  if (!r.ok) throw new Error(`Failed to fetch ${weightsUrl}: ${r.status}`);
+  return loadFromBuffer(await r.arrayBuffer());
 }
 
 export function embedText(text) {
@@ -81,13 +83,14 @@ export function embedText(text) {
   const e = new Float32Array(model.outDim);
   matvec(e, model.w2, h, model.b2);
   let ss = 0; for (let i = 0; i < e.length; i++) ss += e[i] * e[i];
-  const n = Math.sqrt(ss); if (n > 1e-6) for (let i = 0; i < e.length; i++) e[i] /= n;
+  const n = Math.sqrt(ss); if (n > 1e-6) { const inv = 1 / n; for (let i = 0; i < e.length; i++) e[i] *= inv; }
   return e;
 }
 
 export function cosineSimilarity(a, b) {
   let dot = 0;
-  for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
+  const len = Math.min(a?.length || 0, b?.length || 0);
+  for (let i = 0; i < len; i++) dot += a[i] * b[i];
   return dot;
 }
 

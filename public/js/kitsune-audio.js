@@ -40,19 +40,19 @@ export const KITSUNE_AUDIO_MODELS = {
   },
   "kitsune-audio-colossus": {
     id: "kitsune-audio-colossus",
-    name: "Kitsune Audio Colossus (6.0s · ~50M)",
+    name: "Kitsune Audio Colossus (6.0s · 49.9M)",
     sampleRate: 16000,
     durationSec: 6.0,
     weightsUrl: "/models/kitsune-audio-colossus.bin",
-    approxMB: "48.0 MB",
+    approxMB: "48.2 MB",
   },
   "kitsune-audio-omega": {
     id: "kitsune-audio-omega",
-    name: "Kitsune Audio Omega (6.0s · ~101M)",
+    name: "Kitsune Audio Omega (6.0s · 50.2M · 6B)",
     sampleRate: 16000,
     durationSec: 6.0,
     weightsUrl: "/models/kitsune-audio-omega.bin",
-    approxMB: "97.0 MB",
+    approxMB: "48.5 MB",
   },
 };
 

@@ -79,7 +79,8 @@ export async function classifyImage(pixels, { topK = 5 } = {}) {
   const probs = new Float32Array(logits.length);
   let sum = 0;
   for (let i = 0; i < logits.length; i++) { probs[i] = Math.exp(logits[i] - mx); sum += probs[i]; }
-  for (let i = 0; i < probs.length; i++) probs[i] /= sum;
+  const inv = sum > 0 ? 1 / sum : 0;
+  for (let i = 0; i < probs.length; i++) probs[i] *= inv;
 
   return Array.from(probs, (prob, idx) => ({
     label: labels?.[idx] || `class-${idx}`,

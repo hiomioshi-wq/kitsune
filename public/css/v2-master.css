@@ -33,11 +33,14 @@ html[data-kitsune-ui="v2"] .v2-lp {
 html[data-kitsune-ui="v2"] .v2-lp-search input,
 html[data-kitsune-ui="v2"] .v2-lp-search input[type="search"],
 html[data-kitsune-ui="v2"] .v2-lp-search input:focus,
-html[data-kitsune-ui="v2"] .v2-lp-search input[type="search"]:focus {
+html[data-kitsune-ui="v2"] .v2-lp-search input:focus-visible,
+html[data-kitsune-ui="v2"] .v2-lp-search input[type="search"]:focus,
+html[data-kitsune-ui="v2"] .v2-lp-search input[type="search"]:focus-visible {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   outline: none !important;
+  outline-offset: 0 !important;
   padding: 2px 0 !important;
   border-radius: 0 !important;
 }

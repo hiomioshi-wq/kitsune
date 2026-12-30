@@ -451,8 +451,10 @@ function mountTabs(view, params = []) {
     }
     if (!loaders[key] || loaded.has(key)) return;
     loaded.add(key);
-    const panel = box.querySelector("#st-" + key);
+    const panel = box.querySelector("#st-" + key) || sections.get(key);
+    if (!panel) return;
     loaders[key](panel).catch((error) => {
+      if (!panel) return;
       panel.innerHTML = `<p class="muted" role="status">${esc(error.message)}</p><button class="btn" type="button">Retry</button>`;
       panel.querySelector("button").onclick = () => open(key);
       loaded.delete(key);

@@ -24,7 +24,7 @@ export function hashVecUnicode(text, dim = 128) {
     v[h % dim] += ((h >>> 8) & 1) === 0 ? 0.6 : -0.6;
   }
   let ss = 0; for (let i = 0; i < dim; i++) ss += v[i] * v[i];
-  const n = Math.sqrt(ss); if (n > 1e-6) for (let i = 0; i < dim; i++) v[i] /= n;
+  const n = Math.sqrt(ss); if (n > 1e-6) { const inv = 1 / n; for (let i = 0; i < dim; i++) v[i] *= inv; }
   return v;
 }
 
@@ -49,7 +49,7 @@ function softmaxTop(logits, labels, topK = 3) {
   let mx = -Infinity; for (let i = 0; i < logits.length; i++) if (logits[i] > mx) mx = logits[i];
   const p = new Float32Array(logits.length); let sum = 0;
   for (let i = 0; i < logits.length; i++) { p[i] = Math.exp(logits[i] - mx); sum += p[i]; }
-  for (let i = 0; i < p.length; i++) p[i] /= sum;
+  const inv = sum > 0 ? 1 / sum : 0; for (let i = 0; i < p.length; i++) p[i] *= inv;
   return Array.from(p, (prob, i) => ({ label: labels?.[i] || `${i}`, confidence: prob }))
     .sort((a, b) => b.confidence - a.confidence).slice(0, topK);
 }

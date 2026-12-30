@@ -4,7 +4,9 @@
 // Atmosphere / Vibe / Click-Sparkles / Postcard Snap layer, and auto-launches
 // a cinematic 60fps Grand Tour flyover panning across the entire 1,792×1,536
 // tile (2.75M+ tiles) world to showcase its massive scale & features.
-import { render as renderWorldBundle } from "./world.bundle.js?v=cam3";
+// World bundle is loaded lazily inside render() so #world responds immediately.
+let _worldBundlePromise = null;
+const loadWorldBundle = () => (_worldBundlePromise ||= import("./world.bundle.js?v=cam3"));
 
 const POLISH_STYLE_ID = "kw-world-polish";
 const PREFS_KEY = "kitsune_world_fx_prefs_v1";
@@ -2034,6 +2036,21 @@ function createGrandTour(wd, fx) {
 
 export async function render(view, name, params) {
   injectPolishStyles();
+  document.title = "World · Kitsune";
+  const crumbs = document.getElementById("crumbs");
+  if (crumbs) crumbs.innerHTML = "<strong>World</strong>";
+  view.innerHTML = `<div class="empty" style="padding:56px 24px"><svg class="empty-fox"><use href="#fox"/></svg><p><strong>Loading Kitsune World…</strong><br><span class="muted">Preparing the map and regions.</span></p></div>`;
+  let renderWorldBundle;
+  try {
+    ({ render: renderWorldBundle } = await loadWorldBundle());
+  } catch (err) {
+    _worldBundlePromise = null;
+    if (!view.isConnected) return;
+    view.innerHTML = `<div class="empty"><svg class="empty-fox"><use href="#fox"/></svg><p><strong>Could not load Kitsune World.</strong> ${String(err?.message || err)}</p><a class="btn" href="#home">Go home</a></div>`;
+    return;
+  }
+  if (!view.isConnected) return;
+  view.innerHTML = "";
   // Set before bundle mounts so the starter "You're awake" popup doesn't interrupt the flyover.
   const autoStartTour = !params || params.length === 0;
   if (autoStartTour) {
