@@ -59,7 +59,8 @@
       <div class="sb-top">
         <div class="sb-brand">
           <div class="brand-dot" aria-hidden="true"></div>
-          <span>Kitsune Browser</span>
+          <span>Kitsune</span>
+          <span class="brand-pill">Browser</span>
         </div>
         <div class="sb-top-actions">
           <button id="zen-btn" class="icon-btn sm" type="button" title="Focus / Zen Mode (Alt+Z)" aria-label="Focus mode">
@@ -70,6 +71,15 @@
           </button>
         </div>
       </div>
+
+      <!-- Compact Command / Quick-Jump Trigger -->
+      <button id="sb-cmdk-btn" class="sb-jump-btn" type="button" title="Open Command Palette (Ctrl/Cmd+K)" aria-label="Quick jump command palette">
+        <span class="sb-jump-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <span class="sb-jump-txt">Jump, search, or run…</span>
+        <kbd>⌘K</kbd>
+      </button>
 
       <!-- Pinned Suite Launcher -->
       <div class="pinned-grid" id="pinned-grid" aria-label="Pinned Kitsune apps">
@@ -84,11 +94,6 @@
         <button class="pin-tile" data-nav="/" title="Main Kitsune App">🦊<span>Kitsune</span></button>
       </div>
 
-      <!-- Compact Sidebar Omnibox -->
-      <form id="sb-omni-form" class="sb-omni">
-        <input id="omni-input" type="text" placeholder="Search, URL, or !bang…" autocomplete="off" spellcheck="false" aria-label="Sidebar address bar">
-      </form>
-
       <!-- Arc-Style Workspaces / Spaces Bar -->
       <div class="sb-section-head">
         <span>Spaces</span>
@@ -96,27 +101,32 @@
       </div>
       <div class="spaces-bar" id="spaces-bar" role="tablist" aria-label="Tab spaces"></div>
 
-      <!-- Tabs List (Pinned + Regular) -->
-      <div class="sb-section-head" style="margin-top:4px">
-        <span id="tab-count-label">Tabs</span>
-        <div class="sb-head-actions">
-          <button id="tab-filter-btn" class="mini-plus" type="button" title="Filter tabs" aria-label="Filter tabs">⌕</button>
-          <button id="reopen-tab-btn" class="mini-plus" type="button" title="Reopen closed tab (Ctrl+Shift+T)" aria-label="Reopen closed tab">↺</button>
-          <button id="new-tab-btn" class="mini-plus" type="button" title="New Tab (Ctrl+T)" aria-label="New tab">+</button>
+      <!-- Scrollable Middle: Tabs & Bookmarks -->
+      <div class="sb-scroll">
+        <div class="sb-section-head">
+          <span id="tab-count-label">Tabs</span>
+          <div class="sb-head-actions">
+            <button id="tab-sort-btn" class="mini-plus" type="button" title="Sort &amp; manage tabs (dedupe / sort by domain)" aria-label="Manage tabs">⋯</button>
+            <button id="tab-filter-btn" class="mini-plus" type="button" title="Filter tabs" aria-label="Filter tabs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <button id="reopen-tab-btn" class="mini-plus" type="button" title="Reopen closed tab (Ctrl+Shift+T)" aria-label="Reopen closed tab">↺</button>
+            <button id="new-tab-btn" class="mini-plus" type="button" title="New Tab (Ctrl+T)" aria-label="New tab">+</button>
+          </div>
         </div>
-      </div>
-      <input id="tab-filter-input" class="tab-filter" type="search" placeholder="Filter tabs…" hidden autocomplete="off">
-      <div class="pinned-tabs-list" id="pinned-tabs-list"></div>
-      <div class="tab-list" id="tab-list" role="tablist"></div>
+        <input id="tab-filter-input" class="tab-filter" type="search" placeholder="Filter tabs…" hidden autocomplete="off">
+        <div class="pinned-tabs-list" id="pinned-tabs-list"></div>
+        <div class="tab-list" id="tab-list" role="tablist" aria-label="Open tabs"></div>
 
-      <!-- Bookmarks -->
-      <div class="sb-section-head" style="margin-top:8px">
-        <span class="sb-link-head" data-nav="kitsune://bookmarks" role="button" tabindex="0" title="Open Bookmarks Manager">Bookmarks</span>
-        <button id="bm-toggle-btn" class="mini-plus" type="button" title="Bookmark current tab (Ctrl+D)" aria-label="Bookmark current tab">☆</button>
+        <!-- Bookmarks -->
+        <div class="sb-section-head sb-bm-head">
+          <span class="sb-link-head" data-nav="kitsune://bookmarks" role="button" tabindex="0" title="Open Bookmarks Manager">Bookmarks</span>
+          <button id="bm-toggle-btn" class="mini-plus" type="button" title="Bookmark current tab (Ctrl+D)" aria-label="Bookmark current tab">☆</button>
+        </div>
+        <div class="bm-list" id="bm-list"></div>
       </div>
-      <div class="bm-list" id="bm-list"></div>
 
-      <!-- Sidebar Footer -->
+      <!-- Pinned Sidebar Footer -->
       <div class="sb-footer">
         <button class="sb-foot-btn" data-nav="kitsune://bookmarks" type="button" title="Bookmarks &amp; Reading List">
           <span>📚</span> Reading <em id="rl-badge" class="badge-pill" hidden>0</em>
@@ -126,6 +136,9 @@
         </button>
       </div>
     </aside>
+
+    <!-- Mobile Sidebar Scrim -->
+    <div class="sb-scrim" id="sb-scrim" hidden aria-hidden="true"></div>
 
     <!-- Main Viewport -->
     <div class="br-main">
@@ -152,8 +165,14 @@
         <div class="top-omni-wrap">
           <form id="top-omni-form" class="top-url-bar">
             <span class="url-proto" id="url-proto" aria-hidden="true">✦</span>
+            <span class="url-mode-badge" id="url-mode-badge">Start</span>
             <input id="top-url-input" type="text" placeholder="Search, enter URL, or try !w kitsune · !gh · !arx · !api…" autocomplete="off" spellcheck="false" aria-label="URL bar">
-            <button id="copy-url-btn" class="url-inline-btn" type="button" title="Copy URL" aria-label="Copy URL" hidden>⧉</button>
+            <button id="top-bm-btn" class="url-inline-btn" type="button" title="Bookmark current tab (Ctrl+D)" aria-label="Bookmark current tab" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            </button>
+            <button id="copy-url-btn" class="url-inline-btn" type="button" title="Copy URL" aria-label="Copy URL" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
           </form>
           <div id="top-suggest" class="omni-dropdown" hidden></div>
         </div>
@@ -165,9 +184,11 @@
             <button id="mode-direct-btn" class="seg-btn" type="button" title="Load directly in iframe">Direct</button>
           </div>
           <button id="read-later-btn" class="pill-btn" type="button" title="Save to Reading List">＋ Read</button>
-          <button id="wayback-btn" class="pill-btn" type="button" title="Open latest Wayback Machine snapshot">Wayback</button>
-          <button id="info-btn" class="pill-btn" type="button" title="Page info &amp; Open Graph preview">Info</button>
-          <button id="open-ext-btn" class="pill-btn" type="button" title="Open current URL in a real browser tab">↗</button>
+          <button id="wayback-btn" class="pill-btn hide-compact" type="button" title="Open latest Wayback Machine snapshot">Wayback</button>
+          <button id="info-btn" class="pill-btn hide-compact" type="button" title="Page info &amp; Open Graph preview">Info</button>
+          <button id="open-ext-btn" class="icon-btn" type="button" title="Open current URL in a real browser tab" aria-label="Open in new browser tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+          </button>
         </div>
 
         <div class="nav-btns">
@@ -180,7 +201,7 @@
           <button id="notes-btn" class="icon-btn" type="button" title="Toggle Notes &amp; Clipper Drawer (Alt+N)" aria-label="Toggle Notes Drawer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
           </button>
-          <button id="cmdk-btn" class="pill-btn" type="button" title="Command Palette (Ctrl/Cmd+K)">⌘K</button>
+          <button id="cmdk-btn" class="pill-btn cmdk-trigger" type="button" title="Command Palette (Ctrl/Cmd+K)">⌘K</button>
         </div>
       </header>
 
@@ -188,12 +209,12 @@
       <div class="load-bar" id="load-bar" hidden><div class="load-bar-fill"></div></div>
 
       <!-- Find-in-Page Floating Bar (Ctrl/Cmd+F) -->
-      <div class="find-bar" id="find-bar" hidden>
+      <div class="find-bar" id="find-bar" hidden role="search" aria-label="Find in page">
         <input id="find-input" type="text" placeholder="Find in page…" autocomplete="off">
         <span id="find-count" class="find-count">0/0</span>
-        <button id="find-prev" class="icon-btn sm" type="button" title="Previous match">↑</button>
-        <button id="find-next" class="icon-btn sm" type="button" title="Next match">↓</button>
-        <button id="find-close" class="icon-btn sm" type="button" title="Close (Esc)">×</button>
+        <button id="find-prev" class="icon-btn sm" type="button" title="Previous match" aria-label="Previous match">↑</button>
+        <button id="find-next" class="icon-btn sm" type="button" title="Next match" aria-label="Next match">↓</button>
+        <button id="find-close" class="icon-btn sm" type="button" title="Close (Esc)" aria-label="Close find bar">×</button>
       </div>
 
       <!-- Workspace Body: Primary Pane + Optional Split Pane + Optional Notes Drawer -->
@@ -207,6 +228,9 @@
               <div class="nt-date" id="nt-date"></div>
               <h1 id="nt-greeting">Good evening.</h1>
               <form id="nt-search-form" class="nt-search">
+                <span class="nt-search-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </span>
                 <input id="nt-search-input" type="text" placeholder="Search with Kitsune Search, enter URL, or use !bang…" autocomplete="off">
                 <button class="pill-btn primary" type="submit">Search</button>
               </form>
@@ -229,6 +253,7 @@
               <div class="nt-widget">
                 <div class="ntw-head"><strong>Focus Timer</strong><span id="pomo-phase" class="api-badge">Focus</span></div>
                 <div class="pomo-display" id="pomo-display">25:00</div>
+                <div class="pomo-track" aria-hidden="true"><div class="pomo-fill" id="pomo-fill"></div></div>
                 <div class="pomo-btns">
                   <button class="pill-btn primary sm" id="pomo-toggle" type="button">Start</button>
                   <button class="pill-btn sm" id="pomo-reset" type="button">Reset</button>
@@ -237,7 +262,13 @@
                 <div class="ntw-sub" id="pomo-sessions">0 focus sessions completed</div>
               </div>
               <div class="nt-widget">
-                <div class="ntw-head"><strong>Quick Tasks</strong><span id="todo-count" class="ntw-sub">0/0</span></div>
+                <div class="ntw-head">
+                  <strong>Quick Tasks</strong>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <button id="todo-clear-done" class="ghost-btn" type="button" hidden style="padding:1px 6px;font-size:10px">Clear done</button>
+                    <span id="todo-count" class="ntw-sub">0/0</span>
+                  </div>
+                </div>
                 <form id="todo-form" class="todo-form">
                   <input id="todo-input" type="text" placeholder="Add a focus task…" autocomplete="off">
                   <button class="pill-btn sm" type="submit">+</button>
@@ -245,11 +276,19 @@
                 <div id="todo-list" class="todo-list"></div>
               </div>
               <div class="nt-widget">
-                <div class="ntw-head"><strong>Daily Wikipedia</strong><button id="wiki-refresh-btn" class="ghost-btn" type="button">↻</button></div>
+                <div class="ntw-head"><strong>Daily Wikipedia</strong><button id="wiki-refresh-btn" class="ghost-btn" type="button" title="Load random discovery">↻</button></div>
                 <div id="wiki-daily-body" class="wiki-daily-body">
                   <p class="ntw-sub">Click ↻ to load a random Wikipedia discovery right on your start page.</p>
                 </div>
               </div>
+            </div>
+
+            <div class="nt-section" id="nt-open-section" hidden>
+              <div class="nt-sec-head">
+                <h2>Continue Browsing</h2>
+                <button id="nt-open-ov-btn" class="ghost-btn" type="button">Overview ›</button>
+              </div>
+              <div class="nt-resume-row" id="nt-resume-row"></div>
             </div>
 
             <div class="nt-section">
@@ -285,6 +324,9 @@
             <div class="sr-inner">
               <div class="sr-head">
                 <form id="sr-form" class="nt-search sr-bar">
+                  <span class="nt-search-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  </span>
                   <input id="sr-input" type="text" placeholder="Search with Kitsune Search…" autocomplete="off">
                   <button class="pill-btn primary" type="submit">Search</button>
                 </form>
@@ -295,6 +337,7 @@
                   <button class="sr-tab" data-sr-tab="code" type="button">Code</button>
                   <button class="sr-tab" data-sr-tab="discuss" type="button">Discuss</button>
                 </div>
+                <div class="sr-bang-row" id="sr-bang-row" aria-label="Search this query elsewhere"></div>
                 <div class="sr-meta" id="sr-meta"></div>
               </div>
               <div id="sr-body" class="sr-body"></div>
@@ -303,24 +346,29 @@
 
           <!-- Native Reader Mode & Interactive JSON Inspector (/api/browse) -->
           <section class="reader-mode-view" id="reader-mode-view" hidden>
-            <div class="rm-progress" id="rm-progress"><div id="rm-progress-fill"></div></div>
-            <div class="rm-toolbar" id="rm-toolbar">
-              <button class="rm-btn" id="rm-dec" type="button" title="Smaller text">A−</button>
-              <button class="rm-btn" id="rm-inc" type="button" title="Larger text">A+</button>
-              <button class="rm-btn" id="rm-font" type="button" title="Switch Serif / Sans">Serif</button>
-              <button class="rm-btn" id="rm-width" type="button" title="Cycle reading width">Width</button>
-              <span class="rm-sep"></span>
-              <button class="rm-btn" id="rm-outline-btn" type="button" title="Toggle article outline &amp; key terms">Outline</button>
-              <button class="rm-btn" id="rm-cite-btn" type="button" title="Generate APA/MLA/Chicago/BibTeX citation">Cite</button>
-              <button class="rm-btn" id="rm-tts" type="button" title="Read aloud (Web Speech)">Read Aloud</button>
-              <button class="rm-btn" id="rm-clip" type="button" title="Save snippet to Notes Drawer">Clip</button>
-              <button class="rm-btn" id="rm-copy" type="button" title="Copy clean content">Copy</button>
-              <button class="rm-btn" id="rm-export" type="button" title="Download as Markdown or JSON">Save</button>
-              <button class="rm-btn" id="rm-print" type="button" title="Print / Save PDF">Print</button>
-              <button class="rm-btn accent" id="rm-to-studio" type="button" title="Send article to Kitsune Studio">Studio</button>
+            <div class="rm-progress" id="rm-progress" aria-hidden="true"><div id="rm-progress-fill"></div></div>
+            <div class="rm-content-wrap">
+              <div class="rm-toolbar" id="rm-toolbar">
+                <button class="rm-btn" id="rm-dec" type="button" title="Smaller text">A−</button>
+                <button class="rm-btn" id="rm-inc" type="button" title="Larger text">A+</button>
+                <button class="rm-btn" id="rm-font" type="button" title="Switch Serif / Sans">Serif</button>
+                <button class="rm-btn" id="rm-paper" type="button" title="Cycle reading paper tint">Paper</button>
+                <button class="rm-btn" id="rm-lead" type="button" title="Cycle line spacing">Leading</button>
+                <button class="rm-btn" id="rm-width" type="button" title="Cycle reading width">Width</button>
+                <span class="rm-sep"></span>
+                <button class="rm-btn" id="rm-outline-btn" type="button" title="Toggle article outline &amp; key terms">Outline</button>
+                <button class="rm-btn" id="rm-cite-btn" type="button" title="Generate APA/MLA/Chicago/BibTeX citation">Cite</button>
+                <button class="rm-btn" id="rm-tts" type="button" title="Read aloud (Web Speech)">Read Aloud</button>
+                <button class="rm-btn" id="rm-bm" type="button" title="Bookmark page (Ctrl+D)">☆</button>
+                <button class="rm-btn" id="rm-clip" type="button" title="Save snippet to Notes Drawer">Clip</button>
+                <button class="rm-btn" id="rm-copy" type="button" title="Copy clean content">Copy</button>
+                <button class="rm-btn" id="rm-export" type="button" title="Download as Markdown or JSON">Save</button>
+                <button class="rm-btn" id="rm-print" type="button" title="Print / Save PDF">Print</button>
+                <button class="rm-btn accent" id="rm-to-studio" type="button" title="Send article to Kitsune Studio">Studio</button>
+              </div>
+              <aside class="rm-outline" id="rm-outline" hidden></aside>
+              <article class="rm-article" id="rm-article"></article>
             </div>
-            <aside class="rm-outline" id="rm-outline" hidden></aside>
-            <article class="rm-article" id="rm-article"></article>
           </section>
 
           <!-- 320+ APIs & Knowledge Hub View -->
@@ -334,6 +382,7 @@
                     <p>Query Wikipedia, mental-focus &amp; block-breaking APIs, books, anime/manga, NASA, museums, weather, finance, and dev endpoints directly through Kitsune's proxy.</p>
                   </div>
                   <div class="apis-head-btns">
+                    <button id="api-surprise-btn" class="pill-btn" type="button" title="Preview a random open JSON API">🎲 Surprise</button>
                     <button id="api-add-btn" class="pill-btn primary" type="button">+ Add API</button>
                     <button id="api-ping-batch-btn" class="pill-btn" type="button">Ping Visible</button>
                   </div>
@@ -394,7 +443,15 @@
                   <button id="hist-clear-all-btn" class="pill-btn" type="button">Clear All History</button>
                 </div>
               </div>
-              <input id="hist-search-input" class="api-search" type="search" placeholder="Search visited pages &amp; queries…" autocomplete="off" style="margin-bottom:18px">
+              <div class="pv-toolbar">
+                <input id="hist-search-input" class="api-search" type="search" placeholder="Search visited pages &amp; queries…" autocomplete="off">
+                <div class="sr-tabs" id="hist-filter-tabs" role="tablist">
+                  <button class="sr-tab active" data-hf="all" type="button">All</button>
+                  <button class="sr-tab" data-hf="external" type="button">Web</button>
+                  <button class="sr-tab" data-hf="search" type="button">Searches</button>
+                  <button class="sr-tab" data-hf="api" type="button">APIs</button>
+                </div>
+              </div>
               <div id="hist-page-list" class="pv-list"></div>
             </div>
           </section>
@@ -412,7 +469,8 @@
                   <button id="feed-refresh-btn" class="pill-btn" type="button">↻ Refresh All</button>
                 </div>
               </div>
-              <div id="feed-chips" class="sr-tabs" style="margin-bottom:14px"></div>
+              <div id="feed-chips" class="sr-tabs" style="margin-bottom:12px"></div>
+              <input id="feed-search-input" class="api-search" type="search" placeholder="Filter feed articles…" autocomplete="off" style="margin-bottom:12px">
               <div id="feed-status" class="apis-count" style="margin-bottom:10px"></div>
               <div id="feed-list" class="pv-list"></div>
             </div>
@@ -437,11 +495,18 @@
           <!-- Embedded Frame Viewport -->
           <div class="frame-wrap" id="frame-wrap" hidden>
             <div class="frame-note" id="frame-note" hidden>
-              <span>External site loaded directly — if blank due to site security headers, switch to <strong>Proxy</strong>, <strong>Reader</strong>, or click <strong>↗</strong>.</span>
-              <button id="frame-note-close" type="button" aria-label="Dismiss">×</button>
+              <span>External site loaded directly — if blank due to site security headers, switch rendering mode or open externally.</span>
+              <div class="frame-note-actions">
+                <button class="api-btn primary" id="fn-proxy" type="button">Try Proxy</button>
+                <button class="api-btn" id="fn-reader" type="button">Reader</button>
+                <button class="api-btn" id="fn-ext" type="button">Open ↗</button>
+                <button id="frame-note-close" type="button" aria-label="Dismiss">×</button>
+              </div>
             </div>
             <iframe id="br-frame" class="br-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer-when-downgrade" title="Browser tab view"></iframe>
           </div>
+          <!-- Floating Back-to-Top Pill -->
+          <button id="scroll-top-btn" class="scroll-top-btn" type="button" hidden title="Scroll back to top" aria-label="Scroll back to top">↑ Top</button>
         </main>
 
         <!-- Resizable Split View Divider + Secondary Pane -->
@@ -455,9 +520,10 @@
               <option value="live">Proxy</option>
               <option value="direct">Direct</option>
             </select>
-            <button id="split-swap-btn" class="icon-btn sm" type="button" title="Swap left and right panes">⇄</button>
-            <button id="split-pop-btn" class="icon-btn sm" type="button" title="Open in full tab">↗</button>
-            <button id="split-close-btn" class="icon-btn sm" type="button" title="Close split view">×</button>
+            <button id="split-reload-btn" class="icon-btn sm" type="button" title="Reload split pane" aria-label="Reload split pane">↻</button>
+            <button id="split-swap-btn" class="icon-btn sm" type="button" title="Swap left and right panes" aria-label="Swap panes">⇄</button>
+            <button id="split-pop-btn" class="icon-btn sm" type="button" title="Open in full tab" aria-label="Open in full tab">↗</button>
+            <button id="split-close-btn" class="icon-btn sm" type="button" title="Close split view" aria-label="Close split view">×</button>
           </div>
           <iframe id="split-frame" class="br-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer-when-downgrade" title="Split view secondary pane"></iframe>
         </aside>
@@ -480,7 +546,8 @@
             <textarea id="nd-textarea" class="nd-textarea" placeholder="Jot down quick notes, links, or research thoughts… Saved automatically in your browser."></textarea>
             <div class="nd-foot">
               <span id="nd-stats">0 chars</span>
-              <div style="display:flex;gap:6px">
+              <div style="display:flex;gap:5px">
+                <button id="nd-export" class="ghost-btn" type="button" title="Download notes &amp; clips as Markdown">.md</button>
                 <button id="nd-copy" class="ghost-btn" type="button">Copy</button>
                 <button id="nd-clear" class="ghost-btn" type="button">Clear</button>
               </div>
@@ -498,10 +565,15 @@
           <span class="space-dot" id="st-space-dot"></span>
           <span id="st-space-name">General</span>
           <span class="st-sep">·</span>
-          <span id="st-url" class="st-url">kitsune://newtab</span>
+          <button id="st-url" class="st-url st-url-btn" type="button" title="Click to copy current URL">kitsune://newtab</button>
         </div>
         <div class="sb-status-right">
           <span id="st-rm-pct" hidden>0%</span>
+          <div class="st-zoom" aria-label="Zoom controls">
+            <button class="st-btn" id="st-zoom-out" type="button" title="Zoom out">−</button>
+            <button class="st-btn" id="st-zoom-val" type="button" title="Reset zoom">100%</button>
+            <button class="st-btn" id="st-zoom-in" type="button" title="Zoom in">+</button>
+          </div>
           <button class="st-btn" id="st-shield" type="button" title="Privacy Shield trackers stripped">🛡 0</button>
           <button class="st-btn" data-nav="kitsune://feeds" type="button">Feeds</button>
           <button class="st-btn" data-nav="kitsune://tools" type="button">Tools</button>
@@ -515,7 +587,7 @@
   <div id="tab-ctx-menu" class="ctx-menu" hidden role="menu"></div>
 
   <!-- Command Palette (Cmd/Ctrl+K) -->
-  <dialog id="cmdk-dialog" class="br-dialog">
+  <dialog id="cmdk-dialog" class="br-dialog" closedby="any" aria-label="Command Palette">
     <div class="cmdk-card">
       <input id="cmdk-input" type="text" placeholder="Jump to tab, space, bookmark, API, or run command…" autocomplete="off">
       <div id="cmdk-list" class="cmdk-list"></div>
@@ -524,36 +596,37 @@
   </dialog>
 
   <!-- Open Graph / Page Info Dialog -->
-  <dialog id="info-dialog" class="br-dialog">
+  <dialog id="info-dialog" class="br-dialog" closedby="any" aria-label="Page Info">
     <div class="info-card" id="info-body"></div>
   </dialog>
 
   <!-- API Live Preview Modal -->
-  <dialog id="api-preview-dialog" class="br-dialog wide">
+  <dialog id="api-preview-dialog" class="br-dialog wide" closedby="any" aria-label="API Live Preview">
     <div class="info-card" id="api-preview-body"></div>
   </dialog>
 
   <!-- Visual Tab Overview Grid Modal (Alt+O) -->
-  <dialog id="overview-dialog" class="br-dialog wide">
+  <dialog id="overview-dialog" class="br-dialog wide" closedby="any" aria-labelledby="ov-title">
     <div class="info-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
-        <h3 style="margin:0">Tab Overview</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+        <h3 id="ov-title" style="margin:0">Tab Overview</h3>
         <div style="display:flex;gap:6px">
           <button id="ov-save-col" class="pill-btn sm" type="button">Save Space as Collection</button>
           <button id="ov-close" class="pill-btn sm" type="button">Close</button>
         </div>
       </div>
+      <input id="ov-search" class="ov-search" type="search" placeholder="Filter open tabs across all Spaces…" autocomplete="off">
       <div id="overview-grid" class="ov-grid"></div>
     </div>
   </dialog>
 
   <!-- Citation Generator Modal -->
-  <dialog id="cite-dialog" class="br-dialog wide">
+  <dialog id="cite-dialog" class="br-dialog wide" closedby="any" aria-label="Cite Source">
     <div class="info-card" id="cite-body"></div>
   </dialog>
 
   <!-- Generic Form Modal (Add Shortcut / Bookmark / Space / Custom API) -->
-  <dialog id="form-dialog" class="br-dialog">
+  <dialog id="form-dialog" class="br-dialog" closedby="any" aria-labelledby="form-dialog-title">
     <form id="form-dialog-el" class="info-card">
       <h3 id="form-dialog-title">Add Item</h3>
       <div id="form-dialog-fields" class="dlg-fields"></div>
@@ -564,7 +637,7 @@
     </form>
   </dialog>
 
-  <div id="toast" class="toast" hidden role="status"></div>
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
   <script type="module" src="/browser/app.js"></script>
   <script type="module" src="/js/new-years-2027.js" data-ny-app="browser"></script>
   <script src="/js/os-dock.js" defer></script>

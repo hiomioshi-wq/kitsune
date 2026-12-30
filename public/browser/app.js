@@ -67,7 +67,12 @@ const mkTab = (url = "kitsune://newtab", title = "New Tab", spaceId = "general",
 });
 
 const savedSession = store.get("session", null);
-const rawTabs = savedSession?.tabs?.length ? savedSession.tabs : [{ id: uid("tab"), url: "kitsune://newtab", title: "New Tab", spaceId: "general", pinned: false, mode: "live", history: ["kitsune://newtab"], idx: 0 }];
+const rawTabs = Array.isArray(savedSession?.tabs) && savedSession.tabs.length
+  ? savedSession.tabs.filter((t) => t && typeof t.url === "string")
+  : [];
+const initialTabs = rawTabs.length
+  ? rawTabs
+  : [{ id: uid("tab"), url: "kitsune://newtab", title: "New Tab", spaceId: "general", pinned: false, mode: "live", history: ["kitsune://newtab"], idx: 0 }];
 
 const state = {
   prefs: {
@@ -76,10 +81,15 @@ const state = {
     defaultSearchTab: "web",
     rmSize: 19,
     rmFont: "serif",
+    rmPaper: "theme",
+    rmLeadIdx: 1,
+    rmWidthIdx: 1,
+    zoom: 100,
     zen: false,
     stripTrackers: true,
     ...store.get("prefs", {}),
   },
+  isLoading: false,
   trackersStripped: store.get("trackersStripped", 0),
   collections: store.get("collections", []),
   feeds: store.get("feeds", DEFAULT_FEEDS),
@@ -88,10 +98,9 @@ const state = {
   todos: store.get("todos", []),
   pomoSessions: store.get("pomoSessions", 0),
   customBangs: store.get("customBangs", {}),
-  rmWidthIdx: 1,
   spaces: store.get("spaces", DEFAULT_SPACES),
   activeSpaceId: savedSession?.activeSpaceId || "general",
-  tabs: rawTabs.map((t) => ({ spaceId: "general", pinned: false, mode: "live", history: [t.url], idx: 0, ...t })),
+  tabs: initialTabs.map((t) => ({ spaceId: "general", pinned: false, mode: "live", history: [t.url], idx: 0, ...t })),
   closedTabs: store.get("closedTabs", []),
   activeId: null,
   bookmarks: store.get("bookmarks", [
@@ -116,6 +125,9 @@ const state = {
   apiShowAll: false,
   bmView: "bookmarks",
   bmFolder: "All",
+  rlFilter: "all",
+  histFilter: "all",
+  feedQuery: "",
   tabFilter: "",
   notesOpen: false,
   notesTab: "scratch",
@@ -156,7 +168,50 @@ function toast(msg) {
 }
 
 function setLoading(on) {
+  state.isLoading = !!on;
   $("#load-bar").hidden = !on;
+  const activeEl = $(".tab-item.active");
+  if (!activeEl) return;
+  let dot = activeEl.querySelector(".tab-load-dot");
+  if (on && !dot) {
+    dot = document.createElement("span");
+    dot.className = "tab-load-dot";
+    dot.setAttribute("aria-hidden", "true");
+    activeEl.insertBefore(dot, activeEl.querySelector(".tab-close"));
+  } else if (!on && dot) {
+    dot.remove();
+  }
+}
+
+const MONO_PALETTE = ["#e06c4f", "#4c8bf5", "#9b6df3", "#2ea982", "#d97736", "#d45484", "#3b8ea5", "#6a8e4e"];
+function domainColor(host) {
+  let h = 0;
+  for (let i = 0; i < host.length; i++) h = (h * 31 + host.charCodeAt(i)) >>> 0;
+  return MONO_PALETTE[h % MONO_PALETTE.length];
+}
+function tabIconHtml(url) {
+  if (isExternalUrl(url)) {
+    try {
+      const host = new URL(url).hostname.replace(/^www\./, "");
+      const letter = (host[0] || "W").toUpperCase();
+      return `<span class="tab-monogram" style="background:${domainColor(host)}" aria-hidden="true">${esc(letter)}</span>`;
+    } catch {}
+  }
+  return `<span class="tab-glyph" aria-hidden="true">${tabGlyph(url)}</span>`;
+}
+
+function applyZoom() {
+  const z = Math.min(140, Math.max(80, Number(state.prefs.zoom) || 100));
+  state.prefs.zoom = z;
+  const lbl = $("#st-zoom-val");
+  if (lbl) lbl.textContent = `${z}%`;
+  const scale = z / 100;
+  const rm = $("#rm-article");
+  if (rm) rm.style.fontSize = `${Math.round((state.prefs.rmSize || 19) * scale)}px`;
+  ["#newtab-view", "#search-view", "#apis-view", "#bookmarks-view", "#history-view", "#feeds-view", "#settings-view"].forEach((s) => {
+    const el = $(s);
+    if (el) el.style.zoom = z === 100 ? "" : String(scale);
+  });
 }
 
 function activeTab() {
@@ -168,6 +223,7 @@ function spaceTabs(spaceId = state.activeSpaceId) {
 }
 
 function tabGlyph(url) {
+  url = String(url || "");
   if (url === "kitsune://newtab") return "✦";
   if (url.startsWith("kitsune://search")) return "⌕";
   if (url.startsWith("kitsune://apis")) return "⚡";
@@ -242,7 +298,7 @@ function friendlyTitle(url) {
 }
 
 function isExternalUrl(url) {
-  return /^https?:\/\//i.test(url) && !url.startsWith(location.origin);
+  return /^https?:\/\//i.test(String(url || "")) && !String(url || "").startsWith(location.origin);
 }
 
 function recordHistory(url, title) {
@@ -278,6 +334,7 @@ function navigate(raw, pushHistory = true) {
   recordHistory(url, tab.title);
   closeOmniboxDropdown();
   clearFindHighlights();
+  $("#scroll-top-btn").hidden = true;
   renderAll();
 }
 
@@ -330,6 +387,11 @@ function reopenClosedTab() {
 function switchSpace(spaceId) {
   if (!state.spaces.some((s) => s.id === spaceId)) return;
   state.activeSpaceId = spaceId;
+  if (state.tabFilter) {
+    state.tabFilter = "";
+    const tf = $("#tab-filter-input");
+    if (tf) { tf.value = ""; tf.hidden = true; }
+  }
   const st = spaceTabs(spaceId);
   if (!st.length) {
     const t = mkTab("kitsune://newtab", "New Tab", spaceId);
@@ -418,10 +480,31 @@ function renderAll() {
   const showReader = isExt && tab.mode === "reader";
 
   // Address bar & controls
-  $("#omni-input").value = isNew ? "" : (isSearch ? sr.q : tab.url);
   $("#top-url-input").value = isNew ? "" : (isSearch ? sr.q : tab.url);
   $("#url-proto").textContent = tabGlyph(tab.url);
+  const badge = $("#url-mode-badge");
+  if (isNew) { badge.textContent = "Start"; badge.className = "url-mode-badge"; }
+  else if (isSearch) { badge.textContent = "Search"; badge.className = "url-mode-badge"; }
+  else if (showReader) { badge.textContent = "Reader"; badge.className = "url-mode-badge mode-reader"; }
+  else if (isExt && (tab.mode || "live") === "live") { badge.textContent = "Proxy"; badge.className = "url-mode-badge mode-proxy"; }
+  else if (isExt) { badge.textContent = "Direct"; badge.className = "url-mode-badge mode-direct"; }
+  else { badge.textContent = "Internal"; badge.className = "url-mode-badge"; }
+
+  const isBmNow = state.bookmarks.some((b) => b.url === tab.url);
+  const topBm = $("#top-bm-btn");
+  topBm.hidden = isNew;
+  topBm.classList.toggle("starred", isBmNow);
+  topBm.title = isBmNow ? "Remove bookmark (Ctrl+D)" : "Bookmark current tab (Ctrl+D)";
   $("#copy-url-btn").hidden = isNew;
+
+  // Back / Forward disabled state & tooltips
+  const hist = tab.history || [tab.url];
+  const canBack = (tab.idx || 0) > 0;
+  const canFwd = (tab.idx || 0) < hist.length - 1;
+  $("#nav-back").disabled = !canBack;
+  $("#nav-fwd").disabled = !canFwd;
+  $("#nav-back").title = canBack ? `Back to ${friendlyTitle(hist[tab.idx - 1])} (Alt+Left)` : "Back (Alt+Left)";
+  $("#nav-fwd").title = canFwd ? `Forward to ${friendlyTitle(hist[tab.idx + 1])} (Alt+Right)` : "Forward (Alt+Right)";
 
   $("#ext-tools").hidden = !isExt;
   $("#mode-live-btn").classList.toggle("active", (tab.mode || "live") === "live");
@@ -445,11 +528,37 @@ function renderAll() {
   $("#st-url").textContent = tab.url;
   $("#st-shield").textContent = `🛡 ${state.trackersStripped}`;
   $("#st-rm-pct").hidden = !showReader;
+  applyZoom();
+
+  // Reader paper tint, font, width & line-spacing sync
+  const rmView = $("#reader-mode-view");
+  const paper = state.prefs.rmPaper || "theme";
+  if (paper === "theme") rmView.removeAttribute("data-paper");
+  else rmView.setAttribute("data-paper", paper);
+  const paperLabels = { theme: "Paper", sepia: "Sepia", paper: "Light", ink: "Ink" };
+  $("#rm-paper").textContent = paperLabels[paper] || "Paper";
+  const rmWidths = [620, 760, 960];
+  const rmLeads = [1.55, 1.78, 2.08];
+  const rmLeadNames = ["Compact", "Comfort", "Airy"];
+  const rmArt = $("#rm-article");
+  if (rmArt) {
+    rmArt.style.fontFamily = state.prefs.rmFont === "sans" ? "var(--font-ui)" : "var(--font-serif)";
+    rmArt.style.maxWidth = `${rmWidths[(state.prefs.rmWidthIdx ?? 1) % rmWidths.length]}px`;
+    rmArt.style.lineHeight = String(rmLeads[(state.prefs.rmLeadIdx ?? 1) % rmLeads.length]);
+  }
+  $("#rm-font").textContent = state.prefs.rmFont === "sans" ? "Sans" : "Serif";
+  $("#rm-lead").textContent = rmLeadNames[(state.prefs.rmLeadIdx ?? 1) % rmLeadNames.length];
+  $("#rm-bm").textContent = isBmNow ? "★" : "☆";
+  $("#rm-bm").classList.toggle("active", isBmNow);
+
+  // Mobile scrim sync
+  const sbClosed = $("#br-shell").classList.contains("sb-closed") || !!state.prefs.zen;
+  $("#sb-scrim").hidden = sbClosed || window.innerWidth > 820;
 
   // Spaces Bar
   $("#spaces-bar").innerHTML = state.spaces.map((s) => {
     const ct = spaceTabs(s.id).length;
-    return `<button class="space-pill ${s.id === state.activeSpaceId ? "active" : ""}" data-space-id="${esc(s.id)}" type="button" role="tab" aria-selected="${s.id === state.activeSpaceId}" title="Switch to ${esc(s.name)} space (right-click to delete custom)">
+    return `<button class="space-pill ${s.id === state.activeSpaceId ? "active" : ""}" data-space-id="${esc(s.id)}" type="button" role="tab" aria-selected="${s.id === state.activeSpaceId}" title="Click to switch · Double-click to rename · Right-click to delete">
       <span class="space-dot" style="background:${esc(s.color)}"></span>
       <span>${esc(s.name)}</span>
       <span class="space-ct">${ct}</span>
@@ -457,11 +566,45 @@ function renderAll() {
   }).join("");
   $$("[data-space-id]").forEach((b) => {
     b.onclick = () => switchSpace(b.dataset.spaceId);
+    b.ondragover = (e) => { if (!dragTabId) return; e.preventDefault(); b.classList.add("drop-target"); };
+    b.ondragleave = () => b.classList.remove("drop-target");
+    b.ondrop = (e) => {
+      e.preventDefault();
+      b.classList.remove("drop-target");
+      if (!dragTabId) return;
+      const t = state.tabs.find((x) => x.id === dragTabId);
+      const sp = state.spaces.find((s) => s.id === b.dataset.spaceId);
+      if (t && sp && t.spaceId !== sp.id) {
+        t.spaceId = sp.id;
+        toast(`Moved “${t.title}” to ${sp.name}`);
+        if (state.activeId === t.id) switchSpace(sp.id);
+        else renderAll();
+      }
+      dragTabId = null;
+    };
+    b.ondblclick = (e) => {
+      e.preventDefault();
+      const sp = state.spaces.find((s) => s.id === b.dataset.spaceId);
+      if (!sp) return;
+      openFormDialog("Edit Space", [
+        { name: "name", label: "Space Name", value: sp.name, required: true },
+        { name: "color", label: "Color", type: "select", value: sp.color, options: [
+          { value: "#f2a057", label: "Amber" }, { value: "#60a5fa", label: "Sky" },
+          { value: "#f48fb1", label: "Sakura" }, { value: "#6ee7b7", label: "Mint" },
+          { value: "#c084fc", label: "Violet" }, { value: "#f87171", label: "Coral" },
+        ] },
+      ], ({ name, color }) => {
+        sp.name = name.trim() || sp.name;
+        sp.color = color || sp.color;
+        saveSpaces(); renderAll(); toast(`Updated space: ${sp.name}`);
+      });
+    };
     b.oncontextmenu = (e) => {
       e.preventDefault();
       const id = b.dataset.spaceId;
       if (state.spaces.length <= 1) return;
-      if (confirm(`Delete space "${b.textContent.trim()}"? Its tabs will move to another space.`)) {
+      const sp = state.spaces.find((s) => s.id === id);
+      if (confirm(`Delete space "${sp?.name || id}"? Its tabs will move to another space.`)) {
         const fallback = state.spaces.find((s) => s.id !== id).id;
         state.tabs.forEach((t) => { if (t.spaceId === id) t.spaceId = fallback; });
         state.spaces = state.spaces.filter((s) => s.id !== id);
@@ -479,19 +622,24 @@ function renderAll() {
   $("#tab-count-label").textContent = `Tabs (${spaceTabs(state.activeSpaceId).length})`;
 
   const renderTabItem = (t) => `
-    <div class="tab-item ${t.id === state.activeId ? "active" : ""} ${t.pinned ? "pinned" : ""}" data-tab-id="${esc(t.id)}" draggable="true" role="tab" aria-selected="${t.id === state.activeId}">
-      <span class="tab-glyph" aria-hidden="true">${t.pinned ? "📌" : tabGlyph(t.url)}</span>
+    <div class="tab-item ${t.id === state.activeId ? "active" : ""} ${t.pinned ? "pinned" : ""}" data-tab-id="${esc(t.id)}" draggable="true" role="tab" aria-selected="${t.id === state.activeId}" title="${esc(t.title)} — ${esc(t.url)}">
+      ${tabIconHtml(t.url)}
       <span class="tab-title">${esc(t.title)}</span>
+      ${state.isLoading && t.id === state.activeId ? `<span class="tab-load-dot" aria-hidden="true"></span>` : ""}
       ${isExternalUrl(t.url) && t.mode === "reader" ? `<span class="tab-mode-tag">RM</span>` : ""}
-      <button class="tab-close" data-close-id="${esc(t.id)}" type="button" aria-label="Close tab">×</button>
+      <button class="tab-close" data-close-id="${esc(t.id)}" data-close-pinned="${t.pinned ? "1" : ""}" type="button" aria-label="${t.pinned ? "Unpin tab" : "Close tab"}" title="${t.pinned ? "Unpin tab" : "Close tab"}">${t.pinned ? "📌" : "×"}</button>
     </div>`;
 
   $("#pinned-tabs-list").innerHTML = pinned.map(renderTabItem).join("");
-  $("#tab-list").innerHTML = regular.map(renderTabItem).join("");
+  $("#tab-list").innerHTML = regular.length
+    ? regular.map(renderTabItem).join("")
+    : (filterLow && !pinned.length ? `<div style="padding:10px 8px;font-size:11.5px;color:var(--ink-faint);text-align:center">No matching tabs</div>` : "");
   wireTabInteractions();
+  const activeTabEl = $(".tab-item.active");
+  if (activeTabEl) activeTabEl.scrollIntoView({ block: "nearest" });
 
   // Sidebar Bookmarks (compact top 12)
-  const isBm = state.bookmarks.some((b) => b.url === tab.url);
+  const isBm = isBmNow;
   $("#bm-toggle-btn").textContent = isBm ? "★" : "☆";
   $("#bm-list").innerHTML = state.bookmarks.slice(0, 12).map((b, i) => `
     <div class="bm-item" data-nav="${esc(b.url)}" role="button" tabindex="0">
@@ -499,9 +647,17 @@ function renderAll() {
       <span class="tab-title">${esc(b.title)}</span>
       <button class="bm-del" data-bm-del="${i}" type="button" title="Remove bookmark" aria-label="Remove bookmark">×</button>
     </div>`).join("");
-  $$("#bm-list [data-nav]").forEach((b) => b.onclick = (e) => {
-    if (e.target.closest("[data-bm-del]")) return;
-    navigate(b.dataset.nav);
+  $$("#bm-list [data-nav]").forEach((b) => {
+    b.onclick = (e) => {
+      if (e.target.closest("[data-bm-del]")) return;
+      navigate(b.dataset.nav);
+    };
+    b.onauxclick = (e) => {
+      if (e.button === 1 && !e.target.closest("[data-bm-del]")) { e.preventDefault(); addTab(b.dataset.nav); }
+    };
+    b.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(b.dataset.nav); }
+    };
   });
   $$("[data-bm-del]").forEach((b) => b.onclick = (e) => {
     e.stopPropagation();
@@ -555,7 +711,12 @@ function wireTabInteractions() {
     el.onclick = (e) => {
       if (e.target.closest("[data-close-id]")) return;
       state.activeId = id;
+      $("#scroll-top-btn").hidden = true;
       renderAll();
+    };
+    el.ondblclick = (e) => {
+      if (e.target.closest("[data-close-id]")) return;
+      togglePinTab(id);
     };
     el.onauxclick = (e) => { if (e.button === 1) { e.preventDefault(); closeTab(id); } };
     el.oncontextmenu = (e) => { e.preventDefault(); showTabContextMenu(id, e.clientX, e.clientY); };
@@ -578,16 +739,30 @@ function wireTabInteractions() {
   });
   $$("[data-close-id]").forEach((b) => b.onclick = (e) => {
     e.stopPropagation();
-    closeTab(b.dataset.closeId);
+    if (b.dataset.closePinned === "1") togglePinTab(b.dataset.closeId);
+    else closeTab(b.dataset.closeId);
+  });
+}
+
+function showGenericCtxMenu(items, x, y) {
+  const menu = $("#tab-ctx-menu");
+  menu.innerHTML = items.map((a, i) => a.sep
+    ? `<div class="ctx-sep"></div>`
+    : `<button class="ctx-item ${a.danger ? "danger" : ""}" data-ctx="${i}" type="button">${esc(a.label)}</button>`).join("");
+  menu.style.left = `${Math.min(x, window.innerWidth - 220)}px`;
+  menu.style.top = `${Math.min(y, window.innerHeight - Math.min(340, items.length * 36 + 20))}px`;
+  menu.hidden = false;
+  $$("[data-ctx]", menu).forEach((b) => b.onclick = () => {
+    menu.hidden = true;
+    items[Number(b.dataset.ctx)].run();
   });
 }
 
 function showTabContextMenu(tabId, x, y) {
   const t = state.tabs.find((z) => z.id === tabId);
   if (!t) return;
-  const menu = $("#tab-ctx-menu");
   const idx = state.tabs.findIndex((z) => z.id === tabId);
-  const actions = [
+  showGenericCtxMenu([
     { label: t.pinned ? "Unpin Tab" : "Pin Tab", run: () => togglePinTab(t.id) },
     { label: "New Tab to Right", run: () => addTab("kitsune://newtab", { afterIndex: idx, spaceId: t.spaceId }) },
     { label: "Duplicate Tab", run: () => addTab(t.url, { afterIndex: idx, spaceId: t.spaceId, mode: t.mode }) },
@@ -595,21 +770,38 @@ function showTabContextMenu(tabId, x, y) {
     ...state.spaces.filter((s) => s.id !== t.spaceId).map((s) => ({ label: `Move to Space: ${s.name}`, run: () => { t.spaceId = s.id; toast(`Moved to ${s.name}`); renderAll(); } })),
     { sep: true },
     { label: "Reload Tab", run: () => { state.activeId = t.id; $("#br-frame").dataset.loadedUrl = ""; renderAll(); } },
-    { label: "Copy URL", run: () => { navigator.clipboard?.writeText(t.url); toast("Copied tab URL"); } },
+    { label: "Copy URL", run: () => navigator.clipboard?.writeText(t.url).then(() => toast("Copied tab URL"), () => toast("Couldn't copy.")) },
     { sep: true },
     { label: "Close Other Tabs in Space", run: () => { state.tabs = state.tabs.filter((z) => z.spaceId !== t.spaceId || z.id === t.id || z.pinned); state.activeId = t.id; renderAll(); } },
     { label: "Close Tab", danger: true, run: () => closeTab(t.id) },
-  ];
-  menu.innerHTML = actions.map((a, i) => a.sep
-    ? `<div class="ctx-sep"></div>`
-    : `<button class="ctx-item ${a.danger ? "danger" : ""}" data-ctx="${i}" type="button">${esc(a.label)}</button>`).join("");
-  menu.style.left = `${Math.min(x, window.innerWidth - 205)}px`;
-  menu.style.top = `${Math.min(y, window.innerHeight - 280)}px`;
-  menu.hidden = false;
-  $$("[data-ctx]", menu).forEach((b) => b.onclick = () => {
-    menu.hidden = true;
-    actions[Number(b.dataset.ctx)].run();
+  ], x, y);
+}
+
+function sortSpaceTabsByDomain() {
+  const spId = state.activeSpaceId;
+  const pinned = state.tabs.filter((t) => t.spaceId === spId && t.pinned);
+  const regular = state.tabs.filter((t) => t.spaceId === spId && !t.pinned);
+  const others = state.tabs.filter((t) => t.spaceId !== spId);
+  const key = (t) => { try { return new URL(t.url, location.origin).hostname.replace(/^www\./, "") + t.title; } catch { return t.title; } };
+  regular.sort((a, b) => key(a).localeCompare(key(b)));
+  state.tabs = [...others, ...pinned, ...regular];
+  renderAll();
+  toast("Sorted tabs by domain");
+}
+
+function dedupeSpaceTabs() {
+  const spId = state.activeSpaceId;
+  const seen = new Set();
+  let removed = 0;
+  state.tabs = state.tabs.filter((t) => {
+    if (t.spaceId !== spId || t.pinned || t.url === "kitsune://newtab") return true;
+    if (seen.has(t.url)) { removed++; return false; }
+    seen.add(t.url);
+    return true;
   });
+  if (!state.tabs.some((t) => t.id === state.activeId)) state.activeId = spaceTabs(spId)[0]?.id || state.tabs[0]?.id;
+  renderAll();
+  toast(removed ? `Closed ${removed} duplicate tab${removed === 1 ? "" : "s"}` : "No duplicate tabs found");
 }
 
 // ---------- Interactive JSON Tree Builder ----------
@@ -656,6 +848,7 @@ function paintJsonInspector() {
     <div class="rm-meta">JSON Inspector · ${esc(j.url)} · ${kb} KB · ${Array.isArray(j.parsed) ? `Array(${j.parsed.length})` : `${Object.keys(j.parsed || {}).length} root keys`}</div>
     <div class="json-bar">
       <input id="json-filter-in" type="search" placeholder="Filter keys or values…" value="${esc(state.jsonFilter)}">
+      ${state.jsonView === "tree" ? `<button class="api-btn" id="jv-expand" type="button">Expand All</button><button class="api-btn" id="jv-collapse" type="button">Collapse All</button>` : ""}
       <div class="mode-seg">
         <button class="seg-btn ${state.jsonView === "tree" ? "active" : ""}" id="jv-tree" type="button">Tree</button>
         <button class="seg-btn ${state.jsonView === "raw" ? "active" : ""}" id="jv-raw" type="button">Raw</button>
@@ -664,6 +857,8 @@ function paintJsonInspector() {
     ${viewHtml}`;
   $("#jv-tree").onclick = () => { state.jsonView = "tree"; paintJsonInspector(); };
   $("#jv-raw").onclick = () => { state.jsonView = "raw"; paintJsonInspector(); };
+  if ($("#jv-expand")) $("#jv-expand").onclick = () => $$("details", art).forEach((d) => { d.open = true; });
+  if ($("#jv-collapse")) $("#jv-collapse").onclick = () => $$("details", art).forEach((d) => { d.open = false; });
   const fin = $("#json-filter-in");
   fin.oninput = () => { state.jsonFilter = fin.value; const pos = fin.selectionStart; paintJsonInspector(); const nf = $("#json-filter-in"); nf.focus(); nf.setSelectionRange(pos, pos); };
 }
@@ -673,6 +868,9 @@ async function renderReaderMode(url) {
   const art = $("#rm-article");
   const seq = ++rmSeq;
   state.lastJson = null;
+  $("#reader-mode-view").scrollTop = 0;
+  $("#rm-progress-fill").style.width = "0%";
+  $("#rm-outline").hidden = true;
   setLoading(true);
   art.innerHTML = `<div class="rm-meta">Kitsune Reader Mode</div><p>Extracting clean article from ${esc(url)}…</p>`;
   try {
@@ -701,29 +899,67 @@ async function renderReaderMode(url) {
     }
 
     const doc = new DOMParser().parseFromString(page.html || "", "text/html");
+    const baseHref = page.url || url;
     const title = doc.querySelector("h1, title")?.textContent?.trim() || friendlyTitle(url);
     doc.querySelectorAll("script, style, nav, header, footer, aside, form, noscript, iframe, svg").forEach((n) => n.remove());
     const root = doc.querySelector("article, main, [role='main']") || doc.body;
     const blocks = [];
     let words = 0;
-    root.querySelectorAll("h1, h2, h3, p, blockquote, pre, li").forEach((el) => {
+    const seen = new Set();
+    const resolveAbs = (raw) => { try { const u = new URL(raw, baseHref); return /^https?:$/i.test(u.protocol) ? u.href : ""; } catch { return ""; } };
+    const cleanInline = (el) => {
+      const txt = el.textContent.trim();
+      return esc(txt);
+    };
+    root.querySelectorAll("h1, h2, h3, p, blockquote, pre, ul, ol, table, img").forEach((el) => {
+      if (el.closest("ul, ol, table, blockquote, pre") && !["UL", "OL", "TABLE", "BLOCKQUOTE", "PRE"].includes(el.tagName)) return;
+      if (seen.has(el)) return;
+      seen.add(el);
+      if (el.tagName === "IMG") {
+        const src = resolveAbs(el.getAttribute("src") || el.getAttribute("data-src") || "");
+        if (src && !/pixel|tracking|spacer|1x1|avatar/i.test(src)) {
+          blocks.push(`<img src="${esc(src)}" alt="${esc(el.getAttribute("alt") || "")}" loading="lazy" referrerpolicy="no-referrer">`);
+        }
+        return;
+      }
+      if (el.tagName === "UL" || el.tagName === "OL") {
+        const items = [...el.querySelectorAll(":scope > li")].map((li) => li.textContent.trim()).filter(Boolean);
+        if (items.length) {
+          words += items.join(" ").split(/\s+/).length;
+          const tag = el.tagName.toLowerCase();
+          blocks.push(`<${tag}>${items.slice(0, 60).map((t) => `<li>${esc(t)}</li>`).join("")}</${tag}>`);
+        }
+        return;
+      }
+      if (el.tagName === "TABLE") {
+        const rows = [...el.querySelectorAll("tr")].slice(0, 25);
+        if (rows.length) {
+          const rHtml = rows.map((tr) => `<tr>${[...tr.querySelectorAll("th, td")].slice(0, 10).map((c) => {
+            const t = c.tagName.toLowerCase();
+            return `<${t}>${esc(c.textContent.trim())}</${t}>`;
+          }).join("")}</tr>`).join("");
+          blocks.push(`<table>${rHtml}</table>`);
+        }
+        return;
+      }
       if (el.tagName === "H1" && el.textContent.trim() === title) return;
       const txt = el.textContent.trim();
       if (!txt || txt.length < 3) return;
       words += txt.split(/\s+/).length;
-      if (el.tagName === "H2") blocks.push(`<h2>${esc(txt)}</h2>`);
-      else if (el.tagName === "H3") blocks.push(`<h3>${esc(txt)}</h3>`);
-      else if (el.tagName === "BLOCKQUOTE") blocks.push(`<blockquote>${esc(txt)}</blockquote>`);
+      if (el.tagName === "H2") blocks.push(`<h2>${cleanInline(el)}</h2>`);
+      else if (el.tagName === "H3") blocks.push(`<h3>${cleanInline(el)}</h3>`);
+      else if (el.tagName === "BLOCKQUOTE") blocks.push(`<blockquote>${cleanInline(el)}</blockquote>`);
       else if (el.tagName === "PRE") blocks.push(`<pre>${esc(txt)}</pre>`);
-      else blocks.push(`<p>${esc(txt)}</p>`);
+      else blocks.push(`<p>${cleanInline(el)}</p>`);
     });
-    const host = (() => { try { return new URL(page.url || url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+    const host = (() => { try { return new URL(baseHref).hostname.replace(/^www\./, ""); } catch { return ""; } })();
     const mins = Math.max(1, Math.round(words / 240));
     const plain = root.textContent.replace(/\n{3,}/g, "\n\n").trim();
-    state.lastArticle = { title, url: page.url || url, plain, words, host };
-    art.style.fontSize = `${state.prefs.rmSize || 19}px`;
+    state.lastArticle = { title, url: baseHref, plain, words, mins, host };
     art.style.fontFamily = state.prefs.rmFont === "sans" ? "var(--font-ui)" : "var(--font-serif)";
+    applyZoom();
     art.innerHTML = `<div class="rm-meta">${esc(host)} · ${words.toLocaleString()} words · ~${mins} min read</div><h1>${esc(title)}</h1>${blocks.slice(0, 320).join("") || "<p>No readable article text found. Try <strong>Proxy</strong> or <strong>Direct</strong> mode.</p>"}`;
+    $("#st-rm-pct").textContent = `~${mins} min left`;
   } catch (e) {
     if (seq !== rmSeq) return;
     setLoading(false);
@@ -731,10 +967,30 @@ async function renderReaderMode(url) {
   }
 }
 
+function highlightQuery(text, query) {
+  const safe = esc(text || "");
+  const terms = [...new Set(String(query || "").trim().split(/\s+/).filter((t) => t.length >= 2).slice(0, 6))];
+  if (!terms.length) return safe;
+  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return safe.replace(new RegExp(`(${escaped.join("|")})`, "gi"), `<mark class="sr-hi">$1</mark>`);
+}
+
 let searchSeq = 0;
 async function renderSearchView(query, tabName = "web") {
   $("#sr-input").value = query;
   $$(".sr-tab", $("#sr-tabs")).forEach((b) => b.classList.toggle("active", b.dataset.srTab === tabName));
+  const bangRow = $("#sr-bang-row");
+  if (bangRow) {
+    if (query.trim()) {
+      const quick = [
+        { k: "!w", lbl: "Wikipedia" }, { k: "!gh", lbl: "GitHub" },
+        { k: "!arx", lbl: "arXiv" }, { k: "!gut", lbl: "Gutenberg" },
+        { k: "!yt", lbl: "YouTube" }, { k: "!rd", lbl: "Reddit" },
+      ];
+      bangRow.innerHTML = `<span class="sr-bang-lbl">Try on:</span>` + quick.map((x) => `<button class="sr-bang-btn" type="button" data-sr-bang="${x.k}">${x.lbl}</button>`).join("");
+      $$("[data-sr-bang]", bangRow).forEach((b) => b.onclick = () => navigate(`${b.dataset.srBang} ${query}`));
+    } else bangRow.innerHTML = "";
+  }
   const body = $("#sr-body");
   const meta = $("#sr-meta");
   if (!query.trim()) {
@@ -781,13 +1037,15 @@ async function renderSearchView(query, tabName = "web") {
           <div class="sr-url-row">
             <span class="sr-domain">${esc(host)}${r.source ? ` · ${esc(r.source)}` : ""}</span>
             <div class="sr-card-btns">
+              <button class="sr-ext" type="button" data-sr-tabnew="${esc(r.url)}" title="Open in new tab">+Tab</button>
+              <button class="sr-ext" type="button" data-sr-bm="${esc(r.url)}" data-sr-bmt="${esc(r.title)}" title="Bookmark result">☆</button>
               <button class="sr-ext" type="button" data-sr-reader="${esc(r.url)}" title="Open in Reader Mode">Reader</button>
               <button class="sr-ext" type="button" data-sr-split="${esc(r.url)}" title="Open in Split View">◫</button>
               <button class="sr-ext" type="button" data-sr-ext="${esc(r.url)}" title="Open in real browser tab">↗</button>
             </div>
           </div>
-          <button class="sr-title-btn" type="button" data-sr-open="${esc(r.url)}">${esc(r.title)}</button>
-          ${r.snippet ? `<p class="sr-snippet">${esc(r.snippet)}</p>` : ""}
+          <button class="sr-title-btn" type="button" data-sr-open="${esc(r.url)}">${highlightQuery(r.title, query)}</button>
+          ${r.snippet ? `<p class="sr-snippet">${highlightQuery(r.snippet, query)}</p>` : ""}
         </article>`;
       }).join("")}</div>`;
     } else if (!data.answer && !data.dictionary) {
@@ -800,6 +1058,13 @@ async function renderSearchView(query, tabName = "web") {
     body.innerHTML = html;
 
     $$("[data-sr-open]", body).forEach((b) => b.onclick = () => navigate(b.dataset.srOpen));
+    $$("[data-sr-tabnew]", body).forEach((b) => b.onclick = () => { addTab(b.dataset.srTabnew); toast("Opened in new tab"); });
+    $$("[data-sr-bm]", body).forEach((b) => b.onclick = () => {
+      const u = b.dataset.srBm;
+      if (state.bookmarks.some((x) => x.url === u)) { toast("Already bookmarked"); return; }
+      state.bookmarks.push({ title: b.dataset.srBmt || friendlyTitle(u), url: u, folder: "Search" });
+      saveBookmarks(); b.textContent = "★"; toast("Bookmarked result");
+    });
     $$("[data-sr-reader]", body).forEach((b) => b.onclick = () => { activeTab().mode = "reader"; navigate(b.dataset.srReader); });
     $$("[data-sr-split]", body).forEach((b) => b.onclick = () => openSplitWith(b.dataset.srSplit, "live"));
     $$("[data-sr-ext]", body).forEach((b) => b.onclick = () => window.open(b.dataset.srExt, "_blank", "noopener"));
@@ -818,7 +1083,8 @@ function renderApisView() {
   $("#apis-heading").textContent = `${list.length} Open APIs & Knowledge Hub`;
   const catsEl = $("#api-cats");
   const allCats = ["All", ...(state.customApis.length ? ["Custom"] : []), ...API_CATEGORIES];
-  catsEl.innerHTML = allCats.map((c) => `<button class="sr-tab ${state.apiCat === c ? "active" : ""}" data-acat="${esc(c)}" type="button">${esc(c)}</button>`).join("");
+  const catCount = (c) => c === "All" ? list.length : c === "Custom" ? state.customApis.length : list.filter((a) => a.cat === c).length;
+  catsEl.innerHTML = allCats.map((c) => `<button class="sr-tab ${state.apiCat === c ? "active" : ""}" data-acat="${esc(c)}" type="button">${esc(c)} <span style="opacity:.6;font-size:10.5px">(${catCount(c)})</span></button>`).join("");
   $$("[data-acat]", catsEl).forEach((b) => b.onclick = () => { state.apiCat = b.dataset.acat; state.apiShowAll = false; renderApisList(); });
   $$("[data-akind]").forEach((b) => {
     b.classList.toggle("active", b.dataset.akind === state.apiKind);
@@ -862,6 +1128,7 @@ function renderApisList() {
         <button class="api-btn primary" type="button" data-api-run="${i}">${a.kind === "api" ? "Open" : "Browse"}</button>
         ${a.kind === "api" ? `<button class="api-btn" type="button" data-api-preview="${i}">Preview</button>` : ""}
         ${a.kind === "api" ? `<button class="api-btn" type="button" data-api-ping="${i}">Ping</button>` : ""}
+        <button class="api-btn" type="button" data-api-split="${i}" title="Open in Split View">◫</button>
         <button class="api-btn" type="button" data-api-copy="${i}">Copy</button>
         <button class="api-btn" type="button" data-api-bm="${i}">★</button>
         ${a.custom ? `<button class="api-btn" type="button" data-api-del="${i}" title="Delete custom API">×</button>` : ""}
@@ -876,9 +1143,13 @@ function renderApisList() {
   });
   $$("[data-api-preview]", $("#apis-grid")).forEach((b) => b.onclick = () => previewApiModal(filtered[Number(b.dataset.apiPreview)]));
   $$("[data-api-ping]", $("#apis-grid")).forEach((b) => b.onclick = () => pingApiBtn(b, filtered[Number(b.dataset.apiPing)]));
+  $$("[data-api-split]", $("#apis-grid")).forEach((b) => b.onclick = () => {
+    const a = filtered[Number(b.dataset.apiSplit)];
+    if (a) openSplitWith(a.url, "live");
+  });
   $$("[data-api-copy]", $("#apis-grid")).forEach((b) => b.onclick = () => {
     const a = filtered[Number(b.dataset.apiCopy)];
-    if (a) { navigator.clipboard?.writeText(a.url); toast(`Copied ${a.name} URL`); }
+    if (a) navigator.clipboard?.writeText(a.url).then(() => toast(`Copied ${a.name} URL`), () => toast("Couldn't copy."));
   });
   $$("[data-api-bm]", $("#apis-grid")).forEach((b) => b.onclick = () => {
     const a = filtered[Number(b.dataset.apiBm)];
@@ -922,6 +1193,16 @@ async function pingApiBtn(btn, api) {
   }
 }
 
+function highlightJson(raw) {
+  const s = esc(raw);
+  return s.replace(/("(?:\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, (m) => {
+    if (/^"/.test(m)) return m.endsWith(":") ? `<span class="jk">${m}</span>` : `<span class="js">${m}</span>`;
+    if (/true|false/.test(m)) return `<span class="jb">${m}</span>`;
+    if (/null/.test(m)) return `<span class="jnull">${m}</span>`;
+    return `<span class="jn">${m}</span>`;
+  });
+}
+
 async function previewApiModal(api) {
   if (!api) return;
   const dlg = $("#api-preview-dialog");
@@ -931,23 +1212,36 @@ async function previewApiModal(api) {
   const t0 = performance.now();
   try {
     const r = await fetch(`/api/browse?url=${encodeURIComponent(api.url)}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     const ms = Math.round(performance.now() - t0);
     let formatted = d.text || d.html || JSON.stringify(d, null, 2);
-    try { formatted = JSON.stringify(JSON.parse(d.text), null, 2); } catch {}
+    let isJson = false;
+    try { formatted = JSON.stringify(JSON.parse(d.text), null, 2); isJson = true; } catch {}
+    const slice = formatted.slice(0, 40000);
     body.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <h3 style="margin:0">${esc(api.name)}</h3>
         <span class="api-badge">${d.status || r.status} · ${ms}ms</span>
       </div>
       <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);margin-top:4px;word-break:break-all">${esc(api.url)}</div>
-      <pre class="preview-pre">${esc(formatted.slice(0, 40000))}</pre>
-      <div class="dlg-actions">
+      <pre class="preview-pre">${isJson ? highlightJson(slice) : esc(slice)}</pre>
+      <div class="dlg-actions" style="flex-wrap:wrap">
+        <button class="pill-btn" id="ap-pin" type="button">Pin to Dial</button>
+        <button class="pill-btn" id="ap-copy-url" type="button">Copy URL</button>
         <button class="pill-btn" id="ap-copy" type="button">Copy JSON</button>
         <button class="pill-btn primary" id="ap-open" type="button">Open in Inspector</button>
         <button class="pill-btn" id="ap-close" type="button">Close</button>
       </div>`;
-    $("#ap-copy").onclick = () => { navigator.clipboard?.writeText(formatted); toast("Copied response"); };
+    $("#ap-pin").onclick = () => {
+      if (!state.speedDial.some((d) => d.url === api.url)) {
+        state.speedDial.push({ title: api.name, url: api.url, icon: "⚡", sub: api.cat || "API" });
+        saveSpeedDial();
+        toast(`Pinned ${api.name} to Speed Dial`);
+      } else toast("Already on Speed Dial");
+    };
+    $("#ap-copy-url").onclick = () => navigator.clipboard?.writeText(api.url).then(() => toast("Copied API URL"), () => toast("Couldn't copy."));
+    $("#ap-copy").onclick = () => navigator.clipboard?.writeText(formatted).then(() => toast("Copied response"), () => toast("Couldn't copy."));
     $("#ap-open").onclick = () => { dlg.close(); activeTab().mode = "reader"; navigate(api.url); };
     $("#ap-close").onclick = () => dlg.close();
   } catch (e) {
@@ -969,12 +1263,18 @@ function renderBookmarksPage() {
 
   if (state.bmView === "bookmarks") {
     const folders = ["All", ...new Set(state.bookmarks.map((b) => b.folder || "General"))];
-    folderBar.innerHTML = folders.map((f) => `<button class="sr-tab ${state.bmFolder === f ? "active" : ""}" data-bf="${esc(f)}" type="button">${esc(f)}</button>`).join("");
-    $$("[data-bf]", folderBar).forEach((b) => b.onclick = () => { state.bmFolder = b.dataset.bf; renderBookmarksPage(); });
+    if (!folders.includes(state.bmFolder)) state.bmFolder = "All";
     const items = state.bookmarks.map((b, i) => ({ ...b, _i: i })).filter((b) => {
       if (state.bmFolder !== "All" && (b.folder || "General") !== state.bmFolder) return false;
       return !q || [b.title, b.url, b.folder].join(" ").toLowerCase().includes(q);
     });
+    folderBar.innerHTML = folders.map((f) => `<button class="sr-tab ${state.bmFolder === f ? "active" : ""}" data-bf="${esc(f)}" type="button">${esc(f)}</button>`).join("")
+      + (state.bmFolder !== "All" && items.length ? `<button class="ghost-btn" id="bm-open-folder" type="button" style="margin-left:auto">Open all (${items.length})</button>` : "");
+    $$("[data-bf]", folderBar).forEach((b) => b.onclick = () => { state.bmFolder = b.dataset.bf; renderBookmarksPage(); });
+    if ($("#bm-open-folder")) $("#bm-open-folder").onclick = () => {
+      items.slice(0, 12).forEach((b) => addTab(b.url));
+      toast(`Opened ${Math.min(12, items.length)} tabs from ${state.bmFolder}`);
+    };
     listEl.innerHTML = items.length ? items.map((b) => `
       <div class="pv-row">
         <div class="pv-row-main" data-pv-open="${esc(b.url)}">
@@ -983,9 +1283,20 @@ function renderBookmarksPage() {
         </div>
         <div class="pv-row-btns">
           <button class="api-btn" data-pv-split="${esc(b.url)}" type="button" title="Open in Split View">◫</button>
+          <button class="api-btn" data-pv-edit-bm="${b._i}" type="button" title="Edit bookmark">Edit</button>
           <button class="api-btn" data-pv-del-bm="${b._i}" type="button">Delete</button>
         </div>
       </div>`).join("") : `<div class="sr-empty">No bookmarks match your filter.</div>`;
+    $$("[data-pv-edit-bm]", listEl).forEach((btn) => btn.onclick = () => {
+      const idx = Number(btn.dataset.pvEditBm);
+      const bm = state.bookmarks[idx];
+      if (!bm) return;
+      openFormDialog("Edit Bookmark", [
+        { name: "title", label: "Title", value: bm.title, required: true },
+        { name: "url", label: "URL", value: bm.url, required: true },
+        { name: "folder", label: "Folder", value: bm.folder || "General" },
+      ], (v) => { state.bookmarks[idx] = { ...bm, ...v }; saveBookmarks(); renderAll(); toast("Bookmark updated"); });
+    });
     $$("[data-pv-del-bm]", listEl).forEach((b) => b.onclick = () => {
       state.bookmarks.splice(Number(b.dataset.pvDelBm), 1);
       saveBookmarks(); renderAll();
@@ -1011,8 +1322,23 @@ function renderBookmarksPage() {
       saveCollections(); renderBookmarksPage();
     });
   } else {
-    folderBar.innerHTML = "";
-    const items = state.readingList.map((r, i) => ({ ...r, _i: i })).filter((r) => !q || [r.title, r.url, r.excerpt].join(" ").toLowerCase().includes(q));
+    const unreadCt = state.readingList.filter((r) => !r.read).length;
+    folderBar.innerHTML = [
+      ["all", `All (${state.readingList.length})`],
+      ["unread", `Unread (${unreadCt})`],
+      ["read", `Read (${state.readingList.length - unreadCt})`],
+    ].map(([k, lbl]) => `<button class="sr-tab ${state.rlFilter === k ? "active" : ""}" data-rlf="${k}" type="button">${lbl}</button>`).join("")
+      + (unreadCt ? `<button class="ghost-btn" id="rl-mark-all" type="button" style="margin-left:auto">Mark all read</button>` : "");
+    $$("[data-rlf]", folderBar).forEach((b) => b.onclick = () => { state.rlFilter = b.dataset.rlf; renderBookmarksPage(); });
+    if ($("#rl-mark-all")) $("#rl-mark-all").onclick = () => {
+      state.readingList.forEach((r) => { r.read = true; });
+      saveReadingList(); renderAll(); toast("Marked all reading items read");
+    };
+    const items = state.readingList.map((r, i) => ({ ...r, _i: i })).filter((r) => {
+      if (state.rlFilter === "unread" && r.read) return false;
+      if (state.rlFilter === "read" && !r.read) return false;
+      return !q || [r.title, r.url, r.excerpt].join(" ").toLowerCase().includes(q);
+    });
     listEl.innerHTML = items.length ? items.map((r) => `
       <div class="pv-row">
         <div class="pv-row-main" data-pv-open-rm="${esc(r.url)}">
@@ -1043,10 +1369,17 @@ function renderBookmarksPage() {
 function renderHistoryPage() {
   const q = ($("#hist-search-input").value || "").trim().toLowerCase();
   $("#hist-search-input").oninput = () => renderHistoryPage();
+  $$("[data-hf]", $("#hist-filter-tabs")).forEach((b) => {
+    b.classList.toggle("active", b.dataset.hf === state.histFilter);
+    b.onclick = () => { state.histFilter = b.dataset.hf; renderHistoryPage(); };
+  });
   const today = new Date().toDateString();
   const yesterday = new Date(Date.now() - 86400000).toDateString();
   const groups = { Today: [], Yesterday: [], Earlier: [] };
   state.history.forEach((h, i) => {
+    if (state.histFilter === "search" && !h.url.startsWith("kitsune://search")) return;
+    if (state.histFilter === "external" && !isExternalUrl(h.url)) return;
+    if (state.histFilter === "api" && !(/\/api\/|\.json(\?|$)/i.test(h.url) || h.url.startsWith("kitsune://apis"))) return;
     if (q && ![h.title, h.url].join(" ").toLowerCase().includes(q)) return;
     const d = h.ts ? new Date(h.ts).toDateString() : "";
     const g = d === today ? "Today" : d === yesterday ? "Yesterday" : "Earlier";
@@ -1116,6 +1449,8 @@ function renderSettingsPage() {
       <div class="pv-actions">
         <button id="set-export" class="pill-btn primary" type="button">Export Backup</button>
         <label class="pill-btn" style="display:inline-flex;align-items:center;cursor:pointer">Import JSON<input id="set-import" type="file" accept=".json" hidden></label>
+        <button id="set-reset-dial" class="pill-btn" type="button">Reset Speed Dial</button>
+        <button id="set-clear-closed" class="pill-btn" type="button">Clear Closed Tabs</button>
         <button id="set-reset" class="pill-btn" type="button" style="color:var(--danger)">Reset Data</button>
       </div>
     </div>
@@ -1145,6 +1480,9 @@ function renderSettingsPage() {
         <div class="kbd-row"><span>Toggle Zen Mode</span><kbd>Alt + Z</kbd></div>
         <div class="kbd-row"><span>Tab Overview Grid</span><kbd>Alt + O</kbd></div>
         <div class="kbd-row"><span>Switch to Tab 1–9</span><kbd>Ctrl / ⌘ + 1–9</kbd></div>
+        <div class="kbd-row"><span>Cycle Next / Prev Tab</span><kbd>Ctrl / ⌘ + Shift + ] / [</kbd></div>
+        <div class="kbd-row"><span>Switch to Space 1–9</span><kbd>Alt + 1–9</kbd></div>
+        <div class="kbd-row"><span>Zoom In / Out / Reset</span><kbd>Alt + = / − / 0</kbd></div>
       </div>
     </div>`;
 
@@ -1158,6 +1496,14 @@ function renderSettingsPage() {
   $("#set-strip-trackers").onchange = (e) => { state.prefs.stripTrackers = e.target.checked; savePrefs(); toast(e.target.checked ? "Privacy Shield enabled" : "Privacy Shield disabled"); };
   $("#set-export").onclick = exportFullBackup;
   $("#set-import").onchange = importFullBackup;
+  $("#set-reset-dial").onclick = () => {
+    if (!confirm("Restore default Speed Dial shortcuts?")) return;
+    state.speedDial = [...DEFAULT_SPEED_DIAL];
+    saveSpeedDial(); toast("Speed Dial restored to defaults");
+  };
+  $("#set-clear-closed").onclick = () => {
+    state.closedTabs = []; saveClosed(); toast("Cleared recently closed tabs");
+  };
   $("#set-bang-add").onclick = () => openFormDialog("Add Custom !Bang", [
     { name: "key", label: "Trigger (starts with !)", placeholder: "!npm", required: true },
     { name: "tpl", label: "URL Template (%s = query)", placeholder: "https://www.npmjs.com/search?q=%s", required: true },
@@ -1260,16 +1606,64 @@ function renderNewTab() {
     else navigate(b.dataset.navStat);
   });
 
+  const openSec = $("#nt-open-section");
+  const otherTabs = state.tabs.filter((t) => t.id !== state.activeId && t.url !== "kitsune://newtab").slice(0, 6);
+  openSec.hidden = !otherTabs.length;
+  if (otherTabs.length) {
+    $("#nt-resume-row").innerHTML = otherTabs.map((t) => {
+      const sp = state.spaces.find((s) => s.id === t.spaceId);
+      return `<button class="nt-resume-card" type="button" data-resume-tab="${esc(t.id)}">
+        ${tabIconHtml(t.url)}
+        <div class="nt-resume-meta">
+          <strong>${esc(t.title)}</strong>
+          <small>${esc(sp?.name || "Space")} · ${esc(t.url.replace(/^https?:\/\//, "").slice(0, 32))}</small>
+        </div>
+      </button>`;
+    }).join("");
+    $$("[data-resume-tab]", $("#nt-resume-row")).forEach((b) => b.onclick = () => {
+      const t = state.tabs.find((x) => x.id === b.dataset.resumeTab);
+      if (t) { state.activeSpaceId = t.spaceId; state.activeId = t.id; renderAll(); }
+    });
+  }
+
+  let dragDialIdx = null;
   $("#dial-grid").innerHTML = state.speedDial.map((d, i) => `
-    <button class="dial-card" type="button" data-dial="${esc(d.url)}">
+    <button class="dial-card" type="button" draggable="true" data-dial="${esc(d.url)}" data-dial-idx="${i}">
+      <span class="dial-edit" data-dial-edit="${i}" role="button" title="Edit shortcut">✎</span>
       <span class="dial-del" data-dial-del="${i}" role="button" title="Remove shortcut">×</span>
       <div class="dial-ico">${esc(d.icon || "🔗")}</div>
       <strong>${esc(d.title)}</strong>
       <span>${esc(d.sub || d.url)}</span>
     </button>`).join("");
-  $$("[data-dial]").forEach((b) => b.onclick = (e) => {
-    if (e.target.closest("[data-dial-del]")) return;
-    navigate(b.dataset.dial);
+  $$("[data-dial]").forEach((b) => {
+    const i = Number(b.dataset.dialIdx);
+    b.onclick = (e) => {
+      if (e.target.closest("[data-dial-del]") || e.target.closest("[data-dial-edit]")) return;
+      navigate(b.dataset.dial);
+    };
+    b.ondragstart = (e) => { dragDialIdx = i; e.dataTransfer.effectAllowed = "move"; };
+    b.ondragover = (e) => { if (dragDialIdx !== null && dragDialIdx !== i) { e.preventDefault(); b.classList.add("drag-over"); } };
+    b.ondragleave = () => b.classList.remove("drag-over");
+    b.ondrop = (e) => {
+      e.preventDefault(); b.classList.remove("drag-over");
+      if (dragDialIdx === null || dragDialIdx === i) return;
+      const [moved] = state.speedDial.splice(dragDialIdx, 1);
+      state.speedDial.splice(i, 0, moved);
+      dragDialIdx = null;
+      saveSpeedDial(); renderNewTab();
+    };
+  });
+  $$("[data-dial-edit]").forEach((b) => b.onclick = (e) => {
+    e.stopPropagation();
+    const idx = Number(b.dataset.dialEdit);
+    const d = state.speedDial[idx];
+    if (!d) return;
+    openFormDialog("Edit Speed Dial Shortcut", [
+      { name: "title", label: "Title", value: d.title, required: true },
+      { name: "url", label: "URL or Path", value: d.url, required: true },
+      { name: "icon", label: "Emoji Icon", value: d.icon || "🔗" },
+      { name: "sub", label: "Subtitle", value: d.sub || "" },
+    ], (v) => { state.speedDial[idx] = v; saveSpeedDial(); renderNewTab(); toast("Shortcut updated"); });
   });
   $$("[data-dial-del]").forEach((b) => b.onclick = (e) => {
     e.stopPropagation();
@@ -1363,7 +1757,7 @@ function renderOmniboxItems() {
         <strong>${esc(it.label)}</strong>
         <small>${esc(it.sub)}</small>
       </div>
-      <span class="omni-kind">${esc(it.kind)}</span>
+      <span class="omni-kind ${it.badgeCls || ""}">${esc(it.kind)}</span>
     </button>`).join("");
   box.hidden = false;
   $$("[data-oi]", box).forEach((b) => b.onmousedown = (e) => {
@@ -1377,7 +1771,27 @@ function updateOmniboxSuggestions(raw) {
   const q = raw.trim();
   const low = q.toLowerCase();
   if (!q) { closeOmniboxDropdown(); return; }
+  const lead = [];
+  const bangMatch = q.match(/^(![a-z0-9-]+)\s+(.*)$/i);
+  if (bangMatch) {
+    const bKey = bangMatch[1].toLowerCase();
+    const bQuery = bangMatch[2].trim();
+    if (BANGS[bKey] || state.customBangs?.[bKey]) {
+      lead.push({
+        label: bQuery ? `${bKey} ${bQuery}` : `Type query after ${bKey}`,
+        sub: BANGS[bKey] ? BANGS[bKey](bQuery || "…") : state.customBangs[bKey].replace(/%s/g, encodeURIComponent(bQuery || "…")),
+        kind: "Bang",
+        badgeCls: "bang",
+        run: () => navigate(q),
+      });
+    }
+  } else if (/^https?:\/\//i.test(q) || (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(q) && !q.includes(" "))) {
+    lead.push({ label: `Open ${q}`, sub: normalizeUrl(q), kind: "Go", run: () => navigate(q) });
+  } else {
+    lead.push({ label: `Search Kitsune for “${q}”`, sub: `kitsune://search?q=${q}`, kind: "Search", run: () => navigate(q) });
+  }
   const base = [
+    ...lead,
     ...state.tabs.filter((t) => t.title.toLowerCase().includes(low) || t.url.toLowerCase().includes(low)).slice(0, 3)
       .map((t) => ({ label: t.title, sub: t.url, kind: "Tab", run: () => { state.activeSpaceId = t.spaceId; state.activeId = t.id; closeOmniboxDropdown(); renderAll(); } })),
     ...state.bookmarks.filter((b) => b.title.toLowerCase().includes(low) || b.url.toLowerCase().includes(low)).slice(0, 3)
@@ -1387,7 +1801,7 @@ function updateOmniboxSuggestions(raw) {
     ...allApis().filter((a) => a.name.toLowerCase().includes(low)).slice(0, 2)
       .map((a) => ({ label: a.name, sub: a.desc, kind: "API", run: () => { activeTab().mode = a.kind === "api" ? "reader" : "live"; navigate(a.url); } })),
   ];
-  omniItems = base.slice(0, 7);
+  omniItems = base.slice(0, 8);
   omniSelIdx = -1;
   renderOmniboxItems();
 
@@ -1464,7 +1878,7 @@ function openFormDialog(title, fields, onSubmit) {
     <label class="dlg-field">
       <span>${esc(f.label)}</span>
       ${f.type === "select"
-        ? `<select name="${esc(f.name)}">${f.options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("")}</select>`
+        ? `<select name="${esc(f.name)}">${f.options.map((o) => `<option value="${esc(o.value)}" ${f.value === o.value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select>`
         : `<input name="${esc(f.name)}" type="${f.type || "text"}" value="${esc(f.value || "")}" placeholder="${esc(f.placeholder || "")}" ${f.required ? "required" : ""}>`}
     </label>`).join("");
   dlg.showModal();
@@ -1548,10 +1962,12 @@ function renderFeedsPage() {
 }
 
 function renderFeedsList() {
-  const items = state.activeFeedId === "all"
-    ? state.feedItems
-    : state.feedItems.filter((it) => it.feedId === state.activeFeedId);
-  $("#feed-status").textContent = items.length ? `${items.length} articles from ${state.activeFeedId === "all" ? "all feeds" : "selected feed"}` : "No feed items loaded yet. Click ↻ Refresh All.";
+  const q = (state.feedQuery || "").trim().toLowerCase();
+  const items = state.feedItems.filter((it) => {
+    if (state.activeFeedId !== "all" && it.feedId !== state.activeFeedId) return false;
+    return !q || [it.title, it.desc, it.feed].join(" ").toLowerCase().includes(q);
+  });
+  $("#feed-status").textContent = items.length ? `${items.length} article${items.length === 1 ? "" : "s"} from ${state.activeFeedId === "all" ? "all feeds" : "selected feed"}${q ? ` matching “${q}”` : ""}` : "No feed items match. Click ↻ Refresh All or adjust filter.";
   const el = $("#feed-list");
   el.innerHTML = items.slice(0, 100).map((it) => `
     <div class="pv-row">
@@ -1580,6 +1996,10 @@ function renderPomoWidget() {
   const disp = $("#pomo-display");
   if (!disp) return;
   disp.textContent = `${mm}:${ss}`;
+  const total = (pomoBreak ? 5 : 25) * 60;
+  const pct = Math.max(0, Math.min(100, ((total - pomoSecs) / total) * 100));
+  const fill = $("#pomo-fill");
+  if (fill) fill.style.width = `${pct}%`;
   $("#pomo-phase").textContent = pomoBreak ? "Break" : "Focus";
   $("#pomo-toggle").textContent = pomoTimer ? "Pause" : "Start";
   $("#pomo-mode").textContent = pomoBreak ? "Focus" : "Break";
@@ -1608,6 +2028,8 @@ function renderTodosWidget() {
   if (!list) return;
   const doneCt = state.todos.filter((t) => t.done).length;
   $("#todo-count").textContent = `${doneCt}/${state.todos.length}`;
+  const clrBtn = $("#todo-clear-done");
+  if (clrBtn) clrBtn.hidden = doneCt === 0;
   list.innerHTML = state.todos.map((t, i) => `
     <div class="todo-row ${t.done ? "done" : ""}">
       <input type="checkbox" data-todo-chk="${i}" ${t.done ? "checked" : ""}>
@@ -1631,8 +2053,9 @@ async function loadDailyWiki() {
   box.innerHTML = `<p class="ntw-sub">Loading discovery…</p>`;
   try {
     const r = await fetch(`/api/browse?url=${encodeURIComponent("https://en.wikipedia.org/api/rest_v1/page/random/summary")}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
-    const sum = JSON.parse(d.text || "{}");
+    const sum = JSON.parse(d?.text || "{}");
     const pageUrl = sum.content_urls?.desktop?.page || "https://en.wikipedia.org/";
     box.innerHTML = `
       <strong>${esc(sum.title || "Wikipedia")}</strong>
@@ -1652,30 +2075,39 @@ async function loadDailyWiki() {
 function openTabOverview() {
   const dlg = $("#overview-dialog");
   const grid = $("#overview-grid");
-  grid.innerHTML = state.tabs.map((t) => {
-    const sp = state.spaces.find((s) => s.id === t.spaceId);
-    return `<div class="ov-card ${t.id === state.activeId ? "active" : ""}" data-ov-tab="${esc(t.id)}">
-      <div class="ov-card-top">
-        <span class="ov-space"><span class="space-dot" style="background:${esc(sp?.color || "#f2a057")}"></span>${esc(sp?.name || "Space")}</span>
-        <button class="ov-close" data-ov-close="${esc(t.id)}" type="button" title="Close tab">×</button>
-      </div>
-      <strong>${tabGlyph(t.url)} ${esc(t.title)}</strong>
-      <small>${esc(t.url)}</small>
-    </div>`;
-  }).join("");
-  $$("[data-ov-tab]", grid).forEach((c) => c.onclick = (e) => {
-    if (e.target.closest("[data-ov-close]")) return;
-    const t = state.tabs.find((x) => x.id === c.dataset.ovTab);
-    if (t) { state.activeSpaceId = t.spaceId; state.activeId = t.id; dlg.close(); renderAll(); }
-  });
-  $$("[data-ov-close]", grid).forEach((b) => b.onclick = (e) => {
-    e.stopPropagation();
-    closeTab(b.dataset.ovClose);
-    openTabOverview();
-  });
+  const searchIn = $("#ov-search");
+  const paintGrid = () => {
+    const q = (searchIn.value || "").trim().toLowerCase();
+    const list = state.tabs.filter((t) => !q || t.title.toLowerCase().includes(q) || t.url.toLowerCase().includes(q) || (state.spaces.find((s) => s.id === t.spaceId)?.name || "").toLowerCase().includes(q));
+    grid.innerHTML = list.map((t) => {
+      const sp = state.spaces.find((s) => s.id === t.spaceId);
+      return `<div class="ov-card ${t.id === state.activeId ? "active" : ""}" data-ov-tab="${esc(t.id)}">
+        <div class="ov-card-top">
+          <span class="ov-space"><span class="space-dot" style="background:${esc(sp?.color || "#f2a057")}"></span>${esc(sp?.name || "Space")}</span>
+          <button class="ov-close" data-ov-close="${esc(t.id)}" type="button" title="Close tab">×</button>
+        </div>
+        <div class="ov-card-title">${tabIconHtml(t.url)}<span>${esc(t.title)}</span></div>
+        <small>${esc(t.url)}</small>
+      </div>`;
+    }).join("") || `<div class="sr-empty" style="grid-column:1/-1">No open tabs match “${esc(q)}”.</div>`;
+    $$("[data-ov-tab]", grid).forEach((c) => c.onclick = (e) => {
+      if (e.target.closest("[data-ov-close]")) return;
+      const t = state.tabs.find((x) => x.id === c.dataset.ovTab);
+      if (t) { state.activeSpaceId = t.spaceId; state.activeId = t.id; dlg.close(); renderAll(); }
+    });
+    $$("[data-ov-close]", grid).forEach((b) => b.onclick = (e) => {
+      e.stopPropagation();
+      closeTab(b.dataset.ovClose);
+      paintGrid();
+    });
+  };
+  searchIn.value = "";
+  searchIn.oninput = paintGrid;
+  paintGrid();
   $("#ov-save-col").onclick = () => { dlg.close(); saveCurrentSpaceAsCollection(); };
   $("#ov-close").onclick = () => dlg.close();
   if (!dlg.open) dlg.showModal();
+  searchIn.focus();
 }
 
 // ---------- Wire All Events ----------
@@ -1689,10 +2121,14 @@ function wire() {
     }
   }, 15000);
 
-  $$("#pinned-grid [data-nav], .sb-link-head[data-nav], .sb-foot-btn[data-nav]").forEach((b) => b.onclick = () => navigate(b.dataset.nav));
+  $$("#pinned-grid [data-nav], .sb-link-head[data-nav], .sb-foot-btn[data-nav]").forEach((b) => {
+    b.onclick = () => navigate(b.dataset.nav);
+    if (b.getAttribute("role") === "button") {
+      b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(b.dataset.nav); } };
+    }
+  });
   $$(".bang-chip").forEach((b) => b.onclick = () => { const inp = $("#nt-search-input"); inp.value = b.dataset.bang; inp.focus(); });
 
-  $("#sb-omni-form").onsubmit = (e) => { e.preventDefault(); navigate($("#omni-input").value); };
   $("#top-omni-form").onsubmit = (e) => {
     e.preventDefault();
     if (omniSelIdx >= 0 && omniItems[omniSelIdx]) { omniItems[omniSelIdx].run(); return; }
@@ -1706,7 +2142,11 @@ function wire() {
     else if (e.key === "ArrowUp") { e.preventDefault(); omniSelIdx = (omniSelIdx - 1 + omniItems.length) % omniItems.length; renderOmniboxItems(); }
     else if (e.key === "Escape") closeOmniboxDropdown();
   });
-  $("#copy-url-btn").onclick = () => { navigator.clipboard?.writeText(activeTab().url); toast("Copied URL"); };
+  $("#top-bm-btn").onclick = () => $("#bm-toggle-btn").click();
+  $("#copy-url-btn").onclick = () => { const t = activeTab(); if (t?.url) navigator.clipboard?.writeText(t.url).then(() => toast("Copied URL"), () => toast("Couldn't copy.")); };
+
+  $("#nt-search-input").addEventListener("blur", () => setTimeout(() => { $("#nt-suggest").hidden = true; }, 160));
+  $("#nt-search-input").addEventListener("keydown", (e) => { if (e.key === "Escape") $("#nt-suggest").hidden = true; });
 
   $("#nt-search-form").onsubmit = (e) => { e.preventDefault(); $("#nt-suggest").hidden = true; navigate($("#nt-search-input").value); };
   $("#sr-form").onsubmit = (e) => {
@@ -1757,6 +2197,18 @@ function wire() {
   });
 
   $("#new-tab-btn").onclick = () => addTab();
+  $("#nt-open-ov-btn").onclick = openTabOverview;
+  $("#tab-sort-btn").onclick = (e) => {
+    e.stopPropagation();
+    const r = e.currentTarget.getBoundingClientRect();
+    showGenericCtxMenu([
+      { label: "Sort Tabs by Domain", run: sortSpaceTabsByDomain },
+      { label: "Close Duplicate Tabs", run: dedupeSpaceTabs },
+      { label: "Save Space as Collection", run: saveCurrentSpaceAsCollection },
+      { sep: true },
+      { label: "Tab Overview Grid", run: openTabOverview },
+    ], r.left, r.bottom + 4);
+  };
   $("#reopen-tab-btn").onclick = reopenClosedTab;
   $("#tab-filter-btn").onclick = () => {
     const inp = $("#tab-filter-input");
@@ -1765,12 +2217,36 @@ function wire() {
     else { inp.value = ""; state.tabFilter = ""; renderAll(); }
   };
   $("#tab-filter-input").oninput = (e) => { state.tabFilter = e.target.value; renderAll(); };
-  $("#sb-toggle-btn").onclick = () => $("#br-shell").classList.toggle("sb-closed");
+  $("#sb-toggle-btn").onclick = () => {
+    $("#br-shell").classList.toggle("sb-closed");
+    const sbClosed = $("#br-shell").classList.contains("sb-closed") || !!state.prefs.zen;
+    $("#sb-scrim").hidden = sbClosed || window.innerWidth > 820;
+  };
+  $("#sb-scrim").onclick = () => { $("#br-shell").classList.add("sb-closed"); $("#sb-scrim").hidden = true; };
   $("#zen-btn").onclick = () => { state.prefs.zen = !state.prefs.zen; savePrefs(); renderAll(); toast(state.prefs.zen ? "Zen Mode on (Alt+Z to exit)" : "Zen Mode off"); };
   $("#frame-note-close").onclick = () => { $("#frame-note").hidden = true; };
+  $("#fn-proxy").onclick = () => { activeTab().mode = "live"; $("#br-frame").dataset.loadedUrl = ""; renderAll(); };
+  $("#fn-reader").onclick = () => { activeTab().mode = "reader"; renderAll(); };
+  $("#fn-ext").onclick = () => { const u = activeTab()?.url; if (u) window.open(u, "_blank", "noopener"); };
 
   $("#nav-back").onclick = () => { const t = activeTab(); if (t.idx > 0) { t.idx--; navigate(t.history[t.idx], false); } };
   $("#nav-fwd").onclick = () => { const t = activeTab(); if (t.idx < t.history.length - 1) { t.idx++; navigate(t.history[t.idx], false); } };
+  const showHistStack = (e, dir) => {
+    const t = activeTab();
+    const hist = t.history || [t.url];
+    const items = [];
+    if (dir === "back") {
+      for (let i = (t.idx || 0) - 1; i >= 0; i--) items.push({ label: friendlyTitle(hist[i]), run: () => { t.idx = i; navigate(hist[i], false); } });
+    } else {
+      for (let i = (t.idx || 0) + 1; i < hist.length; i++) items.push({ label: friendlyTitle(hist[i]), run: () => { t.idx = i; navigate(hist[i], false); } });
+    }
+    if (!items.length) return;
+    e.preventDefault();
+    const r = e.currentTarget.getBoundingClientRect();
+    showGenericCtxMenu(items.slice(0, 12), r.left, r.bottom + 4);
+  };
+  $("#nav-back").oncontextmenu = (e) => showHistStack(e, "back");
+  $("#nav-fwd").oncontextmenu = (e) => showHistStack(e, "fwd");
   $("#nav-reload").onclick = () => { $("#br-frame").dataset.loadedUrl = ""; renderAll(); };
   $("#nav-home").onclick = () => navigate("kitsune://newtab");
 
@@ -1825,6 +2301,12 @@ function wire() {
   ], (v) => { state.customApis.unshift(v); saveCustomApis(); renderApisView(); toast(`Added ${v.name}`); });
 
   $("#api-show-all-btn").onclick = () => { state.apiShowAll = true; renderApisList(); };
+  $("#api-surprise-btn").onclick = () => {
+    const pool = allApis().filter((a) => a.kind === "api");
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    previewApiModal(pick);
+  };
   $("#api-ping-batch-btn").onclick = async () => {
     const btns = $$("[data-api-ping]", $("#apis-grid")).slice(0, 12);
     if (!btns.length) { toast("No JSON APIs visible"); return; }
@@ -1845,13 +2327,14 @@ function wire() {
 
   // Wayback Machine
   $("#wayback-btn").onclick = async () => {
-    const u = activeTab().url;
+    const u = activeTab()?.url || "";
     if (!/^https?:\/\//i.test(u)) return;
     toast("Checking Wayback Machine…");
     try {
       const r = await fetch(`/api/browse?url=${encodeURIComponent("https://archive.org/wayback/available?url=" + encodeURIComponent(u))}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
-      const body = d.text ? JSON.parse(d.text) : d;
+      const body = d?.text ? JSON.parse(d.text) : d;
       const snap = body?.archived_snapshots?.closest?.url;
       if (snap) { navigate(snap); toast("Loaded Wayback snapshot"); }
       else toast("No Wayback snapshot found");
@@ -1860,17 +2343,37 @@ function wire() {
 
   // Reader Mode toolbar
   const RM_WIDTHS = [620, 760, 960];
-  const applyRmStyle = () => {
+  const RM_LEADS = [1.55, 1.78, 2.08];
+  const RM_LEAD_NAMES = ["Compact", "Comfort", "Airy"];
+    const applyRmStyle = () => {
     const art = $("#rm-article");
-    art.style.fontSize = `${state.prefs.rmSize || 19}px`;
+    art.style.fontSize = `${Math.round((state.prefs.rmSize || 19) * ((state.prefs.zoom || 100) / 100))}px`;
     art.style.fontFamily = state.prefs.rmFont === "sans" ? "var(--font-ui)" : "var(--font-serif)";
-    art.style.maxWidth = `${RM_WIDTHS[state.rmWidthIdx % RM_WIDTHS.length]}px`;
+    art.style.maxWidth = `${RM_WIDTHS[(state.prefs.rmWidthIdx ?? 1) % RM_WIDTHS.length]}px`;
+    art.style.lineHeight = String(RM_LEADS[(state.prefs.rmLeadIdx ?? 1) % RM_LEADS.length]);
     $("#rm-font").textContent = state.prefs.rmFont === "sans" ? "Sans" : "Serif";
+    $("#rm-lead").textContent = RM_LEAD_NAMES[(state.prefs.rmLeadIdx ?? 1) % RM_LEAD_NAMES.length];
   };
-  $("#rm-dec").onclick = () => { state.prefs.rmSize = Math.max(14, (state.prefs.rmSize || 19) - 2); savePrefs(); applyRmStyle(); };
-  $("#rm-inc").onclick = () => { state.prefs.rmSize = Math.min(30, (state.prefs.rmSize || 19) + 2); savePrefs(); applyRmStyle(); };
+  $("#rm-lead").onclick = () => {
+    state.prefs.rmLeadIdx = ((state.prefs.rmLeadIdx ?? 1) + 1) % RM_LEADS.length;
+    savePrefs(); applyRmStyle();
+    toast(`Line spacing: ${RM_LEAD_NAMES[state.prefs.rmLeadIdx]}`);
+  };
+  $("#rm-dec").onclick = () => { state.prefs.rmSize = Math.max(14, (state.prefs.rmSize || 19) - 2); savePrefs(); applyRmStyle(); applyZoom(); };
+  $("#rm-inc").onclick = () => { state.prefs.rmSize = Math.min(30, (state.prefs.rmSize || 19) + 2); savePrefs(); applyRmStyle(); applyZoom(); };
   $("#rm-font").onclick = () => { state.prefs.rmFont = state.prefs.rmFont === "sans" ? "serif" : "sans"; savePrefs(); applyRmStyle(); };
-  $("#rm-width").onclick = () => { state.rmWidthIdx = (state.rmWidthIdx + 1) % RM_WIDTHS.length; applyRmStyle(); toast(`Width: ${["Narrow", "Comfort", "Wide"][state.rmWidthIdx]}`); };
+  const RM_PAPERS = ["theme", "sepia", "paper", "ink"];
+  $("#rm-paper").onclick = () => {
+    const idx = RM_PAPERS.indexOf(state.prefs.rmPaper || "theme");
+    state.prefs.rmPaper = RM_PAPERS[(idx + 1) % RM_PAPERS.length];
+    savePrefs(); renderAll();
+  };
+  $("#rm-width").onclick = () => {
+    state.prefs.rmWidthIdx = ((state.prefs.rmWidthIdx ?? 1) + 1) % RM_WIDTHS.length;
+    savePrefs(); applyRmStyle();
+    toast(`Width: ${["Narrow", "Comfort", "Wide"][state.prefs.rmWidthIdx]}`);
+  };
+  $("#rm-bm").onclick = () => $("#bm-toggle-btn").click();
   $("#rm-outline-btn").onclick = () => {
     const ol = $("#rm-outline");
     ol.hidden = !ol.hidden;
@@ -1880,8 +2383,13 @@ function wire() {
     ol.innerHTML = `
       <div class="ntw-head"><strong>Article Outline &amp; Key Terms</strong><span class="ntw-sub">${headings.length} headings</span></div>
       <div class="rm-outline-links">${headings.length ? headings.slice(0, 24).map((h, i) => `<button class="rm-ol-btn" data-ol-idx="${i}" type="button">${esc(h.textContent.trim().slice(0, 44))}</button>`).join("") : `<span class="ntw-sub">No headings detected.</span>`}</div>
-      ${terms.length ? `<div class="rm-terms">${terms.map((t) => `<span class="rm-term">${esc(t.word)} ×${t.count}</span>`).join("")}</div>` : ""}`;
+      ${terms.length ? `<div class="rm-terms">${terms.map((t) => `<button type="button" class="rm-term" data-ol-term="${esc(t.word)}" title="Find “${esc(t.word)}” in article">${esc(t.word)} ×${t.count}</button>`).join("")}</div>` : ""}`;
     $$("[data-ol-idx]", ol).forEach((b) => b.onclick = () => headings[Number(b.dataset.olIdx)]?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    $$("[data-ol-term]", ol).forEach((b) => b.onclick = () => {
+      $("#find-bar").hidden = false;
+      $("#find-input").value = b.dataset.olTerm;
+      runFind(b.dataset.olTerm);
+    });
   };
   $("#rm-cite-btn").onclick = () => {
     const a = state.lastArticle || { title: activeTab().title, url: activeTab().url, host: "" };
@@ -1899,8 +2407,8 @@ function wire() {
           <pre>${esc(c.text)}</pre>
         </div>`).join("")}`;
     $$("[data-cite-copy]", body).forEach((b) => b.onclick = () => {
-      navigator.clipboard?.writeText(cites[Number(b.dataset.citeCopy)].text);
-      toast(`Copied ${cites[Number(b.dataset.citeCopy)].label} citation`);
+      const cite = cites[Number(b.dataset.citeCopy)];
+      if (cite) navigator.clipboard?.writeText(cite.text).then(() => toast(`Copied ${cite.label} citation`), () => toast("Couldn't copy."));
     });
     $("#cite-close").onclick = () => dlg.close();
     dlg.showModal();
@@ -1910,9 +2418,14 @@ function wire() {
     const max = Math.max(1, el.scrollHeight - el.clientHeight);
     const pct = Math.min(100, Math.round((el.scrollTop / max) * 100));
     $("#rm-progress-fill").style.width = `${pct}%`;
-    $("#st-rm-pct").textContent = `${pct}% read`;
+    const minsLeft = state.lastArticle?.mins ? Math.max(0, Math.ceil(state.lastArticle.mins * (1 - pct / 100))) : 0;
+    $("#st-rm-pct").textContent = minsLeft > 0 ? `${pct}% · ~${minsLeft}m left` : `${pct}% read`;
   });
-  // Status bar quick actions
+  // Status bar quick actions & zoom
+  $("#st-url").onclick = () => { const u = activeTab()?.url; if (u) navigator.clipboard?.writeText(u).then(() => toast("Copied current URL"), () => toast("Couldn't copy.")); };
+  $("#st-zoom-out").onclick = () => { state.prefs.zoom = Math.max(80, (state.prefs.zoom || 100) - 10); savePrefs(); applyZoom(); };
+  $("#st-zoom-in").onclick = () => { state.prefs.zoom = Math.min(140, (state.prefs.zoom || 100) + 10); savePrefs(); applyZoom(); };
+  $("#st-zoom-val").onclick = () => { state.prefs.zoom = 100; savePrefs(); applyZoom(); toast("Zoom reset to 100%"); };
   $("#st-zen").onclick = () => $("#zen-btn").click();
   $("#st-shield").onclick = () => navigate("kitsune://settings");
   $$(".br-statusbar [data-nav]").forEach((b) => b.onclick = () => navigate(b.dataset.nav));
@@ -1925,8 +2438,7 @@ function wire() {
   };
   $("#rm-copy").onclick = () => {
     if (!state.lastArticle?.plain) return;
-    navigator.clipboard?.writeText(state.lastArticle.plain);
-    toast(state.lastArticle.isJson ? "Copied JSON" : "Copied clean article text");
+    navigator.clipboard?.writeText(state.lastArticle.plain).then(() => toast(state.lastArticle.isJson ? "Copied JSON" : "Copied clean article text"), () => toast("Couldn't copy."));
   };
   $("#rm-export").onclick = () => {
     if (!state.lastArticle) return;
@@ -1967,6 +2479,7 @@ function wire() {
   $("#split-omni-form").onsubmit = (e) => { e.preventDefault(); openSplitWith($("#split-url-input").value, $("#split-mode-sel").value); };
   $("#split-mode-sel").onchange = (e) => { state.split.mode = e.target.value; $("#split-frame").dataset.loadedUrl = ""; saveSplit(); renderSplitPane(); };
   $("#split-pop-btn").onclick = () => { const u = state.split.url; state.split.open = false; saveSplit(); addTab(u); };
+  $("#split-reload-btn").onclick = () => { $("#split-frame").dataset.loadedUrl = ""; renderSplitPane(); toast("Reloaded split pane"); };
   $("#split-swap-btn").onclick = () => {
     const left = activeTab().url;
     const right = state.split.url;
@@ -1974,9 +2487,26 @@ function wire() {
     saveSplit();
     navigate(right);
   };
-  // Draggable Split Resizer
+  // Floating Scroll-to-Top pill for long views
+  const scrollTopBtn = $("#scroll-top-btn");
+  const getActiveScroller = () => ["#reader-mode-view", "#search-view", "#apis-view", "#bookmarks-view", "#history-view", "#feeds-view", "#newtab-view", "#settings-view", "#tools-view"].map((s) => $(s)).find((el) => el && !el.hidden);
+  ["#reader-mode-view", "#search-view", "#apis-view", "#bookmarks-view", "#history-view", "#feeds-view", "#newtab-view", "#settings-view", "#tools-view"].forEach((s) => {
+    const el = $(s);
+    if (el) el.addEventListener("scroll", () => { scrollTopBtn.hidden = el.scrollTop < 380; }, { passive: true });
+  });
+  scrollTopBtn.onclick = () => {
+    const el = getActiveScroller();
+    if (el) el.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  // Draggable Split Resizer (double-click to reset 50/50)
   let resizing = false;
   $("#split-resizer").addEventListener("pointerdown", () => { resizing = true; $("#split-resizer").classList.add("dragging"); });
+  $("#split-resizer").addEventListener("dblclick", () => {
+    state.split.widthPct = 48;
+    $("#split-pane").style.width = "48%";
+    saveSplit();
+    toast("Split panes reset 50/50");
+  });
   window.addEventListener("pointermove", (e) => {
     if (!resizing) return;
     const rect = $("#br-body").getBoundingClientRect();
@@ -1999,7 +2529,13 @@ function wire() {
     saveNotes();
     $("#nd-stats").textContent = `${state.notes.length} chars · ${state.notes.trim() ? state.notes.trim().split(/\s+/).length : 0} words`;
   };
-  $("#nd-copy").onclick = () => { navigator.clipboard?.writeText(state.notes); toast("Notes copied"); };
+  $("#nd-export").onclick = () => {
+    const clipMd = state.clips.map((c) => `- [${c.title}](${c.url})${c.text ? `\n  > ${c.text}` : ""}`).join("\n");
+    const md = `# Kitsune Browser Notes\n\n${state.notes || "_No scratchpad notes yet._"}\n${clipMd ? `\n## Saved Clips\n${clipMd}\n` : ""}`;
+    downloadFile(`kitsune-notes-${new Date().toISOString().slice(0, 10)}.md`, md, "text/markdown;charset=utf-8");
+    toast("Exported notes as Markdown");
+  };
+  $("#nd-copy").onclick = () => navigator.clipboard?.writeText(state.notes).then(() => toast("Notes copied"), () => toast("Couldn't copy."));
   $("#nd-clear").onclick = () => { if (confirm("Clear scratchpad?")) { state.notes = ""; saveNotes(); renderNotesDrawer(); } };
   $("#nd-clip-page").onclick = () => {
     const t = activeTab();
@@ -2034,12 +2570,14 @@ function wire() {
 
   // Open Graph Info Dialog
   $("#info-btn").onclick = async () => {
-    const u = activeTab().url;
+    const u = activeTab()?.url;
+    if (!u) return;
     const dlg = $("#info-dialog"), body = $("#info-body");
     body.innerHTML = `<p>Fetching Open Graph preview for <strong>${esc(u)}</strong>…</p>`;
     dlg.showModal();
     try {
       const r = await fetch(`/api/browse/preview?url=${encodeURIComponent(u)}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       body.innerHTML = `
         ${d.image ? `<img src="${esc(d.image)}" alt="">` : ""}
@@ -2069,8 +2607,13 @@ function wire() {
     $("#todo-input").value = "";
     saveTodos(); renderTodosWidget();
   };
+  $("#todo-clear-done").onclick = () => {
+    state.todos = state.todos.filter((t) => !t.done);
+    saveTodos(); renderTodosWidget();
+  };
   $("#wiki-refresh-btn").onclick = loadDailyWiki;
   $("#feed-refresh-btn").onclick = refreshAllFeeds;
+  $("#feed-search-input").oninput = (e) => { state.feedQuery = e.target.value; renderFeedsList(); };
   $("#feed-add-btn").onclick = () => openFormDialog("Add RSS / Atom Feed", [
     { name: "name", label: "Feed Name", required: true, placeholder: "e.g. Ars Technica" },
     { name: "url", label: "Feed XML URL", required: true, placeholder: "https://example.com/rss.xml" },
@@ -2083,11 +2626,23 @@ function wire() {
     toast(`Added feed: ${v.name}`);
   });
 
-  // Dismiss menus & dialog backdrops
-  document.addEventListener("click", (e) => { if (!e.target.closest("#tab-ctx-menu")) $("#tab-ctx-menu").hidden = true; });
-  ["#cmdk-dialog", "#info-dialog", "#api-preview-dialog", "#overview-dialog", "#cite-dialog", "#form-dialog"].forEach((s) => {
-    $(s).addEventListener("click", (e) => { if (e.target === $(s)) $(s).close(); });
+  // Dismiss menus & dialog backdrops (with bounds fallback when closedby isn't supported)
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#tab-ctx-menu")) $("#tab-ctx-menu").hidden = true;
+    if (!e.target.closest(".nt-search") && !e.target.closest("#nt-suggest")) $("#nt-suggest").hidden = true;
   });
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    ["#cmdk-dialog", "#info-dialog", "#api-preview-dialog", "#overview-dialog", "#cite-dialog", "#form-dialog"].forEach((s) => {
+      const dlg = $(s);
+      if (!dlg) return;
+      dlg.addEventListener("click", (e) => {
+        if (e.target !== dlg) return;
+        const rect = dlg.getBoundingClientRect();
+        const inside = rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
+        if (!inside) dlg.close();
+      });
+    });
+  }
 
   // Enhanced Keyboard-Driven Command Palette (Cmd/Ctrl+K)
   const openCmdk = () => {
@@ -2103,8 +2658,8 @@ function wire() {
     const build = (q = "") => {
       const low = q.trim().toLowerCase();
       const base = [
-        ...state.tabs.map((t) => ({ label: `Tab: ${t.title}`, kind: state.spaces.find((s) => s.id === t.spaceId)?.name || "Tab", run: () => { state.activeSpaceId = t.spaceId; state.activeId = t.id; renderAll(); } })),
-        ...state.spaces.map((s) => ({ label: `Space: ${s.name}`, kind: "Space", run: () => switchSpace(s.id) })),
+        ...state.tabs.map((t) => ({ label: `${t.id === state.activeId ? "• " : ""}Tab: ${t.title}`, kind: state.spaces.find((s) => s.id === t.spaceId)?.name || "Tab", run: () => { state.activeSpaceId = t.spaceId; state.activeId = t.id; renderAll(); } })),
+        ...state.spaces.map((s) => ({ label: `Space: ${s.name} (${spaceTabs(s.id).length})`, kind: "Space", run: () => switchSpace(s.id) })),
         ...state.speedDial.map((d) => ({ label: `${d.icon} ${d.title}`, kind: "App", run: () => navigate(d.url) })),
         ...state.bookmarks.map((b) => ({ label: `★ ${b.title}`, kind: "Bookmark", run: () => navigate(b.url) })),
         ...state.readingList.slice(0, 12).map((r) => ({ label: `📖 ${r.title}`, kind: "Reading", run: () => { activeTab().mode = "reader"; navigate(r.url); } })),
@@ -2112,6 +2667,9 @@ function wire() {
         { label: "Reopen Closed Tab", kind: "Action", run: reopenClosedTab },
         { label: "Duplicate Active Tab", kind: "Action", run: () => addTab(activeTab().url) },
         { label: "Toggle Pin Active Tab", kind: "Action", run: () => togglePinTab(activeTab().id) },
+        { label: "Sort Tabs by Domain", kind: "Action", run: sortSpaceTabsByDomain },
+        { label: "Close Duplicate Tabs", kind: "Action", run: dedupeSpaceTabs },
+        { label: "Surprise Me: Random Open API", kind: "API", run: () => $("#api-surprise-btn").click() },
         { label: "Toggle Split View", kind: "Action", run: () => { state.split.open = !state.split.open; saveSplit(); renderSplitPane(); } },
         { label: "Toggle Notes & Clips Drawer", kind: "Action", run: () => { state.notesOpen = !state.notesOpen; renderNotesDrawer(); } },
         { label: "Toggle Focus / Zen Mode", kind: "Action", run: () => $("#zen-btn").click() },
@@ -2133,6 +2691,14 @@ function wire() {
         });
       }
       current = base.filter((x) => !low || x.label.toLowerCase().includes(low) || x.kind.toLowerCase().includes(low)).slice(0, 40);
+      if (low) {
+        const isUrl = /^https?:\/\//i.test(q.trim()) || (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(q.trim()) && !q.trim().includes(" "));
+        current.push({
+          label: isUrl ? `Open ${q.trim()}` : `Search Kitsune for “${q.trim()}”`,
+          kind: isUrl ? "Go" : "Search",
+          run: () => navigate(q.trim()),
+        });
+      }
       sel = 0;
       paint();
     };
@@ -2145,26 +2711,53 @@ function wire() {
     };
   };
   $("#cmdk-btn").onclick = openCmdk;
+  $("#sb-cmdk-btn").onclick = openCmdk;
 
   // Global keyboard shortcuts
   window.addEventListener("keydown", (e) => {
     const mod = e.metaKey || e.ctrlKey;
     const key = e.key.toLowerCase();
+    if (key === "escape") {
+      if (!$("#tab-ctx-menu").hidden) { $("#tab-ctx-menu").hidden = true; return; }
+      if (!$("#find-bar").hidden) { closeFind(); return; }
+      if (!$("#top-suggest").hidden) { closeOmniboxDropdown(); return; }
+      if (!$("#nt-suggest").hidden) { $("#nt-suggest").hidden = true; return; }
+      if (state.prefs.zen && !document.querySelector("dialog[open]")) { state.prefs.zen = false; savePrefs(); renderAll(); toast("Zen Mode off"); return; }
+    }
     if (mod && key === "k") { e.preventDefault(); openCmdk(); }
     else if (mod && e.shiftKey && key === "t") { e.preventDefault(); reopenClosedTab(); }
     else if (mod && key === "t") { e.preventDefault(); addTab(); }
-    else if (mod && key === "w") { e.preventDefault(); closeTab(activeTab().id); }
+    else if (mod && key === "w") { const t = activeTab(); if (t) { e.preventDefault(); closeTab(t.id); } }
     else if (mod && key === "l") { e.preventDefault(); $("#top-url-input").focus(); $("#top-url-input").select(); }
     else if (mod && key === "d") { e.preventDefault(); $("#bm-toggle-btn").click(); }
     else if (mod && key === "f") { e.preventDefault(); openFind(); }
     else if (e.altKey && key === "r") {
       const t = activeTab();
-      if (isExternalUrl(t.url)) { e.preventDefault(); setMode(t.mode === "reader" ? "live" : "reader"); }
+      if (t && isExternalUrl(t.url)) { e.preventDefault(); setMode(t.mode === "reader" ? "live" : "reader"); }
     } else if (e.altKey && key === "s") { e.preventDefault(); $("#split-btn").click(); }
     else if (e.altKey && key === "n") { e.preventDefault(); $("#notes-btn").click(); }
     else if (e.altKey && key === "z") { e.preventDefault(); $("#zen-btn").click(); }
     else if (e.altKey && key === "o") { e.preventDefault(); openTabOverview(); }
-    else if (mod && /^[1-9]$/.test(key)) {
+    else if (mod && e.shiftKey && (e.key === "]" || e.key === "}")) {
+      e.preventDefault();
+      const st = spaceTabs(state.activeSpaceId);
+      const idx = st.findIndex((t) => t.id === state.activeId);
+      if (st.length > 1) { state.activeId = st[(idx + 1) % st.length].id; renderAll(); }
+    } else if (mod && e.shiftKey && (e.key === "[" || e.key === "{")) {
+      e.preventDefault();
+      const st = spaceTabs(state.activeSpaceId);
+      const idx = st.findIndex((t) => t.id === state.activeId);
+      if (st.length > 1) { state.activeId = st[(idx - 1 + st.length) % st.length].id; renderAll(); }
+    } else if (e.altKey && /^[1-9]$/.test(key)) {
+      const sp = state.spaces[Number(key) - 1];
+      if (sp) { e.preventDefault(); switchSpace(sp.id); }
+    } else if (e.altKey && (e.key === "=" || e.key === "+")) {
+      e.preventDefault(); $("#st-zoom-in").click();
+    } else if (e.altKey && e.key === "-") {
+      e.preventDefault(); $("#st-zoom-out").click();
+    } else if (e.altKey && e.key === "0") {
+      e.preventDefault(); $("#st-zoom-val").click();
+    } else if (mod && /^[1-9]$/.test(key)) {
       const idx = Number(key) - 1;
       const st = spaceTabs(state.activeSpaceId);
       if (st[idx]) { e.preventDefault(); state.activeId = st[idx].id; renderAll(); }

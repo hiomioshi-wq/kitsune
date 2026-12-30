@@ -118,6 +118,7 @@ export function mountToolsView(container, toast) {
     { id: "color", label: "Contrast" },
     { id: "regex", label: "Regex" },
     { id: "diff", label: "Text Diff" },
+    { id: "url", label: "URL Parser" },
   ];
 
   const paint = () => {
@@ -147,6 +148,7 @@ export function mountToolsView(container, toast) {
             <button class="pill-btn" id="tj-min" type="button">Minify</button>
             <button class="pill-btn" id="tj-sort" type="button">Sort Keys</button>
             <button class="pill-btn" id="tj-copy" type="button">Copy</button>
+            <button class="pill-btn" id="tj-clear" type="button">Clear</button>
             <span id="tj-status" class="tool-status"></span>
           </div>
           <textarea id="tj-in" class="tool-area" placeholder='Paste JSON here… e.g. {"kitsune":true,"tabs":[1,2,3]}'></textarea>
@@ -168,7 +170,8 @@ export function mountToolsView(container, toast) {
       stage.querySelector("#tj-fmt").onclick = () => run((p) => JSON.stringify(p, null, 2));
       stage.querySelector("#tj-min").onclick = () => run((p) => JSON.stringify(p));
       stage.querySelector("#tj-sort").onclick = () => run((p) => JSON.stringify(sortObj(p), null, 2));
-      stage.querySelector("#tj-copy").onclick = () => { navigator.clipboard?.writeText(ta.value); toast("Copied JSON"); };
+      stage.querySelector("#tj-copy").onclick = () => navigator.clipboard?.writeText(ta.value).then(() => toast("Copied JSON"), () => toast("Couldn't copy."));
+      stage.querySelector("#tj-clear").onclick = () => { ta.value = ""; st.textContent = ""; st.className = "tool-status"; ta.focus(); };
     } else if (activeTool === "md") {
       stage.innerHTML = `
         <div class="tool-split">
@@ -186,7 +189,7 @@ export function mountToolsView(container, toast) {
       const sync = () => { out.innerHTML = renderSimpleMarkdown(ta.value); };
       sync();
       ta.oninput = sync;
-      stage.querySelector("#tmd-copy").onclick = () => { navigator.clipboard?.writeText(out.innerHTML); toast("Copied HTML"); };
+      stage.querySelector("#tmd-copy").onclick = () => navigator.clipboard?.writeText(out.innerHTML).then(() => toast("Copied HTML"), () => toast("Couldn't copy."));
     } else if (activeTool === "encode") {
       stage.innerHTML = `
         <div class="tool-card">
@@ -195,6 +198,7 @@ export function mountToolsView(container, toast) {
             <button class="pill-btn" id="te-b64d" type="button">Base64 Decode</button>
             <button class="pill-btn" id="te-urle" type="button">URL Encode</button>
             <button class="pill-btn" id="te-urld" type="button">URL Decode</button>
+            <button class="pill-btn" id="te-swap" type="button">⇄ Swap</button>
             <button class="pill-btn" id="te-copy" type="button">Copy Output</button>
           </div>
           <div class="tool-split">
@@ -204,11 +208,12 @@ export function mountToolsView(container, toast) {
         </div>`;
       const inp = stage.querySelector("#te-in"), out = stage.querySelector("#te-out");
       const safe = (fn) => { try { out.value = fn(inp.value); } catch (e) { out.value = `Error: ${e.message}`; } };
-      stage.querySelector("#te-b64e").onclick = () => safe((s) => btoa(unescape(encodeURIComponent(s))));
-      stage.querySelector("#te-b64d").onclick = () => safe((s) => decodeURIComponent(escape(atob(s.trim()))));
+      stage.querySelector("#te-b64e").onclick = () => safe((s) => { const bytes = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); });
+      stage.querySelector("#te-b64d").onclick = () => safe((s) => { const bin = atob(s.trim()); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder("utf-8", { fatal: true }).decode(bytes); });
       stage.querySelector("#te-urle").onclick = () => safe((s) => encodeURIComponent(s));
       stage.querySelector("#te-urld").onclick = () => safe((s) => decodeURIComponent(s));
-      stage.querySelector("#te-copy").onclick = () => { navigator.clipboard?.writeText(out.value); toast("Copied output"); };
+      stage.querySelector("#te-swap").onclick = () => { const tmp = inp.value; inp.value = out.value; out.value = tmp; };
+      stage.querySelector("#te-copy").onclick = () => { navigator.clipboard?.writeText(out.value).then(() => toast("Copied output"), () => toast("Couldn't copy.")); };
     } else if (activeTool === "text") {
       stage.innerHTML = `
         <div class="tool-card">
@@ -253,10 +258,11 @@ export function mountToolsView(container, toast) {
         } else d = new Date(raw);
         if (Number.isNaN(d.getTime())) { out.innerHTML = `<div class="tool-status err">Invalid timestamp or date.</div>`; return; }
         out.innerHTML = `
-          <div class="kv-row"><span>Unix (seconds)</span><code>${Math.floor(d.getTime() / 1000)}</code></div>
-          <div class="kv-row"><span>Unix (ms)</span><code>${d.getTime()}</code></div>
-          <div class="kv-row"><span>ISO 8601 (UTC)</span><code>${d.toISOString()}</code></div>
-          <div class="kv-row"><span>Local</span><code>${d.toString()}</code></div>`;
+          <div class="kv-row"><span>Unix (seconds)</span><div style="display:flex;align-items:center;gap:6px"><code>${Math.floor(d.getTime() / 1000)}</code><button class="api-btn" data-tt-copy="${Math.floor(d.getTime() / 1000)}" type="button">Copy</button></div></div>
+          <div class="kv-row"><span>Unix (ms)</span><div style="display:flex;align-items:center;gap:6px"><code>${d.getTime()}</code><button class="api-btn" data-tt-copy="${d.getTime()}" type="button">Copy</button></div></div>
+          <div class="kv-row"><span>ISO 8601 (UTC)</span><div style="display:flex;align-items:center;gap:6px"><code>${d.toISOString()}</code><button class="api-btn" data-tt-copy="${d.toISOString()}" type="button">Copy</button></div></div>
+          <div class="kv-row"><span>Local</span><div style="display:flex;align-items:center;gap:6px"><code>${esc(d.toString())}</code><button class="api-btn" data-tt-copy="${esc(d.toString())}" type="button">Copy</button></div></div>`;
+        out.querySelectorAll("[data-tt-copy]").forEach((b) => b.onclick = () => navigator.clipboard?.writeText(b.dataset.ttCopy).then(() => toast("Copied timestamp"), () => toast("Couldn't copy.")));
       };
       update(); inp.oninput = update;
       stage.querySelector("#tt-now").onclick = () => { inp.value = String(Math.floor(Date.now() / 1000)); update(); };
@@ -280,7 +286,7 @@ export function mountToolsView(container, toast) {
       stage.querySelector("#tu-1").onclick = () => gen(1);
       stage.querySelector("#tu-5").onclick = () => gen(5);
       stage.querySelector("#tu-20").onclick = () => gen(20);
-      stage.querySelector("#tu-copy").onclick = () => { navigator.clipboard?.writeText(out.value); toast("Copied UUIDs"); };
+      stage.querySelector("#tu-copy").onclick = () => navigator.clipboard?.writeText(out.value).then(() => toast("Copied UUIDs"), () => toast("Couldn't copy."));
     } else if (activeTool === "color") {
       stage.innerHTML = `
         <div class="tool-card">
@@ -356,6 +362,40 @@ export function mountToolsView(container, toast) {
         out.innerHTML = d.rows.map((r) => `<div class="diff-line ${r.kind}"><span class="diff-num">${r.num}</span><code>${r.kind === "add" ? "+" : r.kind === "del" ? "−" : " "} ${esc(r.text)}</code></div>`).join("");
       };
       a.oninput = b.oninput = update;
+      update();
+    } else if (activeTool === "url") {
+      stage.innerHTML = `
+        <div class="tool-card">
+          <div class="tool-bar">
+            <input id="turl-in" class="api-search" type="text" style="max-width:none;flex:1" value="https://example.com/articles/kitsune?q=browser&amp;page=2&amp;utm_source=demo#reader" placeholder="Paste any URL to parse &amp; clean…">
+            <button class="pill-btn primary" id="turl-clean" type="button">Strip Trackers</button>
+            <button class="pill-btn" id="turl-copy" type="button">Copy URL</button>
+          </div>
+          <div id="turl-out" class="tool-kv"></div>
+        </div>`;
+      const inp = stage.querySelector("#turl-in");
+      const out = stage.querySelector("#turl-out");
+      const update = () => {
+        try {
+          const u = new URL(inp.value.trim());
+          const params = [...u.searchParams.entries()];
+          out.innerHTML = `
+            <div class="kv-row"><span>Origin</span><code>${esc(u.origin)}</code></div>
+            <div class="kv-row"><span>Pathname</span><code>${esc(u.pathname)}</code></div>
+            ${u.hash ? `<div class="kv-row"><span>Hash</span><code>${esc(u.hash)}</code></div>` : ""}
+            ${params.length ? params.map(([k, v]) => `<div class="kv-row"><span>?${esc(k)}</span><code>${esc(v)}</code></div>`).join("") : `<div class="tool-status">No query parameters.</div>`}`;
+        } catch {
+          out.innerHTML = `<div class="tool-status err">Enter a valid absolute URL (including https://).</div>`;
+        }
+      };
+      inp.oninput = update;
+      stage.querySelector("#turl-clean").onclick = () => {
+        const res = sanitizeUrl(inp.value.trim());
+        inp.value = res.url;
+        update();
+        toast(res.stripped ? `Stripped ${res.stripped} tracker${res.stripped === 1 ? "" : "s"}` : "Already clean");
+      };
+      stage.querySelector("#turl-copy").onclick = () => navigator.clipboard?.writeText(inp.value.trim()).then(() => toast("Copied URL"), () => toast("Couldn't copy."));
       update();
     }
   };
