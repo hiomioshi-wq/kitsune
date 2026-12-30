@@ -615,7 +615,10 @@ function bindDwellClick() {
   if (dwellBound) return;
   dwellBound = true;
   document.addEventListener("pointermove", (e) => {
-    if (!settings.a11y?.dwellClick) return cancelDwell();
+    if (!settings.a1y?.dwellClick) {
+      if (dwellTarget || dwellRaf) cancelDwell();
+      return;
+    }
     const hit = e.target?.closest?.(DWELL_SELECTOR);
     const ring = ensureNode("a11y-dwell-ring", "div");
     if (!hit || !ring) return cancelDwell();
