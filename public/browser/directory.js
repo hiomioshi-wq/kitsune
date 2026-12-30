@@ -1,4 +1,4 @@
-// Curated directory of 300+ open APIs, Wikipedia feeds, mental-focus tools & reference sources.
+// Curated directory of 437 open APIs, Wikipedia feeds, mental-focus tools, science, archives, news & reference sources.
 export const API_CATEGORIES = [
   "Wikipedia & Knowledge",
   "Mental Focus & Wellness",
@@ -8,7 +8,12 @@ export const API_CATEGORIES = [
   "History, Art & Culture",
   "Dev, Code & Tools",
   "Finance, Weather & Geo",
-  "Language, Music, Food & Fun"
+  "Language, Music, Food & Fun",
+  "News, Media & Journals",
+  "Science, Bio & Health",
+  "Archives, Museums & Film",
+  "Music, Games & Sports",
+  "AI, Data & Open Web"
 ];
 
 export const API_DIRECTORY = [
@@ -2251,5 +2256,824 @@ export const API_DIRECTORY = [
     "kind": "api",
     "desc": "TV show schedules & info",
     "cat": "Language, Music, Food & Fun"
+  },
+  {
+    "name": "Hacker News New",
+    "url": "https://hacker-news.firebaseio.com/v0/newstories.json",
+    "kind": "api",
+    "desc": "HN newest story IDs",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Hacker News Best",
+    "url": "https://hacker-news.firebaseio.com/v0/beststories.json",
+    "kind": "api",
+    "desc": "HN highest-ranked stories",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Hacker News Ask",
+    "url": "https://hacker-news.firebaseio.com/v0/askstories.json",
+    "kind": "api",
+    "desc": "Ask HN discussions",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Hacker News Show",
+    "url": "https://hacker-news.firebaseio.com/v0/showstories.json",
+    "kind": "api",
+    "desc": "Show HN launches",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "HN Algolia Search",
+    "url": "https://hn.algolia.com/api/v1/search?query=kitsune&tags=story",
+    "kind": "api",
+    "desc": "Full-text Hacker News search",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Lobsters Hottest",
+    "url": "https://lobste.rs/hottest.json",
+    "kind": "api",
+    "desc": "Computing community stories",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Lobsters Newest",
+    "url": "https://lobste.rs/newest.json",
+    "kind": "api",
+    "desc": "Newest Lobsters links",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "DEV.to Articles",
+    "url": "https://dev.to/api/articles?top=7&per_page=25",
+    "kind": "api",
+    "desc": "Top developer articles",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "DEV.to Tags",
+    "url": "https://dev.to/api/tags?per_page=30",
+    "kind": "api",
+    "desc": "Popular dev topics",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Spaceflight News",
+    "url": "https://api.spaceflightnewsapi.net/v4/articles/?limit=20",
+    "kind": "api",
+    "desc": "Live spaceflight articles",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Spaceflight Blogs",
+    "url": "https://api.spaceflightnewsapi.net/v4/blogs/?limit=15",
+    "kind": "api",
+    "desc": "Space engineering blogs",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Spaceflight Reports",
+    "url": "https://api.spaceflightnewsapi.net/v4/reports/?limit=15",
+    "kind": "api",
+    "desc": "Launch & mission reports",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "GDELT News API",
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=technology&mode=artlist&maxrecords=20&format=json",
+    "kind": "api",
+    "desc": "Global news index search",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "BBC News World",
+    "url": "https://www.bbc.com/news/world",
+    "kind": "web",
+    "desc": "Global news headlines",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "NPR News",
+    "url": "https://text.npr.org/",
+    "kind": "web",
+    "desc": "Fast text-only NPR news",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "CNN Lite",
+    "url": "https://lite.cnn.com/",
+    "kind": "web",
+    "desc": "Lightweight text-only news",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/",
+    "kind": "web",
+    "desc": "Math, physics & CS journalism",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Ars Technica",
+    "url": "https://arstechnica.com/",
+    "kind": "web",
+    "desc": "Tech, science & policy news",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "MIT Tech Review",
+    "url": "https://www.technologyreview.com/",
+    "kind": "web",
+    "desc": "Emerging tech reporting",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/",
+    "kind": "web",
+    "desc": "Essays on curious history",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Aeon Essays",
+    "url": "https://aeon.co/",
+    "kind": "web",
+    "desc": "Long-form ideas & philosophy",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "Marginalia Search",
+    "url": "https://search.marginalia.nu/",
+    "kind": "web",
+    "desc": "Independent small-web index",
+    "cat": "News, Media & Journals"
+  },
+  {
+    "name": "OpenAlex Works",
+    "url": "https://api.openalex.org/works?search=attention+is+all+you+need&per-page=10",
+    "kind": "api",
+    "desc": "Scholarly papers metadata",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "OpenAlex Authors",
+    "url": "https://api.openalex.org/authors?search=yoshua+bengio&per-page=5",
+    "kind": "api",
+    "desc": "Researcher profiles & cites",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "OpenAlex Sources",
+    "url": "https://api.openalex.org/sources?search=nature&per-page=10",
+    "kind": "api",
+    "desc": "Journals & venues index",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Crossref Works",
+    "url": "https://api.crossref.org/works?query=machine+learning&rows=10",
+    "kind": "api",
+    "desc": "DOI & citation metadata",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Semantic Scholar",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=transformer&limit=10&fields=title,year,citationCount,authors",
+    "kind": "api",
+    "desc": "Paper search & citation graph",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Europe PMC Search",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=crispr&format=json&pageSize=10",
+    "kind": "api",
+    "desc": "Biomedical open-access papers",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "PubMed E-Search",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=neuroscience&retmode=json&retmax=10",
+    "kind": "api",
+    "desc": "NCBI PubMed ID search",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "bioRxiv Recent",
+    "url": "https://api.biorxiv.org/details/biorxiv/2025-01-01/2025-01-03/0",
+    "kind": "api",
+    "desc": "Biology preprints feed",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "medRxiv Recent",
+    "url": "https://api.medrxiv.org/details/medrxiv/2025-01-01/2025-01-03/0",
+    "kind": "api",
+    "desc": "Medical preprints feed",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/api/v2/studies?query.cond=sleep&pageSize=10",
+    "kind": "api",
+    "desc": "Clinical trials registry v2",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "OpenFDA Drug Labels",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name:ibuprofen&limit=3",
+    "kind": "api",
+    "desc": "FDA drug labeling data",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "OpenFDA Food Recalls",
+    "url": "https://api.fda.gov/food/enforcement.json?limit=10",
+    "kind": "api",
+    "desc": "FDA enforcement & recalls",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "PubChem Compound",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/property/MolecularFormula,MolecularWeight,IUPACName/JSON",
+    "kind": "api",
+    "desc": "Chemical structures & props",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "ChEMBL Molecules",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?pref_name__icontains=aspirin&limit=5",
+    "kind": "api",
+    "desc": "Bioactive drug molecules",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "UniProt Search",
+    "url": "https://rest.uniprot.org/uniprotkb/search?query=insulin+AND+organism_id:9606&size=5&format=json",
+    "kind": "api",
+    "desc": "Protein knowledgebase API",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "RCSB PDB Search",
+    "url": "https://data.rcsb.org/rest/v1/core/entry/4HHB",
+    "kind": "api",
+    "desc": "3D protein structure entry",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "AlphaFold DB Entry",
+    "url": "https://alphafold.ebi.ac.uk/api/prediction/P01308",
+    "kind": "api",
+    "desc": "Predicted 3D protein models",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Ensembl Lookup",
+    "url": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/BRCA2?content-type=application/json",
+    "kind": "api",
+    "desc": "Gene & genome metadata",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Reactome Pathways",
+    "url": "https://reactome.org/ContentService/search/query?query=glycolysis&cluster=true",
+    "kind": "api",
+    "desc": "Biological pathways API",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "QuickGO Terms",
+    "url": "https://www.ebi.ac.uk/QuickGO/services/ontology/go/search?query=mitosis&limit=10",
+    "kind": "api",
+    "desc": "Gene Ontology lookup",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Open Targets GraphQL",
+    "url": "https://api.platform.opentargets.org/api/v4/graphql",
+    "kind": "api",
+    "desc": "Drug target associations",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Zenodo Open Records",
+    "url": "https://zenodo.org/api/records?q=astronomy&size=10",
+    "kind": "api",
+    "desc": "Open research datasets",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "NOAA Space Weather",
+    "url": "https://services.swpc.noaa.gov/products/alerts.json",
+    "kind": "api",
+    "desc": "Solar & geomagnetic alerts",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "USGS Earthquakes M4.5+",
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
+    "kind": "api",
+    "desc": "Major quakes (7 days)",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Launch Library 2",
+    "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=10",
+    "kind": "api",
+    "desc": "Upcoming rocket launches",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Where The ISS At",
+    "url": "https://api.wheretheiss.at/v1/satellites/25544",
+    "kind": "api",
+    "desc": "Live ISS coordinates",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "iNaturalist Observations",
+    "url": "https://api.inaturalist.org/v1/observations?per_page=10&order_by=votes",
+    "kind": "api",
+    "desc": "Citizen science biodiversity",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "GBIF Species Search",
+    "url": "https://api.gbif.org/v1/species/search?q=vulpes&limit=10",
+    "kind": "api",
+    "desc": "Global biodiversity index",
+    "cat": "Science, Bio & Health"
+  },
+  {
+    "name": "Internet Archive Search",
+    "url": "https://archive.org/advancedsearch.php?q=mediatype:texts+AND+japan&fl[]=identifier,title,creator,year&rows=15&output=json",
+    "kind": "api",
+    "desc": "Search millions of archives",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Wayback Availability",
+    "url": "https://archive.org/wayback/available?url=wikipedia.org",
+    "kind": "api",
+    "desc": "Check web archive snapshots",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Library of Congress",
+    "url": "https://www.loc.gov/search/?q=ukiyo-e&fo=json&c=10",
+    "kind": "api",
+    "desc": "US national library JSON",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Chronicling America",
+    "url": "https://chroniclingamerica.loc.gov/search/titles/results/?terms=chicago&format=json&rows=10",
+    "kind": "api",
+    "desc": "Historic US newspapers",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Art Institute of Chicago",
+    "url": "https://api.artic.edu/api/v1/artworks/search?q=monet&limit=10&fields=id,title,artist_title,date_display",
+    "kind": "api",
+    "desc": "Chicago museum artworks",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Cleveland Museum of Art",
+    "url": "https://openaccess-api.clevelandart.org/api/artworks/?q=samurai&limit=10",
+    "kind": "api",
+    "desc": "Open-access art collection",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Met Museum Search",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/search?q=woodblock&hasImages=true",
+    "kind": "api",
+    "desc": "Metropolitan Museum IDs",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Met Museum Object",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/45434",
+    "kind": "api",
+    "desc": "Great Wave artwork JSON",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "V&A Museum API",
+    "url": "https://api.vam.ac.uk/v2/objects/search?q=kimono&page_size=10",
+    "kind": "api",
+    "desc": "Victoria & Albert collection",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Wikimedia Commons API",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=kyoto&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&format=json",
+    "kind": "api",
+    "desc": "Free media & photos",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks",
+    "kind": "web",
+    "desc": "Finely formatted PD books",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Project Gutenberg Top",
+    "url": "https://www.gutenberg.org/browse/scores/top",
+    "kind": "web",
+    "desc": "Most downloaded PD ebooks",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Open Library Trending",
+    "url": "https://openlibrary.org/trending/daily.json?limit=15",
+    "kind": "api",
+    "desc": "Trending books today",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Open Library Subjects",
+    "url": "https://openlibrary.org/subjects/science_fiction.json?limit=15",
+    "kind": "api",
+    "desc": "Browse books by subject",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "TVMaze Schedule US",
+    "url": "https://api.tvmaze.com/schedule?country=US",
+    "kind": "api",
+    "desc": "Today TV broadcast schedule",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "SWAPI Star Wars",
+    "url": "https://swapi.info/api/films",
+    "kind": "api",
+    "desc": "Star Wars films & lore",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "MusicBrainz Search",
+    "url": "https://musicbrainz.org/ws/2/artist/?query=joe+hisaishi&fmt=json&limit=10",
+    "kind": "api",
+    "desc": "Open music encyclopedia",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "iTunes Music Search",
+    "url": "https://itunes.apple.com/search?term=city+pop&entity=album&limit=12",
+    "kind": "api",
+    "desc": "Albums, artists & previews",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Radio Browser Top",
+    "url": "https://de1.api.radio-browser.info/json/stations/topvote/20",
+    "kind": "api",
+    "desc": "Global live radio stations",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Radio Browser LoFi",
+    "url": "https://de1.api.radio-browser.info/json/stations/bytag/lofi?limit=15",
+    "kind": "api",
+    "desc": "Lo-fi streaming stations",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "LRCLIB Lyrics Search",
+    "url": "https://lrclib.net/api/search?q=blue+in+green",
+    "kind": "api",
+    "desc": "Synced & plain song lyrics",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "FreeToGame PC List",
+    "url": "https://www.freetogame.com/api/games?platform=pc",
+    "kind": "api",
+    "desc": "Free-to-play PC games",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "CheapShark Deals",
+    "url": "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=15&pageSize=15",
+    "kind": "api",
+    "desc": "PC game store discounts",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "PokéAPI Pokemon",
+    "url": "https://pokeapi.co/api/v2/pokemon?limit=20",
+    "kind": "api",
+    "desc": "Pokemon species & stats",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "YGOPRODeck Cards",
+    "url": "https://db.ygoprodeck.com/api/v7/cardinfo.php?fname=magician&num=10&offset=0",
+    "kind": "api",
+    "desc": "Yu-Gi-Oh! card database",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "OpenDota Pro Matches",
+    "url": "https://api.opendota.com/api/proMatches",
+    "kind": "api",
+    "desc": "Dota 2 pro match feed",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "OpenDota Heroes",
+    "url": "https://api.opendota.com/api/heroes",
+    "kind": "api",
+    "desc": "Dota 2 hero metadata",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Lichess Puzzles Daily",
+    "url": "https://lichess.org/api/puzzle/daily",
+    "kind": "api",
+    "desc": "Daily chess puzzle",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Lichess Top Bullet",
+    "url": "https://lichess.org/api/player/top/10/bullet",
+    "kind": "api",
+    "desc": "Top Lichess bullet players",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Jolpica F1 Current",
+    "url": "https://api.jolpi.ca/ergast/f1/current.json",
+    "kind": "api",
+    "desc": "Formula 1 race calendar",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Jolpica F1 Standings",
+    "url": "https://api.jolpi.ca/ergast/f1/current/driverStandings.json",
+    "kind": "api",
+    "desc": "Live F1 driver standings",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "ESPN NBA Scoreboard",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+    "kind": "api",
+    "desc": "Live NBA scores JSON",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "ESPN NFL Scoreboard",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+    "kind": "api",
+    "desc": "Live NFL scores JSON",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "ESPN MLB Scoreboard",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard",
+    "kind": "api",
+    "desc": "Live MLB scores JSON",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "ESPN NHL Scoreboard",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard",
+    "kind": "api",
+    "desc": "Live NHL scores JSON",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "ESPN Soccer EPL",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+    "kind": "api",
+    "desc": "Premier League scoreboard",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "MLB Stats Teams",
+    "url": "https://statsapi.mlb.com/api/v1/teams?sportId=1",
+    "kind": "api",
+    "desc": "Official MLB teams JSON",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "NHL Standings Now",
+    "url": "https://api-web.nhle.com/v1/standings/now",
+    "kind": "api",
+    "desc": "Official NHL standings",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Hugging Face Models",
+    "url": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=15",
+    "kind": "api",
+    "desc": "Top downloaded ML models",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Hugging Face Datasets",
+    "url": "https://huggingface.co/api/datasets?sort=downloads&direction=-1&limit=15",
+    "kind": "api",
+    "desc": "Popular open ML datasets",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Hugging Face Spaces",
+    "url": "https://huggingface.co/api/spaces?sort=likes&direction=-1&limit=15",
+    "kind": "api",
+    "desc": "Trending AI demo Spaces",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Hugging Face Daily Papers",
+    "url": "https://huggingface.co/api/daily_papers",
+    "kind": "api",
+    "desc": "Curated daily AI papers",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Papers With Code Latest",
+    "url": "https://arxiv.org/list/cs.AI/recent",
+    "kind": "web",
+    "desc": "Recent arXiv AI papers",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "GitHub Trending API",
+    "url": "https://api.github.com/search/repositories?q=stars:>10000&sort=updated&per_page=15",
+    "kind": "api",
+    "desc": "Active top GitHub repos",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "npm Registry Search",
+    "url": "https://registry.npmjs.org/-/v1/search?text=vite&size=10",
+    "kind": "api",
+    "desc": "Search JavaScript packages",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "PyPI Package JSON",
+    "url": "https://pypi.org/pypi/httpx/json",
+    "kind": "api",
+    "desc": "Python package metadata",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Crates.io Search",
+    "url": "https://crates.io/api/v1/crates?q=tokio&per_page=10",
+    "kind": "api",
+    "desc": "Rust crates registry",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "jsDelivr Stats Top",
+    "url": "https://data.jsdelivr.com/v1/stats/packages?limit=15",
+    "kind": "api",
+    "desc": "Most requested CDN pkgs",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Open-Meteo Air Quality",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=35.68&longitude=139.69&current=pm10,pm2_5,us_aqi",
+    "kind": "api",
+    "desc": "Tokyo live air quality",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Open-Meteo Marine",
+    "url": "https://marine-api.open-meteo.com/v1/marine?latitude=35.5&longitude=140.0&current=wave_height,wave_period",
+    "kind": "api",
+    "desc": "Ocean wave forecasts",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Open-Meteo Geocoding",
+    "url": "https://geocoding-api.open-meteo.com/v1/search?name=Kyoto&count=5",
+    "kind": "api",
+    "desc": "City lat/lon geocoder",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Nominatim OSM Search",
+    "url": "https://nominatim.openstreetmap.org/search?q=Tokyo+Station&format=json&limit=5",
+    "kind": "api",
+    "desc": "OpenStreetMap geocoding",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Frankfurter FX Rates",
+    "url": "https://api.frankfurter.app/latest?from=USD",
+    "kind": "api",
+    "desc": "ECB live exchange rates",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "CoinGecko Simple Price",
+    "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true",
+    "kind": "api",
+    "desc": "Live crypto prices USD",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "DeFiLlama TVL Chains",
+    "url": "https://api.llama.fi/v2/chains",
+    "kind": "api",
+    "desc": "Blockchain TVL overview",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "World Bank GDP US",
+    "url": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.CD?format=json&per_page=10",
+    "kind": "api",
+    "desc": "World Bank macro data",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "World Bank Population",
+    "url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&per_page=10",
+    "kind": "api",
+    "desc": "Japan population series",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Public Holidays JP",
+    "url": "https://date.nager.at/api/v3/publicholidays/2026/JP",
+    "kind": "api",
+    "desc": "Japan holidays JSON",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Cloudflare Trace",
+    "url": "https://cloudflare.com/cdn-cgi/trace",
+    "kind": "api",
+    "desc": "Network edge & PoP info",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+    "kind": "web",
+    "desc": "Web platform API reference",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "RFC Editor Index",
+    "url": "https://www.rfc-editor.org/",
+    "kind": "web",
+    "desc": "Internet standards RFCs",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Datamuse Synonyms",
+    "url": "https://api.datamuse.com/words?ml=quiet&max=15",
+    "kind": "api",
+    "desc": "Word-finding & rhymes API",
+    "cat": "Language, Music, Food & Fun"
+  },
+  {
+    "name": "OpenFoodFacts Product",
+    "url": "https://world.openfoodfacts.org/api/v2/product/4902105246764.json",
+    "kind": "api",
+    "desc": "Nutrition & barcode lookup",
+    "cat": "Language, Music, Food & Fun"
+  },
+  {
+    "name": "Jikan Top Anime",
+    "url": "https://api.jikan.moe/v4/top/anime?limit=15",
+    "kind": "api",
+    "desc": "MyAnimeList top anime",
+    "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "Jikan Top Manga",
+    "url": "https://api.jikan.moe/v4/top/manga?limit=15",
+    "kind": "api",
+    "desc": "MyAnimeList top manga",
+    "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "Jikan Season Now",
+    "url": "https://api.jikan.moe/v4/seasons/now?limit=15",
+    "kind": "api",
+    "desc": "Currently airing anime",
+    "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "MangaDex Latest",
+    "url": "https://api.mangadex.org/manga?limit=15&order[latestUploadedChapter]=desc",
+    "kind": "api",
+    "desc": "Latest manga updates API",
+    "cat": "Anime, Manga & Comics"
   }
 ];

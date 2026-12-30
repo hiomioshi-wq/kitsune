@@ -38,13 +38,47 @@ const DEFAULT_SPEED_DIAL = [
 
 const BANGS = {
   "!w": (q) => `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(q)}`,
+  "!wk": (q) => `https://en.wiktionary.org/wiki/Special:Search?search=${encodeURIComponent(q)}`,
+  "!commons": (q) => `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(q)}`,
   "!gh": (q) => `https://github.com/search?q=${encodeURIComponent(q)}`,
+  "!gl": (q) => `https://gitlab.com/search?search=${encodeURIComponent(q)}`,
   "!arx": (q) => `https://arxiv.org/search/?query=${encodeURIComponent(q)}&searchtype=all`,
+  "!bio": (q) => `https://www.biorxiv.org/search/${encodeURIComponent(q)}`,
+  "!pm": (q) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(q)}`,
+  "!epmc": (q) => `https://europepmc.org/search?query=${encodeURIComponent(q)}`,
+  "!oa": (q) => `https://openalex.org/works?page=1&filter=default.search:${encodeURIComponent(q)}`,
+  "!ss": (q) => `https://www.semanticscholar.org/search?q=${encodeURIComponent(q)}`,
+  "!scholar": (q) => `https://scholar.google.com/scholar?q=${encodeURIComponent(q)}`,
+  "!doi": (q) => `https://doi.org/${encodeURIComponent(q.replace(/^https?:\/\/doi\.org\//i, ""))}`,
   "!gut": (q) => `https://www.gutenberg.org/ebooks/search/?query=${encodeURIComponent(q)}`,
+  "!ol": (q) => `https://openlibrary.org/search?q=${encodeURIComponent(q)}`,
+  "!se": (q) => `https://standardebooks.org/ebooks?query=${encodeURIComponent(q)}`,
+  "!ia": (q) => `https://archive.org/search?query=${encodeURIComponent(q)}`,
+  "!wb": (q) => `https://web.archive.org/web/*/${encodeURIComponent(q)}`,
   "!yt": (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,
   "!rd": (q) => `https://www.reddit.com/search/?q=${encodeURIComponent(q)}`,
+  "!hn": (q) => `https://hn.algolia.com/?q=${encodeURIComponent(q)}`,
+  "!lob": (q) => `https://lobste.rs/search?q=${encodeURIComponent(q)}&what=stories`,
   "!mdn": (q) => `https://developer.mozilla.org/en-US/search?q=${encodeURIComponent(q)}`,
   "!so": (q) => `https://stackoverflow.com/search?q=${encodeURIComponent(q)}`,
+  "!npm": (q) => `https://www.npmjs.com/search?q=${encodeURIComponent(q)}`,
+  "!py": (q) => `https://pypi.org/search/?q=${encodeURIComponent(q)}`,
+  "!rs": (q) => `https://crates.io/search?q=${encodeURIComponent(q)}`,
+  "!go": (q) => `https://pkg.go.dev/search?q=${encodeURIComponent(q)}`,
+  "!hf": (q) => `https://huggingface.co/models?search=${encodeURIComponent(q)}`,
+  "!caniuse": (q) => `https://caniuse.com/?search=${encodeURIComponent(q)}`,
+  "!rfc": (q) => `https://www.rfc-editor.org/search/rfc_search_detail.php?title=${encodeURIComponent(q)}`,
+  "!def": (q) => `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(q)}`,
+  "!syn": (q) => `https://www.merriam-webster.com/thesaurus/${encodeURIComponent(q)}`,
+  "!etym": (q) => `https://www.etymonline.com/search?q=${encodeURIComponent(q)}`,
+  "!osm": (q) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`,
+  "!mal": (q) => `https://myanimelist.net/search/all?q=${encodeURIComponent(q)}`,
+  "!al": (q) => `https://anilist.co/search/anime?search=${encodeURIComponent(q)}`,
+  "!imdb": (q) => `https://www.imdb.com/find/?q=${encodeURIComponent(q)}`,
+  "!mb": (q) => `https://musicbrainz.org/search?query=${encodeURIComponent(q)}&type=artist`,
+  "!nasa": (q) => `https://images.nasa.gov/search?q=${encodeURIComponent(q)}`,
+  "!bbc": (q) => `https://www.bbc.co.uk/search?q=${encodeURIComponent(q)}`,
+  "!marg": (q) => `https://search.marginalia.nu/search?query=${encodeURIComponent(q)}`,
   "!api": (q) => `kitsune://apis?q=${encodeURIComponent(q)}`,
   "!k": (q) => `kitsune://search?q=${encodeURIComponent(q)}&tab=web`,
 };
@@ -92,7 +126,12 @@ const state = {
   isLoading: false,
   trackersStripped: store.get("trackersStripped", 0),
   collections: store.get("collections", []),
-  feeds: store.get("feeds", DEFAULT_FEEDS),
+  feeds: (() => {
+    const saved = store.get("feeds", null);
+    if (!Array.isArray(saved) || !saved.length) return DEFAULT_FEEDS;
+    const urls = new Set(saved.map((f) => String(f.url || "").toLowerCase()));
+    return [...saved, ...DEFAULT_FEEDS.filter((f) => !urls.has(f.url.toLowerCase()))];
+  })(),
   feedItems: [],
   activeFeedId: "all",
   todos: store.get("todos", []),
@@ -984,7 +1023,9 @@ async function renderSearchView(query, tabName = "web") {
     if (query.trim()) {
       const quick = [
         { k: "!w", lbl: "Wikipedia" }, { k: "!gh", lbl: "GitHub" },
-        { k: "!arx", lbl: "arXiv" }, { k: "!gut", lbl: "Gutenberg" },
+        { k: "!arx", lbl: "arXiv" }, { k: "!pm", lbl: "PubMed" },
+        { k: "!oa", lbl: "OpenAlex" }, { k: "!gut", lbl: "Gutenberg" },
+        { k: "!ia", lbl: "Archive.org" }, { k: "!hn", lbl: "HN" },
         { k: "!yt", lbl: "YouTube" }, { k: "!rd", lbl: "Reddit" },
       ];
       bangRow.innerHTML = `<span class="sr-bang-lbl">Try on:</span>` + quick.map((x) => `<button class="sr-bang-btn" type="button" data-sr-bang="${x.k}">${x.lbl}</button>`).join("");
@@ -1457,6 +1498,12 @@ function renderSettingsPage() {
     <div class="set-card">
       <h3>Custom !Bangs</h3>
       <p>Define your own omnibox search shortcuts using <code>%s</code> for the query (e.g. <code>!npm</code> → <code>https://www.npmjs.com/search?q=%s</code>).</p>
+      <details style="margin-bottom:8px">
+        <summary style="cursor:pointer;font-size:12px;color:var(--accent);font-weight:600">View ${Object.keys(BANGS).length} built-in !bangs</summary>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
+          ${Object.keys(BANGS).map((k) => `<code style="font-size:11px;padding:2px 6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)">${esc(k)}</code>`).join("")}
+        </div>
+      </details>
       <div class="bang-mgr-list" id="set-bang-list">
         ${Object.entries(state.customBangs || {}).map(([k, v]) => `<div class="bang-mgr-row"><span><strong>${esc(k)}</strong> → ${esc(v)}</span><button class="api-btn" data-bang-del="${esc(k)}" type="button">×</button></div>`).join("") || `<span class="ntw-sub">No custom bangs yet.</span>`}
       </div>

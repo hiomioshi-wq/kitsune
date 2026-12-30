@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kitsune Browser — Tabbed Web &amp; Suite Workspace</title>
-  <meta name="description" content="An Arc-inspired tabbed web browser with Spaces, Split View, Smart Bangs, Reader Mode, JSON Inspector, Notes Drawer, and 320+ Open APIs.">
+  <meta name="description" content="An Arc-inspired tabbed web browser with Spaces, Split View, Smart Bangs, Reader Mode, JSON Inspector, Notes Drawer, and 430+ Open APIs.">
   <meta name="theme-color" content="#0f111a">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -89,7 +89,7 @@
         <button class="pin-tile" data-nav="/ambient/" title="Kitsune Soundscape">🌧️<span>Sound</span></button>
         <button class="pin-tile" data-nav="kitsune://feeds" title="RSS &amp; Atom Feed Reader">📡<span>Feeds</span></button>
         <button class="pin-tile" data-nav="kitsune://tools" title="Offline Dev &amp; Quick Tools">🛠<span>Tools</span></button>
-        <button class="pin-tile" data-nav="kitsune://apis" title="320+ APIs &amp; Knowledge Hub">⚡<span>APIs</span></button>
+        <button class="pin-tile" data-nav="kitsune://apis" title="430+ APIs &amp; Knowledge Hub">⚡<span>APIs</span></button>
         <button class="pin-tile" data-nav="kitsune://bookmarks" title="Bookmarks, Reading List &amp; Collections">★<span>Saved</span></button>
         <button class="pin-tile" data-nav="/" title="Main Kitsune App">🦊<span>Kitsune</span></button>
       </div>
@@ -239,9 +239,11 @@
                 <button class="bang-chip" type="button" data-bang="!w "><strong>!w</strong> Wikipedia</button>
                 <button class="bang-chip" type="button" data-bang="!gh "><strong>!gh</strong> GitHub</button>
                 <button class="bang-chip" type="button" data-bang="!arx "><strong>!arx</strong> arXiv</button>
+                <button class="bang-chip" type="button" data-bang="!pm "><strong>!pm</strong> PubMed</button>
+                <button class="bang-chip" type="button" data-bang="!ia "><strong>!ia</strong> Archive</button>
+                <button class="bang-chip" type="button" data-bang="!hn "><strong>!hn</strong> HN</button>
                 <button class="bang-chip" type="button" data-bang="!gut "><strong>!gut</strong> Gutenberg</button>
                 <button class="bang-chip" type="button" data-bang="!api "><strong>!api</strong> APIs Hub</button>
-                <button class="bang-chip" type="button" data-bang="!yt "><strong>!yt</strong> YouTube</button>
               </div>
             </div>
 
@@ -378,8 +380,8 @@
                 <div class="apis-head-row">
                   <div>
                     <span class="rm-meta">Kitsune Live Engine · Zero Keys Needed</span>
-                    <h1 id="apis-heading">320+ Open APIs &amp; Knowledge Hub</h1>
-                    <p>Query Wikipedia, mental-focus &amp; block-breaking APIs, books, anime/manga, NASA, museums, weather, finance, and dev endpoints directly through Kitsune's proxy.</p>
+                    <h1 id="apis-heading">430+ Open APIs &amp; Knowledge Hub</h1>
+                    <p>Query Wikipedia, science &amp; bio APIs, news, archives, museums, books, anime/manga, music, sports, AI, finance, weather, and dev endpoints directly through Kitsune's proxy.</p>
                   </div>
                   <div class="apis-head-btns">
                     <button id="api-surprise-btn" class="pill-btn" type="button" title="Preview a random open JSON API">🎲 Surprise</button>
@@ -388,7 +390,7 @@
                   </div>
                 </div>
                 <div class="apis-filter-row">
-                  <input id="api-search" class="api-search" type="search" placeholder="Search 320+ APIs (e.g. wikipedia, mental, nasa, manga, weather)…" autocomplete="off">
+                  <input id="api-search" class="api-search" type="search" placeholder="Search 430+ APIs (e.g. wikipedia, pubmed, nasa, manga, archive, sports)…" autocomplete="off">
                   <div class="mode-seg" role="group" aria-label="API kind filter">
                     <button class="seg-btn active" data-akind="all" type="button">All</button>
                     <button class="seg-btn" data-akind="api" type="button">JSON API</button>
