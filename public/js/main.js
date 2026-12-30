@@ -5,7 +5,7 @@ import { loadSettings, loadLibrary, lib, onLibraryChange, settings, saveSettings
 import { updateNowPill } from "./nowpill.js";
 import { currentProfile, getProfiles, isKids, switchProfile, formatProfileAvatar, moodLabel, touchProfile } from "./profiles.js";
 import { getMembership, getActiveFlairGlyph, applyMembershipCosmetics, hydrateMembership } from "./membership.js";
-import { isLite, toggleLite } from "./lite.js";
+import { isLite, toggleLite, setLiteTheme } from "./lite.js";
 
 const openPalette = (...args) => import("./palette.js").then((m) => m.openPalette(...args));
 
@@ -423,12 +423,20 @@ $("#a11y-btn")?.addEventListener("click", async () => {
 $("#theme-toggle-btn")?.addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme === "dark" ||
     (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  if (LITE) {
+    const next = setLiteTheme(dark ? "paper" : "oled");
+    $$("[data-lite-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.liteTheme === next)));
+    $$("#s-lite-theme button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === next)));
+    syncThemeBtn();
+    return;
+  }
   settings.theme = dark ? "light" : "dark";
   document.getElementById("kt-theme")?.remove();
   try { localStorage.setItem((currentProfile().id === "main" ? "kitsune." : `kitsune.${currentProfile().id}.`) + "themeCss", ""); } catch {}
   saveSettings();
   syncThemeBtn();
 });
+if (LITE) window.addEventListener("kitsune:lite-theme", syncThemeBtn);
 $("#theme-picker-btn")?.addEventListener("click", async () => {
   (await import("./themepicker.js")).openThemePicker(syncThemeBtn);
 });

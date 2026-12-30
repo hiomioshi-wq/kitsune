@@ -33,6 +33,7 @@ export function setLiteTheme(theme) {
   if (next === "paper") root.dataset.theme = "light";
   else if (next === "dark" || next === "oled") root.dataset.theme = "dark";
   else delete root.dataset.theme;
+  try { window.dispatchEvent(new CustomEvent("kitsune:lite-theme", { detail: next })); } catch {}
   return next;
 }
 
