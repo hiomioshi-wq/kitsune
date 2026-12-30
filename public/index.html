@@ -80,6 +80,11 @@
           if (lfParam === "sans") localStorage.removeItem("kitsune.lite.font");
           else localStorage.setItem("kitsune.lite.font", lfParam);
         }
+        var ldParam = sp.get("density");
+        if (ldParam && /^(cozy|compact)$/.test(ldParam)) {
+          if (ldParam === "cozy") localStorage.removeItem("kitsune.lite.density");
+          else localStorage.setItem("kitsune.lite.density", ldParam);
+        }
         var lt = localStorage.getItem("kitsune.lite.theme");
         if (lt && lt !== "system") {
           root.dataset.liteTheme = lt;
