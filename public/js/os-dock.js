@@ -25,6 +25,10 @@
     { name: "Kitsune Planner", path: "/planner/", icon: "暦", tag: "Plan", desc: "Daily rituals, Kanban board & 28-day habit heatmap" },
     { name: "Kitsune Cinema", path: "/cinema/", icon: "🎬", tag: "Watch", desc: "Public-domain classic film theater via Internet Archive" },
     { name: "Kitsune Economy", path: "/economy/", icon: "🪙", tag: "Sim", desc: "Simulated Koban exchange, sparklines & shrine vault" },
+    { name: "Kitsune Hanabi", path: "/hanabi/", icon: "🎆", tag: "Festival", desc: "Interactive fireworks festival sky sandbox" },
+    { name: "Kitsune Koto", path: "/koto/", icon: "琴", tag: "Audio", desc: "Traditional koto plucked-string instrument studio" },
+    { name: "Kitsune Origami", path: "/origami/", icon: "紙", tag: "Create", desc: "Step-by-step interactive paper folding studio" },
+    { name: "Kitsune Teahouse", path: "/teahouse/", icon: "茶", tag: "Zen", desc: "Cozy shrine teahouse & tea brewing ritual" },
     { name: "Classic Kitsune v1", path: "/v1/", icon: "旧", tag: "Legacy", desc: "Preserved original Classic v1 Kitsune shell" },
   ];
 
@@ -206,7 +210,7 @@
       <div class="panel" role="dialog" aria-modal="true" aria-label="Kitsune OS App Switcher">
         <div class="head">
           <span aria-hidden="true">🦊</span>
-          <input id="q" type="search" placeholder="Jump to any of 20 Kitsune apps…" autocomplete="off" spellcheck="false" />
+          <input id="q" type="search" placeholder="Jump to any of 24 Kitsune apps…" autocomplete="off" spellcheck="false" />
           <button class="close" type="button" id="close" aria-label="Close app switcher">✕</button>
         </div>
         <div class="grid" id="grid"></div>
