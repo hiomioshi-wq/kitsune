@@ -736,7 +736,7 @@ svg { width: 17px; height: 17px; display: block; flex-shrink: 0; }
   font-weight: 500;
   letter-spacing: -0.02em;
 }
-.rm-article > p:first-of-type::first-letter {
+.rm-article.is-article > p:first-of-type::first-letter {
   font-size: 2.35em;
   line-height: 0.9;
   float: left;
@@ -1296,6 +1296,7 @@ mark.sr-hi {
 .reader-mode-view {
   height: 100%;
   overflow-y: auto;
+  scroll-padding-top: 68px;
   background: var(--rm-bg, var(--frame-bg));
   color: var(--rm-fg, var(--ink));
   position: relative;

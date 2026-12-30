@@ -951,6 +951,7 @@ async function renderReaderMode(url) {
         state.lastJson = { parsed, pretty, url: page.url || url };
         state.lastArticle = { title: friendlyTitle(url), url: page.url || url, plain: pretty, words: 0, host: "", isJson: true };
         state.jsonFilter = "";
+        art.classList.remove("is-article");
         paintJsonInspector();
         return;
       } catch {}
@@ -958,6 +959,7 @@ async function renderReaderMode(url) {
     if (page.kind === "text") {
       const bodyText = (page.text || "").slice(0, 80000);
       state.lastArticle = { title: friendlyTitle(url), url: page.url || url, plain: bodyText, words: bodyText.split(/\s+/).length, host: "" };
+      art.classList.remove("is-article");
       art.innerHTML = `<div class="rm-meta">TEXT Response · ${esc(page.url || url)}</div><pre>${esc(bodyText)}</pre>`;
       return;
     }
@@ -1022,6 +1024,7 @@ async function renderReaderMode(url) {
     state.lastArticle = { title, url: baseHref, plain, words, mins, host };
     art.style.fontFamily = state.prefs.rmFont === "sans" ? "var(--font-ui)" : "var(--font-serif)";
     applyZoom();
+    art.classList.toggle("is-article", words >= 40 && blocks.length >= 2);
     art.innerHTML = `<div class="rm-meta">${esc(host)} · ${words.toLocaleString()} words · ~${mins} min read</div><h1>${esc(title)}</h1>${blocks.slice(0, 320).join("") || "<p>No readable article text found. Try <strong>Proxy</strong> or <strong>Direct</strong> mode.</p>"}`;
     $("#st-rm-pct").textContent = `~${mins} min left`;
   } catch (e) {
@@ -1322,9 +1325,13 @@ async function previewApiModal(api) {
 
 // ---------- Bookmarks & Reading List Page ----------
 function renderBookmarksPage() {
+  const bmCounts = { bookmarks: state.bookmarks.length, reading: state.readingList.length, collections: state.collections.length };
+  const bmLabels = { bookmarks: "Bookmarks", reading: "Reading List", collections: "Collections" };
   $$("[data-bmv]", $("#bm-view-tabs")).forEach((b) => {
-    b.classList.toggle("active", b.dataset.bmv === state.bmView);
-    b.onclick = () => { state.bmView = b.dataset.bmv; renderBookmarksPage(); };
+    const k = b.dataset.bmv;
+    b.textContent = `${bmLabels[k] || k} (${bmCounts[k] ?? 0})`;
+    b.classList.toggle("active", k === state.bmView);
+    b.onclick = () => { state.bmView = k; renderBookmarksPage(); };
   });
   const q = ($("#bm-search-input").value || "").trim().toLowerCase();
   $("#bm-search-input").oninput = () => renderBookmarksPage();
@@ -2916,6 +2923,18 @@ function wire() {
   window.addEventListener("keydown", (e) => {
     const mod = e.metaKey || e.ctrlKey;
     const key = e.key.toLowerCase();
+    if (!mod && !e.altKey && key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || "") && !e.target?.isContentEditable && !document.querySelector("dialog[open]")) {
+      const viewSearch = [
+        ["#newtab-view", "#nt-search-input"],
+        ["#search-view", "#sr-input"],
+        ["#apis-view", "#api-search"],
+        ["#bookmarks-view", "#bm-search-input"],
+        ["#history-view", "#hist-search-input"],
+        ["#feeds-view", "#feed-search-input"],
+      ].find(([v]) => !$(v)?.hidden);
+      const target = viewSearch ? $(viewSearch[1]) : $("#top-url-input");
+      if (target) { e.preventDefault(); target.focus(); target.select(); return; }
+    }
     if (key === "escape") {
       if (!$("#tab-ctx-menu").hidden) { $("#tab-ctx-menu").hidden = true; return; }
       if (!$("#find-bar").hidden) { closeFind(); return; }
