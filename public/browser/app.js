@@ -934,6 +934,7 @@ async function renderReaderMode(url) {
   state.lastJson = null;
   $("#reader-mode-view").scrollTop = 0;
   $("#rm-progress-fill").style.width = "0%";
+  $("#rm-pct-pill").hidden = true;
   $("#rm-outline").hidden = true;
   setLoading(true);
   art.innerHTML = `<div class="rm-meta">Kitsune Reader Mode</div><p>Extracting clean article from ${esc(url)}…</p>`;
@@ -1359,6 +1360,7 @@ function renderBookmarksPage() {
           <span>${esc(b.url)} · ${esc(b.folder || "General")}</span>
         </div>
         <div class="pv-row-btns">
+          <button class="api-btn" data-pv-copy="${esc(b.url)}" type="button" title="Copy URL">Copy</button>
           <button class="api-btn" data-pv-split="${esc(b.url)}" type="button" title="Open in Split View">◫</button>
           <button class="api-btn" data-pv-edit-bm="${b._i}" type="button" title="Edit bookmark">Edit</button>
           <button class="api-btn" data-pv-del-bm="${b._i}" type="button">Delete</button>
@@ -1439,6 +1441,7 @@ function renderBookmarksPage() {
     });
   }
   $$("[data-pv-open]", listEl).forEach((el) => el.onclick = () => navigate(el.dataset.pvOpen));
+  $$("[data-pv-copy]", listEl).forEach((el) => el.onclick = () => navigator.clipboard?.writeText(el.dataset.pvCopy).then(() => toast("Copied URL"), () => toast("Couldn't copy.")));
   $$("[data-pv-split]", listEl).forEach((el) => el.onclick = () => openSplitWith(el.dataset.pvSplit, "live"));
 }
 
@@ -1471,6 +1474,7 @@ function renderHistoryPage() {
           <span>${esc(h.url)} · ${esc(h.time || "")}${h.visits > 1 ? ` · ${h.visits} visits` : ""}</span>
         </div>
         <div class="pv-row-btns">
+          <button class="api-btn" data-h-copy="${esc(h.url)}" type="button" title="Copy URL">Copy</button>
           <button class="api-btn" data-h-split="${esc(h.url)}" type="button">◫</button>
           <button class="api-btn" data-h-del="${h._i}" type="button">×</button>
         </div>
@@ -1478,6 +1482,7 @@ function renderHistoryPage() {
   const el = $("#hist-page-list");
   el.innerHTML = html || `<div class="sr-empty">No history entries found.</div>`;
   $$("[data-h-open]", el).forEach((x) => x.onclick = () => navigate(x.dataset.hOpen));
+  $$("[data-h-copy]", el).forEach((x) => x.onclick = () => navigator.clipboard?.writeText(x.dataset.hCopy).then(() => toast("Copied URL"), () => toast("Couldn't copy.")));
   $$("[data-h-split]", el).forEach((x) => x.onclick = () => openSplitWith(x.dataset.hSplit, "live"));
   $$("[data-h-del]", el).forEach((b) => b.onclick = () => {
     state.history.splice(Number(b.dataset.hDel), 1);
@@ -1566,6 +1571,9 @@ function renderSettingsPage() {
         <div class="kbd-row"><span>Cycle Next / Prev Tab</span><kbd>Ctrl / ⌘ + Shift + ] / [</kbd></div>
         <div class="kbd-row"><span>Switch to Space 1–9</span><kbd>Alt + 1–9</kbd></div>
         <div class="kbd-row"><span>Zoom In / Out / Reset</span><kbd>Alt + = / − / 0</kbd></div>
+        <div class="kbd-row"><span>Focus Active Search</span><kbd>/</kbd></div>
+        <div class="kbd-row"><span>Pin / Unpin Tab</span><kbd>Double-click Tab</kbd></div>
+        <div class="kbd-row"><span>History / Closed Tabs Menu</span><kbd>Right-click ‹ › ↺</kbd></div>
       </div>
     </div>`;
 
@@ -2131,6 +2139,8 @@ function renderFeedsList() {
 }
 
 // Pomodoro Focus Timer
+const POMO_PRESETS = [{ label: "25/5", focus: 25, brk: 5 }, { label: "50/10", focus: 50, brk: 10 }, { label: "15/3", focus: 15, brk: 3 }];
+let pomoPresetIdx = 0;
 let pomoTimer = null;
 let pomoSecs = 25 * 60;
 let pomoBreak = false;
@@ -2139,14 +2149,16 @@ function renderPomoWidget() {
   const ss = String(pomoSecs % 60).padStart(2, "0");
   const disp = $("#pomo-display");
   if (!disp) return;
+  const preset = POMO_PRESETS[pomoPresetIdx % POMO_PRESETS.length];
   disp.textContent = `${mm}:${ss}`;
-  const total = (pomoBreak ? 5 : 25) * 60;
+  const total = (pomoBreak ? preset.brk : preset.focus) * 60;
   const pct = Math.max(0, Math.min(100, ((total - pomoSecs) / total) * 100));
   const fill = $("#pomo-fill");
   if (fill) fill.style.width = `${pct}%`;
   $("#pomo-phase").textContent = pomoBreak ? "Break" : "Focus";
   $("#pomo-toggle").textContent = pomoTimer ? "Pause" : "Start";
   $("#pomo-mode").textContent = pomoBreak ? "Focus" : "Break";
+  if ($("#pomo-preset")) $("#pomo-preset").textContent = preset.label;
   $("#pomo-sessions").textContent = `${state.pomoSessions} focus session${state.pomoSessions === 1 ? "" : "s"} completed`;
 }
 function togglePomo() {
@@ -2156,10 +2168,11 @@ function togglePomo() {
     if (pomoSecs <= 0) {
       clearInterval(pomoTimer); pomoTimer = null;
       playSoftChime();
+      const preset = POMO_PRESETS[pomoPresetIdx % POMO_PRESETS.length];
       if (!pomoBreak) { state.pomoSessions++; savePomo(); toast("Focus session complete! Take a break."); }
       else toast("Break over — ready to focus!");
       pomoBreak = !pomoBreak;
-      pomoSecs = (pomoBreak ? 5 : 25) * 60;
+      pomoSecs = (pomoBreak ? preset.brk : preset.focus) * 60;
     }
     renderPomoWidget();
   }, 1000);
@@ -2799,8 +2812,20 @@ function wire() {
   // Wave 2 wiring: Overview, Feeds, Pomodoro, Tasks, Daily Wiki
   $("#overview-btn").onclick = openTabOverview;
   $("#pomo-toggle").onclick = togglePomo;
-  $("#pomo-reset").onclick = () => { clearInterval(pomoTimer); pomoTimer = null; pomoSecs = (pomoBreak ? 5 : 25) * 60; renderPomoWidget(); };
-  $("#pomo-mode").onclick = () => { clearInterval(pomoTimer); pomoTimer = null; pomoBreak = !pomoBreak; pomoSecs = (pomoBreak ? 5 : 25) * 60; renderPomoWidget(); };
+  $("#pomo-reset").onclick = () => {
+    const p = POMO_PRESETS[pomoPresetIdx % POMO_PRESETS.length];
+    clearInterval(pomoTimer); pomoTimer = null; pomoSecs = (pomoBreak ? p.brk : p.focus) * 60; renderPomoWidget();
+  };
+  $("#pomo-mode").onclick = () => {
+    const p = POMO_PRESETS[pomoPresetIdx % POMO_PRESETS.length];
+    clearInterval(pomoTimer); pomoTimer = null; pomoBreak = !pomoBreak; pomoSecs = (pomoBreak ? p.brk : p.focus) * 60; renderPomoWidget();
+  };
+  $("#pomo-preset").onclick = () => {
+    pomoPresetIdx = (pomoPresetIdx + 1) % POMO_PRESETS.length;
+    const p = POMO_PRESETS[pomoPresetIdx];
+    clearInterval(pomoTimer); pomoTimer = null; pomoBreak = false; pomoSecs = p.focus * 60; renderPomoWidget();
+    toast(`Timer preset: ${p.label} min`);
+  };
   $("#todo-form").onsubmit = (e) => {
     e.preventDefault();
     const txt = $("#todo-input").value.trim();
