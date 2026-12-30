@@ -47,7 +47,10 @@ export function loadFromBuffers(arrayBuffer, labelList) {
 
 export async function loadKitsuneVision({ weightsUrl = DEFAULT_WEIGHTS_URL, labelsUrl = DEFAULT_LABELS_URL } = {}) {
   if (model && labels) return { id: "kitsune-vision", params: model.nParams, classes: model.nClasses, sizeBytes: model.sizeBytes };
-  const [wb, lb] = await Promise.all([fetch(weightsUrl).then((r) => r.arrayBuffer()), fetch(labelsUrl).then((r) => r.json())]);
+  const [wb, lb] = await Promise.all([
+    fetch(weightsUrl).then((r) => { if (!r.ok) throw new Error(`Failed to fetch ${weightsUrl}: ${r.status}`); return r.arrayBuffer(); }),
+    fetch(labelsUrl).then((r) => { if (!r.ok) throw new Error(`Failed to fetch ${labelsUrl}: ${r.status}`); return r.json(); }),
+  ]);
   return loadFromBuffers(wb, lb);
 }
 

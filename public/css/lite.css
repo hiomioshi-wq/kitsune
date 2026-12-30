@@ -21,7 +21,8 @@ html[data-lite="1"][data-lite-font="mono"] body {
   font-family: var(--font-mono) !important;
 }
 
-/* Lite Mode built-in palettes (Paper / Dark / OLED) — explicit bg/color so theme overrides always win */
+/* Lite Mode built-in palettes (Paper / Dark / OLED) — match v2 specificity so overrides always win over v2.css */
+html[data-kitsune-ui="v2"][data-lite="1"][data-lite-theme="paper"],
 html[data-lite="1"][data-lite-theme="paper"] {
   color-scheme: light;
   --bg: #f5f0e6;
@@ -35,6 +36,7 @@ html[data-lite="1"][data-lite-theme="paper"] {
   --accent: #a64b12;
   --accent-soft: rgba(166, 75, 18, 0.12);
 }
+html[data-kitsune-ui="v2"][data-lite="1"][data-lite-theme="dark"],
 html[data-lite="1"][data-lite-theme="dark"] {
   color-scheme: dark;
   --bg: #0f1117;
@@ -48,6 +50,7 @@ html[data-lite="1"][data-lite-theme="dark"] {
   --accent: #f2a03f;
   --accent-soft: rgba(242, 160, 63, 0.14);
 }
+html[data-kitsune-ui="v2"][data-lite="1"][data-lite-theme="oled"],
 html[data-lite="1"][data-lite-theme="oled"] {
   color-scheme: dark;
   --bg: #000000;

@@ -84,7 +84,10 @@ export function loadFromBuffers(arrayBuffer, metaObj) {
 
 export async function loadKitsuneMusic({ weightsUrl = DEFAULT_WEIGHTS_URL, metaUrl = DEFAULT_META_URL } = {}) {
   if (model && meta) return { id: "kitsune-music", params: model.nParams, moods: meta.moods, sizeBytes: model.sizeBytes };
-  const [wb, mb] = await Promise.all([fetch(weightsUrl).then((r) => r.arrayBuffer()), fetch(metaUrl).then((r) => r.json())]);
+  const [wb, mb] = await Promise.all([
+    fetch(weightsUrl).then((r) => { if (!r.ok) throw new Error(`Failed to fetch ${weightsUrl}: ${r.status}`); return r.arrayBuffer(); }),
+    fetch(metaUrl).then((r) => { if (!r.ok) throw new Error(`Failed to fetch ${metaUrl}: ${r.status}`); return r.json(); }),
+  ]);
   return loadFromBuffers(wb, mb);
 }
 

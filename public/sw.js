@@ -1,6 +1,6 @@
 // Kitsune offline support. The app shell is cached on install; pages and
 // API answers you've already opened keep working without a connection.
-const VERSION = "kitsune-v734";
+const VERSION = "kitsune-v736";
 const SHELL = [
   "/", "/index.html", "/offline.html", "/nojs.html", "/terms.html", "/dmca.html", "/removed-stations.json", "/css/nojs.css", "/css/lite.css", "/css/app.css", "/css/overhaul.css", "/css/suites.css", "/css/v2.css", "/css/a11y.css", "/css/ui-features.css", "/css/profiles.css", "/css/v2-master.css", "/icon.svg", "/icon-monochrome.svg", "/favicon.ico", "/favicon-16x16.png", "/favicon-32x32.png", "/apple-touch-icon.png", "/icon-96.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-192.png", "/icon-maskable-512.png", "/safari-pinned-tab.svg", "/browserconfig.xml", "/opensearch.xml", "/manifest.webmanifest",
   "/js/lite.js", "/js/main.js", "/js/tos-gate.js", "/js/copyright-guard.js", "/js/v2-shell.js", "/js/ui-studio.js", "/js/ui-extras.js", "/js/util.js", "/js/store.js", "/js/palette.js", "/js/nowpill.js", "/js/profiles.js", "/js/profile-ui.js", "/js/membership.js",

@@ -1,1 +1,22 @@
 .vercel
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+*.tmp
+.env
+.env.*
+
+# Local ML repos, model weights & checkpoints
+tools/llama.cpp/
+tools/qwen3-fast/models/
+tools/**/models/
+tools/**/checkpoints/
+tools/**/.venv/
+tools/**/venv/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+public/models/*.tmp

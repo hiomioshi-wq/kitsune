@@ -5,9 +5,10 @@ import { lib, getItem, saveItem } from "../store.js";
 import { openItem, emptyState } from "./common.js";
 import { setCrumbs } from "../main.js";
 
+const _TE_LIST = new TextEncoder();
 const b64 = {
   enc: (s) => {
-    const bytes = new TextEncoder().encode(s);
+    const bytes = _TE_LIST.encode(s);
     let bin = "";
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
