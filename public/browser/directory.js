@@ -1,4 +1,4 @@
-// Curated directory of 437 open APIs, Wikipedia feeds, mental-focus tools, science, archives, news & reference sources.
+// Curated directory of 500 open APIs, Wikipedia feeds, mental-focus tools, science, archives, maps, learning & reference sources.
 export const API_CATEGORIES = [
   "Wikipedia & Knowledge",
   "Mental Focus & Wellness",
@@ -13,7 +13,9 @@ export const API_CATEGORIES = [
   "Science, Bio & Health",
   "Archives, Museums & Film",
   "Music, Games & Sports",
-  "AI, Data & Open Web"
+  "AI, Data & Open Web",
+  "Maps, Transit & Environment",
+  "Learning, Reference & Docs"
 ];
 
 export const API_DIRECTORY = [
@@ -3075,5 +3077,446 @@ export const API_DIRECTORY = [
     "kind": "api",
     "desc": "Latest manga updates API",
     "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "Sunrise-Sunset API",
+    "url": "https://api.sunrise-sunset.org/json?lat=35.6762&lng=139.6503&formatted=0",
+    "kind": "api",
+    "desc": "Solar times for Tokyo",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "Open-Elevation API",
+    "url": "https://api.open-elevation.com/api/v1/lookup?locations=35.3606,138.7274",
+    "kind": "api",
+    "desc": "Terrain elevation (Mt. Fuji)",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "OpenAQ Locations",
+    "url": "https://api.openaq.org/v3/locations?limit=10",
+    "kind": "api",
+    "desc": "Global air quality stations",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "US NWS Alerts",
+    "url": "https://api.weather.gov/alerts/active?limit=10",
+    "kind": "api",
+    "desc": "Live US weather alerts",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "US NWS Forecast NYC",
+    "url": "https://api.weather.gov/points/40.7128,-74.0060",
+    "kind": "api",
+    "desc": "NOAA grid forecast metadata",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "UK Carbon Intensity",
+    "url": "https://api.carbonintensity.org.uk/intensity",
+    "kind": "api",
+    "desc": "Live UK grid CO2 intensity",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "UK Carbon Generation",
+    "url": "https://api.carbonintensity.org.uk/generation",
+    "kind": "api",
+    "desc": "Electricity fuel mix live",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "CityBikes Networks",
+    "url": "https://api.citybik.es/v2/networks?fields=id,name,location",
+    "kind": "api",
+    "desc": "Global bike-share networks",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "Overpass OSM Status",
+    "url": "https://overpass-api.de/api/status",
+    "kind": "api",
+    "desc": "OpenStreetMap query engine",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "NASA EONET Events",
+    "url": "https://eonet.gsfc.nasa.gov/api/v3/events?limit=15&status=open",
+    "kind": "api",
+    "desc": "Active wildfires, storms & volcanos",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "NOAA Tides & Currents",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=8518750&product=water_level&datum=MLLW&units=english&time_zone=gmt&format=json",
+    "kind": "api",
+    "desc": "Live tidal water levels",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "Zippopotam JP 100-0001",
+    "url": "https://api.zippopotam.us/JP/100-0001",
+    "kind": "api",
+    "desc": "Japan postal code lookup",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "Windy Weather Map",
+    "url": "https://www.windy.com/",
+    "kind": "web",
+    "desc": "Interactive wind & radar map",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "OpenSky Flights",
+    "url": "https://opensky-network.org/api/states/all?lamin=35.0&lomin=139.0&lamax=36.2&lomax=140.5",
+    "kind": "api",
+    "desc": "Live aircraft ADS-B (Tokyo)",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "TimeAPI Current UTC",
+    "url": "https://timeapi.io/api/time/current/zone?timeZone=UTC",
+    "kind": "api",
+    "desc": "Reference UTC time JSON",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "Country.is GeoIP",
+    "url": "https://api.country.is/",
+    "kind": "api",
+    "desc": "Lightweight IP country API",
+    "cat": "Maps, Transit & Environment"
+  },
+  {
+    "name": "DevDocs.io",
+    "url": "https://devdocs.io/",
+    "kind": "web",
+    "desc": "Fast offline dev docs hub",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Cheat.sh CLI Docs",
+    "url": "https://cheat.sh/tar",
+    "kind": "api",
+    "desc": "Concise command cheatsheets",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Roadmap.sh",
+    "url": "https://roadmap.sh/",
+    "kind": "web",
+    "desc": "Developer learning roadmaps",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "ArchWiki",
+    "url": "https://wiki.archlinux.org/",
+    "kind": "web",
+    "desc": "Gold-standard Linux wiki",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/",
+    "kind": "web",
+    "desc": "Free MIT course materials",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "freeCodeCamp News",
+    "url": "https://www.freecodecamp.org/news/",
+    "kind": "web",
+    "desc": "Free coding tutorials",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "OEIS Integer Sequences",
+    "url": "https://oeis.org/search?q=1,1,2,3,5,8,13&fmt=json",
+    "kind": "api",
+    "desc": "On-Line Encyclopedia of Sequences",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Rosetta Code",
+    "url": "https://rosettacode.org/wiki/Rosetta_Code",
+    "kind": "web",
+    "desc": "Tasks across 800+ languages",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Wikibooks EN",
+    "url": "https://en.wikibooks.org/",
+    "kind": "web",
+    "desc": "Open community textbooks",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Wikiversity EN",
+    "url": "https://en.wikiversity.org/",
+    "kind": "web",
+    "desc": "Open learning projects",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Wikisource EN",
+    "url": "https://en.wikisource.org/",
+    "kind": "web",
+    "desc": "Free digital source library",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Wikivoyage EN",
+    "url": "https://en.wikivoyage.org/",
+    "kind": "web",
+    "desc": "Open worldwide travel guide",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Wikiquote EN",
+    "url": "https://en.wikiquote.org/",
+    "kind": "web",
+    "desc": "Verified quotation archive",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "HyperPhysics",
+    "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/hframe.html",
+    "kind": "web",
+    "desc": "Concept-map physics reference",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Better Explained",
+    "url": "https://betterexplained.com/",
+    "kind": "web",
+    "desc": "Intuitive math explanations",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Python Docs",
+    "url": "https://docs.python.org/3/",
+    "kind": "web",
+    "desc": "Official Python 3 docs",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Rust Book",
+    "url": "https://doc.rust-lang.org/book/",
+    "kind": "web",
+    "desc": "The Rust Programming Language",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Node.js API Docs",
+    "url": "https://nodejs.org/docs/latest/api/",
+    "kind": "web",
+    "desc": "Latest Node.js reference",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Web.dev Learn",
+    "url": "https://web.dev/learn",
+    "kind": "web",
+    "desc": "Modern web engineering guides",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "NIST Chemistry WebBook",
+    "url": "https://webbook.nist.gov/chemistry/",
+    "kind": "web",
+    "desc": "Thermochemical & spectra data",
+    "cat": "Learning, Reference & Docs"
+  },
+  {
+    "name": "Go Proxy Latest",
+    "url": "https://proxy.golang.org/golang.org/x/text/@latest",
+    "kind": "api",
+    "desc": "Go module latest version",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "RubyGems Top API",
+    "url": "https://rubygems.org/api/v1/gems/rails.json",
+    "kind": "api",
+    "desc": "Ruby gem metadata JSON",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Packagist Search",
+    "url": "https://packagist.org/search.json?q=laravel",
+    "kind": "api",
+    "desc": "PHP Composer packages API",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "NuGet Search",
+    "url": "https://azuresearch-usnc.nuget.org/query?q=newtonsoft&take=10",
+    "kind": "api",
+    "desc": ".NET NuGet package search",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Maven Central Search",
+    "url": "https://search.maven.org/solrsearch/select?q=junit&rows=10&wt=json",
+    "kind": "api",
+    "desc": "Java/JVM artifacts JSON",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "OSV Vulnerability DB",
+    "url": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q",
+    "kind": "api",
+    "desc": "Open source security advisories",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "EndOfLife.date Node",
+    "url": "https://endoflife.date/api/nodejs.json",
+    "kind": "api",
+    "desc": "Software release lifecycle API",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "EndOfLife.date Python",
+    "url": "https://endoflife.date/api/python.json",
+    "kind": "api",
+    "desc": "Python support timelines",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "EndOfLife.date Ubuntu",
+    "url": "https://endoflife.date/api/ubuntu.json",
+    "kind": "api",
+    "desc": "Ubuntu LTS release status",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "ReqRes / DummyJSON",
+    "url": "https://dummyjson.com/products?limit=10",
+    "kind": "api",
+    "desc": "Fake e-commerce JSON data",
+    "cat": "AI, Data & Open Web"
+  },
+  {
+    "name": "Quotable / ZenQuotes",
+    "url": "https://zenquotes.io/api/today",
+    "kind": "api",
+    "desc": "Daily inspirational quote",
+    "cat": "Mental Focus & Wellness"
+  },
+  {
+    "name": "Deck of Cards API",
+    "url": "https://deckofcardsapi.com/api/deck/new/draw/?count=5",
+    "kind": "api",
+    "desc": "Draw random playing cards",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "Open Trivia DB",
+    "url": "https://opentdb.com/api.php?amount=10&type=multiple",
+    "kind": "api",
+    "desc": "10 random trivia questions",
+    "cat": "Music, Games & Sports"
+  },
+  {
+    "name": "AniList GraphQL Note",
+    "url": "https://anilist.co/explore",
+    "kind": "web",
+    "desc": "Anime & manga tracker hub",
+    "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "MyAnimeList Seasonal",
+    "url": "https://myanimelist.net/anime/season",
+    "kind": "web",
+    "desc": "Seasonal anime directory",
+    "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "Kitsu Trending Anime",
+    "url": "https://kitsu.io/api/edge/trending/anime",
+    "kind": "api",
+    "desc": "Trending anime JSON:API",
+    "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "Kitsu Trending Manga",
+    "url": "https://kitsu.io/api/edge/trending/manga",
+    "kind": "api",
+    "desc": "Trending manga JSON:API",
+    "cat": "Anime, Manga & Comics"
+  },
+  {
+    "name": "Archive.org Audio",
+    "url": "https://archive.org/advancedsearch.php?q=mediatype:audio+AND+jazz&fl[]=identifier,title,creator&rows=12&output=json",
+    "kind": "api",
+    "desc": "Public domain jazz audio",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Archive.org Movies",
+    "url": "https://archive.org/advancedsearch.php?q=mediatype:movies+AND+silent&fl[]=identifier,title,year&rows=12&output=json",
+    "kind": "api",
+    "desc": "Classic silent film archive",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "Europeana Collections",
+    "url": "https://www.europeana.eu/en/collections",
+    "kind": "web",
+    "desc": "European cultural heritage",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "National Gallery UK",
+    "url": "https://www.nationalgallery.org.uk/paintings",
+    "kind": "web",
+    "desc": "Classic painting collection",
+    "cat": "Archives, Museums & Film"
+  },
+  {
+    "name": "OpenLibrary Authors",
+    "url": "https://openlibrary.org/search/authors.json?q=ursula+k+le+guin&limit=10",
+    "kind": "api",
+    "desc": "Author bibliography search",
+    "cat": "Books & Literature"
+  },
+  {
+    "name": "PoetryDB Random",
+    "url": "https://poetrydb.org/random/1",
+    "kind": "api",
+    "desc": "Random classic poem JSON",
+    "cat": "Books & Literature"
+  },
+  {
+    "name": "Bible API Random",
+    "url": "https://bible-api.com/john+1:1-5",
+    "kind": "api",
+    "desc": "Public domain scripture API",
+    "cat": "Books & Literature"
+  },
+  {
+    "name": "Wikidata Entity Q42",
+    "url": "https://www.wikidata.org/wiki/Special:EntityData/Q42.json",
+    "kind": "api",
+    "desc": "Structured knowledge graph",
+    "cat": "Wikipedia & Knowledge"
+  },
+  {
+    "name": "Wikimedia Pageviews",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2025/01/01",
+    "kind": "api",
+    "desc": "Most-read Wikipedia pages",
+    "cat": "Wikipedia & Knowledge"
+  },
+  {
+    "name": "Wikipedia Featured Day",
+    "url": "https://en.wikipedia.org/api/rest_v1/feed/featured/2025/01/01",
+    "kind": "api",
+    "desc": "Daily featured feed JSON",
+    "cat": "Wikipedia & Knowledge"
   }
 ];

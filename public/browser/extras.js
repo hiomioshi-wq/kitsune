@@ -28,6 +28,18 @@ export const DEFAULT_FEEDS = [
   { id: "pdr", name: "Public Domain Review", url: "https://publicdomainreview.org/rss.xml", cat: "Culture" },
   { id: "aeon", name: "Aeon Essays", url: "https://aeon.co/feed.rss", cat: "Culture" },
   { id: "xkcd", name: "xkcd Comics", url: "https://xkcd.com/rss.xml", cat: "Culture" },
+  { id: "python-blog", name: "Python Insider", url: "https://blog.python.org/feeds/posts/default?alt=rss", cat: "Programming" },
+  { id: "rust-blog", name: "Rust Blog", url: "https://blog.rust-lang.org/feed.xml", cat: "Programming" },
+  { id: "go-blog", name: "Go Blog", url: "https://go.dev/blog/feed.atom", cat: "Programming" },
+  { id: "moz-hacks", name: "Mozilla Hacks", url: "https://hacks.mozilla.org/feed/", cat: "Programming" },
+  { id: "web-dev", name: "web.dev", url: "https://web.dev/feed.xml", cat: "Design" },
+  { id: "cf-blog", name: "Cloudflare Blog", url: "https://blog.cloudflare.com/rss/", cat: "Tech" },
+  { id: "eff", name: "EFF Deeplinks", url: "https://www.eff.org/rss/updates.xml", cat: "Security" },
+  { id: "lob-sec", name: "Lobsters Security", url: "https://lobste.rs/t/security.rss", cat: "Security" },
+  { id: "wired-sci", name: "Wired Science", url: "https://www.wired.com/feed/category/science/latest/rss", cat: "Science" },
+  { id: "sci-am", name: "Scientific American", url: "https://rss.sciam.com/ScientificAmerican-Global", cat: "Science" },
+  { id: "se-new", name: "Standard Ebooks", url: "https://standardebooks.org/feeds/rss/new-releases", cat: "Books" },
+  { id: "rps", name: "Rock Paper Shotgun", url: "https://www.rockpapershotgun.com/feed", cat: "Culture" },
 ];
 
 const TRACKING_PARAMS = new Set([

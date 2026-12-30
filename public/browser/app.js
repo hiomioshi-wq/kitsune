@@ -79,6 +79,22 @@ const BANGS = {
   "!nasa": (q) => `https://images.nasa.gov/search?q=${encodeURIComponent(q)}`,
   "!bbc": (q) => `https://www.bbc.co.uk/search?q=${encodeURIComponent(q)}`,
   "!marg": (q) => `https://search.marginalia.nu/search?query=${encodeURIComponent(q)}`,
+  "!sep": (q) => `https://plato.stanford.edu/search/searcher.py?query=${encodeURIComponent(q)}`,
+  "!oeis": (q) => `https://oeis.org/search?q=${encodeURIComponent(q)}`,
+  "!ddg": (q) => `https://duckduckgo.com/?q=${encodeURIComponent(q)}`,
+  "!brave": (q) => `https://search.brave.com/search?q=${encodeURIComponent(q)}`,
+  "!devdocs": (q) => `https://devdocs.io/#q=${encodeURIComponent(q)}`,
+  "!cheat": (q) => `https://cheat.sh/${encodeURIComponent(q)}`,
+  "!wbk": (q) => `https://en.wikibooks.org/wiki/Special:Search?search=${encodeURIComponent(q)}`,
+  "!wsv": (q) => `https://en.wikiversity.org/wiki/Special:Search?search=${encodeURIComponent(q)}`,
+  "!wsq": (q) => `https://en.wikiquote.org/wiki/Special:Search?search=${encodeURIComponent(q)}`,
+  "!wsr": (q) => `https://en.wikisource.org/wiki/Special:Search?search=${encodeURIComponent(q)}`,
+  "!wvy": (q) => `https://en.wikivoyage.org/wiki/Special:Search?search=${encodeURIComponent(q)}`,
+  "!ocw": (q) => `https://ocw.mit.edu/search/?q=${encodeURIComponent(q)}`,
+  "!fcc": (q) => `https://www.freecodecamp.org/news/search/?query=${encodeURIComponent(q)}`,
+  "!arch": (q) => `https://wiki.archlinux.org/index.php?search=${encodeURIComponent(q)}`,
+  "!nix": (q) => `https://search.nixos.org/packages?query=${encodeURIComponent(q)}`,
+  "!crates": (q) => `https://crates.io/search?q=${encodeURIComponent(q)}`,
   "!api": (q) => `kitsune://apis?q=${encodeURIComponent(q)}`,
   "!k": (q) => `kitsune://search?q=${encodeURIComponent(q)}&tab=web`,
 };
@@ -1123,8 +1139,8 @@ function renderApisView() {
   const list = allApis();
   $("#apis-heading").textContent = `${list.length} Open APIs & Knowledge Hub`;
   const catsEl = $("#api-cats");
-  const allCats = ["All", ...(state.customApis.length ? ["Custom"] : []), ...API_CATEGORIES];
-  const catCount = (c) => c === "All" ? list.length : c === "Custom" ? state.customApis.length : list.filter((a) => a.cat === c).length;
+  const allCats = ["All", "★ Saved", ...(state.customApis.length ? ["Custom"] : []), ...API_CATEGORIES];
+  const catCount = (c) => c === "All" ? list.length : c === "★ Saved" ? list.filter((a) => state.bookmarks.some((b) => b.url === a.url)).length : c === "Custom" ? state.customApis.length : list.filter((a) => a.cat === c).length;
   catsEl.innerHTML = allCats.map((c) => `<button class="sr-tab ${state.apiCat === c ? "active" : ""}" data-acat="${esc(c)}" type="button">${esc(c)} <span style="opacity:.6;font-size:10.5px">(${catCount(c)})</span></button>`).join("");
   $$("[data-acat]", catsEl).forEach((b) => b.onclick = () => { state.apiCat = b.dataset.acat; state.apiShowAll = false; renderApisList(); });
   $$("[data-akind]").forEach((b) => {
@@ -1145,7 +1161,8 @@ function renderApisList() {
   const q = ($("#api-search").value || "").trim().toLowerCase();
   const filtered = list.filter((a) => {
     if (state.apiCat === "Custom" && !a.custom) return false;
-    else if (state.apiCat !== "All" && state.apiCat !== "Custom" && a.cat !== state.apiCat) return false;
+    else if (state.apiCat === "★ Saved" && !state.bookmarks.some((b) => b.url === a.url)) return false;
+    else if (state.apiCat !== "All" && state.apiCat !== "Custom" && state.apiCat !== "★ Saved" && a.cat !== state.apiCat) return false;
     if (state.apiKind !== "all" && a.kind !== state.apiKind) return false;
     if (!q) return true;
     return [a.name, a.desc, a.cat, a.url].join(" ").toLowerCase().includes(q);
@@ -1499,9 +1516,9 @@ function renderSettingsPage() {
       <h3>Custom !Bangs</h3>
       <p>Define your own omnibox search shortcuts using <code>%s</code> for the query (e.g. <code>!npm</code> → <code>https://www.npmjs.com/search?q=%s</code>).</p>
       <details style="margin-bottom:8px">
-        <summary style="cursor:pointer;font-size:12px;color:var(--accent);font-weight:600">View ${Object.keys(BANGS).length} built-in !bangs</summary>
+        <summary style="cursor:pointer;font-size:12px;color:var(--accent);font-weight:600">View ${Object.keys(BANGS).length} built-in !bangs (click to try)</summary>
         <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
-          ${Object.keys(BANGS).map((k) => `<code style="font-size:11px;padding:2px 6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)">${esc(k)}</code>`).join("")}
+          ${Object.keys(BANGS).map((k) => `<button type="button" class="api-btn" data-try-bang="${esc(k)} " style="font-family:var(--font-mono);font-size:11px;padding:2px 7px;height:24px">${esc(k)}</button>`).join("")}
         </div>
       </details>
       <div class="bang-mgr-list" id="set-bang-list">
@@ -1562,6 +1579,12 @@ function renderSettingsPage() {
   $$("[data-bang-del]").forEach((b) => b.onclick = () => {
     delete state.customBangs[b.dataset.bangDel];
     saveCustomBangs(); renderSettingsPage(); toast("Removed custom bang");
+  });
+  $$("[data-try-bang]").forEach((b) => b.onclick = () => {
+    const inp = $("#top-url-input");
+    inp.value = b.dataset.tryBang;
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
   });
   $("#set-reset").onclick = () => {
     if (!confirm("Reset all Kitsune Browser data (tabs, spaces, bookmarks, notes, history)?")) return;
