@@ -177,8 +177,12 @@ function placeRuler(y) {
 function bindRuler() {
   if (rulerBound) return;
   rulerBound = true;
+  let raf = 0, lastY = 0;
   window.addEventListener("pointermove", (e) => {
-    if (document.documentElement.classList.contains("a11y-ruler")) placeRuler(e.clientY);
+    if (!document.documentElement.classList.contains("a11y-ruler")) return;
+    lastY = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; placeRuler(lastY); });
   }, { passive: true });
   document.addEventListener("focusin", (e) => {
     if (!document.documentElement.classList.contains("a11y-ruler")) return;
@@ -670,17 +674,27 @@ let loupeBound = false;
 function bindLoupe() {
   if (loupeBound) return;
   loupeBound = true;
+  let raf = 0, lx = 0, ly = 0;
   document.addEventListener("pointermove", (e) => {
-    const loupe = ensureNode("a11y-loupe", "div");
-    if (!loupe) return;
-    if (!settings.a11y?.loupe) { loupe.classList.remove("is-on"); return; }
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    const txt = (el && !el.closest("#a11y-loupe") ? (el.getAttribute?.("aria-label") || el.innerText || "") : "").replace(/\s+/g, " ").trim();
-    if (!txt || txt.length > 600) { loupe.classList.remove("is-on"); return; }
-    loupe.textContent = txt.slice(0, 180);
-    loupe.style.left = Math.max(12, Math.min(window.innerWidth - 380, e.clientX + 20)) + "px";
-    loupe.style.top = Math.max(12, Math.min(window.innerHeight - 140, e.clientY + 24)) + "px";
-    loupe.classList.add("is-on");
+    if (!settings.a11y?.loupe) {
+      document.getElementById("a11y-loupe")?.classList.remove("is-on");
+      return;
+    }
+    lx = e.clientX;
+    ly = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const loupe = ensureNode("a11y-loupe", "div");
+      if (!loupe || !settings.a11y?.loupe) { loupe?.classList.remove("is-on"); return; }
+      const el = document.elementFromPoint(lx, ly);
+      const txt = (el && !el.closest("#a11y-loupe") ? (el.getAttribute?.("aria-label") || el.innerText || "") : "").replace(/\s+/g, " ").trim();
+      if (!txt || txt.length > 600) { loupe.classList.remove("is-on"); return; }
+      loupe.textContent = txt.slice(0, 180);
+      loupe.style.left = Math.max(12, Math.min(window.innerWidth - 380, lx + 20)) + "px";
+      loupe.style.top = Math.max(12, Math.min(window.innerHeight - 140, ly + 24)) + "px";
+      loupe.classList.add("is-on");
+    });
   }, { passive: true });
 }
 
@@ -769,12 +783,19 @@ let crossBound = false;
 function bindCrosshair() {
   if (crossBound) return;
   crossBound = true;
+  let raf = 0, cx = 0, cy = 0;
   window.addEventListener("pointermove", (e) => {
     if (!document.documentElement.classList.contains("a11y-crosshair")) return;
-    const x = document.getElementById("a11y-crosshair-x");
-    const y = document.getElementById("a11y-crosshair-y");
-    if (x) x.style.top = e.clientY + "px";
-    if (y) y.style.left = e.clientX + "px";
+    cx = e.clientX;
+    cy = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const x = document.getElementById("a11y-crosshair-x");
+      const y = document.getElementById("a11y-crosshair-y");
+      if (x) x.style.top = cy + "px";
+      if (y) y.style.left = cx + "px";
+    });
   }, { passive: true });
 }
 
