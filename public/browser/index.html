@@ -417,6 +417,7 @@
                 </div>
                 <div class="pv-actions">
                   <button id="bm-add-btn" class="pill-btn primary" type="button">+ Add Bookmark</button>
+                  <label class="pill-btn" style="display:inline-flex;align-items:center;cursor:pointer">Import JSON<input id="bm-import-input" type="file" accept=".json" hidden></label>
                   <button id="bm-export-btn" class="pill-btn" type="button">Export JSON</button>
                 </div>
               </div>
@@ -471,6 +472,7 @@
                   <button id="feed-refresh-btn" class="pill-btn" type="button">↻ Refresh All</button>
                 </div>
               </div>
+              <div id="feed-cat-chips" class="sr-tabs" style="margin-bottom:8px"></div>
               <div id="feed-chips" class="sr-tabs" style="margin-bottom:12px"></div>
               <input id="feed-search-input" class="api-search" type="search" placeholder="Filter feed articles…" autocomplete="off" style="margin-bottom:12px">
               <div id="feed-status" class="apis-count" style="margin-bottom:10px"></div>

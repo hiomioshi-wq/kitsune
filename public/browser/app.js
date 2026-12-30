@@ -150,6 +150,8 @@ const state = {
   })(),
   feedItems: [],
   activeFeedId: "all",
+  activeFeedCat: "All",
+  feedStats: { ok: 0, total: 0 },
   todos: store.get("todos", []),
   pomoSessions: store.get("pomoSessions", 0),
   customBangs: store.get("customBangs", {}),
@@ -1152,6 +1154,9 @@ function renderApisView() {
     };
   });
   $("#api-search").oninput = () => renderApisList();
+  $("#api-search").onkeydown = (e) => {
+    if (e.key === "Escape" && $("#api-search").value) { e.stopPropagation(); $("#api-search").value = ""; renderApisList(); }
+  };
   renderApisList();
 }
 
@@ -1993,27 +1998,46 @@ async function refreshAllFeeds() {
   if (status) status.textContent = `Refreshing ${state.feeds.length} feeds…`;
   setLoading(true);
   const results = [];
+  let okCt = 0;
   await Promise.allSettled(state.feeds.map(async (f) => {
     const r = await fetch(`/api/browse?url=${encodeURIComponent(f.url)}`);
     if (!r.ok) return;
     const d = await r.json();
     const xml = d.text || d.html || "";
     const parsed = parseFeedXml(xml, f.name);
-    parsed.forEach((it) => { it.feedId = f.id; });
+    parsed.forEach((it) => { it.feedId = f.id; it.cat = f.cat || "Custom"; });
+    if (parsed.length) okCt++;
     results.push(...parsed);
   }));
   setLoading(false);
   results.sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0));
   state.feedItems = results;
+  state.feedStats = { ok: okCt, total: state.feeds.length };
   feedsLoadedOnce = true;
   if (activeTab().url === "kitsune://feeds") renderFeedsList();
 }
 
 function renderFeedsPage() {
+  const cats = ["All", ...new Set(state.feeds.map((f) => f.cat || "Custom"))];
+  if (!cats.includes(state.activeFeedCat)) state.activeFeedCat = "All";
+  const catChips = $("#feed-cat-chips");
+  catChips.innerHTML = cats.map((c) => {
+    const n = c === "All" ? state.feeds.length : state.feeds.filter((f) => (f.cat || "Custom") === c).length;
+    return `<button class="sr-tab ${state.activeFeedCat === c ? "active" : ""}" data-fcat="${esc(c)}" type="button">${esc(c)} <span style="opacity:.6;font-size:10px">(${n})</span></button>`;
+  }).join("");
+  $$("[data-fcat]", catChips).forEach((b) => b.onclick = () => {
+    state.activeFeedCat = b.dataset.fcat;
+    state.activeFeedId = "all";
+    renderFeedsPage();
+  });
+
+  const visibleFeeds = state.activeFeedCat === "All"
+    ? state.feeds
+    : state.feeds.filter((f) => (f.cat || "Custom") === state.activeFeedCat);
   const chips = $("#feed-chips");
   chips.innerHTML = [
-    `<button class="sr-tab ${state.activeFeedId === "all" ? "active" : ""}" data-fid="all" type="button">All (${state.feeds.length})</button>`,
-    ...state.feeds.map((f) => `<button class="sr-tab ${state.activeFeedId === f.id ? "active" : ""}" data-fid="${esc(f.id)}" type="button" title="Right-click to remove feed">${esc(f.name)}</button>`),
+    `<button class="sr-tab ${state.activeFeedId === "all" ? "active" : ""}" data-fid="all" type="button">All in ${esc(state.activeFeedCat)} (${visibleFeeds.length})</button>`,
+    ...visibleFeeds.map((f) => `<button class="sr-tab ${state.activeFeedId === f.id ? "active" : ""}" data-fid="${esc(f.id)}" type="button" title="Right-click to remove feed">${esc(f.name)}</button>`),
   ].join("");
   $$("[data-fid]", chips).forEach((b) => {
     b.onclick = () => { state.activeFeedId = b.dataset.fid; renderFeedsPage(); };
@@ -2034,10 +2058,12 @@ function renderFeedsPage() {
 function renderFeedsList() {
   const q = (state.feedQuery || "").trim().toLowerCase();
   const items = state.feedItems.filter((it) => {
+    if (state.activeFeedCat !== "All" && (it.cat || "Custom") !== state.activeFeedCat) return false;
     if (state.activeFeedId !== "all" && it.feedId !== state.activeFeedId) return false;
     return !q || [it.title, it.desc, it.feed].join(" ").toLowerCase().includes(q);
   });
-  $("#feed-status").textContent = items.length ? `${items.length} article${items.length === 1 ? "" : "s"} from ${state.activeFeedId === "all" ? "all feeds" : "selected feed"}${q ? ` matching “${q}”` : ""}` : "No feed items match. Click ↻ Refresh All or adjust filter.";
+  const statTail = state.feedStats?.total ? ` · ${state.feedStats.ok}/${state.feedStats.total} feeds responded` : "";
+  $("#feed-status").textContent = items.length ? `${items.length} article${items.length === 1 ? "" : "s"}${q ? ` matching “${q}”` : ""}${statTail}` : `No feed items match. Click ↻ Refresh All or adjust filter.${statTail}`;
   const el = $("#feed-list");
   el.innerHTML = items.slice(0, 100).map((it) => `
     <div class="pv-row">
@@ -2360,6 +2386,31 @@ function wire() {
   $("#bm-export-btn").onclick = () => {
     downloadFile("kitsune-bookmarks.json", JSON.stringify({ bookmarks: state.bookmarks, readingList: state.readingList }, null, 2), "application/json");
     toast("Exported bookmarks");
+  };
+  $("#bm-import-input").onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const d = JSON.parse(String(reader.result));
+        let added = 0;
+        if (Array.isArray(d.bookmarks)) {
+          const seen = new Set(state.bookmarks.map((b) => b.url));
+          for (const b of d.bookmarks) { if (b?.url && !seen.has(b.url)) { state.bookmarks.push(b); seen.add(b.url); added++; } }
+          saveBookmarks();
+        }
+        if (Array.isArray(d.readingList)) {
+          const seenRl = new Set(state.readingList.map((r) => r.url));
+          for (const r of d.readingList) { if (r?.url && !seenRl.has(r.url)) { state.readingList.push(r); seenRl.add(r.url); added++; } }
+          saveReadingList();
+        }
+        renderAll();
+        toast(added ? `Imported ${added} new item${added === 1 ? "" : "s"}` : "No new items found");
+      } catch { toast("Invalid bookmarks JSON"); }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
   };
 
   $("#api-add-btn").onclick = () => openFormDialog("Add Custom Open API", [
