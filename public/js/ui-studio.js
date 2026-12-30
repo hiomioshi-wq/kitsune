@@ -242,7 +242,7 @@ function mountTopbarHud() {
   window.addEventListener("offline", syncOnline);
 
   setInterval(() => {
-    if (hudEl?.classList.contains("is-focus")) return;
+    if (document.hidden || hudEl?.classList.contains("is-focus")) return;
     const c = document.getElementById("ui-hud-clock");
     if (c) c.textContent = fmtClock();
   }, 15000);
