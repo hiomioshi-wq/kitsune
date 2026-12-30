@@ -34,6 +34,8 @@ export function setLiteTheme(theme) {
     if (next === "paper") root.dataset.theme = "light";
     else if (next === "dark" || next === "oled") root.dataset.theme = "dark";
     else delete root.dataset.theme;
+    const tc = next === "oled" ? "#000000" : next === "dark" ? "#0f1117" : next === "paper" ? "#f5f0e6" : null;
+    if (tc) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = tc; });
     try { window.dispatchEvent(new CustomEvent("kitsune:lite-theme", { detail: next })); } catch {}
   }
   return next;
