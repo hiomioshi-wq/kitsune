@@ -308,6 +308,10 @@ async function staticFile(req, res, url, hostHdr = "") {
   else if (rel === "/garden") rel = "/garden/index.html";
   else if (rel === "/observatory") rel = "/observatory/index.html";
   else if (rel === "/madison-vn") rel = "/madison-vn/index.html";
+  else if (rel === "/hanabi") rel = "/hanabi/index.html";
+  else if (rel === "/koto") rel = "/koto/index.html";
+  else if (rel === "/origami") rel = "/origami/index.html";
+  else if (rel === "/teahouse") rel = "/teahouse/index.html";
   else if (rel === "/nojs" || rel === "/nojs/") rel = "/nojs.html";
   else if (rel.endsWith("/")) rel += "index.html";
   const file = path.normalize(path.join(PUBLIC, rel));

@@ -182,6 +182,38 @@
       "destination": "/madison-vn/index.html"
     },
     {
+      "source": "/hanabi",
+      "destination": "/hanabi/index.html"
+    },
+    {
+      "source": "/hanabi/",
+      "destination": "/hanabi/index.html"
+    },
+    {
+      "source": "/koto",
+      "destination": "/koto/index.html"
+    },
+    {
+      "source": "/koto/",
+      "destination": "/koto/index.html"
+    },
+    {
+      "source": "/origami",
+      "destination": "/origami/index.html"
+    },
+    {
+      "source": "/origami/",
+      "destination": "/origami/index.html"
+    },
+    {
+      "source": "/teahouse",
+      "destination": "/teahouse/index.html"
+    },
+    {
+      "source": "/teahouse/",
+      "destination": "/teahouse/index.html"
+    },
+    {
       "source": "/nojs",
       "destination": "/nojs.html"
     },
