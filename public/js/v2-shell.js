@@ -926,16 +926,18 @@
   }
 
   function wireThemeColorSync() {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (!meta) return;
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (!metas.length) return;
     const sync = () => {
       const explicit = root.dataset.theme;
+      const lt = root.dataset.liteTheme;
       const dark = explicit === "dark" || (explicit !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      meta.content = dark ? "#09090d" : "#f6f4ef";
+      const color = lt === "oled" ? "#000000" : lt === "dark" ? "#0f1117" : lt === "paper" ? "#f5f0e6" : (dark ? "#09090d" : "#f6f4ef");
+      metas.forEach((m) => { m.content = color; });
     };
     sync();
     if (window.MutationObserver) {
-      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lite-theme"] });
     }
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", sync);
   }
