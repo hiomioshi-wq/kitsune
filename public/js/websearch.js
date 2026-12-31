@@ -14,6 +14,17 @@ const PREF_SAFE = "kitsune.searchSafe";
 const PREF_RECENT = "kitsune.searchRecent";
 const PREF_DENSITY = "kitsune.searchDensity";
 const PREF_PINNED = "kitsune.searchPinned";
+const PREF_BLOCKED = "kitsune.searchBlockedHosts";
+
+const getBlockedHosts = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PREF_BLOCKED) || "[]");
+    return Array.isArray(raw) ? raw.filter(Boolean).map((h) => String(h).toLowerCase()) : [];
+  } catch { return []; }
+};
+const setBlockedHosts = (list) => {
+  try { localStorage.setItem(PREF_BLOCKED, JSON.stringify([...new Set(list.map((h) => String(h).toLowerCase()).filter(Boolean))].slice(0, 120))); } catch {}
+};
 
 const TABS = [
   { id: "web", label: "Web", icon: "globe" },
@@ -34,17 +45,20 @@ const TIMES = [
 ];
 
 const EXTERNAL_FALLBACKS = [
+  { name: "Bing", url: (q) => `https://www.bing.com/search?q=${encodeURIComponent(q)}` },
   { name: "DuckDuckGo", url: (q) => `https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}` },
   { name: "Brave", url: (q) => `https://search.brave.com/search?q=${encodeURIComponent(q)}` },
   { name: "Mojeek", url: (q) => `https://www.mojeek.com/search?q=${encodeURIComponent(q)}` },
-  { name: "Marginalia", url: (q) => `https://search.marginalia.nu/search?query=${encodeURIComponent(q)}` },
   { name: "Wikipedia", url: (q) => `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}` },
 ];
 
 const SOURCE_SHORT = {
+  bing: "Bing",
   ddg: "DDG",
   mojeek: "Mojeek",
+  wiby: "Wiby",
   marginalia: "Marginalia",
+  archive: "Archive",
   wiki: "Wiki",
   wikisource: "Wikisource",
   hn: "HN",
@@ -60,6 +74,8 @@ const SOURCE_SHORT = {
   stackoverflow: "SO",
   openalex: "OpenAlex",
   arxiv: "arXiv",
+  pubmed: "PubMed",
+  crossref: "CrossRef",
   openlibrary: "OpenLib",
   commons: "Commons",
   openverse: "Openverse",
@@ -83,9 +99,10 @@ const LANG_COLORS = {
 };
 
 const ALL_SOURCES = [
-  ["ddg", "DuckDuckGo", "Web"],
-  ["mojeek", "Mojeek", "Independent Web"],
-  ["marginalia", "Marginalia", "Small Web"],
+  ["bing", "Bing Web", "Live Web Index"],
+  ["ddg", "DuckDuckGo", "Private Web"],
+  ["wiby", "Wiby", "Small Web"],
+  ["archive", "Internet Archive", "Books & Media"],
   ["wiki", "Wikipedia", "Encyclopedia"],
   ["hn", "Hacker News", "Tech News"],
   ["reddit", "Reddit", "Discussions"],
@@ -95,8 +112,10 @@ const ALL_SOURCES = [
   ["pypi", "PyPI", "Python Packages"],
   ["crates", "crates.io", "Rust Crates"],
   ["stackoverflow", "Stack Overflow", "Q&A"],
+  ["pubmed", "PubMed", "Biomedical"],
   ["openalex", "OpenAlex", "Scholarly"],
   ["arxiv", "arXiv", "Preprints"],
+  ["crossref", "CrossRef", "DOIs & Citations"],
   ["gutenberg", "Gutenberg", "Free Ebooks"],
   ["commons", "Wikimedia Commons", "Images"],
   ["openverse", "Openverse", "CC Images"],
@@ -107,7 +126,30 @@ const QUICK_REFINEMENTS = [
   { label: "GitHub", op: "site:github.com" },
   { label: "Reddit", op: "site:reddit.com" },
   { label: "MDN", op: "site:developer.mozilla.org" },
+  { label: "Archive.org", op: "site:archive.org" },
+  { label: "PDF files", op: "filetype:pdf", append: true },
+  { label: "Since 2024", op: "after:2024", append: true },
+  { label: "Since 2026", op: "after:2026", append: true },
 ];
+
+const QUICK_BANGS = {
+  "!w": (q) => buildSearchUrl(q, { tab: "wiki" }),
+  "!wiki": (q) => buildSearchUrl(q, { tab: "wiki" }),
+  "!i": (q) => buildSearchUrl(q, { tab: "images" }),
+  "!img": (q) => buildSearchUrl(q, { tab: "images" }),
+  "!p": (q) => buildSearchUrl(q, { tab: "papers" }),
+  "!arx": (q) => buildSearchUrl(q, { tab: "papers" }),
+  "!n": (q) => buildSearchUrl(q, { tab: "news" }),
+  "!news": (q) => buildSearchUrl(q, { tab: "news" }),
+  "!c": (q) => buildSearchUrl(q, { tab: "code" }),
+  "!code": (q) => buildSearchUrl(q, { tab: "code" }),
+  "!f": (q) => buildSearchUrl(q, { tab: "discussions" }),
+  "!r": (q) => buildSearchUrl(`site:reddit.com ${q}`, { tab: "discussions" }),
+  "!gh": (q) => buildSearchUrl(`site:github.com ${q}`, { tab: "code" }),
+  "!mdn": (q) => buildSearchUrl(`site:developer.mozilla.org ${q}`, { tab: "code" }),
+  "!ia": (q) => buildSearchUrl(`site:archive.org ${q}`, { tab: "web" }),
+  "!pm": (q) => buildSearchUrl(`site:pubmed.ncbi.nlm.nih.gov ${q}`, { tab: "papers" }),
+};
 
 const EXAMPLE_QUERIES = [
   { q: "kitsune folklore", tab: "web" },
@@ -154,13 +196,19 @@ function tryDevTool(raw) {
   }
   if ((m = t.match(/^(?:base64|b64)\s+(.+)$/i))) {
     try {
-      const enc = btoa(unescape(encodeURIComponent(m[1])));
+      const bytes = new TextEncoder().encode(m[1]);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const enc = btoa(bin);
       return { kind: "tool", tag: "Base64 encode", title: enc, detail: `${m[1].length} chars → ${enc.length} chars` };
     } catch {}
   }
   if ((m = t.match(/^(?:unbase64|b64d|decode base64)\s+(.+)$/i))) {
     try {
-      const dec = decodeURIComponent(escape(atob(m[1].trim())));
+      const bin = atob(m[1].trim());
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const dec = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       return { kind: "tool", tag: "Base64 decode", title: dec, detail: "Decoded locally" };
     } catch { return { kind: "tool", tag: "Base64 decode", title: "Invalid Base64 string", detail: "Check padding or characters" }; }
   }
@@ -459,6 +507,7 @@ function renderResultCard(r, query, idx, bookmarkedSet, { hero = false } = {}) {
             <button type="button" data-ks-peek="${esc(r.url)}" title="Side Peek (p)">Peek</button>
             <button type="button" data-ks-save="${esc(r.url)}" class="${saved ? "saved" : ""}" title="${saved ? "Remove bookmark" : "Save bookmark (s)"}">${saved ? "Saved" : "Save"}</button>
             ${(r.kind === "paper" || r.kind === "book") ? `<button type="button" data-ks-copy="${esc(formatCitation(r))}" title="Copy APA-style citation">Cite</button>` : ""}
+            <button type="button" data-ks-mute="${esc(h)}" title="Mute ${esc(h)} from future search results">Mute</button>
             <button type="button" data-ks-copy="${esc(r.url)}" title="Copy link">Copy</button>
             <button type="button" data-ks-newtab="${esc(r.url)}" title="Open in new tab">↗</button>
             ${r.meta?.discussUrl ? `<button type="button" data-ks-open="${esc(r.meta.discussUrl)}" title="Open discussion">Discuss</button>` : ""}
@@ -526,7 +575,13 @@ export async function renderSearchView(body, url, ctx) {
   let suggSeq = 0;
 
   const navigate = (nextQ, opts = {}) => {
-    const target = buildSearchUrl(nextQ ?? q, {
+    const raw = String(nextQ ?? q).trim();
+    const bm = raw.match(/^(![a-z]{1,6})\s+(.+)$/i);
+    if (bm && QUICK_BANGS[bm[1].toLowerCase()]) {
+      ctx.go(QUICK_BANGS[bm[1].toLowerCase()](bm[2].trim()));
+      return;
+    }
+    const target = buildSearchUrl(raw, {
       tab: opts.tab ?? tab,
       page: opts.page ?? 1,
       sort: opts.sort ?? sort,
@@ -571,6 +626,10 @@ export async function renderSearchView(body, url, ctx) {
           <div class="ks-home-sec">
             <div class="ks-home-sec-head"><span>Try searching</span></div>
             <div class="ks-home-chips">${EXAMPLE_QUERIES.map((ex) => `<button type="button" class="ks-rel-chip" data-home-go="${esc(ex.q)}" data-home-gtab="${ex.tab}"><span>${esc(ex.q)}</span>${ex.tab !== "web" ? `<em>${ex.tab}</em>` : ""}</button>`).join("")}</div>
+          </div>
+          <div class="ks-home-sec">
+            <div class="ks-home-sec-head"><span>Instant tools</span></div>
+            <div class="ks-home-chips">${[["uuid", "New UUID"], ["password 24", "Password"], ["timer 5m", "5m Timer"], ["#6c5ce7", "Color Picker"], ["100 km to mi", "Unit Converter"], ["define ephemeral", "Dictionary"]].map(([val, lbl]) => `<button type="button" class="ks-rel-chip" data-home-go="${esc(val)}" data-home-gtab="web"><span>${esc(lbl)}</span></button>`).join("")}</div>
           </div>
         </div>
       </div>`;
@@ -772,6 +831,11 @@ export async function renderSearchView(body, url, ctx) {
           return `<label class="ks-src-opt"><input type="checkbox" data-src-toggle="${id}"${disabled.has(id) ? "" : " checked"}> <span class="ks-src-opt-t"><strong>${esc(label)}</strong><small>${esc(desc)}</small></span>${badge}</label>`;
         }).join("")}
       </div>
+      ${getBlockedHosts().length ? `
+        <div class="ks-muted-hosts">
+          <div class="ks-muted-head"><strong>Muted domains (${getBlockedHosts().length})</strong><button type="button" class="link-btn" id="ks-unmute-all">Unmute all</button></div>
+          <div class="ks-muted-chips">${getBlockedHosts().map((h) => `<button type="button" class="ks-op-pill" data-ks-unmute="${esc(h)}" title="Unmute ${esc(h)}">${esc(h)} <span aria-hidden="true">×</span></button>`).join("")}</div>
+        </div>` : ""}
       <div class="ks-settings-foot">
         <button type="button" class="btn btn-sm" id="ks-pin-search">${getPinned().some((p) => p.q.toLowerCase() === q.toLowerCase() && (p.tab || "web") === tab) ? "Unpin search" : "Pin search"}</button>
         <button type="button" class="btn btn-sm" id="ks-copy-search-url">Copy search link</button>
@@ -814,6 +878,13 @@ export async function renderSearchView(body, url, ctx) {
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
     $("#ks-src-cancel", panel).onclick = () => { panel.hidden = true; };
+    $("#ks-unmute-all", panel)?.addEventListener("click", () => { setBlockedHosts([]); drawSettings(); toast("Unmuted all domains."); });
+    panel.querySelectorAll("[data-ks-unmute]").forEach((btn) => btn.addEventListener("click", () => {
+      const target = btn.dataset.ksUnmute;
+      setBlockedHosts(getBlockedHosts().filter((x) => x !== target));
+      drawSettings();
+      toast(`Unmuted ${target}`);
+    }));
     $("#ks-src-reset", panel).onclick = () => { setDisabled([]); setSafe(true); panel.hidden = true; navigate(q, { page: 1 }); };
     $("#ks-src-apply", panel).onclick = () => {
       const next = [];
@@ -848,8 +919,14 @@ export async function renderSearchView(body, url, ctx) {
     const refBtn = e.target.closest("[data-ks-refine]");
     if (refBtn) {
       const op = refBtn.dataset.ksRefine;
-      const base = q.replace(/\s*site:\S+/gi, "").trim();
-      navigate(`${base} ${op}`, { page: 1 });
+      const append = refBtn.dataset.ksAppend === "1";
+      if (append) {
+        const nextQ = q.includes(op) ? q : `${q} ${op}`.trim();
+        navigate(nextQ, { page: 1 });
+      } else {
+        const base = q.replace(/\s*site:\S+/gi, "").trim();
+        navigate(`${base} ${op}`, { page: 1 });
+      }
       return;
     }
 
@@ -885,6 +962,18 @@ export async function renderSearchView(body, url, ctx) {
       return;
     }
 
+    const muteBtn = e.target.closest("[data-ks-mute]");
+    if (muteBtn) {
+      const h = (muteBtn.dataset.ksMute || "").toLowerCase();
+      if (!h) return;
+      setBlockedHosts([...getBlockedHosts(), h]);
+      $$(".ks-card", wrap).forEach((c) => {
+        if (hostOf(c.dataset.url || "").toLowerCase() === h) c.remove();
+      });
+      toast(`Muted ${h}. Undo in Search Settings.`, { ms: 2600 });
+      return;
+    }
+
     const saveBtn = e.target.closest("[data-ks-save]");
     if (saveBtn) {
       const card = saveBtn.closest(".ks-card");
@@ -913,7 +1002,7 @@ export async function renderSearchView(body, url, ctx) {
         box.dataset.loaded = "1";
         quickBtn.textContent = "Hide";
         box.innerHTML = text
-          ? `<p>${esc(text)}${text.length >= 560 ? "…" : ""}</p><div class="ks-quick-meta"><span>~${words.toLocaleString()} words · ${mins} min read</span><button type="button" class="link-btn" data-ks-reader="${esc(quickBtn.dataset.ksQuick)}">Open full Reader Mode →</button></div>`
+          ? `<p>${highlight(text, q)}${text.length >= 560 ? "…" : ""}</p><div class="ks-quick-meta"><span>~${words.toLocaleString()} words · ${mins} min read</span><button type="button" class="link-btn" data-ks-reader="${esc(quickBtn.dataset.ksQuick)}">Open full Reader Mode →</button></div>`
           : `<span class="muted" style="font-size:12.5px">Couldn't extract a clean excerpt. Try Peek or Reader Mode.</span>`;
       }).catch(() => {
         quickBtn.textContent = "Quick read";
@@ -973,6 +1062,8 @@ export async function renderSearchView(body, url, ctx) {
       if (e.key === "Enter") { e.preventDefault(); ctx.go(u, { newTab: e.shiftKey || e.metaKey || e.ctrlKey }); }
       if (e.key === "r") { e.preventDefault(); ctx.openReader?.(u); }
       if (e.key === "p") { e.preventDefault(); ctx.peek?.(u); }
+      if (e.key === "q") { e.preventDefault(); card.querySelector("[data-ks-quick]")?.click(); }
+      if (e.key === "m") { e.preventDefault(); card.querySelector("[data-ks-mute]")?.click(); }
       if (e.key === "s") { e.preventDefault(); toggleBookmark(u, card.dataset.title || "", card.querySelector("[data-ks-save]")); }
       if (e.key === "c") { e.preventDefault(); navigator.clipboard?.writeText(u).then(() => toast("Copied link.", { ms: 1300 }), () => {}); }
     }
@@ -1087,8 +1178,10 @@ export async function renderSearchView(body, url, ctx) {
 
   const fetchPage = async (pg) => {
     const disabled = getDisabled();
+    const blocked = getBlockedHosts();
     const params = new URLSearchParams({ q, tab, page: String(pg), sort, time, safe: getSafe() ? "1" : "0" });
     if (disabled.length) params.set("excludeSources", disabled.join(","));
+    if (blocked.length) params.set("excludeHosts", blocked.join(","));
     return api(`search?${params.toString()}`);
   };
 
@@ -1103,7 +1196,12 @@ export async function renderSearchView(body, url, ctx) {
   }
   if (my !== activeSeq) return;
   lastSources = data.sources || [];
-  lastResults = data.results || [];
+  const blockedSet = new Set(getBlockedHosts());
+  const rawResults = data.results || [];
+  const mutedCount = blockedSet.size ? rawResults.filter((r) => blockedSet.has((r.host || hostOf(r.url)).toLowerCase())).length : 0;
+  lastResults = blockedSet.size ? rawResults.filter((r) => !blockedSet.has((r.host || hostOf(r.url)).toLowerCase())) : rawResults;
+  data.results = lastResults;
+  data.total = lastResults.length;
 
   // Smart intent jump banner
   const intentLabels = { code: ["Code", "code"], papers: ["Papers", "papers"], discussions: ["Forums", "discussions"], news: ["News", "news"] };
@@ -1129,12 +1227,29 @@ export async function renderSearchView(body, url, ctx) {
     ? `<button type="button" class="ks-src-chip" id="ks-open-top3" title="Open the top 3 results in new tabs">Open top 3 ↗</button>`
     : "";
   $("#ks-status", wrap).innerHTML = `
-    <span class="ks-count"><strong>${data.total}</strong> result${data.total === 1 ? "" : "s"} · <strong>${data.tookMs}ms</strong>${data.cached ? " · cached" : ""}</span>
+    <span class="ks-count"><strong>${data.total}</strong> result${data.total === 1 ? "" : "s"} · <strong>${data.tookMs}ms</strong>${data.cached ? " · cached" : ""}${mutedCount ? ` · <span class="muted">${mutedCount} muted</span>` : ""}</span>
     ${srcChips ? `<span class="ks-src-bar">${srcChips}${top3Btn}</span>` : top3Btn}`;
   $("#ks-open-top3", wrap)?.addEventListener("click", () => {
     data.results.slice(0, 3).forEach((r) => ctx.go(r.url, { newTab: true }));
     toast("Opened top 3 results in new tabs.", { ms: 1800 });
   });
+
+  // Direct Featured Answer card (when answering questions without a Knowledge Card)
+  if (data.directAnswer && !color && !devTool && !unit && !syncInst) {
+    const da = data.directAnswer;
+    instantSlot.innerHTML = `
+      <div class="ks-direct-answer">
+        <span class="ks-instant-tag">Featured answer · ${esc(da.source || da.host)}</span>
+        <p class="ks-da-text">${highlight(da.snippet, q)}</p>
+        <div class="ks-da-foot">
+          <a href="${esc(da.url)}" data-ks-open="${esc(da.url)}"><strong>${esc(da.title)}</strong> <span>${esc(da.host)}</span></a>
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            <button type="button" class="btn btn-sm" data-ks-reader="${esc(da.url)}">Reader</button>
+            <button type="button" class="btn btn-sm btn-accent" data-ks-open="${esc(da.url)}">Open</button>
+          </div>
+        </div>
+      </div>`;
+  }
 
   // Operator pills (clickable to remove that operator and re-search)
   const ops = [];
@@ -1142,6 +1257,10 @@ export async function renderSearchView(body, url, ctx) {
   (data.operators?.phrases || []).forEach((p) => ops.push(`"${p}"`));
   (data.operators?.excludes || []).forEach((x) => ops.push(`-${x}`));
   (data.operators?.intitles || []).forEach((t) => ops.push(`intitle:${t}`));
+  (data.operators?.inurls || []).forEach((u) => ops.push(`inurl:${u}`));
+  (data.operators?.filetypes || []).forEach((f) => ops.push(`filetype:${f}`));
+  if (data.operators?.afterYear) ops.push(`after:${data.operators.afterYear}`);
+  if (data.operators?.beforeYear) ops.push(`before:${data.operators.beforeYear}`);
   if (ops.length) {
     const opsEl = $("#ks-ops", wrap);
     opsEl.innerHTML = ops.map((o) => `<button type="button" class="ks-op-pill" data-ks-rm-op="${esc(o)}" title="Remove ${esc(o)}">${esc(o)} <span aria-hidden="true">×</span></button>`).join("");
@@ -1189,8 +1308,9 @@ export async function renderSearchView(body, url, ctx) {
       <div class="ks-panel">
         <h4>Focus this search</h4>
         <div class="ks-refine-grid">
-          ${QUICK_REFINEMENTS.map((r) => `<button type="button" class="ks-refine-btn" data-ks-refine="${esc(r.op)}">${esc(r.label)}</button>`).join("")}
+          ${QUICK_REFINEMENTS.map((r) => `<button type="button" class="ks-refine-btn" data-ks-refine="${esc(r.op)}"${r.append ? ` data-ks-append="1"` : ""}>${esc(r.label)}</button>`).join("")}
         </div>
+        <p class="ks-bang-hint">Bangs: <kbd>!w</kbd> wiki · <kbd>!i</kbd> images · <kbd>!p</kbd> papers · <kbd>!c</kbd> code · <kbd>!n</kbd> news · <kbd>!r</kbd> reddit · <kbd>!gh</kbd> github · <kbd>!ia</kbd> archive</p>
       </div>`;
     aside.innerHTML = knowHtml + refineHtml;
   }
@@ -1251,9 +1371,11 @@ function openShortcutsModal() {
         <div><kbd>j</kbd> / <kbd>↓</kbd><span>Next result</span></div>
         <div><kbd>k</kbd> / <kbd>↑</kbd><span>Previous result</span></div>
         <div><kbd>Enter</kbd><span>Open selected result</span></div>
+        <div><kbd>q</kbd><span>Toggle Quick read excerpt</span></div>
         <div><kbd>r</kbd><span>Open in Reader Mode</span></div>
         <div><kbd>p</kbd><span>Open in side Peek</span></div>
         <div><kbd>s</kbd><span>Save / unsave bookmark</span></div>
+        <div><kbd>m</kbd><span>Mute selected site</span></div>
         <div><kbd>c</kbd><span>Copy selected result link</span></div>
         <div><kbd>t</kbd><span>Cycle search tabs</span></div>
       </div>

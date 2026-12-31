@@ -367,6 +367,13 @@ let navSeq = 0;
 async function go(input, { push = true, newTab: inNew = false, fresh = false } = {}) {
   if (typeof input === "string" && input.trim().startsWith(">")) return commandPalette(input.trim().slice(1).trim(), true);
   if (typeof input === "string") {
+    const ksBang = input.trim().match(/^!(w|wiki|i|img|p|arx|n|news|c|code|f|r|gh|mdn|ia|pm)\s+(.+)$/i);
+    if (ksBang) {
+      const b = ksBang[1].toLowerCase(), q = ksBang[2].trim();
+      const tabMap = { w: "wiki", wiki: "wiki", i: "images", img: "images", p: "papers", arx: "papers", n: "news", news: "news", c: "code", code: "code", f: "discussions", r: "discussions", gh: "code", mdn: "code", ia: "web", pm: "papers" };
+      const prefixMap = { r: "site:reddit.com ", gh: "site:github.com ", mdn: "site:developer.mozilla.org ", ia: "site:archive.org ", pm: "site:pubmed.ncbi.nlm.nih.gov " };
+      input = WSEARCH.buildSearchUrl((prefixMap[b] || "") + q, { tab: tabMap[b] || "web" });
+    }
     const bang = WPRO.resolveBangOrInternal(input, proCtx());
     if (bang === "__handled__") return;
     if (bang) input = bang;
@@ -464,8 +471,9 @@ async function go(input, { push = true, newTab: inNew = false, fresh = false } =
   if (r.truncated) toast("This page is very long: showing its first 4 MB.");
   if ((r.status === 404 || r.status === 410) && !settings.incognito && !/web\.archive\.org/.test(r.url)) {
     // A page that's gone: offer the Internet Archive's last copy, if it has one.
-    fetch("/api/browse?url=" + encodeURIComponent("https://archive.org/wayback/available?url=" + encodeURIComponent(url))).then((x) => x.json()).then((j) => {
-      const snap = JSON.parse(j.text || "{}").archived_snapshots?.closest; if (!snap?.available || T() !== t) return;
+    fetch("/api/browse?url=" + encodeURIComponent("https://archive.org/wayback/available?url=" + encodeURIComponent(url))).then((x) => x.ok ? x.json() : null).then((j) => {
+      if (!j?.text) return;
+      const snap = JSON.parse(j.text).archived_snapshots?.closest; if (!snap?.available || !snap.url || T() !== t) return;
       const d = snap.timestamp ? `${snap.timestamp.slice(0, 4)}-${snap.timestamp.slice(4, 6)}-${snap.timestamp.slice(6, 8)}` : "";
       toast(`This page is gone (${r.status}). The Internet Archive has a copy from ${d}.`, { ms: 12000, action: "Open the copy", onAction: () => go(snap.url.replace(/^http:/, "https:")) });
     }).catch(() => {});
@@ -484,10 +492,15 @@ async function go(input, { push = true, newTab: inNew = false, fresh = false } =
 }
 function errorPage(url, msg) {
   kvGet("webOffline", []).then((list) => { const x = (list || []).find((y) => y.url === url); const acts = B.view && $(".kb-err .hero-actions", mainBody()); if (!x || !acts) return; const b = document.createElement("button"); b.className = "btn btn-accent"; b.type = "button"; b.innerHTML = `${icon("download")}Open the copy you saved`; b.onclick = () => openOffline(x, true); acts.prepend(b); });
-  mainBody().innerHTML = `<div class="kb-err"><h2>That page didn't open</h2><p>${esc(msg)}</p>
+  const h = host(url);
+  mainBody().innerHTML = `<div class="kb-err"><h2>That page didn't open${h ? ` <small class="muted" style="font-weight:500;font-size:.62em">(${esc(h)})</small>` : ""}</h2><p>${esc(msg)}</p>
     <p class="muted">Some sites block apps like Kitsune, or only work with their own scripts or a sign-in.</p>
     <div class="hero-actions"><a class="btn btn-accent" href="${esc(url)}" target="_blank" rel="noopener">${icon("link")}Open in your browser</a><button class="btn" type="button" data-b="reload">Try again</button>
+    <button class="btn" type="button" data-err-live>Try Live Mode</button>
     <button class="btn" type="button" data-websearch="${esc(url)}">${icon("search")}Search for it</button><button class="btn" type="button" data-b="wayback">${icon("clock")}Try an archived copy</button><button class="btn" type="button" data-b="another">${icon("globe")}Try another way</button></div></div>`;
+  $("[data-err-live]", mainBody())?.addEventListener("click", () => {
+    const t = T(); t.mode = "live"; syncBar(); go(url, { push: false, fresh: true });
+  });
 }
 
 async function paint(t) {
@@ -754,6 +767,7 @@ async function readerView(t) {
       <button type="button" class="kb-rbtn" id="kb-rsay" title="Read aloud">${icon("speak")}Listen</button>
       <button type="button" class="kb-rbtn" id="kb-rrsvp" title="Speed reader">⚡ Speed</button>
       <button type="button" class="kb-rbtn" id="kb-rfocus" aria-pressed="false" title="Focus paragraph mode">◎ Focus</button>
+      <button type="button" class="kb-rbtn" id="kb-rcopymd" title="Copy article as clean Markdown">MD</button>
       <button type="button" class="kb-rbtn" data-b="save" title="Save to library">${icon("plus")}Save</button>
       <span class="kb-rleft" id="kb-rleft">${Math.max(1, Math.round(art.words / 230))} min left</span>
     </div>
@@ -762,7 +776,7 @@ async function readerView(t) {
     <p class="kb-meta">${[art.byline, `${art.words.toLocaleString()} words`, `${Math.max(1, Math.round(art.words / 230))} min read`].filter(Boolean).map(esc).join(" · ")}</p>
     <div class="kb-art">${art.content}</div>
     <div class="kb-art-media" id="kb-art-media"></div>
-    <div class="kb-endbar"><button class="btn btn-accent" type="button" data-b="save">${icon("plus")}Save to my library</button><a class="btn" href="${esc(t.data.url)}" target="_blank" rel="noopener">${icon("link")}Original page</a></div>
+    <div class="kb-endbar"><button class="btn btn-accent" type="button" data-b="save">${icon("plus")}Save to my library</button><button class="btn" type="button" id="kb-rtop">↑ Back to top</button><a class="btn" href="${esc(t.data.url)}" target="_blank" rel="noopener">${icon("link")}Original page</a></div>
   </article>`;
   const rd = $("#kb-reader", body);
   {
@@ -773,6 +787,28 @@ async function readerView(t) {
     if (n && cards.length) { host2.innerHTML = `<h2>Media on this page</h2>`; cards.forEach((c) => host2.append(document.importNode(c, true))); E.hydrate(host2); }
   }
   wireReaderBar(rd);
+  $("#kb-rtop", rd)?.addEventListener("click", () => {
+    const sc = rd.closest(".kb-body") || rd.parentElement || window;
+    sc.scrollTo ? sc.scrollTo({ top: 0, behavior: "smooth" }) : window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  $("#kb-rcopymd", rd)?.addEventListener("click", () => {
+    const artEl = $(".kb-art", rd);
+    const blocks = artEl ? [...artEl.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,pre")].map((el) => {
+      const tag = el.tagName.toLowerCase();
+      const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!txt) return "";
+      if (tag === "h1") return `# ${txt}`;
+      if (tag === "h2") return `## ${txt}`;
+      if (tag === "h3") return `### ${txt}`;
+      if (tag === "h4") return `#### ${txt}`;
+      if (tag === "li") return `- ${txt}`;
+      if (tag === "blockquote") return `> ${txt}`;
+      if (tag === "pre") return "```\n" + (el.textContent || "").trim() + "\n```";
+      return txt;
+    }).filter(Boolean) : [];
+    const md = `# ${art.title || t.title}\n\nSource: ${t.data.url}\n\n${blocks.join("\n\n")}`;
+    navigator.clipboard?.writeText(md).then(() => toast("Copied article as Markdown.", { ms: 1800 }), () => toast("Clipboard copy failed."));
+  });
   attachStatusPill(rd, t);
   E.attachLinkPreviews(rd);
   applyClips(rd, t); selectionBar(rd, t); swipeNav(rd); syncFollow(t);
@@ -825,8 +861,9 @@ async function startPage() {
   const dial = isKids() ? dial0.filter(([, u]) => KIDS_HOSTS.test(host(u))) : DIAL;
   const body = mainBody();
   body.innerHTML = `<div class="kb-start"><div class="kb-start-in">
-    <div class="kb-start-hero"><div style="display:flex;align-items:center;gap:12px"><span class="kb-fox" aria-hidden="true" style="margin:0"><svg><use href="#fox"/></svg></span><div><h2>Where to?</h2><p class="muted" style="margin:2px 0 0;font-size:13.5px">Built-in Kitsune Search with instant answers, knowledge cards, images, papers, news &amp; code.</p></div></div>
-      <form class="kb-start-search" id="kb-big"><input id="kb-bigq" type="search" placeholder="Search with Kitsune, enter a URL, or try “dickens @standardebooks.org”" aria-label="Search" autofocus><button class="btn btn-accent" type="submit">${icon("search")}Search</button></form>
+    <div class="kb-start-hero"><div style="display:flex;align-items:center;gap:12px"><span class="kb-fox" aria-hidden="true" style="margin:0"><svg><use href="#fox"/></svg></span><div><h2>Where to?</h2><p class="muted" style="margin:2px 0 0;font-size:13.5px">Live Kitsune Search with web, images, papers, news, forums &amp; code — zero trackers.</p></div></div>
+      <div class="kb-big-wrap"><form class="kb-start-search" id="kb-big"><input id="kb-bigq" type="search" autocomplete="off" placeholder="Search the web, !w wiki, !p papers, = math, or “words @site.com”" aria-label="Search" autofocus><button class="btn btn-accent" type="submit">${icon("search")}Search</button></form><div class="kb-sugg kb-big-sugg" id="kb-big-sugg" role="listbox" hidden></div></div>
+      <div class="kb-start-cats" aria-label="Search categories">${[["web", "Web", "globe"], ["images", "Images", "grid"], ["discussions", "Forums", "spark"], ["papers", "Papers", "book"], ["news", "News", "fire"], ["code", "Code", "server"], ["wiki", "Wiki", "shelf"]].map(([id, lbl, ico]) => `<button type="button" class="kb-cat-pill" data-ks-cat="${id}">${icon(ico)}<span>${lbl}</span></button>`).join("")}</div>
       <div class="kb-engine-pills" role="radiogroup" aria-label="Search with">${Object.entries(ENGINES).map(([k, e]) => `<button type="button" class="kb-eng-pill" role="radio" data-engine="${k}" aria-checked="${k === eng}" aria-pressed="${k === eng}" title="${esc(e.blurb)}">${esc(e.name)}</button>`).join("")}</div></div>
     ${WPRO.buildStartProStrip()}
     <div class="kb-powers" aria-label="Browser superpowers">
@@ -851,6 +888,34 @@ async function startPage() {
     if (p === "reader-tip") { go("https://en.wikipedia.org/wiki/Kitsune"); }
   }));
   $("#kb-big", B.view).onsubmit = (e) => { e.preventDefault(); const q = $("#kb-bigq", B.view).value.trim(); if (q) go(q); };
+  body.querySelectorAll("[data-ks-cat]").forEach((btn) => btn.addEventListener("click", () => {
+    const q = $("#kb-bigq", body)?.value.trim() || "";
+    go(WSEARCH.buildSearchUrl(q, { tab: btn.dataset.ksCat }));
+  }));
+  const bigQ = $("#kb-bigq", body), bigSugg = $("#kb-big-sugg", body);
+  if (bigQ && bigSugg && !settings.incognito) {
+    let bt = null, bs = 0;
+    bigQ.addEventListener("input", () => {
+      clearTimeout(bt);
+      const val = bigQ.value.trim();
+      if (val.length < 2 || /^https?:|^!/i.test(val)) { bigSugg.hidden = true; return; }
+      bt = setTimeout(() => {
+        const my = ++bs;
+        api(`search/suggest?q=${encodeURIComponent(val)}`).then((d) => {
+          if (my !== bs || document.activeElement !== bigQ) return;
+          const list = (d?.suggestions || []).slice(0, 6);
+          if (!list.length) { bigSugg.hidden = true; return; }
+          bigSugg.innerHTML = list.map((s) => `<button type="button" role="option" data-bsv="${esc(s.text)}"><em>${esc(s.source === "wiki" ? "Wiki" : "Suggest")}</em><span>${esc(s.text)}</span></button>`).join("");
+          bigSugg.hidden = false;
+        }).catch(() => { bigSugg.hidden = true; });
+      }, 150);
+    });
+    bigSugg.addEventListener("mousedown", (ev) => {
+      const btn = ev.target.closest("[data-bsv]");
+      if (btn) { ev.preventDefault(); bigSugg.hidden = true; go(btn.dataset.bsv); }
+    });
+    bigQ.addEventListener("blur", () => setTimeout(() => { bigSugg.hidden = true; }, 160));
+  }
   $("#kb-bm-filter", body)?.addEventListener("input", (e) => {
     const q = e.target.value.trim().toLowerCase();
     $$("#kb-bm-list button", body).forEach((b) => { b.hidden = !!q && !b.textContent.toLowerCase().includes(q) && !b.dataset.go.toLowerCase().includes(q); });
@@ -997,7 +1062,7 @@ function menuItems() {
     { label: "Time on sites…", icon: "clock", run: timeDialog },
     { label: "Blocked sites…", icon: "x", run: blockedDialog },
     { label: "Search shortcuts…", icon: "search", run: shortcutsDialog },
-    { label: "Copy as Markdown link", icon: "link", run: () => t.url && navigator.clipboard?.writeText(`[${(t.title || host(t.url)).replace(/[[\]]/g, "")}](${t.url})`).then(() => toast("Markdown link copied.")) },
+    { label: "Copy as Markdown link", icon: "link", run: () => t.url && navigator.clipboard?.writeText(`[${(t.title || host(t.url)).replace(/[[\]]/g, "")}](${t.url})`).then(() => toast("Markdown link copied."), () => toast("Couldn't copy.")) },
     { label: "Compare with my saved copy", icon: "list", run: compareSaved },
     { label: "All tabs…", icon: "grid", run: tabsDialog },
     { label: "Recently closed tabs (⌘⇧T)", icon: "back", run: closedDialog },
@@ -1041,7 +1106,7 @@ function menuItems() {
     { label: "Smaller text", icon: "type", run: () => zoomBy(-0.1) },
     ...(feed ? [{ label: "Follow in Comics (from its feed)", icon: "comics", run: () => followFeed(new URL(feed.getAttribute("href"), t.data.url).href, t.title) }] : []),
     { label: autoEmbed() ? "Stop turning media links into players" : "Turn media links into players", icon: "play", run: () => { try { localStorage.setItem("kitsune.webAutoEmbed", autoEmbed() ? "0" : "1"); } catch {} if (T().data) paint(T()); } },
-    { label: "Copy link", icon: "link", run: () => navigator.clipboard?.writeText(t.url).then(() => toast("Link copied.")) },
+    { label: "Copy link", icon: "link", run: () => navigator.clipboard?.writeText(t.url).then(() => toast("Link copied."), () => toast("Couldn't copy.")) },
     { label: "Open in your browser", icon: "globe", run: () => t.url && window.open(t.url, "_blank", "noopener") },
     ...li("WP", { T, root: () => contentRoot(), host, B, go, showTab, newTab, persistTabs }),
     ...li("WP4", wp4ctx()),
@@ -1104,6 +1169,26 @@ async function suggest(q) {
   const [hist, marks, engines] = await Promise.all([store.history(), store.marks(), store.engines()]);
   if (my !== suggSeq) return;
   const rows = [];
+  if (raw.startsWith("!")) {
+    const bangDefs = [
+      ["!w", "Wikipedia", "Search Wikipedia directly"],
+      ["!i", "Images", "Search Wikimedia & Openverse images"],
+      ["!p", "Papers", "Search PubMed, OpenAlex, arXiv & CrossRef"],
+      ["!n", "News", "Search latest news & Hacker News"],
+      ["!c", "Code", "Search MDN, GitHub, SO, npm, PyPI & crates"],
+      ["!f", "Forums", "Search Reddit, HN & Stack Overflow"],
+      ["!r", "Reddit", "Search Reddit discussions"],
+      ["!gh", "GitHub", "Search GitHub repositories"],
+      ["!mdn", "MDN", "Search MDN Web Docs"],
+      ["!ia", "Archive", "Search Internet Archive"],
+      ["!pm", "PubMed", "Search PubMed biomedical papers"],
+    ];
+    const bTok = raw.split(/\s+/)[0].toLowerCase();
+    const bRest = raw.slice(bTok.length).trim();
+    bangDefs.filter(([k]) => k.startsWith(bTok)).slice(0, 6).forEach(([k, label, desc]) => {
+      rows.push({ kind: k, label: bRest ? `${label}: “${bRest}”` : label, sub: desc, value: bRest ? `${k} ${bRest}` : `${k} ` });
+    });
+  }
   const site = q.match(/@(\S*)$/)?.[1];
   if (site != null) Object.values(engines || {}).filter((e) => e.host.includes(site)).slice(0, 5).forEach((e) => rows.push({ kind: "Search", label: `${q.replace(/@\S*$/, "").trim() || "…"} @${e.host}`, value: `${q.replace(/@\S*$/, "").trim()} @${e.host}` }));
   const kw = q.split(" ")[0], e = Object.values(engines || {}).find((x) => x.keyword === kw);
@@ -1113,8 +1198,14 @@ async function suggest(q) {
       rows.push({ kind: "Switch tab", label: t.title || host(t.url), sub: host(t.url), value: `__tab:${i}` });
     }
   });
-  [...(marks || []), ...(hist || [])].filter((h) => !WSEARCH.isSearchUrl(h.url) && (h.url.toLowerCase().includes(q) || (h.title || "").toLowerCase().includes(q))).slice(0, 5).forEach((h) => rows.push({ kind: "Page", label: h.title, sub: host(h.url), value: h.url }));
-  rows.unshift({ kind: ENGINES[defaultEngine()].name, label: `Search for “${raw}”`, value: raw });
+  const seenUrl = new Set();
+  [...(marks || []), ...(hist || [])].filter((h) => {
+    if (!h?.url || seenUrl.has(h.url) || WSEARCH.isSearchUrl(h.url)) return false;
+    const hit = h.url.toLowerCase().includes(q) || (h.title || "").toLowerCase().includes(q);
+    if (hit) seenUrl.add(h.url);
+    return hit;
+  }).slice(0, 5).forEach((h) => rows.push({ kind: "Page", label: h.title, sub: host(h.url), value: h.url }));
+  if (!raw.startsWith("!")) rows.unshift({ kind: ENGINES[defaultEngine()].name, label: `Search for “${raw}”`, value: raw });
   const instant = WPRO.instantMatch(raw);
   instantAnswer(raw, box);
   const instHtml = instant ? `<div class="kb-sugg-instant"><span class="kb-sugg-tag">${esc(instant.tag)}</span><b>${esc(instant.title)}</b>${instant.kind === "calc" ? `<span class="muted" style="margin-left:auto;font-size:11.5px">Enter to copy</span>` : ""}</div>` : "";
@@ -1592,6 +1683,7 @@ function showOutline() {
   };
   // keep the heading you're reading highlighted
   const io = new IntersectionObserver((es) => {
+    if (!el.isConnected) { io.disconnect(); return; }
     for (const en of es) if (en.isIntersecting) { const i = hs.indexOf(en.target); $$("[data-h]", el).forEach((x) => x.classList.toggle("on", +x.dataset.h === i)); $(`[data-h="${i}"]`, el)?.scrollIntoView({ block: "nearest" }); }
   }, { root: $("#kb-page", B.view) || $("#kb-reader", B.view), rootMargin: "0px 0px -70% 0px" });
   hs.forEach((h) => io.observe(h));
@@ -2336,7 +2428,11 @@ async function siteStorage(url) {
   if (!cookiesAllowed(url)) return "";
   let hostName; try { hostName = new URL(url).hostname; } catch { return ""; }
   const all = (await kvGet("webStorage", {})) || {}, s = all[regOf(hostName)];
-  return s ? btoa(unescape(encodeURIComponent(JSON.stringify(s)))) : "";
+  if (!s) return "";
+  const bytes = new TextEncoder().encode(JSON.stringify(s));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
 }
 async function saveSiteStorage(url, data) {
   if (!url || !cookiesAllowed(url)) return;
@@ -2423,7 +2519,7 @@ async function viewPdf(t, r) {
     if (T() !== t) return;
     body.innerHTML = `<div class="kb-pdf" id="kb-pdf"><div class="kb-pdfbar"><strong>${esc(t.title)}</strong><span>${pdf.numPages} pages</span><button class="btn btn-sm" type="button" data-import="${esc(r.url)}" data-name="${esc(r.file.name || "document.pdf")}">${icon("plus")}Add to my library</button></div><div class="kb-pdfpages" id="kb-pdfpages"></div></div>`;
     const pages = $("#kb-pdfpages", body), width = Math.min(1000, pages.clientWidth - 24 || 800);
-    const io = new IntersectionObserver(async (es) => { for (const e of es) if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = "1"; const n = +e.target.dataset.n, pg = await pdf.getPage(n), vp0 = pg.getViewport({ scale: 1 }), scale = (width / vp0.width) * (devicePixelRatio || 1), vp = pg.getViewport({ scale }); const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height; c.style.width = width + "px"; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; e.target.replaceChildren(c); } }, { root: $("#kb-pdf", body), rootMargin: "800px" });
+    const io = new IntersectionObserver(async (es) => { if (!pages.isConnected) { io.disconnect(); return; } for (const e of es) if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = "1"; try { const n = +e.target.dataset.n, pg = await pdf.getPage(n), vp0 = pg.getViewport({ scale: 1 }), scale = (width / vp0.width) * (devicePixelRatio || 1), vp = pg.getViewport({ scale }); const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height; c.style.width = width + "px"; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; e.target.replaceChildren(c); } catch { delete e.target.dataset.done; } } }, { root: $("#kb-pdf", body), rootMargin: "800px" });
     for (let n = 1; n <= Math.min(pdf.numPages, 400); n++) { const d = document.createElement("div"); d.className = "kb-pdfpage"; d.dataset.n = n; d.style.width = width + "px"; d.style.aspectRatio = "1 / 1.3"; d.textContent = "Page " + n; pages.append(d); io.observe(d); }
   } catch (e) { if (T() === t) fileCard(r); }
 }
@@ -2949,7 +3045,7 @@ function devPanel() {
     const b = e.target.closest("[data-dv]"); if (b) draw(b.dataset.dv);
     const u = e.target.closest("[data-dvurl]"); if (u) { e.preventDefault(); m.close(); go(u.dataset.dvurl, { newTab: true }); }
   });
-  $("#dv-copy", m.root).onclick = () => navigator.clipboard?.writeText(JSON.stringify({ page: t.url, requests: net, errors: errs }, null, 2)).then(() => toast("Log copied."));
+  $("#dv-copy", m.root).onclick = () => navigator.clipboard?.writeText(JSON.stringify({ page: t.url, requests: net, errors: errs }, null, 2)).then(() => toast("Log copied."), () => toast("Couldn't copy."));
   draw("net");
 }
 
@@ -2962,7 +3058,7 @@ function viewSource() {
   const lines = shown.split("\n");
   const m = modal({ title: "Source · " + host(t.url), wide: true, body: `${src.length > shown.length ? `<p class="hint">Showing the first 400 KB of ${Math.round(src.length / 1024)} KB.</p>` : ""}<input class="field" id="sv-q" placeholder="Find in source…"><pre class="sv" id="sv-pre">${lines.map((l, i) => `<span class="sv-l" data-n="${i + 1}">${shown.length < 200_000 ? color(l) : esc(l)}</span>`).join("\n")}</pre>`,
     actions: `<button class="btn" type="button" id="sv-copy">Copy</button><button class="btn" type="button" id="sv-save">${icon("download")}Save .html</button><button class="btn btn-accent" type="button" data-close>Done</button>` });
-  $("#sv-copy", m.root).onclick = () => navigator.clipboard?.writeText(src).then(() => toast("Source copied."));
+  $("#sv-copy", m.root).onclick = () => navigator.clipboard?.writeText(src).then(() => toast("Source copied."), () => toast("Couldn't copy."));
   $("#sv-save", m.root).onclick = () => { const a = document.createElement("a"); const u = URL.createObjectURL(new Blob([src], { type: "text/plain" })); a.href = u; a.download = host(t.url) + ".html"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
   $("#sv-q", m.root).addEventListener("keydown", (e) => { if (e.key !== "Enter") return; const q = e.target.value.toLowerCase(); if (!q) return; const ls = [...m.root.querySelectorAll(".sv-l")]; const start = (+(m.root.dataset.svAt || 0)); const hit = ls.slice(start).concat(ls.slice(0, start)).find((l) => l.textContent.toLowerCase().includes(q)); if (hit) { ls.forEach((l) => l.classList.remove("on")); hit.classList.add("on"); hit.scrollIntoView({ block: "center" }); m.root.dataset.svAt = ls.indexOf(hit) + 1; } else toast("Not found."); });
 }
@@ -3113,7 +3209,7 @@ function linksDialog() {
   const draw = () => { $("#lk-l", m.root).innerHTML = shown().slice(0, 800).map((x) => `<button type="button" class="kb-li" data-lk="${esc(x.url)}"><img src="${esc(favicon(x.url))}" alt="" referrerpolicy="no-referrer"><span><strong>${esc(x.text || x.url)}</strong><small>${esc(x.url)}</small></span></button>`).join(""); };
   $("#lk-q", m.root).oninput = draw;
   m.root.addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { f = b.dataset.f; $$("#lk-f [data-f]", m.root).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); } const l = e.target.closest("[data-lk]"); if (l) { m.close(); go(l.dataset.lk, { newTab: e.metaKey || e.ctrlKey }); } });
-  $("#lk-copy", m.root).onclick = () => navigator.clipboard?.writeText(shown().map((x) => x.url).join("\n")).then(() => toast("Links copied."));
+  $("#lk-copy", m.root).onclick = () => navigator.clipboard?.writeText(shown().map((x) => x.url).join("\n")).then(() => toast("Links copied."), () => toast("Couldn't copy."));
   draw();
 }
 
@@ -3232,8 +3328,8 @@ document.addEventListener("contextmenu", async (e) => {
     ...(t.url ? [{ label: "Duplicate tab", icon: "plus", run: () => { const n = newTab(t.url); n.title = t.title; n.mode = t.mode; B.tabs.splice(i + 1, 0, n); B.active = i + 1; persistTabs(); showTab(); } }] : []),
     ...(t.url ? [{ label: "Open in Split View", icon: "grid", run: () => { if (!B.split.on) toggleSplit(i); else { B.split.tabIdx = i; renderSidePane(); } } }] : []),
     ...(t.url ? [{ label: t.pinned ? "Unpin tab" : "Pin tab", icon: "bookmark", run: () => togglePin(i) }] : []),
-    ...(t.url ? [{ label: "Copy link", icon: "link", run: () => navigator.clipboard?.writeText(t.url).then(() => toast("Link copied.")) }] : []),
-    ...(t.url ? [{ label: "Copy as Markdown link", icon: "link", run: () => navigator.clipboard?.writeText(`[${(t.title || host(t.url)).replace(/[[\]]/g, "")}](${t.url})`).then(() => toast("Markdown link copied.")) }] : []),
+    ...(t.url ? [{ label: "Copy link", icon: "link", run: () => navigator.clipboard?.writeText(t.url).then(() => toast("Link copied."), () => toast("Couldn't copy.")) }] : []),
+    ...(t.url ? [{ label: "Copy as Markdown link", icon: "link", run: () => navigator.clipboard?.writeText(`[${(t.title || host(t.url)).replace(/[[\]]/g, "")}](${t.url})`).then(() => toast("Markdown link copied."), () => toast("Couldn't copy.")) }] : []),
     ...(t.url ? [{ label: "Colour…", icon: "star", run: () => colourTab(t, tabEl) }] : []),
     ...(t.color ? [{ label: "Close tabs of this colour", icon: "x", run: () => closeWhere((x) => x.color !== t.color) }] : []),
     { label: "Close other tabs", icon: "x", run: () => closeWhere((x) => x === t) },
@@ -3455,10 +3551,10 @@ document.addEventListener("contextmenu", async (e) => {
     { label: "View picture", icon: "zoom", run: () => E.lightbox([{ src: im.currentSrc || im.src, alt: im.alt, full: src }], 0) },
     { label: "Save picture", icon: "download", run: async () => { try { const b = await blobOf(); saveBlob(b, safeDec(new URL(src).pathname.split("/").pop() || "picture").slice(0, 80) || "picture"); } catch { toast("Couldn't save that picture."); } } },
     { label: "Copy picture", icon: "edit", run: async () => { try { let b = await blobOf(); if (b.type !== "image/png") { const bmp = await createImageBitmap(b); const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0); b = await new Promise((ok) => c.toBlob(ok, "image/png")); } await navigator.clipboard.write([new ClipboardItem({ "image/png": b })]); toast("Picture copied."); } catch { toast("Couldn't copy that picture."); } } },
-    { label: "Copy picture address", icon: "link", run: () => navigator.clipboard?.writeText(src).then(() => toast("Address copied.")) },
+    { label: "Copy picture address", icon: "link", run: () => navigator.clipboard?.writeText(src).then(() => toast("Address copied."), () => toast("Couldn't copy.")) },
     { label: "Open picture in a new tab", icon: "plus", run: () => go(src, { newTab: true }) },
     { label: "Find this picture elsewhere (TinEye)", icon: "search", run: () => window.open("https://tineye.com/search?url=" + encodeURIComponent(src), "_blank", "noopener") },
-    ...(im.alt ? [{ label: "Copy description", icon: "type", run: () => navigator.clipboard?.writeText(im.alt).then(() => toast("Description copied.")) }] : []),
+    ...(im.alt ? [{ label: "Copy description", icon: "type", run: () => navigator.clipboard?.writeText(im.alt).then(() => toast("Description copied."), () => toast("Couldn't copy.")) }] : []),
     ...(link && !/^javascript:/i.test(link.href) ? [{ label: "Open link in a new tab", icon: "link", run: () => go(link.href, { newTab: true }) }] : []),
   ]);
 });
@@ -3634,7 +3730,7 @@ function siteInfoPopover(anchor) {
   };
   $("#sp-copy", pop).onclick = () => {
     const cleaned = cleanUrl(t.url, t);
-    navigator.clipboard?.writeText(cleaned).then(() => toast("Clean link copied."));
+    navigator.clipboard?.writeText(cleaned).then(() => toast("Clean link copied."), () => toast("Couldn't copy."));
     close();
   };
   $("#sp-info", pop).onclick = () => { close(); pageInfo(); };
@@ -3854,7 +3950,7 @@ async function toggleDevTools() {
   drawer.addEventListener("click", (e) => {
     const dt = e.target.closest("[data-dt]");
     if (dt) { tab = dt.dataset.dt; $$("[data-dt]", drawer).forEach((b) => b.setAttribute("aria-selected", String(b === dt))); paintDt(); }
-    else if (e.target.closest("#dt-copy")) navigator.clipboard?.writeText(JSON.stringify(t.netlog || [], null, 2)).then(() => toast("Network log JSON copied."));
+    else if (e.target.closest("#dt-copy")) navigator.clipboard?.writeText(JSON.stringify(t.netlog || [], null, 2)).then(() => toast("Network log JSON copied."), () => toast("Couldn't copy."));
     else if (e.target.closest("#dt-clear")) { if (tab === "net") t.netlog = []; else if (tab === "err") t.errlog = []; paintDt(); }
     else if (e.target.closest("#dt-refresh")) paintDt();
     else if (e.target.closest("#dt-close")) drawer.remove();
